@@ -1,0 +1,4 @@
+{
+  "Type": "Patch",
+  "Description": "Get-S3PreSignedURL now supports the GetPart operation. Setting both UploadId and PartNumber with a Verb of GET produces a url that reads a part of an in-progress multipart upload. With a Verb of PUT the same pair produces an UploadPart url, and UploadId without PartNumber produces a ListParts url, so existing urls are unchanged."
+}
