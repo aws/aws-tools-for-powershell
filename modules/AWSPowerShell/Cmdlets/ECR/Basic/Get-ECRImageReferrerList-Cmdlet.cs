@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRImageReferrerList")]
     [OutputType("Amazon.ECR.Model.ImageReferrer")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry ListImageReferrers API operation.", Operation = new[] {"ListImageReferrers"}, SelectReturnType = typeof(Amazon.ECR.Model.ListImageReferrersResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry ListImageReferrers API operation.", Operation = new[] {"ListImageReferrers"}, SelectReturnType = typeof(Amazon.ECR.Model.ListImageReferrersResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.ImageReferrer or Amazon.ECR.Model.ListImageReferrersResponse",
         "This cmdlet returns a collection of Amazon.ECR.Model.ImageReferrer objects.",
         "The service call response (type Amazon.ECR.Model.ListImageReferrersResponse) can be returned by specifying '-Select *'."
@@ -66,9 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <summary>
         /// <para>
         /// <para>The artifact types with which to filter your <a>ListImageReferrers</a> results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -358,7 +359,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.ListImageReferrersResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.ListImageReferrersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "ListImageReferrers");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "ListImageReferrers");
             try
             {
                 return client.ListImageReferrersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

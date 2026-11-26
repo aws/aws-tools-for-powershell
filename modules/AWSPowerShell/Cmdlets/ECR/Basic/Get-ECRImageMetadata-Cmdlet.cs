@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRImageMetadata")]
     [OutputType("Amazon.ECR.Model.ImageDetail")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry DescribeImages API operation.", Operation = new[] {"DescribeImages"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeImagesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry DescribeImages API operation.", Operation = new[] {"DescribeImages"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeImagesResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.ImageDetail or Amazon.ECR.Model.DescribeImagesResponse",
         "This cmdlet returns a collection of Amazon.ECR.Model.ImageDetail objects.",
         "The service call response (type Amazon.ECR.Model.DescribeImagesResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <summary>
         /// <para>
         /// <para>The list of image IDs for the requested repository.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -486,7 +487,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.DescribeImagesResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.DescribeImagesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "DescribeImages");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "DescribeImages");
             try
             {
                 return client.DescribeImagesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2IpamPoolCidr", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.IpamPoolAllocation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) AllocateIpamPoolCidr API operation.", Operation = new[] {"AllocateIpamPoolCidr"}, SelectReturnType = typeof(Amazon.EC2.Model.AllocateIpamPoolCidrResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud AllocateIpamPoolCidr API operation.", Operation = new[] {"AllocateIpamPoolCidr"}, SelectReturnType = typeof(Amazon.EC2.Model.AllocateIpamPoolCidrResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IpamPoolAllocation or Amazon.EC2.Model.AllocateIpamPoolCidrResponse",
         "This cmdlet returns an Amazon.EC2.Model.IpamPoolAllocation object.",
         "The service call response (type Amazon.EC2.Model.AllocateIpamPoolCidrResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>Include a particular CIDR range that can be returned by the pool. Allowed CIDRs are
         /// only allowed if using netmask length for allocation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -101,9 +102,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>Exclude a particular CIDR range from being returned by the pool. Disallowed CIDRs
         /// are only allowed if using netmask length for allocation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -174,9 +176,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>, specify <c>tag:Owner</c>
         /// for the filter name and <c>TeamA</c> for the filter value.</para><para>If you specify tags, the request is authorized against the allocation resource in
         /// addition to the pool resource.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -359,7 +362,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.AllocateIpamPoolCidrResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.AllocateIpamPoolCidrRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "AllocateIpamPoolCidr");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "AllocateIpamPoolCidr");
             try
             {
                 return client.AllocateIpamPoolCidrAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

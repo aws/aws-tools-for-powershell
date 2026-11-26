@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMInstanceInformation")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.InstanceInformation")]
-    [AWSCmdlet("Calls the AWS Systems Manager DescribeInstanceInformation API operation.", Operation = new[] {"DescribeInstanceInformation"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DescribeInstanceInformation API operation.", Operation = new[] {"DescribeInstanceInformation"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.InstanceInformation or Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.InstanceInformation objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationResponse) can be returned by specifying '-Select *'."
@@ -66,9 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// You can filter based on tags applied to your managed nodes. Tag filters can't be combined
         /// with other filter types. Use this <c>Filters</c> data type instead of <c>InstanceInformationFilterList</c>,
         /// which is deprecated.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -84,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// the <c>Filters</c> data type. <c>Filters</c> enables you to return node information
         /// by filtering based on tags applied to managed nodes.</para><note><para>Attempting to use <c>InstanceInformationFilterList</c> and <c>Filters</c> leads to
         /// an exception error. </para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -385,7 +387,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DescribeInstanceInformationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DescribeInstanceInformation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DescribeInstanceInformation");
             try
             {
                 return client.DescribeInstanceInformationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

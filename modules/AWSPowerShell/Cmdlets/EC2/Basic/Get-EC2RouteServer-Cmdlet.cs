@@ -59,7 +59,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2RouteServer")]
     [OutputType("Amazon.EC2.Model.RouteServer")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeRouteServers API operation.", Operation = new[] {"DescribeRouteServers"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeRouteServersResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeRouteServers API operation.", Operation = new[] {"DescribeRouteServers"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeRouteServersResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.RouteServer or Amazon.EC2.Model.DescribeRouteServersResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.RouteServer objects.",
         "The service call response (type Amazon.EC2.Model.DescribeRouteServersResponse) can be returned by specifying '-Select *'."
@@ -86,9 +86,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more filters to apply to the describe request.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -101,9 +102,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the route servers to describe.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -281,7 +283,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeRouteServersResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeRouteServersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeRouteServers");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeRouteServers");
             try
             {
                 return client.DescribeRouteServersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

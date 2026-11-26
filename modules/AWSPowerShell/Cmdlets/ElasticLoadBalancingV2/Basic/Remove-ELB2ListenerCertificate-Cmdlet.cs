@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
     /// </summary>
     [Cmdlet("Remove", "ELB2ListenerCertificate", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Elastic Load Balancing V2 RemoveListenerCertificates API operation.", Operation = new[] {"RemoveListenerCertificates"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesResponse))]
+    [AWSCmdlet("Calls the Elastic Load Balancing RemoveListenerCertificates API operation.", Operation = new[] {"RemoveListenerCertificates"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesResponse) be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         /// <para>
         /// <para>The certificate to remove. You can specify one certificate per call. Set <c>CertificateArn</c>
         /// to the certificate ARN but do not set <c>IsDefault</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -207,7 +208,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         
         private Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesResponse CallAWSServiceOperation(IAmazonElasticLoadBalancingV2 client, Amazon.ElasticLoadBalancingV2.Model.RemoveListenerCertificatesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing V2", "RemoveListenerCertificates");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing", "RemoveListenerCertificates");
             try
             {
                 return client.RemoveListenerCertificatesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

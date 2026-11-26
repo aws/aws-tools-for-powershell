@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2HostReservation")]
     [OutputType("Amazon.EC2.Model.HostReservation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeHostReservations API operation.", Operation = new[] {"DescribeHostReservations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeHostReservationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeHostReservations API operation.", Operation = new[] {"DescribeHostReservations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeHostReservationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.HostReservation or Amazon.EC2.Model.DescribeHostReservationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.HostReservation objects.",
         "The service call response (type Amazon.EC2.Model.DescribeHostReservationsResponse) can be returned by specifying '-Select *'."
@@ -55,9 +55,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// to find all resources that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>,
         /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -69,9 +70,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The host reservation IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -351,7 +353,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeHostReservationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeHostReservationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeHostReservations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeHostReservations");
             try
             {
                 return client.DescribeHostReservationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2IamInstanceProfileAssociation")]
     [OutputType("Amazon.EC2.Model.IamInstanceProfileAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeIamInstanceProfileAssociations API operation.", Operation = new[] {"DescribeIamInstanceProfileAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeIamInstanceProfileAssociations API operation.", Operation = new[] {"DescribeIamInstanceProfileAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IamInstanceProfileAssociation or Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.IamInstanceProfileAssociation objects.",
         "The service call response (type Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsResponse) can be returned by specifying '-Select *'."
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IAM instance profile associations.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -65,9 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>instance-id</c> - The ID of the instance.</para></li><li><para><c>state</c> - The state of the association (<c>associating</c> | <c>associated</c>
         /// | <c>disassociating</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -355,7 +357,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeIamInstanceProfileAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeIamInstanceProfileAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeIamInstanceProfileAssociations");
             try
             {
                 return client.DescribeIamInstanceProfileAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Amazon EC2 Container Registry
+# Argument completions for service Amazon Elastic Container Registry
 
 
 $ECR_Completers = {
@@ -117,6 +117,13 @@ $ECR_Completers = {
         }
         {
             $v = "IMMUTABLE","IMMUTABLE_WITH_EXCLUSION","MUTABLE","MUTABLE_WITH_EXCLUSION"
+            break
+        }
+
+        # Amazon.ECR.ReplicationBackfillResultStatus
+        "Get-ECRReplicationBackfillResultDetail/ResultStatusFilter"
+        {
+            $v = "COMPLETE","FAILED"
             break
         }
 
@@ -166,6 +173,7 @@ $ECR_map = @{
     "Filter_ImageStatus"=@("Get-ECRImage","Get-ECRImageMetadata")
     "Filter_TagStatus"=@("Get-ECRImage","Get-ECRImageMetadata","Get-ECRLifecyclePolicyPreview")
     "ImageTagMutability"=@("New-ECRRepository","New-ECRRepositoryCreationTemplate","Update-ECRRepositoryCreationTemplate","Write-ECRImageTagMutability")
+    "ResultStatusFilter"=@("Get-ECRReplicationBackfillResultDetail")
     "ScanType"=@("Write-ECRRegistryScanningConfiguration")
     "TargetStorageClass"=@("Update-ECRImageStorageClass")
     "UpstreamRegistry"=@("New-ECRPullThroughCacheRule")
@@ -243,6 +251,7 @@ $ECR_SelectMap = @{
                "Get-ECRImageSigningStatusDetail",
                "Get-ECRPullThroughCacheRule",
                "Get-ECRRegistry",
+               "Get-ECRReplicationBackfillResultDetail",
                "Get-ECRRepository",
                "Get-ECRRepositoryCreationTemplate",
                "Get-ECRAccountSetting",
@@ -258,6 +267,7 @@ $ECR_SelectMap = @{
                "Get-ECRImageReferrerList",
                "Get-ECRImage",
                "Get-ECRPullTimeUpdateExclusionList",
+               "Get-ECRReplicationBackfillList",
                "Get-ECRResourceTag",
                "Write-ECRAccountSetting",
                "Write-ECRImage",
@@ -272,6 +282,8 @@ $ECR_SelectMap = @{
                "Set-ECRRepositoryPolicy",
                "Start-ECRImageScan",
                "Start-ECRLifecyclePolicyPreview",
+               "Start-ECRReplicationBackfill",
+               "Stop-ECRReplicationBackfill",
                "Add-ECRResourceTag",
                "Remove-ECRResourceTag",
                "Update-ECRImageStorageClass",

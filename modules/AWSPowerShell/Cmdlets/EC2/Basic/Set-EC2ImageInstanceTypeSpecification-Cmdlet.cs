@@ -64,7 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Set", "EC2ImageInstanceTypeSpecification", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.Boolean")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) ReplaceImageInstanceTypeSpecification API operation.", Operation = new[] {"ReplaceImageInstanceTypeSpecification"}, SelectReturnType = typeof(Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud ReplaceImageInstanceTypeSpecification API operation.", Operation = new[] {"ReplaceImageInstanceTypeSpecification"}, SelectReturnType = typeof(Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationResponse))]
     [AWSCmdletOutput("System.Boolean or Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationResponse",
         "This cmdlet returns a collection of System.Boolean objects.",
         "The service call response (type Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationResponse) can be returned by specifying '-Select *'."
@@ -112,9 +112,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// pattern <c>^[A-Za-z0-9_.*-]+$</c>. Consecutive wildcard characters (<c>**</c>) are
         /// not allowed. Entries must be unique within each list and across both lists; duplicate
         /// entries cause the request to fail.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -131,9 +132,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// pattern <c>^[A-Za-z0-9_.*-]+$</c>. Consecutive wildcard characters (<c>**</c>) are
         /// not allowed. Entries must be unique within each list and across both lists; duplicate
         /// entries cause the request to fail.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -292,7 +294,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.ReplaceImageInstanceTypeSpecificationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "ReplaceImageInstanceTypeSpecification");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "ReplaceImageInstanceTypeSpecification");
             try
             {
                 return client.ReplaceImageInstanceTypeSpecificationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

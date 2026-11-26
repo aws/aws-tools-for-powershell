@@ -45,12 +45,13 @@ namespace Amazon.PowerShell.Cmdlets.KIN
     /// registered. Tags will take effect from the <c>CREATING</c> status of the consumer.
     /// </para><para>
     /// With On-demand Advantage streams, you can register up to 50 consumers per stream to
-    /// use Enhanced Fan-out. With On-demand Standard and Provisioned streams, you can register
-    /// up to 20 consumers per stream to use Enhanced Fan-out. A given consumer can only be
-    /// registered with one stream at a time.
+    /// use enhanced fan-out. With On-demand Standard and Provisioned streams, you can register
+    /// up to 20 consumers per stream to use enhanced fan-out. Queues share this limit with
+    /// enhanced fan-out consumers: both count as registered consumers on the stream. A given
+    /// consumer can only be registered with one stream at a time.
     /// </para><para>
-    /// For an example of how to use this operation, see <a href="https://docs.aws.amazon.com/streams/latest/dev/building-enhanced-consumers-api.html">Enhanced
-    /// Fan-Out Using the Kinesis Data Streams API</a>.
+    /// For an example of how to use this operation, see <a href="https://docs.aws.amazon.com/streams/latest/dev/building-enhanced-consumers-api.html">Develop
+    /// enhanced fan-out consumers with the Amazon Web Services SDK for Java</a>.
     /// </para><para>
     /// The use of this operation has a limit of five transactions per second per account.
     /// Also, only 5 consumers can be created simultaneously. In other words, you cannot have
@@ -123,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.KIN
         /// <para>
         /// <para>A set of up to 50 key-value pairs. A tag consists of a required key and an optional
         /// value.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

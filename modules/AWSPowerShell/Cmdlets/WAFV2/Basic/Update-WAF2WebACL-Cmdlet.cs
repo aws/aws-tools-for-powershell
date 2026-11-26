@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
     /// the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>,
     /// and managed rule group. You can associate a web ACL with one or more Amazon Web Services
     /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
-    /// API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-    /// user pool, App Runner service, Amplify application, Amazon Web Services Verified Access
-    /// instance, and Amazon Bedrock AgentCore Gateway. 
+    /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
+    /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
+    /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
+    /// Gateway. 
     /// </para><para><b>Temporary inconsistencies during updates</b></para><para>
     /// When you create or change a web ACL or other WAF resources, the changes take a small
     /// amount of time to propagate to all areas where the resources are stored. The propagation
@@ -77,7 +78,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
     /// </summary>
     [Cmdlet("Update", "WAF2WebACL", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the AWS WAF V2 UpdateWebACL API operation.", Operation = new[] {"UpdateWebACL"}, SelectReturnType = typeof(Amazon.WAFV2.Model.UpdateWebACLResponse))]
+    [AWSCmdlet("Calls the AWS WAFV2 UpdateWebACL API operation.", Operation = new[] {"UpdateWebACL"}, SelectReturnType = typeof(Amazon.WAFV2.Model.UpdateWebACLResponse))]
     [AWSCmdletOutput("System.String or Amazon.WAFV2.Model.UpdateWebACLResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.WAFV2.Model.UpdateWebACLResponse) can be returned by specifying '-Select *'."
@@ -121,9 +122,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <summary>
         /// <para>
         /// <para>Contains the attribute name and a list of values for that attribute.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -140,6 +142,37 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public Amazon.WAFV2.Model.BlockAction DefaultAction_Block { get; set; }
+        #endregion
+        
+        #region Parameter AssociationConfig_ChallengeJavascriptSdkInjection
+        /// <summary>
+        /// <para>
+        /// <para>Specifies the CloudFront distributions that insert the WAF challenge JavaScript SDK
+        /// into the HTML responses that they return. When you enable this setting for a distribution,
+        /// you do not add the SDK to your web pages yourself. </para><para>You can configure this setting only for CloudFront distributions, using the <c>CLOUDFRONT</c>
+        /// map key. WAF rejects any other resource type, and the setting is not available for
+        /// regional resources. To configure it, use the CloudFront scope. </para><para>Your web ACL must also contain at least one of the following qualifying managed rule
+        /// groups. WAF Bot Control qualifies only at the <c>TARGETED</c> inspection level, not
+        /// at <c>COMMON</c>: </para><ul><li><para>The WAF Bot Control managed rule group <c>AWSManagedRulesBotControlRuleSet</c>, with
+        /// the inspection level set to <c>TARGETED</c>. </para></li><li><para>The WAF Fraud Control account takeover prevention (ATP) managed rule group <c>AWSManagedRulesATPRuleSet</c>.
+        /// </para></li><li><para>The WAF Fraud Control account creation fraud prevention (ACFP) managed rule group
+        /// <c>AWSManagedRulesACFPRuleSet</c>. </para></li></ul><para>If you remove the last qualifying managed rule group from the web ACL, or lower the
+        /// WAF Bot Control inspection level from <c>TARGETED</c> to <c>COMMON</c>, you must remove
+        /// this setting in the same update. Otherwise, WAF rejects the update. </para><para>Example JSON: <c> { "CLOUDFRONT": {} }</c></para><para>If you omit this setting, CloudFront does not insert the SDK. When you omit it from
+        /// a web ACL that previously used it, cached HTML that already contains the SDK is still
+        /// served until it expires, or until you invalidate the cache for that distribution.
+        /// For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-challenge-javascript-sdk-injection.html">Automatic
+        /// SDK integration for CloudFront distributions</a> in the <i>WAF Developer Guide</i>.
+        /// </para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable AssociationConfig_ChallengeJavascriptSdkInjection { get; set; }
         #endregion
         
         #region Parameter VisibilityConfig_CloudWatchMetricsEnabled
@@ -164,13 +197,33 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         public System.Boolean? VisibilityConfig_CloudWatchMetricsEnabled { get; set; }
         #endregion
         
+        #region Parameter MonetizationConfig_ConnectedAccountConfig
+        /// <summary>
+        /// <para>
+        /// <para>The connected account configurations for settling AI bot payments through a connected
+        /// account with a supported third-party payment provider (Stripe), as an alternative
+        /// to the self-managed wallets in <c>CryptoConfig</c>. You can provide <c>CryptoConfig</c>,
+        /// <c>ConnectedAccountConfigs</c>, or both; however, a given blockchain network (chain)
+        /// can be used by only one of them. Currently supports exactly one connected account.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("MonetizationConfig_ConnectedAccountConfigs")]
+        public Amazon.WAFV2.Model.ConnectedAccountConfig[] MonetizationConfig_ConnectedAccountConfig { get; set; }
+        #endregion
+        
         #region Parameter MonetizationConfig_CurrencyMode
         /// <summary>
         /// <para>
-        /// <para>Specifies whether the configuration uses real or test currency. Set to <c>REAL</c>
-        /// to settle payments in USDC on production blockchain networks (Base, Solana). Set to
-        /// <c>TEST</c> to settle on testnet networks (Base Sepolia, Solana Devnet) with tokens
-        /// that have no monetary value. If not specified, defaults to <c>REAL</c>.</para>
+        /// <para>Specifies whether the configuration uses real or test currency. If not specified,
+        /// defaults to <c>REAL</c>. Connected account configurations support production settlement
+        /// only; <c>TEST</c> is not supported when <c>ConnectedAccountConfigs</c> is present.</para><para>Valid values:</para><ul><li><para><c>REAL</c> - Settle payments in USDC on production blockchain networks (Base, Solana).</para></li><li><para><c>TEST</c> - Settle on testnet networks (Base Sepolia, Solana Devnet) with tokens
+        /// that have no monetary value.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -188,9 +241,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// web requests and responses in WAF</a> in the <i>WAF Developer Guide</i>. </para><para>For information about the limits on count and size for custom request and response
         /// settings, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/limits.html">WAF
         /// quotas</a> in the <i>WAF Developer Guide</i>. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -205,9 +259,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>An array of data protection configurations for specific web request field types. This
         /// is defined for each web ACL. WAF applies the specified protection to all web requests
         /// that the web ACL inspects. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -310,6 +365,20 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         public System.String VisibilityConfig_MetricName { get; set; }
         #endregion
         
+        #region Parameter AnalyticsConfig_Mode
+        /// <summary>
+        /// <para>
+        /// <para>The security analytics mode for the web ACL. Valid values:</para><ul><li><para><c>CROSS_REGION</c> - Enables security analytics. WAF transfers and stores the web
+        /// ACL's request logs outside the Amazon Web Services Region where the web ACL is hosted,
+        /// for aggregation and processing. </para></li><li><para><c>DISABLED</c> - Disables security analytics. WAF stops transferring the web ACL's
+        /// request logs. </para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.WAFV2.AnalyticsMode")]
+        public Amazon.WAFV2.AnalyticsMode AnalyticsConfig_Mode { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -334,9 +403,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>The blockchain payment networks configured to receive payments. You can specify 1
         /// to 2 networks. All networks must be in the same environment-either all production
         /// networks (Base, Solana) or all test networks (Base Sepolia, Solana Devnet).</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -348,15 +418,19 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         #region Parameter AssociationConfig_RequestBody
         /// <summary>
         /// <para>
-        /// <para>Customizes the maximum size of the request body that your protected CloudFront, API
-        /// Gateway, Amazon Cognito, App Runner, and Verified Access resources forward to WAF
-        /// for inspection. The default size is 16 KB (16,384 bytes). You can change the setting
-        /// for any of the available resource types. </para><note><para>You are charged additional fees when your protected resources forward body sizes that
+        /// <para>Customizes the maximum size of the request body that your protected Application Load
+        /// Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access, and
+        /// Elastic Load Balancing for Envoy resources forward to WAF for inspection. The default
+        /// size is 8 KB (8,192 bytes) for Application Load Balancer and 16 KB (16,384 bytes)
+        /// for the other resource types. You can change the setting for any of the available
+        /// resource types. </para><note><para>You are charged additional fees when your protected resources forward body sizes that
         /// are larger than the default. For more information, see <a href="http://aws.amazon.com/waf/pricing/">WAF
-        /// Pricing</a>.</para></note><para>Example JSON: <c> { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32" }</c></para><para>For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Pricing</a>.</para></note><para>Example JSON: <c> { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32", "APPLICATION_LOAD_BALANCER":
+        /// "KB_16" }</c></para><para>For AppSync, the limit is fixed at 8 KB (8,192 bytes).</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -370,9 +444,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>The <a>Rule</a> statements used to identify the web requests that you want to manage.
         /// Each rule includes one top-level statement that WAF uses to identify matching web
         /// requests, and parameters that govern how WAF handles them. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -432,9 +507,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// of the protected resource. With a token domain list, WAF accepts the resource's host
         /// domain plus all domains in the token domain list, including their prefixed subdomains.</para><para>Example JSON: <c>"TokenDomains": { "mywebsite.com", "myotherwebsite.com" }</c></para><para>Public suffixes aren't allowed. For example, you can't use <c>gov.au</c> or <c>co.uk</c>
         /// as token domains.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -489,9 +565,18 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
                 context.Select = CreateSelectDelegate<Amazon.WAFV2.Model.UpdateWebACLResponse, UpdateWAF2WebACLCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.AnalyticsConfig_Mode = this.AnalyticsConfig_Mode;
             if (this.ApplicationConfig_Attribute != null)
             {
                 context.ApplicationConfig_Attribute = new List<Amazon.WAFV2.Model.ApplicationAttribute>(this.ApplicationConfig_Attribute);
+            }
+            if (this.AssociationConfig_ChallengeJavascriptSdkInjection != null)
+            {
+                context.AssociationConfig_ChallengeJavascriptSdkInjection = new Dictionary<System.String, Amazon.WAFV2.Model.ChallengeJavascriptSdkInjectionConfig>(StringComparer.Ordinal);
+                foreach (var hashKey in this.AssociationConfig_ChallengeJavascriptSdkInjection.Keys)
+                {
+                    context.AssociationConfig_ChallengeJavascriptSdkInjection.Add((String)hashKey, (Amazon.WAFV2.Model.ChallengeJavascriptSdkInjectionConfig)(this.AssociationConfig_ChallengeJavascriptSdkInjection[hashKey]));
+                }
             }
             if (this.AssociationConfig_RequestBody != null)
             {
@@ -532,6 +617,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
                 WriteWarning("You are passing $null as a value for parameter LockToken which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.MonetizationConfig_ConnectedAccountConfig != null)
+            {
+                context.MonetizationConfig_ConnectedAccountConfig = new List<Amazon.WAFV2.Model.ConnectedAccountConfig>(this.MonetizationConfig_ConnectedAccountConfig);
+            }
             if (this.MonetizationConfig_CryptoConfig_PaymentNetwork != null)
             {
                 context.MonetizationConfig_CryptoConfig_PaymentNetwork = new List<Amazon.WAFV2.Model.PaymentNetwork>(this.MonetizationConfig_CryptoConfig_PaymentNetwork);
@@ -598,6 +687,25 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
             var request = new Amazon.WAFV2.Model.UpdateWebACLRequest();
             
             
+             // populate AnalyticsConfig
+            var requestAnalyticsConfigIsNull = true;
+            request.AnalyticsConfig = new Amazon.WAFV2.Model.AnalyticsConfig();
+            Amazon.WAFV2.AnalyticsMode requestAnalyticsConfig_analyticsConfig_Mode = null;
+            if (cmdletContext.AnalyticsConfig_Mode != null)
+            {
+                requestAnalyticsConfig_analyticsConfig_Mode = cmdletContext.AnalyticsConfig_Mode;
+            }
+            if (requestAnalyticsConfig_analyticsConfig_Mode != null)
+            {
+                request.AnalyticsConfig.Mode = requestAnalyticsConfig_analyticsConfig_Mode;
+                requestAnalyticsConfigIsNull = false;
+            }
+             // determine if request.AnalyticsConfig should be set to null
+            if (requestAnalyticsConfigIsNull)
+            {
+                request.AnalyticsConfig = null;
+            }
+            
              // populate ApplicationConfig
             var requestApplicationConfigIsNull = true;
             request.ApplicationConfig = new Amazon.WAFV2.Model.ApplicationConfig();
@@ -620,6 +728,16 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
              // populate AssociationConfig
             var requestAssociationConfigIsNull = true;
             request.AssociationConfig = new Amazon.WAFV2.Model.AssociationConfig();
+            Dictionary<System.String, Amazon.WAFV2.Model.ChallengeJavascriptSdkInjectionConfig> requestAssociationConfig_associationConfig_ChallengeJavascriptSdkInjection = null;
+            if (cmdletContext.AssociationConfig_ChallengeJavascriptSdkInjection != null)
+            {
+                requestAssociationConfig_associationConfig_ChallengeJavascriptSdkInjection = cmdletContext.AssociationConfig_ChallengeJavascriptSdkInjection;
+            }
+            if (requestAssociationConfig_associationConfig_ChallengeJavascriptSdkInjection != null)
+            {
+                request.AssociationConfig.ChallengeJavascriptSdkInjection = requestAssociationConfig_associationConfig_ChallengeJavascriptSdkInjection;
+                requestAssociationConfigIsNull = false;
+            }
             Dictionary<System.String, Amazon.WAFV2.Model.RequestBodyAssociatedResourceTypeConfig> requestAssociationConfig_associationConfig_RequestBody = null;
             if (cmdletContext.AssociationConfig_RequestBody != null)
             {
@@ -771,6 +889,16 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
              // populate MonetizationConfig
             var requestMonetizationConfigIsNull = true;
             request.MonetizationConfig = new Amazon.WAFV2.Model.MonetizationConfig();
+            List<Amazon.WAFV2.Model.ConnectedAccountConfig> requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig = null;
+            if (cmdletContext.MonetizationConfig_ConnectedAccountConfig != null)
+            {
+                requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig = cmdletContext.MonetizationConfig_ConnectedAccountConfig;
+            }
+            if (requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig != null)
+            {
+                request.MonetizationConfig.ConnectedAccountConfigs = requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig;
+                requestMonetizationConfigIsNull = false;
+            }
             Amazon.WAFV2.CurrencyMode requestMonetizationConfig_monetizationConfig_CurrencyMode = null;
             if (cmdletContext.MonetizationConfig_CurrencyMode != null)
             {
@@ -920,7 +1048,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         
         private Amazon.WAFV2.Model.UpdateWebACLResponse CallAWSServiceOperation(IAmazonWAFV2 client, Amazon.WAFV2.Model.UpdateWebACLRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAF V2", "UpdateWebACL");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAFV2", "UpdateWebACL");
             try
             {
                 return client.UpdateWebACLAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -940,7 +1068,9 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Amazon.WAFV2.AnalyticsMode AnalyticsConfig_Mode { get; set; }
             public List<Amazon.WAFV2.Model.ApplicationAttribute> ApplicationConfig_Attribute { get; set; }
+            public Dictionary<System.String, Amazon.WAFV2.Model.ChallengeJavascriptSdkInjectionConfig> AssociationConfig_ChallengeJavascriptSdkInjection { get; set; }
             public Dictionary<System.String, Amazon.WAFV2.Model.RequestBodyAssociatedResourceTypeConfig> AssociationConfig_RequestBody { get; set; }
             public System.Int64? CaptchaConfig_ImmunityTimeProperty_ImmunityTime { get; set; }
             public System.Int64? ChallengeConfig_ImmunityTimeProperty_ImmunityTime { get; set; }
@@ -951,6 +1081,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
             public System.String Description { get; set; }
             public System.String Id { get; set; }
             public System.String LockToken { get; set; }
+            public List<Amazon.WAFV2.Model.ConnectedAccountConfig> MonetizationConfig_ConnectedAccountConfig { get; set; }
             public List<Amazon.WAFV2.Model.PaymentNetwork> MonetizationConfig_CryptoConfig_PaymentNetwork { get; set; }
             public Amazon.WAFV2.CurrencyMode MonetizationConfig_CurrencyMode { get; set; }
             public System.String Name { get; set; }

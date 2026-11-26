@@ -56,7 +56,11 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         #region Parameter Filter_Name
         /// <summary>
         /// <para>
-        /// <para>The name of the filter. Filter names are case-sensitive.</para>
+        /// <para>The name of the filter. Filter names are case-sensitive.</para><para>The <c>name</c> filter matches the name that you gave the resource when you created
+        /// it, exactly as you entered it. It doesn't match the name segment of the resource ARN,
+        /// which Image Builder converts to lowercase with hyphens in place of spaces and underscores.
+        /// For example, a resource named <c>My Image</c> has an ARN that contains <c>my-image</c>
+        /// – filter on <c>My Image</c> to find it.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
@@ -66,10 +70,13 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         #region Parameter Filter_Value
         /// <summary>
         /// <para>
-        /// <para>The filter values. Filter values are case-sensitive.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// <para>The filter values. Filter values are case-sensitive.</para><para>The <c>name</c> filter can use a wildcard: <c>web*</c> matches names that begin with
+        /// <c>web</c>, and <c>*web*</c> matches names that contain <c>web</c>. The wildcard isn't
+        /// supported in other positions or in other filters.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

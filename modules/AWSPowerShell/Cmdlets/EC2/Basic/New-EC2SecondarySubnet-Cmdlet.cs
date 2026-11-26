@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2SecondarySubnet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.SecondarySubnet")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateSecondarySubnet API operation.", Operation = new[] {"CreateSecondarySubnet"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateSecondarySubnetResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateSecondarySubnet API operation.", Operation = new[] {"CreateSecondarySubnet"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateSecondarySubnetResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.SecondarySubnet or Amazon.EC2.Model.CreateSecondarySubnetResponse",
         "This cmdlet returns an Amazon.EC2.Model.SecondarySubnet object.",
         "The service call response (type Amazon.EC2.Model.CreateSecondarySubnetResponse) can be returned by specifying '-Select *'."
@@ -131,9 +131,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to assign to the secondary subnet.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -301,7 +302,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateSecondarySubnetResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateSecondarySubnetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateSecondarySubnet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateSecondarySubnet");
             try
             {
                 return client.CreateSecondarySubnetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

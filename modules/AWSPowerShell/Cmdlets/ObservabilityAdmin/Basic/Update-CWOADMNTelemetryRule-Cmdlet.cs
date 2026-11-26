@@ -283,7 +283,8 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
         /// <para>
         /// <para> The type of Amazon Web Services resource to configure telemetry for (for example,
         /// <c>AWS::EC2::VPC</c>, <c>AWS::EKS::Cluster</c>, <c>AWS::ElasticLoadBalancingV2::LoadBalancer</c>,
-        /// <c>AWS::Bedrock::KnowledgeBase</c>, or <c>AWS::BedrockAgentCore::PaymentManager</c>).
+        /// <c>AWS::Bedrock::KnowledgeBase</c>, <c>AWS::BedrockAgentCore::PaymentManager</c>,
+        /// <c>AWS::XRay::TransactionSearchConfig</c>, <c>AWS::CloudWatchOmni</c>, or <c>AWS::NetworkFirewall::Firewall</c>).
         /// </para>
         /// </para>
         /// </summary>
@@ -364,7 +365,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
         #region Parameter Rule_TelemetryType
         /// <summary>
         /// <para>
-        /// <para> The type of telemetry to collect (Logs, Metrics, or Traces). </para>
+        /// <para> The type of telemetry to collect (Logs, Metrics, Traces, or Insights). </para>
         /// </para>
         /// </summary>
         #if !MODULAR

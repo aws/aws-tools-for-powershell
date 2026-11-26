@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("New", "BACCCapacityProvider", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer CreateCapacityProvider API operation.", Operation = new[] {"CreateCapacityProvider"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control CreateCapacityProvider API operation.", Operation = new[] {"CreateCapacityProvider"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse object containing multiple properties."
     )]
@@ -58,9 +58,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The list of allowed instance types. You can specify up to 30 instance types.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -149,9 +150,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The block device mappings for instance store (ephemeral) volumes. You can specify
         /// up to five mappings.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -224,9 +226,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The license configurations to associate with the instances. You can specify up to
         /// five configurations.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -275,6 +278,21 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String Name { get; set; }
         #endregion
         
+        #region Parameter ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether your agents can use hardware virtualization on their instances.
+        /// The following values are possible:</para><ul><li><para><c>ENABLED</c> – Your agents can use hardware virtualization on their instances.
+        /// To use this value, choose the <c>LINUX_X86_64</c> operating system and instance types
+        /// that support nested virtualization.</para></li><li><para><c>DISABLED</c> – Your agents can't use hardware virtualization on their instances.
+        /// This is the default.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.NestedVirtualization")]
+        public Amazon.BedrockAgentCoreControl.NestedVirtualization ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization { get; set; }
+        #endregion
+        
         #region Parameter ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_OperatingSystem
         /// <summary>
         /// <para>
@@ -291,9 +309,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The tags to propagate to all Amazon EC2 resources (instances, volumes, and network
         /// interfaces) that the capacity provider creates.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -307,9 +326,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The IDs of the security groups to associate with the instances. You must specify at
         /// least one security group.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -333,9 +353,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The IDs of the subnets in which to launch instances. You must specify at least one
         /// subnet.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -349,9 +370,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>A map of tag keys and values to associate with the capacity provider. If you don't
         /// specify tags, the capacity provider is created with no tags.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -376,9 +398,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The named persistent Amazon EBS volumes for the capacity provider. A capacity provider
         /// can define up to five volumes.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -462,6 +485,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationPreference = this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationPreference;
             context.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationId = this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationId;
             context.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationResourceGroupArn = this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationResourceGroupArn;
+            context.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization = this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization;
             if (this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_EphemeralVolume != null)
             {
                 context.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_EphemeralVolume = new List<Amazon.BedrockAgentCoreControl.Model.EphemeralBlockDeviceMapping>(this.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_EphemeralVolume);
@@ -646,6 +670,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_SshKeyName != null)
             {
                 requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters.SshKeyName = requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_SshKeyName;
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParametersIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.CpuOptions requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions = null;
+            
+             // populate CpuOptions
+            var requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptionsIsNull = true;
+            requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions = new Amazon.BedrockAgentCoreControl.Model.CpuOptions();
+            Amazon.BedrockAgentCoreControl.NestedVirtualization requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization = null;
+            if (cmdletContext.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization != null)
+            {
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization = cmdletContext.ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization;
+            }
+            if (requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization != null)
+            {
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions.NestedVirtualization = requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization;
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptionsIsNull = false;
+            }
+             // determine if requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions should be set to null
+            if (requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptionsIsNull)
+            {
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions = null;
+            }
+            if (requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions != null)
+            {
+                requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters.CpuOptions = requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions;
                 requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParametersIsNull = false;
             }
             Amazon.BedrockAgentCoreControl.Model.InstanceRequirements requestComputeConfiguration_computeConfiguration_Ec2Configuration_computeConfiguration_Ec2Configuration_LaunchTemplateSource_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_computeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_InstanceRequirements = null;
@@ -979,7 +1028,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.CreateCapacityProviderRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "CreateCapacityProvider");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "CreateCapacityProvider");
             try
             {
                 return client.CreateCapacityProviderAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -1003,6 +1052,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public Amazon.BedrockAgentCoreControl.CapacityReservationPreference ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationPreference { get; set; }
             public System.String ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationId { get; set; }
             public System.String ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationTarget_CapacityReservationResourceGroupArn { get; set; }
+            public Amazon.BedrockAgentCoreControl.NestedVirtualization ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.EphemeralBlockDeviceMapping> ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_EphemeralVolume { get; set; }
             public System.String ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_InstanceProfileArn { get; set; }
             public List<System.String> ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_InstanceRequirements_AllowedInstanceType { get; set; }

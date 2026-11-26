@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMInstancePatchStatesForPatchGroup")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.InstancePatchState")]
-    [AWSCmdlet("Calls the AWS Systems Manager DescribeInstancePatchStatesForPatchGroup API operation.", Operation = new[] {"DescribeInstancePatchStatesForPatchGroup"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DescribeInstancePatchStatesForPatchGroup API operation.", Operation = new[] {"DescribeInstancePatchStatesForPatchGroup"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.InstancePatchState or Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.InstancePatchState objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupResponse) can be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>Each entry in the array is a structure containing:</para><ul><li><para>Key (string between 1 and 200 characters)</para></li><li><para>Values (array containing a single string)</para></li><li><para>Type (string "Equal", "NotEqual", "LessThan", "GreaterThan")</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -370,7 +371,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DescribeInstancePatchStatesForPatchGroupRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DescribeInstancePatchStatesForPatchGroup");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DescribeInstancePatchStatesForPatchGroup");
             try
             {
                 return client.DescribeInstancePatchStatesForPatchGroupAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

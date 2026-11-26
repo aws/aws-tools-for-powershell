@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TrafficMirrorFilterRule")]
     [OutputType("Amazon.EC2.Model.TrafficMirrorFilterRule")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeTrafficMirrorFilterRules API operation.", Operation = new[] {"DescribeTrafficMirrorFilterRules"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeTrafficMirrorFilterRules API operation.", Operation = new[] {"DescribeTrafficMirrorFilterRules"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TrafficMirrorFilterRule or Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TrafficMirrorFilterRule objects.",
         "The service call response (type Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesResponse) can be returned by specifying '-Select *'."
@@ -65,9 +65,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <c>accept</c> and <c>reject</c>.</para></li><li><para><c>traffic-direction</c>: The traffic direction. Possible directions are <c>ingress</c>
         /// and <c>egress</c>.</para></li><li><para><c>protocol</c>: The protocol, for example UDP, assigned to the Traffic Mirror rule.</para></li><li><para><c>source-cidr-block</c>: The source CIDR block assigned to the Traffic Mirror rule.</para></li><li><para><c>destination-cidr-block</c>: The destination CIDR block assigned to the Traffic
         /// Mirror rule.</para></li><li><para><c>description</c>: The description of the Traffic Mirror rule.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -90,9 +91,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Traffic filter rule IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -276,7 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeTrafficMirrorFilterRulesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeTrafficMirrorFilterRules");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeTrafficMirrorFilterRules");
             try
             {
                 return client.DescribeTrafficMirrorFilterRulesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

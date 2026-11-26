@@ -24,6 +24,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AddInferenceGateway" OutputProperty="*" Verb="Add" Noun="InferenceGateway" ShouldProcessTarget="Name,ClusterArn,Identifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AddTags" OutputProperty="Tags" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="Tags" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -179,6 +183,10 @@
             <Params>
                 <Param Name="Orchestrator_Eks_ClusterArn" NewName="Eks_ClusterArn" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateClusterExtension" OutputProperty="ExtensionArn" Verb="New" Noun="ClusterExtension" ShouldProcessTarget="ExtensionName,ClusterArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateClusterSchedulerConfig" OutputProperty="*" Verb="New" Noun="ClusterSchedulerConfig" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
@@ -403,6 +411,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateGlobalInferenceGateway" OutputProperty="*" Verb="New" Noun="GlobalInferenceGateway" ShouldProcessTarget="Name,ExecutionRoleArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateHub" OutputProperty="HubArn" Verb="New" Noun="Hub" ShouldProcessTarget="HubName" PipelineParameter="HubName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -516,6 +528,10 @@
                 <Param Name="InputConfig_VpcConfig_Subnets" NewName="VpcConfig_Subnet" />
                 <Param Name="OutputConfig_CompiledOutputConfig_S3OutputUri" NewName="CompiledOutputConfig_S3OutputUri" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateInferenceRouter" OutputProperty="InferenceRouterArn" Verb="New" Noun="InferenceRouter" ShouldProcessTarget="InferenceRouterName" PipelineParameter="InferenceRouterName" NoPipelineParameter="false">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateJob" OutputProperty="JobArn" Verb="New" Noun="Job" ShouldProcessTarget="JobName" PipelineParameter="" NoPipelineParameter="true">
@@ -915,6 +931,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteClusterExtension" OutputProperty="ExtensionArn" Verb="Remove" Noun="ClusterExtension" ShouldProcessTarget="ClusterArn,ExtensionArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteClusterSchedulerConfig" Verb="Remove" Noun="ClusterSchedulerConfig" ShouldProcessTarget="ClusterSchedulerConfigId" PipelineParameter="ClusterSchedulerConfigId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -963,6 +983,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEndpointPolicy" Verb="Remove" Noun="EndpointPolicy" ShouldProcessTarget="EndpointName" PipelineParameter="EndpointName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteExperiment" OutputProperty="ExperimentArn" Verb="Remove" Noun="Experiment" ShouldProcessTarget="ExperimentName" PipelineParameter="ExperimentName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -972,6 +996,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteFlowDefinition" Verb="Remove" Noun="FlowDefinition" ShouldProcessTarget="FlowDefinitionName" PipelineParameter="FlowDefinitionName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteGlobalInferenceGateway" OutputProperty="*" Verb="Remove" Noun="GlobalInferenceGateway" ShouldProcessTarget="Identifier" PipelineParameter="Identifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1008,6 +1036,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteInferenceExperiment" OutputProperty="InferenceExperimentArn" Verb="Remove" Noun="InferenceExperiment" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteInferenceRouter" Verb="Remove" Noun="InferenceRouter" ShouldProcessTarget="InferenceRouterName" PipelineParameter="InferenceRouterName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1171,6 +1203,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeCapacityReservation" OutputProperty="CapacityReservation" Verb="Get" Noun="CapacityReservationDetail" PipelineParameter="SMCapacityReservationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeCluster" OutputProperty="*" Verb="Get" Noun="Cluster" PipelineParameter="ClusterName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1179,7 +1215,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeClusterExtension" OutputProperty="*" Verb="Get" Noun="ClusterExtensionDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeClusterNode" OutputProperty="NodeDetails" Verb="Get" Noun="ClusterNode" PipelineParameter="ClusterName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeClusterOperation" OutputProperty="*" Verb="Get" Noun="ClusterOperationDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1251,6 +1295,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeGlobalInferenceGateway" OutputProperty="*" Verb="Get" Noun="GlobalInferenceGatewayDetail" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeHub" OutputProperty="*" Verb="Get" Noun="Hub" PipelineParameter="HubName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1284,6 +1332,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeInferenceRecommendationsJob" OutputProperty="*" Verb="Get" Noun="InferenceRecommendationsJob" PipelineParameter="JobName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeInferenceRouter" OutputProperty="*" Verb="Get" Noun="InferenceRouterDetail" PipelineParameter="InferenceRouterName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1387,6 +1439,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeResourceAssociations" OutputProperty="*" Verb="Get" Noun="ResourceAssociationDetail" PipelineParameter="SMCapacityReservationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeSpace" OutputProperty="*" Verb="Get" Noun="Space" PipelineParameter="SpaceName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1459,7 +1515,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetCapacityReservationUsage" OutputProperty="*" Verb="Get" Noun="CapacityReservationUsage" PipelineParameter="SMCapacityReservationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetDeviceFleetReport" OutputProperty="*" Verb="Get" Noun="DeviceFleetReport" PipelineParameter="DeviceFleetName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEndpointPolicy" OutputProperty="*" Verb="Get" Noun="EndpointPolicy" PipelineParameter="EndpointName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1537,11 +1601,27 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListCapacityReservations" OutputProperty="CapacityReservationSummaries" Verb="Get" Noun="CapacityReservationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListClusterEvents" OutputProperty="Events" Verb="Get" Noun="ClusterEventList" PipelineParameter="ClusterName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListClusterExtensions" OutputProperty="Extensions" Verb="Get" Noun="ClusterExtensionList" PipelineParameter="ClusterArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListClusterExtensionVersions" OutputProperty="ExtensionVersions" Verb="Get" Noun="ClusterExtensionVersionList" PipelineParameter="ExtensionName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListClusterNodes" OutputProperty="ClusterNodeSummaries" Verb="Get" Noun="ClusterNodeList" PipelineParameter="ClusterName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListClusterOperations" OutputProperty="ClusterOperationSummaries" Verb="Get" Noun="ClusterOperationList" PipelineParameter="ClusterName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1613,6 +1693,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListGlobalInferenceGateways" OutputProperty="GlobalInferenceGatewaySummaries" Verb="Get" Noun="GlobalInferenceGatewayList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListHubContents" OutputProperty="HubContentSummaries" Verb="Get" Noun="HubContentList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1649,11 +1733,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListInferenceGateways" OutputProperty="InferenceGatewaySummaries" Verb="Get" Noun="InferenceGatewayList" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListInferenceRecommendationsJobs" OutputProperty="InferenceRecommendationsJobs" Verb="Get" Noun="InferenceRecommendationsJobList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListInferenceRecommendationsJobSteps" OutputProperty="Steps" Verb="Get" Noun="InferenceRecommendationsJobStepList" PipelineParameter="JobName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListInferenceRouters" OutputProperty="InferenceRouters" Verb="Get" Noun="InferenceRouterList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1853,6 +1945,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="MoveClusterNodes" OutputProperty="*" Verb="Move" Noun="ClusterNode" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutEndpointPolicy" OutputProperty="EndpointArn" Verb="Write" Noun="EndpointPolicy" ShouldProcessTarget="EndpointName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PutModelPackageGroupPolicy" OutputProperty="ModelPackageGroupArn" Verb="Write" Noun="ModelPackageGroupPolicy" ShouldProcessTarget="ModelPackageGroupName" PipelineParameter="ModelPackageGroupName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1862,6 +1962,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RegisterDevices" Verb="Register" Noun="Device" ShouldProcessTarget="DeviceFleetName" PipelineParameter="DeviceFleetName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RemoveInferenceGateway" OutputProperty="*" Verb="Remove" Noun="InferenceGateway" ShouldProcessTarget="Name,ClusterArn,Identifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2033,6 +2137,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateClusterExtension" OutputProperty="ExtensionArn" Verb="Update" Noun="ClusterExtension" ShouldProcessTarget="ClusterArn,ExtensionArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateClusterSchedulerConfig" OutputProperty="*" Verb="Update" Noun="ClusterSchedulerConfig" ShouldProcessTarget="ClusterSchedulerConfigId" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -2168,6 +2276,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateGlobalInferenceGateway" OutputProperty="*" Verb="Update" Noun="GlobalInferenceGateway" ShouldProcessTarget="Identifier" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateHub" OutputProperty="HubArn" Verb="Update" Noun="Hub" ShouldProcessTarget="HubName" PipelineParameter="HubName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -2219,6 +2331,10 @@
                 <Param Name="DataStorageConfig_ContentType_CsvContentTypes" NewName="ContentType_CsvContentType" />
                 <Param Name="DataStorageConfig_ContentType_JsonContentTypes" NewName="ContentType_JsonContentType" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateInferenceRouter" OutputProperty="InferenceRouterArn" Verb="Update" Noun="InferenceRouter" ShouldProcessTarget="InferenceRouterName" PipelineParameter="InferenceRouterName" NoPipelineParameter="false">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateMlflowApp" OutputProperty="Arn" Verb="Update" Noun="MlflowApp" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">

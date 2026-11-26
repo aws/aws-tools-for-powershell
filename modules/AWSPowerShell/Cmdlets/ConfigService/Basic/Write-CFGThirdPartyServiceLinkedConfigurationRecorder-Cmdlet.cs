@@ -104,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.CFG
         /// <para>
         /// <para>The list of regions from the third-party cloud service provider to include when recording
         /// resources. Used when <c>allRegions</c> is set to <c>false</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -118,8 +119,7 @@ namespace Amazon.PowerShell.Cmdlets.CFG
         #region Parameter ScopeConfiguration_ScopeType
         /// <summary>
         /// <para>
-        /// <para>The type of scope for the third-party cloud resources. Valid values include <c>tenant</c>
-        /// and <c>subscription</c>.</para>
+        /// <para>The type of scope for the third-party cloud resources. Valid values include:</para><ul><li><para><c>tenant</c> – Applies to all resources in an Azure tenant</para></li><li><para><c>subscription</c> – Applies to resources in the Azure subscriptions you specify</para></li><li><para><c>organization</c> – Applies to all resources in a Google Cloud organization</para></li><li><para><c>project</c> – Applies to resources in the Google Cloud projects you specify</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -137,10 +137,12 @@ namespace Amazon.PowerShell.Cmdlets.CFG
         /// <summary>
         /// <para>
         /// <para>The list of specific scope values for the third-party cloud resources. For example,
-        /// a list of Azure subscriptions or management groups.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// a list of Azure subscription IDs, or a list of Google Cloud project IDs. Don't specify
+        /// <c>scopeValues</c> when <c>scopeType</c> is <c>tenant</c> or <c>organization</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -172,9 +174,10 @@ namespace Amazon.PowerShell.Cmdlets.CFG
         /// <para>
         /// <para>The tags for a service-linked configuration recorder. Each tag consists of a key and
         /// an optional value, both of which you define.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

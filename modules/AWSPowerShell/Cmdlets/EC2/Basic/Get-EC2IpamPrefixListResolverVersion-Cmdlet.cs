@@ -57,7 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2IpamPrefixListResolverVersion")]
     [OutputType("Amazon.EC2.Model.IpamPrefixListResolverVersion")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetIpamPrefixListResolverVersions API operation.", Operation = new[] {"GetIpamPrefixListResolverVersions"}, SelectReturnType = typeof(Amazon.EC2.Model.GetIpamPrefixListResolverVersionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetIpamPrefixListResolverVersions API operation.", Operation = new[] {"GetIpamPrefixListResolverVersions"}, SelectReturnType = typeof(Amazon.EC2.Model.GetIpamPrefixListResolverVersionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IpamPrefixListResolverVersion or Amazon.EC2.Model.GetIpamPrefixListResolverVersionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.IpamPrefixListResolverVersion objects.",
         "The service call response (type Amazon.EC2.Model.GetIpamPrefixListResolverVersionsResponse) can be returned by specifying '-Select *'."
@@ -84,9 +84,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more filters to limit the results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -116,9 +117,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Specific version numbers to retrieve. If not specified, all versions are returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -323,7 +325,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetIpamPrefixListResolverVersionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetIpamPrefixListResolverVersionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetIpamPrefixListResolverVersions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetIpamPrefixListResolverVersions");
             try
             {
                 return client.GetIpamPrefixListResolverVersionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

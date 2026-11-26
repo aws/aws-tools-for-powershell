@@ -42,7 +42,7 @@ namespace AWSPowerShellGenerator.Utils
         private const string AWSPowerShellNetCoreGuid = "cb0b9b96-f3f2-4eff-b7f4-cbe0a9203683";
         private const string AWSPowerShellGuid = "21f083f2-4c41-4b5d-88ec-7d24c9e88769";
         private readonly string[] AwsToolsCommonSdkAssemblies = { "AWSSDK.Core", "AWSSDK.SecurityToken" };
-        private readonly string[] AdditionalAssemblies = { "aws-crt", "aws-crt-auth", "aws-crt-http", "aws-crt-checksums", "AWSSDK.Extensions.CrtIntegration", "AWSSDK.Extensions.CborProtocol", "System.Formats.Cbor" };
+        private readonly string[] AdditionalAssemblies = { "aws-crt", "aws-crt-auth", "aws-crt-http", "aws-crt-checksums", "AWSSDK.Extensions.CrtIntegration", "AWSSDK.Extensions.CborProtocol", "AWSSDK.Extensions.Numerics", "System.Formats.Cbor", "System.IO.Hashing" };
         // Additional service assemblies that are added to Project files and Manifest files.
         private readonly Dictionary<string, List<string>> _additionalServiceAssemblies = new()
         {
@@ -179,10 +179,8 @@ namespace AWSPowerShellGenerator.Utils
             var distinctAssemblyFilenames = foundNetFrameworkSdkFilenames.Union(foundNetstandard20SdkFilenames)
                 .Where(name => !name.StartsWith("Extensions.", StringComparison.OrdinalIgnoreCase)
                     && !name.Equals("Core", StringComparison.OrdinalIgnoreCase)
-                    && !name.Equals("IoTEvents", StringComparison.OrdinalIgnoreCase)
-                    && !name.Equals("IoTEventsData", StringComparison.OrdinalIgnoreCase)
-                    && !name.Equals("Panorama", StringComparison.OrdinalIgnoreCase)
-                    && !name.Equals("SimSpaceWeaver", StringComparison.OrdinalIgnoreCase));
+                    && !name.Equals("ImportExport", StringComparison.OrdinalIgnoreCase)
+                    && !name.Equals("MobileAnalytics", StringComparison.OrdinalIgnoreCase));
 
             return distinctAssemblyFilenames;
         }
@@ -290,7 +288,8 @@ namespace AWSPowerShellGenerator.Utils
                 compatiblePowerShellMinorVersion: 1,
                 assemblies: AwsToolsCommonSdkAssemblies.Concat(AdditionalAssemblies),
                 formatsToProcessFiles: new string[] { "AWS.Tools.Common.Format.ps1xml" },
-                nestedModulesFiles: new string[] { "AWS.Tools.Common.Completers.psm1",
+                nestedModulesFiles: new string[] { "ImportGuard.ps1",
+                                                   "AWS.Tools.Common.Completers.psm1",
                                                    "AWS.Tools.Common.Aliases.psm1" },
                 fileList: new string[] { "AWS.Tools.Common.dll-Help.xml" },
                 scriptsToProcess: new string[] { "ImportGuard.ps1" },
@@ -328,7 +327,8 @@ namespace AWSPowerShellGenerator.Utils
                 assemblies: Assemblies.Keys.ToArray().Concat(AdditionalAssemblies).Concat(AllAdditionalServiceAssemblies),
                 typesToProcessFiles: new string[] { "AWSPowerShell.TypeExtensions.ps1xml" },
                 formatsToProcessFiles: new string[] { $"AWSPowerShell{(netStandard ? ".NetCore" : "")}.Format.ps1xml" },
-                nestedModulesFiles: new string[] { "AWSPowerShellCompleters.psm1",
+                nestedModulesFiles: new string[] { "ImportGuard.ps1",
+                                                   "AWSPowerShellCompleters.psm1",
                                                    "AWSPowerShellLegacyAliases.psm1" },
                 scriptsToProcess: new string[] { "ImportGuard.ps1" },
                 fileList: new string[] { $"AWSPowerShell{(netStandard ? ".NetCore" : "")}.dll-Help.xml",

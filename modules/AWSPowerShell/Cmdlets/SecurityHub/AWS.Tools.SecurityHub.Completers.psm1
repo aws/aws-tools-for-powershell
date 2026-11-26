@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service AWS Security Hub
+# Argument completions for service AWS SecurityHub
 
 
 $SHUB_Completers = {
@@ -88,6 +88,8 @@ $SHUB_Completers = {
             ($_ -eq "Get-SHUBFindingsV2/Filters_CompositeOperator") -Or
             ($_ -eq "Get-SHUBResourcesTrendsV2/Filters_CompositeOperator") -Or
             ($_ -eq "Get-SHUBResourcesV2/Filters_CompositeOperator") -Or
+            ($_ -eq "Get-SHUBSoftwareResourcesV2/Filters_CompositeOperator") -Or
+            ($_ -eq "Get-SHUBSoftwareV2/Filters_CompositeOperator") -Or
             ($_ -eq "New-SHUBAutomationRuleV2/OcsfFindingCriteria_CompositeOperator") -Or
             ($_ -eq "Update-SHUBAutomationRuleV2/OcsfFindingCriteria_CompositeOperator") -Or
             ($_ -eq "Start-SHUBExportJobV2/OutputConfiguration_Findings_Filters_CompositeOperator")
@@ -114,14 +116,14 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.ConfigurationPolicyAssociationStatus
         "Get-SHUBConfigurationPolicyAssociationList/Filters_AssociationStatus"
         {
-            $v = "FAILED","PENDING","SUCCESS"
+            $v = "DISABLED","FAILED","PENDING","SUCCESS"
             break
         }
 
         # Amazon.SecurityHub.ConnectorProviderName
         "Get-SHUBConnectorsV2List/ProviderName"
         {
-            $v = "AZURE","JIRA_CLOUD","SERVICENOW"
+            $v = "AZURE","GCP","JIRA_CLOUD","SERVICENOW"
             break
         }
 
@@ -152,7 +154,7 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.CspmConnectorProviderName
         "Get-SHUBConnectorList/ProviderName"
         {
-            $v = "AZURE"
+            $v = "AZURE","GCP"
             break
         }
 
@@ -208,6 +210,18 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.GcpScopeType
+        {
+            ($_ -eq "New-SHUBConnector/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "New-SHUBConnectorV2/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "Update-SHUBConnector/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "Update-SHUBConnectorV2/Provider_GCP_ScopeConfiguration_ScopeType")
+        }
+        {
+            $v = "ORGANIZATION","PROJECT"
+            break
+        }
+
         # Amazon.SecurityHub.GuidanceFormat
         "Get-SHUBRemediationsV2/GuidanceFormat"
         {
@@ -225,7 +239,7 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.OrganizationConfigurationStatus
         "Update-SHUBOrganizationConfiguration/OrganizationConfiguration_Status"
         {
-            $v = "ENABLED","FAILED","PENDING"
+            $v = "DISABLED","ENABLED","FAILED","PENDING"
             break
         }
 
@@ -286,7 +300,8 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.SortOrder
         {
             ($_ -eq "Get-SHUBFindingStatisticsV2/SortOrder") -Or
-            ($_ -eq "Get-SHUBResourcesStatisticsV2/SortOrder")
+            ($_ -eq "Get-SHUBResourcesStatisticsV2/SortOrder") -Or
+            ($_ -eq "Get-SHUBSoftwareStatisticsV2/SortOrder")
         }
         {
             $v = "asc","desc"
@@ -334,7 +349,7 @@ $SHUB_map = @{
     "FeatureName"=@("Disable-SHUBSecurityHubFeatureV2","Enable-SHUBSecurityHubFeatureV2")
     "Filters_AssociationStatus"=@("Get-SHUBConfigurationPolicyAssociationList")
     "Filters_AssociationType"=@("Get-SHUBConfigurationPolicyAssociationList")
-    "Filters_CompositeOperator"=@("Get-SHUBFindingsTrendsV2","Get-SHUBFindingsV2","Get-SHUBResourcesTrendsV2","Get-SHUBResourcesV2")
+    "Filters_CompositeOperator"=@("Get-SHUBFindingsTrendsV2","Get-SHUBFindingsV2","Get-SHUBResourcesTrendsV2","Get-SHUBResourcesV2","Get-SHUBSoftwareResourcesV2","Get-SHUBSoftwareV2")
     "GuidanceFormat"=@("Get-SHUBRemediationsV2")
     "Mode"=@("New-SHUBTicketV2")
     "OcsfFindingCriteria_CompositeOperator"=@("New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
@@ -343,11 +358,12 @@ $SHUB_map = @{
     "OutputConfiguration_Findings_Filters_CompositeOperator"=@("Start-SHUBExportJobV2")
     "OutputConfiguration_Findings_Format"=@("Start-SHUBExportJobV2")
     "Provider_Azure_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
+    "Provider_GCP_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
     "ProviderName"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
     "RecordState"=@("Update-SHUBFinding")
     "RuleStatus"=@("New-SHUBAutomationRule","New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
     "Severity_Label"=@("Update-SHUBFindingsBatch")
-    "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2")
+    "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2","Get-SHUBSoftwareStatisticsV2")
     "Status"=@("Get-SHUBExportJobsV2List")
     "VerificationState"=@("Update-SHUBFindingsBatch")
     "Workflow_Status"=@("Update-SHUBFindingsBatch")
@@ -488,6 +504,9 @@ $SHUB_SelectMap = @{
                "Get-SHUBResourcesTrendsV2",
                "Get-SHUBResourcesV2",
                "Get-SHUBSecurityControlDefinition",
+               "Get-SHUBSoftwareResourcesV2",
+               "Get-SHUBSoftwareStatisticsV2",
+               "Get-SHUBSoftwareV2",
                "Send-SHUBMemberInvitation",
                "Get-SHUBAggregatorsV2List",
                "Get-SHUBAutomationRuleList",

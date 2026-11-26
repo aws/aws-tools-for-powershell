@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2NetworkInsightsAccessScopeAnalysis")]
     [OutputType("Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeNetworkInsightsAccessScopeAnalyses API operation.", Operation = new[] {"DescribeNetworkInsightsAccessScopeAnalyses"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeNetworkInsightsAccessScopeAnalyses API operation.", Operation = new[] {"DescribeNetworkInsightsAccessScopeAnalyses"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis or Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis objects.",
         "The service call response (type Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesResponse) can be returned by specifying '-Select *'."
@@ -83,9 +83,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>There are no supported filters.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -98,9 +99,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the Network Access Scope analyses.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -304,7 +306,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeNetworkInsightsAccessScopeAnalysesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeNetworkInsightsAccessScopeAnalyses");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeNetworkInsightsAccessScopeAnalyses");
             try
             {
                 return client.DescribeNetworkInsightsAccessScopeAnalysesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

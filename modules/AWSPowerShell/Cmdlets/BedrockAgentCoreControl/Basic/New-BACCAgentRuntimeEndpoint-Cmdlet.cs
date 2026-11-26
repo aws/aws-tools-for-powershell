@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("New", "BACCAgentRuntimeEndpoint", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer CreateAgentRuntimeEndpoint API operation.", Operation = new[] {"CreateAgentRuntimeEndpoint"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control CreateAgentRuntimeEndpoint API operation.", Operation = new[] {"CreateAgentRuntimeEndpoint"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse object containing multiple properties."
     )]
@@ -104,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable
         /// you to categorize your resources in different ways, for example, by purpose, owner,
         /// or environment.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -271,7 +272,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "CreateAgentRuntimeEndpoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "CreateAgentRuntimeEndpoint");
             try
             {
                 return client.CreateAgentRuntimeEndpointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

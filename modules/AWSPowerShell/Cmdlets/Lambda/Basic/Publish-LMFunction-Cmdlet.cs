@@ -101,6 +101,18 @@ namespace Amazon.PowerShell.Cmdlets.LM
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter AcceleratorConfig_AcceleratorMemorySize
+        /// <summary>
+        /// <para>
+        /// <para>The minimum amount of memory (in GB) of each accelerator device exposed to the execution
+        /// environment. Lambda might allocate more, depending on the accelerator instance types
+        /// available.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? AcceleratorConfig_AcceleratorMemorySize { get; set; }
+        #endregion
+        
         #region Parameter LoggingConfig_ApplicationLogLevel
         /// <summary>
         /// <para>
@@ -131,9 +143,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>The instruction set architecture that the function supports. Enter a string array
         /// with one of the valid values (arm64 or x86_64). The default value is <c>x86_64</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -169,9 +182,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>Specifies parameters that you want to pass in with ENTRYPOINT.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -194,9 +208,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>Specifies the entry point to their application, which is typically the location of
         /// the runtime executable.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -230,9 +245,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>Connection settings for an Amazon EFS file system or an Amazon S3 Files file system.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -401,9 +417,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>A list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">function
         /// layers</a> to add to the function's execution environment. Specify each layer by its
         /// ARN, including the version.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -547,6 +564,28 @@ namespace Amazon.PowerShell.Cmdlets.LM
         public Amazon.Lambda.Runtime Runtime { get; set; }
         #endregion
         
+        #region Parameter RuntimeConfig_RuntimeAlias
+        /// <summary>
+        /// <para>
+        /// <para>The name of the customer-managed runtime alias that your function uses. A runtime
+        /// alias is a name that points to a runtime version.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RuntimeConfig_RuntimeAlias { get; set; }
+        #endregion
+        
+        #region Parameter RuntimeConfig_RuntimeArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the customer-managed runtime that your function
+        /// uses.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RuntimeConfig_RuntimeArn { get; set; }
+        #endregion
+        
         #region Parameter Code_S3Bucket
         /// <summary>
         /// <para>
@@ -597,9 +636,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>A list of VPC security group IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -635,9 +675,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>A list of VPC subnet IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -664,9 +705,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>A list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
         /// to apply to the function.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -701,10 +743,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>The amount of time (in seconds) that Lambda allows a function to run before stopping
-        /// it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions
-        /// using Lambda Managed Instances, asynchronous invocations and event source mapping
-        /// invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value
-        /// of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda
+        /// it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For
+        /// functions using Lambda Managed Instances, asynchronous invocations and event source
+        /// mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed
+        /// value of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda
         /// execution environment</a>.</para>
         /// </para>
         /// </summary>
@@ -717,9 +759,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>Environment variable key-value pairs. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html">Using
         /// Lambda environment variables</a>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -798,6 +841,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
                 context.Select = CreateSelectDelegate<Amazon.Lambda.Model.CreateFunctionResponse, PublishLMFunctionCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.AcceleratorConfig_AcceleratorMemorySize = this.AcceleratorConfig_AcceleratorMemorySize;
             if (this.Architecture != null)
             {
                 context.Architecture = new List<System.String>(this.Architecture);
@@ -884,6 +928,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
             }
             #endif
             context.Runtime = this.Runtime;
+            context.RuntimeConfig_RuntimeAlias = this.RuntimeConfig_RuntimeAlias;
+            context.RuntimeConfig_RuntimeArn = this.RuntimeConfig_RuntimeArn;
             context.SnapStart_ApplyOn = this.SnapStart_ApplyOn;
             if (this.Tag != null)
             {
@@ -935,6 +981,25 @@ namespace Amazon.PowerShell.Cmdlets.LM
                 // create request
                 var request = new Amazon.Lambda.Model.CreateFunctionRequest();
                 
+                
+                 // populate AcceleratorConfig
+                var requestAcceleratorConfigIsNull = true;
+                request.AcceleratorConfig = new Amazon.Lambda.Model.AcceleratorConfig();
+                System.Int32? requestAcceleratorConfig_acceleratorConfig_AcceleratorMemorySize = null;
+                if (cmdletContext.AcceleratorConfig_AcceleratorMemorySize != null)
+                {
+                    requestAcceleratorConfig_acceleratorConfig_AcceleratorMemorySize = cmdletContext.AcceleratorConfig_AcceleratorMemorySize.Value;
+                }
+                if (requestAcceleratorConfig_acceleratorConfig_AcceleratorMemorySize != null)
+                {
+                    request.AcceleratorConfig.AcceleratorMemorySize = requestAcceleratorConfig_acceleratorConfig_AcceleratorMemorySize.Value;
+                    requestAcceleratorConfigIsNull = false;
+                }
+                 // determine if request.AcceleratorConfig should be set to null
+                if (requestAcceleratorConfigIsNull)
+                {
+                    request.AcceleratorConfig = null;
+                }
                 if (cmdletContext.Architecture != null)
                 {
                     request.Architectures = cmdletContext.Architecture;
@@ -1340,6 +1405,35 @@ namespace Amazon.PowerShell.Cmdlets.LM
                     request.Runtime = cmdletContext.Runtime;
                 }
                 
+                 // populate RuntimeConfig
+                var requestRuntimeConfigIsNull = true;
+                request.RuntimeConfig = new Amazon.Lambda.Model.FunctionRuntimeConfig();
+                System.String requestRuntimeConfig_runtimeConfig_RuntimeAlias = null;
+                if (cmdletContext.RuntimeConfig_RuntimeAlias != null)
+                {
+                    requestRuntimeConfig_runtimeConfig_RuntimeAlias = cmdletContext.RuntimeConfig_RuntimeAlias;
+                }
+                if (requestRuntimeConfig_runtimeConfig_RuntimeAlias != null)
+                {
+                    request.RuntimeConfig.RuntimeAlias = requestRuntimeConfig_runtimeConfig_RuntimeAlias;
+                    requestRuntimeConfigIsNull = false;
+                }
+                System.String requestRuntimeConfig_runtimeConfig_RuntimeArn = null;
+                if (cmdletContext.RuntimeConfig_RuntimeArn != null)
+                {
+                    requestRuntimeConfig_runtimeConfig_RuntimeArn = cmdletContext.RuntimeConfig_RuntimeArn;
+                }
+                if (requestRuntimeConfig_runtimeConfig_RuntimeArn != null)
+                {
+                    request.RuntimeConfig.RuntimeArn = requestRuntimeConfig_runtimeConfig_RuntimeArn;
+                    requestRuntimeConfigIsNull = false;
+                }
+                 // determine if request.RuntimeConfig should be set to null
+                if (requestRuntimeConfigIsNull)
+                {
+                    request.RuntimeConfig = null;
+                }
+                
                  // populate SnapStart
                 var requestSnapStartIsNull = true;
                 request.SnapStart = new Amazon.Lambda.Model.SnapStart();
@@ -1526,6 +1620,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.Int32? AcceleratorConfig_AcceleratorMemorySize { get; set; }
             public List<System.String> Architecture { get; set; }
             public System.String LambdaManagedInstancesCapacityProviderConfig_CapacityProviderArn { get; set; }
             public System.Double? LambdaManagedInstancesCapacityProviderConfig_ExecutionEnvironmentMemoryGiBPerVCpu { get; set; }
@@ -1566,6 +1661,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
             public Amazon.Lambda.FunctionVersionLatestPublished PublishTo { get; set; }
             public System.String Role { get; set; }
             public Amazon.Lambda.Runtime Runtime { get; set; }
+            public System.String RuntimeConfig_RuntimeAlias { get; set; }
+            public System.String RuntimeConfig_RuntimeArn { get; set; }
             public Amazon.Lambda.SnapStartApplyOn SnapStart_ApplyOn { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public Amazon.Lambda.TenantIsolationMode TenancyConfig_TenantIsolationMode { get; set; }

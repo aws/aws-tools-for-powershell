@@ -147,7 +147,7 @@ $DZ_Completers = {
         # Amazon.DataZone.ConnectionType
         "Get-DZConnectionList/Type"
         {
-            $v = "AMAZON_Q","ATHENA","BIGQUERY","DATABRICKS","DOCUMENTDB","DYNAMODB","GIT","HYPERPOD","IAM","MLFLOW","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","S3","SAPHANA","SNOWFLAKE","SPARK","SQLSERVER","TERADATA","VERTICA","VPC","WORKFLOWS_MWAA"
+            $v = "AMAZON_Q","ATHENA","BIGQUERY","DATABRICKS","DATABRICKSICEBERGRESTCATALOG","DOCUMENTDB","DYNAMODB","GIT","HYPERPOD","IAM","ICEBERGRESTCATALOG","MLFLOW","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","S3","SAPHANA","SNOWFLAKE","SNOWFLAKEICEBERGRESTCATALOG","SPARK","SQLSERVER","TERADATA","VERTICA","VPC","WORKDAYICEBERGRESTCATALOG","WORKDAYLDQ","WORKFLOWS_MWAA"
             break
         }
 
@@ -293,7 +293,7 @@ $DZ_Completers = {
         # Amazon.DataZone.GlueConnectionType
         "New-DZConnection/GlueConnectionInput_ConnectionType"
         {
-            $v = "BIGQUERY","DOCUMENTDB","DYNAMODB","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","SAPHANA","SNOWFLAKE","SQLSERVER","TERADATA","VERTICA"
+            $v = "BIGQUERY","DATABRICKSICEBERGRESTCATALOG","DOCUMENTDB","DYNAMODB","ICEBERGRESTCATALOG","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","SAPHANA","SNOWFLAKE","SNOWFLAKEICEBERGRESTCATALOG","SQLSERVER","TERADATA","VERTICA","WORKDAYICEBERGRESTCATALOG","WORKDAYLDQ"
             break
         }
 
@@ -424,7 +424,9 @@ $DZ_Completers = {
         # Amazon.DataZone.OAuth2GrantType
         {
             ($_ -eq "New-DZConnection/OAuth2Properties_OAuth2GrantType") -Or
-            ($_ -eq "New-DZConnection/Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType")
+            ($_ -eq "Update-DZConnection/Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType") -Or
+            ($_ -eq "New-DZConnection/Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType") -Or
+            ($_ -eq "Update-DZConnection/Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType")
         }
         {
             $v = "AUTHORIZATION_CODE","CLIENT_CREDENTIALS","JWT_BEARER"
@@ -451,7 +453,14 @@ $DZ_Completers = {
             ($_ -eq "Remove-DZPolicyGrant/Project_ProjectDesignation")
         }
         {
-            $v = "CONTRIBUTOR","OWNER","PROJECT_CATALOG_STEWARD"
+            $v = "CONTRIBUTOR","OWNER","PROJECT_CATALOG_STEWARD","USER_CREATED_DESIGNATION"
+            break
+        }
+
+        # Amazon.DataZone.ProjectProfileAction
+        "Update-DZProject/ProjectProfileAction"
+        {
+            $v = "DISASSOCIATE"
             break
         }
 
@@ -667,7 +676,7 @@ $DZ_Completers = {
         # Amazon.DataZone.UserDesignation
         "New-DZProjectMembership/Designation"
         {
-            $v = "PROJECT_CATALOG_CONSUMER","PROJECT_CATALOG_STEWARD","PROJECT_CATALOG_VIEWER","PROJECT_CONTRIBUTOR","PROJECT_OWNER"
+            $v = "PROJECT_CATALOG_CONSUMER","PROJECT_CATALOG_STEWARD","PROJECT_CATALOG_VIEWER","PROJECT_CONTRIBUTOR","PROJECT_OWNER","USER_CREATED_DESIGNATION"
             break
         }
 
@@ -732,8 +741,11 @@ $DZ_map = @{
     "PolicyType"=@("Add-DZPolicyGrant","Get-DZPolicyGrantList","Remove-DZPolicyGrant")
     "ProcessingStatus"=@("Get-DZLineageEventList")
     "Project_ProjectDesignation"=@("Add-DZPolicyGrant","Remove-DZPolicyGrant")
+    "ProjectProfileAction"=@("Update-DZProject")
+    "Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("Update-DZConnection")
     "Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_AuthenticationType"=@("New-DZConnection")
     "Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("New-DZConnection")
+    "Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("Update-DZConnection")
     "Props_SnowflakeProperties_LineageSync_Timezone"=@("New-DZConnection","Update-DZConnection")
     "RejectRule_Rule"=@("Deny-DZPrediction")
     "ResolutionStrategy"=@("New-DZAccountPool","Update-DZAccountPool")
@@ -825,6 +837,7 @@ $DZ_SelectMap = @{
                "New-DZDataProduct",
                "New-DZDataProductRevision",
                "New-DZDataSource",
+               "New-DZDesignation",
                "New-DZDomain",
                "New-DZDomainUnit",
                "New-DZEnvironment",
@@ -853,6 +866,7 @@ $DZ_SelectMap = @{
                "Remove-DZDataExportConfiguration",
                "Remove-DZDataProduct",
                "Remove-DZDataSource",
+               "Remove-DZDesignation",
                "Remove-DZDomain",
                "Remove-DZDomainUnit",
                "Remove-DZEnvironment",
@@ -885,6 +899,7 @@ $DZ_SelectMap = @{
                "Get-DZDataProduct",
                "Get-DZDataSource",
                "Get-DZDataSourceRun",
+               "Get-DZDesignation",
                "Get-DZDomain",
                "Get-DZDomainUnit",
                "Get-DZEnvironment",
@@ -924,6 +939,7 @@ $DZ_SelectMap = @{
                "Get-DZDataSourceRunActivityList",
                "Get-DZDataSourceRunList",
                "Get-DZDataSourceList",
+               "Get-DZDesignationList",
                "Get-DZDomainList",
                "Get-DZDomainUnitsForParentList",
                "Get-DZEntityOwnerList",
@@ -976,8 +992,10 @@ $DZ_SelectMap = @{
                "Remove-DZResourceTag",
                "Update-DZAccountPool",
                "Update-DZAssetFilter",
+               "Update-DZAssetOwner",
                "Update-DZConnection",
                "Update-DZDataSource",
+               "Update-DZDesignation",
                "Update-DZDomain",
                "Update-DZDomainUnit",
                "Update-DZEnvironment",

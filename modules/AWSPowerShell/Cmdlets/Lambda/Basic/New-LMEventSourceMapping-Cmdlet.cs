@@ -88,9 +88,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>An array of access configuration objects that tell Lambda how to authenticate with
         /// your schema registry.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -103,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>An array of access configuration objects that tell Lambda how to authenticate with
         /// your schema registry.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -178,6 +180,24 @@ namespace Amazon.PowerShell.Cmdlets.LM
         public System.String SelfManagedKafkaEventSourceConfig_ConsumerGroupId { get; set; }
         #endregion
         
+        #region Parameter SelfManagedKafkaEventSourceConfig_ConsumptionMode
+        /// <summary>
+        /// <para>
+        /// <para>The mode that Lambda uses to consume records from your self-managed Apache Kafka topic.
+        /// Valid values are the following:</para><ul><li><para><c>Stream</c> (default) – Lambda consumes records using a Kafka consumer group and
+        /// preserves the order of records within each partition.</para></li><li><para><c>Queue</c> – Lambda consumes records using a Kafka share group. Multiple consumers
+        /// can process records from the same partition concurrently, so Lambda doesn't preserve
+        /// per-partition order. To use Queue mode, your cluster must run Apache Kafka version
+        /// 4.2 or later with share groups enabled.</para></li></ul><para>If you omit this parameter, Lambda uses <c>Stream</c>.</para><para>You cannot change <c>ConsumptionMode</c> after you create the event source mapping.
+        /// To use a different consumption mode, create a new event source mapping.</para><para>When <c>ConsumptionMode</c> is <c>Queue</c>, the <c>StartingPosition</c>, <c>StartingPositionTimestamp</c>,
+        /// and <c>MaximumBatchingWindowInSeconds</c> parameters are not supported.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Lambda.KafkaEventSourceMappingConsumptionMode")]
+        public Amazon.Lambda.KafkaEventSourceMappingConsumptionMode SelfManagedKafkaEventSourceConfig_ConsumptionMode { get; set; }
+        #endregion
+        
         #region Parameter DocumentDBEventSourceConfig_DatabaseName
         /// <summary>
         /// <para>
@@ -244,9 +264,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>The list of bootstrap servers for your Kafka brokers in the following format: <c>"KAFKA_BOOTSTRAP_SERVERS":
         /// ["abc.xyz.com:xxxx","abc2.xyz.com:xxxx"]</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -300,9 +321,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para> A list of filters. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -348,9 +370,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>(Kinesis, DynamoDB Streams, Amazon MSK, self-managed Apache Kafka, and Amazon SQS)
         /// A list of current response type enums applied to the event source mapping.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -384,7 +407,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// back to the 500 ms default batching window after you have changed it. To restore the
         /// default batching window, you must create a new event source mapping.</para><para>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set
         /// <c>BatchSize</c> to a value greater than 10, you must set <c>MaximumBatchingWindowInSeconds</c>
-        /// to at least 1.</para>
+        /// to at least 1.</para><para>Not supported for Kafka event source mappings when <c>ConsumptionMode</c> is <c>Queue</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -433,7 +456,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>(Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records
         /// after the specified number of retries. The default value is infinite (-1). When set
-        /// to infinite (-1), failed records are retried until the record expires.</para>
+        /// to infinite (-1), failed records are retried until the record expires.</para><para>For Kafka event source mappings with <c>ConsumptionMode</c> set to <c>Queue</c>, the
+        /// value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda
+        /// releases failed records back to the broker, which redelivers them up to the share
+        /// group's <c>group.share.delivery.count.limit</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -450,9 +476,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// to the number of errors in your event source mapping processing.</para></li><li><para><c>KafkaMetrics</c> (Amazon MSK and self-managed Apache Kafka) to receive metrics
         /// related to the Kafka consumers from your event source mapping.</para></li></ul><para> For more information about these metrics, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html#event-source-mapping-metrics">
         /// Event source mapping metrics</a>. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -503,9 +530,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para> (MQ) The name of the Amazon MQ broker destination queue to consume. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -542,9 +570,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>An array of schema validation configuration objects, which tell Lambda the message
         /// attributes you want to validate and filter using your schema registry.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -557,9 +586,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>An array of schema validation configuration objects, which tell Lambda the message
         /// attributes you want to validate and filter using your schema registry.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -573,9 +603,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>An array of authentication protocols or VPC components required to secure your event
         /// source.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -589,7 +620,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>The position in a stream from which to start reading. Required for Amazon Kinesis
         /// and Amazon DynamoDB Stream event sources. <c>AT_TIMESTAMP</c> is supported only for
-        /// Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.</para>
+        /// Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.</para><para>Not supported for Kafka event source mappings when <c>ConsumptionMode</c> is <c>Queue</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -601,7 +632,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>With <c>StartingPosition</c> set to <c>AT_TIMESTAMP</c>, the time from which to start
-        /// reading. <c>StartingPositionTimestamp</c> cannot be in the future.</para>
+        /// reading. <c>StartingPositionTimestamp</c> cannot be in the future.</para><para>Not supported for Kafka event source mappings when <c>ConsumptionMode</c> is <c>Queue</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -627,9 +658,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>A list of tags to apply to the event source mapping.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -642,9 +674,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>The name of the Kafka topic.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -786,6 +819,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
                 }
             }
             context.SelfManagedKafkaEventSourceConfig_ConsumerGroupId = this.SelfManagedKafkaEventSourceConfig_ConsumerGroupId;
+            context.SelfManagedKafkaEventSourceConfig_ConsumptionMode = this.SelfManagedKafkaEventSourceConfig_ConsumptionMode;
             if (this.SchemaRegistryConfig_AccessConfig != null)
             {
                 context.SchemaRegistryConfig_AccessConfig = new List<Amazon.Lambda.Model.KafkaSchemaRegistryAccessConfig>(this.SchemaRegistryConfig_AccessConfig);
@@ -1199,6 +1233,16 @@ namespace Amazon.PowerShell.Cmdlets.LM
                 request.SelfManagedKafkaEventSourceConfig.ConsumerGroupId = requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_ConsumerGroupId;
                 requestSelfManagedKafkaEventSourceConfigIsNull = false;
             }
+            Amazon.Lambda.KafkaEventSourceMappingConsumptionMode requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_ConsumptionMode = null;
+            if (cmdletContext.SelfManagedKafkaEventSourceConfig_ConsumptionMode != null)
+            {
+                requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_ConsumptionMode = cmdletContext.SelfManagedKafkaEventSourceConfig_ConsumptionMode;
+            }
+            if (requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_ConsumptionMode != null)
+            {
+                request.SelfManagedKafkaEventSourceConfig.ConsumptionMode = requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_ConsumptionMode;
+                requestSelfManagedKafkaEventSourceConfigIsNull = false;
+            }
             Amazon.Lambda.Model.KafkaSchemaRegistryConfig requestSelfManagedKafkaEventSourceConfig_selfManagedKafkaEventSourceConfig_SchemaRegistryConfig = null;
             
              // populate SchemaRegistryConfig
@@ -1369,6 +1413,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
             public System.Int32? ScalingConfig_MaximumConcurrency { get; set; }
             public Dictionary<System.String, List<System.String>> SelfManagedEventSource_Endpoint { get; set; }
             public System.String SelfManagedKafkaEventSourceConfig_ConsumerGroupId { get; set; }
+            public Amazon.Lambda.KafkaEventSourceMappingConsumptionMode SelfManagedKafkaEventSourceConfig_ConsumptionMode { get; set; }
             public List<Amazon.Lambda.Model.KafkaSchemaRegistryAccessConfig> SchemaRegistryConfig_AccessConfig { get; set; }
             public Amazon.Lambda.SchemaRegistryEventRecordFormat SchemaRegistryConfig_EventRecordFormat { get; set; }
             public System.String SchemaRegistryConfig_SchemaRegistryURI { get; set; }

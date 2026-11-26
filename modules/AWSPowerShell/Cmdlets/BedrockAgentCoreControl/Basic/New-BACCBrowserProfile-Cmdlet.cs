@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("New", "BACCBrowserProfile", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer CreateBrowserProfile API operation.", Operation = new[] {"CreateBrowserProfile"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control CreateBrowserProfile API operation.", Operation = new[] {"CreateBrowserProfile"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse object containing multiple properties."
     )]
@@ -80,9 +80,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>A map of tag keys and values to assign to the browser profile. Tags enable you to
         /// categorize your resources in different ways, for example, by purpose, owner, or environment.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -233,7 +234,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.CreateBrowserProfileRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "CreateBrowserProfile");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "CreateBrowserProfile");
             try
             {
                 return client.CreateBrowserProfileAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

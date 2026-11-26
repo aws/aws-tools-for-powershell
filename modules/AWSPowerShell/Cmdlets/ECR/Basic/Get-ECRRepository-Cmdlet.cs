@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRRepository")]
     [OutputType("Amazon.ECR.Model.Repository")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry DescribeRepositories API operation.", Operation = new[] {"DescribeRepositories"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeRepositoriesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry DescribeRepositories API operation.", Operation = new[] {"DescribeRepositories"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeRepositoriesResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.Repository or Amazon.ECR.Model.DescribeRepositoriesResponse",
         "This cmdlet returns a collection of Amazon.ECR.Model.Repository objects.",
         "The service call response (type Amazon.ECR.Model.DescribeRepositoriesResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>
         /// <para>A list of repositories to describe. If this parameter is omitted, then all repositories
         /// in a registry are described.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -358,7 +359,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.DescribeRepositoriesResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.DescribeRepositoriesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "DescribeRepositories");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "DescribeRepositories");
             try
             {
                 return client.DescribeRepositoriesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

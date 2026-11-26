@@ -34,8 +34,9 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
     /// environment in which Image Builder builds and tests your image.
     /// 
     ///  <note><para>
-    /// This operation doesn't support selective updates. The request replaces the configuration,
-    /// so include every setting that you want to keep. Omitted optional properties are cleared.
+    /// This operation doesn't support selective updates. The request replaces the entire
+    /// infrastructure configuration, so include every setting that you want to keep. Any
+    /// optional property that you omit is removed or reset to its default.
     /// </para></note>
     /// </summary>
     [Cmdlet("Update", "EC2IBInfrastructureConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -180,9 +181,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         /// based on availability. If you don't specify instance types, Image Builder selects
         /// compatible instance types automatically. If you specify a Dedicated Host, Image Builder
         /// uses only instance types that the host supports.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -221,9 +223,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         /// during the build process. Tags are formatted as key value pairs. Tag keys can't begin
         /// with <c>aws:</c> or match one of the following reserved keys: <c>CreatedBy</c>, <c>Ec2ImageBuilderArn</c>,
         /// <c>Name</c>, or <c>Tags</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -263,9 +266,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         /// <para>
         /// <para>The security group IDs to associate with the instance used to customize your Amazon
         /// EC2 AMI.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

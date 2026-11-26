@@ -55,10 +55,13 @@ This product provides support for all AWS services in a single module. As an alt
 
 # Assemblies that must be loaded prior to importing this module.
     RequiredAssemblies = @(
+        'AWSSDK.AbuseSignal.dll',
         'AWSSDK.AccessAnalyzer.dll',
         'AWSSDK.Account.dll',
         'AWSSDK.AccountAccess.dll',
+        'AWSSDK.AccountAccessRuntime.dll',
         'AWSSDK.ACMPCA.dll',
+        'AWSSDK.AgentDiscovery.dll',
         'AWSSDK.AgentRegistry.dll',
         'AWSSDK.AgentRegistryControl.dll',
         'AWSSDK.AIOps.dll',
@@ -68,6 +71,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.APIGateway.dll',
         'AWSSDK.ApiGatewayManagementApi.dll',
         'AWSSDK.ApiGatewayV2.dll',
+        'AWSSDK.APIPortal.dll',
         'AWSSDK.AppConfig.dll',
         'AWSSDK.AppConfigData.dll',
         'AWSSDK.AppFabric.dll',
@@ -170,7 +174,9 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.ConnectContactLens.dll',
         'AWSSDK.ConnectHealth.dll',
         'AWSSDK.ConnectParticipant.dll',
+        'AWSSDK.ConnectScheduling.dll',
         'AWSSDK.ConnectWisdomService.dll',
+        'AWSSDK.Continuum.dll',
         'AWSSDK.ControlCatalog.dll',
         'AWSSDK.ControlTower.dll',
         'AWSSDK.Core.dll',
@@ -214,6 +220,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.ElasticLoadBalancingV2.dll',
         'AWSSDK.ElasticMapReduce.dll',
         'AWSSDK.Elasticsearch.dll',
+        'AWSSDK.ELBProxy.dll',
         'AWSSDK.ElementalInference.dll',
         'AWSSDK.EMRContainers.dll',
         'AWSSDK.EMRServerless.dll',
@@ -222,8 +229,6 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.EventBridge.dll',
         'AWSSDK.EventBridgeV2.dll',
         'AWSSDK.Evs.dll',
-        'AWSSDK.Finspace.dll',
-        'AWSSDK.FinSpaceData.dll',
         'AWSSDK.FIS.dll',
         'AWSSDK.FMS.dll',
         'AWSSDK.ForecastQueryService.dll',
@@ -250,7 +255,6 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.IdentityManagement.dll',
         'AWSSDK.IdentityStore.dll',
         'AWSSDK.Imagebuilder.dll',
-        'AWSSDK.ImportExport.dll',
         'AWSSDK.Inspector.dll',
         'AWSSDK.Inspector2.dll',
         'AWSSDK.InspectorScan.dll',
@@ -351,6 +355,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.ObservabilityAdmin.dll',
         'AWSSDK.Odb.dll',
         'AWSSDK.Omics.dll',
+        'AWSSDK.OpenSearchMemory.dll',
         'AWSSDK.OpenSearchServerless.dll',
         'AWSSDK.OpenSearchService.dll',
         'AWSSDK.Organizations.dll',
@@ -359,10 +364,12 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.PartnerCentralAccount.dll',
         'AWSSDK.PartnerCentralBenefits.dll',
         'AWSSDK.PartnerCentralChannel.dll',
+        'AWSSDK.PartnerCentralMarketing.dll',
         'AWSSDK.PartnerCentralRevenueMeasurement.dll',
         'AWSSDK.PartnerCentralSelling.dll',
         'AWSSDK.PaymentCryptography.dll',
         'AWSSDK.PaymentCryptographyData.dll',
+        'AWSSDK.Payments.dll',
         'AWSSDK.PcaConnectorAd.dll',
         'AWSSDK.PcaConnectorScep.dll',
         'AWSSDK.PCS.dll',
@@ -415,7 +422,9 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.SageMaker.dll',
         'AWSSDK.SagemakerEdgeManager.dll',
         'AWSSDK.SageMakerFeatureStoreRuntime.dll',
+        'AWSSDK.SageMakerGatewayRuntime.dll',
         'AWSSDK.SageMakerGeospatial.dll',
+        'AWSSDK.SageMakerInferenceRouterRuntime.dll',
         'AWSSDK.SagemakerJobRuntime.dll',
         'AWSSDK.SageMakerMetrics.dll',
         'AWSSDK.SageMakerRuntime.dll',
@@ -466,7 +475,6 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.TimestreamInfluxDB.dll',
         'AWSSDK.TimestreamQuery.dll',
         'AWSSDK.TimestreamWrite.dll',
-        'AWSSDK.Tnb.dll',
         'AWSSDK.TranscribeService.dll',
         'AWSSDK.Transfer.dll',
         'AWSSDK.Translate.dll',
@@ -494,7 +502,9 @@ This product provides support for all AWS services in a single module. As an alt
         'aws-crt-checksums.dll',
         'AWSSDK.Extensions.CrtIntegration.dll',
         'AWSSDK.Extensions.CborProtocol.dll',
+        'AWSSDK.Extensions.Numerics.dll',
         'System.Formats.Cbor.dll',
+        'System.IO.Hashing.dll',
         'AWSSDK.Extensions.CloudFront.Signers.dll',
         'AWSSDK.Extensions.EC2.DecryptPassword.dll'
     )
@@ -516,6 +526,7 @@ This product provides support for all AWS services in a single module. As an alt
 
     # Modules to import as nested modules of the module specified in ModuleToProcess
     NestedModules = @(
+        'ImportGuard.ps1',
         'AWSPowerShellCompleters.psm1',
         'AWSPowerShellLegacyAliases.psm1'
     )

@@ -55,6 +55,17 @@ namespace Amazon.PowerShell.Cmdlets.CF
         public System.String AnycastIpListId { get; set; }
         #endregion
         
+        #region Parameter ViewerFallback_DistributionId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the distribution whose certificate CloudFront uses to establish TLS connections
+        /// for viewer requests that don't include SNI.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ViewerFallback_DistributionId { get; set; }
+        #endregion
+        
         #region Parameter Enabled
         /// <summary>
         /// <para>
@@ -81,9 +92,10 @@ namespace Amazon.PowerShell.Cmdlets.CF
         /// <summary>
         /// <para>
         /// <para>A complex type that contains <c>Tag</c> elements.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -171,6 +183,7 @@ namespace Amazon.PowerShell.Cmdlets.CF
             {
                 context.Tags_Item = new List<Amazon.CloudFront.Model.Tag>(this.Tags_Item);
             }
+            context.ViewerFallback_DistributionId = this.ViewerFallback_DistributionId;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -221,6 +234,25 @@ namespace Amazon.PowerShell.Cmdlets.CF
             if (requestTagsIsNull)
             {
                 request.Tags = null;
+            }
+            
+             // populate ViewerFallback
+            var requestViewerFallbackIsNull = true;
+            request.ViewerFallback = new Amazon.CloudFront.Model.ViewerFallback();
+            System.String requestViewerFallback_viewerFallback_DistributionId = null;
+            if (cmdletContext.ViewerFallback_DistributionId != null)
+            {
+                requestViewerFallback_viewerFallback_DistributionId = cmdletContext.ViewerFallback_DistributionId;
+            }
+            if (requestViewerFallback_viewerFallback_DistributionId != null)
+            {
+                request.ViewerFallback.DistributionId = requestViewerFallback_viewerFallback_DistributionId;
+                requestViewerFallbackIsNull = false;
+            }
+             // determine if request.ViewerFallback should be set to null
+            if (requestViewerFallbackIsNull)
+            {
+                request.ViewerFallback = null;
             }
             
             CmdletOutput output;
@@ -282,6 +314,7 @@ namespace Amazon.PowerShell.Cmdlets.CF
             public System.Boolean? Ipv6Enabled { get; set; }
             public System.String Name { get; set; }
             public List<Amazon.CloudFront.Model.Tag> Tags_Item { get; set; }
+            public System.String ViewerFallback_DistributionId { get; set; }
             public System.Func<Amazon.CloudFront.Model.CreateConnectionGroupResponse, NewCFConnectionGroupCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.ConnectionGroup;
         }

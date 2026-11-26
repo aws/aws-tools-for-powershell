@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2CapacityReservationBillingRequest")]
     [OutputType("Amazon.EC2.Model.CapacityReservationBillingRequest")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeCapacityReservationBillingRequests API operation.", Operation = new[] {"DescribeCapacityReservationBillingRequests"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeCapacityReservationBillingRequests API operation.", Operation = new[] {"DescribeCapacityReservationBillingRequests"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.CapacityReservationBillingRequest or Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.CapacityReservationBillingRequest objects.",
         "The service call response (type Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsResponse) can be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The ID of the Capacity Reservation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -82,9 +83,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// the request. Not supported if you specify <c>requested-by</c> for <b>Role</b>.</para></li><li><para><c>unused-reservation-billing-owner</c> - The ID of the consumer account to which
         /// the request was sent. Not supported if you specify <c>unused-reservation-billing-owner</c>
         /// for <b>Role</b>.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -296,7 +298,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeCapacityReservationBillingRequestsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeCapacityReservationBillingRequests");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeCapacityReservationBillingRequests");
             try
             {
                 return client.DescribeCapacityReservationBillingRequestsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

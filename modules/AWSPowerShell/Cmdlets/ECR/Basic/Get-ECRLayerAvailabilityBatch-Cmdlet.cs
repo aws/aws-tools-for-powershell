@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRLayerAvailabilityBatch")]
     [OutputType("Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry BatchCheckLayerAvailability API operation.", Operation = new[] {"BatchCheckLayerAvailability"}, SelectReturnType = typeof(Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry BatchCheckLayerAvailability API operation.", Operation = new[] {"BatchCheckLayerAvailability"}, SelectReturnType = typeof(Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse",
         "This cmdlet returns an Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse object containing multiple properties."
     )]
@@ -58,9 +58,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <summary>
         /// <para>
         /// <para>The digests of the image layers to check.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -215,7 +216,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.BatchCheckLayerAvailabilityResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.BatchCheckLayerAvailabilityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "BatchCheckLayerAvailability");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "BatchCheckLayerAvailability");
             try
             {
                 return client.BatchCheckLayerAvailabilityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -44,6 +44,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter Credentials_ServiceAccountCredentials_AdminAccountEmail
+        /// <summary>
+        /// <para>
+        /// <para>The email address of the Google Workspace administrator account that the service account
+        /// impersonates through domain-wide delegation. This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_ServiceAccountCredentials_AdminAccountEmail { get; set; }
+        #endregion
+        
         #region Parameter CredentialPair_AlternateDataSourceParameter
         /// <summary>
         /// <para>
@@ -237,6 +248,39 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("DataSourceParameters_TrinoParameters_Catalog")]
         public System.String TrinoParameters_Catalog { get; set; }
+        #endregion
+        
+        #region Parameter Credentials_OneDriveClientCredentials_CertThumbprint
+        /// <summary>
+        /// <para>
+        /// <para>The thumbprint of the certificate used for two-legged OAuth (2LO) authentication to
+        /// OneDrive. This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_OneDriveClientCredentials_CertThumbprint { get; set; }
+        #endregion
+        
+        #region Parameter Credentials_SharePointClientCredentials_CertThumbprint
+        /// <summary>
+        /// <para>
+        /// <para>The thumbprint of the certificate used for two-legged OAuth (2LO) authentication to
+        /// SharePoint. This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_SharePointClientCredentials_CertThumbprint { get; set; }
+        #endregion
+        
+        #region Parameter Credentials_ServiceAccountCredentials_ClientEmail
+        /// <summary>
+        /// <para>
+        /// <para>The client email address of the Google service account used for domain-wide delegation.
+        /// This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_ServiceAccountCredentials_ClientEmail { get; set; }
         #endregion
         
         #region Parameter Credentials_OAuthClientCredentials_ClientId
@@ -621,6 +665,20 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public System.Boolean? DataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation { get; set; }
         #endregion
         
+        #region Parameter DataSourceParameters_RedshiftParameters_FederatedCatalog
+        /// <summary>
+        /// <para>
+        /// <para>The federated database to use for table and schema discovery. Specify the exact database
+        /// name returned by <c>SHOW DATABASES</c>, such as <c>producer_database@catalog_name</c>.
+        /// This value must differ from <c>Database</c>, which specifies the database used for
+        /// the connection.</para><para>For <c>UpdateDataSource</c>, omit this parameter to keep the current catalog, or specify
+        /// an empty string to clear the configured catalog.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String DataSourceParameters_RedshiftParameters_FederatedCatalog { get; set; }
+        #endregion
+        
         #region Parameter AuroraParameters_Host
         /// <summary>
         /// <para>
@@ -905,6 +963,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Credentials_KeyPairCredentials_KeyPairUsername")]
         public System.String KeyPairCredentials_KeyPairUsername { get; set; }
+        #endregion
+        
+        #region Parameter Credentials_OneDriveClientCredentials_KmsKeyArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to encrypt
+        /// the OneDrive certificate credentials. This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_OneDriveClientCredentials_KmsKeyArn { get; set; }
+        #endregion
+        
+        #region Parameter Credentials_SharePointClientCredentials_KmsKeyArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to encrypt
+        /// the SharePoint certificate credentials. This field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_SharePointClientCredentials_KmsKeyArn { get; set; }
         #endregion
         
         #region Parameter DataSourceParameters_FMKBParameters_KnowledgeBaseArn
@@ -1353,6 +1433,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public System.String Credentials_SecretArn { get; set; }
         #endregion
         
+        #region Parameter Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey
+        /// <summary>
+        /// <para>
+        /// <para>The private key of the Google service account used for domain-wide delegation. This
+        /// field is required.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey { get; set; }
+        #endregion
+        
         #region Parameter DataSourceParameters_SharePointParameters_SharePointDomain
         /// <summary>
         /// <para>
@@ -1708,7 +1799,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Credentials_OAuthClientCredentials_ClientId = this.Credentials_OAuthClientCredentials_ClientId;
             context.Credentials_OAuthClientCredentials_ClientSecret = this.Credentials_OAuthClientCredentials_ClientSecret;
             context.Credentials_OAuthClientCredentials_Username = this.Credentials_OAuthClientCredentials_Username;
+            context.Credentials_OneDriveClientCredentials_CertThumbprint = this.Credentials_OneDriveClientCredentials_CertThumbprint;
+            context.Credentials_OneDriveClientCredentials_KmsKeyArn = this.Credentials_OneDriveClientCredentials_KmsKeyArn;
             context.Credentials_SecretArn = this.Credentials_SecretArn;
+            context.Credentials_ServiceAccountCredentials_AdminAccountEmail = this.Credentials_ServiceAccountCredentials_AdminAccountEmail;
+            context.Credentials_ServiceAccountCredentials_ClientEmail = this.Credentials_ServiceAccountCredentials_ClientEmail;
+            context.Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey = this.Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey;
+            context.Credentials_SharePointClientCredentials_CertThumbprint = this.Credentials_SharePointClientCredentials_CertThumbprint;
+            context.Credentials_SharePointClientCredentials_KmsKeyArn = this.Credentials_SharePointClientCredentials_KmsKeyArn;
             context.WebProxyCredentials_WebProxyPassword = this.WebProxyCredentials_WebProxyPassword;
             context.WebProxyCredentials_WebProxyUsername = this.WebProxyCredentials_WebProxyUsername;
             context.DataSourceId = this.DataSourceId;
@@ -1781,6 +1879,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.RdsParameters_InstanceId = this.RdsParameters_InstanceId;
             context.RedshiftParameters_ClusterId = this.RedshiftParameters_ClusterId;
             context.RedshiftParameters_Database = this.RedshiftParameters_Database;
+            context.DataSourceParameters_RedshiftParameters_FederatedCatalog = this.DataSourceParameters_RedshiftParameters_FederatedCatalog;
             context.RedshiftParameters_Host = this.RedshiftParameters_Host;
             context.IAMParameters_AutoCreateDatabaseUser = this.IAMParameters_AutoCreateDatabaseUser;
             if (this.IAMParameters_DatabaseGroup != null)
@@ -1896,6 +1995,76 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCredentials_credentials_SecretArn != null)
             {
                 request.Credentials.SecretArn = requestCredentials_credentials_SecretArn;
+                requestCredentialsIsNull = false;
+            }
+            Amazon.QuickSight.Model.OneDriveClientCredentials requestCredentials_credentials_OneDriveClientCredentials = null;
+            
+             // populate OneDriveClientCredentials
+            var requestCredentials_credentials_OneDriveClientCredentialsIsNull = true;
+            requestCredentials_credentials_OneDriveClientCredentials = new Amazon.QuickSight.Model.OneDriveClientCredentials();
+            System.String requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_CertThumbprint = null;
+            if (cmdletContext.Credentials_OneDriveClientCredentials_CertThumbprint != null)
+            {
+                requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_CertThumbprint = cmdletContext.Credentials_OneDriveClientCredentials_CertThumbprint;
+            }
+            if (requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_CertThumbprint != null)
+            {
+                requestCredentials_credentials_OneDriveClientCredentials.CertThumbprint = requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_CertThumbprint;
+                requestCredentials_credentials_OneDriveClientCredentialsIsNull = false;
+            }
+            System.String requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_KmsKeyArn = null;
+            if (cmdletContext.Credentials_OneDriveClientCredentials_KmsKeyArn != null)
+            {
+                requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_KmsKeyArn = cmdletContext.Credentials_OneDriveClientCredentials_KmsKeyArn;
+            }
+            if (requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_KmsKeyArn != null)
+            {
+                requestCredentials_credentials_OneDriveClientCredentials.KmsKeyArn = requestCredentials_credentials_OneDriveClientCredentials_credentials_OneDriveClientCredentials_KmsKeyArn;
+                requestCredentials_credentials_OneDriveClientCredentialsIsNull = false;
+            }
+             // determine if requestCredentials_credentials_OneDriveClientCredentials should be set to null
+            if (requestCredentials_credentials_OneDriveClientCredentialsIsNull)
+            {
+                requestCredentials_credentials_OneDriveClientCredentials = null;
+            }
+            if (requestCredentials_credentials_OneDriveClientCredentials != null)
+            {
+                request.Credentials.OneDriveClientCredentials = requestCredentials_credentials_OneDriveClientCredentials;
+                requestCredentialsIsNull = false;
+            }
+            Amazon.QuickSight.Model.SharePointClientCredentials requestCredentials_credentials_SharePointClientCredentials = null;
+            
+             // populate SharePointClientCredentials
+            var requestCredentials_credentials_SharePointClientCredentialsIsNull = true;
+            requestCredentials_credentials_SharePointClientCredentials = new Amazon.QuickSight.Model.SharePointClientCredentials();
+            System.String requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_CertThumbprint = null;
+            if (cmdletContext.Credentials_SharePointClientCredentials_CertThumbprint != null)
+            {
+                requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_CertThumbprint = cmdletContext.Credentials_SharePointClientCredentials_CertThumbprint;
+            }
+            if (requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_CertThumbprint != null)
+            {
+                requestCredentials_credentials_SharePointClientCredentials.CertThumbprint = requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_CertThumbprint;
+                requestCredentials_credentials_SharePointClientCredentialsIsNull = false;
+            }
+            System.String requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_KmsKeyArn = null;
+            if (cmdletContext.Credentials_SharePointClientCredentials_KmsKeyArn != null)
+            {
+                requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_KmsKeyArn = cmdletContext.Credentials_SharePointClientCredentials_KmsKeyArn;
+            }
+            if (requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_KmsKeyArn != null)
+            {
+                requestCredentials_credentials_SharePointClientCredentials.KmsKeyArn = requestCredentials_credentials_SharePointClientCredentials_credentials_SharePointClientCredentials_KmsKeyArn;
+                requestCredentials_credentials_SharePointClientCredentialsIsNull = false;
+            }
+             // determine if requestCredentials_credentials_SharePointClientCredentials should be set to null
+            if (requestCredentials_credentials_SharePointClientCredentialsIsNull)
+            {
+                requestCredentials_credentials_SharePointClientCredentials = null;
+            }
+            if (requestCredentials_credentials_SharePointClientCredentials != null)
+            {
+                request.Credentials.SharePointClientCredentials = requestCredentials_credentials_SharePointClientCredentials;
                 requestCredentialsIsNull = false;
             }
             Amazon.QuickSight.Model.WebProxyCredentials requestCredentials_credentials_WebProxyCredentials = null;
@@ -2066,6 +2235,51 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCredentials_credentials_OAuthClientCredentials != null)
             {
                 request.Credentials.OAuthClientCredentials = requestCredentials_credentials_OAuthClientCredentials;
+                requestCredentialsIsNull = false;
+            }
+            Amazon.QuickSight.Model.ServiceAccountCredentials requestCredentials_credentials_ServiceAccountCredentials = null;
+            
+             // populate ServiceAccountCredentials
+            var requestCredentials_credentials_ServiceAccountCredentialsIsNull = true;
+            requestCredentials_credentials_ServiceAccountCredentials = new Amazon.QuickSight.Model.ServiceAccountCredentials();
+            System.String requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_AdminAccountEmail = null;
+            if (cmdletContext.Credentials_ServiceAccountCredentials_AdminAccountEmail != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_AdminAccountEmail = cmdletContext.Credentials_ServiceAccountCredentials_AdminAccountEmail;
+            }
+            if (requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_AdminAccountEmail != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials.AdminAccountEmail = requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_AdminAccountEmail;
+                requestCredentials_credentials_ServiceAccountCredentialsIsNull = false;
+            }
+            System.String requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ClientEmail = null;
+            if (cmdletContext.Credentials_ServiceAccountCredentials_ClientEmail != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ClientEmail = cmdletContext.Credentials_ServiceAccountCredentials_ClientEmail;
+            }
+            if (requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ClientEmail != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials.ClientEmail = requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ClientEmail;
+                requestCredentials_credentials_ServiceAccountCredentialsIsNull = false;
+            }
+            System.String requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ServiceAccountPrivateKey = null;
+            if (cmdletContext.Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ServiceAccountPrivateKey = cmdletContext.Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey;
+            }
+            if (requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ServiceAccountPrivateKey != null)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials.ServiceAccountPrivateKey = requestCredentials_credentials_ServiceAccountCredentials_credentials_ServiceAccountCredentials_ServiceAccountPrivateKey;
+                requestCredentials_credentials_ServiceAccountCredentialsIsNull = false;
+            }
+             // determine if requestCredentials_credentials_ServiceAccountCredentials should be set to null
+            if (requestCredentials_credentials_ServiceAccountCredentialsIsNull)
+            {
+                requestCredentials_credentials_ServiceAccountCredentials = null;
+            }
+            if (requestCredentials_credentials_ServiceAccountCredentials != null)
+            {
+                request.Credentials.ServiceAccountCredentials = requestCredentials_credentials_ServiceAccountCredentials;
                 requestCredentialsIsNull = false;
             }
              // determine if request.Credentials should be set to null
@@ -3466,141 +3680,6 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.DataSourceParameters.DatabricksParameters = requestDataSourceParameters_dataSourceParameters_DatabricksParameters;
                 requestDataSourceParametersIsNull = false;
             }
-            Amazon.QuickSight.Model.RedshiftParameters requestDataSourceParameters_dataSourceParameters_RedshiftParameters = null;
-            
-             // populate RedshiftParameters
-            var requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = true;
-            requestDataSourceParameters_dataSourceParameters_RedshiftParameters = new Amazon.QuickSight.Model.RedshiftParameters();
-            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId = null;
-            if (cmdletContext.RedshiftParameters_ClusterId != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId = cmdletContext.RedshiftParameters_ClusterId;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.ClusterId = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database = null;
-            if (cmdletContext.RedshiftParameters_Database != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database = cmdletContext.RedshiftParameters_Database;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Database = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host = null;
-            if (cmdletContext.RedshiftParameters_Host != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host = cmdletContext.RedshiftParameters_Host;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Host = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-            System.Int32? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port = null;
-            if (cmdletContext.RedshiftParameters_Port != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port = cmdletContext.RedshiftParameters_Port.Value;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Port = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port.Value;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-            Amazon.QuickSight.Model.IdentityCenterConfiguration requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = null;
-            
-             // populate IdentityCenterConfiguration
-            var requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull = true;
-            requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = new Amazon.QuickSight.Model.IdentityCenterConfiguration();
-            System.Boolean? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation = null;
-            if (cmdletContext.DataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation = cmdletContext.DataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation.Value;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration.EnableIdentityPropagation = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation.Value;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull = false;
-            }
-             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration should be set to null
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = null;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.IdentityCenterConfiguration = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-            Amazon.QuickSight.Model.RedshiftIAMParameters requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = null;
-            
-             // populate IAMParameters
-            var requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = true;
-            requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = new Amazon.QuickSight.Model.RedshiftIAMParameters();
-            System.Boolean? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser = null;
-            if (cmdletContext.IAMParameters_AutoCreateDatabaseUser != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser = cmdletContext.IAMParameters_AutoCreateDatabaseUser.Value;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.AutoCreateDatabaseUser = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser.Value;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
-            }
-            List<System.String> requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup = null;
-            if (cmdletContext.IAMParameters_DatabaseGroup != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup = cmdletContext.IAMParameters_DatabaseGroup;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.DatabaseGroups = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
-            }
-            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser = null;
-            if (cmdletContext.IAMParameters_DatabaseUser != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser = cmdletContext.IAMParameters_DatabaseUser;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.DatabaseUser = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
-            }
-            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn = null;
-            if (cmdletContext.IAMParameters_RoleArn != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn = cmdletContext.IAMParameters_RoleArn;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.RoleArn = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
-            }
-             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters should be set to null
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = null;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters != null)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.IAMParameters = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters;
-                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
-            }
-             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters should be set to null
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull)
-            {
-                requestDataSourceParameters_dataSourceParameters_RedshiftParameters = null;
-            }
-            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters != null)
-            {
-                request.DataSourceParameters.RedshiftParameters = requestDataSourceParameters_dataSourceParameters_RedshiftParameters;
-                requestDataSourceParametersIsNull = false;
-            }
             Amazon.QuickSight.Model.SnowflakeParameters requestDataSourceParameters_dataSourceParameters_SnowflakeParameters = null;
             
              // populate SnowflakeParameters
@@ -3744,6 +3823,151 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestDataSourceParameters_dataSourceParameters_SnowflakeParameters != null)
             {
                 request.DataSourceParameters.SnowflakeParameters = requestDataSourceParameters_dataSourceParameters_SnowflakeParameters;
+                requestDataSourceParametersIsNull = false;
+            }
+            Amazon.QuickSight.Model.RedshiftParameters requestDataSourceParameters_dataSourceParameters_RedshiftParameters = null;
+            
+             // populate RedshiftParameters
+            var requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = true;
+            requestDataSourceParameters_dataSourceParameters_RedshiftParameters = new Amazon.QuickSight.Model.RedshiftParameters();
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId = null;
+            if (cmdletContext.RedshiftParameters_ClusterId != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId = cmdletContext.RedshiftParameters_ClusterId;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.ClusterId = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_ClusterId;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database = null;
+            if (cmdletContext.RedshiftParameters_Database != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database = cmdletContext.RedshiftParameters_Database;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Database = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Database;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_FederatedCatalog = null;
+            if (cmdletContext.DataSourceParameters_RedshiftParameters_FederatedCatalog != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_FederatedCatalog = cmdletContext.DataSourceParameters_RedshiftParameters_FederatedCatalog;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_FederatedCatalog != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.FederatedCatalog = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_FederatedCatalog;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host = null;
+            if (cmdletContext.RedshiftParameters_Host != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host = cmdletContext.RedshiftParameters_Host;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Host = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Host;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            System.Int32? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port = null;
+            if (cmdletContext.RedshiftParameters_Port != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port = cmdletContext.RedshiftParameters_Port.Value;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.Port = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_redshiftParameters_Port.Value;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            Amazon.QuickSight.Model.IdentityCenterConfiguration requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = null;
+            
+             // populate IdentityCenterConfiguration
+            var requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull = true;
+            requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = new Amazon.QuickSight.Model.IdentityCenterConfiguration();
+            System.Boolean? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation = null;
+            if (cmdletContext.DataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation = cmdletContext.DataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation.Value;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration.EnableIdentityPropagation = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration_EnableIdentityPropagation.Value;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull = false;
+            }
+             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration should be set to null
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfigurationIsNull)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration = null;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.IdentityCenterConfiguration = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IdentityCenterConfiguration;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+            Amazon.QuickSight.Model.RedshiftIAMParameters requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = null;
+            
+             // populate IAMParameters
+            var requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = true;
+            requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = new Amazon.QuickSight.Model.RedshiftIAMParameters();
+            System.Boolean? requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser = null;
+            if (cmdletContext.IAMParameters_AutoCreateDatabaseUser != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser = cmdletContext.IAMParameters_AutoCreateDatabaseUser.Value;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.AutoCreateDatabaseUser = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_AutoCreateDatabaseUser.Value;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
+            }
+            List<System.String> requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup = null;
+            if (cmdletContext.IAMParameters_DatabaseGroup != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup = cmdletContext.IAMParameters_DatabaseGroup;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.DatabaseGroups = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseGroup;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
+            }
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser = null;
+            if (cmdletContext.IAMParameters_DatabaseUser != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser = cmdletContext.IAMParameters_DatabaseUser;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.DatabaseUser = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_DatabaseUser;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
+            }
+            System.String requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn = null;
+            if (cmdletContext.IAMParameters_RoleArn != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn = cmdletContext.IAMParameters_RoleArn;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters.RoleArn = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters_iAMParameters_RoleArn;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull = false;
+            }
+             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters should be set to null
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParametersIsNull)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters = null;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters != null)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters.IAMParameters = requestDataSourceParameters_dataSourceParameters_RedshiftParameters_dataSourceParameters_RedshiftParameters_IAMParameters;
+                requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull = false;
+            }
+             // determine if requestDataSourceParameters_dataSourceParameters_RedshiftParameters should be set to null
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParametersIsNull)
+            {
+                requestDataSourceParameters_dataSourceParameters_RedshiftParameters = null;
+            }
+            if (requestDataSourceParameters_dataSourceParameters_RedshiftParameters != null)
+            {
+                request.DataSourceParameters.RedshiftParameters = requestDataSourceParameters_dataSourceParameters_RedshiftParameters;
                 requestDataSourceParametersIsNull = false;
             }
             Amazon.QuickSight.Model.StarburstParameters requestDataSourceParameters_dataSourceParameters_StarburstParameters = null;
@@ -4109,7 +4333,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public System.String Credentials_OAuthClientCredentials_ClientId { get; set; }
             public System.String Credentials_OAuthClientCredentials_ClientSecret { get; set; }
             public System.String Credentials_OAuthClientCredentials_Username { get; set; }
+            public System.String Credentials_OneDriveClientCredentials_CertThumbprint { get; set; }
+            public System.String Credentials_OneDriveClientCredentials_KmsKeyArn { get; set; }
             public System.String Credentials_SecretArn { get; set; }
+            public System.String Credentials_ServiceAccountCredentials_AdminAccountEmail { get; set; }
+            public System.String Credentials_ServiceAccountCredentials_ClientEmail { get; set; }
+            public System.String Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey { get; set; }
+            public System.String Credentials_SharePointClientCredentials_CertThumbprint { get; set; }
+            public System.String Credentials_SharePointClientCredentials_KmsKeyArn { get; set; }
             public System.String WebProxyCredentials_WebProxyPassword { get; set; }
             public System.String WebProxyCredentials_WebProxyUsername { get; set; }
             public System.String DataSourceId { get; set; }
@@ -4173,6 +4404,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public System.String RdsParameters_InstanceId { get; set; }
             public System.String RedshiftParameters_ClusterId { get; set; }
             public System.String RedshiftParameters_Database { get; set; }
+            public System.String DataSourceParameters_RedshiftParameters_FederatedCatalog { get; set; }
             public System.String RedshiftParameters_Host { get; set; }
             public System.Boolean? IAMParameters_AutoCreateDatabaseUser { get; set; }
             public List<System.String> IAMParameters_DatabaseGroup { get; set; }

@@ -129,6 +129,26 @@ $EMCN_Completers = {
             break
         }
 
+        # Amazon.MediaConnect.DestinationEndpointNetworkingType
+        {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_DestinationNetworkingType") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_DestinationNetworkingType")
+        }
+        {
+            $v = "PUBLIC","VPC"
+            break
+        }
+
+        # Amazon.MediaConnect.DestinationEndpointProtocol
+        {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_Protocol") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_Protocol")
+        }
+        {
+            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
+            break
+        }
+
         # Amazon.MediaConnect.EncodingProfile
         {
             ($_ -eq "New-EMCNFlow/EncodingConfig_EncodingProfile") -Or
@@ -136,6 +156,42 @@ $EMCN_Completers = {
         }
         {
             $v = "CONTRIBUTION_H264_DEFAULT","DISTRIBUTION_H264_DEFAULT"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointEncryptionSecretType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType")
+        }
+        {
+            $v = "AES_128_KEY","AES_192_KEY","AES_256_KEY","SRT_PASSPHRASE"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointEncryptionType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryptionType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryptionType") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryptionType") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryptionType")
+        }
+        {
+            $v = "AUTOMATIC","SECRETS_MANAGER"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointLifecycle
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_EndpointLifecycleManagement")
+        }
+        {
+            $v = "MANAGED","UNMANAGED"
             break
         }
 
@@ -153,6 +209,16 @@ $EMCN_Completers = {
         }
         {
             $v = "BALANCED","LOW_LATENCY"
+            break
+        }
+
+        # Amazon.MediaConnect.FabricSwitchingMode
+        {
+            ($_ -eq "New-EMCNRouterOutput/FabricConfiguration_SwitchingMode") -Or
+            ($_ -eq "Update-EMCNRouterOutput/FabricConfiguration_SwitchingMode")
+        }
+        {
+            $v = "IMMEDIATE","KEY_FRAME"
             break
         }
 
@@ -204,6 +270,10 @@ $EMCN_Completers = {
 
         # Amazon.MediaConnect.ForwardErrorCorrectionState
         {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
             ($_ -eq "New-EMCNRouterInput/Rtp_ForwardErrorCorrection") -Or
             ($_ -eq "New-EMCNRouterOutput/Rtp_ForwardErrorCorrection") -Or
             ($_ -eq "Update-EMCNRouterInput/Rtp_ForwardErrorCorrection") -Or
@@ -295,7 +365,7 @@ $EMCN_Completers = {
             ($_ -eq "Update-EMCNFlowSource/Protocol")
         }
         {
-            $v = "cdi","fujitsu-qos","ndi-speed-hq","rist","rtp","rtp-fec","srt-caller","srt-listener","st2110-jpegxs","udp","zixi-pull","zixi-push"
+            $v = "cdi","fujitsu-qos","ndi-speed-hq","rist","rtmp-push","rtp","rtp-fec","srt-caller","srt-listener","st2110-jpegxs","udp","zixi-pull","zixi-push"
             break
         }
 
@@ -312,7 +382,7 @@ $EMCN_Completers = {
             ($_ -eq "Update-EMCNRouterInput/Standard_Protocol")
         }
         {
-            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
+            $v = "RIST","RTMP_PUSH","RTP","SRT_CALLER","SRT_LISTENER"
             break
         }
 
@@ -368,10 +438,40 @@ $EMCN_Completers = {
             break
         }
 
+        # Amazon.MediaConnect.RtmpPushNamingType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType")
+        }
+        {
+            $v = "AUTOMATIC","MANUAL"
+            break
+        }
+
         # Amazon.MediaConnect.ScanMode
         "Update-EMCNFlowMediaStream/Fmtp_ScanMode"
         {
             $v = "interlace","progressive","progressive-segmented-frame"
+            break
+        }
+
+        # Amazon.MediaConnect.SourceEndpointNetworkingType
+        {
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_SourceNetworkingType") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_SourceNetworkingType")
+        }
+        {
+            $v = "PUBLIC","VPC"
+            break
+        }
+
+        # Amazon.MediaConnect.SourceEndpointProtocol
+        {
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_Protocol") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_Protocol")
+        }
+        {
+            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
             break
         }
 
@@ -409,7 +509,8 @@ $EMCN_Completers = {
         # Amazon.MediaConnect.TlsEncryptionType
         {
             ($_ -eq "New-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType") -Or
-            ($_ -eq "Update-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType")
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType") -Or
+            ($_ -eq "Update-EMCNFlowOutput/RtmpPushSettings_TlsEncryption_EncryptionType")
         }
         {
             $v = "PUBLIC"
@@ -426,9 +527,20 @@ $EMCN_Completers = {
 
 $EMCN_map = @{
     "BridgePlacement"=@("Update-EMCNGatewayInstance")
+    "Configuration_DestinationEndpoint_EndpointLifecycleManagement"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_DestinationEndpoint_SourceTransitDecryptionType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_MediaLiveChannel_MediaLivePipelineId"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_MediaLiveChannel_SourceTransitDecryption_EncryptionKeyType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_SourceEndpoint_DestinationTransitEncryptionType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_SourceEndpoint_EndpointLifecycleManagement"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_Standard_DestinationNetworkingType"=@("Register-EMCNDestinationEndpoint","Update-EMCNDestinationEndpoint")
+    "Configuration_Standard_Protocol"=@("Register-EMCNDestinationEndpoint","Register-EMCNSourceEndpoint","Update-EMCNDestinationEndpoint","Update-EMCNSourceEndpoint")
+    "Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState"=@("Register-EMCNDestinationEndpoint","Register-EMCNSourceEndpoint","Update-EMCNDestinationEndpoint","Update-EMCNSourceEndpoint")
+    "Configuration_Standard_SourceNetworkingType"=@("Register-EMCNSourceEndpoint","Update-EMCNSourceEndpoint")
     "ContentQualityAnalysisConfiguration_ContentLevel_BlackFrames_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "ContentQualityAnalysisConfiguration_ContentLevel_FrozenFrames_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "ContentQualityAnalysisConfiguration_ContentLevel_SilentAudio_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
@@ -436,6 +548,7 @@ $EMCN_map = @{
     "EncodingConfig_EncodingProfile"=@("New-EMCNFlow","Update-EMCNFlow")
     "EntitlementStatus"=@("Update-EMCNFlowEntitlement")
     "FabricConfiguration_RecoveryLatencyMode"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "FabricConfiguration_SwitchingMode"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
     "Failover_SourcePriorityMode"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "FlowSize"=@("New-EMCNFlow","Update-EMCNFlow")
     "Fmtp_Colorimetry"=@("Update-EMCNFlowMediaStream")
@@ -458,6 +571,7 @@ $EMCN_map = @{
     "RouterIntegrationTransitDecryption_EncryptionKeyType"=@("Update-EMCNFlowSource")
     "RouterIntegrationTransitEncryption_EncryptionKeyType"=@("Update-EMCNFlowOutput")
     "RoutingScope"=@("New-EMCNRouterInput","New-EMCNRouterOutput","Update-EMCNRouterInput","Update-EMCNRouterOutput")
+    "RtmpPushSettings_TlsEncryption_EncryptionType"=@("Update-EMCNFlowOutput")
     "Rtp_ForwardErrorCorrection"=@("New-EMCNRouterInput","New-EMCNRouterOutput","Update-EMCNRouterInput","Update-EMCNRouterOutput")
     "SourceFailoverConfig_FailoverMode"=@("New-EMCNBridge","New-EMCNFlow","Update-EMCNBridge","Update-EMCNFlow")
     "SourceFailoverConfig_State"=@("New-EMCNBridge","New-EMCNFlow","Update-EMCNBridge","Update-EMCNFlow")
@@ -525,9 +639,12 @@ $EMCN_SelectMap = @{
                "Add-EMCNFlowOutput",
                "Add-EMCNFlowSource",
                "Add-EMCNFlowVpcInterface",
+               "Get-EMCNDestinationEndpointBatch",
                "Get-EMCNBatchRouterInput",
                "Get-EMCNBatchRouterNetworkInterface",
                "Get-EMCNBatchRouterOutput",
+               "Get-EMCNSourceEndpointBatch",
+               "Connect-EMCNEndpoint",
                "New-EMCNBridge",
                "New-EMCNFlow",
                "New-EMCNGateway",
@@ -540,7 +657,9 @@ $EMCN_SelectMap = @{
                "Remove-EMCNRouterInput",
                "Remove-EMCNRouterNetworkInterface",
                "Remove-EMCNRouterOutput",
+               "Unregister-EMCNDestinationEndpoint",
                "Remove-EMCNGatewayInstance",
+               "Unregister-EMCNSourceEndpoint",
                "Get-EMCNBridge",
                "Get-EMCNFlow",
                "Get-EMCNFlowSourceMetadata",
@@ -549,13 +668,17 @@ $EMCN_SelectMap = @{
                "Get-EMCNGatewayInstance",
                "Get-EMCNOffering",
                "Get-EMCNReservation",
+               "Disconnect-EMCNEndpoint",
+               "Get-EMCNDestinationEndpoint",
                "Get-EMCNRouterInput",
                "Get-EMCNRouterInputSourceMetadata",
                "Get-EMCNRouterInputThumbnail",
                "Get-EMCNRouterNetworkInterface",
                "Get-EMCNRouterOutput",
+               "Get-EMCNSourceEndpoint",
                "Grant-EMCNFlowEntitlement",
                "Get-EMCNBridgeList",
+               "Get-EMCNDestinationEndpointList",
                "Get-EMCNEntitlementList",
                "Get-EMCNFlowList",
                "Get-EMCNGatewayInstanceList",
@@ -565,9 +688,12 @@ $EMCN_SelectMap = @{
                "Get-EMCNRouterInputList",
                "Get-EMCNRouterNetworkInterfaceList",
                "Get-EMCNRouterOutputList",
+               "Get-EMCNSourceEndpointList",
                "Get-EMCNTagsForGlobalResourceList",
                "Get-EMCNResourceTag",
                "New-EMCNOffering",
+               "Register-EMCNDestinationEndpoint",
+               "Register-EMCNSourceEndpoint",
                "Remove-EMCNBridgeOutput",
                "Remove-EMCNBridgeSource",
                "Remove-EMCNFlowMediaStream",
@@ -592,6 +718,7 @@ $EMCN_SelectMap = @{
                "Update-EMCNBridgeOutput",
                "Update-EMCNBridgeSource",
                "Update-EMCNBridgeState",
+               "Update-EMCNDestinationEndpoint",
                "Update-EMCNFlow",
                "Update-EMCNFlowEntitlement",
                "Update-EMCNFlowMediaStream",
@@ -600,7 +727,8 @@ $EMCN_SelectMap = @{
                "Update-EMCNGatewayInstance",
                "Update-EMCNRouterInput",
                "Update-EMCNRouterNetworkInterface",
-               "Update-EMCNRouterOutput")
+               "Update-EMCNRouterOutput",
+               "Update-EMCNSourceEndpoint")
 }
 
 _awsArgumentCompleterRegistration $EMCN_SelectCompleters $EMCN_SelectMap

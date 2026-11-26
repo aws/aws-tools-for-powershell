@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Remove", "DOCResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) RemoveTagsFromResource API operation.", Operation = new[] {"RemoveTagsFromResource"}, SelectReturnType = typeof(Amazon.DocDB.Model.RemoveTagsFromResourceResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility RemoveTagsFromResource API operation.", Operation = new[] {"RemoveTagsFromResource"}, SelectReturnType = typeof(Amazon.DocDB.Model.RemoveTagsFromResourceResponse))]
     [AWSCmdletOutput("None or Amazon.DocDB.Model.RemoveTagsFromResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.DocDB.Model.RemoveTagsFromResourceResponse) be returned by specifying '-Select *'."
@@ -67,9 +67,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>The tag key (name) of the tag to be removed.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -206,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.RemoveTagsFromResourceResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.RemoveTagsFromResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "RemoveTagsFromResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "RemoveTagsFromResource");
             try
             {
                 return client.RemoveTagsFromResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

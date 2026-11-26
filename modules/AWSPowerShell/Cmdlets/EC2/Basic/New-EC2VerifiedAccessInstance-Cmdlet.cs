@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2VerifiedAccessInstance", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.VerifiedAccessInstance")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateVerifiedAccessInstance API operation.", Operation = new[] {"CreateVerifiedAccessInstance"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateVerifiedAccessInstanceResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateVerifiedAccessInstance API operation.", Operation = new[] {"CreateVerifiedAccessInstance"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateVerifiedAccessInstanceResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VerifiedAccessInstance or Amazon.EC2.Model.CreateVerifiedAccessInstanceResponse",
         "This cmdlet returns an Amazon.EC2.Model.VerifiedAccessInstance object.",
         "The service call response (type Amazon.EC2.Model.CreateVerifiedAccessInstanceResponse) can be returned by specifying '-Select *'."
@@ -93,9 +93,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to assign to the Verified Access instance.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -246,7 +247,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateVerifiedAccessInstanceResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateVerifiedAccessInstanceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateVerifiedAccessInstance");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateVerifiedAccessInstance");
             try
             {
                 return client.CreateVerifiedAccessInstanceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

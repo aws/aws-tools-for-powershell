@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Reset", "SSMParameterVersionLabel", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse")]
-    [AWSCmdlet("Calls the AWS Systems Manager UnlabelParameterVersion API operation.", Operation = new[] {"UnlabelParameterVersion"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) UnlabelParameterVersion API operation.", Operation = new[] {"UnlabelParameterVersion"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse object containing multiple properties."
     )]
@@ -55,9 +55,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more labels to delete from the specified parameter version.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -241,7 +242,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.UnlabelParameterVersionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "UnlabelParameterVersion");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "UnlabelParameterVersion");
             try
             {
                 return client.UnlabelParameterVersionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

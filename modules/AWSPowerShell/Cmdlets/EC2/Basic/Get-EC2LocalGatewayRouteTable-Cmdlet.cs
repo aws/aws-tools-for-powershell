@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2LocalGatewayRouteTable")]
     [OutputType("Amazon.EC2.Model.LocalGatewayRouteTable")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeLocalGatewayRouteTables API operation.", Operation = new[] {"DescribeLocalGatewayRouteTables"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayRouteTablesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeLocalGatewayRouteTables API operation.", Operation = new[] {"DescribeLocalGatewayRouteTables"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayRouteTablesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.LocalGatewayRouteTable or Amazon.EC2.Model.DescribeLocalGatewayRouteTablesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.LocalGatewayRouteTable objects.",
         "The service call response (type Amazon.EC2.Model.DescribeLocalGatewayRouteTablesResponse) can be returned by specifying '-Select *'."
@@ -64,9 +64,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>One or more filters.</para><ul><li><para><c>local-gateway-id</c> - The ID of a local gateway.</para></li><li><para><c>local-gateway-route-table-arn</c> - The Amazon Resource Name (ARN) of the local
         /// gateway route table.</para></li><li><para><c>local-gateway-route-table-id</c> - The ID of a local gateway route table.</para></li><li><para><c>outpost-arn</c> - The Amazon Resource Name (ARN) of the Outpost.</para></li><li><para><c>owner-id</c> - The ID of the Amazon Web Services account that owns the local gateway
         /// route table.</para></li><li><para><c>state</c> - The state of the local gateway route table.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -79,9 +80,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the local gateway route tables.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -376,7 +378,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeLocalGatewayRouteTablesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeLocalGatewayRouteTablesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeLocalGatewayRouteTables");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeLocalGatewayRouteTables");
             try
             {
                 return client.DescribeLocalGatewayRouteTablesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

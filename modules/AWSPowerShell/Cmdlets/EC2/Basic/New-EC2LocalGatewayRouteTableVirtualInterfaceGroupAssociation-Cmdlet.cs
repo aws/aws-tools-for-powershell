@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2LocalGatewayRouteTableVirtualInterfaceGroupAssociation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation API operation.", Operation = new[] {"CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation API operation.", Operation = new[] {"CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation or Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResponse",
         "This cmdlet returns an Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation object.",
         "The service call response (type Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResponse) can be returned by specifying '-Select *'."
@@ -96,9 +96,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para> The tags assigned to the local gateway route table virtual interface group association.
         /// </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -239,7 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation");
             try
             {
                 return client.CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

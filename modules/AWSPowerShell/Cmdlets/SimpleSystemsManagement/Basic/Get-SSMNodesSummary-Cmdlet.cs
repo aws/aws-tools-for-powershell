@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMNodesSummary")]
     [OutputType("System.Collections.Generic.Dictionary<System.String, System.String>")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListNodesSummary API operation.", Operation = new[] {"ListNodesSummary"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListNodesSummaryResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListNodesSummary API operation.", Operation = new[] {"ListNodesSummary"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListNodesSummaryResponse))]
     [AWSCmdletOutput("System.Collections.Generic.Dictionary<System.String, System.String> or Amazon.SimpleSystemsManagement.Model.ListNodesSummaryResponse",
         "This cmdlet returns a collection of Dictionary<System.String, System.String> objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListNodesSummaryResponse) can be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>Specify one or more aggregators to return a count of managed nodes that match that
         /// expression. For example, a count of managed nodes by operating system.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -74,9 +75,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>One or more filters. Use a filter to generate a summary that matches your specified
         /// filter criteria.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -275,7 +277,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListNodesSummaryResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListNodesSummaryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListNodesSummary");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListNodesSummary");
             try
             {
                 return client.ListNodesSummaryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2EndpointConnection")]
     [OutputType("Amazon.EC2.Model.VpcEndpointConnection")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVpcEndpointConnections API operation.", Operation = new[] {"DescribeVpcEndpointConnections"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointConnectionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVpcEndpointConnections API operation.", Operation = new[] {"DescribeVpcEndpointConnections"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointConnectionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VpcEndpointConnection or Amazon.EC2.Model.DescribeVpcEndpointConnectionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.VpcEndpointConnection objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVpcEndpointConnectionsResponse) can be returned by specifying '-Select *'."
@@ -61,14 +61,15 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Filter
         /// <summary>
         /// <para>
-        /// <para>The filters.</para><ul><li><para><c>ip-address-type</c> - The IP address type (<c>ipv4</c> | <c>ipv6</c>).</para></li><li><para><c>service-id</c> - The ID of the service.</para></li><li><para><c>vpc-endpoint-owner</c> - The ID of the Amazon Web Services account ID that owns
+        /// <para>The filters.</para><ul><li><para><c>ip-address-type</c> - The IP address type (<c>ipv4</c> | <c>ipv6</c>).</para></li><li><para><c>service-id</c> - The ID of the service.</para></li><li><para><c>transit-gateway-attachment-id</c> - The ID of the transit gateway attachment.</para></li><li><para><c>vpc-endpoint-owner</c> - The ID of the Amazon Web Services account ID that owns
         /// the endpoint.</para></li><li><para><c>vpc-endpoint-region</c> - The Region of the endpoint or <c>cross-region</c> to
         /// find endpoints for other Regions.</para></li><li><para><c>vpc-endpoint-state</c> - The state of the endpoint (<c>pendingAcceptance</c> |
         /// <c>pending</c> | <c>available</c> | <c>deleting</c> | <c>deleted</c> | <c>rejected</c>
         /// | <c>failed</c>).</para></li><li><para><c>vpc-endpoint-id</c> - The ID of the endpoint.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -346,7 +347,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVpcEndpointConnectionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVpcEndpointConnectionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVpcEndpointConnections");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVpcEndpointConnections");
             try
             {
                 return client.DescribeVpcEndpointConnectionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

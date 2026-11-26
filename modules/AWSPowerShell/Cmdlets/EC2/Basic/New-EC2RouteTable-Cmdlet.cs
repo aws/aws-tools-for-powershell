@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2RouteTable", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.RouteTable")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateRouteTable API operation.", Operation = new[] {"CreateRouteTable"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateRouteTableResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateRouteTable API operation.", Operation = new[] {"CreateRouteTable"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateRouteTableResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.RouteTable or Amazon.EC2.Model.CreateRouteTableResponse",
         "This cmdlet returns an Amazon.EC2.Model.RouteTable object.",
         "The service call response (type Amazon.EC2.Model.CreateRouteTableResponse) can be returned by specifying '-Select *'."
@@ -68,9 +68,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to assign to the route table.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -234,7 +235,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateRouteTableResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateRouteTableRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateRouteTable");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateRouteTable");
             try
             {
                 return client.CreateRouteTableAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -54,7 +54,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMParameterList")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.ParameterMetadata")]
-    [AWSCmdlet("Calls the AWS Systems Manager DescribeParameters API operation.", Operation = new[] {"DescribeParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeParametersResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DescribeParameters API operation.", Operation = new[] {"DescribeParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeParametersResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.ParameterMetadata or Amazon.SimpleSystemsManagement.Model.DescribeParametersResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.ParameterMetadata objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.DescribeParametersResponse) can be returned by specifying '-Select *'."
@@ -69,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>This data type is deprecated. Instead, use <c>ParameterFilters</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -84,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>Filters to limit the request results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -410,7 +412,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DescribeParametersResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DescribeParametersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DescribeParameters");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DescribeParameters");
             try
             {
                 return client.DescribeParametersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

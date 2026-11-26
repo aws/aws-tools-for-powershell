@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2InstanceConnectEndpoint", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.Ec2InstanceConnectEndpoint")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateInstanceConnectEndpoint API operation.", Operation = new[] {"CreateInstanceConnectEndpoint"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateInstanceConnectEndpointResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateInstanceConnectEndpoint API operation.", Operation = new[] {"CreateInstanceConnectEndpoint"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateInstanceConnectEndpointResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.Ec2InstanceConnectEndpoint or Amazon.EC2.Model.CreateInstanceConnectEndpointResponse",
         "This cmdlet returns an Amazon.EC2.Model.Ec2InstanceConnectEndpoint object.",
         "The service call response (type Amazon.EC2.Model.CreateInstanceConnectEndpointResponse) can be returned by specifying '-Select *'."
@@ -97,9 +97,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>One or more security groups to associate with the endpoint. If you don't specify a
         /// security group, the default security group for your VPC will be associated with the
         /// endpoint.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -129,9 +130,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply to the EC2 Instance Connect Endpoint during creation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -295,7 +297,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateInstanceConnectEndpointResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateInstanceConnectEndpointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateInstanceConnectEndpoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateInstanceConnectEndpoint");
             try
             {
                 return client.CreateInstanceConnectEndpointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMDocumentList")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.DocumentIdentifier")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListDocuments API operation.", Operation = new[] {"ListDocuments"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListDocumentsResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListDocuments API operation.", Operation = new[] {"ListDocuments"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListDocumentsResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.DocumentIdentifier or Amazon.SimpleSystemsManagement.Model.ListDocumentsResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.DocumentIdentifier objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListDocumentsResponse) can be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>This data type is deprecated. Instead, use <c>Filters</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -67,13 +68,14 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>One or more <c>DocumentKeyValuesFilter</c> objects. Use a filter to return a more
         /// specific list of results. For keys, you can specify one or more key-value pair tags
         /// that have been applied to a document. Other valid keys include <c>Owner</c>, <c>Name</c>,
-        /// <c>PlatformTypes</c>, <c>DocumentType</c>, and <c>TargetType</c>. For example, to
-        /// return documents you own use <c>Key=Owner,Values=Self</c>. To specify a custom key-value
-        /// pair, use the format <c>Key=tag:tagName,Values=valueName</c>.</para><note><para>This API operation only supports filtering documents by using a single tag key and
+        /// <c>PlatformTypes</c>, <c>DocumentType</c>, <c>TargetType</c>, and <c>CloudProviders</c>.
+        /// For example, to return documents you own use <c>Key=Owner,Values=Self</c>. To specify
+        /// a custom key-value pair, use the format <c>Key=tag:tagName,Values=valueName</c>.</para><note><para>This API operation only supports filtering documents by using a single tag key and
         /// one or more tag values. For example: <c>Key=tag:tagName,Values=valueName1,valueName2</c></para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -372,7 +374,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListDocumentsResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListDocumentsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListDocuments");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListDocuments");
             try
             {
                 return client.ListDocumentsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

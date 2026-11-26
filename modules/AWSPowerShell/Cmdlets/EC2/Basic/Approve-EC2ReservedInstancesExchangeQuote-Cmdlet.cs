@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Approve", "EC2ReservedInstancesExchangeQuote", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) AcceptReservedInstancesExchangeQuote API operation.", Operation = new[] {"AcceptReservedInstancesExchangeQuote"}, SelectReturnType = typeof(Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteResponse), LegacyAlias="Confirm-EC2ReservedInstancesExchangeQuote")]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud AcceptReservedInstancesExchangeQuote API operation.", Operation = new[] {"AcceptReservedInstancesExchangeQuote"}, SelectReturnType = typeof(Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteResponse), LegacyAlias="Confirm-EC2ReservedInstancesExchangeQuote")]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The IDs of the Convertible Reserved Instances to exchange for another Convertible
         /// Reserved Instance of the same or higher value.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -86,9 +87,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The configuration of the target Convertible Reserved Instance to exchange for your
         /// current Convertible Reserved Instances.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -221,7 +223,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.AcceptReservedInstancesExchangeQuoteRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "AcceptReservedInstancesExchangeQuote");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "AcceptReservedInstancesExchangeQuote");
             try
             {
                 return client.AcceptReservedInstancesExchangeQuoteAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

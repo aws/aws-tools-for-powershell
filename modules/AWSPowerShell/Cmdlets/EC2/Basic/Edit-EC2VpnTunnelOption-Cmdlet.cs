@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Edit", "EC2VpnTunnelOption", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.VpnConnection")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) ModifyVpnTunnelOptions API operation.", Operation = new[] {"ModifyVpnTunnelOptions"}, SelectReturnType = typeof(Amazon.EC2.Model.ModifyVpnTunnelOptionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud ModifyVpnTunnelOptions API operation.", Operation = new[] {"ModifyVpnTunnelOptions"}, SelectReturnType = typeof(Amazon.EC2.Model.ModifyVpnTunnelOptionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VpnConnection or Amazon.EC2.Model.ModifyVpnTunnelOptionsResponse",
         "This cmdlet returns an Amazon.EC2.Model.VpnConnection object.",
         "The service call response (type Amazon.EC2.Model.ModifyVpnTunnelOptionsResponse) can be returned by specifying '-Select *'."
@@ -134,9 +134,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IKE versions that are permitted for the VPN tunnel.</para><para>Valid values: <c>ikev1</c> | <c>ikev2</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -178,15 +179,35 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         public System.String CloudWatchLogOptions_LogOutputFormat { get; set; }
         #endregion
         
+        #region Parameter TunnelOptions_Phase1AdditionalKeyExchange
+        /// <summary>
+        /// <para>
+        /// <para>One or more additional key exchange rounds that are permitted for the VPN tunnel for
+        /// phase 1 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman
+        /// exchange. Each round must have a unique round number.</para><para>Additional key exchanges are supported only with IKEv2. You can't specify a <c>required</c>
+        /// round if <c>IKEVersions</c> contains only <c>ikev1</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("TunnelOptions_Phase1AdditionalKeyExchanges")]
+        public Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest[] TunnelOptions_Phase1AdditionalKeyExchange { get; set; }
+        #endregion
+        
         #region Parameter TunnelOptions_Phase1DHGroupNumber
         /// <summary>
         /// <para>
         /// <para>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
         /// phase 1 IKE negotiations.</para><para>Valid values: <c>2</c> | <c>14</c> | <c>15</c> | <c>16</c> | <c>17</c> | <c>18</c>
-        /// | <c>19</c> | <c>20</c> | <c>21</c> | <c>22</c> | <c>23</c> | <c>24</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// | <c>19</c> | <c>20</c> | <c>21</c> | <c>22</c> | <c>23</c> | <c>24</c> | <c>35</c></para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -200,9 +221,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more encryption algorithms that are permitted for the VPN tunnel for phase
         /// 1 IKE negotiations.</para><para>Valid values: <c>AES128</c> | <c>AES256</c> | <c>AES128-GCM-16</c> | <c>AES256-GCM-16</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -216,9 +238,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more integrity algorithms that are permitted for the VPN tunnel for phase 1
         /// IKE negotiations.</para><para>Valid values: <c>SHA1</c> | <c>SHA2-256</c> | <c>SHA2-384</c> | <c>SHA2-512</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -238,15 +261,36 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         public System.Int32? TunnelOptions_Phase1LifetimeSecond { get; set; }
         #endregion
         
+        #region Parameter TunnelOptions_Phase2AdditionalKeyExchange
+        /// <summary>
+        /// <para>
+        /// <para>One or more additional key exchange rounds that are permitted for the VPN tunnel for
+        /// phase 2 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman
+        /// exchange. Each round must have a unique round number.</para><para>Additional key exchanges are supported only with IKEv2. You can't specify a <c>required</c>
+        /// round if <c>IKEVersions</c> contains only <c>ikev1</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("TunnelOptions_Phase2AdditionalKeyExchanges")]
+        public Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest[] TunnelOptions_Phase2AdditionalKeyExchange { get; set; }
+        #endregion
+        
         #region Parameter TunnelOptions_Phase2DHGroupNumber
         /// <summary>
         /// <para>
         /// <para>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
         /// phase 2 IKE negotiations.</para><para>Valid values: <c>2</c> | <c>5</c> | <c>14</c> | <c>15</c> | <c>16</c> | <c>17</c>
-        /// | <c>18</c> | <c>19</c> | <c>20</c> | <c>21</c> | <c>22</c> | <c>23</c> | <c>24</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// | <c>18</c> | <c>19</c> | <c>20</c> | <c>21</c> | <c>22</c> | <c>23</c> | <c>24</c>
+        /// | <c>35</c> | <c>36</c> | <c>37</c></para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -260,9 +304,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more encryption algorithms that are permitted for the VPN tunnel for phase
         /// 2 IKE negotiations.</para><para>Valid values: <c>AES128</c> | <c>AES256</c> | <c>AES128-GCM-16</c> | <c>AES256-GCM-16</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -276,9 +321,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more integrity algorithms that are permitted for the VPN tunnel for phase 2
         /// IKE negotiations.</para><para>Valid values: <c>SHA1</c> | <c>SHA2-256</c> | <c>SHA2-384</c> | <c>SHA2-512</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -499,6 +545,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             context.CloudWatchLogOptions_LogEnabled = this.CloudWatchLogOptions_LogEnabled;
             context.CloudWatchLogOptions_LogGroupArn = this.CloudWatchLogOptions_LogGroupArn;
             context.CloudWatchLogOptions_LogOutputFormat = this.CloudWatchLogOptions_LogOutputFormat;
+            if (this.TunnelOptions_Phase1AdditionalKeyExchange != null)
+            {
+                context.TunnelOptions_Phase1AdditionalKeyExchange = new List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest>(this.TunnelOptions_Phase1AdditionalKeyExchange);
+            }
             if (this.TunnelOptions_Phase1DHGroupNumber != null)
             {
                 context.TunnelOptions_Phase1DHGroupNumber = new List<Amazon.EC2.Model.Phase1DHGroupNumbersRequestListValue>(this.TunnelOptions_Phase1DHGroupNumber);
@@ -512,6 +562,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 context.TunnelOptions_Phase1IntegrityAlgorithm = new List<Amazon.EC2.Model.Phase1IntegrityAlgorithmsRequestListValue>(this.TunnelOptions_Phase1IntegrityAlgorithm);
             }
             context.TunnelOptions_Phase1LifetimeSecond = this.TunnelOptions_Phase1LifetimeSecond;
+            if (this.TunnelOptions_Phase2AdditionalKeyExchange != null)
+            {
+                context.TunnelOptions_Phase2AdditionalKeyExchange = new List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest>(this.TunnelOptions_Phase2AdditionalKeyExchange);
+            }
             if (this.TunnelOptions_Phase2DHGroupNumber != null)
             {
                 context.TunnelOptions_Phase2DHGroupNumber = new List<Amazon.EC2.Model.Phase2DHGroupNumbersRequestListValue>(this.TunnelOptions_Phase2DHGroupNumber);
@@ -618,6 +672,16 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 request.TunnelOptions.IKEVersions = requestTunnelOptions_tunnelOptions_IKEVersion;
                 requestTunnelOptionsIsNull = false;
             }
+            List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest> requestTunnelOptions_tunnelOptions_Phase1AdditionalKeyExchange = null;
+            if (cmdletContext.TunnelOptions_Phase1AdditionalKeyExchange != null)
+            {
+                requestTunnelOptions_tunnelOptions_Phase1AdditionalKeyExchange = cmdletContext.TunnelOptions_Phase1AdditionalKeyExchange;
+            }
+            if (requestTunnelOptions_tunnelOptions_Phase1AdditionalKeyExchange != null)
+            {
+                request.TunnelOptions.Phase1AdditionalKeyExchanges = requestTunnelOptions_tunnelOptions_Phase1AdditionalKeyExchange;
+                requestTunnelOptionsIsNull = false;
+            }
             List<Amazon.EC2.Model.Phase1DHGroupNumbersRequestListValue> requestTunnelOptions_tunnelOptions_Phase1DHGroupNumber = null;
             if (cmdletContext.TunnelOptions_Phase1DHGroupNumber != null)
             {
@@ -656,6 +720,16 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             if (requestTunnelOptions_tunnelOptions_Phase1LifetimeSecond != null)
             {
                 request.TunnelOptions.Phase1LifetimeSeconds = requestTunnelOptions_tunnelOptions_Phase1LifetimeSecond.Value;
+                requestTunnelOptionsIsNull = false;
+            }
+            List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest> requestTunnelOptions_tunnelOptions_Phase2AdditionalKeyExchange = null;
+            if (cmdletContext.TunnelOptions_Phase2AdditionalKeyExchange != null)
+            {
+                requestTunnelOptions_tunnelOptions_Phase2AdditionalKeyExchange = cmdletContext.TunnelOptions_Phase2AdditionalKeyExchange;
+            }
+            if (requestTunnelOptions_tunnelOptions_Phase2AdditionalKeyExchange != null)
+            {
+                request.TunnelOptions.Phase2AdditionalKeyExchanges = requestTunnelOptions_tunnelOptions_Phase2AdditionalKeyExchange;
                 requestTunnelOptionsIsNull = false;
             }
             List<Amazon.EC2.Model.Phase2DHGroupNumbersRequestListValue> requestTunnelOptions_tunnelOptions_Phase2DHGroupNumber = null;
@@ -906,7 +980,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.ModifyVpnTunnelOptionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.ModifyVpnTunnelOptionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "ModifyVpnTunnelOptions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "ModifyVpnTunnelOptions");
             try
             {
                 return client.ModifyVpnTunnelOptionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -939,10 +1013,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             public System.Boolean? CloudWatchLogOptions_LogEnabled { get; set; }
             public System.String CloudWatchLogOptions_LogGroupArn { get; set; }
             public System.String CloudWatchLogOptions_LogOutputFormat { get; set; }
+            public List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest> TunnelOptions_Phase1AdditionalKeyExchange { get; set; }
             public List<Amazon.EC2.Model.Phase1DHGroupNumbersRequestListValue> TunnelOptions_Phase1DHGroupNumber { get; set; }
             public List<Amazon.EC2.Model.Phase1EncryptionAlgorithmsRequestListValue> TunnelOptions_Phase1EncryptionAlgorithm { get; set; }
             public List<Amazon.EC2.Model.Phase1IntegrityAlgorithmsRequestListValue> TunnelOptions_Phase1IntegrityAlgorithm { get; set; }
             public System.Int32? TunnelOptions_Phase1LifetimeSecond { get; set; }
+            public List<Amazon.EC2.Model.VpnAdditionalKeyExchangeRequest> TunnelOptions_Phase2AdditionalKeyExchange { get; set; }
             public List<Amazon.EC2.Model.Phase2DHGroupNumbersRequestListValue> TunnelOptions_Phase2DHGroupNumber { get; set; }
             public List<Amazon.EC2.Model.Phase2EncryptionAlgorithmsRequestListValue> TunnelOptions_Phase2EncryptionAlgorithm { get; set; }
             public List<Amazon.EC2.Model.Phase2IntegrityAlgorithmsRequestListValue> TunnelOptions_Phase2IntegrityAlgorithm { get; set; }

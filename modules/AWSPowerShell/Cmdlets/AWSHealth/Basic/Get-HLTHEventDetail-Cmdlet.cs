@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
     /// </summary>
     [Cmdlet("Get", "HLTHEventDetail")]
     [OutputType("Amazon.AWSHealth.Model.DescribeEventDetailsResponse")]
-    [AWSCmdlet("Calls the AWS Health DescribeEventDetails API operation.", Operation = new[] {"DescribeEventDetails"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeEventDetailsResponse))]
+    [AWSCmdlet("Calls the AWS Health APIs and Notifications DescribeEventDetails API operation.", Operation = new[] {"DescribeEventDetails"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeEventDetailsResponse))]
     [AWSCmdletOutput("Amazon.AWSHealth.Model.DescribeEventDetailsResponse",
         "This cmdlet returns an Amazon.AWSHealth.Model.DescribeEventDetailsResponse object containing multiple properties."
     )]
@@ -64,9 +64,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>A list of event ARNs (unique identifiers). For example: <c>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
         /// "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -193,7 +194,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         
         private Amazon.AWSHealth.Model.DescribeEventDetailsResponse CallAWSServiceOperation(IAmazonAWSHealth client, Amazon.AWSHealth.Model.DescribeEventDetailsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health", "DescribeEventDetails");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health APIs and Notifications", "DescribeEventDetails");
             try
             {
                 return client.DescribeEventDetailsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

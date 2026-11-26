@@ -48,6 +48,8 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// </para></li><li><para>
     /// To see field index policies, you must have the <c>logs:DescribeIndexPolicies</c> and
     /// <c>logs:DescribeAccountPolicies</c> permissions.
+    /// </para></li><li><para>
+    /// To see retention policies, you must have the <c>logs:DescribeAccountPolicies</c> permission.
     /// </para></li></ul><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CWLAccountPolicy")]
@@ -70,9 +72,10 @@ namespace Amazon.PowerShell.Cmdlets.CWL
         /// unified cross-account observability, you can use this to specify the account ID of
         /// a source account. If you do, the operation returns the account policy for the specified
         /// account. Currently, you can specify only one account ID in this parameter.</para><para>If you omit this parameter, only the policy in the current account is returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Get", "DOCDBEngineVersion")]
     [OutputType("Amazon.DocDB.Model.DBEngineVersion")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) DescribeDBEngineVersions API operation.", Operation = new[] {"DescribeDBEngineVersions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeDBEngineVersionsResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility DescribeDBEngineVersions API operation.", Operation = new[] {"DescribeDBEngineVersions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeDBEngineVersionsResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.DBEngineVersion or Amazon.DocDB.Model.DescribeDBEngineVersionsResponse",
         "This cmdlet returns a collection of Amazon.DocDB.Model.DBEngineVersion objects.",
         "The service call response (type Amazon.DocDB.Model.DescribeDBEngineVersionsResponse) can be returned by specifying '-Select *'."
@@ -90,9 +90,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>This parameter is not currently supported.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -443,7 +444,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.DescribeDBEngineVersionsResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.DescribeDBEngineVersionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "DescribeDBEngineVersions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "DescribeDBEngineVersions");
             try
             {
                 return client.DescribeDBEngineVersionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

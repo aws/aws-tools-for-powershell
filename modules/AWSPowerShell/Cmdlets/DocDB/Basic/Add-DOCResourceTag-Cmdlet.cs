@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Add", "DOCResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) AddTagsToResource API operation.", Operation = new[] {"AddTagsToResource"}, SelectReturnType = typeof(Amazon.DocDB.Model.AddTagsToResourceResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility AddTagsToResource API operation.", Operation = new[] {"AddTagsToResource"}, SelectReturnType = typeof(Amazon.DocDB.Model.AddTagsToResourceResponse))]
     [AWSCmdletOutput("None or Amazon.DocDB.Model.AddTagsToResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.DocDB.Model.AddTagsToResourceResponse) be returned by specifying '-Select *'."
@@ -70,9 +70,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>The tags to be assigned to the Amazon DocumentDB resource.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -209,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.AddTagsToResourceResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.AddTagsToResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "AddTagsToResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "AddTagsToResource");
             try
             {
                 return client.AddTagsToResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

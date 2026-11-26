@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.DDB
         /// <para>
         /// <para>One or more substitution tokens for attribute names in an expression. Use the <c>#</c>
         /// character in an expression to dereference an attribute name.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -78,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.DDB
         /// <para>
         /// <para>One or more values that can be substituted in an expression. Use the <c>:</c> character
         /// in an expression to dereference an attribute value.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -134,9 +136,8 @@ namespace Amazon.PowerShell.Cmdlets.DDB
         /// <para>
         /// <para>A condition expression used to filter the vector search results. The expression can
         /// reference attributes defined in the vector index search schema, including <c>HASH</c>
-        /// and <c>INLINE_FILTER</c> key elements.</para><para>Only the equality operator (<c>=</c>) is supported for <c>HASH</c> attributes. Comparison
-        /// and range operators are supported for <c>INLINE_FILTER</c> attributes. Only top-level
-        /// attributes from the search schema can be referenced.</para>
+        /// and <c>INLINE_FILTER</c> key elements.</para><para>The <c>HASH</c> and <c>INLINE_FILTER</c> attributes support only the equality operator
+        /// (<c>=</c>). You can reference only top-level attributes from the search schema.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -149,9 +150,10 @@ namespace Amazon.PowerShell.Cmdlets.DDB
         /// <para>The search vector to compare against the indexed vectors. Each element is a 32-bit
         /// IEEE-754 floating point number, provided in DynamoDB list format.</para><para>The number of dimensions must match the number of dimensions configured for the vector
         /// index.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

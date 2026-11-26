@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRPullThroughCacheRule")]
     [OutputType("Amazon.ECR.Model.PullThroughCacheRule")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry DescribePullThroughCacheRules API operation.", Operation = new[] {"DescribePullThroughCacheRules"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribePullThroughCacheRulesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry DescribePullThroughCacheRules API operation.", Operation = new[] {"DescribePullThroughCacheRules"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribePullThroughCacheRulesResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.PullThroughCacheRule or Amazon.ECR.Model.DescribePullThroughCacheRulesResponse",
         "This cmdlet returns a collection of Amazon.ECR.Model.PullThroughCacheRule objects.",
         "The service call response (type Amazon.ECR.Model.DescribePullThroughCacheRulesResponse) can be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>The Amazon ECR repository prefixes associated with the pull through cache rules to
         /// return. If no repository prefix value is specified, all pull through cache rules are
         /// returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -244,7 +245,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.DescribePullThroughCacheRulesResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.DescribePullThroughCacheRulesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "DescribePullThroughCacheRules");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "DescribePullThroughCacheRules");
             try
             {
                 return client.DescribePullThroughCacheRulesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

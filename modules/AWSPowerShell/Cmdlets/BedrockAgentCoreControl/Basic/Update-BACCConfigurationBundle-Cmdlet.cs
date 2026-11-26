@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("Update", "BACCConfigurationBundle", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer UpdateConfigurationBundle API operation.", Operation = new[] {"UpdateConfigurationBundle"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control UpdateConfigurationBundle API operation.", Operation = new[] {"UpdateConfigurationBundle"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse object containing multiple properties."
     )]
@@ -115,9 +115,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The updated component configurations. Creates a new version of the bundle.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -165,9 +166,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// single parent. Merge commits have two parents: the target branch parent and the source
         /// branch parent. If the branch already exists, the first parent must be the latest version
         /// on that branch.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -398,7 +400,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.UpdateConfigurationBundleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "UpdateConfigurationBundle");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "UpdateConfigurationBundle");
             try
             {
                 return client.UpdateConfigurationBundleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

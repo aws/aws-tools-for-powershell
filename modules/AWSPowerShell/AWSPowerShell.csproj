@@ -54,13 +54,16 @@
       then it cannot load the version specified here. So we compile with an older version but ship the newer version that .NET SDK ships.
       -->
     <PackageReference Include="System.Text.Json" Version="6.0.11" />
-    <!-- Pin System.Memory to 4.5.5 to match the version AWSSDK.Core and service DLLs were compiled against (asm 4.0.1.2).
+    <!-- Pin System.Memory to 4.6.3 to match the version AWSSDK.Core 4.1 and service DLLs are compiled against (asm 4.0.2.0 netstandard2.0, 4.0.5.0 net472).
          System.Text.Json 6.0.11 transitively pulls 4.5.4 (asm 4.0.1.1), causing MSB3277 against every AWSSDK DLL. -->
-    <PackageReference Include="System.Memory" Version="4.5.5" />
+    <PackageReference Include="System.Memory" Version="4.6.3" />
   </ItemGroup>  
   <ItemGroup Condition="'$(TargetFramework)'=='net472'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="All" />
     <PackageReference Include="Microsoft.PowerShell.5.1.ReferenceAssemblies" Version="1.0.0" PrivateAssets="All" />
+    <!-- Pin System.ValueTuple to 4.6.1 (asm 4.0.5.0) to match the AWS SDK for .NET 4.1 net472 dependencies (System.Formats.Cbor).
+         System.Text.Json 6.0.11 transitively pulls 4.5.0 (asm 4.0.3.0), causing MSB3277 for net472. -->
+    <PackageReference Include="System.ValueTuple" Version="4.6.1" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net.Http" />
@@ -68,6 +71,9 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
+    <Reference Include="AWSSDK.AbuseSignal">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AbuseSignal.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.AccessAnalyzer">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AccessAnalyzer.dll</HintPath>
     </Reference>
@@ -77,8 +83,14 @@
     <Reference Include="AWSSDK.AccountAccess">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AccountAccess.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.AccountAccessRuntime">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AccountAccessRuntime.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ACMPCA">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ACMPCA.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.AgentDiscovery">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AgentDiscovery.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AgentRegistry">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AgentRegistry.dll</HintPath>
@@ -106,6 +118,9 @@
     </Reference>
     <Reference Include="AWSSDK.ApiGatewayV2">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ApiGatewayV2.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.APIPortal">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.APIPortal.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AppConfig">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppConfig.dll</HintPath>
@@ -413,8 +428,14 @@
     <Reference Include="AWSSDK.ConnectParticipant">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ConnectParticipant.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.ConnectScheduling">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ConnectScheduling.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ConnectWisdomService">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ConnectWisdomService.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Continuum">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Continuum.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.ControlCatalog">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ControlCatalog.dll</HintPath>
@@ -545,6 +566,9 @@
     <Reference Include="AWSSDK.Elasticsearch">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Elasticsearch.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.ELBProxy">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ELBProxy.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ElementalInference">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ElementalInference.dll</HintPath>
     </Reference>
@@ -568,12 +592,6 @@
     </Reference>
     <Reference Include="AWSSDK.Evs">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Evs.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.Finspace">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Finspace.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.FinSpaceData">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.FinSpaceData.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.FIS">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.FIS.dll</HintPath>
@@ -652,9 +670,6 @@
     </Reference>
     <Reference Include="AWSSDK.Imagebuilder">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Imagebuilder.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.ImportExport">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.ImportExport.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.Inspector">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Inspector.dll</HintPath>
@@ -956,6 +971,9 @@
     <Reference Include="AWSSDK.Omics">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Omics.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.OpenSearchMemory">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.OpenSearchMemory.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.OpenSearchServerless">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.OpenSearchServerless.dll</HintPath>
     </Reference>
@@ -980,6 +998,9 @@
     <Reference Include="AWSSDK.PartnerCentralChannel">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralChannel.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.PartnerCentralMarketing">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralMarketing.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.PartnerCentralRevenueMeasurement">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralRevenueMeasurement.dll</HintPath>
     </Reference>
@@ -991,6 +1012,9 @@
     </Reference>
     <Reference Include="AWSSDK.PaymentCryptographyData">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PaymentCryptographyData.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Payments">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Payments.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.PcaConnectorAd">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PcaConnectorAd.dll</HintPath>
@@ -1148,8 +1172,14 @@
     <Reference Include="AWSSDK.SageMakerFeatureStoreRuntime">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SageMakerFeatureStoreRuntime.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.SageMakerGatewayRuntime">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SageMakerGatewayRuntime.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.SageMakerGeospatial">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SageMakerGeospatial.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SageMakerInferenceRouterRuntime">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SageMakerInferenceRouterRuntime.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.SagemakerJobRuntime">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SagemakerJobRuntime.dll</HintPath>
@@ -1301,9 +1331,6 @@
     <Reference Include="AWSSDK.TimestreamWrite">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.TimestreamWrite.dll</HintPath>
     </Reference>
-    <Reference Include="AWSSDK.Tnb">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Tnb.dll</HintPath>
-    </Reference>
     <Reference Include="AWSSDK.TranscribeService">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.TranscribeService.dll</HintPath>
     </Reference>
@@ -1379,6 +1406,9 @@
     <PackageReference Include="System.Runtime.InteropServices" Version="4.3.0" />
     <PackageReference Include="System.Reflection.TypeExtensions" Version="4.3.0" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+    <Reference Include="AWSSDK.AbuseSignal">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AbuseSignal.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.AccessAnalyzer">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AccessAnalyzer.dll</HintPath>
     </Reference>
@@ -1388,8 +1418,14 @@
     <Reference Include="AWSSDK.AccountAccess">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AccountAccess.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.AccountAccessRuntime">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AccountAccessRuntime.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ACMPCA">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ACMPCA.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.AgentDiscovery">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AgentDiscovery.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AgentRegistry">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AgentRegistry.dll</HintPath>
@@ -1417,6 +1453,9 @@
     </Reference>
     <Reference Include="AWSSDK.ApiGatewayV2">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ApiGatewayV2.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.APIPortal">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.APIPortal.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AppConfig">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppConfig.dll</HintPath>
@@ -1724,8 +1763,14 @@
     <Reference Include="AWSSDK.ConnectParticipant">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ConnectParticipant.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.ConnectScheduling">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ConnectScheduling.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ConnectWisdomService">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ConnectWisdomService.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Continuum">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Continuum.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.ControlCatalog">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ControlCatalog.dll</HintPath>
@@ -1856,6 +1901,9 @@
     <Reference Include="AWSSDK.Elasticsearch">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Elasticsearch.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.ELBProxy">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ELBProxy.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.ElementalInference">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ElementalInference.dll</HintPath>
     </Reference>
@@ -1879,12 +1927,6 @@
     </Reference>
     <Reference Include="AWSSDK.Evs">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Evs.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.Finspace">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Finspace.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.FinSpaceData">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.FinSpaceData.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.FIS">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.FIS.dll</HintPath>
@@ -1963,9 +2005,6 @@
     </Reference>
     <Reference Include="AWSSDK.Imagebuilder">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Imagebuilder.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.ImportExport">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.ImportExport.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.Inspector">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Inspector.dll</HintPath>
@@ -2267,6 +2306,9 @@
     <Reference Include="AWSSDK.Omics">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Omics.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.OpenSearchMemory">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.OpenSearchMemory.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.OpenSearchServerless">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.OpenSearchServerless.dll</HintPath>
     </Reference>
@@ -2291,6 +2333,9 @@
     <Reference Include="AWSSDK.PartnerCentralChannel">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralChannel.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.PartnerCentralMarketing">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralMarketing.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.PartnerCentralRevenueMeasurement">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralRevenueMeasurement.dll</HintPath>
     </Reference>
@@ -2302,6 +2347,9 @@
     </Reference>
     <Reference Include="AWSSDK.PaymentCryptographyData">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PaymentCryptographyData.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Payments">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Payments.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.PcaConnectorAd">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PcaConnectorAd.dll</HintPath>
@@ -2459,8 +2507,14 @@
     <Reference Include="AWSSDK.SageMakerFeatureStoreRuntime">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SageMakerFeatureStoreRuntime.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.SageMakerGatewayRuntime">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SageMakerGatewayRuntime.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.SageMakerGeospatial">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SageMakerGeospatial.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SageMakerInferenceRouterRuntime">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SageMakerInferenceRouterRuntime.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.SagemakerJobRuntime">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SagemakerJobRuntime.dll</HintPath>
@@ -2611,9 +2665,6 @@
     </Reference>
     <Reference Include="AWSSDK.TimestreamWrite">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.TimestreamWrite.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.Tnb">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Tnb.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.TranscribeService">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.TranscribeService.dll</HintPath>

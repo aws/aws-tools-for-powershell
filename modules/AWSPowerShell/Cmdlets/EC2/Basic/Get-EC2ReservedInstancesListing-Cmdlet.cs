@@ -58,7 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ReservedInstancesListing")]
     [OutputType("Amazon.EC2.Model.ReservedInstancesListing")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeReservedInstancesListings API operation.", Operation = new[] {"DescribeReservedInstancesListings"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReservedInstancesListingsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeReservedInstancesListings API operation.", Operation = new[] {"DescribeReservedInstancesListings"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReservedInstancesListingsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ReservedInstancesListing or Amazon.EC2.Model.DescribeReservedInstancesListingsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ReservedInstancesListing objects.",
         "The service call response (type Amazon.EC2.Model.DescribeReservedInstancesListingsResponse) can be returned by specifying '-Select *'."
@@ -74,9 +74,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters.</para><ul><li><para><c>reserved-instances-id</c> - The ID of the Reserved Instances.</para></li><li><para><c>reserved-instances-listing-id</c> - The ID of the Reserved Instances listing.</para></li><li><para><c>status</c> - The status of the Reserved Instance listing (<c>pending</c> | <c>active</c>
         /// | <c>cancelled</c> | <c>closed</c>).</para></li><li><para><c>status-message</c> - The reason for the status.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -204,7 +205,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeReservedInstancesListingsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeReservedInstancesListingsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeReservedInstancesListings");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeReservedInstancesListings");
             try
             {
                 return client.DescribeReservedInstancesListingsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

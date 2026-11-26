@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ClientVpnTargetNetwork")]
     [OutputType("Amazon.EC2.Model.TargetNetwork")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeClientVpnTargetNetworks API operation.", Operation = new[] {"DescribeClientVpnTargetNetworks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnTargetNetworksResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeClientVpnTargetNetworks API operation.", Operation = new[] {"DescribeClientVpnTargetNetworks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnTargetNetworksResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TargetNetwork or Amazon.EC2.Model.DescribeClientVpnTargetNetworksResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TargetNetwork objects.",
         "The service call response (type Amazon.EC2.Model.DescribeClientVpnTargetNetworksResponse) can be returned by specifying '-Select *'."
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the target network associations.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -93,9 +94,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more filters. Filter names and values are case-sensitive.</para><ul><li><para><c>association-id</c> - The ID of the association.</para></li><li><para><c>target-network-id</c> - The ID of the subnet specified as the target network.</para></li><li><para><c>vpc-id</c> - The ID of the VPC in which the target network is located.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -405,7 +407,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeClientVpnTargetNetworksResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeClientVpnTargetNetworksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeClientVpnTargetNetworks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeClientVpnTargetNetworks");
             try
             {
                 return client.DescribeClientVpnTargetNetworksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

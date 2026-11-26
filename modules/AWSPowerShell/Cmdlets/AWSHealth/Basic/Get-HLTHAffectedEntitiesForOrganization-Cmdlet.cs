@@ -53,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
     /// </summary>
     [Cmdlet("Get", "HLTHAffectedEntitiesForOrganization")]
     [OutputType("Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse")]
-    [AWSCmdlet("Calls the AWS Health DescribeAffectedEntitiesForOrganization API operation.", Operation = new[] {"DescribeAffectedEntitiesForOrganization"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse))]
+    [AWSCmdlet("Calls the AWS Health APIs and Notifications DescribeAffectedEntitiesForOrganization API operation.", Operation = new[] {"DescribeAffectedEntitiesForOrganization"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse))]
     [AWSCmdletOutput("Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse",
         "This cmdlet returns an Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse object containing multiple properties."
     )]
@@ -79,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>A JSON set of elements including the <c>awsAccountId</c>, <c>eventArn</c> and a set
         /// of <c>statusCodes</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -123,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A JSON set of elements including the <c>awsAccountId</c> and the <c>eventArn</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// <para>This parameter is deprecated.</para>
@@ -280,7 +282,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         
         private Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationResponse CallAWSServiceOperation(IAmazonAWSHealth client, Amazon.AWSHealth.Model.DescribeAffectedEntitiesForOrganizationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health", "DescribeAffectedEntitiesForOrganization");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health APIs and Notifications", "DescribeAffectedEntitiesForOrganization");
             try
             {
                 return client.DescribeAffectedEntitiesForOrganizationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMInventoryEntryList")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListInventoryEntries API operation.", Operation = new[] {"ListInventoryEntries"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListInventoryEntries API operation.", Operation = new[] {"ListInventoryEntries"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse object containing multiple properties."
     )]
@@ -48,9 +48,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more filters. Use a filter to return a more specific list of results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -327,7 +328,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListInventoryEntriesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListInventoryEntries");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListInventoryEntries");
             try
             {
                 return client.ListInventoryEntriesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

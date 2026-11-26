@@ -39,7 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// existing lifecycle configuration. Outposts buckets only support lifecycle configurations
     /// that delete/expire objects after a certain period of time and abort incomplete multipart
     /// uploads.
-    /// </para><para>
+    /// </para><para></para><para>
     /// All Amazon S3 on Outposts REST API requests for this action require an additional
     /// parameter of <c>x-amz-outpost-id</c> to be passed with the request. In addition, you
     /// must use an S3 on Outposts endpoint hostname prefix instead of <c>s3-control</c>.
@@ -53,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("Write", "S3CBucketLifecycleConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon S3 Control PutBucketLifecycleConfiguration API operation.", Operation = new[] {"PutBucketLifecycleConfiguration"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutBucketLifecycleConfigurationResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control PutBucketLifecycleConfiguration API operation.", Operation = new[] {"PutBucketLifecycleConfiguration"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutBucketLifecycleConfigurationResponse))]
     [AWSCmdletOutput("None or Amazon.S3Control.Model.PutBucketLifecycleConfigurationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.S3Control.Model.PutBucketLifecycleConfigurationResponse) be returned by specifying '-Select *'."
@@ -102,9 +102,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <summary>
         /// <para>
         /// <para>A lifecycle rule for individual objects in an Outposts bucket. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -254,7 +255,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.PutBucketLifecycleConfigurationResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.PutBucketLifecycleConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "PutBucketLifecycleConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "PutBucketLifecycleConfiguration");
             try
             {
                 return client.PutBucketLifecycleConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

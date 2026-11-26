@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2CapacityManagerMetricDimension")]
     [OutputType("Amazon.EC2.Model.CapacityManagerDimension")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetCapacityManagerMetricDimensions API operation.", Operation = new[] {"GetCapacityManagerMetricDimensions"}, SelectReturnType = typeof(Amazon.EC2.Model.GetCapacityManagerMetricDimensionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetCapacityManagerMetricDimensions API operation.", Operation = new[] {"GetCapacityManagerMetricDimensions"}, SelectReturnType = typeof(Amazon.EC2.Model.GetCapacityManagerMetricDimensionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.CapacityManagerDimension or Amazon.EC2.Model.GetCapacityManagerMetricDimensionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.CapacityManagerDimension objects.",
         "The service call response (type Amazon.EC2.Model.GetCapacityManagerMetricDimensionsResponse) can be returned by specifying '-Select *'."
@@ -82,9 +82,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para> Conditions to filter which dimension values are returned. Each filter specifies a
         /// dimension, comparison operator, and values to match against. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -97,9 +98,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para> The dimensions to group by when retrieving available dimension values. This determines
         /// which dimension combinations are returned. Required parameter. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -120,9 +122,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para> The metric names to use as an additional filter when retrieving dimensions. Only
         /// dimensions that have data for these metrics will be returned. Required parameter with
         /// maximum size of 1 for v1. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -382,7 +385,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetCapacityManagerMetricDimensionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetCapacityManagerMetricDimensionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetCapacityManagerMetricDimensions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetCapacityManagerMetricDimensions");
             try
             {
                 return client.GetCapacityManagerMetricDimensionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

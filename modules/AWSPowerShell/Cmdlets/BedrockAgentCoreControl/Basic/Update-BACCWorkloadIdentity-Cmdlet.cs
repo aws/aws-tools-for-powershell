@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("Update", "BACCWorkloadIdentity", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer UpdateWorkloadIdentity API operation.", Operation = new[] {"UpdateWorkloadIdentity"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control UpdateWorkloadIdentity API operation.", Operation = new[] {"UpdateWorkloadIdentity"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse object containing multiple properties."
     )]
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The new list of allowed OAuth2 return URLs for resources associated with this workload
         /// identity. This list replaces the existing list.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -193,7 +194,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.UpdateWorkloadIdentityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "UpdateWorkloadIdentity");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "UpdateWorkloadIdentity");
             try
             {
                 return client.UpdateWorkloadIdentityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

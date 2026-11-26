@@ -5,7 +5,7 @@
     <C2jFilename>ssm</C2jFilename>
     <AssemblyName>SimpleSystemsManagement</AssemblyName>
     <ServiceNounPrefix>SSM</ServiceNounPrefix>
-    <ServiceName>AWS Systems Manager</ServiceName>
+    <ServiceName>Amazon Simple Systems Manager (SSM)</ServiceName>
     <ServiceId>SSM</ServiceId>
     <ServiceClientInterface>IAmazonSimpleSystemsManagement</ServiceClientInterface>
     <ServiceClient>AmazonSimpleSystemsManagementClient</ServiceClient>
@@ -145,6 +145,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteResourcePolicy" Verb="Remove" Noun="ResourcePolicy" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeregisterDefaultHostManagementConfiguration" Verb="Unregister" Noun="DefaultHostManagementConfiguration" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -515,6 +519,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutResourcePolicy" OutputProperty="*" Verb="Write" Noun="ResourcePolicy" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RegisterDefaultHostManagementConfiguration" OutputProperty="RoleArn" Verb="Register" Noun="DefaultHostManagementConfiguration" ShouldProcessTarget="PermissionModel" PipelineParameter="PermissionModel" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2EndpointServicePermission")]
     [OutputType("Amazon.EC2.Model.AllowedPrincipal")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVpcEndpointServicePermissions API operation.", Operation = new[] {"DescribeVpcEndpointServicePermissions"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVpcEndpointServicePermissions API operation.", Operation = new[] {"DescribeVpcEndpointServicePermissions"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.AllowedPrincipal or Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.AllowedPrincipal objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsResponse) can be returned by specifying '-Select *'."
@@ -61,11 +61,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Filter
         /// <summary>
         /// <para>
-        /// <para>The filters.</para><ul><li><para><c>principal</c> - The ARN of the principal.</para></li><li><para><c>principal-type</c> - The principal type (<c>All</c> | <c>Service</c> | <c>OrganizationUnit</c>
+        /// <para>The filters.</para><ul><li><para><c>permission-type</c> - The permission type (<c>vpc-endpoint</c> | <c>transit-gateway-attachment</c>).</para></li><li><para><c>principal</c> - The ARN of the principal.</para></li><li><para><c>principal-type</c> - The principal type (<c>All</c> | <c>Service</c> | <c>OrganizationUnit</c>
         /// | <c>Account</c> | <c>User</c> | <c>Role</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -375,7 +376,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVpcEndpointServicePermissionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVpcEndpointServicePermissions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVpcEndpointServicePermissions");
             try
             {
                 return client.DescribeVpcEndpointServicePermissionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

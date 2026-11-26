@@ -30,7 +30,12 @@ using Amazon.APIGateway.Model;
 namespace Amazon.PowerShell.Cmdlets.AG
 {
     /// <summary>
-    /// Updates an existing Authorizer resource.
+    /// Updates an existing Authorizer resource. For a <c>JWT</c> authorizer, the only JWT
+    /// patch operation is <c>replace</c> on the path <c>/jwtConfiguration</c>. Its value
+    /// is the complete configuration as a JSON string in the <c>JwtConfigurationInput</c>
+    /// shape. This replaces the entire configuration; nothing from the previous configuration
+    /// is retained. A <c>replace</c> operation on the path <c>/type</c> is supported in both
+    /// directions.
     /// </summary>
     [Cmdlet("Update", "AGAuthorizer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.APIGateway.Model.UpdateAuthorizerResponse")]
@@ -66,9 +71,10 @@ namespace Amazon.PowerShell.Cmdlets.AG
         /// <para>
         /// <para>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch
         /// Operations</a>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

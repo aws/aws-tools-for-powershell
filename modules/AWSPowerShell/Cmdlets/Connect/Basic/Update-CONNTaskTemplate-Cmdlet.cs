@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>Default value for the field.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -88,9 +89,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <para>
         /// <para>Fields that are part of the template.</para><para>The request must contain exactly one field of type <c>NAME</c>. This field must also
         /// be listed in the <c>RequiredFields</c> array within the <c>Constraints</c> parameter.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -121,9 +123,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>Lists the fields that are invisible to agents.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -146,9 +149,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>Lists the fields that are read-only to agents, and cannot be edited.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -161,9 +165,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>Lists the fields that are required to be filled by agents.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -212,6 +217,18 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String TaskTemplateId { get; set; }
+        #endregion
+        
+        #region Parameter ContactHooks_WrapUpFlowId
+        /// <summary>
+        /// <para>
+        /// <para>The identifier of the flow module that runs when an agent attempts to disconnect from
+        /// a task created by referencing this template. If no agent ever connects to the task,
+        /// the flow module runs when the task is terminated.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ContactHooks_WrapUpFlowId { get; set; }
         #endregion
         
         #region Parameter Select
@@ -273,6 +290,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
                 context.Constraints_RequiredField = new List<Amazon.Connect.Model.RequiredFieldInfo>(this.Constraints_RequiredField);
             }
             context.ContactFlowId = this.ContactFlowId;
+            context.ContactHooks_WrapUpFlowId = this.ContactHooks_WrapUpFlowId;
             if (this.Defaults_DefaultFieldValue != null)
             {
                 context.Defaults_DefaultFieldValue = new List<Amazon.Connect.Model.TaskTemplateDefaultFieldValue>(this.Defaults_DefaultFieldValue);
@@ -357,6 +375,25 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (cmdletContext.ContactFlowId != null)
             {
                 request.ContactFlowId = cmdletContext.ContactFlowId;
+            }
+            
+             // populate ContactHooks
+            var requestContactHooksIsNull = true;
+            request.ContactHooks = new Amazon.Connect.Model.TaskTemplateContactHooks();
+            System.String requestContactHooks_contactHooks_WrapUpFlowId = null;
+            if (cmdletContext.ContactHooks_WrapUpFlowId != null)
+            {
+                requestContactHooks_contactHooks_WrapUpFlowId = cmdletContext.ContactHooks_WrapUpFlowId;
+            }
+            if (requestContactHooks_contactHooks_WrapUpFlowId != null)
+            {
+                request.ContactHooks.WrapUpFlowId = requestContactHooks_contactHooks_WrapUpFlowId;
+                requestContactHooksIsNull = false;
+            }
+             // determine if request.ContactHooks should be set to null
+            if (requestContactHooksIsNull)
+            {
+                request.ContactHooks = null;
             }
             
              // populate Defaults
@@ -464,6 +501,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public List<Amazon.Connect.Model.ReadOnlyFieldInfo> Constraints_ReadOnlyField { get; set; }
             public List<Amazon.Connect.Model.RequiredFieldInfo> Constraints_RequiredField { get; set; }
             public System.String ContactFlowId { get; set; }
+            public System.String ContactHooks_WrapUpFlowId { get; set; }
             public List<Amazon.Connect.Model.TaskTemplateDefaultFieldValue> Defaults_DefaultFieldValue { get; set; }
             public System.String Description { get; set; }
             public List<Amazon.Connect.Model.TaskTemplateField> Field { get; set; }

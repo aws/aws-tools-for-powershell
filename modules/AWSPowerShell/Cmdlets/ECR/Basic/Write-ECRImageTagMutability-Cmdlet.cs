@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Write", "ECRImageTagMutability", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ECR.Model.PutImageTagMutabilityResponse")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry PutImageTagMutability API operation.", Operation = new[] {"PutImageTagMutability"}, SelectReturnType = typeof(Amazon.ECR.Model.PutImageTagMutabilityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry PutImageTagMutability API operation.", Operation = new[] {"PutImageTagMutability"}, SelectReturnType = typeof(Amazon.ECR.Model.PutImageTagMutabilityResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.PutImageTagMutabilityResponse",
         "This cmdlet returns an Amazon.ECR.Model.PutImageTagMutabilityResponse object containing multiple properties."
     )]
@@ -70,9 +70,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>
         /// <para>A list of filters that specify which image tags should be excluded from the image
         /// tag mutability setting being applied.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -242,7 +243,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.PutImageTagMutabilityResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.PutImageTagMutabilityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "PutImageTagMutability");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "PutImageTagMutability");
             try
             {
                 return client.PutImageTagMutabilityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

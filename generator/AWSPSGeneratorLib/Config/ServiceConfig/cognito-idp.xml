@@ -106,6 +106,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AdminListUserSessions" OutputProperty="Sessions" Verb="Get" Noun="UserSessionListAdmin" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AdminRemoveUserFromGroup" Verb="Remove" Noun="UserFromGroupAdmin" ShouldProcessTarget="Username" PipelineParameter="Username" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -115,6 +119,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="AdminRespondToAuthChallenge" OutputProperty="*" Verb="Send" Noun="AuthChallengeResponseAdmin" ShouldProcessTarget="ClientId" PipelineParameter="ClientId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AdminRevokeUserSession" Verb="Revoke" Noun="UserSessionAdmin" ShouldProcessTarget="SessionId,UserPoolId,Username" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -150,6 +158,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CancelPointInTimeRecovery" OutputProperty="Restoration" Verb="Stop" Noun="PointInTimeRecovery" ShouldProcessTarget="RestoreId,UserPoolId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ChangePassword" Verb="Update" Noun="Password" ShouldProcessTarget="AccessToken" AnonymousAuthentication="Always" PipelineParameter="AccessToken" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -169,6 +181,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ConfirmSignUp" OutputProperty="Session" Verb="Confirm" Noun="UserRegistration" ShouldProcessTarget="Username" AnonymousAuthentication="Always" PipelineParameter="Username" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateCIMDPolicy" OutputProperty="CIMDPolicy" Verb="New" Noun="CIMDPolicy" ShouldProcessTarget="ClientId,UserPoolId,PolicyName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -231,6 +247,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteCIMDPolicy" Verb="Remove" Noun="CIMDPolicy" ShouldProcessTarget="CIMDPolicyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteGroup" Verb="Remove" Noun="Group" ShouldProcessTarget="GroupName" PipelineParameter="GroupName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -283,6 +303,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeCIMDPolicy" OutputProperty="CIMDPolicy" Verb="Get" Noun="CIMDPolicyDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeIdentityProvider" OutputProperty="IdentityProvider" Verb="Get" Noun="IdentityProvider" PipelineParameter="ProviderName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -292,6 +316,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeManagedLoginBrandingByClient" OutputProperty="ManagedLoginBranding" Verb="Get" Noun="ManagedLoginBrandingByClient" PipelineParameter="UserPoolId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribePointInTimeRecovery" OutputProperty="Restoration" Verb="Get" Noun="PointInTimeRecoveryDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -343,6 +371,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetDerivedToken" OutputProperty="*" Verb="Get" Noun="DerivedToken" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetDevice" OutputProperty="Device" Verb="Get" Noun="Device" PipelineParameter="DeviceKey" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -387,7 +419,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetUserPoolClientSessionConfiguration" OutputProperty="*" Verb="Get" Noun="UserPoolClientSessionConfiguration" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetUserPoolMfaConfig" OutputProperty="*" Verb="Get" Noun="UserPoolMfaConfig" PipelineParameter="UserPoolId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetUserPoolSessionConfiguration" OutputProperty="*" Verb="Get" Noun="UserPoolSessionConfiguration" PipelineParameter="UserPoolId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -396,6 +436,18 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="InitiateAuth" OutputProperty="*" Verb="Start" Noun="Auth" ShouldProcessTarget="ClientId" PipelineParameter="ClientId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="InitiatePointInTimeRecovery" OutputProperty="Restoration" Verb="Initialize" Noun="PointInTimeRecovery" ShouldProcessTarget="UserPoolId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCIMDPolicies" OutputProperty="CIMDPolicies" Verb="Get" Noun="CIMDPolicyList" PipelineParameter="UserPoolId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListClientMetadataURLs" OutputProperty="ClientMetadataURLs" Verb="Get" Noun="ClientMetadataURLsList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -410,6 +462,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListIdentityProviders" OutputProperty="Providers" Verb="Get" Noun="IdentityProviderList" PipelineParameter="UserPoolId" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPointInTimeRecoveries" OutputProperty="Restorations" Verb="Get" Noun="PointInTimeRecoveryList" PipelineParameter="UserPoolId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -451,6 +507,10 @@
             <AutoIterate Start="PaginationToken" Next="PaginationToken" EmitLimit="Limit" ServicePageSize="60" PageSizeIsRequired="true" />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListUserSessions" OutputProperty="Sessions" Verb="Get" Noun="UserSessionList" PipelineParameter="AccessToken" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListUsersInGroup" OutputProperty="Users" Verb="Get" Noun="UsersInGroup" PipelineParameter="GroupName" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <AutoIterate Start="NextToken" Next="NextToken" EmitLimit="Limit" ServicePageSize="60" PageSizeIsRequired="true" />
@@ -469,6 +529,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RevokeToken" Verb="Revoke" Noun="Token" ShouldProcessTarget="ClientId" PipelineParameter="Token" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RevokeUserSession" Verb="Revoke" Noun="UserSession" ShouldProcessTarget="SessionId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -508,7 +572,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="SetUserPoolClientSessionConfiguration" OutputProperty="*" Verb="Set" Noun="UserPoolClientSessionConfiguration" ShouldProcessTarget="ClientId,UserPoolId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="SetUserPoolMfaConfig" OutputProperty="*" Verb="Set" Noun="UserPoolMfaConfig" ShouldProcessTarget="UserPoolId" PipelineParameter="UserPoolId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SetUserPoolSessionConfiguration" OutputProperty="*" Verb="Set" Noun="UserPoolSessionConfiguration" ShouldProcessTarget="UserPoolId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -517,6 +589,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="SignUp" OutputProperty="*" Verb="Register" Noun="UserInPool" ShouldProcessTarget="Username" AnonymousAuthentication="Always" PipelineParameter="Username" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartPointInTimeRecovery" OutputProperty="Restoration" Verb="Start" Noun="PointInTimeRecovery" ShouldProcessTarget="RestoreId,UserPoolId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -541,6 +617,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateAuthEventFeedback" Verb="Update" Noun="AuthEventFeedback" ShouldProcessTarget="UserPoolId" PipelineParameter="UserPoolId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateCIMDPolicy" OutputProperty="CIMDPolicy" Verb="Update" Noun="CIMDPolicy" ShouldProcessTarget="CIMDPolicyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateClientMetadataURLState" Verb="Update" Noun="ClientMetadataURLState" ShouldProcessTarget="CIMDPolicyId,UserPoolId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

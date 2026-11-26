@@ -131,6 +131,20 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.CIMDCacheActionType
+        "Update-CGIPClientMetadataURLState/Action"
+        {
+            $v = "INVALIDATE","REFRESH"
+            break
+        }
+
+        # Amazon.CognitoIdentityProvider.ClientTypeType
+        "Get-CGIPUserPoolClientList/ClientType"
+        {
+            $v = "DCR","REGULAR"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.CompromisedCredentialsEventActionType
         "Set-CGIPRiskConfiguration/Actions_EventAction"
         {
@@ -245,6 +259,13 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.IssuedTokenTypeIdentifierType
+        "Get-CGIPDerivedToken/RequestedTokenType"
+        {
+            $v = "ACCESS_TOKEN","ID_TOKEN"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.IssuerType
         {
             ($_ -eq "New-CGIPUserPool/IssuerConfiguration_Type") -Or
@@ -299,6 +320,17 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.RevokeAssociatedSessionsType
+        {
+            ($_ -eq "Revoke-CGIPToken/RevokeAssociatedSession") -Or
+            ($_ -eq "Revoke-CGIPUserSession/RevokeAssociatedSession") -Or
+            ($_ -eq "Revoke-CGIPUserSessionAdmin/RevokeAssociatedSession")
+        }
+        {
+            $v = "LINKED","NONE"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.SecurityPolicyType
         {
             ($_ -eq "New-CGIPUserPoolDomain/CustomDomainConfig_SecurityPolicy") -Or
@@ -306,6 +338,16 @@ $CGIP_Completers = {
         }
         {
             $v = "TLS_V1","TLS_V1_2_2021","TLS_V1_3_2025"
+            break
+        }
+
+        # Amazon.CognitoIdentityProvider.StatusType
+        {
+            ($_ -eq "New-CGIPUserPool/DcrConfiguration_EnableStatus") -Or
+            ($_ -eq "Update-CGIPUserPool/DcrConfiguration_EnableStatus")
+        }
+        {
+            $v = "Disabled","Enabled"
             break
         }
 
@@ -343,6 +385,16 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.TokenTypeIdentifierType
+        {
+            ($_ -eq "Get-CGIPDerivedToken/ActorTokenType") -Or
+            ($_ -eq "Get-CGIPDerivedToken/SubjectTokenType")
+        }
+        {
+            $v = "ACCESS_TOKEN","ID_TOKEN","SAML2"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.UpdateReplicaStatusType
         "Update-CGIPUserPoolReplica/Status"
         {
@@ -371,6 +423,13 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.UserSessionTrackingType
+        "Set-CGIPUserPoolSessionConfiguration/UserSessionTracking"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.UserVerificationType
         "Set-CGIPUserPoolMfaConfig/WebAuthnConfiguration_UserVerification"
         {
@@ -394,13 +453,17 @@ $CGIP_Completers = {
 }
 
 $CGIP_map = @{
+    "Action"=@("Update-CGIPClientMetadataURLState")
     "Actions_EventAction"=@("Set-CGIPRiskConfiguration")
+    "ActorTokenType"=@("Get-CGIPDerivedToken")
     "AdvancedSecurityAdditionalFlows_CustomAuthMode"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "AuthFlow"=@("Start-CGIPAuth","Start-CGIPAuthAdmin")
     "ChallengeName"=@("Send-CGIPAuthChallengeResponse","Send-CGIPAuthChallengeResponseAdmin")
+    "ClientType"=@("Get-CGIPUserPoolClientList")
     "CustomDomainConfig_SecurityPolicy"=@("New-CGIPUserPoolDomain","Update-CGIPUserPoolDomain")
     "CustomEmailSender_LambdaVersion"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "CustomSMSSender_LambdaVersion"=@("New-CGIPUserPool","Update-CGIPUserPool")
+    "DcrConfiguration_EnableStatus"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "DeletionProtection"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "DeviceRememberedStatus"=@("Edit-CGIPDeviceStatus","Edit-CGIPDeviceStatusAdmin")
     "EmailConfiguration_EmailSendingAccount"=@("New-CGIPUserPool","Update-CGIPUserPool")
@@ -420,13 +483,17 @@ $CGIP_map = @{
     "PreventUserExistenceError"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "ProviderType"=@("New-CGIPIdentityProvider")
     "RefreshTokenRotation_Feature"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
+    "RequestedTokenType"=@("Get-CGIPDerivedToken")
+    "RevokeAssociatedSession"=@("Revoke-CGIPToken","Revoke-CGIPUserSession","Revoke-CGIPUserSessionAdmin")
     "Status"=@("Update-CGIPUserPoolReplica")
+    "SubjectTokenType"=@("Get-CGIPDerivedToken")
     "TermsSource"=@("New-CGIPTerm","Update-CGIPTerm")
     "TokenValidityUnits_AccessToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "TokenValidityUnits_IdToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "TokenValidityUnits_RefreshToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "UserPoolAddOns_AdvancedSecurityMode"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "UserPoolTier"=@("New-CGIPUserPool","Update-CGIPUserPool")
+    "UserSessionTracking"=@("Set-CGIPUserPoolSessionConfiguration")
     "VerificationMessageTemplate_DefaultEmailOption"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "WebAuthnConfiguration_FactorConfiguration"=@("Set-CGIPUserPoolMfaConfig")
     "WebAuthnConfiguration_UserVerification"=@("Set-CGIPUserPoolMfaConfig")
@@ -502,9 +569,11 @@ $CGIP_SelectMap = @{
                "Get-CGIPDeviceListAdmin",
                "Get-CGIPGroupsForUserAdmin",
                "Get-CGIPUserAuthEventListAdmin",
+               "Get-CGIPUserSessionListAdmin",
                "Remove-CGIPUserFromGroupAdmin",
                "Reset-CGIPUserPasswordAdmin",
                "Send-CGIPAuthChallengeResponseAdmin",
+               "Revoke-CGIPUserSessionAdmin",
                "Set-CGIPUserMFAPreferenceAdmin",
                "Set-CGIPUserPasswordAdmin",
                "Set-CGIPUserSettingAdmin",
@@ -513,11 +582,13 @@ $CGIP_SelectMap = @{
                "Update-CGIPUserAttributeAdmin",
                "Disconnect-CGIPUserGlobalAdmin",
                "Add-CGIPSoftwareToken",
+               "Stop-CGIPPointInTimeRecovery",
                "Update-CGIPPassword",
                "Complete-CGIPWebAuthnRegistration",
                "Approve-CGIPDevice",
                "Confirm-CGIPForgotPassword",
                "Confirm-CGIPUserRegistration",
+               "New-CGIPCIMDPolicy",
                "New-CGIPGroup",
                "New-CGIPIdentityProvider",
                "New-CGIPManagedLoginBranding",
@@ -528,6 +599,7 @@ $CGIP_SelectMap = @{
                "New-CGIPUserPoolClient",
                "New-CGIPUserPoolDomain",
                "New-CGIPUserPoolReplica",
+               "Remove-CGIPCIMDPolicy",
                "Remove-CGIPGroup",
                "Remove-CGIPIdentityProvider",
                "Remove-CGIPManagedLoginBranding",
@@ -541,9 +613,11 @@ $CGIP_SelectMap = @{
                "Remove-CGIPUserPoolDomain",
                "Remove-CGIPUserPoolReplica",
                "Remove-CGIPWebAuthnCredential",
+               "Get-CGIPCIMDPolicyDetail",
                "Get-CGIPIdentityProvider",
                "Get-CGIPManagedLoginBranding",
                "Get-CGIPManagedLoginBrandingByClient",
+               "Get-CGIPPointInTimeRecoveryDetail",
                "Get-CGIPResourceServer",
                "Get-CGIPRiskConfiguration",
                "Get-CGIPTerm",
@@ -556,6 +630,7 @@ $CGIP_SelectMap = @{
                "Reset-CGIPForgottenPassword",
                "Get-CGIPClientToken",
                "Get-CGIPCSVHeader",
+               "Get-CGIPDerivedToken",
                "Get-CGIPDevice",
                "Get-CGIPGroup",
                "Get-CGIPIdentityProviderByIdentifier",
@@ -567,12 +642,18 @@ $CGIP_SelectMap = @{
                "Get-CGIPUser",
                "Get-CGIPUserAttributeVerificationCode",
                "Get-CGIPUserAuthFactor",
+               "Get-CGIPUserPoolClientSessionConfiguration",
                "Get-CGIPUserPoolMfaConfig",
+               "Get-CGIPUserPoolSessionConfiguration",
                "Disconnect-CGIPDeviceGlobal",
                "Start-CGIPAuth",
+               "Initialize-CGIPPointInTimeRecovery",
+               "Get-CGIPCIMDPolicyList",
+               "Get-CGIPClientMetadataURLsList",
                "Get-CGIPDeviceList",
                "Get-CGIPGroupList",
                "Get-CGIPIdentityProviderList",
+               "Get-CGIPPointInTimeRecoveryList",
                "Get-CGIPResourceServerList",
                "Get-CGIPResourceTag",
                "Get-CGIPTermList",
@@ -582,24 +663,31 @@ $CGIP_SelectMap = @{
                "Get-CGIPUserPoolReplicaList",
                "Get-CGIPUserPoolList",
                "Get-CGIPUserList",
+               "Get-CGIPUserSessionList",
                "Get-CGIPUsersInGroup",
                "Get-CGIPWebAuthnCredentialList",
                "Send-CGIPConfirmationCode",
                "Send-CGIPAuthChallengeResponse",
                "Revoke-CGIPToken",
+               "Revoke-CGIPUserSession",
                "Set-CGIPLogDeliveryConfiguration",
                "Set-CGIPRiskConfiguration",
                "Set-CGIPUICustomization",
                "Set-CGIPUserMFAPreference",
+               "Set-CGIPUserPoolClientSessionConfiguration",
                "Set-CGIPUserPoolMfaConfig",
+               "Set-CGIPUserPoolSessionConfiguration",
                "Set-CGIPUserSetting",
                "Register-CGIPUserInPool",
+               "Start-CGIPPointInTimeRecovery",
                "Start-CGIPUserImportJob",
                "Start-CGIPWebAuthnRegistration",
                "Stop-CGIPUserImportJob",
                "Add-CGIPResourceTag",
                "Remove-CGIPResourceTag",
                "Update-CGIPAuthEventFeedback",
+               "Update-CGIPCIMDPolicy",
+               "Update-CGIPClientMetadataURLState",
                "Edit-CGIPDeviceStatus",
                "Update-CGIPGroup",
                "Update-CGIPIdentityProvider",

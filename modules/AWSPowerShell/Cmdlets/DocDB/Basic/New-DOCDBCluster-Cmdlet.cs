@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("New", "DOCDBCluster", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.DocDB.Model.DBCluster")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) CreateDBCluster API operation.", Operation = new[] {"CreateDBCluster"}, SelectReturnType = typeof(Amazon.DocDB.Model.CreateDBClusterResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility CreateDBCluster API operation.", Operation = new[] {"CreateDBCluster"}, SelectReturnType = typeof(Amazon.DocDB.Model.CreateDBClusterResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.DBCluster or Amazon.DocDB.Model.CreateDBClusterResponse",
         "This cmdlet returns an Amazon.DocDB.Model.DBCluster object.",
         "The service call response (type Amazon.DocDB.Model.CreateDBClusterResponse) can be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <para>
         /// <para>A list of Amazon EC2 Availability Zones that instances in the cluster can be created
         /// in.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -140,9 +141,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// You can enable audit logs or profiler logs. For more information, see <a href="https://docs.aws.amazon.com/documentdb/latest/devguide/event-auditing.html">
         /// Auditing Amazon DocumentDB Events</a> and <a href="https://docs.aws.amazon.com/documentdb/latest/devguide/profiling.html">
         /// Profiling Amazon DocumentDB Operations</a>. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -171,9 +173,16 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         #region Parameter EngineVersion
         /// <summary>
         /// <para>
-        /// <para>The version number of the database engine to use. The <c>--engine-version</c> will
-        /// default to the latest major engine version. For production workloads, we recommend
-        /// explicitly declaring this parameter with the intended major engine version.</para>
+        /// <para>The version number of the database engine to use. Amazon DocumentDB resolves the value
+        /// of this parameter as follows:</para><ul><li><para>If you omit this parameter or specify <c>8.0</c>, Amazon DocumentDB uses the newest
+        /// available 8.0 minor version in the Amazon Web Services Region.</para></li><li><para>If you specify <c>5.0</c>, Amazon DocumentDB uses the 5.0 long-term support (LTS)
+        /// minor version. This resolution moves only when a new 5.0 LTS minor version is declared.</para></li><li><para>If you specify a fully qualified version, such as <c>8.0.1</c> or <c>5.0.2</c>, Amazon
+        /// DocumentDB uses exactly that version.</para></li></ul><para>For production workloads, explicitly declare this parameter with a fully qualified
+        /// engine version rather than relying on resolution. A fully qualified version keeps
+        /// the engine version of the cluster independent of the Amazon Web Services Region in
+        /// which you create it and of the minor versions that are available when the request
+        /// is made. This matters most for requests issued by scripts, automation, infrastructure-as-code
+        /// templates, and pinned SDK clients.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -378,9 +387,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>The tags to be assigned to the cluster.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -393,9 +403,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>A list of EC2 VPC security groups to associate with this cluster. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -482,14 +493,14 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             context.GlobalClusterIdentifier = this.GlobalClusterIdentifier;
             context.KmsKeyId = this.KmsKeyId;
             context.ManageMasterUserPassword = this.ManageMasterUserPassword;
-            context.MasterUsername = this.MasterUsername;
             context.MasterUserPassword = this.MasterUserPassword;
             context.MasterUserSecretKmsKeyId = this.MasterUserSecretKmsKeyId;
+            context.MasterUsername = this.MasterUsername;
             context.NetworkType = this.NetworkType;
             context.Port = this.Port;
+            context.PreSignedUrl = this.PreSignedUrl;
             context.PreferredBackupWindow = this.PreferredBackupWindow;
             context.PreferredMaintenanceWindow = this.PreferredMaintenanceWindow;
-            context.PreSignedUrl = this.PreSignedUrl;
             context.ServerlessV2ScalingConfiguration_MaxCapacity = this.ServerlessV2ScalingConfiguration_MaxCapacity;
             context.ServerlessV2ScalingConfiguration_MinCapacity = this.ServerlessV2ScalingConfiguration_MinCapacity;
             context.StorageEncrypted = this.StorageEncrypted;
@@ -574,10 +585,6 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             {
                 request.ManageMasterUserPassword = cmdletContext.ManageMasterUserPassword.Value;
             }
-            if (cmdletContext.MasterUsername != null)
-            {
-                request.MasterUsername = cmdletContext.MasterUsername;
-            }
             if (cmdletContext.MasterUserPassword != null)
             {
                 request.MasterUserPassword = cmdletContext.MasterUserPassword;
@@ -585,6 +592,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             if (cmdletContext.MasterUserSecretKmsKeyId != null)
             {
                 request.MasterUserSecretKmsKeyId = cmdletContext.MasterUserSecretKmsKeyId;
+            }
+            if (cmdletContext.MasterUsername != null)
+            {
+                request.MasterUsername = cmdletContext.MasterUsername;
             }
             if (cmdletContext.NetworkType != null)
             {
@@ -594,6 +605,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             {
                 request.Port = cmdletContext.Port.Value;
             }
+            if (cmdletContext.PreSignedUrl != null)
+            {
+                request.PreSignedUrl = cmdletContext.PreSignedUrl;
+            }
             if (cmdletContext.PreferredBackupWindow != null)
             {
                 request.PreferredBackupWindow = cmdletContext.PreferredBackupWindow;
@@ -601,10 +616,6 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             if (cmdletContext.PreferredMaintenanceWindow != null)
             {
                 request.PreferredMaintenanceWindow = cmdletContext.PreferredMaintenanceWindow;
-            }
-            if (cmdletContext.PreSignedUrl != null)
-            {
-                request.PreSignedUrl = cmdletContext.PreSignedUrl;
             }
             
              // populate ServerlessV2ScalingConfiguration
@@ -686,7 +697,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.CreateDBClusterResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.CreateDBClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "CreateDBCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "CreateDBCluster");
             try
             {
                 return client.CreateDBClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -720,14 +731,14 @@ namespace Amazon.PowerShell.Cmdlets.DOC
             public System.String GlobalClusterIdentifier { get; set; }
             public System.String KmsKeyId { get; set; }
             public System.Boolean? ManageMasterUserPassword { get; set; }
-            public System.String MasterUsername { get; set; }
             public System.String MasterUserPassword { get; set; }
             public System.String MasterUserSecretKmsKeyId { get; set; }
+            public System.String MasterUsername { get; set; }
             public System.String NetworkType { get; set; }
             public System.Int32? Port { get; set; }
+            public System.String PreSignedUrl { get; set; }
             public System.String PreferredBackupWindow { get; set; }
             public System.String PreferredMaintenanceWindow { get; set; }
-            public System.String PreSignedUrl { get; set; }
             public System.Double? ServerlessV2ScalingConfiguration_MaxCapacity { get; set; }
             public System.Double? ServerlessV2ScalingConfiguration_MinCapacity { get; set; }
             public System.Boolean? StorageEncrypted { get; set; }

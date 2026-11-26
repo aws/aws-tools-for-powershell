@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayRouteTableAnnouncement")]
     [OutputType("Amazon.EC2.Model.TransitGatewayRouteTableAnnouncement")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeTransitGatewayRouteTableAnnouncements API operation.", Operation = new[] {"DescribeTransitGatewayRouteTableAnnouncements"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeTransitGatewayRouteTableAnnouncements API operation.", Operation = new[] {"DescribeTransitGatewayRouteTableAnnouncements"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayRouteTableAnnouncement or Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayRouteTableAnnouncement objects.",
         "The service call response (type Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The filters associated with the transit gateway policy table.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -76,9 +77,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the transit gateway route tables that are being advertised.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -257,7 +259,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeTransitGatewayRouteTableAnnouncementsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeTransitGatewayRouteTableAnnouncements");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeTransitGatewayRouteTableAnnouncements");
             try
             {
                 return client.DescribeTransitGatewayRouteTableAnnouncementsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

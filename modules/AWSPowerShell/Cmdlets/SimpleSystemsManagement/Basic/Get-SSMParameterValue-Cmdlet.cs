@@ -35,7 +35,15 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     ///  <note><para>
     /// To get information about a single parameter, you can use the <a>GetParameter</a> operation
     /// instead.
-    /// </para></note><para>
+    /// </para></note><important><para>
+    /// This operation is authorized against the <c>ssm:GetParameters</c> action, not against
+    /// <c>ssm:GetParameter</c>. Denying <c>ssm:GetParameter</c> for a parameter doesn't prevent
+    /// a principal from retrieving that parameter with this operation. To restrict access
+    /// to a parameter value, deny every action that can return it. For more information,
+    /// see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html">How
+    /// Parameter Store authorizes parameter retrieval</a> in the <i>Amazon Web Services Systems
+    /// Manager User Guide</i>.
+    /// </para></important><para>
     /// Parameter names can't contain spaces. The service removes any spaces specified for
     /// the beginning or end of a parameter name. If the specified name for a parameter contains
     /// spaces between characters, the request fails with a <c>ValidationException</c> error.
@@ -58,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMParameterValue")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.GetParametersResponse")]
-    [AWSCmdlet("Calls the AWS Systems Manager GetParameters API operation.", Operation = new[] {"GetParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParametersResponse), LegacyAlias="Get-SSMParameterNameList")]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) GetParameters API operation.", Operation = new[] {"GetParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParametersResponse), LegacyAlias="Get-SSMParameterNameList")]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.GetParametersResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.GetParametersResponse object containing multiple properties."
     )]
@@ -76,9 +84,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// version, use <c>"Name": "name:version"</c>.</para><note><para>The results for <c>GetParameters</c> requests are listed in alphabetical order in
         /// query responses.</para></note><para>For information about shared parameters, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html">Working
         /// with shared parameters</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -205,7 +214,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.GetParametersResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.GetParametersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "GetParameters");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "GetParameters");
             try
             {
                 return client.GetParametersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

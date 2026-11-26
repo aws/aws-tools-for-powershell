@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRRepositoryCreationTemplate")]
     [OutputType("Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry DescribeRepositoryCreationTemplates API operation.", Operation = new[] {"DescribeRepositoryCreationTemplates"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry DescribeRepositoryCreationTemplates API operation.", Operation = new[] {"DescribeRepositoryCreationTemplates"}, SelectReturnType = typeof(Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse",
         "This cmdlet returns an Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse object containing multiple properties."
     )]
@@ -52,9 +52,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>The repository namespace prefixes associated with the repository creation templates
         /// to describe. If this value is not specified, all repository creation templates are
         /// returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -231,7 +232,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.DescribeRepositoryCreationTemplatesResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.DescribeRepositoryCreationTemplatesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "DescribeRepositoryCreationTemplates");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "DescribeRepositoryCreationTemplates");
             try
             {
                 return client.DescribeRepositoryCreationTemplatesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

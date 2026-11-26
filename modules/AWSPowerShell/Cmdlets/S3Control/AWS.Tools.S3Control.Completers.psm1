@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Amazon S3 Control
+# Argument completions for service AWS S3 Control
 
 
 $S3C_Completers = {
@@ -139,6 +139,16 @@ $S3C_Completers = {
         }
         {
             $v = "DIRECTORY_GROUP","DIRECTORY_USER","IAM"
+            break
+        }
+
+        # Amazon.S3Control.InstanceScope
+        {
+            ($_ -eq "Get-S3CCallerAccessGrantList/InstanceScope") -Or
+            ($_ -eq "Get-S3CDataAccess/InstanceScope")
+        }
+        {
+            $v = "ALL","SELF"
             break
         }
 
@@ -323,6 +333,7 @@ $S3C_map = @{
     "ExpandedPrefixesDataExport_S3BucketDestination_OutputSchemaVersion"=@("Write-S3CStorageLensConfiguration")
     "Grantee_GranteeType"=@("New-S3CAccessGrant")
     "GranteeType"=@("Get-S3CAccessGrantList")
+    "InstanceScope"=@("Get-S3CCallerAccessGrantList","Get-S3CDataAccess")
     "LegalHold_Status"=@("New-S3CJob")
     "ManifestOutputLocation_ManifestFormat"=@("New-S3CJob")
     "NewObjectMetadata_SSEAlgorithm"=@("New-S3CJob")

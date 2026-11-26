@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2FastLaunchImage")]
     [OutputType("Amazon.EC2.Model.DescribeFastLaunchImagesSuccessItem")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeFastLaunchImages API operation.", Operation = new[] {"DescribeFastLaunchImages"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeFastLaunchImagesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeFastLaunchImages API operation.", Operation = new[] {"DescribeFastLaunchImages"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeFastLaunchImagesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.DescribeFastLaunchImagesSuccessItem or Amazon.EC2.Model.DescribeFastLaunchImagesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.DescribeFastLaunchImagesSuccessItem objects.",
         "The service call response (type Amazon.EC2.Model.DescribeFastLaunchImagesResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Use the following filters to streamline results.</para><ul><li><para><c>resource-type</c> - The resource type for pre-provisioning.</para></li><li><para><c>owner-id</c> - The owner ID for the pre-provisioning resource.</para></li><li><para><c>state</c> - The current state of fast launching for the Windows AMI.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -76,9 +77,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Specify one or more Windows AMI image IDs for the request.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -259,7 +261,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeFastLaunchImagesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeFastLaunchImagesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeFastLaunchImages");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeFastLaunchImages");
             try
             {
                 return client.DescribeFastLaunchImagesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

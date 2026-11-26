@@ -103,9 +103,10 @@ namespace Amazon.PowerShell.Cmdlets.CWL
         #region Parameter LogGroupClass
         /// <summary>
         /// <para>
-        /// <para>Use this parameter to specify the log group class for this log group. There are three
+        /// <para>Use this parameter to specify the log group class for this log group. There are four
         /// classes:</para><ul><li><para>The <c>Standard</c> log class supports all CloudWatch Logs features.</para></li><li><para>The <c>Infrequent Access</c> log class supports a subset of CloudWatch Logs features
-        /// and incurs lower costs.</para></li><li><para>Use the <c>Delivery</c> log class only for delivering Lambda logs to store in Amazon
+        /// and incurs lower costs.</para></li><li><para>The <c>Essentials</c> log class supports a subset of CloudWatch Logs features and
+        /// incurs lower costs.</para></li><li><para>Use the <c>Delivery</c> log class only for delivering Lambda logs to store in Amazon
         /// S3 or Amazon Data Firehose. Log events in log groups in the Delivery class are kept
         /// in CloudWatch Logs for only one day. This log class doesn't offer rich CloudWatch
         /// Logs capabilities such as CloudWatch Logs Insights queries.</para></li></ul><para>If you omit this parameter, the default of <c>STANDARD</c> is used.</para><important><para>The value of <c>logGroupClass</c> can't be changed after a log group is created.</para></important><para>For details about the features supported by each class, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html">Log
@@ -144,9 +145,10 @@ namespace Amazon.PowerShell.Cmdlets.CWL
         /// Web Services resources</a>. For more information about using tags to control access,
         /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Controlling
         /// access to Amazon Web Services resources using tags</a>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

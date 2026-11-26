@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("New", "BACCGatewayRule", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer CreateGatewayRule API operation.", Operation = new[] {"CreateGatewayRule"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control CreateGatewayRule API operation.", Operation = new[] {"CreateGatewayRule"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse object containing multiple properties."
     )]
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The actions to take when the rule conditions are met. Actions can route to a specific
         /// target or apply a configuration bundle override.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -74,9 +75,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The conditions that must be met for the rule to apply. Conditions can match on principals
         /// (IAM ARNs) or request paths.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -294,7 +296,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.CreateGatewayRuleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "CreateGatewayRule");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "CreateGatewayRule");
             try
             {
                 return client.CreateGatewayRuleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

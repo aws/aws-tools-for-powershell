@@ -72,6 +72,63 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
+# Argument completions for service AWS Abuse Signal API
+
+
+$ABS_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.ABS.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ABS_SelectMap = @{
+    "Select"=@("New-ABSAbuseReport",
+               "Get-ABSAbuseReportStatus",
+               "Get-ABSAbuseReportStatusList")
+}
+
+_awsArgumentCompleterRegistration $ABS_SelectCompleters $ABS_SelectMap
 # Argument completions for service AWS IAM Access Analyzer
 
 
@@ -263,6 +320,88 @@ $IAMAA_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $IAMAA_SelectCompleters $IAMAA_SelectMap
+# Argument completions for service Account Access Runtime
+
+
+$ACCAR_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.AccountAccessRuntime.AccessType
+        "Get-ACCARRoleCredential/AccessType"
+        {
+            $v = "PROGRAMMATIC_ACCESS"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ACCAR_map = @{
+    "AccessType"=@("Get-ACCARRoleCredential")
+}
+
+_awsArgumentCompleterRegistration $ACCAR_Completers $ACCAR_map
+
+$ACCAR_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.ACCAR.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ACCAR_SelectMap = @{
+    "Select"=@("Get-ACCARRoleCredential",
+               "Get-ACCARRoleList")
+}
+
+_awsArgumentCompleterRegistration $ACCAR_SelectCompleters $ACCAR_SelectMap
 # Argument completions for service Account Access
 
 
@@ -648,6 +787,13 @@ $ACM_Completers = {
             break
         }
 
+        # Amazon.CertificateManager.CertificateUsage
+        "New-ACMCertificate/CertificateUsage"
+        {
+            $v = "CLIENT_AND_SERVER_AUTH","CLIENT_AUTH_ONLY"
+            break
+        }
+
         # Amazon.CertificateManager.DomainScopeOption
         {
             ($_ -eq "New-ACMAcmeDomainValidation/PrevalidationOptions_DnsPrevalidation_DomainScope_ExactDomain") -Or
@@ -673,6 +819,13 @@ $ACM_Completers = {
         "Revoke-ACMCertificate/RevocationReason"
         {
             $v = "AFFILIATION_CHANGED","A_A_COMPROMISE","CA_COMPROMISE","CERTIFICATE_HOLD","CESSATION_OF_OPERATION","KEY_COMPROMISE","PRIVILEGE_WITHDRAWN","REMOVE_FROM_CRL","SUPERCEDED","SUPERSEDED","UNSPECIFIED"
+            break
+        }
+
+        # Amazon.CertificateManager.RootHierarchyType
+        "New-ACMCertificate/RootHierarchyType"
+        {
+            $v = "N2_AMAZON_MANAGED","N2_SFG2_AMAZON_MANAGED"
             break
         }
 
@@ -732,6 +885,7 @@ $ACM_Completers = {
 
 $ACM_map = @{
     "AuthorizationBehavior"=@("New-ACMAcmeEndpoint","Update-ACMAcmeEndpoint")
+    "CertificateUsage"=@("New-ACMCertificate")
     "Contact"=@("New-ACMAcmeEndpoint","Update-ACMAcmeEndpoint")
     "Expiration_Type"=@("New-ACMAcmeExternalAccountBinding")
     "Includes_ExportOption"=@("Get-ACMCertificateList")
@@ -745,6 +899,7 @@ $ACM_map = @{
     "PrevalidationOptions_DnsPrevalidation_DomainScope_Subdomain"=@("New-ACMAcmeDomainValidation","Update-ACMAcmeDomainValidation")
     "PrevalidationOptions_DnsPrevalidation_DomainScope_Wildcard"=@("New-ACMAcmeDomainValidation","Update-ACMAcmeDomainValidation")
     "RevocationReason"=@("Revoke-ACMCertificate")
+    "RootHierarchyType"=@("New-ACMCertificate")
     "SortBy"=@("Get-ACMCertificateList","Search-ACMCertificate")
     "SortOrder"=@("Get-ACMCertificateList","Search-ACMCertificate")
     "ValidationMethod"=@("New-ACMCertificate")
@@ -843,6 +998,61 @@ $ACM_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ACM_SelectCompleters $ACM_SelectMap
+# Argument completions for service Agent Discovery
+
+
+$AGDS_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.AGDS.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$AGDS_SelectMap = @{
+    "Select"=@("Search-AGDSPublicRecord")
+}
+
+_awsArgumentCompleterRegistration $AGDS_SelectCompleters $AGDS_SelectMap
 # Argument completions for service Agent Registry Control
 
 
@@ -851,6 +1061,23 @@ $AGRC_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.AgentRegistryControl.AgentSkillsRepositoryProvider
+        {
+            ($_ -eq "New-AGRCRegistryRecord/Descriptors_AgentSkillsDefinition_AdditionalData_RepositoryProvider") -Or
+            ($_ -eq "Update-AGRCRegistryRecord/Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_RepositoryProvider_OptionalValue")
+        }
+        {
+            $v = "GITHUB"
+            break
+        }
+
+        # Amazon.AgentRegistryControl.AssociationApprovalStatus
+        "Update-AGRCPublisherAssociationApprovalStatus/ApprovalStatus"
+        {
+            $v = "APPROVED","REJECTED"
+            break
+        }
+
         # Amazon.AgentRegistryControl.AutoDetectionScope
         {
             ($_ -eq "Update-AGRCRegistry/AutoDetectionConfiguration_OptionalValue_Scope") -Or
@@ -858,6 +1085,16 @@ $AGRC_Completers = {
         }
         {
             $v = "ORGANIZATION"
+            break
+        }
+
+        # Amazon.AgentRegistryControl.BotCategory
+        {
+            ($_ -eq "Update-AGRCRegistryRecord/Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_AdditionalData_OptionalValue_Category_OptionalValue") -Or
+            ($_ -eq "New-AGRCRegistryRecord/Descriptors_SignatureAgentCard_AdditionalData_Category")
+        }
+        {
+            $v = "advertising","ai_assistant","ai_content_optimization","ai_search","ai_training","archiver","content_fetcher","email_client","http_library","link_checker","miscellaneous","monitoring","page_preview","scraping_framework","search_engine","security","seo","social_media"
             break
         }
 
@@ -877,7 +1114,7 @@ $AGRC_Completers = {
             ($_ -eq "Update-AGRCRegistryRecord/RecordType")
         }
         {
-            $v = "AGENT","CUSTOM","GATEWAY","MCP","SKILL"
+            $v = "AGENT","CUSTOM","GATEWAY","MCP","SKILL","WEB_BOT"
             break
         }
 
@@ -891,7 +1128,7 @@ $AGRC_Completers = {
         # Amazon.AgentRegistryControl.RegistryRecordStatus
         "Update-AGRCRegistryRecordStatus/Status"
         {
-            $v = "APPROVED","CREATE_FAILED","CREATING","DEPRECATED","DRAFT","PENDING_APPROVAL","REJECTED","UPDATE_FAILED","UPDATING"
+            $v = "APPROVED","CREATE_FAILED","CREATE_PENDING_AUTH","CREATING","DEPRECATED","DRAFT","PENDING_APPROVAL","REJECTED","UPDATE_FAILED","UPDATE_PENDING_AUTH","UPDATING"
             break
         }
 
@@ -904,8 +1141,13 @@ $AGRC_Completers = {
 }
 
 $AGRC_map = @{
+    "ApprovalStatus"=@("Update-AGRCPublisherAssociationApprovalStatus")
     "AutoDetectionConfiguration_OptionalValue_Scope"=@("Update-AGRCRegistry")
     "AutoDetectionConfiguration_Scope"=@("New-AGRCRegistry")
+    "Descriptors_AgentSkillsDefinition_AdditionalData_RepositoryProvider"=@("New-AGRCRegistryRecord")
+    "Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_RepositoryProvider_OptionalValue"=@("Update-AGRCRegistryRecord")
+    "Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_AdditionalData_OptionalValue_Category_OptionalValue"=@("Update-AGRCRegistryRecord")
+    "Descriptors_SignatureAgentCard_AdditionalData_Category"=@("New-AGRCRegistryRecord")
     "DiscoveryConfiguration_AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-AGRCRegistry")
     "DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("Update-AGRCRegistry")
     "DiscoveryConfiguration_AuthorizerType"=@("New-AGRCRegistry")
@@ -963,26 +1205,61 @@ $AGRC_SelectCompleters = {
 }
 
 $AGRC_SelectMap = @{
-    "Select"=@("New-AGRCRegistry",
+    "Select"=@("Add-AGRCPublisher",
+               "New-AGRCPublisher",
+               "New-AGRCRegistry",
                "New-AGRCRegistryRecord",
+               "Remove-AGRCPublisher",
                "Remove-AGRCRegistry",
                "Remove-AGRCRegistryRecord",
+               "Unregister-AGRCPublisher",
+               "Get-AGRCPublisher",
                "Get-AGRCRegistry",
                "Get-AGRCRegistryRecord",
+               "Get-AGRCPublisherAssociationList",
+               "Get-AGRCPublisherList",
                "Get-AGRCRegistryList",
                "Get-AGRCRegistryRecordList",
                "Get-AGRCResourceTag",
                "Submit-AGRCRegistryRecordForApproval",
                "Add-AGRCResourceTag",
                "Remove-AGRCResourceTag",
+               "Update-AGRCPublisherAssociationApprovalStatus",
                "Update-AGRCRegistry",
                "Update-AGRCRegistryRecord",
-               "Update-AGRCRegistryRecordStatus")
+               "Update-AGRCRegistryRecordStatus",
+               "Test-AGRCPublisher")
 }
 
 _awsArgumentCompleterRegistration $AGRC_SelectCompleters $AGRC_SelectMap
 # Argument completions for service Agent Registry
 
+
+$AGRG_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.AgentRegistry.SearchType
+        "Search-AGRGDiscoverableRegistryRecord/SearchType"
+        {
+            $v = "HYBRID","KEYWORD","SEMANTIC"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$AGRG_map = @{
+    "SearchType"=@("Search-AGRGDiscoverableRegistryRecord")
+}
+
+_awsArgumentCompleterRegistration $AGRG_Completers $AGRG_map
 
 $AGRG_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
@@ -1765,7 +2042,7 @@ $AG_Completers = {
         # Amazon.APIGateway.AuthorizerType
         "New-AGAuthorizer/Type"
         {
-            $v = "COGNITO_USER_POOLS","REQUEST","TOKEN"
+            $v = "COGNITO_USER_POOLS","JWT","REQUEST","TOKEN"
             break
         }
 
@@ -2461,6 +2738,197 @@ $AG2_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $AG2_SelectCompleters $AG2_SelectMap
+# Argument completions for service APIPortal
+
+
+$APIP_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.APIPortal.ApiSelectionMode
+        {
+            ($_ -eq "New-APIPProduct/ApiSelectionConfiguration_ApiSelectionMode") -Or
+            ($_ -eq "Update-APIPProduct/ApiSelectionConfiguration_ApiSelectionMode")
+        }
+        {
+            $v = "CUSTOM","RULE_BASED"
+            break
+        }
+
+        # Amazon.APIPortal.DesiredPublishStatus
+        "Update-APIPPortalPublishStatus/Status"
+        {
+            $v = "DISABLED","PUBLISHED"
+            break
+        }
+
+        # Amazon.APIPortal.DiscoverySource
+        {
+            ($_ -eq "Get-APIPDiscoveryStatusList/DiscoverySource") -Or
+            ($_ -eq "Get-APIPApiInventoryItemList/Filters_DiscoverySource")
+        }
+        {
+            $v = "API_GATEWAY","CLOUDFRONT","ELB"
+            break
+        }
+
+        # Amazon.APIPortal.FineGrainedAccessControl
+        {
+            ($_ -eq "New-APIPPortal/Authorization_FineGrainedAccessControl") -Or
+            ($_ -eq "Update-APIPPortal/Authorization_FineGrainedAccessControl")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.APIPortal.HttpMethod
+        {
+            ($_ -eq "New-APIPManagedApi/ApiSignature_Method") -Or
+            ($_ -eq "Get-APIPApiInventoryItem/Method")
+        }
+        {
+            $v = "ANY","DELETE","GET","HEAD","OPTIONS","PATCH","POST","PUT"
+            break
+        }
+
+        # Amazon.APIPortal.ResourceOwner
+        "Get-APIPProductList/ResourceOwner"
+        {
+            $v = "ALL","OTHER_ACCOUNTS","SELF"
+            break
+        }
+
+        # Amazon.APIPortal.TryItState
+        {
+            ($_ -eq "New-APIPProductApiPage/TryItState") -Or
+            ($_ -eq "Update-APIPProductApiPage/TryItState")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$APIP_map = @{
+    "ApiSelectionConfiguration_ApiSelectionMode"=@("New-APIPProduct","Update-APIPProduct")
+    "ApiSignature_Method"=@("New-APIPManagedApi")
+    "Authorization_FineGrainedAccessControl"=@("New-APIPPortal","Update-APIPPortal")
+    "DiscoverySource"=@("Get-APIPDiscoveryStatusList")
+    "Filters_DiscoverySource"=@("Get-APIPApiInventoryItemList")
+    "Method"=@("Get-APIPApiInventoryItem")
+    "ResourceOwner"=@("Get-APIPProductList")
+    "Status"=@("Update-APIPPortalPublishStatus")
+    "TryItState"=@("New-APIPProductApiPage","Update-APIPProductApiPage")
+}
+
+_awsArgumentCompleterRegistration $APIP_Completers $APIP_map
+
+$APIP_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.APIP.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$APIP_SelectMap = @{
+    "Select"=@("Add-APIPManagedApi",
+               "New-APIPManagedApi",
+               "New-APIPPortal",
+               "New-APIPPortalPreview",
+               "New-APIPProduct",
+               "New-APIPProductApiPage",
+               "New-APIPProductPage",
+               "Remove-APIPDiscoveryConfiguration",
+               "Remove-APIPManagedApi",
+               "Remove-APIPOrganizationDiscoveryConfiguration",
+               "Remove-APIPPortal",
+               "Remove-APIPProduct",
+               "Remove-APIPProductApiPage",
+               "Remove-APIPProductPage",
+               "Remove-APIPProductSharingPolicy",
+               "Unregister-APIPManagedApi",
+               "Get-APIPApiInventoryItem",
+               "Get-APIPDiscoveryConfiguration",
+               "Get-APIPManagedApi",
+               "Get-APIPOrganizationDiscoveryConfiguration",
+               "Get-APIPPortal",
+               "Get-APIPProduct",
+               "Get-APIPProductApiPage",
+               "Get-APIPProductPage",
+               "Get-APIPProductSharingPolicy",
+               "Get-APIPApiInventoryItemList",
+               "Get-APIPDiscoveryStatusList",
+               "Get-APIPManagedApiEventList",
+               "Get-APIPManagedApiList",
+               "Get-APIPPortalList",
+               "Get-APIPProductApiPageList",
+               "Get-APIPProductPageList",
+               "Get-APIPProductList",
+               "Get-APIPResourceTag",
+               "Write-APIPDiscoveryConfiguration",
+               "Write-APIPOrganizationDiscoveryConfiguration",
+               "Write-APIPProductSharingPolicy",
+               "Start-APIPDiscovery",
+               "Stop-APIPDiscovery",
+               "Add-APIPResourceTag",
+               "Remove-APIPResourceTag",
+               "Update-APIPPortal",
+               "Update-APIPPortalPublishStatus",
+               "Update-APIPProduct",
+               "Update-APIPProductApiPage",
+               "Update-APIPProductPage")
+}
+
+_awsArgumentCompleterRegistration $APIP_SelectCompleters $APIP_SelectMap
 # Argument completions for service AWS AppConfig
 
 
@@ -4357,7 +4825,7 @@ $APS_Completers = {
             ($_ -eq "Update-APSFleet/Platform")
         }
         {
-            $v = "AMAZON_LINUX2","RHEL8","ROCKY_LINUX8","UBUNTU_PRO_2404","WINDOWS","WINDOWS_SERVER_2016","WINDOWS_SERVER_2019","WINDOWS_SERVER_2022","WINDOWS_SERVER_2025"
+            $v = "AMAZON_LINUX2","RHEL8","ROCKY_LINUX8","UBUNTU_PRO_2404","WINDOWS","WINDOWS_11","WINDOWS_SERVER_2016","WINDOWS_SERVER_2019","WINDOWS_SERVER_2022","WINDOWS_SERVER_2025"
             break
         }
 
@@ -4373,7 +4841,9 @@ $APS_Completers = {
 
         # Amazon.AppStream.ScreenImageFormat
         {
+            ($_ -eq "New-APSImageBuilder/AgentAccessConfig_ScreenImageFormat") -Or
             ($_ -eq "New-APSStack/AgentAccessConfig_ScreenImageFormat") -Or
+            ($_ -eq "Update-APSImageBuilder/AgentAccessConfig_ScreenImageFormat") -Or
             ($_ -eq "Update-APSStack/AgentAccessConfig_ScreenImageFormat")
         }
         {
@@ -4383,7 +4853,9 @@ $APS_Completers = {
 
         # Amazon.AppStream.ScreenResolution
         {
+            ($_ -eq "New-APSImageBuilder/AgentAccessConfig_ScreenResolution") -Or
             ($_ -eq "New-APSStack/AgentAccessConfig_ScreenResolution") -Or
+            ($_ -eq "Update-APSImageBuilder/AgentAccessConfig_ScreenResolution") -Or
             ($_ -eq "Update-APSStack/AgentAccessConfig_ScreenResolution")
         }
         {
@@ -4430,7 +4902,9 @@ $APS_Completers = {
 
         # Amazon.AppStream.UserControlMode
         {
+            ($_ -eq "New-APSImageBuilder/AgentAccessConfig_UserControlMode") -Or
             ($_ -eq "New-APSStack/AgentAccessConfig_UserControlMode") -Or
+            ($_ -eq "Update-APSImageBuilder/AgentAccessConfig_UserControlMode") -Or
             ($_ -eq "Update-APSStack/AgentAccessConfig_UserControlMode")
         }
         {
@@ -4454,9 +4928,9 @@ $APS_Completers = {
 }
 
 $APS_map = @{
-    "AgentAccessConfig_ScreenImageFormat"=@("New-APSStack","Update-APSStack")
-    "AgentAccessConfig_ScreenResolution"=@("New-APSStack","Update-APSStack")
-    "AgentAccessConfig_UserControlMode"=@("New-APSStack","Update-APSStack")
+    "AgentAccessConfig_ScreenImageFormat"=@("New-APSImageBuilder","New-APSStack","Update-APSImageBuilder","Update-APSStack")
+    "AgentAccessConfig_ScreenResolution"=@("New-APSImageBuilder","New-APSStack","Update-APSImageBuilder","Update-APSStack")
+    "AgentAccessConfig_UserControlMode"=@("New-APSImageBuilder","New-APSStack","Update-APSImageBuilder","Update-APSStack")
     "AgentSoftwareVersion"=@("New-APSImportedImage")
     "AppVisibility"=@("New-APSEntitlement","Update-APSEntitlement")
     "AuthenticationType"=@("Disable-APSUser","Enable-APSUser","Get-APSSessionList","Get-APSUser","Get-APSUserStackAssociation","New-APSUser","Remove-APSUser")
@@ -4609,6 +5083,7 @@ $APS_SelectMap = @{
                "Update-APSDirectoryConfig",
                "Update-APSEntitlement",
                "Update-APSFleet",
+               "Update-APSImageBuilder",
                "Update-APSImagePermission",
                "Update-APSStack",
                "Update-APSThemeForStack")
@@ -5434,7 +5909,7 @@ $ART_Completers = {
         # Amazon.Artifact.InquirySupportMode
         "New-ARTComplianceInquiry/SupportMode"
         {
-            $v = "AI_ONLY","FULL_SUPPORT"
+            $v = "AI_ONLY"
             break
         }
 
@@ -5617,6 +6092,18 @@ $ATH_Completers = {
             break
         }
 
+        # Amazon.Athena.SystemTableName
+        {
+            ($_ -eq "Get-ATHSystemTableConfiguration/TableName") -Or
+            ($_ -eq "New-ATHSystemTableConfiguration/TableName") -Or
+            ($_ -eq "Remove-ATHSystemTableConfiguration/TableName") -Or
+            ($_ -eq "Update-ATHSystemTableConfiguration/TableName")
+        }
+        {
+            $v = "ALL"
+            break
+        }
+
         # Amazon.Athena.WorkGroupState
         "Update-ATHWorkGroup/State"
         {
@@ -5640,6 +6127,7 @@ $ATH_map = @{
     "QueryResultType"=@("Get-ATHQueryResult")
     "State"=@("Update-ATHWorkGroup")
     "StateFilter"=@("Get-ATHCalculationExecutionList","Get-ATHSessionList")
+    "TableName"=@("Get-ATHSystemTableConfiguration","New-ATHSystemTableConfiguration","Remove-ATHSystemTableConfiguration","Update-ATHSystemTableConfiguration")
     "Type"=@("Import-ATHNotebook","New-ATHDataCatalog","Update-ATHDataCatalog","Update-ATHNotebook")
 }
 
@@ -5703,12 +6191,14 @@ $ATH_SelectMap = @{
                "New-ATHNotebook",
                "New-ATHPreparedStatement",
                "New-ATHPresignedNotebookUrl",
+               "New-ATHSystemTableConfiguration",
                "New-ATHWorkGroup",
                "Remove-ATHCapacityReservation",
                "Remove-ATHDataCatalog",
                "Remove-ATHNamedQuery",
                "Remove-ATHNotebook",
                "Remove-ATHPreparedStatement",
+               "Remove-ATHSystemTableConfiguration",
                "Remove-ATHWorkGroup",
                "Export-ATHNotebook",
                "Get-ATHCalculationExecution",
@@ -5728,6 +6218,7 @@ $ATH_SelectMap = @{
                "Get-ATHSession",
                "Get-ATHSessionEndpoint",
                "Get-ATHSessionStatus",
+               "Get-ATHSystemTableConfiguration",
                "Get-ATHTableMetadata",
                "Get-ATHWorkGroup",
                "Import-ATHNotebook",
@@ -5744,6 +6235,7 @@ $ATH_SelectMap = @{
                "Get-ATHPreparedStatementList",
                "Get-ATHQueryExecutionList",
                "Get-ATHSessionList",
+               "Get-ATHSystemTableStatusList",
                "Get-ATHTableMetadataList",
                "Get-ATHResourceTag",
                "Get-ATHWorkGroupList",
@@ -5762,6 +6254,7 @@ $ATH_SelectMap = @{
                "Update-ATHNotebook",
                "Update-ATHNotebookMetadata",
                "Update-ATHPreparedStatement",
+               "Update-ATHSystemTableConfiguration",
                "Update-ATHWorkGroup")
 }
 
@@ -6181,7 +6674,7 @@ $AS_Completers = {
         # Amazon.AutoScaling.MetricType
         "Write-ASScalingPolicy/PredefinedMetricSpecification_PredefinedMetricType"
         {
-            $v = "ALBRequestCountPerTarget","ASGAverageCPUUtilization","ASGAverageNetworkIn","ASGAverageNetworkOut"
+            $v = "ALBRequestCountPerTarget","ASGAverageCPUUtilization","ASGAverageCPUUtilizationHighResolution","ASGAverageNetworkIn","ASGAverageNetworkOut"
             break
         }
 
@@ -6341,6 +6834,7 @@ $AS_SelectMap = @{
                "Remove-ASTag",
                "Remove-ASWarmPool",
                "Get-ASAccountLimit",
+               "Get-ASAccountSettingDetail",
                "Get-ASAdjustmentType",
                "Get-ASAutoScalingGroup",
                "Get-ASAutoScalingInstance",
@@ -6372,6 +6866,7 @@ $AS_SelectMap = @{
                "Exit-ASStandby",
                "Get-ASPredictiveScalingForecast",
                "Add-ASInstance",
+               "Write-ASAccountSetting",
                "Write-ASLifecycleHook",
                "Write-ASNotificationConfiguration",
                "Write-ASScalingPolicy",
@@ -7472,6 +7967,13 @@ $BAT_Completers = {
             break
         }
 
+        # Amazon.Batch.EksSeccompProfileType
+        "Register-BATJobDefinition/EksProperties_PodProperties_SecurityContext_SeccompProfile_Type"
+        {
+            $v = "Localhost","RuntimeDefault","Unconfined"
+            break
+        }
+
         # Amazon.Batch.JobDefinitionType
         "Register-BATJobDefinition/Type"
         {
@@ -7605,6 +8107,7 @@ $BAT_map = @{
     "EcsSettings_ContainerInsight"=@("New-BATComputeEnvironment","Update-BATComputeEnvironment")
     "EksConfiguration_AccessEntry_DesiredState"=@("New-BATComputeEnvironment","Update-BATComputeEnvironment")
     "EksConfiguration_AccessEntry_Status"=@("New-BATComputeEnvironment","Update-BATComputeEnvironment")
+    "EksProperties_PodProperties_SecurityContext_SeccompProfile_Type"=@("Register-BATJobDefinition")
     "JobQueueType"=@("New-BATJobQueue")
     "JobStatus"=@("Get-BATJobList","Get-BATServiceJobList")
     "LaunchTemplate_UserdataType"=@("New-BATComputeEnvironment","Update-BATComputeEnvironment")
@@ -7859,7 +8362,7 @@ $BCMDE_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $BCMDE_SelectCompleters $BCMDE_SelectMap
-# Argument completions for service AWS Pricing Calculator
+# Argument completions for service AWS Billing and Cost Management Pricing Calculator
 
 
 $BCMPC_Completers = {
@@ -7874,6 +8377,13 @@ $BCMPC_Completers = {
         }
         {
             $v = "OPEN","PRIORITIZED","RESTRICTED"
+            break
+        }
+
+        # Amazon.BCMPricingCalculator.RateType
+        "Get-BCMPCUsageLinesEstimatedCost/RateType"
+        {
+            $v = "AFTER_DISCOUNTS","AFTER_DISCOUNTS_AND_COMMITMENTS","BEFORE_DISCOUNTS"
             break
         }
 
@@ -7894,7 +8404,7 @@ $BCMPC_Completers = {
 
 $BCMPC_map = @{
     "GroupSharingPreference"=@("New-BCMPCBillScenario","Update-BCMPCBillScenario")
-    "RateType"=@("New-BCMPCWorkloadEstimate")
+    "RateType"=@("Get-BCMPCUsageLinesEstimatedCost","New-BCMPCWorkloadEstimate")
 }
 
 _awsArgumentCompleterRegistration $BCMPC_Completers $BCMPC_map
@@ -7965,6 +8475,7 @@ $BCMPC_SelectMap = @{
                "Get-BCMPCBillEstimate",
                "Get-BCMPCBillScenario",
                "Get-BCMPCPreference",
+               "Get-BCMPCUsageLinesEstimatedCost",
                "Get-BCMPCWorkloadEstimate",
                "Get-BCMPCBillEstimateCommitmentList",
                "Get-BCMPCBillEstimateInputCommitmentModificationList",
@@ -8831,6 +9342,13 @@ $AAB_Completers = {
             break
         }
 
+        # Amazon.BedrockAgent.RetrievalInstructionStatus
+        "Get-AABRetrievalInstructionList/Status"
+        {
+            $v = "ACTIVE","INACTIVE"
+            break
+        }
+
         # Amazon.BedrockAgent.SalesforceAuthType
         {
             ($_ -eq "New-AABDataSource/DataSourceConfiguration_SalesforceConfiguration_SourceConfiguration_AuthType") -Or
@@ -8952,6 +9470,7 @@ $AAB_map = @{
     "SortBy_Attribute"=@("Get-AABIngestionJobList")
     "SortBy_Order"=@("Get-AABIngestionJobList")
     "SqlKnowledgeBaseConfiguration_Type"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
+    "Status"=@("Get-AABRetrievalInstructionList")
     "StatusFilter"=@("Get-AABVpcConfigurationList")
     "StorageConfiguration_Type"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
 }
@@ -9018,6 +9537,8 @@ $AAB_SelectMap = @{
                "New-AABKnowledgeBase",
                "New-AABPrompt",
                "New-AABPromptVersion",
+               "New-AABRetrievalInstruction",
+               "New-AABRetrievalInstructionVersion",
                "New-AABVpcConfiguration",
                "Remove-AABAgent",
                "Remove-AABAgentActionGroup",
@@ -9031,6 +9552,7 @@ $AAB_SelectMap = @{
                "Remove-AABKnowledgeBaseDocument",
                "Remove-AABPrompt",
                "Remove-AABResourcePolicy",
+               "Remove-AABRetrievalInstruction",
                "Remove-AABVpcConfiguration",
                "Unregister-AABAgentCollaborator",
                "Unregister-AABAgentKnowledgeBase",
@@ -9049,6 +9571,7 @@ $AAB_SelectMap = @{
                "Get-AABKnowledgeBaseDocument",
                "Get-AABPrompt",
                "Get-AABResourcePolicy",
+               "Get-AABRetrievalInstruction",
                "Get-AABVpcConfiguration",
                "Add-AABKnowledgeBaseDocument",
                "Get-AABAgentActionGroupList",
@@ -9065,6 +9588,8 @@ $AAB_SelectMap = @{
                "Get-AABKnowledgeBaseDocumentList",
                "Get-AABKnowledgeBasisList",
                "Get-AABPromptList",
+               "Get-AABRetrievalInstructionList",
+               "Get-AABRetrievalInstructionVersionList",
                "Get-AABResourceTag",
                "Get-AABVpcConfigurationList",
                "Initialize-AABAgent",
@@ -9084,11 +9609,12 @@ $AAB_SelectMap = @{
                "Update-AABFlowAlias",
                "Update-AABKnowledgeBase",
                "Update-AABPrompt",
+               "Update-AABRetrievalInstruction",
                "Confirm-AABFlowDefinition")
 }
 
 _awsArgumentCompleterRegistration $AAB_SelectCompleters $AAB_SelectMap
-# Argument completions for service Amazon Bedrock Agent Core Control Plane Fronting Layer
+# Argument completions for service Amazon Bedrock AgentCore Control
 
 
 $BACC_Completers = {
@@ -9103,6 +9629,20 @@ $BACC_Completers = {
         }
         {
             $v = "AWS_IAM_ID_TOKEN_JWT","M2M","NONE"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.AgentInsightStoreEnablementStatus
+        "Update-BACCAgentInsightStore/EnablementStatus"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.AgentInsightStoreEncryptionMode
+        "Update-BACCAgentInsightStore/EncryptionConfiguration_Mode"
+        {
+            $v = "AWS_OWNED_KMS_KEY","CUSTOMER_MANAGED_KMS"
             break
         }
 
@@ -9332,6 +9872,13 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.NestedVirtualization
+        "New-BACCCapacityProvider/ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.NetworkMode
         {
             ($_ -eq "New-BACCHarness/Environment_AgentCoreRuntimeEnvironment_NetworkConfiguration_NetworkMode") -Or
@@ -9341,6 +9888,16 @@ $BACC_Completers = {
         }
         {
             $v = "PUBLIC","VPC"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.OnBehalfOfClientAuthenticationMethod
+        {
+            ($_ -eq "New-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_OnBehalfOfAuthenticationConfig_ClientAuthenticationMethod") -Or
+            ($_ -eq "Update-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_OnBehalfOfAuthenticationConfig_ClientAuthenticationMethod")
+        }
+        {
+            $v = "NO_CLIENT"
             break
         }
 
@@ -9391,7 +9948,7 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCPaymentConnector/Type")
         }
         {
-            $v = "CoinbaseCDP","StripePrivy"
+            $v = "AwsBilling","CoinbaseCDP","StripePrivy"
             break
         }
 
@@ -9422,6 +9979,16 @@ $BACC_Completers = {
         }
         {
             $v = "FAIL_ON_ANY_FINDINGS","IGNORE_ALL_FINDINGS"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.PrivilegeMode
+        {
+            ($_ -eq "New-BACCAgentRuntime/CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode") -Or
+            ($_ -eq "Update-BACCAgentRuntime/CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode")
+        }
+        {
+            $v = "PRIVILEGED","STANDARD"
             break
         }
 
@@ -9578,13 +10145,17 @@ $BACC_map = @{
     "AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCAgentRuntime","New-BACCGateway","New-BACCHarness","New-BACCPaymentManager","New-BACCRegistry","Update-BACCAgentRuntime","Update-BACCGateway","Update-BACCPaymentManager")
     "AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("Update-BACCHarness","Update-BACCRegistry")
     "AuthorizerType"=@("Get-BACCRegistryList","New-BACCGateway","New-BACCPaymentManager","New-BACCRegistry","Update-BACCGateway","Update-BACCPaymentManager")
+    "CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "CodeConfiguration_Runtime"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CapacityReservationSpecification_CapacityReservationPreference"=@("New-BACCCapacityProvider")
+    "ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization"=@("New-BACCCapacityProvider")
     "ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_Monitoring"=@("New-BACCCapacityProvider")
     "ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_OperatingSystem"=@("New-BACCCapacityProvider")
     "ComputeConfiguration_Ec2Configuration_RootVolume_VolumeType"=@("New-BACCCapacityProvider")
     "CredentialProviderVendor"=@("New-BACCOauth2CredentialProvider","New-BACCPaymentCredentialProvider","Update-BACCOauth2CredentialProvider","Update-BACCPaymentCredentialProvider")
     "DescriptorType"=@("Get-BACCRegistryRecordList","New-BACCRegistryRecord","Update-BACCRegistryRecord")
+    "EnablementStatus"=@("Update-BACCAgentInsightStore")
+    "EncryptionConfiguration_Mode"=@("Update-BACCAgentInsightStore")
     "EnforcementMode"=@("New-BACCPolicy","Update-BACCPolicy")
     "Environment_AgentCoreRuntimeEnvironment_NetworkConfiguration_NetworkMode"=@("New-BACCHarness","Update-BACCHarness")
     "ExceptionLevel"=@("New-BACCGateway","Update-BACCGateway")
@@ -9600,6 +10171,7 @@ $BACC_map = @{
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_ClientAuthenticationMethod"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_ClientSecretSource"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_GrantType"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
+    "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_OnBehalfOfAuthenticationConfig_ClientAuthenticationMethod"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_TokenExchangeGrantTypeConfig_ActorTokenContent"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
     "Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_SigningAlgorithm"=@("New-BACCOauth2CredentialProvider","Update-BACCOauth2CredentialProvider")
@@ -9745,6 +10317,7 @@ $BACC_SelectMap = @{
                "Remove-BACCRegistryRecord",
                "Remove-BACCResourcePolicy",
                "Remove-BACCWorkloadIdentity",
+               "Get-BACCAgentInsightStore",
                "Get-BACCAgentRuntime",
                "Get-BACCAgentRuntimeEndpoint",
                "Get-BACCApiKeyCredentialProvider",
@@ -9780,6 +10353,7 @@ $BACC_SelectMap = @{
                "Get-BACCResourcePolicy",
                "Get-BACCTokenVault",
                "Get-BACCWorkloadIdentity",
+               "Get-BACCAgentInsightStoreList",
                "Get-BACCAgentRuntimeEndpointList",
                "Get-BACCAgentRuntimeList",
                "Get-BACCAgentRuntimeVersionList",
@@ -9821,6 +10395,7 @@ $BACC_SelectMap = @{
                "Get-BACCResourceTag",
                "Get-BACCWorkloadIdentityList",
                "Write-BACCResourcePolicy",
+               "Reset-BACCTokenVaultKeyMaterial",
                "Invoke-BACCPaymentConnectorCredentialRotation",
                "Set-BACCTokenVaultCMK",
                "Start-BACCPolicyGeneration",
@@ -9828,6 +10403,7 @@ $BACC_SelectMap = @{
                "Sync-BACCGatewayTarget",
                "Add-BACCResourceTag",
                "Remove-BACCResourceTag",
+               "Update-BACCAgentInsightStore",
                "Update-BACCAgentRuntime",
                "Update-BACCAgentRuntimeEndpoint",
                "Update-BACCApiKeyCredentialProvider",
@@ -9858,7 +10434,7 @@ $BACC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $BACC_SelectCompleters $BACC_SelectMap
-# Argument completions for service Amazon Bedrock AgentCore Data Plane Fronting Layer
+# Argument completions for service Amazon Bedrock AgentCore
 
 
 $BAC_Completers = {
@@ -9870,6 +10446,16 @@ $BAC_Completers = {
         "Update-BACABTest/ExecutionStatus"
         {
             $v = "NOT_STARTED","PAUSED","RUNNING","STOPPED"
+            break
+        }
+
+        # Amazon.BedrockAgentCore.AgentInsightArchiveStatus
+        {
+            ($_ -eq "Get-BACAgentInsightList/ArchiveStatus") -Or
+            ($_ -eq "Update-BACAgentInsight/ArchiveStatus")
+        }
+        {
+            $v = "ACTIVE","ARCHIVED"
             break
         }
 
@@ -9957,6 +10543,20 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.JwkEllipticCurve
+        "Invoke-BACPayment/PaymentInput_AwsBillingX402_Options_DpopJwk_Crv"
+        {
+            $v = "P-256","P-384","P-521"
+            break
+        }
+
+        # Amazon.BedrockAgentCore.JwkKeyType
+        "Invoke-BACPayment/PaymentInput_AwsBillingX402_Options_DpopJwk_Kty"
+        {
+            $v = "EC"
+            break
+        }
+
         # Amazon.BedrockAgentCore.LanguageRuntime
         "Invoke-BACCodeInterpreter/Arguments_Runtime"
         {
@@ -9998,7 +10598,7 @@ $BAC_Completers = {
         # Amazon.BedrockAgentCore.PaymentType
         "Invoke-BACPayment/PaymentType"
         {
-            $v = "CRYPTO_X402","MPP"
+            $v = "AWS_BILLING_X402","CRYPTO_X402","MPP"
             break
         }
 
@@ -10040,6 +10640,13 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.ScenarioType
+        "Start-BACDatasetGeneration/ScenarioType"
+        {
+            $v = "DYNAMIC","FIXED"
+            break
+        }
+
         # Amazon.BedrockAgentCore.ScreenshotFormat
         "Invoke-BACBrowser/Action_Screenshot_Format"
         {
@@ -10066,6 +10673,7 @@ $BAC_map = @{
     "Action_MouseClick_Button"=@("Invoke-BACBrowser")
     "Action_MouseDrag_Button"=@("Invoke-BACBrowser")
     "Action_Screenshot_Format"=@("Invoke-BACBrowser")
+    "ArchiveStatus"=@("Get-BACAgentInsightList","Update-BACAgentInsight")
     "Arguments_Language"=@("Invoke-BACCodeInterpreter")
     "Arguments_Runtime"=@("Invoke-BACCodeInterpreter")
     "AutomationStreamUpdate_StreamStatus"=@("Update-BACBrowserStream")
@@ -10080,11 +10688,14 @@ $BAC_map = @{
     "Name"=@("Invoke-BACCodeInterpreter")
     "Oauth2Flow"=@("Get-BACResourceOauth2Token")
     "OutputConfig_CloudWatchConfig_ResultDestination"=@("Start-BACBatchEvaluation")
+    "PaymentInput_AwsBillingX402_Options_DpopJwk_Crv"=@("Invoke-BACPayment")
+    "PaymentInput_AwsBillingX402_Options_DpopJwk_Kty"=@("Invoke-BACPayment")
     "PaymentInstrumentDetails_EmbeddedCryptoWallet_Network"=@("New-BACPaymentInstrument")
     "PaymentInstrumentType"=@("New-BACPaymentInstrument")
     "PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestMethod"=@("Get-BACResourcePaymentToken")
     "PaymentType"=@("Invoke-BACPayment")
     "RecordExpirySpecification_Action"=@("New-BACBatchMemoryRecord","Update-BACBatchMemoryRecord")
+    "ScenarioType"=@("Start-BACDatasetGeneration")
     "Status"=@("Get-BACBrowserSessionList","Get-BACCodeInterpreterSessionList")
     "StatusFilter"=@("Get-BACRecommendationList")
     "Token"=@("Get-BACPaymentInstrumentBalance")
@@ -10152,6 +10763,7 @@ $BAC_SelectMap = @{
                "Remove-BACABTest",
                "Remove-BACBatchEvaluation",
                "Remove-BACCapacityProviderSession",
+               "Remove-BACDatasetGeneration",
                "Remove-BACEvent",
                "Remove-BACMemoryRecord",
                "Remove-BACPaymentInstrument",
@@ -10160,9 +10772,11 @@ $BAC_SelectMap = @{
                "Invoke-BACEvaluate",
                "Get-BACABTest",
                "Get-BACAgentCard",
+               "Get-BACAgentInsight",
                "Get-BACBatchEvaluation",
                "Get-BACBrowserSession",
                "Get-BACCodeInterpreterSession",
+               "Get-BACDatasetGeneration",
                "Get-BACEvent",
                "Get-BACMemoryRecord",
                "Get-BACPaymentInstrument",
@@ -10181,11 +10795,14 @@ $BAC_SelectMap = @{
                "Invoke-BACBrowser",
                "Invoke-BACCodeInterpreter",
                "Invoke-BACHarness",
+               "Invoke-BACWebSearch",
                "Get-BACABTestList",
                "Get-BACActorList",
+               "Get-BACAgentInsightList",
                "Get-BACBatchEvaluationList",
                "Get-BACBrowserSessionList",
                "Get-BACCodeInterpreterSessionList",
+               "Get-BACDatasetGenerationList",
                "Get-BACEventList",
                "Get-BACMemoryExtractionJobList",
                "Get-BACMemoryRecordList",
@@ -10200,6 +10817,7 @@ $BAC_SelectMap = @{
                "Start-BACBatchEvaluation",
                "Start-BACBrowserSession",
                "Start-BACCodeInterpreterSession",
+               "Start-BACDatasetGeneration",
                "Start-BACMemoryExtractionJob",
                "Start-BACRecommendation",
                "Stop-BACBatchEvaluation",
@@ -10207,6 +10825,7 @@ $BAC_SelectMap = @{
                "Stop-BACCodeInterpreterSession",
                "Stop-BACRuntimeSession",
                "Update-BACABTest",
+               "Update-BACAgentInsight",
                "Update-BACBrowserStream")
 }
 
@@ -10885,9 +11504,41 @@ $BDR_Completers = {
         }
 
         # Amazon.Bedrock.DataRetentionMode
-        "Write-BDRAccountDataRetention/Mode"
+        {
+            ($_ -eq "New-BDRProject/DataRetention_Mode") -Or
+            ($_ -eq "Update-BDRProject/DataRetention_Mode") -Or
+            ($_ -eq "Write-BDRAccountDataRetention/Mode")
+        }
         {
             $v = "aws_review","default","inherit","none","provider_data_share"
+            break
+        }
+
+        # Amazon.Bedrock.DataRetentionStorageDestination
+        {
+            ($_ -eq "Write-BDRAccountDataRetentionStorage/StorageDestination") -Or
+            ($_ -eq "Write-BDROrganizationDataRetentionStorage/StorageDestination") -Or
+            ($_ -eq "Write-BDRProjectDataRetentionStorage/StorageDestination")
+        }
+        {
+            $v = "amazon_managed","customer_managed"
+            break
+        }
+
+        # Amazon.Bedrock.DataRetentionStorageModelProvider
+        {
+            ($_ -eq "Get-BDRAccountDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Get-BDROrganizationDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Get-BDRProjectDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Remove-BDRAccountDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Remove-BDROrganizationDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Remove-BDRProjectDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Write-BDRAccountDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Write-BDROrganizationDataRetentionStorage/ModelProvider") -Or
+            ($_ -eq "Write-BDRProjectDataRetentionStorage/ModelProvider")
+        }
+        {
+            $v = "anthropic","openai"
             break
         }
 
@@ -10909,6 +11560,16 @@ $BDR_Completers = {
         {
             ($_ -eq "New-BDRGuardrail/ContentPolicyConfig_TierConfig_TierName") -Or
             ($_ -eq "Update-BDRGuardrail/ContentPolicyConfig_TierConfig_TierName")
+        }
+        {
+            $v = "CLASSIC","STANDARD"
+            break
+        }
+
+        # Amazon.Bedrock.GuardrailContextualGroundingTierName
+        {
+            ($_ -eq "New-BDRGuardrail/ContextualGroundingPolicyConfig_TierConfig_TierName") -Or
+            ($_ -eq "Update-BDRGuardrail/ContextualGroundingPolicyConfig_TierConfig_TierName")
         }
         {
             $v = "CLASSIC","STANDARD"
@@ -10992,6 +11653,13 @@ $BDR_Completers = {
         "Get-BDRFoundationModelAgreementOfferList/OfferType"
         {
             $v = "ALL","PUBLIC"
+            break
+        }
+
+        # Amazon.Bedrock.ProjectStatus
+        "Get-BDRProjectList/StatusFilter"
+        {
+            $v = "active","archived"
             break
         }
 
@@ -11083,6 +11751,17 @@ $BDR_Completers = {
             break
         }
 
+        # Amazon.Bedrock.TrustedAccessProgramOptIn
+        {
+            ($_ -eq "Write-BDRTrustedAccessProgramAccountEnrollment/OptIn") -Or
+            ($_ -eq "Write-BDRTrustedAccessProgramOrganizationEnrollment/OptIn") -Or
+            ($_ -eq "Write-BDRTrustedAccessProgramProjectEnrollment/OptIn")
+        }
+        {
+            $v = "disabled","enabled","inherit"
+            break
+        }
+
 
     }
 
@@ -11101,19 +11780,25 @@ $BDR_map = @{
     "ByOutputModality"=@("Get-BDRFoundationModelList")
     "CommitmentDuration"=@("New-BDRProvisionedModelThroughput")
     "ContentPolicyConfig_TierConfig_TierName"=@("New-BDRGuardrail","Update-BDRGuardrail")
+    "ContextualGroundingPolicyConfig_TierConfig_TierName"=@("New-BDRGuardrail","Update-BDRGuardrail")
     "CustomizationType"=@("New-BDRModelCustomizationJob")
+    "DataRetention_Mode"=@("New-BDRProject","Update-BDRProject")
     "ExpectedAggregatedFindingsResult"=@("New-BDRAutomatedReasoningPolicyTestCase","Update-BDRAutomatedReasoningPolicyTestCase")
     "GuardrailInferenceConfig_SelectiveContentGuarding_Message"=@("Write-BDREnforcedGuardrailConfiguration")
     "GuardrailInferenceConfig_SelectiveContentGuarding_System"=@("Write-BDREnforcedGuardrailConfiguration")
     "HyperParameters_ReasoningEffort"=@("New-BDRModelCustomizationJob")
     "Mode"=@("Write-BDRAccountDataRetention")
     "ModelInvocationType"=@("New-BDRModelInvocationJob")
+    "ModelProvider"=@("Get-BDRAccountDataRetentionStorage","Get-BDROrganizationDataRetentionStorage","Get-BDRProjectDataRetentionStorage","Remove-BDRAccountDataRetentionStorage","Remove-BDROrganizationDataRetentionStorage","Remove-BDRProjectDataRetentionStorage","Write-BDRAccountDataRetentionStorage","Write-BDROrganizationDataRetentionStorage","Write-BDRProjectDataRetentionStorage")
     "ModelStatus"=@("Get-BDRCustomModelList")
     "OfferType"=@("Get-BDRFoundationModelAgreementOfferList")
+    "OptIn"=@("Write-BDRTrustedAccessProgramAccountEnrollment","Write-BDRTrustedAccessProgramOrganizationEnrollment","Write-BDRTrustedAccessProgramProjectEnrollment")
     "S3InputDataConfig_S3InputFormat"=@("New-BDRModelInvocationJob")
     "SortBy"=@("Get-BDRAdvancedPromptOptimizationJobList","Get-BDRCustomModelDeploymentList","Get-BDRCustomModelList","Get-BDREvaluationJobList","Get-BDRImportedModelList","Get-BDRModelCopyJobList","Get-BDRModelCustomizationJobList","Get-BDRModelImportJobList","Get-BDRModelInvocationJobList","Get-BDRProvisionedModelThroughputList")
     "SortOrder"=@("Get-BDRAdvancedPromptOptimizationJobList","Get-BDRCustomModelDeploymentList","Get-BDRCustomModelList","Get-BDREvaluationJobList","Get-BDRImportedModelList","Get-BDRModelCopyJobList","Get-BDRModelCustomizationJobList","Get-BDRModelImportJobList","Get-BDRModelInvocationJobList","Get-BDRProvisionedModelThroughputList")
     "StatusEqual"=@("Get-BDRCustomModelDeploymentList","Get-BDREvaluationJobList","Get-BDRModelCopyJobList","Get-BDRModelCustomizationJobList","Get-BDRModelImportJobList","Get-BDRModelInvocationJobList","Get-BDRProvisionedModelThroughputList")
+    "StatusFilter"=@("Get-BDRProjectList")
+    "StorageDestination"=@("Write-BDRAccountDataRetentionStorage","Write-BDROrganizationDataRetentionStorage","Write-BDRProjectDataRetentionStorage")
     "TopicPolicyConfig_TierConfig_TierName"=@("New-BDRGuardrail","Update-BDRGuardrail")
     "Type"=@("Get-BDRPromptRouterList")
     "TypeEqual"=@("Get-BDRInferenceProfileList")
@@ -11169,7 +11854,8 @@ $BDR_SelectCompleters = {
 }
 
 $BDR_SelectMap = @{
-    "Select"=@("Remove-BDRAdvancedPromptOptimizationJobBatch",
+    "Select"=@("Set-BDRProjectAsArchived",
+               "Remove-BDRAdvancedPromptOptimizationJobBatch",
                "Set-BDRBatchDeleteEvaluationJob",
                "Stop-BDRAutomatedReasoningPolicyBuildWorkflow",
                "New-BDRAdvancedPromptOptimizationJob",
@@ -11188,8 +11874,10 @@ $BDR_SelectMap = @{
                "New-BDRModelCustomizationJob",
                "New-BDRModelImportJob",
                "New-BDRModelInvocationJob",
+               "New-BDRProject",
                "New-BDRPromptRouter",
                "New-BDRProvisionedModelThroughput",
+               "Remove-BDRAccountDataRetentionStorage",
                "Remove-BDRAutomatedReasoningPolicy",
                "Remove-BDRAutomatedReasoningPolicyBuildWorkflow",
                "Remove-BDRAutomatedReasoningPolicyTestCase",
@@ -11202,12 +11890,15 @@ $BDR_SelectMap = @{
                "Remove-BDRInferenceProfile",
                "Remove-BDRMarketplaceModelEndpoint",
                "Remove-BDRModelInvocationLoggingConfiguration",
+               "Remove-BDROrganizationDataRetentionStorage",
+               "Remove-BDRProjectDataRetentionStorage",
                "Remove-BDRPromptRouter",
                "Remove-BDRProvisionedModelThroughput",
                "Remove-BDRResourcePolicy",
                "Unregister-BDRMarketplaceModelEndpoint",
                "Export-BDRAutomatedReasoningPolicyVersion",
                "Get-BDRAccountDataRetention",
+               "Get-BDRAccountDataRetentionStorage",
                "Get-BDRAdvancedPromptOptimizationJob",
                "Get-BDRAutomatedReasoningPolicy",
                "Get-BDRAutomatedReasoningPolicyAnnotation",
@@ -11230,9 +11921,16 @@ $BDR_SelectMap = @{
                "Get-BDRModelImportJob",
                "Get-BDRModelInvocationJob",
                "Get-BDRModelInvocationLoggingConfiguration",
+               "Get-BDROrganizationDataRetentionStorage",
+               "Get-BDRProject",
+               "Get-BDRProjectDataRetentionStorage",
                "Get-BDRPromptRouter",
                "Get-BDRProvisionedModelThroughput",
                "Get-BDRResourcePolicy",
+               "Get-BDRTrustedAccessProgram",
+               "Get-BDRTrustedAccessProgramAccountEnrollment",
+               "Get-BDRTrustedAccessProgramOrganizationEnrollment",
+               "Get-BDRTrustedAccessProgramProjectEnrollment",
                "Get-BDRUseCaseForModelAccess",
                "Get-BDRAdvancedPromptOptimizationJobList",
                "Get-BDRAutomatedReasoningPolicyList",
@@ -11253,17 +11951,28 @@ $BDR_SelectMap = @{
                "Get-BDRModelCustomizationJobList",
                "Get-BDRModelImportJobList",
                "Get-BDRModelInvocationJobList",
+               "Get-BDRProjectList",
                "Get-BDRPromptRouterList",
                "Get-BDRProvisionedModelThroughputList",
                "Get-BDRResourceTag",
+               "Get-BDRTrustedAccessProgramList",
                "Write-BDRAccountDataRetention",
+               "Write-BDRAccountDataRetentionStorage",
                "Write-BDREnforcedGuardrailConfiguration",
                "Write-BDRModelInvocationLoggingConfiguration",
+               "Write-BDROrganizationDataRetentionStorage",
+               "Write-BDRProjectDataRetentionStorage",
                "Write-BDRResourcePolicy",
+               "Write-BDRTrustedAccessProgramAccountEnrollment",
+               "Write-BDRTrustedAccessProgramOrganizationEnrollment",
+               "Write-BDRTrustedAccessProgramProjectEnrollment",
                "Write-BDRUseCaseForModelAccess",
                "Register-BDRMarketplaceModelEndpoint",
                "Start-BDRAutomatedReasoningPolicyBuildWorkflow",
                "Start-BDRAutomatedReasoningPolicyTestWorkflow",
+               "Start-BDRTrustedAccessProgramAccountApplication",
+               "Start-BDRTrustedAccessProgramOrganizationApplication",
+               "Start-BDRTrustedAccessProgramProjectApplication",
                "Stop-BDRAdvancedPromptOptimizationJob",
                "Stop-BDREvaluationJob",
                "Stop-BDRModelCustomizationJob",
@@ -11276,6 +11985,7 @@ $BDR_SelectMap = @{
                "Update-BDRCustomModelDeployment",
                "Update-BDRGuardrail",
                "Update-BDRMarketplaceModelEndpoint",
+               "Update-BDRProject",
                "Update-BDRProvisionedModelThroughput")
 }
 
@@ -11291,7 +12001,7 @@ $AWSB_Completers = {
         # Amazon.Billing.BillingFeature
         "Update-AWSBBillingPreference/Feature"
         {
-            $v = "BILLING_ALERTS","CREDIT_LEVEL_SHARING","CREDIT_PREFERENCE_OPTIONS","CREDIT_SHARING","CREDIT_SHARING_HISTORY","RI_SHARING","RI_SHARING_HISTORY"
+            $v = "BENEFIT_LEVEL_SHARING","BILLING_ALERTS","CREDIT_LEVEL_SHARING","CREDIT_PREFERENCE_OPTIONS","CREDIT_SHARING","CREDIT_SHARING_HISTORY","RI_SHARING","RI_SHARING_HISTORY"
             break
         }
 
@@ -11368,12 +12078,17 @@ $AWSB_SelectCompleters = {
 }
 
 $AWSB_SelectMap = @{
-    "Select"=@("Add-AWSBSourceView",
+    "Select"=@("Add-AWSBContract",
+               "Add-AWSBSourceView",
+               "Stop-AWSBContractualInvestmentAttestation",
                "New-AWSBBillingView",
+               "New-AWSBContractualInvestmentAttestation",
                "Remove-AWSBBillingView",
+               "Remove-AWSBContract",
                "Remove-AWSBSourceView",
                "Get-AWSBBillingPreference",
                "Get-AWSBBillingView",
+               "Get-AWSBContractInformation",
                "Get-AWSBCreditAllocationHistory",
                "Get-AWSBCredit",
                "Get-AWSBEnterpriseSupportChargeSummary",
@@ -11383,11 +12098,17 @@ $AWSB_SelectMap = @{
                "Get-AWSBBillingViewSegmentList",
                "Get-AWSBBusinessSupportAccountChargeList",
                "Get-AWSBBusinessSupportSubscriptionHistoryList",
+               "Get-AWSBContractList",
+               "Get-AWSBContractualInvestmentAttestationList",
+               "Get-AWSBContractualInvestmentList",
+               "Get-AWSBContractualInvestmentSummaryList",
                "Get-AWSBEnterpriseSupportLinkedAccountChargeList",
                "Get-AWSBSourceViewsForBillingViewList",
                "Get-AWSBResourceTag",
                "Invoke-AWSBCreditRedemption",
+               "Split-AWSBCredit",
                "Add-AWSBResourceTag",
+               "Invoke-AWSBCreditTransfer",
                "Remove-AWSBResourceTag",
                "Update-AWSBBillingPreference",
                "Update-AWSBBillingView")
@@ -11551,7 +12272,7 @@ $ABC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ABC_SelectCompleters $ABC_SelectMap
-# Argument completions for service Amazon Braket
+# Argument completions for service Braket
 
 
 $BRKT_Completers = {
@@ -11576,7 +12297,7 @@ $BRKT_Completers = {
         # Amazon.Braket.InstanceType
         "New-BRKTJob/InstanceConfig_InstanceType"
         {
-            $v = "ml.c4.2xlarge","ml.c4.4xlarge","ml.c4.8xlarge","ml.c4.xlarge","ml.c5.18xlarge","ml.c5.2xlarge","ml.c5.4xlarge","ml.c5.9xlarge","ml.c5.xlarge","ml.c5n.18xlarge","ml.c5n.2xlarge","ml.c5n.4xlarge","ml.c5n.9xlarge","ml.c5n.xlarge","ml.g4dn.12xlarge","ml.g4dn.16xlarge","ml.g4dn.2xlarge","ml.g4dn.4xlarge","ml.g4dn.8xlarge","ml.g4dn.xlarge","ml.g6.12xlarge","ml.g6.16xlarge","ml.g6.24xlarge","ml.g6.2xlarge","ml.g6.48xlarge","ml.g6.4xlarge","ml.g6.8xlarge","ml.g6.xlarge","ml.g6e.12xlarge","ml.g6e.16xlarge","ml.g6e.24xlarge","ml.g6e.2xlarge","ml.g6e.48xlarge","ml.g6e.4xlarge","ml.g6e.8xlarge","ml.g6e.xlarge","ml.m4.10xlarge","ml.m4.16xlarge","ml.m4.2xlarge","ml.m4.4xlarge","ml.m4.xlarge","ml.m5.12xlarge","ml.m5.24xlarge","ml.m5.2xlarge","ml.m5.4xlarge","ml.m5.large","ml.m5.xlarge","ml.p2.16xlarge","ml.p2.8xlarge","ml.p2.xlarge","ml.p3.16xlarge","ml.p3.2xlarge","ml.p3.8xlarge","ml.p3dn.24xlarge","ml.p4d.24xlarge","ml.t3.2xlarge","ml.t3.large","ml.t3.xlarge"
+            $v = "ml.c4.2xlarge","ml.c4.4xlarge","ml.c4.8xlarge","ml.c4.xlarge","ml.c5.18xlarge","ml.c5.2xlarge","ml.c5.4xlarge","ml.c5.9xlarge","ml.c5.xlarge","ml.c5n.18xlarge","ml.c5n.2xlarge","ml.c5n.4xlarge","ml.c5n.9xlarge","ml.c5n.xlarge","ml.g4dn.12xlarge","ml.g4dn.16xlarge","ml.g4dn.2xlarge","ml.g4dn.4xlarge","ml.g4dn.8xlarge","ml.g4dn.xlarge","ml.g6.12xlarge","ml.g6.16xlarge","ml.g6.24xlarge","ml.g6.2xlarge","ml.g6.48xlarge","ml.g6.4xlarge","ml.g6.8xlarge","ml.g6.xlarge","ml.g6e.12xlarge","ml.g6e.16xlarge","ml.g6e.24xlarge","ml.g6e.2xlarge","ml.g6e.48xlarge","ml.g6e.4xlarge","ml.g6e.8xlarge","ml.g6e.xlarge","ml.m4.10xlarge","ml.m4.16xlarge","ml.m4.2xlarge","ml.m4.4xlarge","ml.m4.xlarge","ml.m5.12xlarge","ml.m5.24xlarge","ml.m5.2xlarge","ml.m5.4xlarge","ml.m5.large","ml.m5.xlarge","ml.p4d.24xlarge","ml.t3.2xlarge","ml.t3.large","ml.t3.xlarge"
             break
         }
 
@@ -11954,7 +12675,7 @@ $BGT_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $BGT_SelectCompleters $BGT_SelectMap
-# Argument completions for service AWS Cost Explorer
+# Argument completions for service AWS Cost Explorer Service
 
 
 $CE_Completers = {
@@ -12092,7 +12813,7 @@ $CE_Completers = {
             ($_ -eq "Get-CEUsageForecast/Metric")
         }
         {
-            $v = "AMORTIZED_COST","BLENDED_COST","NET_AMORTIZED_COST","NET_UNBLENDED_COST","NORMALIZED_USAGE_AMOUNT","UNBLENDED_COST","USAGE_QUANTITY"
+            $v = "AMORTIZED_COST","BILLED_COST","BLENDED_COST","CONTRACTED_COST","LIST_COST","NET_AMORTIZED_COST","NET_UNBLENDED_COST","NORMALIZED_USAGE_AMOUNT","PUBLIC_EQUIVALENT_BILLED_COST","PUBLIC_ON_DEMAND_COST","UNBLENDED_COST","USAGE_QUANTITY"
             break
         }
 
@@ -13832,7 +14553,7 @@ $CRS_Completers = {
         # Amazon.CleanRooms.AnalysisFormat
         "New-CRSAnalysisTemplate/Format"
         {
-            $v = "PYSPARK_1_0","SQL"
+            $v = "PYSPARK_1_0","PYSPARK_2_0","SQL"
             break
         }
 
@@ -14045,7 +14766,10 @@ $CRS_Completers = {
         }
 
         # Amazon.CleanRooms.ProtectedJobWorkerComputeType
-        "Start-CRSProtectedJob/Worker_Type"
+        {
+            ($_ -eq "Import-CRSIntermediateTable/ComputeConfiguration_JobComputeConfiguration_Worker_Type") -Or
+            ($_ -eq "Start-CRSProtectedJob/Worker_Type")
+        }
         {
             $v = "CR.1X","CR.4X"
             break
@@ -14067,6 +14791,8 @@ $CRS_Completers = {
 
         # Amazon.CleanRooms.ResultFormat
         {
+            ($_ -eq "New-CRSMembership/DefaultJobResultConfiguration_OutputConfiguration_S3_ResultFormat") -Or
+            ($_ -eq "Update-CRSMembership/DefaultJobResultConfiguration_OutputConfiguration_S3_ResultFormat") -Or
             ($_ -eq "New-CRSMembership/S3_ResultFormat") -Or
             ($_ -eq "Start-CRSProtectedQuery/S3_ResultFormat") -Or
             ($_ -eq "Update-CRSMembership/S3_ResultFormat")
@@ -14126,8 +14852,10 @@ $CRS_map = @{
     "AnalyticsEngine"=@("New-CRSCollaboration","Update-CRSCollaboration")
     "Athena_Region"=@("New-CRSConfiguredTable","Update-CRSConfiguredTable")
     "AutoRefresh"=@("New-CRSPrivacyBudgetTemplate")
+    "ComputeConfiguration_JobComputeConfiguration_Worker_Type"=@("Import-CRSIntermediateTable")
     "ComputeConfiguration_QueryComputeConfiguration_Type"=@("Import-CRSIntermediateTable")
     "Custom_AdditionalAnalysis"=@("New-CRSConfiguredTableAnalysisRule","Update-CRSConfiguredTableAnalysisRule")
+    "DefaultJobResultConfiguration_OutputConfiguration_S3_ResultFormat"=@("New-CRSMembership","Update-CRSMembership")
     "ErrorMessageConfiguration_Type"=@("New-CRSAnalysisTemplate")
     "Format"=@("New-CRSAnalysisTemplate")
     "Glue_Region"=@("New-CRSConfiguredTable","Update-CRSConfiguredTable")
@@ -15342,7 +16070,9 @@ $CFN_SelectMap = @{
                "Write-CFNHandlerProgress",
                "Register-CFNPublisher",
                "Register-CFNType",
+               "Remove-CFNAlias",
                "Undo-CFNStack",
+               "Set-CFNAlias",
                "Set-CFNStackPolicy",
                "Set-CFNTypeConfiguration",
                "Set-CFNTypeDefaultVersion",
@@ -15356,8 +16086,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Test-CFNStack",
-               "Wait-CFNStack")
+               "Wait-CFNStack",
+               "Test-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -15620,6 +16350,16 @@ $CF_Completers = {
             break
         }
 
+        # Amazon.CloudFront.OnDomainTakeover
+        {
+            ($_ -eq "New-CFDistributionTenant/OnDomainTakeover") -Or
+            ($_ -eq "Update-CFDistributionTenant/OnDomainTakeover")
+        }
+        {
+            $v = "allow","reject"
+            break
+        }
+
         # Amazon.CloudFront.OriginAccessControlOriginTypes
         {
             ($_ -eq "New-CFOriginAccessControl/OriginAccessControlConfig_OriginAccessControlOriginType") -Or
@@ -15814,6 +16554,7 @@ $CF_map = @{
     "IpAddressType"=@("New-CFAnycastIpList","Update-CFAnycastIpList")
     "ManagedCertificateRequest_CertificateTransparencyLoggingPreference"=@("New-CFDistributionTenant","Update-CFDistributionTenant")
     "ManagedCertificateRequest_ValidationTokenHost"=@("New-CFDistributionTenant","Update-CFDistributionTenant")
+    "OnDomainTakeover"=@("New-CFDistributionTenant","Update-CFDistributionTenant")
     "OriginAccessControlConfig_OriginAccessControlOriginType"=@("New-CFOriginAccessControl","Update-CFOriginAccessControl")
     "OriginAccessControlConfig_SigningBehavior"=@("New-CFOriginAccessControl","Update-CFOriginAccessControl")
     "OriginAccessControlConfig_SigningProtocol"=@("New-CFOriginAccessControl","Update-CFOriginAccessControl")
@@ -16050,8 +16791,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -16512,8 +17253,8 @@ $CSD_SelectCompleters = {
 
 $CSD_SelectMap = @{
     "Select"=@("Search-CSDDocument",
-               "Write-CSDDocument",
-               "Get-CSDSuggestion")
+               "Get-CSDSuggestion",
+               "Write-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -16892,7 +17633,7 @@ $CWOM_Completers = {
             ($_ -eq "New-CWOMIntegration/IntegrationType")
         }
         {
-            $v = "AWS_CONFIG_SLREC","AWS_INTEGRATION","EXTERNAL_AGENT","SLACK"
+            $v = "AWS_CONFIG_AZURE_SLREC","AWS_CONFIG_SLREC","AWS_INTEGRATION","EXTERNAL_AGENT","SLACK"
             break
         }
 
@@ -17075,6 +17816,7 @@ $CWOM_SelectMap = @{
                "Get-CWOMOmniDashboard",
                "Get-CWOMSpace",
                "Get-CWOMSpaceCredentialsForOrganization",
+               "Get-CWOMSpaceDataAccess",
                "Get-CWOMTelemetryQueryResult",
                "Get-CWOMView",
                "Get-CWOMAccessGrantList",
@@ -18322,7 +19064,7 @@ $CCON_Completers = {
             ($_ -eq "Get-CCONConnectionList/ProviderTypeFilter")
         }
         {
-            $v = "AzureDevOps","Bitbucket","GitHub","GitHubEnterpriseServer","GitLab","GitLabSelfManaged"
+            $v = "AzureDevOps","Bitbucket","GitHub","GitHubEnterpriseCloudDataResidency","GitHubEnterpriseServer","GitLab","GitLabSelfManaged"
             break
         }
 
@@ -19764,6 +20506,20 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.CIMDCacheActionType
+        "Update-CGIPClientMetadataURLState/Action"
+        {
+            $v = "INVALIDATE","REFRESH"
+            break
+        }
+
+        # Amazon.CognitoIdentityProvider.ClientTypeType
+        "Get-CGIPUserPoolClientList/ClientType"
+        {
+            $v = "DCR","REGULAR"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.CompromisedCredentialsEventActionType
         "Set-CGIPRiskConfiguration/Actions_EventAction"
         {
@@ -19878,6 +20634,13 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.IssuedTokenTypeIdentifierType
+        "Get-CGIPDerivedToken/RequestedTokenType"
+        {
+            $v = "ACCESS_TOKEN","ID_TOKEN"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.IssuerType
         {
             ($_ -eq "New-CGIPUserPool/IssuerConfiguration_Type") -Or
@@ -19932,6 +20695,17 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.RevokeAssociatedSessionsType
+        {
+            ($_ -eq "Revoke-CGIPToken/RevokeAssociatedSession") -Or
+            ($_ -eq "Revoke-CGIPUserSession/RevokeAssociatedSession") -Or
+            ($_ -eq "Revoke-CGIPUserSessionAdmin/RevokeAssociatedSession")
+        }
+        {
+            $v = "LINKED","NONE"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.SecurityPolicyType
         {
             ($_ -eq "New-CGIPUserPoolDomain/CustomDomainConfig_SecurityPolicy") -Or
@@ -19939,6 +20713,16 @@ $CGIP_Completers = {
         }
         {
             $v = "TLS_V1","TLS_V1_2_2021","TLS_V1_3_2025"
+            break
+        }
+
+        # Amazon.CognitoIdentityProvider.StatusType
+        {
+            ($_ -eq "New-CGIPUserPool/DcrConfiguration_EnableStatus") -Or
+            ($_ -eq "Update-CGIPUserPool/DcrConfiguration_EnableStatus")
+        }
+        {
+            $v = "Disabled","Enabled"
             break
         }
 
@@ -19976,6 +20760,16 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.TokenTypeIdentifierType
+        {
+            ($_ -eq "Get-CGIPDerivedToken/ActorTokenType") -Or
+            ($_ -eq "Get-CGIPDerivedToken/SubjectTokenType")
+        }
+        {
+            $v = "ACCESS_TOKEN","ID_TOKEN","SAML2"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.UpdateReplicaStatusType
         "Update-CGIPUserPoolReplica/Status"
         {
@@ -20004,6 +20798,13 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.UserSessionTrackingType
+        "Set-CGIPUserPoolSessionConfiguration/UserSessionTracking"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.UserVerificationType
         "Set-CGIPUserPoolMfaConfig/WebAuthnConfiguration_UserVerification"
         {
@@ -20027,13 +20828,17 @@ $CGIP_Completers = {
 }
 
 $CGIP_map = @{
+    "Action"=@("Update-CGIPClientMetadataURLState")
     "Actions_EventAction"=@("Set-CGIPRiskConfiguration")
+    "ActorTokenType"=@("Get-CGIPDerivedToken")
     "AdvancedSecurityAdditionalFlows_CustomAuthMode"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "AuthFlow"=@("Start-CGIPAuth","Start-CGIPAuthAdmin")
     "ChallengeName"=@("Send-CGIPAuthChallengeResponse","Send-CGIPAuthChallengeResponseAdmin")
+    "ClientType"=@("Get-CGIPUserPoolClientList")
     "CustomDomainConfig_SecurityPolicy"=@("New-CGIPUserPoolDomain","Update-CGIPUserPoolDomain")
     "CustomEmailSender_LambdaVersion"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "CustomSMSSender_LambdaVersion"=@("New-CGIPUserPool","Update-CGIPUserPool")
+    "DcrConfiguration_EnableStatus"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "DeletionProtection"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "DeviceRememberedStatus"=@("Edit-CGIPDeviceStatus","Edit-CGIPDeviceStatusAdmin")
     "EmailConfiguration_EmailSendingAccount"=@("New-CGIPUserPool","Update-CGIPUserPool")
@@ -20053,13 +20858,17 @@ $CGIP_map = @{
     "PreventUserExistenceError"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "ProviderType"=@("New-CGIPIdentityProvider")
     "RefreshTokenRotation_Feature"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
+    "RequestedTokenType"=@("Get-CGIPDerivedToken")
+    "RevokeAssociatedSession"=@("Revoke-CGIPToken","Revoke-CGIPUserSession","Revoke-CGIPUserSessionAdmin")
     "Status"=@("Update-CGIPUserPoolReplica")
+    "SubjectTokenType"=@("Get-CGIPDerivedToken")
     "TermsSource"=@("New-CGIPTerm","Update-CGIPTerm")
     "TokenValidityUnits_AccessToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "TokenValidityUnits_IdToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "TokenValidityUnits_RefreshToken"=@("New-CGIPUserPoolClient","Update-CGIPUserPoolClient")
     "UserPoolAddOns_AdvancedSecurityMode"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "UserPoolTier"=@("New-CGIPUserPool","Update-CGIPUserPool")
+    "UserSessionTracking"=@("Set-CGIPUserPoolSessionConfiguration")
     "VerificationMessageTemplate_DefaultEmailOption"=@("New-CGIPUserPool","Update-CGIPUserPool")
     "WebAuthnConfiguration_FactorConfiguration"=@("Set-CGIPUserPoolMfaConfig")
     "WebAuthnConfiguration_UserVerification"=@("Set-CGIPUserPoolMfaConfig")
@@ -20135,9 +20944,11 @@ $CGIP_SelectMap = @{
                "Get-CGIPDeviceListAdmin",
                "Get-CGIPGroupsForUserAdmin",
                "Get-CGIPUserAuthEventListAdmin",
+               "Get-CGIPUserSessionListAdmin",
                "Remove-CGIPUserFromGroupAdmin",
                "Reset-CGIPUserPasswordAdmin",
                "Send-CGIPAuthChallengeResponseAdmin",
+               "Revoke-CGIPUserSessionAdmin",
                "Set-CGIPUserMFAPreferenceAdmin",
                "Set-CGIPUserPasswordAdmin",
                "Set-CGIPUserSettingAdmin",
@@ -20146,11 +20957,13 @@ $CGIP_SelectMap = @{
                "Update-CGIPUserAttributeAdmin",
                "Disconnect-CGIPUserGlobalAdmin",
                "Add-CGIPSoftwareToken",
+               "Stop-CGIPPointInTimeRecovery",
                "Update-CGIPPassword",
                "Complete-CGIPWebAuthnRegistration",
                "Approve-CGIPDevice",
                "Confirm-CGIPForgotPassword",
                "Confirm-CGIPUserRegistration",
+               "New-CGIPCIMDPolicy",
                "New-CGIPGroup",
                "New-CGIPIdentityProvider",
                "New-CGIPManagedLoginBranding",
@@ -20161,6 +20974,7 @@ $CGIP_SelectMap = @{
                "New-CGIPUserPoolClient",
                "New-CGIPUserPoolDomain",
                "New-CGIPUserPoolReplica",
+               "Remove-CGIPCIMDPolicy",
                "Remove-CGIPGroup",
                "Remove-CGIPIdentityProvider",
                "Remove-CGIPManagedLoginBranding",
@@ -20174,9 +20988,11 @@ $CGIP_SelectMap = @{
                "Remove-CGIPUserPoolDomain",
                "Remove-CGIPUserPoolReplica",
                "Remove-CGIPWebAuthnCredential",
+               "Get-CGIPCIMDPolicyDetail",
                "Get-CGIPIdentityProvider",
                "Get-CGIPManagedLoginBranding",
                "Get-CGIPManagedLoginBrandingByClient",
+               "Get-CGIPPointInTimeRecoveryDetail",
                "Get-CGIPResourceServer",
                "Get-CGIPRiskConfiguration",
                "Get-CGIPTerm",
@@ -20189,6 +21005,7 @@ $CGIP_SelectMap = @{
                "Reset-CGIPForgottenPassword",
                "Get-CGIPClientToken",
                "Get-CGIPCSVHeader",
+               "Get-CGIPDerivedToken",
                "Get-CGIPDevice",
                "Get-CGIPGroup",
                "Get-CGIPIdentityProviderByIdentifier",
@@ -20200,12 +21017,18 @@ $CGIP_SelectMap = @{
                "Get-CGIPUser",
                "Get-CGIPUserAttributeVerificationCode",
                "Get-CGIPUserAuthFactor",
+               "Get-CGIPUserPoolClientSessionConfiguration",
                "Get-CGIPUserPoolMfaConfig",
+               "Get-CGIPUserPoolSessionConfiguration",
                "Disconnect-CGIPDeviceGlobal",
                "Start-CGIPAuth",
+               "Initialize-CGIPPointInTimeRecovery",
+               "Get-CGIPCIMDPolicyList",
+               "Get-CGIPClientMetadataURLsList",
                "Get-CGIPDeviceList",
                "Get-CGIPGroupList",
                "Get-CGIPIdentityProviderList",
+               "Get-CGIPPointInTimeRecoveryList",
                "Get-CGIPResourceServerList",
                "Get-CGIPResourceTag",
                "Get-CGIPTermList",
@@ -20215,24 +21038,31 @@ $CGIP_SelectMap = @{
                "Get-CGIPUserPoolReplicaList",
                "Get-CGIPUserPoolList",
                "Get-CGIPUserList",
+               "Get-CGIPUserSessionList",
                "Get-CGIPUsersInGroup",
                "Get-CGIPWebAuthnCredentialList",
                "Send-CGIPConfirmationCode",
                "Send-CGIPAuthChallengeResponse",
                "Revoke-CGIPToken",
+               "Revoke-CGIPUserSession",
                "Set-CGIPLogDeliveryConfiguration",
                "Set-CGIPRiskConfiguration",
                "Set-CGIPUICustomization",
                "Set-CGIPUserMFAPreference",
+               "Set-CGIPUserPoolClientSessionConfiguration",
                "Set-CGIPUserPoolMfaConfig",
+               "Set-CGIPUserPoolSessionConfiguration",
                "Set-CGIPUserSetting",
                "Register-CGIPUserInPool",
+               "Start-CGIPPointInTimeRecovery",
                "Start-CGIPUserImportJob",
                "Start-CGIPWebAuthnRegistration",
                "Stop-CGIPUserImportJob",
                "Add-CGIPResourceTag",
                "Remove-CGIPResourceTag",
                "Update-CGIPAuthEventFeedback",
+               "Update-CGIPCIMDPolicy",
+               "Update-CGIPClientMetadataURLState",
                "Edit-CGIPDeviceStatus",
                "Update-CGIPGroup",
                "Update-CGIPIdentityProvider",
@@ -20826,7 +21656,7 @@ $CMPM_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CMPM_SelectCompleters $CMPM_SelectMap
-# Argument completions for service Compute Optimizer Automation Service
+# Argument completions for service Compute Optimizer Automation
 
 
 $COA_Completers = {
@@ -20838,6 +21668,20 @@ $COA_Completers = {
         "Update-COAEnrollmentConfiguration/Status"
         {
             $v = "Active","Failed","Inactive","Pending"
+            break
+        }
+
+        # Amazon.ComputeOptimizerAutomation.OrganizationRuleMode
+        "Write-COAOrganizationEnrollmentConfiguration/OrganizationRuleMode"
+        {
+            $v = "AnyAllowed","NoneAllowed"
+            break
+        }
+
+        # Amazon.ComputeOptimizerAutomation.OrganizationTargetType
+        "Get-COAOrganizationEnrollmentConfigurationList/TargetType"
+        {
+            $v = "Account","OrganizationalUnit"
             break
         }
 
@@ -20883,8 +21727,10 @@ $COA_Completers = {
 
 $COA_map = @{
     "OrganizationConfiguration_RuleApplyOrder"=@("New-COAAutomationRule","Update-COAAutomationRule")
+    "OrganizationRuleMode"=@("Write-COAOrganizationEnrollmentConfiguration")
     "RuleType"=@("Get-COAAutomationRulePreviewList","Get-COAAutomationRulePreviewSummaryList","New-COAAutomationRule","Update-COAAutomationRule")
     "Status"=@("New-COAAutomationRule","Update-COAAutomationRule","Update-COAEnrollmentConfiguration")
+    "TargetType"=@("Get-COAOrganizationEnrollmentConfigurationList")
 }
 
 _awsArgumentCompleterRegistration $COA_Completers $COA_map
@@ -20940,6 +21786,7 @@ $COA_SelectMap = @{
     "Select"=@("Add-COAAccount",
                "New-COAAutomationRule",
                "Remove-COAAutomationRule",
+               "Remove-COAOrganizationEnrollmentConfiguration",
                "Remove-COAAccount",
                "Get-COAAutomationEvent",
                "Get-COAAutomationRule",
@@ -20951,9 +21798,12 @@ $COA_SelectMap = @{
                "Get-COAAutomationRulePreviewList",
                "Get-COAAutomationRulePreviewSummaryList",
                "Get-COAAutomationRuleList",
+               "Get-COAOrganizationalUnitList",
+               "Get-COAOrganizationEnrollmentConfigurationList",
                "Get-COARecommendedActionList",
                "Get-COARecommendedActionSummaryList",
                "Get-COAResourceTag",
+               "Write-COAOrganizationEnrollmentConfiguration",
                "Restore-COAAutomationEvent",
                "Start-COAAutomationEvent",
                "Add-COAResourceTag",
@@ -21563,6 +22413,32 @@ _awsArgumentCompleterRegistration $CFG_SelectCompleters $CFG_SelectMap
 # Argument completions for service Amazon Connect Contact Lens
 
 
+$CCL_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.ConnectContactLens.TagComparisonType
+        "Get-CCLRealtimeContactAnalysisSegmentList/ListFilter_CategoriesAttributeFilter_TagCondition_ComparisonType"
+        {
+            $v = "EQUALS","NOT_EQUALS"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CCL_map = @{
+    "ListFilter_CategoriesAttributeFilter_TagCondition_ComparisonType"=@("Get-CCLRealtimeContactAnalysisSegmentList")
+}
+
+_awsArgumentCompleterRegistration $CCL_Completers $CCL_map
+
 $CCL_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -21803,6 +22679,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.ContentDisposition
+        "Get-CONNAttachedFile/UrlContentDisposition"
+        {
+            $v = "ATTACHMENT","INLINE"
+            break
+        }
+
         # Amazon.Connect.DataTableAttributeValueType
         {
             ($_ -eq "New-CONNDataTableAttribute/ValueType") -Or
@@ -21909,7 +22792,7 @@ $CONN_Completers = {
             ($_ -eq "Update-CONNEvaluationForm/LanguageConfiguration_FormLanguage")
         }
         {
-            $v = "de-DE","en-US","es-ES","fr-FR","it-IT","ja-JP","ko-KR","ms-MY","pt-BR","zh-CN"
+            $v = "af-ZA","am-ET","ar-AE","ar-SA","be-BY","bg-BG","bn-BD","bs-BA","ca-ES","ckb-IQ","ckb-IR","cs-CZ","cy-GB","da-DK","de-AT","de-CH","de-DE","el-GR","en-AB","en-AU","en-GB","en-IE","en-IN","en-NZ","en-SG","en-US","en-WL","en-ZA","es-ES","es-MX","es-US","et-EE","eu-ES","fa-AF","fa-IR","fi-FI","fr-BE","fr-CA","fr-FR","ga-IE","gl-ES","gu-IN","he-IL","hi-IN","hmn","hr-HR","ht-HT","hu-HU","hy-AM","id-ID","is-IS","it-IT","ja-JP","jv-ID","ka-GE","kk-KZ","km-KH","kn-IN","ko-KR","lg-UG","lo-LA","lt-LT","lv-LV","mk-MK","ml-IN","mr-IN","ms-MY","my-MM","ne-NP","nl-BE","nl-NL","no-NO","or-IN","pa-IN","pl-PL","ps-AF","pt-BR","pt-PT","ro-RO","ru-RU","si-LK","sk-SK","sl-SI","so-SO","sq-AL","sr-RS","su-ID","sv-SE","sw-BI","sw-KE","sw-RW","sw-TZ","sw-UG","ta-IN","te-IN","th-TH","tl-PH","tr-TR","uk-UA","uz-UZ","vi-VN","xh-ZA","yue-HK","zh-CN","zh-TW","zu-ZA"
             break
         }
 
@@ -21949,7 +22832,7 @@ $CONN_Completers = {
             ($_ -eq "Start-CONNAttachedFileUpload/FileUseCaseType")
         }
         {
-            $v = "ATTACHMENT","CONTACT_ANALYSIS","EMAIL_MESSAGE","EMAIL_MESSAGE_PLAIN_TEXT","EMAIL_MESSAGE_PLAIN_TEXT_REDACTED","EMAIL_MESSAGE_REDACTED","VOICE_RECORDING"
+            $v = "ATTACHMENT","CONTACT_ANALYSIS","EMAIL_MESSAGE","EMAIL_MESSAGE_PLAIN_TEXT","EMAIL_MESSAGE_PLAIN_TEXT_REDACTED","EMAIL_MESSAGE_REDACTED","VOICEMAIL_ANALYSIS","VOICEMAIL_ANALYSIS_REDACTED","VOICEMAIL_RECORDING","VOICEMAIL_RECORDING_REDACTED","VOICE_RECORDING"
             break
         }
 
@@ -22287,6 +23170,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.SessionEntityType
+        "Remove-CONNAllEntitySession/EntityType"
+        {
+            $v = "USER"
+            break
+        }
+
         # Amazon.Connect.SortableFieldName
         "Search-CONNContact/Sort_FieldName"
         {
@@ -22422,6 +23312,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.UpdateOutboundEmailMessageSourceType
+        "Update-CONNOutboundEmailContactMessage/EmailMessage_MessageSourceType"
+        {
+            $v = "RAW"
+            break
+        }
+
         # Amazon.Connect.UseCaseType
         "New-CONNUseCase/UseCaseType"
         {
@@ -22542,8 +23439,8 @@ $CONN_map = @{
     "DecimalCondition_ComparisonType"=@("Search-CONNContactEvaluation")
     "DestinationEndpoint_Type"=@("Start-CONNOutboundChatContact")
     "DeviceType"=@("New-CONNPushNotificationRegistration")
-    "EmailMessage_MessageSourceType"=@("Send-CONNOutboundEmail","Start-CONNEmailContact","Start-CONNOutboundEmailContact")
-    "EntityType"=@("Add-CONNSecurityProfile","Get-CONNEntitySecurityProfileList","Unregister-CONNSecurityProfile")
+    "EmailMessage_MessageSourceType"=@("Send-CONNOutboundEmail","Start-CONNEmailContact","Start-CONNOutboundEmailContact","Update-CONNOutboundEmailContactMessage")
+    "EntityType"=@("Add-CONNSecurityProfile","Get-CONNEntitySecurityProfileList","Remove-CONNAllEntitySession","Unregister-CONNSecurityProfile")
     "EntryPoint_Type"=@("New-CONNTestCase","Update-CONNTestCase")
     "Event_Type"=@("Send-CONNChatIntegrationEvent")
     "EventSourceName"=@("Get-CONNRuleList")
@@ -22621,6 +23518,7 @@ $CONN_map = @{
     "TriggerEventSource_EventSourceName"=@("New-CONNRule")
     "Type"=@("Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
     "Unit"=@("New-CONNMetric","Update-CONNMetricContent")
+    "UrlContentDisposition"=@("Get-CONNAttachedFile")
     "UseCaseType"=@("New-CONNUseCase")
     "ValueLockLevel"=@("New-CONNDataTable","Update-CONNDataTableMetadata")
     "ValueType"=@("New-CONNDataTableAttribute","Update-CONNDataTableAttribute")
@@ -22754,6 +23652,7 @@ $CONN_SelectMap = @{
                "New-CONNWorkspace",
                "New-CONNWorkspacePage",
                "Disable-CONNEvaluationForm",
+               "Remove-CONNAllEntitySession",
                "Remove-CONNAttachedFile",
                "Remove-CONNContactData",
                "Remove-CONNContactEvaluation",
@@ -22917,6 +23816,7 @@ $CONN_SelectMap = @{
                "Get-CONNQueueList",
                "Get-CONNQuickConnectList",
                "Get-CONNRealtimeContactAnalysisSegmentsV2List",
+               "Get-CONNReplicationFindingList",
                "Get-CONNRoutingProfileManualAssignmentQueueList",
                "Get-CONNRoutingProfileQueueList",
                "Get-CONNRoutingProfileList",
@@ -23041,6 +23941,7 @@ $CONN_SelectMap = @{
                "Update-CONNMetricContent",
                "Update-CONNMetricMetadata",
                "Update-CONNNotificationContent",
+               "Update-CONNOutboundEmailContactMessage",
                "Update-CONNParticipantAuthentication",
                "Update-CONNParticipantRoleConfig",
                "Update-CONNPhoneNumber",
@@ -23388,9 +24289,17 @@ $CCAS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ConnectCases.AutoIncludeFields
+        "Write-CCASCaseEventConfiguration/EventBridge_IncludedData_CaseData_AutoIncludeField"
+        {
+            $v = "All","Custom","System"
+            break
+        }
+
         # Amazon.ConnectCases.CommentBodyTextType
         {
             ($_ -eq "New-CCASRelatedItem/Comment_ContentType") -Or
+            ($_ -eq "New-CCASRelatedItemBatch/Content_Comment_ContentType") -Or
             ($_ -eq "Update-CCASRelatedItem/Content_Comment_ContentType")
         }
         {
@@ -23413,7 +24322,10 @@ $CCAS_Completers = {
         }
 
         # Amazon.ConnectCases.SlaType
-        "New-CCASRelatedItem/SlaInputConfiguration_Type"
+        {
+            ($_ -eq "New-CCASRelatedItemBatch/Content_Sla_SlaInputConfiguration_Type") -Or
+            ($_ -eq "New-CCASRelatedItem/SlaInputConfiguration_Type")
+        }
         {
             $v = "CaseField"
             break
@@ -23439,7 +24351,9 @@ $CCAS_Completers = {
 
 $CCAS_map = @{
     "Comment_ContentType"=@("New-CCASRelatedItem")
-    "Content_Comment_ContentType"=@("Update-CCASRelatedItem")
+    "Content_Comment_ContentType"=@("New-CCASRelatedItemBatch","Update-CCASRelatedItem")
+    "Content_Sla_SlaInputConfiguration_Type"=@("New-CCASRelatedItemBatch")
+    "EventBridge_IncludedData_CaseData_AutoIncludeField"=@("Write-CCASCaseEventConfiguration")
     "SlaInputConfiguration_Type"=@("New-CCASRelatedItem")
     "Status"=@("New-CCASTemplate","Update-CCASTemplate")
     "Type"=@("New-CCASField","New-CCASRelatedItem")
@@ -23495,9 +24409,11 @@ $CCAS_SelectCompleters = {
 }
 
 $CCAS_SelectMap = @{
-    "Select"=@("Group-CCASGetCaseRule",
+    "Select"=@("New-CCASRelatedItemBatch",
+               "Group-CCASGetCaseRule",
                "Group-CCASGetField",
                "Group-CCASPutFieldOption",
+               "Update-CCASCaseBatch",
                "New-CCASCase",
                "New-CCASCaseRule",
                "New-CCASDomain",
@@ -23517,6 +24433,7 @@ $CCAS_SelectMap = @{
                "Get-CCASCaseEventConfiguration",
                "Get-CCASDomain",
                "Get-CCASLayout",
+               "Get-CCASMergeCasesStatus",
                "Get-CCASTemplate",
                "Get-CCASCaseRuleList",
                "Get-CCASCasesForContactList",
@@ -23530,6 +24447,7 @@ $CCAS_SelectMap = @{
                "Search-CCASAllRelatedItem",
                "Search-CCASCase",
                "Search-CCASRelatedItem",
+               "Start-CCASMergeCase",
                "Add-CCASResourceTag",
                "Remove-CCASResourceTag",
                "Update-CCASCase",
@@ -23549,6 +24467,13 @@ $CNH_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ConnectHealth.DatasetType
+        "Get-CNHDatasetList/Type"
+        {
+            $v = "MEDICAL_CODING"
+            break
+        }
+
         # Amazon.ConnectHealth.DomainStatus
         "Get-CNHDomainList/Status"
         {
@@ -23556,10 +24481,31 @@ $CNH_Completers = {
             break
         }
 
+        # Amazon.ConnectHealth.EncounterType
+        "Start-CNHMedicalCodingJob/EncounterContext_EncounterType"
+        {
+            $v = "IN_PERSON","TELEHEALTH"
+            break
+        }
+
+        # Amazon.ConnectHealth.FeedbackArtifactType
+        "Submit-CNHFeedback/ArtifactType"
+        {
+            $v = "CLINICAL_DOC","MEDICAL_CODES"
+            break
+        }
+
         # Amazon.ConnectHealth.InsightsType
         "Start-CNHPatientInsightsJob/InsightsContext_InsightsType"
         {
             $v = "PRE_VISIT"
+            break
+        }
+
+        # Amazon.ConnectHealth.PatientStatus
+        "Start-CNHMedicalCodingJob/PatientContext_Status"
+        {
+            $v = "ESTABLISHED","NEW"
             break
         }
 
@@ -23574,6 +24520,13 @@ $CNH_Completers = {
         "Start-CNHPatientInsightsJob/UserContext_Role"
         {
             $v = "CLINICIAN"
+            break
+        }
+
+        # Amazon.ConnectHealth.Sex
+        "Start-CNHMedicalCodingJob/PatientContext_Sex"
+        {
+            $v = "FEMALE","MALE","NON_BINARY","UNKNOWN"
             break
         }
 
@@ -23593,9 +24546,14 @@ $CNH_Completers = {
 }
 
 $CNH_map = @{
+    "ArtifactType"=@("Submit-CNHFeedback")
+    "EncounterContext_EncounterType"=@("Start-CNHMedicalCodingJob")
     "InsightsContext_InsightsType"=@("Start-CNHPatientInsightsJob")
     "PatientContext_Pronoun"=@("Start-CNHPatientInsightsJob")
+    "PatientContext_Sex"=@("Start-CNHMedicalCodingJob")
+    "PatientContext_Status"=@("Start-CNHMedicalCodingJob")
     "Status"=@("Get-CNHDomainList")
+    "Type"=@("Get-CNHDatasetList")
     "UserContext_Role"=@("Start-CNHPatientInsightsJob")
     "UserContext_Specialty"=@("Start-CNHPatientInsightsJob")
 }
@@ -23651,18 +24609,25 @@ $CNH_SelectCompleters = {
 
 $CNH_SelectMap = @{
     "Select"=@("Enable-CNHSubscription",
+               "New-CNHDataset",
                "New-CNHDomain",
                "New-CNHSubscription",
                "Disable-CNHSubscription",
+               "Remove-CNHDataset",
                "Remove-CNHDomain",
+               "Get-CNHDataset",
                "Get-CNHDomain",
+               "Get-CNHMedicalCodingJob",
                "Get-CNHMedicalScribeListeningSession",
                "Get-CNHPatientInsightsJob",
                "Get-CNHSubscription",
+               "Get-CNHDatasetList",
                "Get-CNHDomainList",
                "Get-CNHSubscriptionList",
                "Get-CNHResourceTag",
+               "Start-CNHMedicalCodingJob",
                "Start-CNHPatientInsightsJob",
+               "Submit-CNHFeedback",
                "Add-CNHResourceTag",
                "Remove-CNHResourceTag")
 }
@@ -23676,6 +24641,13 @@ $CONNP_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ConnectParticipant.ContentDisposition
+        "Get-CONNPAttachment/UrlContentDisposition"
+        {
+            $v = "ATTACHMENT","INLINE"
+            break
+        }
+
         # Amazon.ConnectParticipant.ScanDirection
         "Get-CONNPTranscript/ScanDirection"
         {
@@ -23701,6 +24673,7 @@ $CONNP_Completers = {
 $CONNP_map = @{
     "ScanDirection"=@("Get-CONNPTranscript")
     "SortOrder"=@("Get-CONNPTranscript")
+    "UrlContentDisposition"=@("Get-CONNPAttachment")
 }
 
 _awsArgumentCompleterRegistration $CONNP_Completers $CONNP_map
@@ -23767,6 +24740,259 @@ $CONNP_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CONNP_SelectCompleters $CONNP_SelectMap
+# Argument completions for service Amazon Connect Scheduling
+
+
+$CNSCH_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.ConnectScheduling.ApprovalType
+        "New-CNSCHTimeOff/ApprovalType"
+        {
+            $v = "AUTOMATIC","AWAIT_APPROVAL"
+            break
+        }
+
+        # Amazon.ConnectScheduling.DurationUnit
+        "Write-CNSCHTimeOffBalance/Balance_Unit"
+        {
+            $v = "DAYS","HOURS","MINUTES"
+            break
+        }
+
+        # Amazon.ConnectScheduling.RuleFailureAction
+        {
+            ($_ -eq "Approve-CNSCHTimeOff/RuleFailureAction") -Or
+            ($_ -eq "New-CNSCHTimeOff/RuleFailureAction")
+        }
+        {
+            $v = "OVERRIDE","REJECT"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CNSCH_map = @{
+    "ApprovalType"=@("New-CNSCHTimeOff")
+    "Balance_Unit"=@("Write-CNSCHTimeOffBalance")
+    "RuleFailureAction"=@("Approve-CNSCHTimeOff","New-CNSCHTimeOff")
+}
+
+_awsArgumentCompleterRegistration $CNSCH_Completers $CNSCH_map
+
+$CNSCH_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.CNSCH.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CNSCH_SelectMap = @{
+    "Select"=@("Approve-CNSCHTimeOff",
+               "Stop-CNSCHTimeOff",
+               "New-CNSCHTimeOff",
+               "Get-CNSCHTimeOff",
+               "Write-CNSCHTimeOffBalance",
+               "Deny-CNSCHTimeOff")
+}
+
+_awsArgumentCompleterRegistration $CNSCH_SelectCompleters $CNSCH_SelectMap
+# Argument completions for service AWS Continuum
+
+
+$CONT_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.Continuum.CollectorType
+        "New-CONTCollector/Type"
+        {
+            $v = "AWS_COLLECTOR"
+            break
+        }
+
+        # Amazon.Continuum.GitLabTargetType
+        "New-CONTIntegration/ProviderConfiguration_Gitlab_TargetType"
+        {
+            $v = "GROUP","PROJECT"
+            break
+        }
+
+        # Amazon.Continuum.IntegrationAuthorizationProviderType
+        "Start-CONTIntegrationAuthorization/ProviderType"
+        {
+            $v = "GITHUB"
+            break
+        }
+
+        # Amazon.Continuum.IssueArtifactType
+        "Get-CONTCodeIssueArtifactList/ArtifactType"
+        {
+            $v = "AGENT_COMMUNICATION","DECISION","EVIDENCE","PATCH","REMEDIATION_PROPOSAL","VALIDATION_EVIDENCE"
+            break
+        }
+
+        # Amazon.Continuum.PatchCreationPolicy
+        {
+            ($_ -eq "New-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy") -Or
+            ($_ -eq "Update-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CONT_map = @{
+    "ArtifactType"=@("Get-CONTCodeIssueArtifactList")
+    "Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy"=@("New-CONTEnvironment","Update-CONTEnvironment")
+    "ProviderConfiguration_Gitlab_TargetType"=@("New-CONTIntegration")
+    "ProviderType"=@("Start-CONTIntegrationAuthorization")
+    "Type"=@("New-CONTCollector")
+}
+
+_awsArgumentCompleterRegistration $CONT_Completers $CONT_map
+
+$CONT_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.CONT.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CONT_SelectMap = @{
+    "Select"=@("Register-CONTCollector",
+               "New-CONTCodeFinding",
+               "New-CONTCodeScan",
+               "New-CONTCollector",
+               "New-CONTEnvironment",
+               "New-CONTIntegration",
+               "Remove-CONTCollector",
+               "Remove-CONTEnvironment",
+               "Remove-CONTIntegration",
+               "Unregister-CONTCollector",
+               "Get-CONTCodeFinding",
+               "Get-CONTCodeIssue",
+               "Get-CONTCodeIssueArtifact",
+               "Get-CONTCodeScan",
+               "Get-CONTCollector",
+               "Get-CONTCollectorDataAccessAuthorization",
+               "Get-CONTEnvironment",
+               "Get-CONTIntegration",
+               "Get-CONTResourcePolicy",
+               "Get-CONTAssociatedCollectorList",
+               "Get-CONTAssociatedEnvironmentList",
+               "Get-CONTCodeFindingList",
+               "Get-CONTCodeIssueArtifactList",
+               "Get-CONTCodeIssueList",
+               "Get-CONTCodeScanList",
+               "Get-CONTCollectorList",
+               "Get-CONTEnvironmentList",
+               "Get-CONTIntegrationList",
+               "Write-CONTResourcePolicy",
+               "Start-CONTIntegrationAuthorization",
+               "Update-CONTCollector",
+               "Update-CONTEnvironment",
+               "Update-CONTIntegration")
+}
+
+_awsArgumentCompleterRegistration $CONT_SelectCompleters $CONT_SelectMap
 # Argument completions for service AWS Control Catalog
 
 
@@ -25116,7 +26342,7 @@ $DSYN_Completers = {
             ($_ -eq "Update-DSYNLocationAzureBlob/AuthenticationType")
         }
         {
-            $v = "NONE","SAS"
+            $v = "NONE","OIDC","SAS"
             break
         }
 
@@ -25526,7 +26752,7 @@ $DZ_Completers = {
         # Amazon.DataZone.ConnectionType
         "Get-DZConnectionList/Type"
         {
-            $v = "AMAZON_Q","ATHENA","BIGQUERY","DATABRICKS","DOCUMENTDB","DYNAMODB","GIT","HYPERPOD","IAM","MLFLOW","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","S3","SAPHANA","SNOWFLAKE","SPARK","SQLSERVER","TERADATA","VERTICA","VPC","WORKFLOWS_MWAA"
+            $v = "AMAZON_Q","ATHENA","BIGQUERY","DATABRICKS","DATABRICKSICEBERGRESTCATALOG","DOCUMENTDB","DYNAMODB","GIT","HYPERPOD","IAM","ICEBERGRESTCATALOG","MLFLOW","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","S3","SAPHANA","SNOWFLAKE","SNOWFLAKEICEBERGRESTCATALOG","SPARK","SQLSERVER","TERADATA","VERTICA","VPC","WORKDAYICEBERGRESTCATALOG","WORKDAYLDQ","WORKFLOWS_MWAA"
             break
         }
 
@@ -25672,7 +26898,7 @@ $DZ_Completers = {
         # Amazon.DataZone.GlueConnectionType
         "New-DZConnection/GlueConnectionInput_ConnectionType"
         {
-            $v = "BIGQUERY","DOCUMENTDB","DYNAMODB","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","SAPHANA","SNOWFLAKE","SQLSERVER","TERADATA","VERTICA"
+            $v = "BIGQUERY","DATABRICKSICEBERGRESTCATALOG","DOCUMENTDB","DYNAMODB","ICEBERGRESTCATALOG","MYSQL","OPENSEARCH","ORACLE","POSTGRESQL","REDSHIFT","SAPHANA","SNOWFLAKE","SNOWFLAKEICEBERGRESTCATALOG","SQLSERVER","TERADATA","VERTICA","WORKDAYICEBERGRESTCATALOG","WORKDAYLDQ"
             break
         }
 
@@ -25803,7 +27029,9 @@ $DZ_Completers = {
         # Amazon.DataZone.OAuth2GrantType
         {
             ($_ -eq "New-DZConnection/OAuth2Properties_OAuth2GrantType") -Or
-            ($_ -eq "New-DZConnection/Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType")
+            ($_ -eq "Update-DZConnection/Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType") -Or
+            ($_ -eq "New-DZConnection/Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType") -Or
+            ($_ -eq "Update-DZConnection/Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType")
         }
         {
             $v = "AUTHORIZATION_CODE","CLIENT_CREDENTIALS","JWT_BEARER"
@@ -25830,7 +27058,14 @@ $DZ_Completers = {
             ($_ -eq "Remove-DZPolicyGrant/Project_ProjectDesignation")
         }
         {
-            $v = "CONTRIBUTOR","OWNER","PROJECT_CATALOG_STEWARD"
+            $v = "CONTRIBUTOR","OWNER","PROJECT_CATALOG_STEWARD","USER_CREATED_DESIGNATION"
+            break
+        }
+
+        # Amazon.DataZone.ProjectProfileAction
+        "Update-DZProject/ProjectProfileAction"
+        {
+            $v = "DISASSOCIATE"
             break
         }
 
@@ -26046,7 +27281,7 @@ $DZ_Completers = {
         # Amazon.DataZone.UserDesignation
         "New-DZProjectMembership/Designation"
         {
-            $v = "PROJECT_CATALOG_CONSUMER","PROJECT_CATALOG_STEWARD","PROJECT_CATALOG_VIEWER","PROJECT_CONTRIBUTOR","PROJECT_OWNER"
+            $v = "PROJECT_CATALOG_CONSUMER","PROJECT_CATALOG_STEWARD","PROJECT_CATALOG_VIEWER","PROJECT_CONTRIBUTOR","PROJECT_OWNER","USER_CREATED_DESIGNATION"
             break
         }
 
@@ -26111,8 +27346,11 @@ $DZ_map = @{
     "PolicyType"=@("Add-DZPolicyGrant","Get-DZPolicyGrantList","Remove-DZPolicyGrant")
     "ProcessingStatus"=@("Get-DZLineageEventList")
     "Project_ProjectDesignation"=@("Add-DZPolicyGrant","Remove-DZPolicyGrant")
+    "ProjectProfileAction"=@("Update-DZProject")
+    "Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("Update-DZConnection")
     "Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_AuthenticationType"=@("New-DZConnection")
     "Props_SnowflakeProperties_ConnectivityProperties_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("New-DZConnection")
+    "Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType"=@("Update-DZConnection")
     "Props_SnowflakeProperties_LineageSync_Timezone"=@("New-DZConnection","Update-DZConnection")
     "RejectRule_Rule"=@("Deny-DZPrediction")
     "ResolutionStrategy"=@("New-DZAccountPool","Update-DZAccountPool")
@@ -26204,6 +27442,7 @@ $DZ_SelectMap = @{
                "New-DZDataProduct",
                "New-DZDataProductRevision",
                "New-DZDataSource",
+               "New-DZDesignation",
                "New-DZDomain",
                "New-DZDomainUnit",
                "New-DZEnvironment",
@@ -26232,6 +27471,7 @@ $DZ_SelectMap = @{
                "Remove-DZDataExportConfiguration",
                "Remove-DZDataProduct",
                "Remove-DZDataSource",
+               "Remove-DZDesignation",
                "Remove-DZDomain",
                "Remove-DZDomainUnit",
                "Remove-DZEnvironment",
@@ -26264,6 +27504,7 @@ $DZ_SelectMap = @{
                "Get-DZDataProduct",
                "Get-DZDataSource",
                "Get-DZDataSourceRun",
+               "Get-DZDesignation",
                "Get-DZDomain",
                "Get-DZDomainUnit",
                "Get-DZEnvironment",
@@ -26303,6 +27544,7 @@ $DZ_SelectMap = @{
                "Get-DZDataSourceRunActivityList",
                "Get-DZDataSourceRunList",
                "Get-DZDataSourceList",
+               "Get-DZDesignationList",
                "Get-DZDomainList",
                "Get-DZDomainUnitsForParentList",
                "Get-DZEntityOwnerList",
@@ -26355,8 +27597,10 @@ $DZ_SelectMap = @{
                "Remove-DZResourceTag",
                "Update-DZAccountPool",
                "Update-DZAssetFilter",
+               "Update-DZAssetOwner",
                "Update-DZConnection",
                "Update-DZDataSource",
+               "Update-DZDesignation",
                "Update-DZDomain",
                "Update-DZDomainUnit",
                "Update-DZEnvironment",
@@ -27355,6 +28599,26 @@ $DOPS_Completers = {
             break
         }
 
+        # Amazon.DevOpsAgent.AwsSourceMode
+        {
+            ($_ -eq "New-DOPSAgentSpace/AwsSourceMode") -Or
+            ($_ -eq "Update-DOPSAgentSpace/AwsSourceMode")
+        }
+        {
+            $v = "organization","standalone"
+            break
+        }
+
+        # Amazon.DevOpsAgent.ChatArchiveStatus
+        {
+            ($_ -eq "Get-DOPSChatList/ArchiveStatus") -Or
+            ($_ -eq "Update-DOPSChat/ArchiveStatus")
+        }
+        {
+            $v = "ACTIVE","ARCHIVED"
+            break
+        }
+
         # Amazon.DevOpsAgent.DayOfWeek
         "New-DOPSTrigger/Condition_Schedule_Spec_TimeRange_Recurrence_Weekly_DayOfWeek"
         {
@@ -27489,14 +28753,16 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.Service
         "Get-DOPSServiceList/FilterServiceType"
         {
-            $v = "azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
+            $v = "azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","msteams","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
             break
         }
 
         # Amazon.DevOpsAgent.SourceAccountType
         {
             ($_ -eq "Add-DOPSService/Configuration_SourceAws_AccountType") -Or
-            ($_ -eq "Update-DOPSAssociation/Configuration_SourceAws_AccountType")
+            ($_ -eq "Update-DOPSAssociation/Configuration_SourceAws_AccountType") -Or
+            ($_ -eq "Add-DOPSService/Configuration_SourceAwsOrg_AccountType") -Or
+            ($_ -eq "Update-DOPSAssociation/Configuration_SourceAwsOrg_AccountType")
         }
         {
             $v = "source"
@@ -27527,7 +28793,7 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.TaskType
         "New-DOPSBacklogTask/TaskType"
         {
-            $v = "EVALUATION","INVESTIGATION","RELEASE_READINESS_REVIEW","RELEASE_TESTING"
+            $v = "CODE_CHANGE_RISK_ANALYSIS","EVALUATION","INVESTIGATION","RELEASE_READINESS_REVIEW","RELEASE_TESTING"
             break
         }
 
@@ -27560,13 +28826,16 @@ $DOPS_Completers = {
 
 $DOPS_map = @{
     "Action"=@("Update-DOPSApprovalAction")
+    "ArchiveStatus"=@("Get-DOPSChatList","Update-DOPSChat")
     "AuthFlow"=@("Disable-DOPSOperatorApp","Enable-DOPSOperatorApp")
+    "AwsSourceMode"=@("New-DOPSAgentSpace","Update-DOPSAgentSpace")
     "Condition_Schedule_Spec_TimeRange_Recurrence_Weekly_DayOfWeek"=@("New-DOPSTrigger")
     "Configuration_Aws_AccountType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Aws_AgentElevatedRoleArnStatus"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Github_OwnerType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_SourceAws_AccountType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_SourceAws_AgentElevatedRoleArnStatus"=@("Add-DOPSService","Update-DOPSAssociation")
+    "Configuration_SourceAwsOrg_AccountType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Context_ApprovalAction_Action"=@("Send-DOPSMessage")
     "EvaluationSchedule_State"=@("Update-DOPSGoal")
     "FilterServiceType"=@("Get-DOPSServiceList")
@@ -27662,6 +28931,7 @@ $DOPS_SelectMap = @{
                "Get-DOPSAssetFile",
                "Get-DOPSAssociation",
                "Get-DOPSBacklogTask",
+               "Get-DOPSChat",
                "Get-DOPSOperatorApp",
                "Get-DOPSRecommendation",
                "Get-DOPSService",
@@ -27694,6 +28964,7 @@ $DOPS_SelectMap = @{
                "Update-DOPSAssetFile",
                "Update-DOPSAssociation",
                "Update-DOPSBacklogTask",
+               "Update-DOPSChat",
                "Update-DOPSGoal",
                "Update-DOPSOperatorAppIdpConfig",
                "Update-DOPSPrivateConnectionCertificate",
@@ -29300,7 +30571,7 @@ $DOCE_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $DOCE_SelectCompleters $DOCE_SelectMap
-# Argument completions for service Amazon DocumentDB (with MongoDB compatibility)
+# Argument completions for service Amazon DocumentDB with MongoDB compatibility
 
 
 $DOC_Completers = {
@@ -29412,6 +30683,7 @@ $DOC_SelectMap = @{
                "Get-DOCGlobalCluster",
                "Get-DOCOrderableDBInstanceOption",
                "Get-DOCPendingMaintenanceAction",
+               "Get-DOCServerlessV2PlatformVersionDetail",
                "Start-DOCDBClusterFailover",
                "Start-DOCFailoverGlobalCluster",
                "Get-DOCResourceTag",
@@ -30158,6 +31430,20 @@ $DDB_Completers = {
             break
         }
 
+        # Amazon.DynamoDBv2.BulkOperationInputFormat
+        "Start-DDBBulkPutItem/InputS3Configuration_InputFormat"
+        {
+            $v = "DYNAMODB_JSON","ION"
+            break
+        }
+
+        # Amazon.DynamoDBv2.BulkOperationPerformanceTier
+        "Start-DDBBulkPutItem/PerformanceTier"
+        {
+            $v = "ACCELERATED","STANDARD"
+            break
+        }
+
         # Amazon.DynamoDBv2.ConditionalOperator
         {
             ($_ -eq "Invoke-DDBQuery/ConditionalOperator") -Or
@@ -30214,7 +31500,10 @@ $DDB_Completers = {
         }
 
         # Amazon.DynamoDBv2.InputCompressionType
-        "Import-DDBTable/InputCompressionType"
+        {
+            ($_ -eq "Import-DDBTable/InputCompressionType") -Or
+            ($_ -eq "Start-DDBBulkPutItem/InputS3Configuration_InputCompressionType")
+        }
         {
             $v = "GZIP","NONE","ZSTD"
             break
@@ -30307,7 +31596,10 @@ $DDB_Completers = {
         }
 
         # Amazon.DynamoDBv2.S3SseAlgorithm
-        "Export-DDBTableToPointInTime/S3SseAlgorithm"
+        {
+            ($_ -eq "Start-DDBBulkPutItem/OutputS3Configuration_S3SseAlgorithm") -Or
+            ($_ -eq "Export-DDBTableToPointInTime/S3SseAlgorithm")
+        }
         {
             $v = "AES256","KMS"
             break
@@ -30384,9 +31676,13 @@ $DDB_map = @{
     "IncrementalExportSpecification_ExportViewType"=@("Export-DDBTableToPointInTime")
     "InputCompressionType"=@("Import-DDBTable")
     "InputFormat"=@("Import-DDBTable")
+    "InputS3Configuration_InputCompressionType"=@("Start-DDBBulkPutItem")
+    "InputS3Configuration_InputFormat"=@("Start-DDBBulkPutItem")
     "KeyDataType"=@("Add-DDBKeySchema")
     "KeyType"=@("Add-DDBKeySchema")
     "MultiRegionConsistency"=@("Update-DDBTable")
+    "OutputS3Configuration_S3SseAlgorithm"=@("Start-DDBBulkPutItem")
+    "PerformanceTier"=@("Start-DDBBulkPutItem")
     "ProjectionType"=@("Add-DDBIndexSchema")
     "RangeKeyDataType"=@("Add-DDBIndexSchema")
     "ReturnConsumedCapacity"=@("Get-DDBBatchItem","Get-DDBItem","Get-DDBItemTransactionally","Invoke-DDBDDBBatchExecuteStatement","Invoke-DDBDDBExecuteStatement","Invoke-DDBDDBExecuteTransaction","Invoke-DDBQuery","Invoke-DDBScan","Remove-DDBItem","Search-DDBVector","Set-DDBBatchItem","Set-DDBItem","Update-DDBItem","Write-DDBItemTransactionally")
@@ -30456,6 +31752,7 @@ $DDB_SelectMap = @{
     "Select"=@("Invoke-DDBDDBBatchExecuteStatement",
                "Get-DDBBatchItem",
                "Set-DDBBatchItem",
+               "Stop-DDBBulkOperation",
                "New-DDBBackup",
                "New-DDBGlobalTable",
                "Remove-DDBBackup",
@@ -30463,6 +31760,7 @@ $DDB_SelectMap = @{
                "Remove-DDBResourcePolicy",
                "Remove-DDBTable",
                "Get-DDBBackup",
+               "Get-DDBBulkOperationDetail",
                "Get-DDBContinuousBackup",
                "Get-DDBContributorInsight",
                "Get-DDBEndpoint",
@@ -30484,6 +31782,7 @@ $DDB_SelectMap = @{
                "Get-DDBResourcePolicy",
                "Import-DDBTable",
                "Get-DDBBackupList",
+               "Get-DDBBulkOperationList",
                "Get-DDBContributorInsightList",
                "Get-DDBExportList",
                "Get-DDBGlobalTableList",
@@ -30497,6 +31796,7 @@ $DDB_SelectMap = @{
                "Restore-DDBTableToPointInTime",
                "Invoke-DDBScan",
                "Search-DDBVector",
+               "Start-DDBBulkPutItem",
                "Add-DDBResourceTag",
                "Get-DDBItemTransactionally",
                "Write-DDBItemTransactionally",
@@ -30510,12 +31810,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "Add-DDBIndexSchema",
-               "ConvertFrom-DDBItem",
-               "Add-DDBKeySchema",
-               "New-DDBTable",
                "New-DDBTableSchema",
-               "ConvertTo-DDBItem")
+               "ConvertFrom-DDBItem",
+               "New-DDBTable",
+               "ConvertTo-DDBItem",
+               "Add-DDBKeySchema",
+               "Add-DDBIndexSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -30754,7 +32054,7 @@ $EC2IC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EC2IC_SelectCompleters $EC2IC_SelectMap
-# Argument completions for service Amazon Elastic Compute Cloud (EC2)
+# Argument completions for service Amazon Elastic Compute Cloud
 
 
 $EC2_Completers = {
@@ -30888,7 +32188,9 @@ $EC2_Completers = {
         # Amazon.EC2.BareMetal
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_BareMetal") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BareMetal")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BareMetal") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_BareMetal") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_BareMetal")
         }
         {
             $v = "excluded","included","required"
@@ -30915,7 +32217,9 @@ $EC2_Completers = {
         # Amazon.EC2.BurstablePerformance
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_BurstablePerformance") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BurstablePerformance")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BurstablePerformance") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_BurstablePerformance") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_BurstablePerformance")
         }
         {
             $v = "excluded","included","required"
@@ -30960,6 +32264,13 @@ $EC2_Completers = {
         "Add-EC2CapacityReservation/Tenancy"
         {
             $v = "dedicated","default"
+            break
+        }
+
+        # Amazon.EC2.CapacityUnit
+        "Get-EC2CapacityManagerSupportabilityScore/CapacityUnit"
+        {
+            $v = "instances","vcpus"
             break
         }
 
@@ -31243,10 +32554,24 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.FlexCostAllocationNetworkResourceScopeType
+        "Register-EC2NetworkingFlexCostAllocationPolicy/NetworkResourceScope_ResourceType"
+        {
+            $v = "account","subnet","vpc"
+            break
+        }
+
+        # Amazon.EC2.FlexCostAllocationNetworkResourceType
+        "New-EC2NetworkingFlexCostAllocationPolicy/NetworkResourceType"
+        {
+            $v = "ec2","natgw","pcx"
+            break
+        }
+
         # Amazon.EC2.FlowLogsResourceType
         "New-EC2FlowLog/ResourceType"
         {
-            $v = "NetworkInterface","RegionalNatGateway","Subnet","TransitGateway","TransitGatewayAttachment","VPC"
+            $v = "CoreNetwork","CoreNetworkAttachment","CoreNetworkEdge","NetworkInterface","RegionalNatGateway","Subnet","TransitGateway","TransitGatewayAttachment","VPC"
             break
         }
 
@@ -31497,7 +32822,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2IpamPolicyAllocationRule/ResourceType")
         }
         {
-            $v = "alb","eip","rds","rnat"
+            $v = "alb","eip","igw-firewall","lambda-network-connector","rds","rnat"
             break
         }
 
@@ -31603,7 +32928,9 @@ $EC2_Completers = {
         # Amazon.EC2.LocalStorage
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_LocalStorage") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_LocalStorage")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_LocalStorage") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_LocalStorage") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_LocalStorage")
         }
         {
             $v = "excluded","included","required"
@@ -31682,6 +33009,17 @@ $EC2_Completers = {
         "New-EC2TransitGateway/Options_MulticastSupport"
         {
             $v = "disable","enable"
+            break
+        }
+
+        # Amazon.EC2.MultipathResilienceMode
+        {
+            ($_ -eq "Edit-EC2VpcPeeringConnectionOption/AccepterPeeringConnectionOptions_MultipathResilienceMode") -Or
+            ($_ -eq "Edit-EC2VpcPeeringConnectionOption/RequesterPeeringConnectionOptions_MultipathResilienceMode") -Or
+            ($_ -eq "New-EC2VpcPeeringConnection/RequesterPeeringConnectionOptions_MultipathResilienceMode")
+        }
+        {
+            $v = "always-on"
             break
         }
 
@@ -31779,6 +33117,13 @@ $EC2_Completers = {
         "Edit-EC2VpcEndpointPayerResponsibility/PayerResponsibility"
         {
             $v = "resource-gateway-account","vpc-endpoint-account","vpc-endpoint-service-account"
+            break
+        }
+
+        # Amazon.EC2.PermissionType
+        "Edit-EC2EndpointServicePermission/PermissionType"
+        {
+            $v = "transit-gateway-attachment","vpc-endpoint"
             break
         }
 
@@ -32010,6 +33355,13 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.SupportabilityMarketType
+        "Get-EC2CapacityManagerSupportabilityScore/MarketType"
+        {
+            $v = "on-demand","spot"
+            break
+        }
+
         # Amazon.EC2.TargetCapacityUnitType
         {
             ($_ -eq "Request-EC2SpotFleet/SpotFleetRequestConfig_TargetCapacityUnitType") -Or
@@ -32082,6 +33434,20 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.TransitGatewayAttachmentNatGatewaySupportValue
+        "Edit-EC2TransitGatewayAttachmentNatConfiguration/NatGatewaySupport"
+        {
+            $v = "disable","enable"
+            break
+        }
+
+        # Amazon.EC2.TransitGatewayAttachmentNatSystemRouteSupportValue
+        "Edit-EC2TransitGatewayAttachmentNatConfiguration/NatSystemRouteSupport"
+        {
+            $v = "disable","enable"
+            break
+        }
+
         # Amazon.EC2.TransitGatewayAttachmentResourceType
         {
             ($_ -eq "New-EC2TransitGatewayMeteringPolicyEntry/DestinationTransitGatewayAttachmentType") -Or
@@ -32096,6 +33462,16 @@ $EC2_Completers = {
         "New-EC2TransitGatewayMeteringPolicyEntry/MeteredAccount"
         {
             $v = "destination-attachment-owner","source-attachment-owner","transit-gateway-owner"
+            break
+        }
+
+        # Amazon.EC2.TransitGatewayPeeringAttachmentMultipathResilienceMode
+        {
+            ($_ -eq "Edit-EC2TransitGatewayPeeringAttachment/Options_MultipathResilienceMode") -Or
+            ($_ -eq "New-EC2TransitGatewayPeeringAttachment/Options_MultipathResilienceMode")
+        }
+        {
+            $v = "always-on"
             break
         }
 
@@ -32126,7 +33502,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2DefaultCreditSpecification/InstanceFamily")
         }
         {
-            $v = "t2","t3","t3a","t4g","t8i"
+            $v = "t2","t3","t3a","t4g","t8i","t9g"
             break
         }
 
@@ -32199,10 +33575,14 @@ $EC2_Completers = {
 
         # Amazon.EC2.VpcEncryptionControlExclusionStateInput
         {
+            ($_ -eq "Edit-EC2AccountVpcEncryptionControl/ApiGatewayV2") -Or
+            ($_ -eq "Edit-EC2VpcEncryptionControl/ApiGatewayV2Exclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/EgressOnlyInternetGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/EgressOnlyInternetGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/ElasticFileSystem") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/ElasticFileSystemExclusion") -Or
+            ($_ -eq "Edit-EC2AccountVpcEncryptionControl/GlobalAccelerator") -Or
+            ($_ -eq "Edit-EC2VpcEncryptionControl/GlobalAcceleratorExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/InternetGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/InternetGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/Lambda") -Or
@@ -32211,8 +33591,10 @@ $EC2_Completers = {
             ($_ -eq "Edit-EC2VpcEncryptionControl/NatGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/VirtualPrivateGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/VirtualPrivateGatewayExclusion") -Or
+            ($_ -eq "New-EC2Vpc/VpcEncryptionControl_ApiGatewayV2Exclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_EgressOnlyInternetGatewayExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_ElasticFileSystemExclusion") -Or
+            ($_ -eq "New-EC2Vpc/VpcEncryptionControl_GlobalAcceleratorExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_InternetGatewayExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_LambdaExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_NatGatewayExclusion") -Or
@@ -32299,10 +33681,13 @@ $EC2_Completers = {
 }
 
 $EC2_map = @{
+    "AccepterPeeringConnectionOptions_MultipathResilienceMode"=@("Edit-EC2VpcPeeringConnectionOption")
     "AddressFamily"=@("New-EC2IpamPool","New-EC2IpamPrefixListResolver")
     "Affinity"=@("Edit-EC2InstancePlacement")
     "Aggregation"=@("Edit-EC2ApplicationStatusCheck","New-EC2ApplicationStatusCheck")
     "AllowedImagesSettingsState"=@("Enable-EC2AllowedImagesSetting")
+    "ApiGatewayV2"=@("Edit-EC2AccountVpcEncryptionControl")
+    "ApiGatewayV2Exclusion"=@("Edit-EC2VpcEncryptionControl")
     "ApplyCancellationCharge"=@("Remove-EC2CapacityReservation")
     "Architecture"=@("Register-EC2Image")
     "AttachmentType"=@("New-EC2VerifiedAccessEndpoint")
@@ -32318,6 +33703,7 @@ $EC2_map = @{
     "CapacityRebalance_ReplacementStrategy"=@("New-EC2Fleet","Request-EC2SpotFleet")
     "CapacityReservationOptions_UsageStrategy"=@("New-EC2Fleet")
     "CapacityReservationSpecification_CapacityReservationPreference"=@("Edit-EC2InstanceCapacityReservationAttribute","New-EC2Instance")
+    "CapacityUnit"=@("Get-EC2CapacityManagerSupportabilityScore")
     "ChronologicalOrder"=@("Get-EC2IpamRoutingPolicyRegistrationDelta")
     "CidrOptions_Protocol"=@("New-EC2VerifiedAccessEndpoint")
     "ConnectivityType"=@("New-EC2NatGateway")
@@ -32344,6 +33730,8 @@ $EC2_map = @{
     "ExportToS3Task_ContainerFormat"=@("New-EC2InstanceExportTask")
     "ExportToS3Task_DiskImageFormat"=@("New-EC2InstanceExportTask")
     "ExternalAuthorityConfiguration_Type"=@("Edit-EC2IpamScope","New-EC2IpamScope")
+    "GlobalAccelerator"=@("Edit-EC2AccountVpcEncryptionControl")
+    "GlobalAcceleratorExclusion"=@("Edit-EC2VpcEncryptionControl")
     "HostMaintenance"=@("Edit-EC2Host","New-EC2Host")
     "HostnameType"=@("Edit-EC2PublicIpDnsNameOption")
     "HostRecovery"=@("Edit-EC2Host","New-EC2Host")
@@ -32359,9 +33747,12 @@ $EC2_map = @{
     "InstanceMatchCriterion"=@("Add-EC2CapacityReservation","Edit-EC2CapacityReservation","New-EC2CapacityReservationFleet")
     "InstanceMetadataTag"=@("Edit-EC2InstanceMetadataDefault","Edit-EC2InstanceMetadataOption")
     "InstancePlatform"=@("Add-EC2CapacityReservation","New-EC2EC2CapacityBlock")
-    "InstanceRequirements_BareMetal"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
-    "InstanceRequirements_BurstablePerformance"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
-    "InstanceRequirements_LocalStorage"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
+    "InstanceRequirements_BareMetal"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirements_BurstablePerformance"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirements_LocalStorage"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_BareMetal"=@("Get-EC2CapacityManagerSupportabilityScore")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_BurstablePerformance"=@("Get-EC2CapacityManagerSupportabilityScore")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_LocalStorage"=@("Get-EC2CapacityManagerSupportabilityScore")
     "InstanceTenancy"=@("Edit-EC2VpcTenancy","Get-EC2ReservedInstancesOffering","New-EC2Vpc")
     "InstanceType"=@("Get-EC2ReservedInstancesOffering","New-EC2Instance")
     "InterfaceType"=@("New-EC2NetworkInterface")
@@ -32392,6 +33783,7 @@ $EC2_map = @{
     "MacSystemIntegrityProtectionConfiguration_NvramProtection"=@("New-EC2MacSystemIntegrityProtectionModificationTask")
     "MacSystemIntegrityProtectionStatus"=@("New-EC2MacSystemIntegrityProtectionModificationTask")
     "MaintenanceOptions_AutoRecovery"=@("New-EC2Instance")
+    "MarketType"=@("Get-EC2CapacityManagerSupportabilityScore")
     "MetadataOptions_HttpEndpoint"=@("New-EC2Instance")
     "MetadataOptions_HttpProtocolIpv6"=@("New-EC2Instance")
     "MetadataOptions_HttpToken"=@("New-EC2Instance")
@@ -32401,9 +33793,13 @@ $EC2_map = @{
     "Mode"=@("Edit-EC2AccountVpcEncryptionControl","Edit-EC2VpcEncryptionControl","New-EC2LocalGatewayRouteTable")
     "NatGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "NatGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
+    "NatGatewaySupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
+    "NatSystemRouteSupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
     "NestedVirtualization"=@("Edit-EC2InstanceCpuOption")
     "NetworkInterfaceOptions_Protocol"=@("Edit-EC2VerifiedAccessEndpoint","New-EC2VerifiedAccessEndpoint")
     "NetworkPerformanceOptions_BandwidthWeighting"=@("New-EC2Instance")
+    "NetworkResourceScope_ResourceType"=@("Register-EC2NetworkingFlexCostAllocationPolicy")
+    "NetworkResourceType"=@("New-EC2NetworkingFlexCostAllocationPolicy")
     "NetworkType"=@("New-EC2SecondaryNetwork")
     "OfferingClass"=@("Get-EC2ReservedInstance","Get-EC2ReservedInstancesOffering")
     "OfferingType"=@("Get-EC2ReservedInstance","Get-EC2ReservedInstancesOffering")
@@ -32421,6 +33817,7 @@ $EC2_map = @{
     "Options_Igmpv2Support"=@("New-EC2TransitGatewayMulticastDomain")
     "Options_Ipv6Support"=@("Edit-EC2TransitGatewayVpcAttachment","New-EC2TransitGatewayVpcAttachment")
     "Options_MulticastSupport"=@("New-EC2TransitGateway")
+    "Options_MultipathResilienceMode"=@("Edit-EC2TransitGatewayPeeringAttachment","New-EC2TransitGatewayPeeringAttachment")
     "Options_Protocol"=@("New-EC2TransitGatewayConnect")
     "Options_SecurityGroupReferencingSupport"=@("Edit-EC2TransitGateway","Edit-EC2TransitGatewayVpcAttachment","New-EC2TransitGateway","New-EC2TransitGatewayVpcAttachment")
     "Options_StaticSourcesSupport"=@("New-EC2TransitGatewayMulticastDomain")
@@ -32430,6 +33827,7 @@ $EC2_map = @{
     "OutputFormat"=@("New-EC2CapacityManagerDataExport")
     "PayerResponsibility"=@("Edit-EC2VpcEndpointPayerResponsibility","Edit-EC2VpcEndpointServicePayerResponsibility")
     "Permission"=@("New-EC2NetworkInterfacePermission")
+    "PermissionType"=@("Edit-EC2EndpointServicePermission")
     "PersistRoute"=@("Edit-EC2RouteServer","New-EC2RouteServer")
     "Placement_Tenancy"=@("New-EC2Instance","Request-EC2SpotInstance")
     "PrivateDnsHostnameType"=@("Edit-EC2PrivateDnsNameOption")
@@ -32440,6 +33838,7 @@ $EC2_map = @{
     "PublicIpSource"=@("New-EC2IpamPool")
     "RdsOptions_Protocol"=@("New-EC2VerifiedAccessEndpoint")
     "RebootMigration"=@("Edit-EC2InstanceMaintenanceOption")
+    "RequesterPeeringConnectionOptions_MultipathResilienceMode"=@("Edit-EC2VpcPeeringConnectionOption","New-EC2VpcPeeringConnection")
     "ReservationType"=@("New-EC2SubnetCidrReservation")
     "ReservedCapacityOptions_AllocationStrategy"=@("New-EC2Fleet")
     "ResourceType"=@("Edit-EC2IpamPolicyAllocationRule","Get-EC2IpamPolicyAllocationRule","Get-EC2IpamResourceCidr","New-EC2FlowLog")
@@ -32486,8 +33885,10 @@ $EC2_map = @{
     "VirtualPrivateGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "VirtualPrivateGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
     "VolumeType"=@("Copy-EC2Volume","Edit-EC2Volume","New-EC2Volume")
+    "VpcEncryptionControl_ApiGatewayV2Exclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_EgressOnlyInternetGatewayExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_ElasticFileSystemExclusion"=@("New-EC2Vpc")
+    "VpcEncryptionControl_GlobalAcceleratorExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_InternetGatewayExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_LambdaExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_Mode"=@("New-EC2Vpc")
@@ -32580,7 +33981,9 @@ $EC2_SelectMap = @{
                "Register-EC2InstanceEventWindow",
                "Register-EC2IpamByoasn",
                "Register-EC2IpamResourceDiscovery",
+               "Register-EC2KmsKeyId",
                "Register-EC2NatGatewayAddress",
+               "Register-EC2NetworkingFlexCostAllocationPolicy",
                "Register-EC2RouteServer",
                "Register-EC2RouteTable",
                "Register-EC2SecurityGroupVpc",
@@ -32666,9 +34069,11 @@ $EC2_SelectMap = @{
                "New-EC2LocalGatewayVirtualInterfaceGroup",
                "New-EC2MacSystemIntegrityProtectionModificationTask",
                "New-EC2ManagedPrefixList",
+               "New-EC2MetricCategory",
                "New-EC2NatGateway",
                "New-EC2NetworkAcl",
                "New-EC2NetworkAclEntry",
+               "New-EC2NetworkingFlexCostAllocationPolicy",
                "New-EC2NetworkInsightsAccessScope",
                "New-EC2NetworkInsightsPath",
                "New-EC2NetworkInterface",
@@ -32703,6 +34108,7 @@ $EC2_SelectMap = @{
                "New-EC2TransitGatewayMeteringPolicy",
                "New-EC2TransitGatewayMeteringPolicyEntry",
                "New-EC2TransitGatewayMulticastDomain",
+               "New-EC2TransitGatewayNetworkFunctionAttachment",
                "New-EC2TransitGatewayPeeringAttachment",
                "New-EC2TransitGatewayPolicyTable",
                "New-EC2TransitGatewayPolicyTableEntry",
@@ -32765,9 +34171,11 @@ $EC2_SelectMap = @{
                "Remove-EC2LocalGatewayVirtualInterface",
                "Remove-EC2LocalGatewayVirtualInterfaceGroup",
                "Remove-EC2ManagedPrefixList",
+               "Remove-EC2MetricCategory",
                "Remove-EC2NatGateway",
                "Remove-EC2NetworkAcl",
                "Remove-EC2NetworkAclEntry",
+               "Remove-EC2NetworkingFlexCostAllocationPolicy",
                "Remove-EC2NetworkInsightsAccessScope",
                "Remove-EC2NetworkInsightsAccessScopeAnalysis",
                "Remove-EC2NetworkInsightsAnalysis",
@@ -32801,6 +34209,7 @@ $EC2_SelectMap = @{
                "Remove-EC2TransitGatewayMeteringPolicy",
                "Remove-EC2TransitGatewayMeteringPolicyEntry",
                "Remove-EC2TransitGatewayMulticastDomain",
+               "Remove-EC2TransitGatewayNetworkFunctionAttachment",
                "Remove-EC2TransitGatewayPeeringAttachment",
                "Remove-EC2TransitGatewayPolicyTable",
                "Remove-EC2TransitGatewayPolicyTableEntry",
@@ -32934,9 +34343,12 @@ $EC2_SelectMap = @{
                "Get-EC2MacHost",
                "Get-EC2MacModificationTask",
                "Get-EC2ManagedPrefixList",
+               "Get-EC2MetricCategoryDetail",
                "Get-EC2MovingAddress",
                "Get-EC2NatGateway",
                "Get-EC2NetworkAcl",
+               "Get-EC2NetworkingFlexCostAllocationPolicyDetail",
+               "Get-EC2NetworkingFlexCostAllocationPolicyAssociationDetail",
                "Get-EC2NetworkInsightsAccessScopeAnalysis",
                "Get-EC2NetworkInsightsAccessScope",
                "Get-EC2NetworkInsightsAnalysis",
@@ -32991,6 +34403,7 @@ $EC2_SelectMap = @{
                "Get-EC2TransitGatewayConnect",
                "Get-EC2TransitGatewayMeteringPolicy",
                "Get-EC2TransitGatewayMulticastDomain",
+               "Get-EC2TransitGatewayNetworkFunctionAttachmentDetail",
                "Get-EC2TransitGatewayPeeringAttachment",
                "Get-EC2TransitGatewayPolicyTable",
                "Get-EC2TransitGatewayRouteTableAnnouncement",
@@ -33063,7 +34476,9 @@ $EC2_SelectMap = @{
                "Unregister-EC2InstanceEventWindow",
                "Unregister-EC2IpamByoasn",
                "Unregister-EC2IpamResourceDiscovery",
+               "Unregister-EC2KmsKeyId",
                "Unregister-EC2NatGatewayAddress",
+               "Unregister-EC2NetworkingFlexCostAllocationPolicy",
                "Unregister-EC2RouteServer",
                "Unregister-EC2RouteTable",
                "Unregister-EC2SecurityGroupVpc",
@@ -33112,6 +34527,7 @@ $EC2_SelectMap = @{
                "Get-EC2CapacityManagerMetricData",
                "Get-EC2CapacityManagerMetricDimension",
                "Get-EC2CapacityManagerMonitoredTagKey",
+               "Get-EC2CapacityManagerSupportabilityScore",
                "Get-EC2CapacityReservationUsage",
                "Get-EC2ClientVpnEndpointAuthorizationPolicy",
                "Get-EC2CoipPoolUsage",
@@ -33127,6 +34543,7 @@ $EC2_SelectMap = @{
                "Get-EC2HostReservationPurchasePreview",
                "Get-EC2ImageAncestry",
                "Get-EC2ImageBlockPublicAccessState",
+               "Get-EC2ImageFinding",
                "Get-EC2InstanceMetadataDefault",
                "Get-EC2InstanceTpmEkPub",
                "Get-EC2InstanceTypesFromInstanceRequirement",
@@ -33154,6 +34571,7 @@ $EC2_SelectMap = @{
                "Get-EC2ManagedPrefixListAssociation",
                "Get-EC2ManagedPrefixListEntry",
                "Get-EC2ManagedResourceVisibility",
+               "Get-EC2NetworkingFlexCostAllocationPolicyVersion",
                "Get-EC2NetworkInsightsAccessScopeAnalysisFinding",
                "Get-EC2NetworkInsightsAccessScopeContent",
                "Get-EC2ReservedInstancesExchangeQuote",
@@ -33165,6 +34583,7 @@ $EC2_SelectMap = @{
                "Get-EC2SnapshotBlockPublicAccessState",
                "Get-EC2SpotPlacementScore",
                "Get-EC2SubnetCidrReservation",
+               "Get-EC2TransitGatewayAttachmentNatConfiguration",
                "Get-EC2TransitGatewayAttachmentPropagation",
                "Get-EC2TransitGatewayMeteringPolicyEntry",
                "Get-EC2TransitGatewayMulticastDomainAssociation",
@@ -33230,6 +34649,8 @@ $EC2_SelectMap = @{
                "Edit-EC2LocalGatewayRoute",
                "Edit-EC2ManagedPrefixList",
                "Edit-EC2ManagedResourceVisibility",
+               "Edit-EC2MetricCategory",
+               "Edit-EC2NetworkingFlexCostAllocationPolicy",
                "Edit-EC2NetworkInterfaceAttribute",
                "Edit-EC2PrivateDnsNameOption",
                "Edit-EC2PublicIpDnsNameOption",
@@ -33244,7 +34665,10 @@ $EC2_SelectMap = @{
                "Edit-EC2TrafficMirrorFilterRule",
                "Edit-EC2TrafficMirrorSession",
                "Edit-EC2TransitGateway",
+               "Edit-EC2TransitGatewayAttachmentNatConfiguration",
                "Edit-EC2TransitGatewayMeteringPolicy",
+               "Edit-EC2TransitGatewayNetworkFunctionAttachment",
+               "Edit-EC2TransitGatewayPeeringAttachment",
                "Edit-EC2TransitGatewayPolicyTableEntry",
                "Edit-EC2TransitGatewayPrefixListReference",
                "Edit-EC2TransitGatewayVpcAttachment",
@@ -33355,8 +34779,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2PasswordData",
-               "Get-EC2InstanceMetadata")
+               "Get-EC2InstanceMetadata",
+               "Get-EC2PasswordData")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -33437,7 +34861,7 @@ $ECRP_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ECRP_SelectCompleters $ECRP_SelectMap
-# Argument completions for service Amazon EC2 Container Registry
+# Argument completions for service Amazon Elastic Container Registry
 
 
 $ECR_Completers = {
@@ -33482,6 +34906,13 @@ $ECR_Completers = {
         }
         {
             $v = "IMMUTABLE","IMMUTABLE_WITH_EXCLUSION","MUTABLE","MUTABLE_WITH_EXCLUSION"
+            break
+        }
+
+        # Amazon.ECR.ReplicationBackfillResultStatus
+        "Get-ECRReplicationBackfillResultDetail/ResultStatusFilter"
+        {
+            $v = "COMPLETE","FAILED"
             break
         }
 
@@ -33531,6 +34962,7 @@ $ECR_map = @{
     "Filter_ImageStatus"=@("Get-ECRImage","Get-ECRImageMetadata")
     "Filter_TagStatus"=@("Get-ECRImage","Get-ECRImageMetadata","Get-ECRLifecyclePolicyPreview")
     "ImageTagMutability"=@("New-ECRRepository","New-ECRRepositoryCreationTemplate","Update-ECRRepositoryCreationTemplate","Write-ECRImageTagMutability")
+    "ResultStatusFilter"=@("Get-ECRReplicationBackfillResultDetail")
     "ScanType"=@("Write-ECRRegistryScanningConfiguration")
     "TargetStorageClass"=@("Update-ECRImageStorageClass")
     "UpstreamRegistry"=@("New-ECRPullThroughCacheRule")
@@ -33608,6 +35040,7 @@ $ECR_SelectMap = @{
                "Get-ECRImageSigningStatusDetail",
                "Get-ECRPullThroughCacheRule",
                "Get-ECRRegistry",
+               "Get-ECRReplicationBackfillResultDetail",
                "Get-ECRRepository",
                "Get-ECRRepositoryCreationTemplate",
                "Get-ECRAccountSetting",
@@ -33623,6 +35056,7 @@ $ECR_SelectMap = @{
                "Get-ECRImageReferrerList",
                "Get-ECRImage",
                "Get-ECRPullTimeUpdateExclusionList",
+               "Get-ECRReplicationBackfillList",
                "Get-ECRResourceTag",
                "Write-ECRAccountSetting",
                "Write-ECRImage",
@@ -33637,6 +35071,8 @@ $ECR_SelectMap = @{
                "Set-ECRRepositoryPolicy",
                "Start-ECRImageScan",
                "Start-ECRLifecyclePolicyPreview",
+               "Start-ECRReplicationBackfill",
+               "Stop-ECRReplicationBackfill",
                "Add-ECRResourceTag",
                "Remove-ECRResourceTag",
                "Update-ECRImageStorageClass",
@@ -33845,10 +35281,48 @@ $ECS_Completers = {
             break
         }
 
+        # Amazon.ECS.GatewayAlbDesyncMitigationMode
+        {
+            ($_ -eq "New-ECSGateway/Configuration_HostSharedAlb_HttpDesync") -Or
+            ($_ -eq "Update-ECSGateway/Configuration_HostSharedAlb_HttpDesync")
+        }
+        {
+            $v = "defensive","monitor","strictest"
+            break
+        }
+
+        # Amazon.ECS.GatewayAlbProtocol
+        "New-ECSGateway/Configuration_HostSharedAlb_Protocol"
+        {
+            $v = "HTTP","HTTPS"
+            break
+        }
+
+        # Amazon.ECS.GatewayElbIpAddressType
+        "New-ECSGateway/Configuration_HostSharedAlb_NetworkConfiguration_IpAddressType"
+        {
+            $v = "dualstack","dualstack-without-public-ipv4","ipv4"
+            break
+        }
+
+        # Amazon.ECS.GatewayElbScheme
+        "New-ECSGateway/Configuration_HostSharedAlb_Scheme"
+        {
+            $v = "internal","internet-facing"
+            break
+        }
+
         # Amazon.ECS.IpcMode
         "Register-ECSTaskDefinition/IpcMode"
         {
             $v = "host","none","task"
+            break
+        }
+
+        # Amazon.ECS.IsolationMode
+        "Register-ECSTaskDefinition/TrustedExecutionConfiguration_IsolationMode"
+        {
+            $v = "CONFIDENTIAL_SANDBOX","ISOLATED_SANDBOX","SHARED"
             break
         }
 
@@ -33943,6 +35417,16 @@ $ECS_Completers = {
         "Register-ECSTaskDefinition/PidMode"
         {
             $v = "host","task"
+            break
+        }
+
+        # Amazon.ECS.PropagateGatewayTags
+        {
+            ($_ -eq "New-ECSGateway/PropagateTag") -Or
+            ($_ -eq "Update-ECSGateway/PropagateTag")
+        }
+        {
+            $v = "GATEWAY","NONE"
             break
         }
 
@@ -34108,6 +35592,10 @@ $ECS_map = @{
     "AutoScalingGroupProvider_ManagedTerminationProtection"=@("New-ECSCapacityProvider","Update-ECSCapacityProvider")
     "AvailabilityZoneRebalancing"=@("New-ECSService","Update-ECSService")
     "AwsvpcConfiguration_AssignPublicIp"=@("New-ECSService","New-ECSTask","New-ECSTaskSet","Start-ECSTask","Update-ECSService")
+    "Configuration_HostSharedAlb_HttpDesync"=@("New-ECSGateway","Update-ECSGateway")
+    "Configuration_HostSharedAlb_NetworkConfiguration_IpAddressType"=@("New-ECSGateway")
+    "Configuration_HostSharedAlb_Protocol"=@("New-ECSGateway")
+    "Configuration_HostSharedAlb_Scheme"=@("New-ECSGateway")
     "CpuArchitecture"=@("New-ECSExpressGatewayService","Update-ECSExpressGatewayService")
     "DeploymentConfiguration_DeploymentCircuitBreaker_ThresholdConfiguration_Type"=@("New-ECSService","Update-ECSService")
     "DeploymentConfiguration_EarlySuccessCriteria_SourceServiceRevisionCleanup"=@("New-ECSService","Update-ECSService")
@@ -34130,7 +35618,7 @@ $ECS_map = @{
     "Name"=@("Get-ECSAccountSetting","Remove-ECSAccountSetting","Write-ECSAccountSetting","Write-ECSAccountSettingDefault")
     "NetworkMode"=@("Register-ECSTaskDefinition")
     "PidMode"=@("Register-ECSDaemonTaskDefinition","Register-ECSTaskDefinition")
-    "PropagateTag"=@("New-ECSDaemon","New-ECSService","New-ECSTask","Start-ECSTask","Update-ECSDaemon","Update-ECSService")
+    "PropagateTag"=@("New-ECSDaemon","New-ECSGateway","New-ECSService","New-ECSTask","Start-ECSTask","Update-ECSDaemon","Update-ECSGateway","Update-ECSService")
     "ProxyConfiguration_Type"=@("Register-ECSTaskDefinition")
     "ResourceManagementType"=@("Get-ECSClusterService")
     "Revision"=@("Get-ECSDaemonTaskDefinitionList")
@@ -34143,6 +35631,7 @@ $ECS_map = @{
     "Status"=@("Get-ECSContainerInstanceList","Get-ECSDaemonTaskDefinitionList","Get-ECSTaskDefinitionFamilyList","Get-ECSTaskDefinitionList","Update-ECSContainerInstancesState")
     "StopType"=@("Stop-ECSServiceDeployment")
     "TargetType"=@("Get-ECSAttributeList")
+    "TrustedExecutionConfiguration_IsolationMode"=@("Register-ECSTaskDefinition")
 }
 
 _awsArgumentCompleterRegistration $ECS_Completers $ECS_map
@@ -34195,11 +35684,13 @@ $ECS_SelectCompleters = {
 }
 
 $ECS_SelectMap = @{
-    "Select"=@("Resume-ECSServiceDeployment",
+    "Select"=@("Add-ECSGatewayWithCluster",
+               "Resume-ECSServiceDeployment",
                "New-ECSCapacityProvider",
                "New-ECSCluster",
                "New-ECSDaemon",
                "New-ECSExpressGatewayService",
+               "New-ECSGateway",
                "New-ECSService",
                "New-ECSTaskSet",
                "Remove-ECSAccountSetting",
@@ -34209,6 +35700,7 @@ $ECS_SelectMap = @{
                "Remove-ECSDaemon",
                "Remove-ECSDaemonTaskDefinition",
                "Remove-ECSExpressGatewayService",
+               "Remove-ECSGateway",
                "Remove-ECSService",
                "Remove-ECSTaskDefinition",
                "Remove-ECSTaskSet",
@@ -34222,12 +35714,16 @@ $ECS_SelectMap = @{
                "Get-ECSDaemonRevisionDetail",
                "Get-ECSDaemonTaskDefinitionDetail",
                "Get-ECSExpressGatewayService",
+               "Get-ECSGatewayDetail",
+               "Get-ECSGatewayResourceDetail",
+               "Get-ECSGatewayRouteDetail",
                "Get-ECSServiceDeploymentDetail",
                "Get-ECSServiceRevision",
                "Get-ECSService",
                "Get-ECSTaskDefinitionDetail",
                "Get-ECSTaskDetail",
                "Get-ECSTaskSet",
+               "Remove-ECSGatewayFromCluster",
                "Invoke-ECSCommand",
                "Get-ECSTaskProtection",
                "Get-ECSAccountSetting",
@@ -34237,6 +35733,9 @@ $ECS_SelectMap = @{
                "Get-ECSDaemonDeploymentList",
                "Get-ECSDaemonList",
                "Get-ECSDaemonTaskDefinitionList",
+               "Get-ECSGatewayClusterAssociationList",
+               "Get-ECSGatewayRouteList",
+               "Get-ECSGatewayList",
                "Get-ECSServiceDeploymentList",
                "Get-ECSClusterService",
                "Get-ECSServicesByNamespace",
@@ -34264,6 +35763,7 @@ $ECS_SelectMap = @{
                "Update-ECSContainerInstancesState",
                "Update-ECSDaemon",
                "Update-ECSExpressGatewayService",
+               "Update-ECSGateway",
                "Update-ECSService",
                "Update-ECSServicePrimaryTaskSet",
                "Update-ECSTaskProtection",
@@ -34763,6 +36263,13 @@ $EC_Completers = {
             break
         }
 
+        # Amazon.ElastiCache.TlsMode
+        "Initialize-ECMigration/SourceTlsConfiguration_SourceTlsMode"
+        {
+            $v = "none","verify-ca"
+            break
+        }
+
         # Amazon.ElastiCache.TransitEncryptionMode
         {
             ($_ -eq "Edit-ECReplicationGroup/TransitEncryptionMode") -Or
@@ -34792,6 +36299,7 @@ $EC_map = @{
     "IpDiscovery"=@("Edit-ECCacheCluster","Edit-ECReplicationGroup","New-ECCacheCluster","New-ECReplicationGroup")
     "NetworkType"=@("New-ECCacheCluster","New-ECReplicationGroup","New-ECServerlessCache")
     "OutpostMode"=@("New-ECCacheCluster")
+    "SourceTlsConfiguration_SourceTlsMode"=@("Initialize-ECMigration")
     "SourceType"=@("Get-ECEvent")
     "TransitEncryptionMode"=@("Edit-ECReplicationGroup","New-ECReplicationGroup")
 }
@@ -34912,6 +36420,7 @@ $EC_SelectMap = @{
                "Edit-ECServerlessCache",
                "Edit-ECUser",
                "Edit-ECUserGroup",
+               "Initialize-ECMigration",
                "Request-ECReservedCacheNodesOffering",
                "Request-ECSlotRebalanceInGlobalReplicationGroup",
                "Restart-ECCacheCluster",
@@ -34919,6 +36428,7 @@ $EC_SelectMap = @{
                "Reset-ECCacheParameterGroup",
                "Revoke-ECCacheSecurityGroupIngress",
                "Start-ECMigration",
+               "Stop-ECMigration",
                "Test-ECFailover",
                "Test-ECMigration")
 }
@@ -35359,7 +36869,7 @@ $ELB_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ELB_SelectCompleters $ELB_SelectMap
-# Argument completions for service Elastic Load Balancing V2
+# Argument completions for service Elastic Load Balancing
 
 
 $ELB2_Completers = {
@@ -35918,6 +37428,123 @@ $EMR_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EMR_SelectCompleters $EMR_SelectMap
+# Argument completions for service Elastic Load Balancing for Envoy
+
+
+$ELBP_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.ELBProxy.ProxyIpv4Addressability
+        "New-ELBPProxy/NetworkConfiguration_IpConfiguration_IpAddressingConfiguration_Ipv4Addressability"
+        {
+            $v = "internal","internet-facing","off"
+            break
+        }
+
+        # Amazon.ELBProxy.ProxyIpv6Addressability
+        "New-ELBPProxy/NetworkConfiguration_IpConfiguration_IpAddressingConfiguration_Ipv6Addressability"
+        {
+            $v = "internal","internet-facing","off"
+            break
+        }
+
+        # Amazon.ELBProxy.ProxyType
+        {
+            ($_ -eq "Get-ELBPProxyVersionList/Type") -Or
+            ($_ -eq "New-ELBPProxy/Type")
+        }
+        {
+            $v = "envoy"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ELBP_map = @{
+    "NetworkConfiguration_IpConfiguration_IpAddressingConfiguration_Ipv4Addressability"=@("New-ELBPProxy")
+    "NetworkConfiguration_IpConfiguration_IpAddressingConfiguration_Ipv6Addressability"=@("New-ELBPProxy")
+    "Type"=@("Get-ELBPProxyVersionList","New-ELBPProxy")
+}
+
+_awsArgumentCompleterRegistration $ELBP_Completers $ELBP_map
+
+$ELBP_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.ELBP.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ELBP_SelectMap = @{
+    "Select"=@("Add-ELBPCertificate",
+               "New-ELBPProxy",
+               "Remove-ELBPProxy",
+               "Remove-ELBPCertificate",
+               "Get-ELBPProxy",
+               "Get-ELBPProxyAttribute",
+               "Get-ELBPProxyConfigurationContent",
+               "Get-ELBPProxyUpdate",
+               "Get-ELBPCertificateAssociationList",
+               "Get-ELBPProxyList",
+               "Get-ELBPProxyUpdateList",
+               "Get-ELBPProxyVersionList",
+               "Get-ELBPResourceTag",
+               "Add-ELBPResourceTag",
+               "Remove-ELBPResourceTag",
+               "Update-ELBPProxyAttribute",
+               "Update-ELBPProxyConfiguration",
+               "Update-ELBPProxyNetworkConfiguration")
+}
+
+_awsArgumentCompleterRegistration $ELBP_SelectCompleters $ELBP_SelectMap
 # Argument completions for service AWS Elemental Inference
 
 
@@ -35926,6 +37553,16 @@ $EMI_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ElementalInference.BedrockApi
+        {
+            ($_ -eq "New-EMIFunction/Target_Bedrock_Api") -Or
+            ($_ -eq "Update-EMIFunction/Target_Bedrock_Api")
+        }
+        {
+            $v = "INVOKE_MODEL"
+            break
+        }
+
         # Amazon.ElementalInference.DataSourceSport
         "Search-EMIFixture/Sport"
         {
@@ -35939,7 +37576,17 @@ $EMI_Completers = {
             ($_ -eq "Update-EMIDictionary/Language")
         }
         {
-            $v = "deu","eng","fra","ita","por","spa"
+            $v = "ara","deu","eng","fra","ita","por","spa"
+            break
+        }
+
+        # Amazon.ElementalInference.EventBridgeDeliveryMode
+        {
+            ($_ -eq "New-EMIFunction/EventBridgeDelivery") -Or
+            ($_ -eq "Update-EMIFunction/EventBridgeDelivery")
+        }
+        {
+            $v = "DISABLED","ENABLED"
             break
         }
 
@@ -35952,8 +37599,10 @@ $EMI_Completers = {
 }
 
 $EMI_map = @{
+    "EventBridgeDelivery"=@("New-EMIFunction","Update-EMIFunction")
     "Language"=@("New-EMIDictionary","Update-EMIDictionary")
     "Sport"=@("Search-EMIFixture")
+    "Target_Bedrock_Api"=@("New-EMIFunction","Update-EMIFunction")
 }
 
 _awsArgumentCompleterRegistration $EMI_Completers $EMI_map
@@ -36009,24 +37658,40 @@ $EMI_SelectMap = @{
     "Select"=@("Add-EMIFeed",
                "New-EMIDictionary",
                "New-EMIFeed",
+               "New-EMIFunction",
+               "New-EMIQuestionSet",
+               "New-EMIQuestionSetVersion",
+               "New-EMIScheduleAction",
                "Remove-EMIDictionary",
                "Remove-EMIFeed",
                "Remove-EMIFeedPolicy",
+               "Remove-EMIFunction",
+               "Remove-EMIQuestionSet",
+               "Remove-EMIQuestionSetVersion",
+               "Remove-EMIScheduleAction",
                "Unregister-EMIFeed",
                "Export-EMIDictionaryEntry",
                "Get-EMIDictionary",
                "Get-EMIFeed",
                "Get-EMIFeedPolicy",
                "Get-EMIFixture",
+               "Get-EMIFunction",
+               "Get-EMIQuestionSet",
                "Get-EMIDictionaryList",
                "Get-EMIFeedList",
+               "Get-EMIFunctionList",
+               "Get-EMIQuestionSetList",
+               "Get-EMIQuestionSetVersionList",
+               "Get-EMIScheduleActionList",
                "Get-EMIResourceTag",
                "Write-EMIFeedPolicy",
                "Search-EMIFixture",
                "Add-EMIResourceTag",
                "Remove-EMIResourceTag",
                "Update-EMIDictionary",
-               "Update-EMIFeed")
+               "Update-EMIFeed",
+               "Update-EMIFunction",
+               "Update-EMIQuestionSet")
 }
 
 _awsArgumentCompleterRegistration $EMI_SelectCompleters $EMI_SelectMap
@@ -36941,6 +38606,13 @@ $ES_Completers = {
             break
         }
 
+        # Amazon.Elasticsearch.CutoverTarget
+        "Update-ESClone/CutoverOptions_Target"
+        {
+            $v = "ClonedCluster","PrimaryCluster"
+            break
+        }
+
         # Amazon.Elasticsearch.DeploymentStrategy
         {
             ($_ -eq "New-ESDomain/DeploymentStrategyOptions_DeploymentStrategy") -Or
@@ -36948,6 +38620,13 @@ $ES_Completers = {
         }
         {
             $v = "CapacityOptimized","Default"
+            break
+        }
+
+        # Amazon.Elasticsearch.DeploymentStrategyOverride
+        "Update-ESElasticsearchDomain/DeploymentStrategyOptions_DeploymentStrategy"
+        {
+            $v = "ClonedBlueGreen"
             break
         }
 
@@ -37008,6 +38687,16 @@ $ES_Completers = {
             break
         }
 
+        # Amazon.Elasticsearch.RetentionAction
+        {
+            ($_ -eq "Update-ESElasticsearchDomain/DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction") -Or
+            ($_ -eq "Update-ESClone/RetentionOptions_RetentionAction")
+        }
+        {
+            $v = "DeletePrimaryCluster","RollbackToPrimaryCluster"
+            break
+        }
+
         # Amazon.Elasticsearch.RollbackOnDisable
         "Update-ESDomainConfig/AutoTuneOptions_RollbackOnDisable"
         {
@@ -37022,6 +38711,13 @@ $ES_Completers = {
         }
         {
             $v = "Policy-Min-TLS-1-0-2019-07","Policy-Min-TLS-1-2-2019-07","Policy-Min-TLS-1-2-PFS-2023-10","Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+            break
+        }
+
+        # Amazon.Elasticsearch.TrafficStrategy
+        "Update-ESClone/TrafficSplitOptions_Strategy"
+        {
+            $v = "ShiftReadTrafficPercent"
             break
         }
 
@@ -37046,7 +38742,9 @@ $ES_Completers = {
 $ES_map = @{
     "AutoTuneOptions_DesiredState"=@("New-ESDomain","Update-ESDomainConfig")
     "AutoTuneOptions_RollbackOnDisable"=@("Update-ESDomainConfig")
-    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-ESDomain","Update-ESDomainConfig")
+    "CutoverOptions_Target"=@("Update-ESClone")
+    "DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction"=@("Update-ESElasticsearchDomain")
+    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-ESDomain","Update-ESDomainConfig","Update-ESElasticsearchDomain")
     "DomainEndpointOptions_TLSSecurityPolicy"=@("New-ESDomain","Update-ESDomainConfig")
     "EBSOptions_VolumeType"=@("New-ESDomain","Update-ESDomainConfig")
     "ElasticsearchClusterConfig_DedicatedMasterType"=@("New-ESDomain","Update-ESDomainConfig")
@@ -37056,6 +38754,8 @@ $ES_map = @{
     "EngineType"=@("Get-ESDomainNameList")
     "InstanceType"=@("Get-ESInstanceTypeLimit")
     "PackageType"=@("New-ESPackage")
+    "RetentionOptions_RetentionAction"=@("Update-ESClone")
+    "TrafficSplitOptions_Strategy"=@("Update-ESClone")
     "UseCase"=@("New-ESDomain","Update-ESDomainConfig")
 }
 
@@ -37156,6 +38856,7 @@ $ES_SelectMap = @{
                "Remove-ESResourceTag",
                "Revoke-ESVpcEndpointAccess",
                "Start-ESElasticsearchServiceSoftwareUpdate",
+               "Update-ESClone",
                "Update-ESDomainConfig",
                "Update-ESPackage",
                "Update-ESVpcEndpoint",
@@ -37420,6 +39121,8 @@ $EVBV2_Completers = {
 
         # Amazon.EventBridgeV2.IncludePayload
         {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_LogConfiguration_IncludePayload") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_LogConfiguration_IncludePayload") -Or
             ($_ -eq "New-EVBV2Subscriber/LogConfiguration_IncludePayload") -Or
             ($_ -eq "Update-EVBV2Subscriber/LogConfiguration_IncludePayload")
         }
@@ -37442,11 +39145,43 @@ $EVBV2_Completers = {
 
         # Amazon.EventBridgeV2.LogLevel
         {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_LogConfiguration_Level") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_LogConfiguration_Level") -Or
             ($_ -eq "New-EVBV2Subscriber/LogConfiguration_Level") -Or
             ($_ -eq "Update-EVBV2Subscriber/LogConfiguration_Level")
         }
         {
             $v = "ERROR","INFO","OFF"
+            break
+        }
+
+        # Amazon.EventBridgeV2.MskAcks
+        {
+            ($_ -eq "New-EVBV2Subscriber/InvokeConfiguration_MskParameters_Ack") -Or
+            ($_ -eq "Update-EVBV2Subscriber/InvokeConfiguration_MskParameters_Ack")
+        }
+        {
+            $v = "ALL","LEADER"
+            break
+        }
+
+        # Amazon.EventBridgeV2.MskCompression
+        {
+            ($_ -eq "New-EVBV2Subscriber/InvokeConfiguration_MskParameters_Compression") -Or
+            ($_ -eq "Update-EVBV2Subscriber/InvokeConfiguration_MskParameters_Compression")
+        }
+        {
+            $v = "GZIP","LZ4","NONE","SNAPPY","ZSTD"
+            break
+        }
+
+        # Amazon.EventBridgeV2.MskConnectivity
+        {
+            ($_ -eq "New-EVBV2Subscriber/InvokeConfiguration_MskParameters_Connectivity") -Or
+            ($_ -eq "Update-EVBV2Subscriber/InvokeConfiguration_MskParameters_Connectivity")
+        }
+        {
+            $v = "PRIVATE","PUBLIC"
             break
         }
 
@@ -37508,6 +39243,56 @@ $EVBV2_Completers = {
             break
         }
 
+        # Amazon.EventBridgeV2.WebhookDeduplicationType
+        {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_DeduplicationConfiguration_DeduplicationType") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_DeduplicationConfiguration_DeduplicationType")
+        }
+        {
+            $v = "CONTENT_BASED"
+            break
+        }
+
+        # Amazon.EventBridgeV2.WebhookHmacAlgorithm
+        {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Algorithm") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Algorithm")
+        }
+        {
+            $v = "SHA1","SHA256"
+            break
+        }
+
+        # Amazon.EventBridgeV2.WebhookHmacEncoding
+        {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Encoding") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Encoding")
+        }
+        {
+            $v = "BASE64","HEX"
+            break
+        }
+
+        # Amazon.EventBridgeV2.WebhookSecretEncoding
+        {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretEncoding") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretEncoding")
+        }
+        {
+            $v = "BASE64","RAW"
+            break
+        }
+
+        # Amazon.EventBridgeV2.WebhookSignedMessageComposition
+        {
+            ($_ -eq "New-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignedMessageComposition") -Or
+            ($_ -eq "Update-EVBV2EventSource/Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignedMessageComposition")
+        }
+        {
+            $v = "BODY","MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY","TIMESTAMP_DOT_BODY"
+            break
+        }
+
 
     }
 
@@ -37517,10 +39302,20 @@ $EVBV2_Completers = {
 }
 
 $EVBV2_map = @{
+    "Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Algorithm"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Encoding"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretEncoding"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignedMessageComposition"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_DeduplicationConfiguration_DeduplicationType"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_LogConfiguration_IncludePayload"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
+    "Configuration_WebhookEventsConfiguration_LogConfiguration_Level"=@("New-EVBV2EventSource","Update-EVBV2EventSource")
     "DeduplicationConfiguration_DeduplicationType"=@("Write-EVBV2Event","Write-EVBV2RawEvent")
     "FilterConfiguration_Language"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
     "InvokeConfiguration_EventBusV2Parameters_DeduplicationConfiguration_DeduplicationType"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
     "InvokeConfiguration_LambdaParameters_InvocationType"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
+    "InvokeConfiguration_MskParameters_Ack"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
+    "InvokeConfiguration_MskParameters_Compression"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
+    "InvokeConfiguration_MskParameters_Connectivity"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
     "InvokeConfiguration_StepFunctionsParameters_InvocationType"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
     "LogConfiguration_IncludePayload"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
     "LogConfiguration_Level"=@("New-EVBV2Subscriber","Update-EVBV2Subscriber")
@@ -37603,6 +39398,7 @@ $EVBV2_SelectMap = @{
                "Write-EVBV2RawEvent",
                "Write-EVBV2ResourcePolicy",
                "Revoke-EVBV2Resource",
+               "Invoke-EVBV2WebhookCredentialRotation",
                "Add-EVBV2ResourceTag",
                "Remove-EVBV2ResourceTag",
                "Update-EVBV2EventBus",
@@ -37826,7 +39622,7 @@ $EVS_Completers = {
         # Amazon.Evs.InstanceType
         "New-EVSEnvironmentHost/Host_InstanceType"
         {
-            $v = "i4i.metal","i7i.metal-24xl","i7i.metal-48xl"
+            $v = "i4i.metal","i7i.metal-24xl","i7i.metal-48xl","r7i.metal-24xl","r7i.metal-48xl"
             break
         }
 
@@ -37929,383 +39725,6 @@ $EVS_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EVS_SelectCompleters $EVS_SelectMap
-# Argument completions for service FinSpace Public API
-
-
-$FNSP_Completers = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Amazon.FinSpaceData.ApiAccess
-        {
-            ($_ -eq "New-FNSPUser/ApiAccess") -Or
-            ($_ -eq "Update-FNSPUser/ApiAccess")
-        }
-        {
-            $v = "DISABLED","ENABLED"
-            break
-        }
-
-        # Amazon.FinSpaceData.ChangeType
-        "New-FNSPChangeset/ChangeType"
-        {
-            $v = "APPEND","MODIFY","REPLACE"
-            break
-        }
-
-        # Amazon.FinSpaceData.DatasetKind
-        {
-            ($_ -eq "New-FNSPDataset/Kind") -Or
-            ($_ -eq "Update-FNSPDataset/Kind")
-        }
-        {
-            $v = "NON_TABULAR","TABULAR"
-            break
-        }
-
-        # Amazon.FinSpaceData.ExportFileFormat
-        "New-FNSPDataView/DestinationTypeParams_S3DestinationExportFileFormat"
-        {
-            $v = "DELIMITED_TEXT","PARQUET"
-            break
-        }
-
-        # Amazon.FinSpaceData.LocationType
-        "Get-FNSPWorkingLocation/LocationType"
-        {
-            $v = "INGESTION","SAGEMAKER"
-            break
-        }
-
-        # Amazon.FinSpaceData.UserType
-        {
-            ($_ -eq "New-FNSPUser/Type") -Or
-            ($_ -eq "Update-FNSPUser/Type")
-        }
-        {
-            $v = "APP_USER","SUPER_USER"
-            break
-        }
-
-
-    }
-
-    $v |
-        Where-Object { $_ -like "$wordToComplete*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$FNSP_map = @{
-    "ApiAccess"=@("New-FNSPUser","Update-FNSPUser")
-    "ChangeType"=@("New-FNSPChangeset")
-    "DestinationTypeParams_S3DestinationExportFileFormat"=@("New-FNSPDataView")
-    "Kind"=@("New-FNSPDataset","Update-FNSPDataset")
-    "LocationType"=@("Get-FNSPWorkingLocation")
-    "Type"=@("New-FNSPUser","Update-FNSPUser")
-}
-
-_awsArgumentCompleterRegistration $FNSP_Completers $FNSP_map
-
-$FNSP_SelectCompleters = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.FNSP.$($commandName.Replace('-', ''))Cmdlet]"
-    if (-not $cmdletType) {
-        return
-    }
-    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
-    if (-not $awsCmdletAttribute) {
-        return
-    }
-    $type = $awsCmdletAttribute.SelectReturnType
-    if (-not $type) {
-        return
-    }
-
-    $splitSelect = $wordToComplete -Split '\.'
-    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
-        $propertyName = $_
-        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
-        if ($properties.Length -ne 1) {
-            break
-        }
-        $type = $properties.PropertyType
-        $prefix += "$($properties.Name)."
-
-        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
-        if ($asEnumerableType -and $type -ne [System.String]) {
-            $type =  $asEnumerableType.GetGenericArguments()[0]
-        }
-    }
-
-    $v = @( '*' )
-    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
-    if ($properties) {
-        $v += ($properties | ForEach-Object { $prefix + $_ })
-    }
-    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
-    if ($parameters) {
-        $v += ($parameters | ForEach-Object { "^$_" })
-    }
-
-    $v |
-        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$FNSP_SelectMap = @{
-    "Select"=@("Add-FNSPUserToPermissionGroup",
-               "New-FNSPChangeset",
-               "New-FNSPDataset",
-               "New-FNSPDataView",
-               "New-FNSPPermissionGroup",
-               "New-FNSPUser",
-               "Remove-FNSPDataset",
-               "Remove-FNSPPermissionGroup",
-               "Disable-FNSPUser",
-               "Remove-FNSPUserFromPermissionGroup",
-               "Enable-FNSPUser",
-               "Get-FNSPChangeset",
-               "Get-FNSPDataset",
-               "Get-FNSPDataView",
-               "Get-FNSPExternalDataViewAccessDetail",
-               "Get-FNSPPermissionGroup",
-               "Get-FNSPProgrammaticAccessCredential",
-               "Get-FNSPUser",
-               "Get-FNSPWorkingLocation",
-               "Get-FNSPChangesetList",
-               "Get-FNSPDatasetList",
-               "Get-FNSPDataViewList",
-               "Get-FNSPPermissionGroupList",
-               "Get-FNSPPermissionGroupsByUserList",
-               "Get-FNSPUserList",
-               "Get-FNSPUsersByPermissionGroupList",
-               "Reset-FNSPUserPassword",
-               "Update-FNSPChangeset",
-               "Update-FNSPDataset",
-               "Update-FNSPPermissionGroup",
-               "Update-FNSPUser")
-}
-
-_awsArgumentCompleterRegistration $FNSP_SelectCompleters $FNSP_SelectMap
-# Argument completions for service FinSpace User Environment Management Service
-
-
-$FINSP_Completers = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Amazon.Finspace.AutoScalingMetric
-        "New-FINSPKxCluster/AutoScalingConfiguration_AutoScalingMetric"
-        {
-            $v = "CPU_UTILIZATION_PERCENTAGE"
-            break
-        }
-
-        # Amazon.Finspace.FederationMode
-        {
-            ($_ -eq "New-FINSPEnvironment/FederationMode") -Or
-            ($_ -eq "Update-FINSPEnvironment/FederationMode")
-        }
-        {
-            $v = "FEDERATED","LOCAL"
-            break
-        }
-
-        # Amazon.Finspace.IPAddressType
-        "New-FINSPKxCluster/VpcConfiguration_IpAddressType"
-        {
-            $v = "IP_V4"
-            break
-        }
-
-        # Amazon.Finspace.KxAzMode
-        {
-            ($_ -eq "New-FINSPKxCluster/AzMode") -Or
-            ($_ -eq "New-FINSPKxDataview/AzMode") -Or
-            ($_ -eq "New-FINSPKxVolume/AzMode")
-        }
-        {
-            $v = "MULTI","SINGLE"
-            break
-        }
-
-        # Amazon.Finspace.KxClusterCodeDeploymentStrategy
-        "Update-FINSPKxClusterCodeConfiguration/DeploymentConfiguration_DeploymentStrategy"
-        {
-            $v = "FORCE","NO_RESTART","ROLLING"
-            break
-        }
-
-        # Amazon.Finspace.KxClusterType
-        {
-            ($_ -eq "Get-FINSPKxClusterList/ClusterType") -Or
-            ($_ -eq "New-FINSPKxCluster/ClusterType")
-        }
-        {
-            $v = "GATEWAY","GP","HDB","RDB","TICKERPLANT"
-            break
-        }
-
-        # Amazon.Finspace.KxDeploymentStrategy
-        "Update-FINSPKxClusterDatabasis/DeploymentConfiguration_DeploymentStrategy"
-        {
-            $v = "NO_RESTART","ROLLING"
-            break
-        }
-
-        # Amazon.Finspace.KxNAS1Type
-        {
-            ($_ -eq "New-FINSPKxVolume/Nas1Configuration_Type") -Or
-            ($_ -eq "Update-FINSPKxVolume/Nas1Configuration_Type")
-        }
-        {
-            $v = "HDD_12","SSD_1000","SSD_250"
-            break
-        }
-
-        # Amazon.Finspace.KxSavedownStorageType
-        "New-FINSPKxCluster/SavedownStorageConfiguration_Type"
-        {
-            $v = "SDS01"
-            break
-        }
-
-        # Amazon.Finspace.KxVolumeType
-        {
-            ($_ -eq "Get-FINSPKxVolumeList/VolumeType") -Or
-            ($_ -eq "New-FINSPKxVolume/VolumeType")
-        }
-        {
-            $v = "NAS_1"
-            break
-        }
-
-
-    }
-
-    $v |
-        Where-Object { $_ -like "$wordToComplete*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$FINSP_map = @{
-    "AutoScalingConfiguration_AutoScalingMetric"=@("New-FINSPKxCluster")
-    "AzMode"=@("New-FINSPKxCluster","New-FINSPKxDataview","New-FINSPKxVolume")
-    "ClusterType"=@("Get-FINSPKxClusterList","New-FINSPKxCluster")
-    "DeploymentConfiguration_DeploymentStrategy"=@("Update-FINSPKxClusterCodeConfiguration","Update-FINSPKxClusterDatabasis")
-    "FederationMode"=@("New-FINSPEnvironment","Update-FINSPEnvironment")
-    "Nas1Configuration_Type"=@("New-FINSPKxVolume","Update-FINSPKxVolume")
-    "SavedownStorageConfiguration_Type"=@("New-FINSPKxCluster")
-    "VolumeType"=@("Get-FINSPKxVolumeList","New-FINSPKxVolume")
-    "VpcConfiguration_IpAddressType"=@("New-FINSPKxCluster")
-}
-
-_awsArgumentCompleterRegistration $FINSP_Completers $FINSP_map
-
-$FINSP_SelectCompleters = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.FINSP.$($commandName.Replace('-', ''))Cmdlet]"
-    if (-not $cmdletType) {
-        return
-    }
-    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
-    if (-not $awsCmdletAttribute) {
-        return
-    }
-    $type = $awsCmdletAttribute.SelectReturnType
-    if (-not $type) {
-        return
-    }
-
-    $splitSelect = $wordToComplete -Split '\.'
-    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
-        $propertyName = $_
-        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
-        if ($properties.Length -ne 1) {
-            break
-        }
-        $type = $properties.PropertyType
-        $prefix += "$($properties.Name)."
-
-        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
-        if ($asEnumerableType -and $type -ne [System.String]) {
-            $type =  $asEnumerableType.GetGenericArguments()[0]
-        }
-    }
-
-    $v = @( '*' )
-    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
-    if ($properties) {
-        $v += ($properties | ForEach-Object { $prefix + $_ })
-    }
-    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
-    if ($parameters) {
-        $v += ($parameters | ForEach-Object { "^$_" })
-    }
-
-    $v |
-        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$FINSP_SelectMap = @{
-    "Select"=@("New-FINSPEnvironment",
-               "New-FINSPKxChangeset",
-               "New-FINSPKxCluster",
-               "New-FINSPKxDatabase",
-               "New-FINSPKxDataview",
-               "New-FINSPKxEnvironment",
-               "New-FINSPKxScalingGroup",
-               "New-FINSPKxUser",
-               "New-FINSPKxVolume",
-               "Remove-FINSPEnvironment",
-               "Remove-FINSPKxCluster",
-               "Remove-FINSPKxClusterNode",
-               "Remove-FINSPKxDatabase",
-               "Remove-FINSPKxDataview",
-               "Remove-FINSPKxEnvironment",
-               "Remove-FINSPKxScalingGroup",
-               "Remove-FINSPKxUser",
-               "Remove-FINSPKxVolume",
-               "Get-FINSPEnvironment",
-               "Get-FINSPKxChangeset",
-               "Get-FINSPKxCluster",
-               "Get-FINSPKxConnectionString",
-               "Get-FINSPKxDatabase",
-               "Get-FINSPKxDataview",
-               "Get-FINSPKxEnvironment",
-               "Get-FINSPKxScalingGroup",
-               "Get-FINSPKxUser",
-               "Get-FINSPKxVolume",
-               "Get-FINSPEnvironmentList",
-               "Get-FINSPKxChangesetList",
-               "Get-FINSPKxClusterNodeList",
-               "Get-FINSPKxClusterList",
-               "Get-FINSPKxDatabasisList",
-               "Get-FINSPKxDataviewList",
-               "Get-FINSPKxEnvironmentList",
-               "Get-FINSPKxScalingGroupList",
-               "Get-FINSPKxUserList",
-               "Get-FINSPKxVolumeList",
-               "Get-FINSPResourceTag",
-               "Add-FINSPResourceTag",
-               "Remove-FINSPResourceTag",
-               "Update-FINSPEnvironment",
-               "Update-FINSPKxClusterCodeConfiguration",
-               "Update-FINSPKxClusterDatabasis",
-               "Update-FINSPKxDatabase",
-               "Update-FINSPKxDataview",
-               "Update-FINSPKxEnvironment",
-               "Update-FINSPKxEnvironmentNetwork",
-               "Update-FINSPKxUser",
-               "Update-FINSPKxVolume")
-}
-
-_awsArgumentCompleterRegistration $FINSP_SelectCompleters $FINSP_SelectMap
 # Argument completions for service Amazon Kinesis Firehose
 
 
@@ -39481,6 +40900,13 @@ $FSX_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.FSx.AllowedSvmMode
+        "New-FSXClusterPeer/AllowedSvmMode"
+        {
+            $v = "ALL","NONE","SPECIFIED"
+            break
+        }
+
         # Amazon.FSx.AutocommitPeriodType
         {
             ($_ -eq "New-FSXVolume/AutocommitPeriod_Type") -Or
@@ -39489,6 +40915,13 @@ $FSX_Completers = {
         }
         {
             $v = "DAYS","HOURS","MINUTES","MONTHS","NONE","YEARS"
+            break
+        }
+
+        # Amazon.FSx.CloneSplitAction
+        "Update-FSXVolume/OntapConfiguration_CloneConfiguration_SplitAction"
+        {
+            $v = "START"
             break
         }
 
@@ -39557,7 +40990,7 @@ $FSX_Completers = {
         # Amazon.FSx.OntapDeploymentType
         "New-FSXFileSystem/OntapConfiguration_DeploymentType"
         {
-            $v = "MULTI_AZ_1","MULTI_AZ_2","SINGLE_AZ_1","SINGLE_AZ_2"
+            $v = "MULTI_AZ_1","MULTI_AZ_2","MULTI_AZ_3","SINGLE_AZ_1","SINGLE_AZ_2","SINGLE_AZ_3"
             break
         }
 
@@ -39688,6 +41121,13 @@ $FSX_Completers = {
             break
         }
 
+        # Amazon.FSx.SnapmirrorPolicySnapshotCopyMode
+        "New-FSXSnapmirrorPolicy/SnapshotCopyMode"
+        {
+            $v = "COPY_ALL_SOURCE_SNAPSHOTS","COPY_LATEST_SOURCE_SNAPSHOT","NO_CREATE_SNAPSHOT_ON_SOURCE"
+            break
+        }
+
         # Amazon.FSx.StorageType
         {
             ($_ -eq "New-FSXFileSystem/StorageType") -Or
@@ -39696,6 +41136,13 @@ $FSX_Completers = {
         }
         {
             $v = "HDD","INTELLIGENT_TIERING","SSD"
+            break
+        }
+
+        # Amazon.FSx.StorageVirtualMachinePeerUpdateState
+        "Update-FSXStorageVirtualMachinePeer/State"
+        {
+            $v = "PEERED","REJECTED","SUSPENDED"
             break
         }
 
@@ -39721,6 +41168,13 @@ $FSX_Completers = {
         "New-FSXDataRepositoryTask/DurationSinceLastAccess_Unit"
         {
             $v = "DAYS"
+            break
+        }
+
+        # Amazon.FSx.UpdatableSnapmirrorRelationshipState
+        "Update-FSXSnapmirrorRelationship/State"
+        {
+            $v = "BROKEN_OFF","PAUSED","SNAPMIRRORED"
             break
         }
 
@@ -39750,6 +41204,7 @@ $FSX_Completers = {
 }
 
 $FSX_map = @{
+    "AllowedSvmMode"=@("New-FSXClusterPeer")
     "AutocommitPeriod_Type"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
     "CopyStrategy"=@("Copy-FSXSnapshotAndUpdateVolume")
     "DefaultRetention_Type"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
@@ -39761,6 +41216,7 @@ $FSX_map = @{
     "MaximumRetention_Type"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
     "MinimumRetention_Type"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
     "NetworkType"=@("New-FSXFileSystem","New-FSXFileSystemFromBackup","Update-FSXFileSystem")
+    "OntapConfiguration_CloneConfiguration_SplitAction"=@("Update-FSXVolume")
     "OntapConfiguration_DeploymentType"=@("New-FSXFileSystem")
     "OntapConfiguration_DiskIopsConfiguration_Mode"=@("New-FSXFileSystem","Update-FSXFileSystem")
     "OntapConfiguration_FileSystemIdentity_Type"=@("New-FSXAndAttachS3AccessPoint")
@@ -39779,6 +41235,8 @@ $FSX_map = @{
     "RootVolumeSecurityStyle"=@("New-FSXStorageVirtualMachine")
     "SnaplockConfiguration_PrivilegedDelete"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
     "SnaplockConfiguration_SnaplockType"=@("New-FSXVolume","New-FSXVolumeFromBackup")
+    "SnapshotCopyMode"=@("New-FSXSnapmirrorPolicy")
+    "State"=@("Update-FSXSnapmirrorRelationship","Update-FSXStorageVirtualMachinePeer")
     "StorageType"=@("New-FSXFileSystem","New-FSXFileSystemFromBackup","Update-FSXFileSystem")
     "TieringPolicy_Name"=@("New-FSXVolume","New-FSXVolumeFromBackup","Update-FSXVolume")
     "Type"=@("New-FSXAndAttachS3AccessPoint","New-FSXDataRepositoryTask")
@@ -39841,23 +41299,34 @@ $FSX_SelectMap = @{
                "Copy-FSXSnapshotAndUpdateVolume",
                "New-FSXAndAttachS3AccessPoint",
                "New-FSXBackup",
+               "New-FSXClusterPeer",
                "New-FSXDataRepositoryAssociation",
                "New-FSXDataRepositoryTask",
                "New-FSXFileCache",
                "New-FSXFileSystem",
                "New-FSXFileSystemFromBackup",
+               "New-FSXSnapmirrorPolicy",
+               "New-FSXSnapmirrorRelationship",
                "New-FSXSnapshot",
+               "New-FSXSnapshotPolicy",
                "New-FSXStorageVirtualMachine",
+               "New-FSXStorageVirtualMachinePeer",
                "New-FSXVolume",
                "New-FSXVolumeFromBackup",
                "Remove-FSXBackup",
+               "Remove-FSXClusterPeer",
                "Remove-FSXDataRepositoryAssociation",
                "Remove-FSXFileCache",
                "Remove-FSXFileSystem",
+               "Remove-FSXSnapmirrorPolicy",
+               "Remove-FSXSnapmirrorRelationship",
                "Remove-FSXSnapshot",
+               "Remove-FSXSnapshotPolicy",
                "Remove-FSXStorageVirtualMachine",
+               "Remove-FSXStorageVirtualMachinePeer",
                "Remove-FSXVolume",
                "Get-FSXBackup",
+               "Get-FSXClusterPeerDetail",
                "Get-FSXDataRepositoryAssociation",
                "Get-FSXDataRepositoryTask",
                "Get-FSXFileCach",
@@ -39865,7 +41334,11 @@ $FSX_SelectMap = @{
                "Get-FSXFileSystem",
                "Get-FSXS3AccessPointAttachment",
                "Get-FSXSharedVpcConfiguration",
+               "Get-FSXSnapmirrorPolicyDetail",
+               "Get-FSXSnapmirrorRelationshipDetail",
+               "Get-FSXSnapshotPolicyDetail",
                "Get-FSXSnapshot",
+               "Get-FSXStorageVirtualMachinePeerDetail",
                "Get-FSXStorageVirtualMachine",
                "Get-FSXVolume",
                "Dismount-FSXAndDeleteS3AccessPoint",
@@ -39876,12 +41349,17 @@ $FSX_SelectMap = @{
                "Start-FSXMisconfiguredStateRecovery",
                "Add-FSXResourceTag",
                "Remove-FSXResourceTag",
+               "Update-FSXClusterPeer",
                "Update-FSXDataRepositoryAssociation",
                "Update-FSXFileCache",
                "Update-FSXFileSystem",
                "Update-FSXSharedVpcConfiguration",
+               "Update-FSXSnapmirrorPolicy",
+               "Update-FSXSnapmirrorRelationship",
                "Update-FSXSnapshot",
+               "Update-FSXSnapshotPolicy",
                "Update-FSXStorageVirtualMachine",
+               "Update-FSXStorageVirtualMachinePeer",
                "Update-FSXVolume")
 }
 
@@ -41632,8 +43110,42 @@ $GLUE_Completers = {
             break
         }
 
+        # Amazon.Glue.DataQualityEvaluationConfigLevel
+        {
+            ($_ -eq "Get-GLUEDataQualityEvaluationConfigList/Level") -Or
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/Level")
+        }
+        {
+            $v = "CATALOG","DATABASE","TABLE"
+            break
+        }
+
+        # Amazon.Glue.DataQualityEvaluationConfigManagedRuleset
+        {
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/ManagedRulesetName") -Or
+            ($_ -eq "Update-GLUEDataQualityEvaluationConfig/ManagedRulesetName")
+        }
+        {
+            $v = "ADVANCED","SIMPLE"
+            break
+        }
+
+        # Amazon.Glue.DataQualityEvaluationRunMode
+        {
+            ($_ -eq "Get-GLUEDataQualityResultList/Filter_EvaluationRunMode") -Or
+            ($_ -eq "Get-GLUEDataQualityResultsV2List/Filter_EvaluationRunMode")
+        }
+        {
+            $v = "EVALUATION_CONFIG","ON_DEMAND"
+            break
+        }
+
         # Amazon.Glue.DQCompositeRuleEvaluationMethod
-        "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_CompositeRuleEvaluationMethod"
+        {
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_CompositeRuleEvaluationMethod") -Or
+            ($_ -eq "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_CompositeRuleEvaluationMethod") -Or
+            ($_ -eq "Update-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_CompositeRuleEvaluationMethod")
+        }
         {
             $v = "COLUMN","ROW"
             break
@@ -41775,7 +43287,9 @@ $GLUE_Completers = {
 
         # Amazon.Glue.ObservationConfiguration
         {
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_ObservationScope") -Or
             ($_ -eq "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_ObservationScope") -Or
+            ($_ -eq "Update-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_ObservationScope") -Or
             ($_ -eq "Publish-GLUEDataQualityResultV2/RunConfiguration_ObservationsEnabled")
         }
         {
@@ -41785,7 +43299,9 @@ $GLUE_Completers = {
 
         # Amazon.Glue.ObservationMode
         {
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_ObservationMode") -Or
             ($_ -eq "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_ObservationMode") -Or
+            ($_ -eq "Update-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_ObservationMode") -Or
             ($_ -eq "Publish-GLUEDataQualityResultV2/RunConfiguration_ObservationMode")
         }
         {
@@ -41889,7 +43405,11 @@ $GLUE_Completers = {
         }
 
         # Amazon.Glue.ResultTypeEnum
-        "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_RowLevelResults_ResultType"
+        {
+            ($_ -eq "New-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_RowLevelResults_ResultType") -Or
+            ($_ -eq "Start-GLUEDataQualityRulesetEvaluationRun/AdditionalRunOptions_RowLevelResults_ResultType") -Or
+            ($_ -eq "Update-GLUEDataQualityEvaluationConfig/AdditionalRunOptions_RowLevelResults_ResultType")
+        }
         {
             $v = "ALL","FAILED_ONLY","PASSED_ONLY"
             break
@@ -41902,10 +43422,10 @@ $GLUE_Completers = {
             break
         }
 
-        # Amazon.Glue.SearchFilterOperator
-        "Search-GLUEAsset/FilterClause_AttributeFilter_Operator"
+        # Amazon.Glue.SearchFilterComparator
+        "Search-GLUEAsset/FilterClause_AttributeFilter_Comparator"
         {
-            $v = "equals","greaterThan","greaterThanOrEquals","lessThan","lessThanOrEquals","notExists"
+            $v = "EQUALS","GREATER_THAN","GREATER_THAN_OR_EQUALS","LESS_THAN","LESS_THAN_OR_EQUALS","NOT_EXISTS"
             break
         }
 
@@ -42046,6 +43566,13 @@ $GLUE_Completers = {
             break
         }
 
+        # Amazon.Glue.UpgradeConsent
+        "Start-GLUEJobUpgradeAnalysis/UpgradeConsent"
+        {
+            $v = "APPROVE","DECLINE"
+            break
+        }
+
         # Amazon.Glue.ViewDialect
         "Get-GLUEUnfilteredTableMetadata/SupportedDialect_Dialect"
         {
@@ -42070,7 +43597,7 @@ $GLUE_Completers = {
             ($_ -eq "Update-GLUEMLTransform/WorkerType")
         }
         {
-            $v = "G.025X","G.1X","G.2X","G.4X","G.8X","Standard","Z.2X"
+            $v = "G.025X","G.12X","G.16X","G.1X","G.2X","G.4X","G.8X","R.1X","R.2X","R.4X","R.8X","Standard","Z.2X"
             break
         }
 
@@ -42083,10 +43610,10 @@ $GLUE_Completers = {
 }
 
 $GLUE_map = @{
-    "AdditionalRunOptions_CompositeRuleEvaluationMethod"=@("Start-GLUEDataQualityRulesetEvaluationRun")
-    "AdditionalRunOptions_ObservationMode"=@("Start-GLUEDataQualityRulesetEvaluationRun")
-    "AdditionalRunOptions_ObservationScope"=@("Start-GLUEDataQualityRulesetEvaluationRun")
-    "AdditionalRunOptions_RowLevelResults_ResultType"=@("Start-GLUEDataQualityRulesetEvaluationRun")
+    "AdditionalRunOptions_CompositeRuleEvaluationMethod"=@("New-GLUEDataQualityEvaluationConfig","Start-GLUEDataQualityRulesetEvaluationRun","Update-GLUEDataQualityEvaluationConfig")
+    "AdditionalRunOptions_ObservationMode"=@("New-GLUEDataQualityEvaluationConfig","Start-GLUEDataQualityRulesetEvaluationRun","Update-GLUEDataQualityEvaluationConfig")
+    "AdditionalRunOptions_ObservationScope"=@("New-GLUEDataQualityEvaluationConfig","Start-GLUEDataQualityRulesetEvaluationRun","Update-GLUEDataQualityEvaluationConfig")
+    "AdditionalRunOptions_RowLevelResults_ResultType"=@("New-GLUEDataQualityEvaluationConfig","Start-GLUEDataQualityRulesetEvaluationRun","Update-GLUEDataQualityEvaluationConfig")
     "ApplyOverrideForComputeEnvironment"=@("Get-GLUEConnection")
     "AuthenticationConfiguration_AuthenticationType"=@("Test-GLUEConnection")
     "AuthStrategy"=@("Update-GLUEJobFromSourceControl","Update-GLUESourceControlFromJob")
@@ -42143,10 +43670,11 @@ $GLUE_map = @{
     "EncryptionAtRest_CatalogEncryptionMode"=@("Set-GLUEDataCatalogEncryptionSetting")
     "ExecutionClass"=@("New-GLUEJob","Start-GLUEJobRun")
     "ExportSetting"=@("Write-GLUEDataCatalogExportConfiguration")
+    "Filter_EvaluationRunMode"=@("Get-GLUEDataQualityResultList","Get-GLUEDataQualityResultsV2List")
     "Filter_Status"=@("Get-GLUEMLTaskRunList","Get-GLUEMLTransformIdentifier","Get-GLUEMLTransformList")
     "Filter_TaskRunType"=@("Get-GLUEMLTaskRunList")
     "Filter_TransformType"=@("Get-GLUEMLTransformIdentifier","Get-GLUEMLTransformList")
-    "FilterClause_AttributeFilter_Operator"=@("Search-GLUEAsset")
+    "FilterClause_AttributeFilter_Comparator"=@("Search-GLUEAsset")
     "FunctionType"=@("Get-GLUEUserDefinedFunctionList")
     "IcebergConfiguration_Strategy"=@("New-GLUETableOptimizer","Update-GLUETableOptimizer")
     "IcebergInput_MetadataOperation"=@("New-GLUETable")
@@ -42155,7 +43683,9 @@ $GLUE_map = @{
     "JobBookmarksEncryption_JobBookmarksEncryptionMode"=@("New-GLUESecurityConfiguration")
     "JobMode"=@("New-GLUEJob")
     "Language"=@("Get-GLUEPlan","New-GLUEScript")
+    "Level"=@("Get-GLUEDataQualityEvaluationConfigList","New-GLUEDataQualityEvaluationConfig")
     "LineageConfiguration_CrawlerLineageSetting"=@("New-GLUECrawler","Update-GLUECrawler")
+    "ManagedRulesetName"=@("New-GLUEDataQualityEvaluationConfig","Update-GLUEDataQualityEvaluationConfig")
     "MlUserDataEncryption_MlUserDataEncryptionMode"=@("New-GLUEMLTransform")
     "OAuth2Properties_OAuth2GrantType"=@("Test-GLUEConnection")
     "Parameters_TransformType"=@("New-GLUEMLTransform","Update-GLUEMLTransform")
@@ -42192,6 +43722,7 @@ $GLUE_map = @{
     "Telemetry_Engine"=@("Publish-GLUEDataQualityResultV2")
     "TestConnectionInput_ConnectionType"=@("Test-GLUEConnection")
     "Type"=@("Get-GLUETableOptimizer","Get-GLUETableOptimizerRunList","New-GLUETableOptimizer","New-GLUETrigger","Remove-GLUETableOptimizer","Update-GLUETableOptimizer")
+    "UpgradeConsent"=@("Start-GLUEJobUpgradeAnalysis")
     "ViewUpdateAction"=@("Update-GLUETable")
     "WorkerType"=@("New-GLUEDevEndpoint","New-GLUEJob","New-GLUEMLTransform","New-GLUESession","Start-GLUEJobRun","Update-GLUEMLTransform")
 }
@@ -42281,6 +43812,7 @@ $GLUE_SelectMap = @{
                "New-GLUECrawler",
                "New-GLUECustomEntityType",
                "New-GLUEDatabase",
+               "New-GLUEDataQualityEvaluationConfig",
                "New-GLUEDataQualityRuleset",
                "New-GLUEDevEndpoint",
                "New-GLUEGlossary",
@@ -42305,7 +43837,6 @@ $GLUE_SelectMap = @{
                "New-GLUEUserDefinedFunction",
                "New-GLUEWorkflow",
                "Remove-GLUEAsset",
-               "Remove-GLUEAssetType",
                "Remove-GLUEAttachment",
                "Remove-GLUEBlueprint",
                "Remove-GLUECatalog",
@@ -42318,6 +43849,7 @@ $GLUE_SelectMap = @{
                "Remove-GLUECrawler",
                "Remove-GLUECustomEntityType",
                "Remove-GLUEDatabase",
+               "Remove-GLUEDataQualityEvaluationConfig",
                "Remove-GLUEDataQualityRuleset",
                "Remove-GLUEDevEndpoint",
                "Remove-GLUEFormType",
@@ -42376,6 +43908,7 @@ $GLUE_SelectMap = @{
                "Get-GLUEDataCatalogEncryptionSetting",
                "Get-GLUEDataCatalogExportConfiguration",
                "Get-GLUEDataflowGraph",
+               "Get-GLUEDataQualityEvaluationConfig",
                "Get-GLUEDataQualityModel",
                "Get-GLUEDataQualityModelResult",
                "Get-GLUEDataQualityResult",
@@ -42397,6 +43930,7 @@ $GLUE_SelectMap = @{
                "Get-GLUEJobRun",
                "Get-GLUEJobRunList",
                "Get-GLUEJobList",
+               "Get-GLUEJobUpgradeAnalysis",
                "Get-GLUEMapping",
                "Get-GLUEMaterializedViewRefreshTaskRun",
                "Get-GLUEMLTaskRun",
@@ -42447,6 +43981,7 @@ $GLUE_SelectMap = @{
                "Get-GLUECrawlerNameList",
                "Get-GLUECrawlList",
                "Get-GLUECustomEntityTypeList",
+               "Get-GLUEDataQualityEvaluationConfigList",
                "Get-GLUEDataQualityResultList",
                "Get-GLUEDataQualityResultsV2List",
                "Get-GLUEDataQualityRuleRecommendationRunList",
@@ -42477,7 +44012,6 @@ $GLUE_SelectMap = @{
                "Edit-GLUEIntegration",
                "Publish-GLUEDataQualityResultV2",
                "Write-GLUEAsset",
-               "Write-GLUEAssetType",
                "Write-GLUEAttachment",
                "Set-GLUEDataCatalogEncryptionSetting",
                "Write-GLUEDataCatalogExportConfiguration",
@@ -42505,6 +44039,7 @@ $GLUE_SelectMap = @{
                "Start-GLUEExportLabelsTaskRun",
                "Start-GLUEImportLabelsTaskRun",
                "Start-GLUEJobRun",
+               "Start-GLUEJobUpgradeAnalysis",
                "Start-GLUEMaterializedViewRefreshTaskRun",
                "Start-GLUEMLEvaluationTaskRun",
                "Start-GLUEMLLabelingSetGenerationTaskRun",
@@ -42514,6 +44049,7 @@ $GLUE_SelectMap = @{
                "Stop-GLUEColumnStatisticsTaskRunSchedule",
                "Stop-GLUECrawler",
                "Stop-GLUECrawlerSchedule",
+               "Stop-GLUEJobUpgradeAnalysis",
                "Stop-GLUEMaterializedViewRefreshTaskRun",
                "Stop-GLUESession",
                "Stop-GLUETrigger",
@@ -42532,6 +44068,7 @@ $GLUE_SelectMap = @{
                "Update-GLUECrawler",
                "Update-GLUECrawlerSchedule",
                "Update-GLUEDatabase",
+               "Update-GLUEDataQualityEvaluationConfig",
                "Update-GLUEDataQualityRuleset",
                "Update-GLUEDevEndpoint",
                "Update-GLUEGlossary",
@@ -43410,6 +44947,13 @@ $GD_Completers = {
             break
         }
 
+        # Amazon.GuardDuty.SummaryFormat
+        "Get-GDInvestigation/SummaryFormat"
+        {
+            $v = "STRING","STRUCTURED"
+            break
+        }
+
         # Amazon.GuardDuty.ThreatEntitySetFormat
         "New-GDThreatEntitySet/Format"
         {
@@ -43460,6 +45004,7 @@ $GD_map = @{
     "SortCriteria_AttributeName"=@("Get-GDCoverageList","Get-GDInvestigationList")
     "SortCriteria_OrderBy"=@("Get-GDCoverageList","Get-GDInvestigationList")
     "Status"=@("Get-GDCustomDetectionRuleOrgConfigurationList")
+    "SummaryFormat"=@("Get-GDInvestigation")
     "Tagging_Status"=@("New-GDMalwareProtectionPlan","Update-GDMalwareProtectionPlan")
     "UsageStatisticType"=@("Get-GDUsageStatistic")
 }
@@ -43583,6 +45128,7 @@ $GD_SelectMap = @{
                "Get-GDDetectorList",
                "Get-GDFilterList",
                "Get-GDFindingList",
+               "Get-GDInvestigationRecordList",
                "Get-GDInvestigationList",
                "Get-GDInvitationList",
                "Get-GDIPSetList",
@@ -43619,7 +45165,7 @@ $GD_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $GD_SelectCompleters $GD_SelectMap
-# Argument completions for service AWS Health
+# Argument completions for service AWS Health APIs and Notifications
 
 
 $HLTH_Completers = {
@@ -43696,7 +45242,9 @@ $HLTH_SelectCompleters = {
 }
 
 $HLTH_SelectMap = @{
-    "Select"=@("Get-HLTHAffectedAccountsForOrganization",
+    "Select"=@("Update-HLTHTag",
+               "Update-HLTHTagsForOrganization",
+               "Get-HLTHAffectedAccountsForOrganization",
                "Get-HLTHAffectedEntity",
                "Get-HLTHAffectedEntitiesForOrganization",
                "Get-HLTHEntityAggregate",
@@ -43709,8 +45257,18 @@ $HLTH_SelectMap = @{
                "Get-HLTHEventType",
                "Get-HLTHHealthServiceStatusForOrganization",
                "Get-HLTHServiceLifecycleDetail",
+               "Get-HLTHTagKeyDetail",
+               "Get-HLTHTagKeysForOrganizationDetail",
+               "Get-HLTHTagDetail",
+               "Get-HLTHTagsForOrganizationDetail",
+               "Get-HLTHTagsOnboardingStatusDetail",
+               "Get-HLTHTagsOnboardingStatusForOrganizationDetail",
                "Disable-HLTHHealthServiceAccessForOrganization",
-               "Enable-HLTHHealthServiceAccessForOrganization")
+               "Disable-HLTHTag",
+               "Disable-HLTHTagsForOrganization",
+               "Enable-HLTHHealthServiceAccessForOrganization",
+               "Enable-HLTHTag",
+               "Enable-HLTHTagsForOrganization")
 }
 
 _awsArgumentCompleterRegistration $HLTH_SelectCompleters $HLTH_SelectMap
@@ -43722,13 +45280,6 @@ $AHL_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
-        # Amazon.HealthLake.AgentInputMessageType
-        "Update-AHLProfileWithAgent/InputMessage_Type"
-        {
-            $v = "confirmation_response","normal"
-            break
-        }
-
         # Amazon.HealthLake.AnalyticsStatus
         {
             ($_ -eq "New-AHLFHIRDatastore/AnalyticsConfiguration_Status") -Or
@@ -43828,8 +45379,7 @@ $AHL_Completers = {
             ($_ -eq "Start-AHLDataTransformationJob/InputDataConfig_SourceFormat") -Or
             ($_ -eq "Get-AHLDataTransformationProfileList/SourceFormat") -Or
             ($_ -eq "New-AHLDataTransformationProfile/SourceFormat") -Or
-            ($_ -eq "Publish-AHLDataTransformationProfile/SourceFormat") -Or
-            ($_ -eq "Update-AHLProfileWithAgent/SourceFormat")
+            ($_ -eq "Publish-AHLDataTransformationProfile/SourceFormat")
         }
         {
             $v = "CCDA","CSV"
@@ -43866,12 +45416,11 @@ $AHL_map = @{
     "Filter_DatastoreStatus"=@("Get-AHLFHIRDatastoreList")
     "IdentityProviderConfiguration_AuthorizationStrategy"=@("New-AHLFHIRDatastore","Restore-AHLFHIRDatastore","Update-AHLFHIRDatastore")
     "InputDataConfig_SourceFormat"=@("Start-AHLDataTransformationJob")
-    "InputMessage_Type"=@("Update-AHLProfileWithAgent")
     "JobStatus"=@("Get-AHLDataTransformationJobList","Get-AHLFHIRExportJobList","Get-AHLFHIRImportJobList")
     "KmsEncryptionConfig_CmkType"=@("New-AHLFHIRDatastore")
     "NlpConfiguration_Status"=@("New-AHLFHIRDatastore","Restore-AHLFHIRDatastore","Update-AHLFHIRDatastore")
     "PreloadDataConfig_PreloadDataType"=@("New-AHLFHIRDatastore")
-    "SourceFormat"=@("Get-AHLDataTransformationProfileList","New-AHLDataTransformationProfile","Publish-AHLDataTransformationProfile","Update-AHLProfileWithAgent")
+    "SourceFormat"=@("Get-AHLDataTransformationProfileList","New-AHLDataTransformationProfile","Publish-AHLDataTransformationProfile")
     "SseConfiguration_KmsEncryptionConfig_CmkType"=@("Restore-AHLFHIRDatastore")
     "ValidationLevel"=@("Start-AHLFHIRImportJob")
 }
@@ -43950,8 +45499,7 @@ $AHL_SelectMap = @{
                "Add-AHLResourceTag",
                "Remove-AHLResourceTag",
                "Update-AHLDataTransformationProfile",
-               "Update-AHLFHIRDatastore",
-               "Update-AHLProfileWithAgent")
+               "Update-AHLFHIRDatastore")
 }
 
 _awsArgumentCompleterRegistration $AHL_SelectCompleters $AHL_SelectMap
@@ -44006,7 +45554,8 @@ $IAMTB_SelectCompleters = {
 }
 
 $IAMTB_SelectMap = @{
-    "Select"=@("Get-IAMTBRequestAuthorizationDetail")
+    "Select"=@("Get-IAMTBRequestAuthorizationDetail",
+               "Get-IAMTBRequestAuthorizationPolicy")
 }
 
 _awsArgumentCompleterRegistration $IAMTB_SelectCompleters $IAMTB_SelectMap
@@ -44338,6 +45887,7 @@ $IAM_SelectMap = @{
                "Update-IAMDelegationRequest",
                "Update-IAMGroup",
                "Update-IAMLoginProfile",
+               "Update-IAMOpenIDConnectProvider",
                "Update-IAMOpenIDConnectProviderThumbprint",
                "Update-IAMRole",
                "Update-IAMRoleDescription",
@@ -44499,6 +46049,17 @@ $EC2IB_Completers = {
             break
         }
 
+        # Amazon.Imagebuilder.MaximumSeverityLabel
+        {
+            ($_ -eq "New-EC2IBImage/ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel") -Or
+            ($_ -eq "New-EC2IBImagePipeline/ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel") -Or
+            ($_ -eq "Update-EC2IBImagePipeline/ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel")
+        }
+        {
+            $v = "HIGH","INFORMATIONAL","LOW","MEDIUM"
+            break
+        }
+
         # Amazon.Imagebuilder.Ownership
         {
             ($_ -eq "Get-EC2IBComponentList/Owner") -Or
@@ -44587,6 +46148,7 @@ $EC2IB_map = @{
     "Action"=@("Send-EC2IBWorkflowStepAction")
     "ContainerType"=@("New-EC2IBContainerRecipe")
     "Format"=@("Import-EC2IBComponent")
+    "ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel"=@("New-EC2IBImage","New-EC2IBImagePipeline","Update-EC2IBImagePipeline")
     "LastLaunched_Unit"=@("Start-EC2IBResourceStateUpdate")
     "Owner"=@("Get-EC2IBComponentList","Get-EC2IBContainerRecipeList","Get-EC2IBImageList","Get-EC2IBImageRecipeList","Get-EC2IBWorkflowList")
     "Placement_Tenancy"=@("New-EC2IBInfrastructureConfiguration","Update-EC2IBInfrastructureConfiguration")
@@ -44730,95 +46292,6 @@ $EC2IB_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EC2IB_SelectCompleters $EC2IB_SelectMap
-# Argument completions for service AWS Import/Export
-
-
-$IE_Completers = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Amazon.ImportExport.JobType
-        {
-            ($_ -eq "New-IEJob/JobType") -Or
-            ($_ -eq "Update-IEJob/JobType")
-        }
-        {
-            $v = "Export","Import"
-            break
-        }
-
-
-    }
-
-    $v |
-        Where-Object { $_ -like "$wordToComplete*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$IE_map = @{
-    "JobType"=@("New-IEJob","Update-IEJob")
-}
-
-_awsArgumentCompleterRegistration $IE_Completers $IE_map
-
-$IE_SelectCompleters = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.IE.$($commandName.Replace('-', ''))Cmdlet]"
-    if (-not $cmdletType) {
-        return
-    }
-    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
-    if (-not $awsCmdletAttribute) {
-        return
-    }
-    $type = $awsCmdletAttribute.SelectReturnType
-    if (-not $type) {
-        return
-    }
-
-    $splitSelect = $wordToComplete -Split '\.'
-    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
-        $propertyName = $_
-        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
-        if ($properties.Length -ne 1) {
-            break
-        }
-        $type = $properties.PropertyType
-        $prefix += "$($properties.Name)."
-
-        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
-        if ($asEnumerableType -and $type -ne [System.String]) {
-            $type =  $asEnumerableType.GetGenericArguments()[0]
-        }
-    }
-
-    $v = @( '*' )
-    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
-    if ($properties) {
-        $v += ($properties | ForEach-Object { $prefix + $_ })
-    }
-    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
-    if ($parameters) {
-        $v += ($parameters | ForEach-Object { "^$_" })
-    }
-
-    $v |
-        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$IE_SelectMap = @{
-    "Select"=@("Stop-IEJob",
-               "New-IEJob",
-               "Get-IEShippingLabel",
-               "Get-IEStatus",
-               "Get-IEJob",
-               "Update-IEJob")
-}
-
-_awsArgumentCompleterRegistration $IE_SelectCompleters $IE_SelectMap
 # Argument completions for service Inspector Scan
 
 
@@ -45090,7 +46563,7 @@ $INS2_Completers = {
             ($_ -eq "Get-INS2FindingAggregationList/TitleAggregation_ResourceType")
         }
         {
-            $v = "AWS_EC2_INSTANCE","AWS_ECR_CONTAINER_IMAGE","AWS_LAMBDA_FUNCTION","CODE_REPOSITORY","Microsoft.Compute/virtualMachines","Microsoft.ContainerRegistry/registry/containerImage","Microsoft.Web/sites"
+            $v = "artifactregistry.googleapis.com/DockerImage","AWS_EC2_INSTANCE","AWS_ECR_CONTAINER_IMAGE","AWS_LAMBDA_FUNCTION","cloudfunctions.googleapis.com/Function","CODE_REPOSITORY","compute.googleapis.com/Instance","Microsoft.Compute/virtualMachines","Microsoft.ContainerRegistry/registry/containerImage","Microsoft.Web/sites"
             break
         }
 
@@ -45098,6 +46571,23 @@ $INS2_Completers = {
         "Get-INS2FindingAggregationList/AggregationType"
         {
             $v = "ACCOUNT","AMI","AWS_EC2_INSTANCE","AWS_ECR_CONTAINER","AWS_LAMBDA_FUNCTION","CODE_REPOSITORY","CONTAINER_IMAGE","FINDING_TYPE","IMAGE_LAYER","LAMBDA_LAYER","PACKAGE","REPOSITORY","SERVERLESS_FUNCTION","TITLE","VM_INSTANCE"
+            break
+        }
+
+        # Amazon.Inspector2.AmiScanDuration
+        {
+            ($_ -eq "Update-INS2Configuration/AmiConfiguration_CreatedWithin") -Or
+            ($_ -eq "Update-INS2Configuration/AmiConfiguration_LastLaunchedWithin")
+        }
+        {
+            $v = "DAYS_14","DAYS_180","DAYS_30","DAYS_60","DAYS_7","DAYS_90"
+            break
+        }
+
+        # Amazon.Inspector2.AmiScanMode
+        "Update-INS2Configuration/AmiConfiguration_ScanModeConfiguration_ScanMode"
+        {
+            $v = "SCAN_ALL","TARGET_SCANNING"
             break
         }
 
@@ -45190,7 +46680,7 @@ $INS2_Completers = {
         # Amazon.Inspector2.ConnectorCloudProvider
         "New-INS2Connector/Provider"
         {
-            $v = "AZURE"
+            $v = "AZURE","GCP"
             break
         }
 
@@ -45294,6 +46784,7 @@ $INS2_Completers = {
 
         # Amazon.Inspector2.InheritanceMode
         {
+            ($_ -eq "Update-INS2Configuration/UpdateConfigurationInheritance_AmiConfiguration") -Or
             ($_ -eq "Update-INS2Configuration/UpdateConfigurationInheritance_Ec2Configuration") -Or
             ($_ -eq "Update-INS2Configuration/UpdateConfigurationInheritance_EcrConfiguration")
         }
@@ -45305,7 +46796,7 @@ $INS2_Completers = {
         # Amazon.Inspector2.IntegrationType
         "New-INS2CodeSecurityIntegration/Type"
         {
-            $v = "GITHUB","GITLAB_SELF_MANAGED"
+            $v = "GITHUB","GITHUB_ENTERPRISE_SERVER","GITLAB_SELF_MANAGED"
             break
         }
 
@@ -45334,6 +46825,17 @@ $INS2_Completers = {
         "Get-INS2CisScanList/SortBy"
         {
             $v = "FAILED_CHECKS","SCAN_START_DATE","SCHEDULED_BY","STATUS"
+            break
+        }
+
+        # Amazon.Inspector2.OnDemandResourceType
+        {
+            ($_ -eq "Get-INS2OnDemandScanList/ResourceType") -Or
+            ($_ -eq "Get-INS2OnDemandScanStatus/ResourceType") -Or
+            ($_ -eq "Start-INS2OnDemandScan/ResourceType")
+        }
+        {
+            $v = "AMI"
             break
         }
 
@@ -45382,7 +46884,7 @@ $INS2_Completers = {
             ($_ -eq "Update-INS2EncryptionKey/ResourceType")
         }
         {
-            $v = "AWS_EC2_INSTANCE","AWS_ECR_CONTAINER_IMAGE","AWS_ECR_REPOSITORY","AWS_LAMBDA_FUNCTION","CODE_REPOSITORY","Microsoft.Compute/virtualMachines","Microsoft.ContainerRegistry/registry/containerImage","Microsoft.Web/sites"
+            $v = "artifactregistry.googleapis.com/DockerImage","AWS_EC2_INSTANCE","AWS_ECR_CONTAINER_IMAGE","AWS_ECR_REPOSITORY","AWS_LAMBDA_FUNCTION","cloudfunctions.googleapis.com/Function","CODE_REPOSITORY","compute.googleapis.com/Instance","MACHINE_IMAGE","Microsoft.Compute/virtualMachines","Microsoft.ContainerRegistry/registry/containerImage","Microsoft.Web/sites"
             break
         }
 
@@ -45411,10 +46913,16 @@ $INS2_Completers = {
             ($_ -eq "New-INS2Connector/ProviderDetail_Azure_ScopeConfiguration_ServerlessScanning_ScopeType") -Or
             ($_ -eq "Update-INS2Connector/ProviderDetail_Azure_ScopeConfiguration_ServerlessScanning_ScopeType") -Or
             ($_ -eq "New-INS2Connector/ProviderDetail_Azure_ScopeConfiguration_VmScanning_ScopeType") -Or
-            ($_ -eq "Update-INS2Connector/ProviderDetail_Azure_ScopeConfiguration_VmScanning_ScopeType")
+            ($_ -eq "Update-INS2Connector/ProviderDetail_Azure_ScopeConfiguration_VmScanning_ScopeType") -Or
+            ($_ -eq "New-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeType") -Or
+            ($_ -eq "Update-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeType") -Or
+            ($_ -eq "New-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeType") -Or
+            ($_ -eq "Update-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeType") -Or
+            ($_ -eq "New-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeType") -Or
+            ($_ -eq "Update-INS2Connector/ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeType")
         }
         {
-            $v = "SUBSCRIPTION","TENANT"
+            $v = "ORGANIZATION","PROJECT","SUBSCRIPTION","TENANT"
             break
         }
 
@@ -45507,6 +47015,9 @@ $INS2_map = @{
     "AggregationType"=@("Get-INS2FindingAggregationList")
     "AmiAggregation_SortBy"=@("Get-INS2FindingAggregationList")
     "AmiAggregation_SortOrder"=@("Get-INS2FindingAggregationList")
+    "AmiConfiguration_CreatedWithin"=@("Update-INS2Configuration")
+    "AmiConfiguration_LastLaunchedWithin"=@("Update-INS2Configuration")
+    "AmiConfiguration_ScanModeConfiguration_ScanMode"=@("Update-INS2Configuration")
     "AwsEcrContainerAggregation_SortBy"=@("Get-INS2FindingAggregationList")
     "AwsEcrContainerAggregation_SortOrder"=@("Get-INS2FindingAggregationList")
     "CodeRepositoryAggregation_SortBy"=@("Get-INS2FindingAggregationList")
@@ -45539,10 +47050,13 @@ $INS2_map = @{
     "ProviderDetail_Azure_ScopeConfiguration_ContainerImageScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
     "ProviderDetail_Azure_ScopeConfiguration_ServerlessScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
     "ProviderDetail_Azure_ScopeConfiguration_VmScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
+    "ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
+    "ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
+    "ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeType"=@("New-INS2Connector","Update-INS2Connector")
     "ReportFormat"=@("Get-INS2CisScanReport","New-INS2FindingsReport","New-INS2SbomExport")
     "RepositoryAggregation_SortBy"=@("Get-INS2FindingAggregationList")
     "RepositoryAggregation_SortOrder"=@("Get-INS2FindingAggregationList")
-    "ResourceType"=@("Get-INS2EncryptionKey","Reset-INS2EncryptionKey","Update-INS2EncryptionKey")
+    "ResourceType"=@("Get-INS2EncryptionKey","Get-INS2OnDemandScanList","Get-INS2OnDemandScanStatus","Reset-INS2EncryptionKey","Start-INS2OnDemandScan","Update-INS2EncryptionKey")
     "ScanConfiguration_ContainerImageScanning_PullDuration"=@("Update-INS2ConnectorScanConfiguration")
     "ScanConfiguration_ContainerImageScanning_PushDuration"=@("Update-INS2ConnectorScanConfiguration")
     "ScanType"=@("Get-INS2EncryptionKey","Reset-INS2EncryptionKey","Update-INS2EncryptionKey")
@@ -45558,6 +47072,7 @@ $INS2_map = @{
     "TitleAggregation_SortBy"=@("Get-INS2FindingAggregationList")
     "TitleAggregation_SortOrder"=@("Get-INS2FindingAggregationList")
     "Type"=@("New-INS2CodeSecurityIntegration")
+    "UpdateConfigurationInheritance_AmiConfiguration"=@("Update-INS2Configuration")
     "UpdateConfigurationInheritance_Ec2Configuration"=@("Update-INS2Configuration")
     "UpdateConfigurationInheritance_EcrConfiguration"=@("Update-INS2Configuration")
 }
@@ -45653,6 +47168,7 @@ $INS2_SelectMap = @{
                "Get-INS2EncryptionKey",
                "Get-INS2FindingsReportStatus",
                "Get-INS2Member",
+               "Get-INS2OnDemandScanStatus",
                "Get-INS2SbomExport",
                "Get-INS2AccountPermissionList",
                "Get-INS2CisScanConfigurationList",
@@ -45671,6 +47187,7 @@ $INS2_SelectMap = @{
                "Get-INS2FindingAggregationList",
                "Get-INS2FindingList",
                "Get-INS2MemberList",
+               "Get-INS2OnDemandScanList",
                "Get-INS2ResourceTag",
                "Get-INS2UsageTotalList",
                "Reset-INS2EncryptionKey",
@@ -45679,6 +47196,7 @@ $INS2_SelectMap = @{
                "Send-INS2CisSessionTelemetry",
                "Start-INS2CisSession",
                "Start-INS2CodeSecurityScan",
+               "Start-INS2OnDemandScan",
                "Stop-INS2CisSession",
                "Add-INS2ResourceTag",
                "Remove-INS2ResourceTag",
@@ -49408,6 +50926,7 @@ $IVSRT_SelectMap = @{
                "Get-IVSRTStageSessionList",
                "Get-IVSRTStorageConfigurationList",
                "Get-IVSRTResourceTag",
+               "Revoke-IVSRTConnectionToken",
                "Start-IVSRTComposition",
                "Start-IVSRTParticipantReplication",
                "Stop-IVSRTComposition",
@@ -49591,17 +51110,20 @@ $IVS_SelectMap = @{
                "Start-IVSStartViewerSessionRevocation",
                "New-IVSAdConfiguration",
                "New-IVSChannel",
+               "New-IVSFailoverSlateConfiguration",
                "New-IVSPlaybackRestrictionPolicy",
                "New-IVSRecordingConfiguration",
                "New-IVSStreamKey",
                "Remove-IVSAdConfiguration",
                "Remove-IVSChannel",
+               "Remove-IVSFailoverSlateConfiguration",
                "Remove-IVSPlaybackKeyPair",
                "Remove-IVSPlaybackRestrictionPolicy",
                "Remove-IVSRecordingConfiguration",
                "Remove-IVSStreamKey",
                "Get-IVSAdConfiguration",
                "Get-IVSChannel",
+               "Get-IVSFailoverSlateConfiguration",
                "Get-IVSPlaybackKeyPair",
                "Get-IVSPlaybackRestrictionPolicy",
                "Get-IVSRecordingConfiguration",
@@ -49612,6 +51134,7 @@ $IVS_SelectMap = @{
                "Add-IVSAdBreak",
                "Get-IVSAdConfigurationList",
                "Get-IVSChannelList",
+               "Get-IVSFailoverSlateConfigurationList",
                "Get-IVSPlaybackKeyPairList",
                "Get-IVSPlaybackRestrictionPolicyList",
                "Get-IVSRecordingConfigurationList",
@@ -49626,6 +51149,7 @@ $IVS_SelectMap = @{
                "Remove-IVSResourceTag",
                "Update-IVSAdConfiguration",
                "Update-IVSChannel",
+               "Update-IVSFailoverSlateConfiguration",
                "Update-IVSPlaybackRestrictionPolicy")
 }
 
@@ -49730,7 +51254,7 @@ $IVSC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $IVSC_SelectCompleters $IVSC_SelectMap
-# Argument completions for service Amazon Managed Streaming for Apache Kafka (MSK)
+# Argument completions for service Managed Streaming for Kafka
 
 
 $MSK_Completers = {
@@ -49738,6 +51262,13 @@ $MSK_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.Kafka.AssessmentType
+        "New-MSKAssessment/AssessmentType"
+        {
+            $v = "UPDATE_BROKER_TYPE"
+            break
+        }
+
         # Amazon.Kafka.ClientBroker
         {
             ($_ -eq "New-MSKCluster/EncryptionInTransit_ClientBroker") -Or
@@ -49810,6 +51341,13 @@ $MSK_Completers = {
             break
         }
 
+        # Amazon.Kafka.TopicReassignment
+        "Update-MSKBrokerType/TopicReassignment"
+        {
+            $v = "AUTO","MANUAL"
+            break
+        }
+
 
     }
 
@@ -49819,6 +51357,7 @@ $MSK_Completers = {
 }
 
 $MSK_map = @{
+    "AssessmentType"=@("New-MSKAssessment")
     "ConnectivityInfo_NetworkType"=@("Update-MSKConnectivity")
     "EncryptionInTransit_ClientBroker"=@("New-MSKCluster","New-MSKClusterV2","Update-MSKSecurity")
     "EnhancedMonitoring"=@("New-MSKCluster","Update-MSKMonitoring")
@@ -49829,6 +51368,7 @@ $MSK_map = @{
     "S3DestinationConfiguration_Storage_CompressionType"=@("New-MSKChannel")
     "S3DestinationConfiguration_Storage_StorageClass"=@("New-MSKChannel")
     "StorageMode"=@("New-MSKCluster","Update-MSKStorage")
+    "TopicReassignment"=@("Update-MSKBrokerType")
 }
 
 _awsArgumentCompleterRegistration $MSK_Completers $MSK_map
@@ -49883,6 +51423,7 @@ $MSK_SelectCompleters = {
 $MSK_SelectMap = @{
     "Select"=@("Register-MSKAssociateScramSecret",
                "Unregister-MSKDisassociateScramSecret",
+               "New-MSKAssessment",
                "New-MSKChannel",
                "New-MSKCluster",
                "New-MSKClusterV2",
@@ -49890,6 +51431,7 @@ $MSK_SelectMap = @{
                "New-MSKReplicator",
                "New-MSKTopic",
                "New-MSKVpcConnection",
+               "Remove-MSKAssessment",
                "Remove-MSKChannel",
                "Remove-MSKCluster",
                "Remove-MSKClusterPolicy",
@@ -49897,6 +51439,7 @@ $MSK_SelectMap = @{
                "Remove-MSKReplicator",
                "Remove-MSKTopic",
                "Remove-MSKVpcConnection",
+               "Get-MSKAssessmentDetail",
                "Get-MSKChannelDetail",
                "Get-MSKCluster",
                "Get-MSKClusterOperation",
@@ -49907,10 +51450,13 @@ $MSK_SelectMap = @{
                "Get-MSKReplicator",
                "Get-MSKTopic",
                "Get-MSKTopicPartition",
+               "Get-MSKTopicReassignmentDetail",
                "Get-MSKVpcConnection",
                "Get-MSKBootstrapBroker",
                "Get-MSKClusterPolicy",
                "Get-MSKCompatibleKafkaVersion",
+               "Get-MSKAssessmentFindingList",
+               "Get-MSKAssessmentList",
                "Get-MSKChannelList",
                "Get-MSKClientVpcConnectionList",
                "Get-MSKClusterOperationList",
@@ -49924,11 +51470,14 @@ $MSK_SelectMap = @{
                "Get-MSKReplicatorList",
                "Get-MSKScramSecretList",
                "Get-MSKResourceTag",
+               "Get-MSKTopicReassignmentList",
                "Get-MSKTopicList",
                "Get-MSKVpcConnectionList",
                "Write-MSKClusterPolicy",
                "Restart-MSKBroker",
                "Deny-MSKClientVpcConnection",
+               "Start-MSKTopicReassignment",
+               "Stop-MSKTopicReassignment",
                "Add-MSKResourceTag",
                "Remove-MSKResourceTag",
                "Update-MSKBrokerCount",
@@ -50064,7 +51613,9 @@ $MSKC_SelectMap = @{
                "Get-MSKCCustomPluginList",
                "Get-MSKCResourceTag",
                "Get-MSKCWorkerConfigurationList",
+               "Suspend-MSKCConnector",
                "Restart-MSKCConnector",
+               "Resume-MSKCConnector",
                "Add-MSKCResourceTag",
                "Remove-MSKCResourceTag",
                "Update-MSKCConnector")
@@ -50978,6 +52529,16 @@ $KIN_Completers = {
             break
         }
 
+        # Amazon.Kinesis.TargetType
+        {
+            ($_ -eq "New-KINQueue/QueueAttributes_DeadLetterConfiguration_TargetType") -Or
+            ($_ -eq "Update-KINQueue/QueueAttributes_DeadLetterConfiguration_TargetType")
+        }
+        {
+            $v = "BUILT_IN","NONE"
+            break
+        }
+
 
     }
 
@@ -50990,6 +52551,7 @@ $KIN_map = @{
     "EncryptionConfiguration_EncryptionType"=@("New-KINChannel")
     "EncryptionType"=@("Start-KINStreamEncryption","Stop-KINStreamEncryption")
     "MinimumThroughputBillingCommitment_Status"=@("Update-KINAccountSetting")
+    "QueueAttributes_DeadLetterConfiguration_TargetType"=@("New-KINQueue","Update-KINQueue")
     "RecordDistributionStrategy"=@("New-KINStream","Update-KINStreamRecordDistributionStrategy")
     "S3DestinationConfiguration_StorageConfiguration_CompressionType"=@("New-KINChannel")
     "S3DestinationConfiguration_StorageConfiguration_StorageClass"=@("New-KINChannel")
@@ -51049,17 +52611,22 @@ $KIN_SelectCompleters = {
 }
 
 $KIN_SelectMap = @{
-    "Select"=@("Add-KINTagsToStream",
+    "Select"=@("Confirm-KINDeadLetterQueueRecord",
+               "Confirm-KINQueueRecord",
+               "Add-KINTagsToStream",
                "New-KINChannel",
+               "New-KINQueue",
                "New-KINStream",
                "Request-KINStreamRetentionPeriodDecrease",
                "Remove-KINChannel",
+               "Remove-KINQueue",
                "Remove-KINResourcePolicy",
                "Remove-KINStream",
                "Unregister-KINStreamConsumer",
                "Get-KINAccountSetting",
                "Get-KINChannelDetail",
                "Get-KINLimit",
+               "Get-KINQueueDetail",
                "Get-KINStream",
                "Get-KINStreamConsumer",
                "Get-KINStreamSummary",
@@ -51070,6 +52637,7 @@ $KIN_SelectMap = @{
                "Get-KINShardIterator",
                "Request-KINStreamRetentionPeriodIncrease",
                "Get-KINChannelList",
+               "Get-KINQueueList",
                "Get-KINShardList",
                "Get-KINStreamConsumerList",
                "Get-KINStreamList",
@@ -51079,8 +52647,11 @@ $KIN_SelectMap = @{
                "Write-KINRecord",
                "Write-KINMultipleRecord",
                "Write-KINResourcePolicy",
+               "Receive-KINDeadLetterQueueRecord",
+               "Receive-KINQueueRecord",
                "Register-KINStreamConsumer",
                "Remove-KINTagsFromStream",
+               "Restore-KINDeadLetterQueueRecord",
                "Split-KINShard",
                "Start-KINStreamEncryption",
                "Stop-KINStreamEncryption",
@@ -51088,7 +52659,10 @@ $KIN_SelectMap = @{
                "Remove-KINResourceTag",
                "Update-KINAccountSetting",
                "Update-KINChannel",
+               "Update-KINDeadLetterQueueRecordsVisibility",
                "Update-KINMaxRecordSize",
+               "Update-KINQueue",
+               "Update-KINQueueRecordsVisibility",
                "Update-KINShardCount",
                "Update-KINStreamMode",
                "Update-KINStreamRecordDistributionStrategy",
@@ -51224,6 +52798,17 @@ $KINA2_Completers = {
             break
         }
 
+        # Amazon.KinesisAnalyticsV2.KeyType
+        {
+            ($_ -eq "Import-KINA2Snapshot/DestinationEncryptionConfiguration_KeyType") -Or
+            ($_ -eq "Export-KINA2Snapshot/ExportDestinationConfiguration_DestinationEncryptionConfiguration_KeyType") -Or
+            ($_ -eq "Import-KINA2Snapshot/ImportSourceConfiguration_SourceEncryptionConfiguration_KeyType")
+        }
+        {
+            $v = "AWS_OWNED_KEY","CUSTOMER_MANAGED_KEY"
+            break
+        }
+
         # Amazon.KinesisAnalyticsV2.OperationStatus
         "Get-KINA2ApplicationOperationList/OperationStatus"
         {
@@ -51238,6 +52823,58 @@ $KINA2_Completers = {
         }
         {
             $v = "FLINK-1_11","FLINK-1_13","FLINK-1_15","FLINK-1_18","FLINK-1_19","FLINK-1_20","FLINK-1_6","FLINK-1_8","FLINK-2_2","FLINK-2_3","SQL-1_0","ZEPPELIN-FLINK-1_0","ZEPPELIN-FLINK-2_0","ZEPPELIN-FLINK-3_0"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotFormat
+        "Import-KINA2Snapshot/SnapshotFormat"
+        {
+            $v = "CANONICAL"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotInitiator
+        "Get-KINA2SnapshotList/SnapshotInitiator"
+        {
+            $v = "SYSTEM","USER"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotInitiatorOperation
+        "Get-KINA2SnapshotList/SnapshotInitiatorOperation"
+        {
+            $v = "CreateSnapshot","ImportSnapshot","SystemCreateSnapshot"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotOperation
+        "Get-KINA2SnapshotOperationList/SnapshotOperation"
+        {
+            $v = "CreateSnapshot","DeleteSnapshot","ExportSnapshot","ImportSnapshot","SystemCreateSnapshot"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotOperationStatus
+        "Get-KINA2SnapshotOperationList/SnapshotOperationStatus"
+        {
+            $v = "CANCELLED","FAILED","IN_PROGRESS","SUCCESSFUL"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.SnapshotStatus
+        "Get-KINA2SnapshotList/SnapshotStatus"
+        {
+            $v = "CREATING","DELETING","FAILED","READY"
+            break
+        }
+
+        # Amazon.KinesisAnalyticsV2.StorageLocationType
+        {
+            ($_ -eq "Export-KINA2Snapshot/ExportDestinationConfiguration_DestinationType") -Or
+            ($_ -eq "Import-KINA2Snapshot/ImportSourceConfiguration_SourceType")
+        }
+        {
+            $v = "S3"
             break
         }
 
@@ -51258,9 +52895,20 @@ $KINA2_Completers = {
 
 $KINA2_map = @{
     "ApplicationMode"=@("New-KINA2Application")
+    "DestinationEncryptionConfiguration_KeyType"=@("Import-KINA2Snapshot")
+    "ExportDestinationConfiguration_DestinationEncryptionConfiguration_KeyType"=@("Export-KINA2Snapshot")
+    "ExportDestinationConfiguration_DestinationType"=@("Export-KINA2Snapshot")
+    "ImportSourceConfiguration_SourceEncryptionConfiguration_KeyType"=@("Import-KINA2Snapshot")
+    "ImportSourceConfiguration_SourceType"=@("Import-KINA2Snapshot")
     "OperationStatus"=@("Get-KINA2ApplicationOperationList")
     "RuntimeEnvironment"=@("New-KINA2Application")
     "RuntimeEnvironmentUpdate"=@("Update-KINA2Application")
+    "SnapshotFormat"=@("Import-KINA2Snapshot")
+    "SnapshotInitiator"=@("Get-KINA2SnapshotList")
+    "SnapshotInitiatorOperation"=@("Get-KINA2SnapshotList")
+    "SnapshotOperation"=@("Get-KINA2SnapshotOperationList")
+    "SnapshotOperationStatus"=@("Get-KINA2SnapshotOperationList")
+    "SnapshotStatus"=@("Get-KINA2SnapshotList")
     "UrlType"=@("New-KINA2ApplicationPresignedUrl")
 }
 
@@ -51323,6 +52971,7 @@ $KINA2_SelectMap = @{
                "New-KINA2Application",
                "New-KINA2ApplicationPresignedUrl",
                "New-KINA2ApplicationSnapshot",
+               "New-KINA2Snapshot",
                "Remove-KINA2Application",
                "Remove-KINA2ApplicationCloudWatchLoggingOption",
                "Remove-KINA2ApplicationInputProcessingConfiguration",
@@ -51330,15 +52979,22 @@ $KINA2_SelectMap = @{
                "Remove-KINA2ApplicationReferenceDataSource",
                "Remove-KINA2ApplicationSnapshot",
                "Remove-KINA2ApplicationVpcConfiguration",
+               "Remove-KINA2Snapshot",
                "Get-KINA2Application",
                "Get-KINA2ApplicationOperation",
                "Get-KINA2ApplicationSnapshot",
                "Get-KINA2ApplicationVersion",
+               "Get-KINA2SnapshotDetail",
+               "Get-KINA2SnapshotOperationDetail",
                "Find-KINA2InputSchema",
+               "Export-KINA2Snapshot",
+               "Import-KINA2Snapshot",
                "Get-KINA2ApplicationOperationList",
                "Get-KINA2ApplicationList",
                "Get-KINA2ApplicationSnapshotList",
                "Get-KINA2ApplicationVersionList",
+               "Get-KINA2SnapshotOperationList",
+               "Get-KINA2SnapshotList",
                "Get-KINA2ResourceTag",
                "Undo-KINA2Application",
                "Start-KINA2Application",
@@ -51592,7 +53248,7 @@ $KMS_Completers = {
             ($_ -eq "New-KMSDataKeyPairWithoutPlaintext/KeyPairSpec")
         }
         {
-            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","RSA_2048","RSA_3072","RSA_4096","SM2"
+            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","ML_KEM_1024","ML_KEM_512","ML_KEM_768","RSA_2048","RSA_3072","RSA_4096","SM2"
             break
         }
 
@@ -51603,6 +53259,16 @@ $KMS_Completers = {
         }
         {
             $v = "AES_128","AES_256"
+            break
+        }
+
+        # Amazon.KeyManagementService.EncapsulationAlgorithmSpec
+        {
+            ($_ -eq "Invoke-KMSDecapsulate/EncapsulationAlgorithm") -Or
+            ($_ -eq "Invoke-KMSEncapsulate/EncapsulationAlgorithm")
+        }
+        {
+            $v = "ML_KEM"
             break
         }
 
@@ -51662,14 +53328,14 @@ $KMS_Completers = {
         # Amazon.KeyManagementService.KeySpec
         "New-KMSKey/KeySpec"
         {
-            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","HMAC_224","HMAC_256","HMAC_384","HMAC_512","ML_DSA_44","ML_DSA_65","ML_DSA_87","RSA_2048","RSA_3072","RSA_4096","SM2","SYMMETRIC_DEFAULT"
+            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","HMAC_224","HMAC_256","HMAC_384","HMAC_512","ML_DSA_44","ML_DSA_65","ML_DSA_87","ML_KEM_1024","ML_KEM_512","ML_KEM_768","RSA_2048","RSA_3072","RSA_4096","SM2","SYMMETRIC_DEFAULT"
             break
         }
 
         # Amazon.KeyManagementService.KeyUsageType
         "New-KMSKey/KeyUsage"
         {
-            $v = "ENCRYPT_DECRYPT","GENERATE_VERIFY_MAC","KEY_AGREEMENT","SIGN_VERIFY"
+            $v = "ENCAPSULATE_DECAPSULATE","ENCRYPT_DECRYPT","GENERATE_VERIFY_MAC","KEY_AGREEMENT","SIGN_VERIFY"
             break
         }
 
@@ -51739,6 +53405,7 @@ $KMS_map = @{
     "CustomerMasterKeySpec"=@("New-KMSKey")
     "CustomKeyStoreType"=@("New-KMSCustomKeyStore")
     "DestinationEncryptionAlgorithm"=@("Invoke-KMSReEncrypt")
+    "EncapsulationAlgorithm"=@("Invoke-KMSDecapsulate","Invoke-KMSEncapsulate")
     "EncryptionAlgorithm"=@("Invoke-KMSDecrypt","Invoke-KMSEncrypt")
     "ExpirationModel"=@("Import-KMSKeyMaterial")
     "ImportType"=@("Import-KMSKeyMaterial")
@@ -51814,6 +53481,7 @@ $KMS_SelectMap = @{
                "New-KMSCustomKeyStore",
                "New-KMSGrant",
                "New-KMSKey",
+               "Invoke-KMSDecapsulate",
                "Invoke-KMSDecrypt",
                "Remove-KMSAlias",
                "Remove-KMSCustomKeyStore",
@@ -51826,6 +53494,7 @@ $KMS_SelectMap = @{
                "Disconnect-KMSCustomKeyStore",
                "Enable-KMSKey",
                "Enable-KMSKeyRotation",
+               "Invoke-KMSEncapsulate",
                "Invoke-KMSEncrypt",
                "New-KMSDataKey",
                "New-KMSDataKeyPair",
@@ -51873,6 +53542,26 @@ $LKF_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.LakeFormation.AnyResourceSupportedTypes
+        {
+            ($_ -eq "Add-LKFLFTagsToResource/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Dismount-LKFRLSPolicy/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Get-LKFLakeFormationOptInList/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Get-LKFPermissionList/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Get-LKFResourceLFTag/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Get-LKFRLSPolicyAttachmentList/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Grant-LKFPermission/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Mount-LKFRLSPolicy/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "New-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Remove-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Remove-LKFLFTagsFromResource/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Revoke-LKFPermission/Resource_AnyResource_ResourceType")
+        }
+        {
+            $v = "TABLE"
+            break
+        }
+
         # Amazon.LakeFormation.ApplicationStatus
         "Update-LKFLakeFormationIdentityCenterConfiguration/ApplicationStatus"
         {
@@ -51890,7 +53579,7 @@ $LKF_Completers = {
         # Amazon.LakeFormation.DataLakeResourceType
         "Get-LKFPermissionList/ResourceType"
         {
-            $v = "CATALOG","DATABASE","DATA_LOCATION","LF_NAMED_TAG_EXPRESSION","LF_TAG","LF_TAG_POLICY","LF_TAG_POLICY_DATABASE","LF_TAG_POLICY_TABLE","TABLE"
+            $v = "ANY_RESOURCE","CATALOG","DATABASE","DATA_LOCATION","LF_NAMED_TAG_EXPRESSION","LF_TAG","LF_TAG_POLICY","LF_TAG_POLICY_DATABASE","LF_TAG_POLICY_TABLE","TABLE","USER_DEFINED_FUNCTION"
             break
         }
 
@@ -51965,6 +53654,7 @@ $LKF_map = @{
     "CredentialsScope"=@("Get-LKFTemporaryDataLocationCredential")
     "ExternalFiltering_Status"=@("New-LKFLakeFormationIdentityCenterConfiguration","Update-LKFLakeFormationIdentityCenterConfiguration")
     "LFTagPolicy_ResourceType"=@("Add-LKFLFTagsToResource","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Grant-LKFPermission","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
+    "Resource_AnyResource_ResourceType"=@("Add-LKFLFTagsToResource","Dismount-LKFRLSPolicy","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Get-LKFRLSPolicyAttachmentList","Grant-LKFPermission","Mount-LKFRLSPolicy","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
     "Resource_LFTagPolicy_ResourceType"=@("Dismount-LKFRLSPolicy","Get-LKFRLSPolicyAttachmentList","Mount-LKFRLSPolicy")
     "ResourceShareType"=@("Get-LKFLFTagList")
     "ResourceType"=@("Get-LKFPermissionList")
@@ -52052,6 +53742,7 @@ $LKF_SelectMap = @{
                "Get-LKFDataLakePrincipal",
                "Get-LKFDataLakeSetting",
                "Get-LKFEffectivePermissionsForPath",
+               "Get-LKFGlueFunctionSessionContext",
                "Get-LKFLFTag",
                "Get-LKFLFTagExpression",
                "Get-LKFQueryState",
@@ -52060,6 +53751,7 @@ $LKF_SelectMap = @{
                "Get-LKFRLSPolicy",
                "Get-LKFTableObject",
                "Get-LKFTemporaryDataLocationCredential",
+               "Get-LKFTemporaryGlueFunctionCredential",
                "Get-LKFTemporaryGluePartitionCredential",
                "Get-LKFTemporaryGlueTableCredential",
                "Get-LKFWorkUnitResult",
@@ -52102,6 +53794,16 @@ $LMC_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.LambdaCore.ElasticIpType
+        {
+            ($_ -eq "New-LMCNetworkConnector/Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type") -Or
+            ($_ -eq "Update-LMCNetworkConnector/Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type")
+        }
+        {
+            $v = "None","ServiceManaged"
+            break
+        }
+
         # Amazon.LambdaCore.NetworkConnectorState
         {
             ($_ -eq "Get-LMCNetworkConnectorList/State") -Or
@@ -52122,6 +53824,18 @@ $LMC_Completers = {
             break
         }
 
+        # Amazon.LambdaCore.RuntimeReleaseState
+        {
+            ($_ -eq "New-LMCRuntime/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "New-LMCRuntimeAlias/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "Update-LMCRuntime/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "Update-LMCRuntimeAlias/ReleaseLifecycle_ReleaseState")
+        }
+        {
+            $v = "DEPRECATED","GA","PREVIEW"
+            break
+        }
+
 
     }
 
@@ -52131,7 +53845,9 @@ $LMC_Completers = {
 }
 
 $LMC_map = @{
+    "Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type"=@("New-LMCNetworkConnector","Update-LMCNetworkConnector")
     "Configuration_VpcEgressConfiguration_NetworkProtocol"=@("New-LMCNetworkConnector","Update-LMCNetworkConnector")
+    "ReleaseLifecycle_ReleaseState"=@("New-LMCRuntime","New-LMCRuntimeAlias","Update-LMCRuntime","Update-LMCRuntimeAlias")
     "State"=@("Get-LMCNetworkConnectorList","Get-LMCNetworkConnectorVersionList")
 }
 
@@ -52186,11 +53902,27 @@ $LMC_SelectCompleters = {
 
 $LMC_SelectMap = @{
     "Select"=@("New-LMCNetworkConnector",
+               "New-LMCRuntime",
+               "New-LMCRuntimeAlias",
+               "New-LMCRuntimeVersion",
                "Remove-LMCNetworkConnector",
+               "Remove-LMCRuntime",
+               "Remove-LMCRuntimeAlias",
+               "Remove-LMCRuntimeVersion",
                "Get-LMCNetworkConnector",
+               "Get-LMCRuntime",
+               "Get-LMCRuntimeAlias",
+               "Get-LMCRuntimeVersion",
                "Get-LMCNetworkConnectorList",
                "Get-LMCNetworkConnectorVersionList",
-               "Update-LMCNetworkConnector")
+               "Get-LMCRuntimeAliasList",
+               "Get-LMCRuntimeList",
+               "Get-LMCRuntimeVersionList",
+               "Restore-LMCRuntime",
+               "Update-LMCNetworkConnector",
+               "Update-LMCRuntime",
+               "Update-LMCRuntimeAlias",
+               "Update-LMCRuntimeVersion")
 }
 
 _awsArgumentCompleterRegistration $LMC_SelectCompleters $LMC_SelectMap
@@ -52205,14 +53937,14 @@ $LMVM2_Completers = {
         # Amazon.LambdaMicrovms.Architecture
         "Get-LMVM2MicrovmImageBuildList/Architecture"
         {
-            $v = "ARM_64"
+            $v = "ARM_64","X86_64"
             break
         }
 
         # Amazon.LambdaMicrovms.Chipset
         "Get-LMVM2MicrovmImageBuildList/Chipset"
         {
-            $v = "GRAVITON"
+            $v = "GRAVITON","INTEL"
             break
         }
 
@@ -52622,6 +54354,16 @@ $LM_Completers = {
             break
         }
 
+        # Amazon.Lambda.KafkaEventSourceMappingConsumptionMode
+        {
+            ($_ -eq "New-LMEventSourceMapping/SelfManagedKafkaEventSourceConfig_ConsumptionMode") -Or
+            ($_ -eq "Update-LMEventSourceMapping/SelfManagedKafkaEventSourceConfig_ConsumptionMode")
+        }
+        {
+            $v = "Queue","Stream"
+            break
+        }
+
         # Amazon.Lambda.LogFormat
         {
             ($_ -eq "Publish-LMFunction/LoggingConfig_LogFormat") -Or
@@ -52681,7 +54423,7 @@ $LM_Completers = {
             ($_ -eq "Update-LMFunctionConfiguration/Runtime")
         }
         {
-            $v = "dotnet10","dotnet6","dotnet8","dotnetcore1.0","dotnetcore2.0","dotnetcore2.1","dotnetcore3.1","go1.x","java11","java11.al2023","java17","java17.al2023","java21","java25","java8","java8.al2","java8.al2023","nodejs","nodejs10.x","nodejs12.x","nodejs14.x","nodejs16.x","nodejs18.x","nodejs20.x","nodejs22.x","nodejs24.x","nodejs26.x","nodejs4.3","nodejs4.3-edge","nodejs6.10","nodejs8.10","provided","provided.al2","provided.al2023","python2.7","python3.10","python3.11","python3.12","python3.13","python3.14","python3.15","python3.6","python3.7","python3.8","python3.9","ruby2.5","ruby2.7","ruby3.2","ruby3.3","ruby3.4","ruby4.0"
+            $v = "custom","dotnet10","dotnet6","dotnet8","dotnetcore1.0","dotnetcore2.0","dotnetcore2.1","dotnetcore3.1","go1.x","java11","java11.al2023","java17","java17.al2023","java21","java25","java8","java8.al2","java8.al2023","nodejs","nodejs10.x","nodejs12.x","nodejs14.x","nodejs16.x","nodejs18.x","nodejs20.x","nodejs22.x","nodejs24.x","nodejs26.x","nodejs4.3","nodejs4.3-edge","nodejs6.10","nodejs8.10","provided","provided.al2","provided.al2023","python2.7","python3.10","python3.11","python3.12","python3.13","python3.14","python3.15","python3.6","python3.7","python3.8","python3.9","ruby2.5","ruby2.7","ruby3.2","ruby3.3","ruby3.4","ruby4.0"
             break
         }
 
@@ -52787,6 +54529,7 @@ $LM_map = @{
     "Runtime"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "S3ObjectStorageMode"=@("Update-LMFunctionCode")
     "SchemaRegistryConfig_EventRecordFormat"=@("New-LMEventSourceMapping","Update-LMEventSourceMapping")
+    "SelfManagedKafkaEventSourceConfig_ConsumptionMode"=@("New-LMEventSourceMapping","Update-LMEventSourceMapping")
     "SnapStart_ApplyOn"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "StartingPosition"=@("New-LMEventSourceMapping")
     "State"=@("Get-LMCapacityProviderList")
@@ -52858,6 +54601,7 @@ $LM_SelectMap = @{
                "Remove-LMAlias",
                "Remove-LMCapacityProvider",
                "Remove-LMCodeSigningConfig",
+               "Remove-LMDurableExecution",
                "Remove-LMEventSourceMapping",
                "Remove-LMFunction",
                "Remove-LMFunctionCodeSigningConfig",
@@ -52907,6 +54651,7 @@ $LM_SelectMap = @{
                "Get-LMProvisionedConcurrencyConfigList",
                "Get-LMResourceTag",
                "Get-LMVersionsByFunction",
+               "Suspend-LMDurableExecution",
                "Publish-LMLayerVersion",
                "Publish-LMVersion",
                "Write-LMFunctionCodeSigningConfig",
@@ -52919,6 +54664,7 @@ $LM_SelectMap = @{
                "Write-LMRuntimeManagementConfig",
                "Remove-LMLayerVersionPermission",
                "Remove-LMPermission",
+               "Resume-LMDurableExecution",
                "Send-LMDurableExecutionCallbackFailure",
                "Send-LMDurableExecutionCallbackHeartbeat",
                "Send-LMDurableExecutionCallbackSuccess",
@@ -53338,7 +55084,10 @@ $LICM_Completers = {
     switch ($("$commandName/$parameterName"))
     {
         # Amazon.LicenseManager.ActivationOverrideBehavior
-        "New-LICMGrantVersion/Options_ActivationOverrideBehavior"
+        {
+            ($_ -eq "New-LICMGrant/Options_ActivationOverrideBehavior") -Or
+            ($_ -eq "New-LICMGrantVersion/Options_ActivationOverrideBehavior")
+        }
         {
             $v = "ALL_GRANTS_PERMITTED_BY_ISSUER","DISTRIBUTED_GRANTS_ONLY"
             break
@@ -53359,9 +55108,20 @@ $LICM_Completers = {
         }
 
         # Amazon.LicenseManager.GrantStatus
-        "New-LICMGrantVersion/Status"
+        {
+            ($_ -eq "New-LICMGrant/Options_DesiredStatus") -Or
+            ($_ -eq "New-LICMGrantVersion/Options_DesiredStatus") -Or
+            ($_ -eq "New-LICMGrantVersion/Status")
+        }
         {
             $v = "ACTIVE","DELETED","DISABLED","FAILED_WORKFLOW","PENDING_ACCEPT","PENDING_DELETE","PENDING_WORKFLOW","REJECTED","WORKFLOW_COMPLETED"
+            break
+        }
+
+        # Amazon.LicenseManager.GrantType
+        "New-LICMGrant/GrantType"
+        {
+            $v = "BuyerGrant","DelegateGrant"
             break
         }
 
@@ -53425,9 +55185,11 @@ $LICM_map = @{
     "CheckoutType"=@("Invoke-LICMLicenseCheckout")
     "ConsumptionConfiguration_RenewType"=@("New-LICMLicense","New-LICMLicenseVersion")
     "DigitalSignatureMethod"=@("Invoke-LICMLicenseCheckoutBorrow")
+    "GrantType"=@("New-LICMGrant")
     "LicenseConfigurationStatus"=@("Update-LICMLicenseConfiguration")
     "LicenseCountingType"=@("New-LICMLicenseConfiguration")
-    "Options_ActivationOverrideBehavior"=@("New-LICMGrantVersion")
+    "Options_ActivationOverrideBehavior"=@("New-LICMGrant","New-LICMGrantVersion")
+    "Options_DesiredStatus"=@("New-LICMGrant","New-LICMGrantVersion")
     "ReportFrequency_Period"=@("New-LICMLicenseManagerReportGenerator","Update-LICMLicenseManagerReportGenerator")
     "Status"=@("New-LICMGrantVersion","New-LICMLicenseVersion","Update-LICMLicenseAssetGroup")
 }
@@ -53776,7 +55538,7 @@ $LS_Completers = {
         # Amazon.Lightsail.DistributionMetricName
         "Get-LSDistributionMetricData/MetricName"
         {
-            $v = "BytesDownloaded","BytesUploaded","Http4xxErrorRate","Http5xxErrorRate","Requests","TotalErrorRate"
+            $v = "BytesDownloaded","BytesUploaded","Http4xxErrorRate","Http5xxErrorRate","Requests","TotalErrorRate","WafAllowedRequests","WafBlockedRequests"
             break
         }
 
@@ -53823,7 +55585,7 @@ $LS_Completers = {
         # Amazon.Lightsail.InstanceMetricName
         "Get-LSInstanceMetricData/MetricName"
         {
-            $v = "BurstCapacityPercentage","BurstCapacityTime","CPUUtilization","MetadataNoToken","NetworkIn","NetworkOut","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System"
+            $v = "BurstCapacityPercentage","BurstCapacityTime","CPUUtilization","DiskQueueLength","DiskReadBytes","DiskReadOps","DiskTotalReadTime","DiskTotalWriteTime","DiskWriteBytes","DiskWriteOps","MetadataNoToken","NetworkIn","NetworkOut","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System"
             break
         }
 
@@ -53857,7 +55619,7 @@ $LS_Completers = {
         # Amazon.Lightsail.MetricName
         "Add-LSAlarm/MetricName"
         {
-            $v = "BurstCapacityPercentage","BurstCapacityTime","ClientTLSNegotiationErrorCount","CPUUtilization","DatabaseConnections","DiskQueueDepth","FreeableMemory","FreeStorageSpace","HealthyHostCount","HTTPCode_Instance_2XX_Count","HTTPCode_Instance_3XX_Count","HTTPCode_Instance_4XX_Count","HTTPCode_Instance_5XX_Count","HTTPCode_LB_4XX_Count","HTTPCode_LB_5XX_Count","InstanceResponseTime","NetworkIn","NetworkOut","NetworkReceiveThroughput","NetworkTransmitThroughput","RejectedConnectionCount","RequestCount","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System","SwapUsage","UnhealthyHostCount"
+            $v = "BurstCapacityPercentage","BurstCapacityTime","ClientTLSNegotiationErrorCount","CPUUtilization","DatabaseConnections","DiskQueueDepth","DiskQueueLength","DiskReadBytes","DiskReadOps","DiskTotalReadTime","DiskTotalWriteTime","DiskWriteBytes","DiskWriteOps","FreeableMemory","FreeStorageSpace","HealthyHostCount","HTTPCode_Instance_2XX_Count","HTTPCode_Instance_3XX_Count","HTTPCode_Instance_4XX_Count","HTTPCode_Instance_5XX_Count","HTTPCode_LB_4XX_Count","HTTPCode_LB_5XX_Count","InstanceResponseTime","NetworkIn","NetworkOut","NetworkReceiveThroughput","NetworkTransmitThroughput","RejectedConnectionCount","RequestCount","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System","SwapUsage","UnhealthyHostCount"
             break
         }
 
@@ -53939,7 +55701,14 @@ $LS_Completers = {
         # Amazon.Lightsail.ResourceType
         "Set-LSIpAddressType/ResourceType"
         {
-            $v = "Alarm","Bucket","Certificate","CloudFormationStackRecord","ContactMethod","ContainerService","Disk","DiskSnapshot","Distribution","Domain","ExportSnapshotRecord","Instance","InstanceSnapshot","KeyPair","LoadBalancer","LoadBalancerTlsCertificate","PeeredVpc","RelationalDatabase","RelationalDatabaseSnapshot","StaticIp"
+            $v = "Alarm","Bucket","Certificate","CloudFormationStackRecord","ContactMethod","ContainerService","Disk","DiskSnapshot","Distribution","Domain","ExportSnapshotRecord","Instance","InstanceSnapshot","KeyPair","LoadBalancer","LoadBalancerTlsCertificate","PeeredVpc","RelationalDatabase","RelationalDatabaseSnapshot","StaticIp","Subdomain"
+            break
+        }
+
+        # Amazon.Lightsail.SubdomainAssociationAction
+        "Update-LSSubdomainAssociation/Action"
+        {
+            $v = "ASSOCIATE","DISASSOCIATE","TRANSFER"
             break
         }
 
@@ -53971,6 +55740,7 @@ $LS_Completers = {
 $LS_map = @{
     "Access"=@("Set-LSResourceAccessForBucket")
     "AccessRules_GetObject"=@("Update-LSBucket")
+    "Action"=@("Update-LSSubdomainAssociation")
     "AddOnRequest_AddOnType"=@("Enable-LSAddOn")
     "AddOnType"=@("Disable-LSAddOn")
     "AppCategory"=@("Get-LSBlueprintList","Get-LSBundleList")
@@ -54056,6 +55826,7 @@ $LS_SelectMap = @{
                "Add-LSInstancesToLoadBalancer",
                "Add-LSLoadBalancerTlsCertificate",
                "Mount-LSStaticIp",
+               "Test-LSSubdomainAvailability",
                "Close-LSInstancePublicPort",
                "Copy-LSSnapshot",
                "New-LSBucket",
@@ -54082,6 +55853,7 @@ $LS_SelectMap = @{
                "New-LSRelationalDatabase",
                "New-LSRelationalDatabaseFromSnapshot",
                "New-LSRelationalDatabaseSnapshot",
+               "New-LSSubdomain",
                "Remove-LSAlarm",
                "Remove-LSAutoSnapshot",
                "Remove-LSBucket",
@@ -54103,6 +55875,7 @@ $LS_SelectMap = @{
                "Remove-LSLoadBalancerTlsCertificate",
                "Remove-LSRelationalDatabase",
                "Remove-LSRelationalDatabaseSnapshot",
+               "Remove-LSSubdomain",
                "Dismount-LSCertificateFromDistribution",
                "Dismount-LSDisk",
                "Dismount-LSInstancesFromLoadBalancer",
@@ -54177,6 +55950,7 @@ $LS_SelectMap = @{
                "Get-LSSetupHistory",
                "Get-LSStaticIp",
                "Get-LSStaticIpList",
+               "Get-LSSubdomain",
                "Import-LSKeyPair",
                "Test-LSVpcPeered",
                "Open-LSInstancePublicPort",
@@ -54211,7 +55985,8 @@ $LS_SelectMap = @{
                "Update-LSInstanceMetadataOption",
                "Update-LSLoadBalancerAttribute",
                "Update-LSRelationalDatabase",
-               "Update-LSRelationalDatabaseParameter")
+               "Update-LSRelationalDatabaseParameter",
+               "Update-LSSubdomainAssociation")
 }
 
 _awsArgumentCompleterRegistration $LS_SelectCompleters $LS_SelectMap
@@ -54572,7 +56347,7 @@ $CWL_Completers = {
             ($_ -eq "New-CWLLogGroup/LogGroupClass")
         }
         {
-            $v = "DELIVERY","INFREQUENT_ACCESS","STANDARD"
+            $v = "DELIVERY","ESSENTIALS","INFREQUENT_ACCESS","STANDARD"
             break
         }
 
@@ -54604,7 +56379,7 @@ $CWL_Completers = {
             ($_ -eq "Write-CWLAccountPolicy/PolicyType")
         }
         {
-            $v = "DATA_PROTECTION_POLICY","FIELD_INDEX_POLICY","METRIC_EXTRACTION_POLICY","SUBSCRIPTION_FILTER_POLICY","TRANSFORMER_POLICY"
+            $v = "DATA_PROTECTION_POLICY","FIELD_INDEX_POLICY","METRIC_EXTRACTION_POLICY","RETENTION_POLICY","SUBSCRIPTION_FILTER_POLICY","TRANSFORMER_POLICY"
             break
         }
 
@@ -56256,6 +58031,27 @@ $MAS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.MarketplaceAgreement.AgreementApprovalPartyType
+        "Get-MASAgreementApprovalList/PartyType"
+        {
+            $v = "AWS_ORGANIZATION_ADMIN","REQUESTER"
+            break
+        }
+
+        # Amazon.MarketplaceAgreement.AgreementApprovalStatus
+        "Get-MASAgreementApprovalList/Status"
+        {
+            $v = "APPROVED","CANCELLED","EXPIRED","PENDING_APPROVAL","REJECTED"
+            break
+        }
+
+        # Amazon.MarketplaceAgreement.AgreementApprovalType
+        "Get-MASAgreementApprovalList/ApprovalType"
+        {
+            $v = "BUYER_AGREEMENT_APPROVAL"
+            break
+        }
+
         # Amazon.MarketplaceAgreement.AgreementCancellationRequestReasonCode
         "Send-MASAgreementCancellationRequest/ReasonCode"
         {
@@ -56267,6 +58063,13 @@ $MAS_Completers = {
         "Get-MASAgreementCancellationRequestList/Status"
         {
             $v = "APPROVED","CANCELLED","PENDING_APPROVAL","REJECTED","VALIDATION_FAILED"
+            break
+        }
+
+        # Amazon.MarketplaceAgreement.AgreementRequestStatus
+        "Get-MASAgreementRequestList/Status"
+        {
+            $v = "ACCEPTED","APPROVED","CANCELLED","DRAFT","PENDING_APPROVAL","REJECTED"
             break
         }
 
@@ -56328,12 +58131,14 @@ $MAS_Completers = {
 }
 
 $MAS_map = @{
+    "ApprovalType"=@("Get-MASAgreementApprovalList")
     "GroupBy"=@("Get-MASAgreementInvoiceLineItemList")
     "Intent"=@("New-MASAgreementRequest")
     "InvoiceType"=@("Get-MASAgreementInvoiceLineItemList")
+    "PartyType"=@("Get-MASAgreementApprovalList")
     "ReasonCode"=@("Send-MASAgreementCancellationRequest")
     "Sort_SortOrder"=@("Search-MASAgreement")
-    "Status"=@("Get-MASAgreementCancellationRequestList","Get-MASAgreementPaymentRequestList","Get-MASBillingAdjustmentRequestList")
+    "Status"=@("Get-MASAgreementApprovalList","Get-MASAgreementCancellationRequestList","Get-MASAgreementPaymentRequestList","Get-MASAgreementRequestList","Get-MASBillingAdjustmentRequestList")
     "TaxConfiguration_TaxEstimation"=@("New-MASAgreementRequest")
 }
 
@@ -56387,30 +58192,41 @@ $MAS_SelectCompleters = {
 }
 
 $MAS_SelectMap = @{
-    "Select"=@("Approve-MASAgreementCancellationRequest",
+    "Select"=@("Approve-MASAgreementApproval",
+               "Approve-MASAgreementCancellationRequest",
                "Approve-MASAgreementPaymentRequest",
                "Approve-MASAgreementRequest",
                "New-MASBillingAdjustmentRequestBatch",
                "Stop-MASAgreement",
                "Stop-MASAgreementCancellationRequest",
                "Stop-MASAgreementPaymentRequest",
+               "Stop-MASAgreementRequest",
                "New-MASAgreementRequest",
                "Get-MASAgreement",
+               "Get-MASAgreementApproval",
                "Get-MASAgreementCancellationRequest",
+               "Get-MASAgreementContact",
                "Get-MASAgreementEntitlement",
                "Get-MASAgreementPaymentRequest",
+               "Get-MASAgreementRequest",
+               "Get-MASAgreementRequestApprovalPlan",
+               "Get-MASAgreementRequestTerm",
                "Get-MASAgreementTerm",
                "Get-MASBillingAdjustmentRequest",
+               "Get-MASAgreementApprovalList",
                "Get-MASAgreementCancellationRequestList",
                "Get-MASAgreementChargeList",
                "Get-MASAgreementInvoiceLineItemList",
                "Get-MASAgreementPaymentRequestList",
+               "Get-MASAgreementRequestList",
                "Get-MASBillingAdjustmentRequestList",
+               "Deny-MASAgreementApproval",
                "Deny-MASAgreementCancellationRequest",
                "Deny-MASAgreementPaymentRequest",
                "Search-MASAgreement",
                "Send-MASAgreementCancellationRequest",
                "Send-MASAgreementPaymentRequest",
+               "Start-MASAgreementApproval",
                "Update-MASPurchaseOrder")
 }
 
@@ -56444,6 +58260,13 @@ $MCAT_Completers = {
             break
         }
 
+        # Amazon.MarketplaceCatalog.ExpressPrivateOfferConfigurationSortBy
+        "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"
+        {
+            $v = "EntityId","LastModifiedDate","ProductId","State"
+            break
+        }
+
         # Amazon.MarketplaceCatalog.Intent
         "Start-MCATChangeSet/Intent"
         {
@@ -56468,7 +58291,7 @@ $MCAT_Completers = {
         # Amazon.MarketplaceCatalog.OfferSortBy
         "Get-MCATEntityList/OfferSort_SortBy"
         {
-            $v = "AvailabilityEndDate","BuyerAccounts","CreatedBySource","EntityId","LastModifiedDate","Name","OfferSetId","ProductId","ReleaseDate","ResaleAuthorizationId","State","TargetAgreementId","TargetAgreementIntent","Targeting"
+            $v = "AvailabilityEndDate","BuyerAccounts","CreatedBySource","EntityId","LastModifiedDate","Name","OfferSetId","ProductId","ReleaseDate","ResaleAuthorizationId","State","SubsidiaryAuthorizationId","TargetAgreementId","TargetAgreementIntent","Targeting"
             break
         }
 
@@ -56498,6 +58321,8 @@ $MCAT_Completers = {
             ($_ -eq "Get-MCATEntityList/AmiProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/ContainerProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/DataProductSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/MachineLearningProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSetSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSort_SortOrder") -Or
@@ -56508,6 +58333,13 @@ $MCAT_Completers = {
         }
         {
             $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+        # Amazon.MarketplaceCatalog.SubsidiaryAuthorizationSortBy
+        "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"
+        {
+            $v = "CreatedDate","EntityId","LastModifiedDate","ResourceId","Status","SubsidiaryAccountId"
             break
         }
 
@@ -56526,6 +58358,10 @@ $MCAT_map = @{
     "ContainerProductSort_SortOrder"=@("Get-MCATEntityList")
     "DataProductSort_SortBy"=@("Get-MCATEntityList")
     "DataProductSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder"=@("Get-MCATEntityList")
     "Intent"=@("Start-MCATChangeSet")
     "MachineLearningProductSort_SortBy"=@("Get-MCATEntityList")
     "MachineLearningProductSort_SortOrder"=@("Get-MCATEntityList")
@@ -56603,6 +58439,7 @@ $MCAT_SelectMap = @{
                "Get-MCATEntityList",
                "Get-MCATResourceTag",
                "Write-MCATResourcePolicy",
+               "Start-MCATAssessment",
                "Start-MCATChangeSet",
                "Add-MCATResourceTag",
                "Remove-MCATResourceTag")
@@ -56611,6 +58448,37 @@ $MCAT_SelectMap = @{
 _awsArgumentCompleterRegistration $MCAT_SelectCompleters $MCAT_SelectMap
 # Argument completions for service AWS Marketplace Deployment Service
 
+
+$MD_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.MarketplaceDeployment.DeliveryOptionType
+        {
+            ($_ -eq "Get-MDDeploymentConfiguration/DeliveryOptionType") -Or
+            ($_ -eq "Get-MDDeploymentConfigurationJob/DeliveryOptionType") -Or
+            ($_ -eq "Get-MDDeploymentConfigurationJobList/DeliveryOptionType") -Or
+            ($_ -eq "Start-MDDeploymentConfigurationJob/DeliveryOptionType")
+        }
+        {
+            $v = "data-as-a-service"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$MD_map = @{
+    "DeliveryOptionType"=@("Get-MDDeploymentConfiguration","Get-MDDeploymentConfigurationJob","Get-MDDeploymentConfigurationJobList","Start-MDDeploymentConfigurationJob")
+}
+
+_awsArgumentCompleterRegistration $MD_Completers $MD_map
 
 $MD_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
@@ -56660,8 +58528,12 @@ $MD_SelectCompleters = {
 }
 
 $MD_SelectMap = @{
-    "Select"=@("Get-MDResourceTag",
+    "Select"=@("Get-MDDeploymentConfiguration",
+               "Get-MDDeploymentConfigurationJob",
+               "Get-MDDeploymentConfigurationJobList",
+               "Get-MDResourceTag",
                "Write-MDDeploymentParameter",
+               "Start-MDDeploymentConfigurationJob",
                "Add-MDResourceTag",
                "Remove-MDResourceTag")
 }
@@ -56758,6 +58630,7 @@ $MKTD_SelectMap = @{
                "Get-MKTDOfferTerm",
                "Get-MKTDProduct",
                "Get-MKTDFulfillmentOptionList",
+               "Get-MKTDListingAttributeList",
                "Get-MKTDPurchaseOptionList",
                "Search-MKTDFacet",
                "Search-MKTDListing")
@@ -56965,6 +58838,26 @@ $EMCN_Completers = {
             break
         }
 
+        # Amazon.MediaConnect.DestinationEndpointNetworkingType
+        {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_DestinationNetworkingType") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_DestinationNetworkingType")
+        }
+        {
+            $v = "PUBLIC","VPC"
+            break
+        }
+
+        # Amazon.MediaConnect.DestinationEndpointProtocol
+        {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_Protocol") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_Protocol")
+        }
+        {
+            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
+            break
+        }
+
         # Amazon.MediaConnect.EncodingProfile
         {
             ($_ -eq "New-EMCNFlow/EncodingConfig_EncodingProfile") -Or
@@ -56972,6 +58865,42 @@ $EMCN_Completers = {
         }
         {
             $v = "CONTRIBUTION_H264_DEFAULT","DISTRIBUTION_H264_DEFAULT"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointEncryptionSecretType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType")
+        }
+        {
+            $v = "AES_128_KEY","AES_192_KEY","AES_256_KEY","SRT_PASSPHRASE"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointEncryptionType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryptionType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_SourceTransitDecryptionType") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryptionType") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_DestinationTransitEncryptionType")
+        }
+        {
+            $v = "AUTOMATIC","SECRETS_MANAGER"
+            break
+        }
+
+        # Amazon.MediaConnect.EndpointLifecycle
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_DestinationEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_DestinationEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "New-EMCNRouterOutput/Configuration_SourceEndpoint_EndpointLifecycleManagement") -Or
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_SourceEndpoint_EndpointLifecycleManagement")
+        }
+        {
+            $v = "MANAGED","UNMANAGED"
             break
         }
 
@@ -56989,6 +58918,16 @@ $EMCN_Completers = {
         }
         {
             $v = "BALANCED","LOW_LATENCY"
+            break
+        }
+
+        # Amazon.MediaConnect.FabricSwitchingMode
+        {
+            ($_ -eq "New-EMCNRouterOutput/FabricConfiguration_SwitchingMode") -Or
+            ($_ -eq "Update-EMCNRouterOutput/FabricConfiguration_SwitchingMode")
+        }
+        {
+            $v = "IMMEDIATE","KEY_FRAME"
             break
         }
 
@@ -57040,6 +58979,10 @@ $EMCN_Completers = {
 
         # Amazon.MediaConnect.ForwardErrorCorrectionState
         {
+            ($_ -eq "Register-EMCNDestinationEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Update-EMCNDestinationEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState") -Or
             ($_ -eq "New-EMCNRouterInput/Rtp_ForwardErrorCorrection") -Or
             ($_ -eq "New-EMCNRouterOutput/Rtp_ForwardErrorCorrection") -Or
             ($_ -eq "Update-EMCNRouterInput/Rtp_ForwardErrorCorrection") -Or
@@ -57131,7 +59074,7 @@ $EMCN_Completers = {
             ($_ -eq "Update-EMCNFlowSource/Protocol")
         }
         {
-            $v = "cdi","fujitsu-qos","ndi-speed-hq","rist","rtp","rtp-fec","srt-caller","srt-listener","st2110-jpegxs","udp","zixi-pull","zixi-push"
+            $v = "cdi","fujitsu-qos","ndi-speed-hq","rist","rtmp-push","rtp","rtp-fec","srt-caller","srt-listener","st2110-jpegxs","udp","zixi-pull","zixi-push"
             break
         }
 
@@ -57148,7 +59091,7 @@ $EMCN_Completers = {
             ($_ -eq "Update-EMCNRouterInput/Standard_Protocol")
         }
         {
-            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
+            $v = "RIST","RTMP_PUSH","RTP","SRT_CALLER","SRT_LISTENER"
             break
         }
 
@@ -57204,10 +59147,40 @@ $EMCN_Completers = {
             break
         }
 
+        # Amazon.MediaConnect.RtmpPushNamingType
+        {
+            ($_ -eq "New-EMCNRouterInput/Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType") -Or
+            ($_ -eq "Update-EMCNRouterInput/Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType")
+        }
+        {
+            $v = "AUTOMATIC","MANUAL"
+            break
+        }
+
         # Amazon.MediaConnect.ScanMode
         "Update-EMCNFlowMediaStream/Fmtp_ScanMode"
         {
             $v = "interlace","progressive","progressive-segmented-frame"
+            break
+        }
+
+        # Amazon.MediaConnect.SourceEndpointNetworkingType
+        {
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_SourceNetworkingType") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_SourceNetworkingType")
+        }
+        {
+            $v = "PUBLIC","VPC"
+            break
+        }
+
+        # Amazon.MediaConnect.SourceEndpointProtocol
+        {
+            ($_ -eq "Register-EMCNSourceEndpoint/Configuration_Standard_Protocol") -Or
+            ($_ -eq "Update-EMCNSourceEndpoint/Configuration_Standard_Protocol")
+        }
+        {
+            $v = "RIST","RTP","SRT_CALLER","SRT_LISTENER"
             break
         }
 
@@ -57245,7 +59218,8 @@ $EMCN_Completers = {
         # Amazon.MediaConnect.TlsEncryptionType
         {
             ($_ -eq "New-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType") -Or
-            ($_ -eq "Update-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType")
+            ($_ -eq "Update-EMCNRouterOutput/Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType") -Or
+            ($_ -eq "Update-EMCNFlowOutput/RtmpPushSettings_TlsEncryption_EncryptionType")
         }
         {
             $v = "PUBLIC"
@@ -57262,9 +59236,20 @@ $EMCN_Completers = {
 
 $EMCN_map = @{
     "BridgePlacement"=@("Update-EMCNGatewayInstance")
+    "Configuration_DestinationEndpoint_EndpointLifecycleManagement"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_DestinationEndpoint_SourceTransitDecryptionType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_MediaLiveChannel_MediaLivePipelineId"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_MediaLiveChannel_SourceTransitDecryption_EncryptionKeyType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
+    "Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_SourceEndpoint_DestinationTransitEncryptionType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_SourceEndpoint_EndpointLifecycleManagement"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_Standard_DestinationNetworkingType"=@("Register-EMCNDestinationEndpoint","Update-EMCNDestinationEndpoint")
+    "Configuration_Standard_Protocol"=@("Register-EMCNDestinationEndpoint","Register-EMCNSourceEndpoint","Update-EMCNDestinationEndpoint","Update-EMCNSourceEndpoint")
+    "Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "Configuration_Standard_ProtocolConfiguration_RtmpPush_TlsEncryption_EncryptionType"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "Configuration_Standard_ProtocolConfiguration_Rtp_ForwardErrorCorrectionState"=@("Register-EMCNDestinationEndpoint","Register-EMCNSourceEndpoint","Update-EMCNDestinationEndpoint","Update-EMCNSourceEndpoint")
+    "Configuration_Standard_SourceNetworkingType"=@("Register-EMCNSourceEndpoint","Update-EMCNSourceEndpoint")
     "ContentQualityAnalysisConfiguration_ContentLevel_BlackFrames_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "ContentQualityAnalysisConfiguration_ContentLevel_FrozenFrames_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "ContentQualityAnalysisConfiguration_ContentLevel_SilentAudio_State"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
@@ -57272,6 +59257,7 @@ $EMCN_map = @{
     "EncodingConfig_EncodingProfile"=@("New-EMCNFlow","Update-EMCNFlow")
     "EntitlementStatus"=@("Update-EMCNFlowEntitlement")
     "FabricConfiguration_RecoveryLatencyMode"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
+    "FabricConfiguration_SwitchingMode"=@("New-EMCNRouterOutput","Update-EMCNRouterOutput")
     "Failover_SourcePriorityMode"=@("New-EMCNRouterInput","Update-EMCNRouterInput")
     "FlowSize"=@("New-EMCNFlow","Update-EMCNFlow")
     "Fmtp_Colorimetry"=@("Update-EMCNFlowMediaStream")
@@ -57294,6 +59280,7 @@ $EMCN_map = @{
     "RouterIntegrationTransitDecryption_EncryptionKeyType"=@("Update-EMCNFlowSource")
     "RouterIntegrationTransitEncryption_EncryptionKeyType"=@("Update-EMCNFlowOutput")
     "RoutingScope"=@("New-EMCNRouterInput","New-EMCNRouterOutput","Update-EMCNRouterInput","Update-EMCNRouterOutput")
+    "RtmpPushSettings_TlsEncryption_EncryptionType"=@("Update-EMCNFlowOutput")
     "Rtp_ForwardErrorCorrection"=@("New-EMCNRouterInput","New-EMCNRouterOutput","Update-EMCNRouterInput","Update-EMCNRouterOutput")
     "SourceFailoverConfig_FailoverMode"=@("New-EMCNBridge","New-EMCNFlow","Update-EMCNBridge","Update-EMCNFlow")
     "SourceFailoverConfig_State"=@("New-EMCNBridge","New-EMCNFlow","Update-EMCNBridge","Update-EMCNFlow")
@@ -57361,9 +59348,12 @@ $EMCN_SelectMap = @{
                "Add-EMCNFlowOutput",
                "Add-EMCNFlowSource",
                "Add-EMCNFlowVpcInterface",
+               "Get-EMCNDestinationEndpointBatch",
                "Get-EMCNBatchRouterInput",
                "Get-EMCNBatchRouterNetworkInterface",
                "Get-EMCNBatchRouterOutput",
+               "Get-EMCNSourceEndpointBatch",
+               "Connect-EMCNEndpoint",
                "New-EMCNBridge",
                "New-EMCNFlow",
                "New-EMCNGateway",
@@ -57376,7 +59366,9 @@ $EMCN_SelectMap = @{
                "Remove-EMCNRouterInput",
                "Remove-EMCNRouterNetworkInterface",
                "Remove-EMCNRouterOutput",
+               "Unregister-EMCNDestinationEndpoint",
                "Remove-EMCNGatewayInstance",
+               "Unregister-EMCNSourceEndpoint",
                "Get-EMCNBridge",
                "Get-EMCNFlow",
                "Get-EMCNFlowSourceMetadata",
@@ -57385,13 +59377,17 @@ $EMCN_SelectMap = @{
                "Get-EMCNGatewayInstance",
                "Get-EMCNOffering",
                "Get-EMCNReservation",
+               "Disconnect-EMCNEndpoint",
+               "Get-EMCNDestinationEndpoint",
                "Get-EMCNRouterInput",
                "Get-EMCNRouterInputSourceMetadata",
                "Get-EMCNRouterInputThumbnail",
                "Get-EMCNRouterNetworkInterface",
                "Get-EMCNRouterOutput",
+               "Get-EMCNSourceEndpoint",
                "Grant-EMCNFlowEntitlement",
                "Get-EMCNBridgeList",
+               "Get-EMCNDestinationEndpointList",
                "Get-EMCNEntitlementList",
                "Get-EMCNFlowList",
                "Get-EMCNGatewayInstanceList",
@@ -57401,9 +59397,12 @@ $EMCN_SelectMap = @{
                "Get-EMCNRouterInputList",
                "Get-EMCNRouterNetworkInterfaceList",
                "Get-EMCNRouterOutputList",
+               "Get-EMCNSourceEndpointList",
                "Get-EMCNTagsForGlobalResourceList",
                "Get-EMCNResourceTag",
                "New-EMCNOffering",
+               "Register-EMCNDestinationEndpoint",
+               "Register-EMCNSourceEndpoint",
                "Remove-EMCNBridgeOutput",
                "Remove-EMCNBridgeSource",
                "Remove-EMCNFlowMediaStream",
@@ -57428,6 +59427,7 @@ $EMCN_SelectMap = @{
                "Update-EMCNBridgeOutput",
                "Update-EMCNBridgeSource",
                "Update-EMCNBridgeState",
+               "Update-EMCNDestinationEndpoint",
                "Update-EMCNFlow",
                "Update-EMCNFlowEntitlement",
                "Update-EMCNFlowMediaStream",
@@ -57436,7 +59436,8 @@ $EMCN_SelectMap = @{
                "Update-EMCNGatewayInstance",
                "Update-EMCNRouterInput",
                "Update-EMCNRouterNetworkInterface",
-               "Update-EMCNRouterOutput")
+               "Update-EMCNRouterOutput",
+               "Update-EMCNSourceEndpoint")
 }
 
 _awsArgumentCompleterRegistration $EMCN_SelectCompleters $EMCN_SelectMap
@@ -57801,10 +59802,12 @@ $EML_Completers = {
         # Amazon.MediaLive.InputCodec
         {
             ($_ -eq "New-EMLChannel/InputSpecification_Codec") -Or
-            ($_ -eq "Update-EMLChannel/InputSpecification_Codec")
+            ($_ -eq "Update-EMLChannel/InputSpecification_Codec") -Or
+            ($_ -eq "New-EMLChannel/JpegXsInputSpecification_Codec") -Or
+            ($_ -eq "Update-EMLChannel/JpegXsInputSpecification_Codec")
         }
         {
-            $v = "AVC","HEVC","MPEG2"
+            $v = "AVC","HEVC","JPEGXS","MPEG2"
             break
         }
 
@@ -57859,6 +59862,26 @@ $EML_Completers = {
         "New-EMLInput/Type"
         {
             $v = "AWS_CDI","INPUT_DEVICE","MEDIACONNECT","MEDIACONNECT_ROUTER","MP4_FILE","MULTICAST","RTMP_PULL","RTMP_PUSH","RTP_PUSH","SDI","SMPTE_2110_RECEIVER_GROUP","SRT_CALLER","SRT_LISTENER","TS_FILE","UDP_PUSH","URL_PULL"
+            break
+        }
+
+        # Amazon.MediaLive.JpegXsInputMaximumBitrate
+        {
+            ($_ -eq "New-EMLChannel/JpegXsInputSpecification_MaximumBitrate") -Or
+            ($_ -eq "Update-EMLChannel/JpegXsInputSpecification_MaximumBitrate")
+        }
+        {
+            $v = "MAX_500_MBPS"
+            break
+        }
+
+        # Amazon.MediaLive.JpegXsInputResolution
+        {
+            ($_ -eq "New-EMLChannel/JpegXsInputSpecification_Resolution") -Or
+            ($_ -eq "Update-EMLChannel/JpegXsInputSpecification_Resolution")
+        }
+        {
+            $v = "HD"
             break
         }
 
@@ -57988,6 +60011,9 @@ $EML_map = @{
     "InputSpecification_Codec"=@("New-EMLChannel","Update-EMLChannel")
     "InputSpecification_MaximumBitrate"=@("New-EMLChannel","Update-EMLChannel")
     "InputSpecification_Resolution"=@("New-EMLChannel","Update-EMLChannel")
+    "JpegXsInputSpecification_Codec"=@("New-EMLChannel","Update-EMLChannel")
+    "JpegXsInputSpecification_MaximumBitrate"=@("New-EMLChannel","Update-EMLChannel")
+    "JpegXsInputSpecification_Resolution"=@("New-EMLChannel","Update-EMLChannel")
     "LinkedChannelSettings_FollowerChannelSettings_LinkedChannelType"=@("New-EMLChannel","Update-EMLChannel")
     "LinkedChannelSettings_PrimaryChannelSettings_LinkedChannelType"=@("New-EMLChannel","Update-EMLChannel")
     "LogLevel"=@("New-EMLChannel","Update-EMLChannel")
@@ -58908,7 +60934,7 @@ $EMT_Completers = {
         # Amazon.MediaTailor.FunctionType
         "Write-EMTFunction/FunctionType"
         {
-            $v = "AWS_SERVICE_REQUEST","CONCURRENT_EXECUTOR","CUSTOM_OUTPUT","HTTP_REQUEST","SEQUENTIAL_EXECUTOR","VAST_REQUEST"
+            $v = "AWS_SERVICE_REQUEST","CONCURRENT_EXECUTOR","CUSTOM_OUTPUT","HLS_TAG_PROCESSOR","HTTP_REQUEST","SEQUENTIAL_EXECUTOR","VAST_REQUEST"
             break
         }
 
@@ -58984,6 +61010,7 @@ $EMT_Completers = {
             ($_ -eq "Write-EMTFunction/AwsServiceRequestConfiguration_Runtime") -Or
             ($_ -eq "Write-EMTFunction/ConcurrentExecutorConfiguration_Runtime") -Or
             ($_ -eq "Write-EMTFunction/CustomOutputConfiguration_Runtime") -Or
+            ($_ -eq "Write-EMTFunction/HlsTagProcessorConfiguration_Runtime") -Or
             ($_ -eq "Write-EMTFunction/HttpRequestConfiguration_Runtime") -Or
             ($_ -eq "Write-EMTFunction/SequentialExecutorConfiguration_Runtime") -Or
             ($_ -eq "Write-EMTFunction/VastRequestConfiguration_Runtime")
@@ -59037,6 +61064,7 @@ $EMT_map = @{
     "ConcurrentExecutorConfiguration_Runtime"=@("Write-EMTFunction")
     "CustomOutputConfiguration_Runtime"=@("Write-EMTFunction")
     "FunctionType"=@("Write-EMTFunction")
+    "HlsTagProcessorConfiguration_Runtime"=@("Write-EMTFunction")
     "HttpRequest_CompressRequest"=@("Set-EMTPlaybackConfiguration")
     "HttpRequest_Method"=@("Set-EMTPlaybackConfiguration")
     "HttpRequestConfiguration_MethodType"=@("Write-EMTFunction")
@@ -59543,6 +61571,26 @@ $MGN_Completers = {
             break
         }
 
+        # Amazon.Mgn.DefinitionType
+        {
+            ($_ -eq "New-MGNNetworkMigrationDefinition/DefinitionType") -Or
+            ($_ -eq "Update-MGNNetworkMigrationDefinition/DefinitionType")
+        }
+        {
+            $v = "MIGRATION","NEW_NETWORK"
+            break
+        }
+
+        # Amazon.Mgn.DeleteOnTermination
+        {
+            ($_ -eq "Update-MGNLaunchConfigurationDefault/LargeVolumeConfiguration_DeleteOnTermination") -Or
+            ($_ -eq "Update-MGNLaunchConfigurationDefault/SmallVolumeConfiguration_DeleteOnTermination")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Mgn.InternetProtocol
         {
             ($_ -eq "New-MGNReplicationConfigurationTemplate/InternetProtocol") -Or
@@ -59569,6 +61617,17 @@ $MGN_Completers = {
         }
         {
             $v = "STARTED","STOPPED"
+            break
+        }
+
+        # Amazon.Mgn.OutpostSnapshotLocation
+        {
+            ($_ -eq "New-MGNReplicationConfigurationTemplate/OutpostSnapshotLocation") -Or
+            ($_ -eq "Update-MGNReplicationConfiguration/OutpostSnapshotLocation") -Or
+            ($_ -eq "Update-MGNReplicationConfigurationTemplate/OutpostSnapshotLocation")
+        }
+        {
+            $v = "OUTPOST","REGION"
             break
         }
 
@@ -59676,8 +61735,10 @@ $MGN_Completers = {
         {
             ($_ -eq "New-MGNLaunchConfigurationTemplate/LargeVolumeConf_VolumeType") -Or
             ($_ -eq "Update-MGNLaunchConfigurationTemplate/LargeVolumeConf_VolumeType") -Or
+            ($_ -eq "Update-MGNLaunchConfigurationDefault/LargeVolumeConfiguration_VolumeType") -Or
             ($_ -eq "New-MGNLaunchConfigurationTemplate/SmallVolumeConf_VolumeType") -Or
-            ($_ -eq "Update-MGNLaunchConfigurationTemplate/SmallVolumeConf_VolumeType")
+            ($_ -eq "Update-MGNLaunchConfigurationTemplate/SmallVolumeConf_VolumeType") -Or
+            ($_ -eq "Update-MGNLaunchConfigurationDefault/SmallVolumeConfiguration_VolumeType")
         }
         {
             $v = "gp2","gp3","io1","io2","sc1","st1","standard"
@@ -59707,16 +61768,22 @@ $MGN_map = @{
     "Category"=@("Write-MGNSourceServerAction","Write-MGNTemplateAction")
     "DataPlaneRouting"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
     "DefaultLargeStagingDiskType"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
+    "DefinitionType"=@("New-MGNNetworkMigrationDefinition","Update-MGNNetworkMigrationDefinition")
     "EbsEncryption"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
     "InternetProtocol"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
     "IpAssignmentStrategy"=@("Start-MGNImportFileEnrichment")
     "LargeVolumeConf_VolumeType"=@("New-MGNLaunchConfigurationTemplate","Update-MGNLaunchConfigurationTemplate")
+    "LargeVolumeConfiguration_DeleteOnTermination"=@("Update-MGNLaunchConfigurationDefault")
+    "LargeVolumeConfiguration_VolumeType"=@("Update-MGNLaunchConfigurationDefault")
     "LaunchDisposition"=@("New-MGNLaunchConfigurationTemplate","Update-MGNLaunchConfiguration","Update-MGNLaunchConfigurationTemplate")
     "LifeCycle_State"=@("Set-MGNServerLifeCycleState")
+    "OutpostSnapshotLocation"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
     "PostLaunchActions_Deployment"=@("New-MGNLaunchConfigurationTemplate","Update-MGNLaunchConfiguration","Update-MGNLaunchConfigurationTemplate")
     "ReplicationType"=@("Update-MGNSourceServerReplicationType")
     "SecurityGroupMappingStrategy"=@("Start-MGNNetworkMigrationMapping")
     "SmallVolumeConf_VolumeType"=@("New-MGNLaunchConfigurationTemplate","Update-MGNLaunchConfigurationTemplate")
+    "SmallVolumeConfiguration_DeleteOnTermination"=@("Update-MGNLaunchConfigurationDefault")
+    "SmallVolumeConfiguration_VolumeType"=@("Update-MGNLaunchConfigurationDefault")
     "StorageConfiguration_StorageType"=@("New-MGNReplicationConfigurationTemplate","Update-MGNReplicationConfiguration","Update-MGNReplicationConfigurationTemplate")
     "TargetDeployment"=@("New-MGNNetworkMigrationDefinition","Update-MGNNetworkMigrationDefinition")
     "TargetInstanceTypeRightSizingMethod"=@("New-MGNLaunchConfigurationTemplate","Update-MGNLaunchConfiguration","Update-MGNLaunchConfigurationTemplate")
@@ -59783,6 +61850,7 @@ $MGN_SelectMap = @{
                "New-MGNConnector",
                "New-MGNLaunchConfigurationTemplate",
                "New-MGNNetworkMigrationDefinition",
+               "New-MGNRemoteSourceAction",
                "New-MGNReplicationConfigurationTemplate",
                "New-MGNWave",
                "Remove-MGNApplication",
@@ -59790,6 +61858,7 @@ $MGN_SelectMap = @{
                "Remove-MGNJob",
                "Remove-MGNLaunchConfigurationTemplate",
                "Remove-MGNNetworkMigrationDefinition",
+               "Remove-MGNRemoteSourceAction",
                "Remove-MGNReplicationConfigurationTemplate",
                "Remove-MGNSourceServer",
                "Remove-MGNVcenterClient",
@@ -59805,6 +61874,7 @@ $MGN_SelectMap = @{
                "Disconnect-MGNFromService",
                "Complete-MGNCutover",
                "Get-MGNLaunchConfiguration",
+               "Get-MGNLaunchConfigurationDefault",
                "Get-MGNNetworkMigrationDefinition",
                "Get-MGNNetworkMigrationMapperSegmentConstruct",
                "Get-MGNReplicationConfiguration",
@@ -59825,10 +61895,15 @@ $MGN_SelectMap = @{
                "Get-MGNNetworkMigrationDeployedStackList",
                "Get-MGNNetworkMigrationDeploymentList",
                "Get-MGNNetworkMigrationExecutionList",
+               "Get-MGNNetworkMigrationInsightList",
                "Get-MGNNetworkMigrationMapperSegmentConstructList",
                "Get-MGNNetworkMigrationMapperSegmentList",
                "Get-MGNNetworkMigrationMappingList",
                "Get-MGNNetworkMigrationMappingUpdateList",
+               "Get-MGNRemoteSourceActionInvocationResultList",
+               "Get-MGNRemoteSourceActionInvocationList",
+               "Get-MGNRemoteSourceActionJobList",
+               "Get-MGNRemoteSourceActionList",
                "Get-MGNSourceServerActionList",
                "Get-MGNResourceTag",
                "Get-MGNTemplateActionList",
@@ -59850,6 +61925,7 @@ $MGN_SelectMap = @{
                "Start-MGNNetworkMigrationDeployment",
                "Start-MGNNetworkMigrationMapping",
                "Start-MGNNetworkMigrationMappingUpdate",
+               "Start-MGNRemoteSourceActionJob",
                "Start-MGNReplication",
                "Start-MGNTest",
                "Stop-MGNReplication",
@@ -59861,9 +61937,11 @@ $MGN_SelectMap = @{
                "Update-MGNApplication",
                "Update-MGNConnector",
                "Update-MGNLaunchConfiguration",
+               "Update-MGNLaunchConfigurationDefault",
                "Update-MGNLaunchConfigurationTemplate",
                "Update-MGNNetworkMigrationDefinition",
                "Update-MGNNetworkMigrationMapperSegment",
+               "Update-MGNRemoteSourceAction",
                "Update-MGNReplicationConfiguration",
                "Update-MGNReplicationConfigurationTemplate",
                "Update-MGNSourceServer",
@@ -60523,7 +62601,7 @@ $LMBV2_Completers = {
             ($_ -eq "Update-LMBV2BotLocale/NluImprovement_AssistedNluMode")
         }
         {
-            $v = "Fallback","Primary"
+            $v = "DialogManager","Fallback","Primary"
             break
         }
 
@@ -61199,6 +63277,20 @@ $CW_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.CloudWatch.AnomalyDetectorAdaptationSpeed
+        "Write-CWAnomalyDetector/Configuration_AdaptationSpeed"
+        {
+            $v = "FAST","NORMAL","SLOW"
+            break
+        }
+
+        # Amazon.CloudWatch.AnomalyDetectorOutlierFilteringStrength
+        "Write-CWAnomalyDetector/Configuration_OutlierFilteringStrength"
+        {
+            $v = "MINIMAL","MODERATE","STRICT"
+            break
+        }
+
         # Amazon.CloudWatch.ComparisonOperator
         {
             ($_ -eq "Write-CWLogAlarm/ComparisonOperator") -Or
@@ -61220,6 +63312,13 @@ $CW_Completers = {
         "Write-CWMetricStream/OutputFormat"
         {
             $v = "json","opentelemetry0.7","opentelemetry1.0"
+            break
+        }
+
+        # Amazon.CloudWatch.QueryType
+        "Write-CWMetricDataQueryDefinition/Type"
+        {
+            $v = "METRIC_MATH","PROMQL","SQL"
             break
         }
 
@@ -61281,12 +63380,15 @@ $CW_Completers = {
 
 $CW_map = @{
     "ComparisonOperator"=@("Write-CWLogAlarm","Write-CWMetricAlarm")
+    "Configuration_AdaptationSpeed"=@("Write-CWAnomalyDetector")
+    "Configuration_OutlierFilteringStrength"=@("Write-CWAnomalyDetector")
     "HistoryItemType"=@("Get-CWAlarmHistory")
     "OutputFormat"=@("Write-CWMetricStream")
     "RecentlyActive"=@("Get-CWMetricList")
     "ScanBy"=@("Get-CWAlarmHistory","Get-CWMetricData")
     "StateValue"=@("Get-CWAlarm","Set-CWAlarmState")
     "Statistic"=@("Get-CWAlarmForMetric","Write-CWMetricAlarm")
+    "Type"=@("Write-CWMetricDataQueryDefinition")
     "Unit"=@("Get-CWAlarmForMetric","Get-CWMetricStatistic","Write-CWMetricAlarm")
 }
 
@@ -61347,6 +63449,7 @@ $CW_SelectMap = @{
                "Remove-CWAnomalyDetector",
                "Remove-CWDashboard",
                "Remove-CWInsightRule",
+               "Remove-CWMetricDataQueryDefinition",
                "Remove-CWMetricStream",
                "Remove-CWResourceMetricsConfiguration",
                "Get-CWAlarmContributor",
@@ -61365,6 +63468,7 @@ $CW_SelectMap = @{
                "Get-CWDataset",
                "Get-CWInsightRuleReport",
                "Get-CWMetricData",
+               "Get-CWMetricDataQueryDefinition",
                "Get-CWMetricStatistic",
                "Get-CWMetricStream",
                "Get-CWMetricWidgetImage",
@@ -61373,6 +63477,7 @@ $CW_SelectMap = @{
                "Get-CWAlarmMuteRuleList",
                "Get-CWDashboardList",
                "Get-CWManagedInsightRule",
+               "Get-CWMetricDataQueryDefinitionList",
                "Get-CWMetricList",
                "Get-CWMetricStreamList",
                "Get-CWResourceTag",
@@ -61385,6 +63490,7 @@ $CW_SelectMap = @{
                "Write-CWManagedInsightRule",
                "Write-CWMetricAlarm",
                "Write-CWMetricData",
+               "Write-CWMetricDataQueryDefinition",
                "Write-CWMetricStream",
                "Set-CWAlarmState",
                "Start-CWMetricStream",
@@ -62030,7 +64136,8 @@ $MWAAS_SelectCompleters = {
 }
 
 $MWAAS_SelectMap = @{
-    "Select"=@("New-MWAASWorkflow",
+    "Select"=@("New-MWAASAirflowUiUrl",
+               "New-MWAASWorkflow",
                "Remove-MWAASWorkflow",
                "Get-MWAASTaskInstance",
                "Get-MWAASWorkflow",
@@ -62356,6 +64463,7 @@ $NPT_SelectMap = @{
                "Get-NPTGlobalCluster",
                "Get-NPTOrderableDBInstanceOption",
                "Get-NPTPendingMaintenanceAction",
+               "Get-NPTServerlessV2PlatformVersionDetail",
                "Get-NPTValidDBInstanceModification",
                "Start-NPTDBClusterFailover",
                "Edit-NPTGlobalClusterPrimary",
@@ -62465,6 +64573,13 @@ $NEPT_Completers = {
             break
         }
 
+        # Amazon.Neptunedata.Scope
+        "Start-NEPTIndexRebuild/Scope"
+        {
+            $v = "ALL","DICTIONARIES","QUADS"
+            break
+        }
+
         # Amazon.Neptunedata.StatisticsAutoGenerationMode
         {
             ($_ -eq "Update-NEPTPropertygraphStatistic/Mode") -Or
@@ -62472,6 +64587,13 @@ $NEPT_Completers = {
         }
         {
             $v = "disableAutoCompute","enableAutoCompute","refresh"
+            break
+        }
+
+        # Amazon.Neptunedata.WriteBufferSize
+        "Start-NEPTIndexRebuild/WriteBufferSize"
+        {
+            $v = "HIGH","LOW","MEDIUM"
             break
         }
 
@@ -62492,6 +64614,8 @@ $NEPT_map = @{
     "Mode"=@("Get-NEPTPropertygraphSummary","Get-NEPTRDFGraphSummary","Start-NEPTLoaderJob","Update-NEPTPropertygraphStatistic","Update-NEPTSparqlStatistic")
     "Parallelism"=@("Start-NEPTLoaderJob")
     "S3BucketRegion"=@("Start-NEPTLoaderJob")
+    "Scope"=@("Start-NEPTIndexRebuild")
+    "WriteBufferSize"=@("Start-NEPTIndexRebuild")
 }
 
 _awsArgumentCompleterRegistration $NEPT_Completers $NEPT_map
@@ -62545,6 +64669,7 @@ $NEPT_SelectCompleters = {
 
 $NEPT_SelectMap = @{
     "Select"=@("Stop-NEPTGremlinQuery",
+               "Stop-NEPTIndexRebuild",
                "Stop-NEPTLoaderJob",
                "Stop-NEPTMLDataProcessingJob",
                "Stop-NEPTMLModelTrainingJob",
@@ -62562,6 +64687,7 @@ $NEPT_SelectMap = @{
                "Invoke-NEPTOpenCypherQuery",
                "Get-NEPTEngineStatus",
                "Get-NEPTGremlinQueryStatus",
+               "Get-NEPTIndexRebuildStatus",
                "Get-NEPTLoaderJobStatus",
                "Get-NEPTMLDataProcessingJob",
                "Get-NEPTMLEndpoint",
@@ -62574,7 +64700,9 @@ $NEPT_SelectMap = @{
                "Get-NEPTRDFGraphSummary",
                "Get-NEPTSparqlStatistic",
                "Get-NEPTSparqlStream",
+               "Get-NEPTStorageInfo",
                "Get-NEPTGremlinQueryList",
+               "Get-NEPTIndexRebuildList",
                "Get-NEPTLoaderJobList",
                "Get-NEPTMLDataProcessingJobList",
                "Get-NEPTMLEndpointList",
@@ -62583,6 +64711,7 @@ $NEPT_SelectMap = @{
                "Get-NEPTOpenCypherQueryList",
                "Update-NEPTPropertygraphStatistic",
                "Update-NEPTSparqlStatistic",
+               "Start-NEPTIndexRebuild",
                "Start-NEPTLoaderJob",
                "Start-NEPTMLDataProcessingJob",
                "Start-NEPTMLModelTrainingJob",
@@ -62608,6 +64737,18 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.DNSExpiryExceptionPolicy
+        {
+            ($_ -eq "New-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy")
+        }
+        {
+            $v = "CONTINUE","DROP","REJECT"
+            break
+        }
+
         # Amazon.NetworkFirewall.EnabledAnalysisType
         "Start-NWFWAnalysisReport/AnalysisType"
         {
@@ -62619,15 +64760,45 @@ $NWFW_Completers = {
         {
             ($_ -eq "New-NWFWFirewall/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWFirewallPolicy/EncryptionConfiguration_Type") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWRuleGroup/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWTLSInspectionConfiguration/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWFirewallEncryptionConfiguration/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWFirewallPolicy/EncryptionConfiguration_Type") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWRuleGroup/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWTLSInspectionConfiguration/EncryptionConfiguration_Type")
         }
         {
             $v = "AWS_OWNED_KMS_KEY","CUSTOMER_KMS"
+            break
+        }
+
+        # Amazon.NetworkFirewall.EnforcementMode
+        "New-NWFWFirewall/IgwFirewallConfiguration_EnforcementMode"
+        {
+            $v = "POLICY_CONTROLLED"
+            break
+        }
+
+        # Amazon.NetworkFirewall.FirewallType
+        {
+            ($_ -eq "Get-NWFWFirewall/FirewallType") -Or
+            ($_ -eq "Get-NWFWFirewallList/FirewallType") -Or
+            ($_ -eq "Get-NWFWLoggingConfiguration/FirewallType") -Or
+            ($_ -eq "Join-NWFWAvailabilityZone/FirewallType") -Or
+            ($_ -eq "Register-NWFWFirewallPolicy/FirewallType") -Or
+            ($_ -eq "Remove-NWFWAvailabilityZone/FirewallType") -Or
+            ($_ -eq "Remove-NWFWFirewall/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallAnalysisSetting/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallDeleteProtection/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallDescription/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallEncryptionConfiguration/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyChangeProtection/FirewallType") -Or
+            ($_ -eq "Update-NWFWLoggingConfiguration/FirewallType")
+        }
+        {
+            $v = "FIREWALL","IGW_FIREWALL"
             break
         }
 
@@ -62640,6 +64811,8 @@ $NWFW_Completers = {
 
         # Amazon.NetworkFirewall.GeneratedRulesType
         {
+            ($_ -eq "New-NWFWRuleGroup/FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType") -Or
+            ($_ -eq "Update-NWFWRuleGroup/FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType") -Or
             ($_ -eq "New-NWFWRuleGroup/RulesSourceList_GeneratedRulesType") -Or
             ($_ -eq "Update-NWFWRuleGroup/RulesSourceList_GeneratedRulesType")
         }
@@ -62655,18 +64828,23 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.ProxyRulePhaseAction
+        # Amazon.NetworkFirewall.PolicyDefaultAction
         {
-            ($_ -eq "Update-NWFWProxyRule/Action") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PostRESPONSE") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PostRESPONSE") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PreDNS") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PreDNS") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PreREQUEST") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PreREQUEST")
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_FirewallDefaultAction") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_FirewallDefaultAction")
         }
         {
-            $v = "ALERT","ALLOW","DENY"
+            $v = "ACCEPT","ALERT","DROP","REJECT"
+            break
+        }
+
+        # Amazon.NetworkFirewall.PolicyMode
+        {
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_PolicyMode") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_PolicyMode")
+        }
+        {
+            $v = "ENFORCE","MONITOR"
             break
         }
 
@@ -62684,10 +64862,22 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.RuleGroupRequestPhase
-        "Update-NWFWProxyRulePriority/RuleGroupRequestPhase"
+        # Amazon.NetworkFirewall.ResourceType
+        "Get-NWFWResourcesInContextStoreList/Filters_ResourceType"
         {
-            $v = "POST_RES","PRE_DNS","PRE_REQ"
+            $v = "SecurityGroup","Subnet","TGWAttachment","VPC"
+            break
+        }
+
+        # Amazon.NetworkFirewall.Route53ResolvedIPValidationAction
+        {
+            ($_ -eq "New-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "Update-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_Action")
+        }
+        {
+            $v = "ALERT","DROP","REJECT"
             break
         }
 
@@ -62702,7 +64892,7 @@ $NWFW_Completers = {
             ($_ -eq "Update-NWFWRuleGroup/Type")
         }
         {
-            $v = "STATEFUL","STATEFUL_DOMAIN","STATELESS"
+            $v = "FIREWALL","IPS","STATEFUL","STATEFUL_DOMAIN","STATELESS"
             break
         }
 
@@ -62718,6 +64908,16 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.RuleOutputFormat
+        {
+            ($_ -eq "Get-NWFWFirewallPolicyV2Detail/RuleOutputFormat") -Or
+            ($_ -eq "Get-NWFWRuleGroup/RuleOutputFormat")
+        }
+        {
+            $v = "FIREWALL_RULES","RULES_STRING"
+            break
+        }
+
         # Amazon.NetworkFirewall.StreamExceptionPolicy
         {
             ($_ -eq "New-NWFWFirewallPolicy/StatefulEngineOptions_StreamExceptionPolicy") -Or
@@ -62728,6 +64928,16 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.StreamExceptionPolicyV2
+        {
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy")
+        }
+        {
+            $v = "DROP","REJECT"
+            break
+        }
+
         # Amazon.NetworkFirewall.SubscriptionStatus
         "Get-NWFWRuleGroupList/SubscriptionStatus"
         {
@@ -62735,13 +64945,10 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.TlsInterceptMode
+        # Amazon.NetworkFirewall.TransparentFilteringNatScope
+        "New-NWFWFirewall/TransparentFilteringNatScope"
         {
-            ($_ -eq "New-NWFWProxy/TlsInterceptProperties_TlsInterceptMode") -Or
-            ($_ -eq "Update-NWFWProxy/TlsInterceptProperties_TlsInterceptMode")
-        }
-        {
-            $v = "DISABLED","ENABLED"
+            $v = "NAT_ALL","NAT_NONE"
             break
         }
 
@@ -62754,15 +64961,22 @@ $NWFW_Completers = {
 }
 
 $NWFW_map = @{
-    "Action"=@("Update-NWFWProxyRule")
     "AnalysisType"=@("Start-NWFWAnalysisReport")
-    "DefaultRulePhaseActions_PostRESPONSE"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "DefaultRulePhaseActions_PreDNS"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "DefaultRulePhaseActions_PreREQUEST"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "EncryptionConfiguration_Type"=@("New-NWFWFirewall","New-NWFWFirewallPolicy","New-NWFWRuleGroup","New-NWFWTLSInspectionConfiguration","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicy","Update-NWFWRuleGroup","Update-NWFWTLSInspectionConfiguration")
+    "EncryptionConfiguration_Type"=@("New-NWFWFirewall","New-NWFWFirewallPolicy","New-NWFWFirewallPolicyV2","New-NWFWRuleGroup","New-NWFWTLSInspectionConfiguration","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicy","Update-NWFWFirewallPolicyV2","Update-NWFWRuleGroup","Update-NWFWTLSInspectionConfiguration")
+    "Filters_ResourceType"=@("Get-NWFWResourcesInContextStoreList")
+    "FirewallPolicy_Route53ResolvedIPValidation_Action"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
+    "FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
+    "FirewallPolicyV2_FirewallDefaultAction"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_PolicyMode"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_Route53ResolvedIPValidation_Action"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
+    "FirewallType"=@("Get-NWFWFirewall","Get-NWFWFirewallList","Get-NWFWLoggingConfiguration","Join-NWFWAvailabilityZone","Register-NWFWFirewallPolicy","Remove-NWFWAvailabilityZone","Remove-NWFWFirewall","Update-NWFWFirewallAnalysisSetting","Update-NWFWFirewallDeleteProtection","Update-NWFWFirewallDescription","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicyChangeProtection","Update-NWFWLoggingConfiguration")
     "FlowOperationType"=@("Get-NWFWFlowOperationList")
+    "IgwFirewallConfiguration_EnforcementMode"=@("New-NWFWFirewall")
     "ManagedType"=@("Get-NWFWRuleGroupList")
-    "RuleGroupRequestPhase"=@("Update-NWFWProxyRulePriority")
+    "RuleOutputFormat"=@("Get-NWFWFirewallPolicyV2Detail","Get-NWFWRuleGroup")
     "RulesSourceList_GeneratedRulesType"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
     "Scope"=@("Get-NWFWRuleGroupList")
     "StatefulEngineOptions_RuleOrder"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
@@ -62770,7 +64984,7 @@ $NWFW_map = @{
     "StatefulRuleOptions_RuleOrder"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
     "SubnetMapping_IPAddressType"=@("New-NWFWVpcEndpointAssociation")
     "SubscriptionStatus"=@("Get-NWFWRuleGroupList")
-    "TlsInterceptProperties_TlsInterceptMode"=@("New-NWFWProxy","Update-NWFWProxy")
+    "TransparentFilteringNatScope"=@("New-NWFWFirewall")
     "Type"=@("Get-NWFWRuleGroup","Get-NWFWRuleGroupList","Get-NWFWRuleGroupMetadata","Get-NWFWRuleGroupSummary","New-NWFWContainerAssociation","New-NWFWRuleGroup","Remove-NWFWRuleGroup","Update-NWFWContainerAssociation","Update-NWFWRuleGroup")
 }
 
@@ -62828,25 +65042,19 @@ $NWFW_SelectMap = @{
                "Join-NWFWAvailabilityZone",
                "Register-NWFWFirewallPolicy",
                "Register-NWFWSubnet",
-               "Mount-NWFWRuleGroupsToProxyConfiguration",
                "New-NWFWContainerAssociation",
                "New-NWFWFirewall",
                "New-NWFWFirewallPolicy",
-               "New-NWFWProxy",
-               "New-NWFWProxyConfiguration",
-               "New-NWFWProxyRuleGroup",
-               "New-NWFWProxyRule",
+               "New-NWFWFirewallPolicyV2",
                "New-NWFWRuleGroup",
                "New-NWFWTLSInspectionConfiguration",
                "New-NWFWVpcEndpointAssociation",
                "Remove-NWFWContainerAssociation",
                "Remove-NWFWFirewall",
                "Remove-NWFWFirewallPolicy",
+               "Remove-NWFWFirewallPolicyV2",
                "Remove-NWFWNetworkFirewallTransitGatewayAttachment",
                "Remove-NWFWProxy",
-               "Remove-NWFWProxyConfiguration",
-               "Remove-NWFWProxyRuleGroup",
-               "Remove-NWFWProxyRule",
                "Remove-NWFWResourcePolicy",
                "Remove-NWFWRuleGroup",
                "Remove-NWFWTLSInspectionConfiguration",
@@ -62855,31 +65063,28 @@ $NWFW_SelectMap = @{
                "Get-NWFWFirewall",
                "Get-NWFWFirewallMetadata",
                "Get-NWFWFirewallPolicy",
+               "Get-NWFWFirewallPolicyV2Detail",
                "Get-NWFWFlowOperation",
                "Get-NWFWLoggingConfiguration",
                "Get-NWFWProxyDetail",
-               "Get-NWFWProxyConfigurationDetail",
-               "Get-NWFWProxyRuleDetail",
-               "Get-NWFWProxyRuleGroupDetail",
                "Get-NWFWResourcePolicy",
                "Get-NWFWRuleGroup",
                "Get-NWFWRuleGroupMetadata",
                "Get-NWFWRuleGroupSummary",
                "Get-NWFWTLSInspectionConfiguration",
                "Get-NWFWVpcEndpointAssociation",
-               "Dismount-NWFWRuleGroupsFromProxyConfiguration",
                "Remove-NWFWAvailabilityZone",
                "Unregister-NWFWSubnet",
                "Get-NWFWAnalysisReportResult",
                "Get-NWFWAnalysisReportList",
                "Get-NWFWContainerAssociationList",
+               "Get-NWFWContextStoreList",
                "Get-NWFWFirewallPolicyList",
+               "Get-NWFWFirewallPoliciesV2List",
                "Get-NWFWFirewallList",
                "Get-NWFWFlowOperationResultList",
                "Get-NWFWFlowOperationList",
-               "Get-NWFWProxyList",
-               "Get-NWFWProxyConfigurationList",
-               "Get-NWFWProxyRuleGroupList",
+               "Get-NWFWResourcesInContextStoreList",
                "Get-NWFWRuleGroupList",
                "Get-NWFWResourceTag",
                "Get-NWFWTLSInspectionConfigurationList",
@@ -62899,12 +65104,8 @@ $NWFW_SelectMap = @{
                "Update-NWFWFirewallEncryptionConfiguration",
                "Update-NWFWFirewallPolicy",
                "Update-NWFWFirewallPolicyChangeProtection",
+               "Update-NWFWFirewallPolicyV2",
                "Update-NWFWLoggingConfiguration",
-               "Update-NWFWProxy",
-               "Update-NWFWProxyConfiguration",
-               "Update-NWFWProxyRule",
-               "Update-NWFWProxyRuleGroupPriority",
-               "Update-NWFWProxyRulePriority",
                "Update-NWFWProxySetting",
                "Update-NWFWRuleGroup",
                "Update-NWFWSubnetChangeProtection",
@@ -62920,6 +65121,16 @@ $NSM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.NetworkSecurityManager.DefaultSubnetConnectivity
+        {
+            ($_ -eq "New-NSMPolicy/PolicyConfiguration_IgwFirewallConfig_DefaultSubnetConnectivity") -Or
+            ($_ -eq "Update-NSMPolicy/PolicyConfiguration_IgwFirewallConfig_DefaultSubnetConnectivity")
+        }
+        {
+            $v = "bidirectional","flexible","outbound-only"
+            break
+        }
+
         # Amazon.NetworkSecurityManager.EntityStatusFilter
         {
             ($_ -eq "Get-NSMDeploymentList/Status") -Or
@@ -62946,7 +65157,7 @@ $NSM_Completers = {
         # Amazon.NetworkSecurityManager.PolicyFirewallType
         "New-NSMPolicy/FirewallType"
         {
-            $v = "SHIELD_ADVANCED","WAF"
+            $v = "IGW_FIREWALL","SHIELD_ADVANCED","WAF"
             break
         }
 
@@ -62956,7 +65167,7 @@ $NSM_Completers = {
             ($_ -eq "New-NSMRuleConfiguration/RuleFirewallType")
         }
         {
-            $v = "WAF"
+            $v = "IGW_FIREWALL","WAF"
             break
         }
 
@@ -62968,6 +65179,20 @@ $NSM_Completers = {
         }
         {
             $v = "CONFIGURATION","INSPECTION"
+            break
+        }
+
+        # Amazon.NetworkSecurityManager.ServiceResourceType
+        "Get-NSMProtectedResourceCoverageList/EntityType"
+        {
+            $v = "Deployment","Policy","Rule","Scope","Template"
+            break
+        }
+
+        # Amazon.NetworkSecurityManager.SpecializedScopeType
+        "New-NSMScope/SpecializedScopeType"
+        {
+            $v = "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE"
             break
         }
 
@@ -62984,7 +65209,14 @@ $NSM_Completers = {
         # Amazon.NetworkSecurityManager.TemplateFirewallType
         "New-NSMTemplate/FirewallType"
         {
-            $v = "WAF"
+            $v = "IGW_FIREWALL","WAF"
+            break
+        }
+
+        # Amazon.NetworkSecurityManager.TemplateOwner
+        "Get-NSMTemplateList/TemplateOwner"
+        {
+            $v = "AWS","CUSTOMER"
             break
         }
 
@@ -63014,13 +65246,17 @@ $NSM_Completers = {
 }
 
 $NSM_map = @{
+    "EntityType"=@("Get-NSMProtectedResourceCoverageList")
     "FirewallType"=@("New-NSMPolicy","New-NSMRule","New-NSMTemplate")
+    "PolicyConfiguration_IgwFirewallConfig_DefaultSubnetConnectivity"=@("New-NSMPolicy","Update-NSMPolicy")
     "PolicyConfiguration_WafConfig_ConflictResolution"=@("New-NSMPolicy","Update-NSMPolicy")
     "PolicyConfiguration_WafConfig_ExistingCustomerWebACLResolution"=@("New-NSMPolicy","Update-NSMPolicy")
     "RuleFirewallType"=@("New-NSMRuleConfiguration")
     "RuleType"=@("New-NSMRule","New-NSMRuleConfiguration","Update-NSMRule")
+    "SpecializedScopeType"=@("New-NSMScope")
     "Status"=@("Get-NSMDeploymentList","Get-NSMPolicyList","Get-NSMRuleList","Get-NSMScopeList","Get-NSMTemplateList")
     "SynchronizationStatus"=@("Get-NSMAggregateResourceSynchronizationStatusList","Get-NSMResourceSynchronizationStatusList")
+    "TemplateOwner"=@("Get-NSMTemplateList")
     "WafConfigDataType"=@("New-NSMRuleConfiguration")
 }
 
@@ -63101,8 +65337,10 @@ $NSM_SelectMap = @{
                "Get-NSMAggregateResourceSynchronizationStatusList",
                "Get-NSMDeploymentList",
                "Get-NSMDeploymentSnapshotList",
+               "Get-NSMEntityCoverageList",
                "Get-NSMPolicyList",
                "Get-NSMPolicySnapshotList",
+               "Get-NSMProtectedResourceCoverageList",
                "Get-NSMResourceAssociationList",
                "Get-NSMResourceSynchronizationStatusList",
                "Get-NSMRuleList",
@@ -63138,7 +65376,7 @@ $NFM_Completers = {
             ($_ -eq "Start-NFMQueryWorkloadInsightsTopContributorsData/DestinationCategory")
         }
         {
-            $v = "AMAZON_DYNAMODB","AMAZON_S3","INTER_AZ","INTER_REGION","INTER_VPC","INTRA_AZ","UNCLASSIFIED"
+            $v = "AMAZON_DYNAMODB","AMAZON_S3","AWS_SERVICE","INTERNET","INTER_AZ","INTER_REGION","INTER_VPC","INTRA_AZ","LOCAL_ZONE","TRANSIT_GATEWAY","UNCLASSIFIED"
             break
         }
 
@@ -63150,9 +65388,26 @@ $NFM_Completers = {
         }
 
         # Amazon.NetworkFlowMonitor.MonitorStatus
-        "Get-NFMMonitorList/MonitorStatus"
+        {
+            ($_ -eq "Get-NFMMonitorList/MonitorStatus") -Or
+            ($_ -eq "Get-NFMPerformanceMonitorList/MonitorStatus")
+        }
         {
             $v = "ACTIVE","DELETING","ERROR","INACTIVE","PENDING"
+            break
+        }
+
+        # Amazon.NetworkFlowMonitor.PerformanceMonitorQueryType
+        "Start-NFMQueryPerformanceMonitor/QueryType"
+        {
+            $v = "TOP_PATHS"
+            break
+        }
+
+        # Amazon.NetworkFlowMonitor.PerformanceMonitorType
+        "Get-NFMPerformanceMonitorList/MonitorType"
+        {
+            $v = "VPC"
             break
         }
 
@@ -63177,7 +65432,9 @@ $NFM_Completers = {
 $NFM_map = @{
     "DestinationCategory"=@("Start-NFMQueryMonitorTopContributor","Start-NFMQueryWorkloadInsightsTopContributor","Start-NFMQueryWorkloadInsightsTopContributorsData")
     "MetricName"=@("Start-NFMQueryMonitorTopContributor","Start-NFMQueryWorkloadInsightsTopContributor","Start-NFMQueryWorkloadInsightsTopContributorsData")
-    "MonitorStatus"=@("Get-NFMMonitorList")
+    "MonitorStatus"=@("Get-NFMMonitorList","Get-NFMPerformanceMonitorList")
+    "MonitorType"=@("Get-NFMPerformanceMonitorList")
+    "QueryType"=@("Start-NFMQueryPerformanceMonitor")
 }
 
 _awsArgumentCompleterRegistration $NFM_Completers $NFM_map
@@ -63231,29 +65488,39 @@ $NFM_SelectCompleters = {
 
 $NFM_SelectMap = @{
     "Select"=@("New-NFMMonitor",
+               "New-NFMPerformanceMonitor",
                "New-NFMScope",
                "Remove-NFMMonitor",
+               "Remove-NFMPerformanceMonitor",
                "Remove-NFMScope",
                "Get-NFMMonitor",
+               "Get-NFMMonitorScopeSuggestion",
+               "Get-NFMPerformanceMonitor",
                "Get-NFMQueryResultsMonitorTopContributor",
+               "Get-NFMQueryResultsPerformanceMonitor",
                "Get-NFMQueryResultsWorkloadInsightsTopContributor",
                "Get-NFMQueryResultsWorkloadInsightsTopContributorsData",
                "Get-NFMQueryStatusMonitorTopContributor",
+               "Get-NFMQueryStatusPerformanceMonitor",
                "Get-NFMQueryStatusWorkloadInsightsTopContributor",
                "Get-NFMQueryStatusWorkloadInsightsTopContributorsData",
                "Get-NFMScope",
                "Get-NFMMonitorList",
+               "Get-NFMPerformanceMonitorList",
                "Get-NFMScopeList",
                "Get-NFMResourceTag",
                "Start-NFMQueryMonitorTopContributor",
+               "Start-NFMQueryPerformanceMonitor",
                "Start-NFMQueryWorkloadInsightsTopContributor",
                "Start-NFMQueryWorkloadInsightsTopContributorsData",
                "Stop-NFMQueryMonitorTopContributor",
+               "Stop-NFMQueryPerformanceMonitor",
                "Stop-NFMQueryWorkloadInsightsTopContributor",
                "Stop-NFMQueryWorkloadInsightsTopContributorsData",
                "Add-NFMResourceTag",
                "Remove-NFMResourceTag",
                "Update-NFMMonitor",
+               "Update-NFMPerformanceMonitor",
                "Update-NFMScope")
 }
 
@@ -63284,6 +65551,19 @@ $NMGR_Completers = {
         "Get-NMGRCoreNetworkPolicy/Alias"
         {
             $v = "LATEST","LIVE"
+            break
+        }
+
+        # Amazon.NetworkManager.NatGatewaySupportValue
+        {
+            ($_ -eq "New-NMGRConnectAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRDirectConnectGatewayAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRSiteToSiteVpnAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRVpcAttachment/NatGatewaySupport") -Or
+            ($_ -eq "Update-NMGRAttachmentNatConfiguration/NatGatewaySupport")
+        }
+        {
+            $v = "DISABLE","ENABLE"
             break
         }
 
@@ -63319,6 +65599,7 @@ $NMGR_Completers = {
 $NMGR_map = @{
     "Alias"=@("Get-NMGRCoreNetworkPolicy")
     "AttachmentType"=@("Get-NMGRAttachmentList")
+    "NatGatewaySupport"=@("New-NMGRConnectAttachment","New-NMGRDirectConnectGatewayAttachment","New-NMGRSiteToSiteVpnAttachment","New-NMGRVpcAttachment","Update-NMGRAttachmentNatConfiguration")
     "Options_Protocol"=@("New-NMGRConnectAttachment")
     "PeeringType"=@("Get-NMGRPeeringList")
     "State"=@("Get-NMGRAttachmentList","Get-NMGRPeeringList")
@@ -63376,12 +65657,14 @@ $NMGR_SelectCompleters = {
 $NMGR_SelectMap = @{
     "Select"=@("Confirm-NMGRAttachment",
                "Add-NMGRConnectPeerAssociation",
+               "Add-NMGRContextStore",
                "Register-NMGRCustomerGateway",
                "Register-NMGRLink",
                "Register-NMGRTransitGatewayConnectPeer",
                "New-NMGRConnectAttachment",
                "New-NMGRConnection",
                "New-NMGRConnectPeer",
+               "New-NMGRContextStore",
                "New-NMGRCoreNetwork",
                "New-NMGRCoreNetworkPrefixListAssociation",
                "New-NMGRDevice",
@@ -63396,6 +65679,7 @@ $NMGR_SelectMap = @{
                "Remove-NMGRAttachment",
                "Remove-NMGRConnection",
                "Remove-NMGRConnectPeer",
+               "Remove-NMGRContextStore",
                "Remove-NMGRCoreNetwork",
                "Remove-NMGRCoreNetworkPolicyVersion",
                "Remove-NMGRCoreNetworkPrefixListAssociation",
@@ -63408,6 +65692,7 @@ $NMGR_SelectMap = @{
                "Unregister-NMGRTransitGateway",
                "Get-NMGRGlobalNetwork",
                "Remove-NMGRConnectPeerAssociation",
+               "Unregister-NMGRContextStore",
                "Unregister-NMGRCustomerGateway",
                "Unregister-NMGRLink",
                "Unregister-NMGRTransitGatewayConnectPeer",
@@ -63416,6 +65701,9 @@ $NMGR_SelectMap = @{
                "Get-NMGRConnection",
                "Get-NMGRConnectPeer",
                "Get-NMGRConnectPeerAssociation",
+               "Get-NMGRContextStore",
+               "Get-NMGRContextStoreAssociation",
+               "Get-NMGRContextVersion",
                "Get-NMGRCoreNetwork",
                "Get-NMGRCoreNetworkChangeEvent",
                "Get-NMGRCoreNetworkChangeSet",
@@ -63439,9 +65727,14 @@ $NMGR_SelectMap = @{
                "Get-NMGRTransitGatewayRegistration",
                "Get-NMGRTransitGatewayRouteTableAttachment",
                "Get-NMGRVpcAttachment",
+               "Get-NMGRAttachmentNatConfigurationList",
                "Get-NMGRAttachmentRoutingPolicyAssociationList",
                "Get-NMGRAttachmentList",
                "Get-NMGRConnectPeerList",
+               "Get-NMGRContextChangeList",
+               "Get-NMGRContextList",
+               "Get-NMGRContextStoreAssociationList",
+               "Get-NMGRContextStoreList",
                "Get-NMGRCoreNetworkPolicyVersionList",
                "Get-NMGRCoreNetworkPrefixListAssociationList",
                "Get-NMGRCoreNetworkRoutingInformationList",
@@ -63460,7 +65753,9 @@ $NMGR_SelectMap = @{
                "Start-NMGRRouteAnalysis",
                "Add-NMGRResourceTag",
                "Remove-NMGRResourceTag",
+               "Update-NMGRAttachmentNatConfiguration",
                "Update-NMGRConnection",
+               "Update-NMGRContextStore",
                "Update-NMGRCoreNetwork",
                "Update-NMGRDevice",
                "Update-NMGRDirectConnectGatewayAttachment",
@@ -64004,6 +66299,26 @@ $CWOADMN_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ObservabilityAdmin.CentralizeWithDataProtection
+        {
+            ($_ -eq "New-CWOADMNCentralizationRuleForOrganization/Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection") -Or
+            ($_ -eq "Update-CWOADMNCentralizationRuleForOrganization/Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.DeletionProtection
+        {
+            ($_ -eq "New-CWOADMNCentralizationRuleForOrganization/Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection") -Or
+            ($_ -eq "Update-CWOADMNCentralizationRuleForOrganization/Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection")
+        }
+        {
+            $v = "ENABLED"
+            break
+        }
+
         # Amazon.ObservabilityAdmin.DestinationType
         {
             ($_ -eq "New-CWOADMNTelemetryRule/DestinationConfiguration_DestinationType") -Or
@@ -64100,7 +66415,14 @@ $CWOADMN_Completers = {
             ($_ -eq "Update-CWOADMNTelemetryRuleForOrganization/Rule_ResourceType")
         }
         {
-            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
+            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::CloudWatchOmni","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::NetworkFirewall::Firewall","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.SetupFormat
+        "Get-CWOADMNConnectorTelemetrySetup/Format"
+        {
+            $v = "BICEP"
             break
         }
 
@@ -64136,7 +66458,21 @@ $CWOADMN_Completers = {
             ($_ -eq "Update-CWOADMNTelemetryRuleForOrganization/Rule_TelemetryType")
         }
         {
-            $v = "Logs","Metrics","Traces"
+            $v = "Insights","Logs","Metrics","Traces"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.ThirdPartyTelemetryEnrichmentStatus
+        "Get-CWOADMNThirdPartyTelemetryEnrichmentList/Status"
+        {
+            $v = "Impaired","Initializing","Running","Stopped"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.ThirdPartyTelemetrySource
+        "Get-CWOADMNThirdPartyTelemetryEnrichmentList/TelemetrySource"
+        {
+            $v = "Azure"
             break
         }
 
@@ -64164,16 +66500,21 @@ $CWOADMN_map = @{
     "DestinationConfiguration_DestinationType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "ELBLoadBalancerLoggingParameters_OutputFormat"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "Encryption_SseAlgorithm"=@("New-CWOADMNS3TableIntegration")
+    "Format"=@("Get-CWOADMNConnectorTelemetrySetup")
     "LoggingFilter_DefaultBehavior"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "LogsEncryptionConfiguration_EncryptionConflictResolutionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "LogsEncryptionConfiguration_EncryptionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
+    "Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_Destination_DestinationLogsConfiguration_LogsEncryptionConfiguration_EncryptionScope"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_Destination_DestinationLogsConfiguration_TagPropagationConfiguration_TagConflictResolutionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_DestinationConfiguration_MskMonitoringParameters_EnhancedMonitoring"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "Rule_ResourceType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
+    "Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_TelemetryType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "SignalType"=@("Test-CWOADMNTelemetryPipeline")
     "SourceLogsConfiguration_EncryptedLogGroupStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
+    "Status"=@("Get-CWOADMNThirdPartyTelemetryEnrichmentList")
+    "TelemetrySource"=@("Get-CWOADMNThirdPartyTelemetryEnrichmentList")
     "WAFLoggingParameters_LogType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
 }
 
@@ -64228,18 +66569,23 @@ $CWOADMN_SelectCompleters = {
 
 $CWOADMN_SelectMap = @{
     "Select"=@("New-CWOADMNCentralizationRuleForOrganization",
+               "New-CWOADMNConnector",
                "New-CWOADMNDatasetIntegration",
                "New-CWOADMNS3TableIntegration",
                "New-CWOADMNTelemetryPipeline",
                "New-CWOADMNTelemetryRule",
                "New-CWOADMNTelemetryRuleForOrganization",
                "Remove-CWOADMNCentralizationRuleForOrganization",
+               "Remove-CWOADMNConnector",
                "Remove-CWOADMNDatasetIntegration",
                "Remove-CWOADMNS3TableIntegration",
                "Remove-CWOADMNTelemetryPipeline",
                "Remove-CWOADMNTelemetryRule",
                "Remove-CWOADMNTelemetryRuleForOrganization",
                "Get-CWOADMNCentralizationRuleForOrganization",
+               "Get-CWOADMNConnector",
+               "Get-CWOADMNConnectorTelemetryManifest",
+               "Get-CWOADMNConnectorTelemetrySetup",
                "Get-CWOADMNDatasetIntegration",
                "Get-CWOADMNS3TableIntegration",
                "Get-CWOADMNTelemetryEnrichmentStatus",
@@ -64248,8 +66594,11 @@ $CWOADMN_SelectMap = @{
                "Get-CWOADMNTelemetryPipeline",
                "Get-CWOADMNTelemetryRule",
                "Get-CWOADMNTelemetryRuleForOrganization",
+               "Get-CWOADMNThirdPartyTelemetryEnrichment",
                "Get-CWOADMNCentralizationRulesForOrganizationList",
+               "Get-CWOADMNConnectorList",
                "Get-CWOADMNDatasetIntegrationList",
+               "Get-CWOADMNResourcesByConnectorList",
                "Get-CWOADMNResourceTelemetryList",
                "Get-CWOADMNResourceTelemetryForOrganizationList",
                "Get-CWOADMNS3TableIntegrationList",
@@ -64257,12 +66606,17 @@ $CWOADMN_SelectMap = @{
                "Get-CWOADMNTelemetryPipelineList",
                "Get-CWOADMNTelemetryRuleList",
                "Get-CWOADMNTelemetryRulesForOrganizationList",
+               "Get-CWOADMNThirdPartyTelemetryEnrichmentList",
+               "Write-CWOADMNConnectorTelemetryManifest",
                "Start-CWOADMNTelemetryEnrichment",
                "Start-CWOADMNTelemetryEvaluation",
                "Start-CWOADMNTelemetryEvaluationForOrganization",
+               "Start-CWOADMNTelemetryPipelineRefresh",
+               "Start-CWOADMNThirdPartyTelemetryEnrichment",
                "Stop-CWOADMNTelemetryEnrichment",
                "Stop-CWOADMNTelemetryEvaluation",
                "Stop-CWOADMNTelemetryEvaluationForOrganization",
+               "Stop-CWOADMNThirdPartyTelemetryEnrichment",
                "Add-CWOADMNResourceTag",
                "Test-CWOADMNTelemetryPipeline",
                "Remove-CWOADMNResourceTag",
@@ -64275,7 +66629,7 @@ $CWOADMN_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CWOADMN_SelectCompleters $CWOADMN_SelectMap
-# Argument completions for service Oracle Database@Amazon Web Services
+# Argument completions for service odb
 
 
 $ODB_Completers = {
@@ -64391,6 +66745,13 @@ $ODB_Completers = {
             break
         }
 
+        # Amazon.Odb.ExascaleDbStorageVaultType
+        "Get-ODBExascaleDbStorageVaultList/VaultType"
+        {
+            $v = "DEDICATED_INFRASTRUCTURE","EXASCALE_INFRASTRUCTURE"
+            break
+        }
+
         # Amazon.Odb.ExternalIdType
         {
             ($_ -eq "New-ODBAutonomousDatabase/AdminPasswordSourceConfiguration_CustomerManagedAwsSecret_ExternalIdType") -Or
@@ -64411,6 +66772,8 @@ $ODB_Completers = {
             ($_ -eq "New-ODBCloudVmCluster/LicenseModel") -Or
             ($_ -eq "New-ODBExadbVmCluster/LicenseModel") -Or
             ($_ -eq "Update-ODBAutonomousDatabase/LicenseModel") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/LicenseModel") -Or
+            ($_ -eq "Update-ODBCloudVmCluster/LicenseModel") -Or
             ($_ -eq "Update-ODBExadbVmCluster/LicenseModel")
         }
         {
@@ -64432,6 +66795,7 @@ $ODB_Completers = {
         {
             ($_ -eq "New-ODBCloudAutonomousVmCluster/MaintenanceWindow_PatchingMode") -Or
             ($_ -eq "New-ODBCloudExadataInfrastructure/MaintenanceWindow_PatchingMode") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/MaintenanceWindow_PatchingMode") -Or
             ($_ -eq "Update-ODBCloudExadataInfrastructure/MaintenanceWindow_PatchingMode")
         }
         {
@@ -64450,6 +66814,7 @@ $ODB_Completers = {
         {
             ($_ -eq "New-ODBCloudAutonomousVmCluster/MaintenanceWindow_Preference") -Or
             ($_ -eq "New-ODBCloudExadataInfrastructure/MaintenanceWindow_Preference") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/MaintenanceWindow_Preference") -Or
             ($_ -eq "Update-ODBCloudExadataInfrastructure/MaintenanceWindow_Preference")
         }
         {
@@ -64515,6 +66880,16 @@ $ODB_Completers = {
             break
         }
 
+        # Amazon.Odb.VmStorageType
+        {
+            ($_ -eq "New-ODBCloudVmCluster/VmBackupStorageType") -Or
+            ($_ -eq "New-ODBCloudVmCluster/VmFileSystemStorageType")
+        }
+        {
+            $v = "EXASCALE","LOCAL"
+            break
+        }
+
         # Amazon.Odb.WalletPasswordSource
         "New-ODBAutonomousDatabaseWallet/PasswordSource"
         {
@@ -64549,10 +66924,10 @@ $ODB_map = @{
     "EncryptionKeyConfiguration_AwsEncryptionKey_ExternalIdType"=@("New-ODBAutonomousDatabase","Update-ODBAutonomousDatabase")
     "EncryptionKeyProvider"=@("New-ODBAutonomousDatabase","Update-ODBAutonomousDatabase")
     "KmsAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
-    "LicenseModel"=@("New-ODBAutonomousDatabase","New-ODBCloudAutonomousVmCluster","New-ODBCloudVmCluster","New-ODBExadbVmCluster","Update-ODBAutonomousDatabase","Update-ODBExadbVmCluster")
+    "LicenseModel"=@("New-ODBAutonomousDatabase","New-ODBCloudAutonomousVmCluster","New-ODBCloudVmCluster","New-ODBExadbVmCluster","Update-ODBAutonomousDatabase","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudVmCluster","Update-ODBExadbVmCluster")
     "LongTermBackupSchedule_RepeatCadence"=@("Update-ODBAutonomousDatabase")
-    "MaintenanceWindow_PatchingMode"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudExadataInfrastructure")
-    "MaintenanceWindow_Preference"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudExadataInfrastructure")
+    "MaintenanceWindow_PatchingMode"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudExadataInfrastructure")
+    "MaintenanceWindow_Preference"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudExadataInfrastructure")
     "OpenMode"=@("Update-ODBAutonomousDatabase")
     "PasswordSource"=@("New-ODBAutonomousDatabaseWallet")
     "PasswordSourceConfiguration_CustomerManagedAwsSecret_ExternalIdType"=@("New-ODBAutonomousDatabaseWallet")
@@ -64573,6 +66948,9 @@ $ODB_map = @{
     "StsAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
     "Type"=@("Get-ODBAutonomousDatabaseBackupList")
     "UpdateAction"=@("Update-ODBExadbVmCluster")
+    "VaultType"=@("Get-ODBExascaleDbStorageVaultList")
+    "VmBackupStorageType"=@("New-ODBCloudVmCluster")
+    "VmFileSystemStorageType"=@("New-ODBCloudVmCluster")
     "WalletType"=@("New-ODBAutonomousDatabaseWallet")
     "ZeroEtlAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
 }
@@ -64629,6 +67007,7 @@ $ODB_SelectCompleters = {
 $ODB_SelectMap = @{
     "Select"=@("Approve-ODBMarketplaceRegistration",
                "Add-ODBIamRoleToResource",
+               "Add-ODBVirtualMachinesToCloudVmCluster",
                "Add-ODBVirtualMachinesToExadbVmCluster",
                "New-ODBAutonomousDatabase",
                "New-ODBAutonomousDatabaseBackup",
@@ -64650,6 +67029,7 @@ $ODB_SelectMap = @{
                "Remove-ODBOdbNetwork",
                "Remove-ODBOdbPeeringConnection",
                "Remove-ODBIamRoleFromResource",
+               "Remove-ODBVirtualMachinesFromCloudVmCluster",
                "Remove-ODBVirtualMachinesFromExadbVmCluster",
                "Start-ODBAutonomousDatabaseFailover",
                "Get-ODBAutonomousDatabase",
@@ -64671,6 +67051,7 @@ $ODB_SelectMap = @{
                "Get-ODBAutonomousDatabaseCharacterSetList",
                "Get-ODBAutonomousDatabaseCloneList",
                "Get-ODBAutonomousDatabasePeerList",
+               "Get-ODBAutonomousDatabaseRefreshableCloneList",
                "Get-ODBAutonomousDatabaseList",
                "Get-ODBAutonomousDatabaseVersionList",
                "Get-ODBAutonomousVirtualMachineList",
@@ -64694,6 +67075,7 @@ $ODB_SelectMap = @{
                "Restore-ODBAutonomousDatabase",
                "Invoke-ODBAutonomousDatabaseShrink",
                "Start-ODBAutonomousDatabase",
+               "Start-ODBAutonomousDatabaseRefresh",
                "Start-ODBDbNode",
                "Stop-ODBAutonomousDatabase",
                "Stop-ODBDbNode",
@@ -64702,8 +67084,12 @@ $ODB_SelectMap = @{
                "Remove-ODBResourceTag",
                "Update-ODBAutonomousDatabase",
                "Update-ODBAutonomousDatabaseBackup",
+               "Update-ODBCloudAutonomousVmCluster",
                "Update-ODBCloudExadataInfrastructure",
+               "Update-ODBCloudExadataInfrastructureStorageCapacity",
+               "Update-ODBCloudVmCluster",
                "Update-ODBExadbVmCluster",
+               "Update-ODBExascaleCloudExadataInfrastructure",
                "Update-ODBExascaleDbStorageVault",
                "Update-ODBOdbNetwork",
                "Update-ODBOdbPeeringConnection")
@@ -64886,6 +67272,13 @@ $OMICS_Completers = {
             break
         }
 
+        # Amazon.Omics.RunOutputUriPrefixMode
+        "Start-OMICSRun/OutputUriPrefixMode"
+        {
+            $v = "NONE_WITH_OVERWRITE","SERVICE_DEFINED"
+            break
+        }
+
         # Amazon.Omics.RunRetentionMode
         {
             ($_ -eq "Start-OMICSRunBatch/DefaultRunSetting_RetentionMode") -Or
@@ -65031,6 +67424,7 @@ $OMICS_map = @{
     "Filter_Status"=@("Get-OMICSAnnotationImportJobList","Get-OMICSAnnotationStoreList","Get-OMICSAnnotationStoreVersionList","Get-OMICSReadSetActivationJobList","Get-OMICSReadSetExportJobList","Get-OMICSReadSetImportJobList","Get-OMICSReadSetList","Get-OMICSReferenceImportJobList","Get-OMICSSequenceStoreList","Get-OMICSVariantImportJobList","Get-OMICSVariantStoreList")
     "LogLevel"=@("Start-OMICSRun")
     "NetworkingMode"=@("Start-OMICSRun")
+    "OutputUriPrefixMode"=@("Start-OMICSRun")
     "PartSource"=@("Get-OMICSReadSetUploadPartList","Set-OMICSReadSetPart")
     "ResourceOwner"=@("Get-OMICSShareList")
     "RetentionMode"=@("Start-OMICSRun")
@@ -65250,6 +67644,13 @@ $OS_Completers = {
             break
         }
 
+        # Amazon.OpenSearchService.CutoverTarget
+        "Update-OSClone/CutoverOptions_Target"
+        {
+            $v = "ClonedCluster","PrimaryCluster"
+            break
+        }
+
         # Amazon.OpenSearchService.DataSourceStatus
         "Update-OSDataSource/Status"
         {
@@ -65264,6 +67665,13 @@ $OS_Completers = {
         }
         {
             $v = "CapacityOptimized","Default"
+            break
+        }
+
+        # Amazon.OpenSearchService.DeploymentStrategyOverride
+        "Update-OSDomain/DeploymentStrategyOptions_DeploymentStrategy"
+        {
+            $v = "ClonedBlueGreen"
             break
         }
 
@@ -65428,6 +67836,16 @@ $OS_Completers = {
             break
         }
 
+        # Amazon.OpenSearchService.RetentionAction
+        {
+            ($_ -eq "Update-OSDomain/DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction") -Or
+            ($_ -eq "Update-OSClone/RetentionOptions_RetentionAction")
+        }
+        {
+            $v = "DeletePrimaryCluster","RollbackToPrimaryCluster"
+            break
+        }
+
         # Amazon.OpenSearchService.RolesKeyIdCOption
         {
             ($_ -eq "New-OSDomain/IdentityCenterOptions_RolesKey") -Or
@@ -65478,7 +67896,14 @@ $OS_Completers = {
             ($_ -eq "Update-OSDomainConfig/DomainEndpointOptions_TLSSecurityPolicy")
         }
         {
-            $v = "Policy-Min-TLS-1-0-2019-07","Policy-Min-TLS-1-2-2019-07","Policy-Min-TLS-1-2-PFS-2023-10","Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+            $v = "Policy-Min-TLS-1-0-2019-07","Policy-Min-TLS-1-2-2019-07","Policy-Min-TLS-1-2-FIPS-PQ-2026-10","Policy-Min-TLS-1-2-PFS-2023-10","Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+            break
+        }
+
+        # Amazon.OpenSearchService.TrafficStrategy
+        "Update-OSClone/TrafficSplitOptions_Strategy"
+        {
+            $v = "ShiftReadTrafficPercent"
             break
         }
 
@@ -65510,7 +67935,9 @@ $OS_map = @{
     "ClusterConfig_WarmType"=@("New-OSDomain","Update-OSDomainConfig")
     "ConnectionMode"=@("New-OSOutboundConnection")
     "CrossClusterSearch_SkipUnavailable"=@("New-OSOutboundConnection")
-    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-OSDomain","Update-OSDomainConfig")
+    "CutoverOptions_Target"=@("Update-OSClone")
+    "DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction"=@("Update-OSDomain")
+    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-OSDomain","Update-OSDomain","Update-OSDomainConfig")
     "DomainEndpointOptions_TLSSecurityPolicy"=@("New-OSDomain","Update-OSDomainConfig")
     "DryRunMode"=@("Update-OSDomainConfig")
     "EBSOptions_VolumeType"=@("New-OSDomain","Update-OSDomainConfig")
@@ -65527,11 +67954,13 @@ $OS_map = @{
     "PackageConfiguration_ConfigurationRequirement"=@("New-OSPackage","Update-OSPackage")
     "PackageConfiguration_LicenseRequirement"=@("New-OSPackage","Update-OSPackage")
     "PackageType"=@("New-OSPackage")
+    "RetentionOptions_RetentionAction"=@("Update-OSClone")
     "ScheduleAt"=@("Start-OSServiceSoftwareUpdate","Update-OSScheduledAction")
     "Service"=@("Approve-OSVpcEndpointAccess","Revoke-OSVpcEndpointAccess")
     "SortOrder"=@("Get-OSInsightList")
     "Status"=@("Get-OSDomainMaintenanceList","Update-OSDataSource")
     "Thumb"=@("Send-OSInsightFeedback")
+    "TrafficSplitOptions_Strategy"=@("Update-OSClone")
     "UseCase"=@("New-OSDomain","Update-OSDomainConfig")
 }
 
@@ -65588,6 +68017,7 @@ $OS_SelectMap = @{
     "Select"=@("Approve-OSInboundConnection",
                "Add-OSDataSource",
                "Add-OSDirectQueryDataSource",
+               "Add-OSReplicationPeer",
                "Add-OSResourceTag",
                "Start-OSAssociatePackage",
                "Start-OSOSAssociatePackageList",
@@ -65595,6 +68025,7 @@ $OS_SelectMap = @{
                "Approve-OSVpcEndpointAccess",
                "Stop-OSDomainConfigChange",
                "Stop-OSServiceSoftwareUpdate",
+               "Compare-OSDomainConfiguration",
                "New-OSApplication",
                "New-OSDomain",
                "New-OSIndex",
@@ -65618,6 +68049,7 @@ $OS_SelectMap = @{
                "Get-OSDomainConfig",
                "Get-OSDomainHealth",
                "Get-OSDomainNode",
+               "Get-OSDomainReplication",
                "Get-OSDomainList",
                "Get-OSDryRunProgress",
                "Get-OSInboundConnection",
@@ -65631,6 +68063,7 @@ $OS_SelectMap = @{
                "Dismount-OSDataSource",
                "Start-OSDissociatePackage",
                "Start-OSOSDissociatePackageList",
+               "Start-OSReplicationFailover",
                "Get-OSApplication",
                "Get-OSCapability",
                "Get-OSCompatibleVersion",
@@ -65665,13 +68098,16 @@ $OS_SelectMap = @{
                "Write-OSDefaultApplicationSetting",
                "Register-OSCapability",
                "Deny-OSInboundConnection",
+               "Remove-OSReplicationPeer",
                "Remove-OSResourceTag",
                "Revoke-OSVpcEndpointAccess",
                "Undo-OSServiceSoftwareUpdate",
                "Start-OSDomainMaintenance",
                "Start-OSMigration",
                "Start-OSServiceSoftwareUpdate",
+               "Start-OSReplicationSwitchover",
                "Update-OSApplication",
+               "Update-OSClone",
                "Update-OSDataSource",
                "Update-OSDirectQueryDataSource",
                "Update-OSDomainConfig",
@@ -65684,6 +68120,133 @@ $OS_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $OS_SelectCompleters $OS_SelectMap
+# Argument completions for service Amazon OpenSearch Memory
+
+
+$OSM_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.OpenSearchMemory.BlobContentType
+        "New-OSMEvent/Payload_Blob_ContentType"
+        {
+            $v = "application/pdf","image/jpeg","image/png"
+            break
+        }
+
+        # Amazon.OpenSearchMemory.MemorySortField
+        "Get-OSMMemoryList/SortBy"
+        {
+            $v = "CREATED_AT","UPDATED_AT"
+            break
+        }
+
+        # Amazon.OpenSearchMemory.MetadataMode
+        "Update-OSMMemory/MetadataMode"
+        {
+            $v = "MERGE","REPLACE"
+            break
+        }
+
+        # Amazon.OpenSearchMemory.SortOrder
+        {
+            ($_ -eq "Get-OSMEventList/SortOrder") -Or
+            ($_ -eq "Get-OSMMemoryList/SortOrder")
+        }
+        {
+            $v = "ASC","DESC"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$OSM_map = @{
+    "MetadataMode"=@("Update-OSMMemory")
+    "Payload_Blob_ContentType"=@("New-OSMEvent")
+    "SortBy"=@("Get-OSMMemoryList")
+    "SortOrder"=@("Get-OSMEventList","Get-OSMMemoryList")
+}
+
+_awsArgumentCompleterRegistration $OSM_Completers $OSM_map
+
+$OSM_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.OSM.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$OSM_SelectMap = @{
+    "Select"=@("Get-OSMEventBatch",
+               "New-OSMEvent",
+               "New-OSMMemory",
+               "New-OSMSpace",
+               "Remove-OSMEvent",
+               "Remove-OSMMemory",
+               "Remove-OSMSpace",
+               "Get-OSMEvent",
+               "Get-OSMMemory",
+               "Get-OSMSpace",
+               "Get-OSMEventList",
+               "Get-OSMMemoryList",
+               "Get-OSMSpaceList",
+               "Get-OSMResourceTag",
+               "Search-OSMEvent",
+               "Search-OSMMemory",
+               "Add-OSMResourceTag",
+               "Remove-OSMResourceTag",
+               "Update-OSMMemory",
+               "Update-OSMSpace")
+}
+
+_awsArgumentCompleterRegistration $OSM_SelectCompleters $OSM_SelectMap
 # Argument completions for service OpenSearch Serverless
 
 
@@ -65895,10 +68458,13 @@ $OSS_SelectMap = @{
                "Get-OSSGetEffectiveLifecyclePolicy",
                "Get-OSSGetLifecyclePolicy",
                "Get-OSSGetVpcEndpoint",
+               "Stop-OSSIngestionJob",
                "New-OSSAccessPolicy",
                "New-OSSCollection",
                "New-OSSCollectionGroup",
                "New-OSSIndex",
+               "New-OSSIngestionJob",
+               "New-OSSIngestionStream",
                "New-OSSLifecyclePolicy",
                "New-OSSSecurityConfig",
                "New-OSSSecurityPolicy",
@@ -65907,6 +68473,7 @@ $OSS_SelectMap = @{
                "Remove-OSSCollection",
                "Remove-OSSCollectionGroup",
                "Remove-OSSIndex",
+               "Remove-OSSIngestionStream",
                "Remove-OSSLifecyclePolicy",
                "Remove-OSSSecurityConfig",
                "Remove-OSSSecurityPolicy",
@@ -65914,12 +68481,16 @@ $OSS_SelectMap = @{
                "Get-OSSAccessPolicy",
                "Get-OSSAccountSetting",
                "Get-OSSIndex",
+               "Get-OSSIngestionJob",
+               "Get-OSSIngestionStream",
                "Get-OSSPoliciesStat",
                "Get-OSSSecurityConfig",
                "Get-OSSSecurityPolicy",
                "Get-OSSAccessPolicyList",
                "Get-OSSCollectionGroupList",
                "Get-OSSCollectionList",
+               "Get-OSSIngestionJobList",
+               "Get-OSSIngestionStreamList",
                "Get-OSSLifecyclePolicyList",
                "Get-OSSSecurityConfigList",
                "Get-OSSSecurityPolicyList",
@@ -65971,7 +68542,7 @@ $ORG_Completers = {
             ($_ -eq "Get-ORGEffectivePolicyValidationErrorList/PolicyType")
         }
         {
-            $v = "AISERVICES_OPT_OUT_POLICY","BACKUP_POLICY","BEDROCK_POLICY","CHATBOT_POLICY","DECLARATIVE_POLICY_EC2","GUARDDUTY_POLICY","INSPECTOR_POLICY","NETWORK_SECURITY_DIRECTOR_POLICY","S3_POLICY","SECURITYHUB_POLICY","TAG_POLICY","UPGRADE_ROLLOUT_POLICY"
+            $v = "AISERVICES_OPT_OUT_POLICY","BACKUP_POLICY","BEDROCK_POLICY","CHATBOT_POLICY","DECLARATIVE_POLICY_EC2","GUARDDUTY_POLICY","INSPECTOR_POLICY","NETWORK_SECURITY_DIRECTOR_POLICY","S3_POLICY","SECURITYHUB_CSPM_POLICY","SECURITYHUB_POLICY","TAG_POLICY","UPGRADE_ROLLOUT_POLICY"
             break
         }
 
@@ -66011,7 +68582,7 @@ $ORG_Completers = {
             ($_ -eq "New-ORGPolicy/Type")
         }
         {
-            $v = "AISERVICES_OPT_OUT_POLICY","BACKUP_POLICY","BEDROCK_POLICY","CHATBOT_POLICY","DECLARATIVE_POLICY_EC2","GUARDDUTY_POLICY","INSPECTOR_POLICY","NETWORK_SECURITY_DIRECTOR_POLICY","RESOURCE_CONTROL_POLICY","S3_POLICY","SECURITYHUB_POLICY","SERVICE_CONTROL_POLICY","TAG_POLICY","UPGRADE_ROLLOUT_POLICY"
+            $v = "AISERVICES_OPT_OUT_POLICY","BACKUP_POLICY","BEDROCK_POLICY","CHATBOT_POLICY","DECLARATIVE_POLICY_EC2","GUARDDUTY_POLICY","INSPECTOR_POLICY","NETWORK_SECURITY_DIRECTOR_POLICY","RESOURCE_CONTROL_POLICY","S3_POLICY","SECURITYHUB_CSPM_POLICY","SECURITYHUB_POLICY","SERVICE_CONTROL_POLICY","TAG_POLICY","UPGRADE_ROLLOUT_POLICY"
             break
         }
 
@@ -66797,10 +69368,27 @@ $PCC_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.PartnerCentralChannel.AccountScope
+        "New-PCCRelationship/AccountScope"
+        {
+            $v = "ENTIRE_ORGANIZATION","SPECIFIC_MEMBER_ACCOUNTS"
+            break
+        }
+
         # Amazon.PartnerCentralChannel.AssociationType
         "New-PCCRelationship/AssociationType"
         {
-            $v = "DOWNSTREAM_SELLER","END_CUSTOMER","INTERNAL"
+            $v = "DOWNSTREAM_SELLER","END_CUSTOMER","INTERNAL","MANAGED_SERVICES_END_CUSTOMER"
+            break
+        }
+
+        # Amazon.PartnerCentralChannel.ChannelContractType
+        {
+            ($_ -eq "Get-PCCChannelContractList/ContractType") -Or
+            ($_ -eq "New-PCCChannelContract/ContractType")
+        }
+        {
+            $v = "MANAGED_SERVICES_ATTESTATION"
             break
         }
 
@@ -66842,6 +69430,13 @@ $PCC_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralChannel.ManagedServicesAttestationTypeSortName
+        "Get-PCCChannelContractList/ContractTypeSort_ManagedServicesAttestationTypeSort_SortBy"
+        {
+            $v = "UpdatedAt"
+            break
+        }
+
         # Amazon.PartnerCentralChannel.ParticipantType
         "Get-PCCChannelHandshakeList/ParticipantType"
         {
@@ -66852,7 +69447,17 @@ $PCC_Completers = {
         # Amazon.PartnerCentralChannel.Program
         "New-PCCProgramManagementAccount/Program"
         {
-            $v = "DISTRIBUTION","DISTRIBUTION_SELLER","SOLUTION_PROVIDER"
+            $v = "DISTRIBUTION","DISTRIBUTION_SELLER","MANAGED_SERVICES_PROVIDER","SOLUTION_PROVIDER"
+            break
+        }
+
+        # Amazon.PartnerCentralChannel.ProgramManagementAccountType
+        {
+            ($_ -eq "Get-PCCProgramManagementAccountList/Type") -Or
+            ($_ -eq "New-PCCProgramManagementAccount/Type")
+        }
+        {
+            $v = "MANAGED_SERVICES","RESALE_BILLING_TRANSFER"
             break
         }
 
@@ -66903,6 +69508,7 @@ $PCC_Completers = {
 
         # Amazon.PartnerCentralChannel.SortOrder
         {
+            ($_ -eq "Get-PCCChannelContractList/ContractTypeSort_ManagedServicesAttestationTypeSort_SortOrder") -Or
             ($_ -eq "Get-PCCChannelHandshakeList/ProgramManagementAccountTypeSort_SortOrder") -Or
             ($_ -eq "Get-PCCChannelHandshakeList/RevokeServicePeriodTypeSort_SortOrder") -Or
             ($_ -eq "Get-PCCProgramManagementAccountList/Sort_SortOrder") -Or
@@ -66930,7 +69536,11 @@ $PCC_Completers = {
 }
 
 $PCC_map = @{
+    "AccountScope"=@("New-PCCRelationship")
     "AssociationType"=@("New-PCCRelationship")
+    "ContractType"=@("Get-PCCChannelContractList","New-PCCChannelContract")
+    "ContractTypeSort_ManagedServicesAttestationTypeSort_SortBy"=@("Get-PCCChannelContractList")
+    "ContractTypeSort_ManagedServicesAttestationTypeSort_SortOrder"=@("Get-PCCChannelContractList")
     "HandshakeType"=@("Get-PCCChannelHandshakeList","New-PCCChannelHandshake")
     "ParticipantType"=@("Get-PCCChannelHandshakeList")
     "PartnerLedSupport_Coverage"=@("New-PCCRelationship","Update-PCCRelationship")
@@ -66949,6 +69559,7 @@ $PCC_map = @{
     "StartServicePeriodPayload_ServicePeriodType"=@("New-PCCChannelHandshake")
     "StartServicePeriodTypeSort_SortBy"=@("Get-PCCChannelHandshakeList")
     "StartServicePeriodTypeSort_SortOrder"=@("Get-PCCChannelHandshakeList")
+    "Type"=@("Get-PCCProgramManagementAccountList","New-PCCProgramManagementAccount")
 }
 
 _awsArgumentCompleterRegistration $PCC_Completers $PCC_map
@@ -67002,13 +69613,17 @@ $PCC_SelectCompleters = {
 
 $PCC_SelectMap = @{
     "Select"=@("Approve-PCCChannelHandshake",
+               "Stop-PCCChannelContract",
                "Stop-PCCChannelHandshake",
+               "New-PCCChannelContract",
                "New-PCCChannelHandshake",
                "New-PCCProgramManagementAccount",
                "New-PCCRelationship",
                "Remove-PCCProgramManagementAccount",
                "Remove-PCCRelationship",
+               "Get-PCCChannelContract",
                "Get-PCCRelationship",
+               "Get-PCCChannelContractList",
                "Get-PCCChannelHandshakeList",
                "Get-PCCProgramManagementAccountList",
                "Get-PCCRelationshipList",
@@ -67021,6 +69636,165 @@ $PCC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $PCC_SelectCompleters $PCC_SelectMap
+# Argument completions for service Partner Central Marketing API
+
+
+$PCMG_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.PartnerCentralMarketing.CampaignSortName
+        "Get-PCMGCampaignList/Sort_SortBy"
+        {
+            $v = "CREATED_AT","NAME","START_ON","STATE"
+            break
+        }
+
+        # Amazon.PartnerCentralMarketing.Catalog
+        {
+            ($_ -eq "Disable-PCMGCampaignAsset/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaign/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignAsset/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignAssetActivationTask/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignAssetExportTask/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignAssetList/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignList/Catalog") -Or
+            ($_ -eq "Get-PCMGCampaignTemplate/Catalog") -Or
+            ($_ -eq "Get-PCMGSocialConnectionList/Catalog") -Or
+            ($_ -eq "New-PCMGCampaign/Catalog") -Or
+            ($_ -eq "New-PCMGCampaignAssetBatch/Catalog") -Or
+            ($_ -eq "New-PCMGSocialConnectionAuthorizationUrl/Catalog") -Or
+            ($_ -eq "Remove-PCMGCampaign/Catalog") -Or
+            ($_ -eq "Remove-PCMGCampaignAsset/Catalog") -Or
+            ($_ -eq "Remove-PCMGSocialConnection/Catalog") -Or
+            ($_ -eq "Search-PCMGCampaignTemplate/Catalog") -Or
+            ($_ -eq "Start-PCMGCampaignAssetActivationTask/Catalog") -Or
+            ($_ -eq "Start-PCMGCampaignAssetExportTask/Catalog") -Or
+            ($_ -eq "Update-PCMGCampaign/Catalog") -Or
+            ($_ -eq "Update-PCMGCampaignAsset/Catalog")
+        }
+        {
+            $v = "AWS","Sandbox"
+            break
+        }
+
+        # Amazon.PartnerCentralMarketing.Platform
+        {
+            ($_ -eq "Get-PCMGSocialConnectionList/Platform") -Or
+            ($_ -eq "New-PCMGSocialConnectionAuthorizationUrl/Platform")
+        }
+        {
+            $v = "FACEBOOK","LINKEDIN","X"
+            break
+        }
+
+        # Amazon.PartnerCentralMarketing.SendMode
+        "Update-PCMGCampaignAsset/SendMode"
+        {
+            $v = "ON_ACTIVATION","SCHEDULED"
+            break
+        }
+
+        # Amazon.PartnerCentralMarketing.SortOrder
+        "Get-PCMGCampaignList/Sort_SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PCMG_map = @{
+    "Catalog"=@("Disable-PCMGCampaignAsset","Get-PCMGCampaign","Get-PCMGCampaignAsset","Get-PCMGCampaignAssetActivationTask","Get-PCMGCampaignAssetExportTask","Get-PCMGCampaignAssetList","Get-PCMGCampaignList","Get-PCMGCampaignTemplate","Get-PCMGSocialConnectionList","New-PCMGCampaign","New-PCMGCampaignAssetBatch","New-PCMGSocialConnectionAuthorizationUrl","Remove-PCMGCampaign","Remove-PCMGCampaignAsset","Remove-PCMGSocialConnection","Search-PCMGCampaignTemplate","Start-PCMGCampaignAssetActivationTask","Start-PCMGCampaignAssetExportTask","Update-PCMGCampaign","Update-PCMGCampaignAsset")
+    "Platform"=@("Get-PCMGSocialConnectionList","New-PCMGSocialConnectionAuthorizationUrl")
+    "SendMode"=@("Update-PCMGCampaignAsset")
+    "Sort_SortBy"=@("Get-PCMGCampaignList")
+    "Sort_SortOrder"=@("Get-PCMGCampaignList")
+}
+
+_awsArgumentCompleterRegistration $PCMG_Completers $PCMG_map
+
+$PCMG_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.PCMG.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PCMG_SelectMap = @{
+    "Select"=@("New-PCMGCampaignAssetBatch",
+               "New-PCMGCampaign",
+               "New-PCMGSocialConnectionAuthorizationUrl",
+               "Disable-PCMGCampaignAsset",
+               "Remove-PCMGCampaign",
+               "Remove-PCMGCampaignAsset",
+               "Remove-PCMGSocialConnection",
+               "Get-PCMGCampaign",
+               "Get-PCMGCampaignAsset",
+               "Get-PCMGCampaignAssetActivationTask",
+               "Get-PCMGCampaignAssetExportTask",
+               "Get-PCMGCampaignTemplate",
+               "Get-PCMGCampaignAssetList",
+               "Get-PCMGCampaignList",
+               "Get-PCMGSocialConnectionList",
+               "Get-PCMGResourceTag",
+               "Search-PCMGCampaignTemplate",
+               "Start-PCMGCampaignAssetActivationTask",
+               "Start-PCMGCampaignAssetExportTask",
+               "Add-PCMGResourceTag",
+               "Remove-PCMGResourceTag",
+               "Update-PCMGCampaign",
+               "Update-PCMGCampaignAsset")
+}
+
+_awsArgumentCompleterRegistration $PCMG_SelectCompleters $PCMG_SelectMap
 # Argument completions for service Partner Central Revenue Measurement API
 
 
@@ -67031,8 +69805,8 @@ $PCRM_Completers = {
     {
         # Amazon.PartnerCentralRevenueMeasurement.AllocationStatus
         {
-            ($_ -eq "Get-PCRMMarketplaceRevenueShareAllocationList/Status") -Or
             ($_ -eq "Update-PCRMMarketplaceRevenueShareAllocation/Status") -Or
+            ($_ -eq "Get-PCRMMarketplaceRevenueShareAllocationList/StatusFilter") -Or
             ($_ -eq "Get-PCRMRevenueAttributionAllocationList/StatusFilter")
         }
         {
@@ -67062,6 +69836,7 @@ $PCRM_Completers = {
             ($_ -eq "New-PCRMMarketplaceRevenueShareAllocation/Catalog") -Or
             ($_ -eq "New-PCRMRevenueAttribution/Catalog") -Or
             ($_ -eq "Start-PCRMRevenueAttributionAllocationsTask/Catalog") -Or
+            ($_ -eq "Update-PCRMMarketplaceRevenueShare/Catalog") -Or
             ($_ -eq "Update-PCRMMarketplaceRevenueShareAllocation/Catalog") -Or
             ($_ -eq "Update-PCRMRevenueAttribution/Catalog")
         }
@@ -67119,11 +69894,11 @@ $PCRM_Completers = {
 }
 
 $PCRM_map = @{
-    "Catalog"=@("Get-PCRMMarketplaceRevenueShare","Get-PCRMMarketplaceRevenueShareAllocation","Get-PCRMMarketplaceRevenueShareAllocationList","Get-PCRMMarketplaceRevenueShareList","Get-PCRMRevenueAttribution","Get-PCRMRevenueAttributionAllocation","Get-PCRMRevenueAttributionAllocationList","Get-PCRMRevenueAttributionAllocationsTask","Get-PCRMRevenueAttributionList","New-PCRMMarketplaceRevenueShare","New-PCRMMarketplaceRevenueShareAllocation","New-PCRMRevenueAttribution","Start-PCRMRevenueAttributionAllocationsTask","Update-PCRMMarketplaceRevenueShareAllocation","Update-PCRMRevenueAttribution")
+    "Catalog"=@("Get-PCRMMarketplaceRevenueShare","Get-PCRMMarketplaceRevenueShareAllocation","Get-PCRMMarketplaceRevenueShareAllocationList","Get-PCRMMarketplaceRevenueShareList","Get-PCRMRevenueAttribution","Get-PCRMRevenueAttributionAllocation","Get-PCRMRevenueAttributionAllocationList","Get-PCRMRevenueAttributionAllocationsTask","Get-PCRMRevenueAttributionList","New-PCRMMarketplaceRevenueShare","New-PCRMMarketplaceRevenueShareAllocation","New-PCRMRevenueAttribution","Start-PCRMRevenueAttributionAllocationsTask","Update-PCRMMarketplaceRevenueShare","Update-PCRMMarketplaceRevenueShareAllocation","Update-PCRMRevenueAttribution")
     "SortBy"=@("Get-PCRMMarketplaceRevenueShareAllocationList","Get-PCRMMarketplaceRevenueShareList","Get-PCRMRevenueAttributionAllocationList","Get-PCRMRevenueAttributionList")
     "SortOrder"=@("Get-PCRMMarketplaceRevenueShareAllocationList","Get-PCRMMarketplaceRevenueShareList","Get-PCRMRevenueAttributionAllocationList","Get-PCRMRevenueAttributionList")
-    "Status"=@("Get-PCRMMarketplaceRevenueShareAllocationList","Update-PCRMMarketplaceRevenueShareAllocation")
-    "StatusFilter"=@("Get-PCRMRevenueAttributionAllocationList")
+    "Status"=@("Update-PCRMMarketplaceRevenueShareAllocation")
+    "StatusFilter"=@("Get-PCRMMarketplaceRevenueShareAllocationList","Get-PCRMRevenueAttributionAllocationList")
     "TenancyModel"=@("New-PCRMRevenueAttribution")
 }
 
@@ -67193,6 +69968,7 @@ $PCRM_SelectMap = @{
                "Start-PCRMRevenueAttributionAllocationsTask",
                "Add-PCRMResourceTag",
                "Remove-PCRMResourceTag",
+               "Update-PCRMMarketplaceRevenueShare",
                "Update-PCRMMarketplaceRevenueShareAllocation",
                "Update-PCRMRevenueAttribution")
 }
@@ -67226,6 +70002,46 @@ $PC_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralSelling.BulkFileFormat
+        {
+            ($_ -eq "Start-PCOpportunityBulkJob/FileFormat") -Or
+            ($_ -eq "Get-PCOpportunityBulkJobReportUrl/ReportFormat")
+        }
+        {
+            $v = "CSV"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.BulkJobStatus
+        {
+            ($_ -eq "Get-PCCustomerAccountBulkJobList/Filter_Status") -Or
+            ($_ -eq "Get-PCOpportunityBulkJobList/Status")
+        }
+        {
+            $v = "COMPLETED","FAILED","IN_PROGRESS","SUBMITTED"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.BulkRecordStatus
+        {
+            ($_ -eq "Get-PCCustomerAccountBulkJobResultList/Status") -Or
+            ($_ -eq "Get-PCOpportunityBulkJobResultList/Status")
+        }
+        {
+            $v = "FAILED","SUCCEEDED"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.BulkReportType
+        {
+            ($_ -eq "Get-PCCustomerAccountBulkJobReportUrl/ReportType") -Or
+            ($_ -eq "Get-PCOpportunityBulkJobReportUrl/ReportType")
+        }
+        {
+            $v = "ALL_RECORDS","FAILED_RECORDS"
+            break
+        }
+
         # Amazon.PartnerCentralSelling.ClosedLostReason
         {
             ($_ -eq "Invoke-PCCreateOpportunity/LifeCycle_ClosedLostReason") -Or
@@ -67246,13 +70062,24 @@ $PC_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralSelling.ContactWindow
+        "Invoke-PCCreateEngagementInvitation/Invitation_Payload_AccountPlanningInvitation_PreferredContact_Window"
+        {
+            $v = "AFTERNOON","EVENING","MORNING"
+            break
+        }
+
         # Amazon.PartnerCentralSelling.CountryCode
         {
+            ($_ -eq "New-PCCustomerAccount/Account_Address_CountryCode") -Or
+            ($_ -eq "Update-PCCustomerAccount/Account_Address_CountryCode") -Or
             ($_ -eq "Invoke-PCCreateOpportunity/Address_CountryCode") -Or
             ($_ -eq "Update-PCOpportunity/Address_CountryCode") -Or
             ($_ -eq "New-PCEngagementContext/Customer_CountryCode") -Or
             ($_ -eq "Update-PCEngagementContext/Customer_CountryCode") -Or
+            ($_ -eq "Invoke-PCCreateEngagementInvitation/Invitation_Payload_AccountPlanningInvitation_Customer_CountryCode") -Or
             ($_ -eq "Invoke-PCCreateEngagementInvitation/Invitation_Payload_OpportunityInvitation_Customer_CountryCode") -Or
+            ($_ -eq "New-PCEngagementContext/Payload_CustomerAccount_Customer_CountryCode") -Or
             ($_ -eq "New-PCEngagementContext/Payload_ProspectingResult_Aws_Customer_Country") -Or
             ($_ -eq "Update-PCEngagementContext/Payload_ProspectingResult_Aws_Customer_Country")
         }
@@ -67277,7 +70104,21 @@ $PC_Completers = {
             ($_ -eq "Update-PCEngagementContext/Type")
         }
         {
-            $v = "CustomerProject","Lead","ProspectingResult"
+            $v = "CustomerAccount","CustomerProject","Lead","ProspectingResult"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.EngagementGroupSortName
+        "Get-PCEngagementGroupList/Sort_SortBy"
+        {
+            $v = "Count","UpdatedAt"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.EngagementSearchSortName
+        "Search-PCEngagement/Sort_SortBy"
+        {
+            $v = "CreatedAt","EngagementId","LastModifiedAt","LeadCustomerAwsMaturity","LeadCustomerCompanyName","LeadCustomerCountryCode","LeadCustomerIndustry","LeadCustomerMarketSegment","LeadInteractionsContactBusinessTitle","LeadInteractionsContactFirstName","LeadInteractionsContactLastName","LeadInteractionsUsecase","LeadQualificationStatus","LeadReadinessScore","MemberCount","PartnerId","ProspectingCustomerCompanySize","ProspectingCustomerCountry","ProspectingCustomerGeo","ProspectingCustomerIndustry","ProspectingCustomerRegion","ProspectingCustomerSegment","ProspectingInsightsMarketplaceEngagementScore","ProspectingInsightsSolutionCategory","ProspectingInsightsSolutionSubCategory","Title"
             break
         }
 
@@ -67358,6 +70199,13 @@ $PC_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralSelling.OpportunitySearchSortName
+        "Search-PCOpportunity/Sort_SortBy"
+        {
+            $v = "ApnPrograms","AwsAccountId","CosellMotion","CountryCode","CreatedDate","CustomerCompanyName","EngagementScore","EstimatedMrr","Industry","LastModifiedDate","NextStep","OfferId","OfferSetId","OpportunityId","OpportunityOwner","OpportunityType","Origin","PartnerOpportunityIdentifier","PartnerProjectTitle","ReviewStatus","Stage","Tags","TargetCloseDate"
+            break
+        }
+
         # Amazon.PartnerCentralSelling.OpportunitySortName
         "Get-PCOpportunityList/Sort_SortBy"
         {
@@ -67367,6 +70215,7 @@ $PC_Completers = {
 
         # Amazon.PartnerCentralSelling.OpportunityType
         {
+            ($_ -eq "Invoke-PCCreateEngagementInvitation/Invitation_Payload_OpportunityInvitation_OpportunityType") -Or
             ($_ -eq "Invoke-PCCreateOpportunity/OpportunityType") -Or
             ($_ -eq "Update-PCOpportunity/OpportunityType")
         }
@@ -67386,6 +70235,13 @@ $PC_Completers = {
         "Get-PCProspectingFromEngagementTaskList/Sort_SortBy"
         {
             $v = "FailedEngagementCount","StartTime","TaskName"
+            break
+        }
+
+        # Amazon.PartnerCentralSelling.ReadinessLevel
+        "Get-PCEngagementGroupList/ReadinessLevel"
+        {
+            $v = "LowPotential","MarketingReady","SalesReady"
             break
         }
 
@@ -67456,6 +70312,13 @@ $PC_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralSelling.SortableField
+        "Search-PCCustomerAccount/Sort_SortBy"
+        {
+            $v = "COMPANY_NAME","CREATED_DATE","LAST_MODIFIED_DATE","MARKETPLACE_ENGAGEMENT_SCORE","SOLUTION_SCORE"
+            break
+        }
+
         # Amazon.PartnerCentralSelling.SortBy
         "Get-PCResourceSnapshotJobList/Sort_SortBy"
         {
@@ -67467,13 +70330,17 @@ $PC_Completers = {
         {
             ($_ -eq "Get-PCEngagementByAcceptingInvitationTaskList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCEngagementFromOpportunityTaskList/Sort_SortOrder") -Or
+            ($_ -eq "Get-PCEngagementGroupList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCEngagementInvitationList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCEngagementList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCOpportunityFromEngagementTaskList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCOpportunityList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCProspectingFromEngagementTaskList/Sort_SortOrder") -Or
             ($_ -eq "Get-PCResourceSnapshotJobList/Sort_SortOrder") -Or
-            ($_ -eq "Get-PCSolutionList/Sort_SortOrder")
+            ($_ -eq "Get-PCSolutionList/Sort_SortOrder") -Or
+            ($_ -eq "Search-PCCustomerAccount/Sort_SortOrder") -Or
+            ($_ -eq "Search-PCEngagement/Sort_SortOrder") -Or
+            ($_ -eq "Search-PCOpportunity/Sort_SortOrder")
         }
         {
             $v = "ASCENDING","DESCENDING"
@@ -67509,13 +70376,19 @@ $PC_Completers = {
 }
 
 $PC_map = @{
+    "Account_Address_CountryCode"=@("New-PCCustomerAccount","Update-PCCustomerAccount")
     "Account_Industry"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "Address_CountryCode"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "AwsSubmission_InvolvementType"=@("Invoke-PCStartEngagementFromOpportunityTask")
     "AwsSubmission_Visibility"=@("Invoke-PCStartEngagementFromOpportunityTask")
     "Customer_CountryCode"=@("New-PCEngagementContext","Update-PCEngagementContext")
+    "FileFormat"=@("Start-PCOpportunityBulkJob")
+    "Filter_Status"=@("Get-PCCustomerAccountBulkJobList")
+    "Invitation_Payload_AccountPlanningInvitation_Customer_CountryCode"=@("Invoke-PCCreateEngagementInvitation")
+    "Invitation_Payload_AccountPlanningInvitation_PreferredContact_Window"=@("Invoke-PCCreateEngagementInvitation")
     "Invitation_Payload_OpportunityInvitation_Customer_CountryCode"=@("Invoke-PCCreateEngagementInvitation")
     "Invitation_Payload_OpportunityInvitation_Customer_Industry"=@("Invoke-PCCreateEngagementInvitation")
+    "Invitation_Payload_OpportunityInvitation_OpportunityType"=@("Invoke-PCCreateEngagementInvitation")
     "InvolvementType"=@("Submit-PCOpportunity")
     "LifeCycle_ClosedLostReason"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "LifeCycle_ReviewStatus"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
@@ -67526,18 +70399,22 @@ $PC_map = @{
     "OpportunityType"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "Origin"=@("Invoke-PCCreateOpportunity")
     "ParticipantType"=@("Get-PCEngagementInvitationList")
+    "Payload_CustomerAccount_Customer_CountryCode"=@("New-PCEngagementContext")
     "Payload_CustomerProject_Customer_Industry"=@("New-PCEngagementContext","Update-PCEngagementContext")
     "Payload_ProspectingResult_Aws_Customer_Country"=@("New-PCEngagementContext","Update-PCEngagementContext")
     "Payload_ProspectingResult_Aws_Customer_Industry"=@("New-PCEngagementContext","Update-PCEngagementContext")
     "Project_AwsPartition"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "Project_CompetitorName"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "Project_ExpectedContractDuration_Term"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
+    "ReadinessLevel"=@("Get-PCEngagementGroupList")
     "RelatedEntityType"=@("Invoke-PCAssociateOpportunity","Invoke-PCDisassociateOpportunity")
+    "ReportFormat"=@("Get-PCOpportunityBulkJobReportUrl")
+    "ReportType"=@("Get-PCCustomerAccountBulkJobReportUrl","Get-PCOpportunityBulkJobReportUrl")
     "ResourceType"=@("Get-PCEngagementResourceAssociationList","Get-PCResourceSnapshot","Get-PCResourceSnapshotList","Invoke-PCResourceSnapshot","Invoke-PCResourceSnapshotJob")
     "SoftwareRevenue_DeliveryModel"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
-    "Sort_SortBy"=@("Get-PCEngagementByAcceptingInvitationTaskList","Get-PCEngagementFromOpportunityTaskList","Get-PCEngagementInvitationList","Get-PCEngagementList","Get-PCOpportunityFromEngagementTaskList","Get-PCOpportunityList","Get-PCProspectingFromEngagementTaskList","Get-PCResourceSnapshotJobList","Get-PCSolutionList")
-    "Sort_SortOrder"=@("Get-PCEngagementByAcceptingInvitationTaskList","Get-PCEngagementFromOpportunityTaskList","Get-PCEngagementInvitationList","Get-PCEngagementList","Get-PCOpportunityFromEngagementTaskList","Get-PCOpportunityList","Get-PCProspectingFromEngagementTaskList","Get-PCResourceSnapshotJobList","Get-PCSolutionList")
-    "Status"=@("Get-PCResourceSnapshotJobList")
+    "Sort_SortBy"=@("Get-PCEngagementByAcceptingInvitationTaskList","Get-PCEngagementFromOpportunityTaskList","Get-PCEngagementGroupList","Get-PCEngagementInvitationList","Get-PCEngagementList","Get-PCOpportunityFromEngagementTaskList","Get-PCOpportunityList","Get-PCProspectingFromEngagementTaskList","Get-PCResourceSnapshotJobList","Get-PCSolutionList","Search-PCCustomerAccount","Search-PCEngagement","Search-PCOpportunity")
+    "Sort_SortOrder"=@("Get-PCEngagementByAcceptingInvitationTaskList","Get-PCEngagementFromOpportunityTaskList","Get-PCEngagementGroupList","Get-PCEngagementInvitationList","Get-PCEngagementList","Get-PCOpportunityFromEngagementTaskList","Get-PCOpportunityList","Get-PCProspectingFromEngagementTaskList","Get-PCResourceSnapshotJobList","Get-PCSolutionList","Search-PCCustomerAccount","Search-PCEngagement","Search-PCOpportunity")
+    "Status"=@("Get-PCCustomerAccountBulkJobResultList","Get-PCOpportunityBulkJobList","Get-PCOpportunityBulkJobResultList","Get-PCResourceSnapshotJobList")
     "Type"=@("New-PCEngagementContext","Update-PCEngagementContext")
     "Value_CurrencyCode"=@("Invoke-PCCreateOpportunity","Update-PCOpportunity")
     "Visibility"=@("Submit-PCOpportunity")
@@ -67596,29 +70473,41 @@ $PC_SelectMap = @{
     "Select"=@("Invoke-PCAcceptEngagementInvitation",
                "Invoke-PCAssignOpportunity",
                "Invoke-PCAssociateOpportunity",
+               "New-PCCustomerAccount",
                "Invoke-PCCreateEngagement",
                "New-PCEngagementContext",
                "Invoke-PCCreateEngagementInvitation",
                "Invoke-PCCreateOpportunity",
                "Invoke-PCResourceSnapshot",
                "Invoke-PCResourceSnapshotJob",
+               "Remove-PCCustomerAccount",
                "Remove-PCResourceSnapshotJob",
                "Invoke-PCDisassociateOpportunity",
                "Get-PCAwsOpportunitySummary",
+               "Get-PCCustomerAccount",
+               "Get-PCCustomerAccountBulkJob",
+               "Get-PCCustomerAccountBulkJobReportUrl",
+               "Get-PCCustomerAccountStatistic",
                "Get-PCEngagement",
                "Get-PCEngagementInvitation",
                "Get-PCOpportunity",
+               "Get-PCOpportunityBulkJobReportUrl",
                "Get-PCProspectingFromEngagementTask",
                "Get-PCResourceSnapshot",
                "Get-PCResourceSnapshotJob",
                "Get-PCSellingSystemSetting",
+               "Get-PCCustomerAccountBulkJobResultList",
+               "Get-PCCustomerAccountBulkJobList",
                "Get-PCEngagementByAcceptingInvitationTaskList",
                "Get-PCEngagementFromOpportunityTaskList",
+               "Get-PCEngagementGroupList",
                "Get-PCEngagementInvitationList",
                "Get-PCEngagementMemberList",
                "Get-PCEngagementResourceAssociationList",
                "Get-PCEngagementList",
                "Get-PCOpportunityList",
+               "Get-PCOpportunityBulkJobResultList",
+               "Get-PCOpportunityBulkJobList",
                "Get-PCOpportunityFromEngagementTaskList",
                "Get-PCProspectingFromEngagementTaskList",
                "Get-PCResourceSnapshotJobList",
@@ -67627,8 +70516,13 @@ $PC_SelectMap = @{
                "Get-PCResourceTag",
                "Write-PCSellingSystemSetting",
                "Invoke-PCRejectEngagementInvitation",
+               "Search-PCCustomerAccount",
+               "Search-PCEngagement",
+               "Search-PCOpportunity",
+               "Start-PCCustomerAccountBulkJob",
                "Invoke-PCStartEngagementByAcceptingInvitationTask",
                "Invoke-PCStartEngagementFromOpportunityTask",
+               "Start-PCOpportunityBulkJob",
                "Start-PCOpportunityFromEngagementTask",
                "Start-PCProspectingFromEngagementTask",
                "Start-PCResourceSnapshotJob",
@@ -67636,6 +70530,7 @@ $PC_SelectMap = @{
                "Submit-PCOpportunity",
                "Add-PCResourceTag",
                "Remove-PCResourceTag",
+               "Update-PCCustomerAccount",
                "Update-PCEngagementContext",
                "Update-PCOpportunity")
 }
@@ -68341,6 +71236,108 @@ $PAYCC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $PAYCC_SelectCompleters $PAYCC_SelectMap
+# Argument completions for service AWS Payments
+
+
+$PAYM_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.Payments.BalanceType
+        "Get-PAYMAccountBalance/BalanceType"
+        {
+            $v = "INVOICES_DUE","INVOICES_PAST_DUE","OUTSTANDING_CREDIT_MEMOS"
+            break
+        }
+
+        # Amazon.Payments.FinancialRecordSortField
+        "Get-PAYMFinancialRecordList/SortBy"
+        {
+            $v = "ISSUED_AT"
+            break
+        }
+
+        # Amazon.Payments.SortOrder
+        "Get-PAYMFinancialRecordList/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PAYM_map = @{
+    "BalanceType"=@("Get-PAYMAccountBalance")
+    "SortBy"=@("Get-PAYMFinancialRecordList")
+    "SortOrder"=@("Get-PAYMFinancialRecordList")
+}
+
+_awsArgumentCompleterRegistration $PAYM_Completers $PAYM_map
+
+$PAYM_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.PAYM.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PAYM_SelectMap = @{
+    "Select"=@("Get-PAYMFinancialRecordBatch",
+               "Get-PAYMAccountBalance",
+               "Get-PAYMFinancialRecord",
+               "Get-PAYMPaymentInstrument",
+               "Get-PAYMFinancialRecordList",
+               "Get-PAYMPaymentInstrumentList")
+}
+
+_awsArgumentCompleterRegistration $PAYM_SelectCompleters $PAYM_SelectMap
 # Argument completions for service Pca Connector Ad
 
 
@@ -68662,6 +71659,56 @@ $PCS_Completers = {
             break
         }
 
+        # Amazon.PCS.DeepHealthCheckOnStartProfile
+        {
+            ($_ -eq "New-PCSComputeNodeGroup/InstanceHealthChecks_DeepHealthChecks_OnStart_Profile") -Or
+            ($_ -eq "Update-PCSComputeNodeGroup/InstanceHealthChecks_DeepHealthChecks_OnStart_Profile")
+        }
+        {
+            $v = "LONG","MEDIUM","NONE","QUICK"
+            break
+        }
+
+        # Amazon.PCS.DeepHealthCheckOnStartRepairAction
+        {
+            ($_ -eq "New-PCSComputeNodeGroup/InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction") -Or
+            ($_ -eq "Update-PCSComputeNodeGroup/InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction")
+        }
+        {
+            $v = "AUTO","ISOLATE","NONE","REPLACE"
+            break
+        }
+
+        # Amazon.PCS.HealthMonitoringMode
+        {
+            ($_ -eq "New-PCSComputeNodeGroup/InstanceHealthChecks_HealthMonitoring_Mode") -Or
+            ($_ -eq "Update-PCSComputeNodeGroup/InstanceHealthChecks_HealthMonitoring_Mode")
+        }
+        {
+            $v = "NONE","STANDARD"
+            break
+        }
+
+        # Amazon.PCS.HealthMonitoringRepairAction
+        {
+            ($_ -eq "New-PCSComputeNodeGroup/InstanceHealthChecks_HealthMonitoring_RepairAction") -Or
+            ($_ -eq "Update-PCSComputeNodeGroup/InstanceHealthChecks_HealthMonitoring_RepairAction")
+        }
+        {
+            $v = "AUTO","ISOLATE","NONE","REPLACE"
+            break
+        }
+
+        # Amazon.PCS.LaunchTemplateMode
+        {
+            ($_ -eq "New-PCSComputeNodeGroup/LaunchTemplateMode") -Or
+            ($_ -eq "Update-PCSComputeNodeGroup/LaunchTemplateMode")
+        }
+        {
+            $v = "CUSTOM","MANAGED"
+            break
+        }
+
         # Amazon.PCS.NetworkType
         "New-PCSCluster/Networking_NetworkType"
         {
@@ -68733,6 +71780,11 @@ $PCS_Completers = {
 
 $PCS_map = @{
     "Accounting_Mode"=@("New-PCSCluster","Update-PCSCluster")
+    "InstanceHealthChecks_DeepHealthChecks_OnStart_Profile"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
+    "InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
+    "InstanceHealthChecks_HealthMonitoring_Mode"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
+    "InstanceHealthChecks_HealthMonitoring_RepairAction"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
+    "LaunchTemplateMode"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
     "Networking_NetworkType"=@("New-PCSCluster")
     "NodeLifecycleActions_ScriptCachingPolicy"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
     "PurchaseOption"=@("New-PCSComputeNodeGroup","Update-PCSComputeNodeGroup")
@@ -70368,6 +73420,13 @@ $POL_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.Polly.CustomVoiceLanguageCode
+        "New-POLVoice/LanguageCode"
+        {
+            $v = "de-DE","en-US","es-US","fr-FR","hi-IN","it-IT","pt-BR"
+            break
+        }
+
         # Amazon.Polly.Engine
         {
             ($_ -eq "Get-POLSpeech/Engine") -Or
@@ -70423,7 +73482,7 @@ $POL_Completers = {
             ($_ -eq "Start-POLSpeechSynthesisTask/VoiceId")
         }
         {
-            $v = "Aditi","Adriano","Ambre","Amy","Andres","Aria","Arlet","Arthur","Astrid","Ayanda","Beatrice","Bianca","Brian","Burcu","Camila","Carla","Carmen","Celine","Chantal","Conchita","Cristiano","Daniel","Danielle","Dora","Elin","Emma","Enrique","Ewa","Filiz","Florian","Gabrielle","Geraint","Giorgio","Gregory","Gwyneth","Hala","Hannah","Hans","Hiujin","Ida","Ines","Isabelle","Ivy","Jacek","Jan","Jasmine","Jihye","Jitka","Joanna","Joey","Justin","Kajal","Karl","Kazuha","Kendra","Kevin","Kimberly","Laura","Lea","Lennart","Liam","Lisa","Liv","Lorenzo","Lotte","Lucia","Lupe","Mads","Maja","Marlene","Mathieu","Matthew","Maxim","Mia","Miguel","Mizuki","Naja","Niamh","Nicole","Ola","Olivia","Pedro","Penelope","Raveena","Remi","Ricardo","Ruben","Russell","Ruth","Sabrina","Salli","Seoyeon","Sergio","Sofie","Stephen","Suvi","Takumi","Tatyana","Thiago","Tiffany","Tomoko","Vicki","Vitoria","Zayd","Zeina","Zhiyu"
+            $v = "Aditi","Adriano","Ambre","Amy","Andres","Aria","Arjun","Arlet","Arthur","Astrid","Ayanda","Beatrice","Bianca","Brian","Burcu","Camila","Carla","Carlos","Carmen","Carolina","Celine","Chantal","Conchita","Cristiano","Curtis","Daniel","Danielle","Dora","Elin","Emma","Enrique","Ewa","Filiz","Florian","Gabrielle","Geraint","Giorgio","Gregory","Gwyneth","Hala","Hannah","Hans","Hiujin","Hyunduk","Ida","Ines","Isabelle","Ivy","Jacek","Jan","Jasmine","Jihye","Jitka","Joanna","Joey","Justin","Kajal","Karl","Kazuha","Kendra","Kenneth","Kevin","Kiara","Kimberly","Laura","Lea","Lennart","Leo","Liam","Lisa","Liv","Lorenzo","Lotte","Lucia","Lupe","Mads","Maja","Marlene","Mathieu","Matthew","Maxim","Mia","Miguel","Mizuki","Naja","Nate","Niamh","Nicole","Ola","Olivia","Pedro","Penelope","Raveena","Remi","Ricardo","Ruben","Russell","Ruth","Sabrina","Salli","Seoyeon","Sergio","Sofie","Stephen","Suvi","Takumi","Tatyana","Thiago","Tiffany","Tina","Tomoko","Vicki","Vitoria","Zayd","Zeina","Zhiyu"
             break
         }
 
@@ -70437,7 +73496,7 @@ $POL_Completers = {
 
 $POL_map = @{
     "Engine"=@("Get-POLSpeech","Get-POLVoice","Start-POLSpeechSynthesisTask")
-    "LanguageCode"=@("Get-POLSpeech","Get-POLVoice","Start-POLSpeechSynthesisTask")
+    "LanguageCode"=@("Get-POLSpeech","Get-POLVoice","New-POLVoice","Start-POLSpeechSynthesisTask")
     "OutputFormat"=@("Get-POLSpeech","Start-POLSpeechSynthesisTask")
     "Status"=@("Get-POLSpeechSynthesisTaskList")
     "TextType"=@("Get-POLSpeech","Start-POLSpeechSynthesisTask")
@@ -70494,15 +73553,21 @@ $POL_SelectCompleters = {
 }
 
 $POL_SelectMap = @{
-    "Select"=@("Remove-POLLexicon",
+    "Select"=@("New-POLVoice",
+               "Remove-POLLexicon",
+               "Remove-POLVoice",
                "Get-POLVoice",
                "Get-POLLexicon",
                "Get-POLSpeechSynthesisTask",
+               "Get-POLVoiceDetail",
                "Get-POLLexiconList",
                "Get-POLSpeechSynthesisTaskList",
+               "Get-POLResourceTag",
                "Write-POLLexicon",
                "Start-POLSpeechSynthesisTask",
-               "Get-POLSpeech")
+               "Get-POLSpeech",
+               "Add-POLResourceTag",
+               "Remove-POLResourceTag")
 }
 
 _awsArgumentCompleterRegistration $POL_SelectCompleters $POL_SelectMap
@@ -71946,6 +75011,8 @@ $QC_SelectMap = @{
                "Remove-QCRecommendationsReceived",
                "Write-QCFeedback",
                "Search-QCAssistant",
+               "Register-QCAssistantReplicaKey",
+               "Register-QCKnowledgeBaseReplicaKey",
                "Remove-QCAssistantAIAgent",
                "Remove-QCKnowledgeBaseTemplateUri",
                "Invoke-QCMessageTemplate",
@@ -71981,6 +75048,20 @@ $QS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.QuickSight.AccessControlApplicationAuthenticationType
+        "New-QSAccessControlApplication/AuthenticationType"
+        {
+            $v = "OIDC"
+            break
+        }
+
+        # Amazon.QuickSight.AccessControlApplicationStatus
+        "Update-QSAccessControlApplication/Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.QuickSight.ActionConnectorType
         "New-QSActionConnector/Type"
         {
@@ -72254,6 +75335,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateKnowledgeBases") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateLinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateLinearAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateLocalMCPAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateLocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMondayAction") -Or
@@ -72540,6 +75623,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_KnowledgeBase") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_LinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_LinearAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_LocalMCPAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_LocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ManageSharedFolder") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ManageSharedFolder") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MariaDbDataSource") -Or
@@ -73144,6 +76229,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseJiraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseLinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseLinearAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseLocalMCPAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseLocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMondayAction") -Or
@@ -73257,6 +76344,13 @@ $QS_Completers = {
         }
         {
             $v = "PLAIN_CREDENTIALS"
+            break
+        }
+
+        # Amazon.QuickSight.ClientSecretSourceType
+        "New-QSAccessControlApplicationSecret/ClientSecretConfiguration_ClientSecretSourceType"
+        {
+            $v = "IDP_PROVIDED"
             break
         }
 
@@ -73525,6 +76619,16 @@ $QS_Completers = {
             break
         }
 
+        # Amazon.QuickSight.IdpAuthorizingType
+        {
+            ($_ -eq "New-QSAccessControlApplication/IdpAuthorizingConfiguration_IdpAuthorizingType") -Or
+            ($_ -eq "Update-QSAccessControlApplication/IdpAuthorizingConfiguration_IdpAuthorizingType")
+        }
+        {
+            $v = "EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE","EXTERNAL_IDP_PUBLIC_AUTH_CODE","IDC_AUTH_CODE","QUICK_MANAGED_AUTH_CODE"
+            break
+        }
+
         # Amazon.QuickSight.ImageExtractionStatus
         {
             ($_ -eq "New-QSKnowledgeBase/MediaExtractionConfiguration_ImageExtractionConfiguration_ImageExtractionStatus") -Or
@@ -73532,6 +76636,23 @@ $QS_Completers = {
         }
         {
             $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.QuickSight.InboundConnectorStatus
+        "Update-QSInboundConnector/InboundConnectorStatus"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.QuickSight.InboundConnectorType
+        {
+            ($_ -eq "New-QSInboundConnector/InboundConnectorConfiguration_InboundConnectorType") -Or
+            ($_ -eq "Update-QSInboundConnector/InboundConnectorConfiguration_InboundConnectorType")
+        }
+        {
+            $v = "QUICK_DESKTOP"
             break
         }
 
@@ -73564,6 +76685,26 @@ $QS_Completers = {
         }
         {
             $v = "FULL_REFRESH","INCREMENTAL_REFRESH"
+            break
+        }
+
+        # Amazon.QuickSight.KbDayOfWeek
+        {
+            ($_ -eq "New-QSKnowledgeBaseRefreshSchedule/ScheduleFrequency_RefreshOnDay_DayOfWeek") -Or
+            ($_ -eq "Update-QSKnowledgeBaseRefreshSchedule/ScheduleFrequency_RefreshOnDay_DayOfWeek")
+        }
+        {
+            $v = "FRIDAY","MONDAY","SATURDAY","SUNDAY","THURSDAY","TUESDAY","WEDNESDAY"
+            break
+        }
+
+        # Amazon.QuickSight.KbRefreshInterval
+        {
+            ($_ -eq "New-QSKnowledgeBaseRefreshSchedule/ScheduleFrequency_Interval") -Or
+            ($_ -eq "Update-QSKnowledgeBaseRefreshSchedule/ScheduleFrequency_Interval")
+        }
+        {
+            $v = "DAILY","HOURLY","MONTHLY","WEEKLY"
             break
         }
 
@@ -73633,6 +76774,20 @@ $QS_Completers = {
             break
         }
 
+        # Amazon.QuickSight.PolicyType
+        "Get-QSPolicyAssignment/PolicyType"
+        {
+            $v = "CUSTOM_PERMISSIONS","LIMITS_PROFILE"
+            break
+        }
+
+        # Amazon.QuickSight.PrincipalType
+        "Get-QSPrincipalsForPolicyList/PrincipalType"
+        {
+            $v = "ACCOUNT","GROUP","USER"
+            break
+        }
+
         # Amazon.QuickSight.PurchaseMode
         "Update-QSSPICECapacityConfiguration/PurchaseMode"
         {
@@ -73670,6 +76825,16 @@ $QS_Completers = {
         }
         {
             $v = "AUTO","MANUAL"
+            break
+        }
+
+        # Amazon.QuickSight.QuickAuthenticationType
+        {
+            ($_ -eq "New-QSAccessControlApplication/QuickAuthenticationConfiguration_QuickAuthenticationType") -Or
+            ($_ -eq "Update-QSAccessControlApplication/QuickAuthenticationConfiguration_QuickAuthenticationType")
+        }
+        {
+            $v = "QUICK_MANAGED_PUBLIC_AUTH_CODE"
             break
         }
 
@@ -73769,6 +76934,16 @@ $QS_Completers = {
             break
         }
 
+        # Amazon.QuickSight.ScheduleState
+        {
+            ($_ -eq "New-QSKnowledgeBaseRefreshSchedule/State") -Or
+            ($_ -eq "Update-QSKnowledgeBaseRefreshSchedule/State")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.QuickSight.SelfUpgradeAdminAction
         "Update-QSSelfUpgrade/Action"
         {
@@ -73780,6 +76955,13 @@ $QS_Completers = {
         "Update-QSSelfUpgradeConfiguration/SelfUpgradeStatus"
         {
             $v = "ADMIN_APPROVAL","AUTO_APPROVAL"
+            break
+        }
+
+        # Amazon.QuickSight.ServiceRoleType
+        "Update-QSResourcePermission/RoleType"
+        {
+            $v = "CUSTOMER_MANAGED","QUICKSIGHT_MANAGED"
             break
         }
 
@@ -74013,6 +77195,7 @@ $QS_map = @{
     "AssignmentStatus"=@("Get-QSIAMPolicyAssignmentList","New-QSIAMPolicyAssignment","Update-QSIAMPolicyAssignment")
     "AuthenticationConfig_AuthenticationType"=@("New-QSActionConnector","Update-QSActionConnector")
     "AuthenticationMethod"=@("New-QSAccountSubscription")
+    "AuthenticationType"=@("New-QSAccessControlApplication")
     "AuthorizationCodeGrantMetadata_AuthorizationCodeGrantCredentialsSource"=@("New-QSActionConnector","Update-QSActionConnector")
     "AxisLabelFontConfiguration_FontDecoration"=@("New-QSTheme","Update-QSTheme")
     "AxisLabelFontConfiguration_FontStyle"=@("New-QSTheme","Update-QSTheme")
@@ -74098,6 +77281,7 @@ $QS_map = @{
     "Capabilities_CreateAndUpdateJiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateKnowledgeBases"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateLinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateLocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMoodysAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -74241,6 +77425,7 @@ $QS_map = @{
     "Capabilities_JiraDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_KnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_LinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_LocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ManageSharedFolder"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MariaDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -74543,6 +77728,7 @@ $QS_map = @{
     "Capabilities_UseIntercomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseJiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseLinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseLocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMoodysAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -74594,6 +77780,7 @@ $QS_map = @{
     "Capabilities_ZoomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ZoomInfoAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "ClientCredentialsGrantMetadata_ClientCredentialsSource"=@("New-QSActionConnector","Update-QSActionConnector")
+    "ClientSecretConfiguration_ClientSecretSourceType"=@("New-QSAccessControlApplicationSecret")
     "Configuration_Typography_AxisLabelFontConfiguration_FontSize_Relative"=@("New-QSTheme","Update-QSTheme")
     "Configuration_Typography_AxisLabelFontConfiguration_FontWeight_Name"=@("New-QSTheme","Update-QSTheme")
     "Configuration_Typography_AxisTitleFontConfiguration_FontSize_Relative"=@("New-QSTheme","Update-QSTheme")
@@ -74646,7 +77833,10 @@ $QS_map = @{
     "HighlightOperation_Trigger"=@("New-QSAnalysis","New-QSDashboard","New-QSTemplate","Update-QSAnalysis","Update-QSDashboard","Update-QSTemplate")
     "IdentityStore"=@("New-QSNamespace")
     "IdentityType"=@("Get-QSDashboardEmbedUrl","Register-QSUser")
+    "IdpAuthorizingConfiguration_IdpAuthorizingType"=@("New-QSAccessControlApplication","Update-QSAccessControlApplication")
     "ImportMode"=@("New-QSDataSet","Update-QSDataSet")
+    "InboundConnectorConfiguration_InboundConnectorType"=@("New-QSInboundConnector","Update-QSInboundConnector")
+    "InboundConnectorStatus"=@("Update-QSInboundConnector")
     "IncludeFolderMember"=@("Start-QSAssetBundleExportJob")
     "IncludeGeneratedAnswer"=@("Search-QSQAResult")
     "IncludeQuickSightQIndex"=@("Search-QSQAResult")
@@ -74667,6 +77857,8 @@ $QS_map = @{
     "PaperCanvasSizeOptions_PaperOrientation"=@("New-QSAnalysis","New-QSDashboard","New-QSTemplate","Update-QSAnalysis","Update-QSDashboard","Update-QSTemplate")
     "PaperCanvasSizeOptions_PaperSize"=@("New-QSAnalysis","New-QSDashboard","New-QSTemplate","Update-QSAnalysis","Update-QSDashboard","Update-QSTemplate")
     "PersonalizationMode"=@("Update-QSQPersonalizationConfiguration")
+    "PolicyType"=@("Get-QSPolicyAssignment")
+    "PrincipalType"=@("Get-QSPrincipalsForPolicyList")
     "ProviderConfig_MicrosoftPurview_UnmappedAction"=@("New-QSDlpSetting","Update-QSDlpSetting")
     "ProviderOutageAction"=@("New-QSDlpSetting","Update-QSDlpSetting")
     "ProviderType"=@("New-QSDlpSetting","Update-QSDlpSetting")
@@ -74675,17 +77867,20 @@ $QS_map = @{
     "PurchaseMode"=@("Update-QSSPICECapacityConfiguration")
     "QSearchStatus"=@("Update-QSQuickSightQSearchConfiguration")
     "QueryExecutionOptions_QueryExecutionMode"=@("New-QSAnalysis","New-QSTemplate","Update-QSAnalysis","Update-QSTemplate")
+    "QuickAuthenticationConfiguration_QuickAuthenticationType"=@("New-QSAccessControlApplication","Update-QSAccessControlApplication")
     "QuickSuiteActionsOption_AvailabilityStatus"=@("New-QSDashboard","Update-QSDashboard")
     "RefreshOnDay_DayOfWeek"=@("New-QSRefreshSchedule","Update-QSRefreshSchedule")
     "RefreshSchedule_TopicScheduleType"=@("New-QSTopicRefreshSchedule","Update-QSTopicRefreshSchedule")
     "ResourceType"=@("Get-QSLimitsProfileList")
     "Role"=@("Get-QSRoleCustomPermission","Get-QSRoleMembershipList","New-QSRoleMembership","Remove-QSRoleCustomPermission","Remove-QSRoleMembership","Update-QSRoleCustomPermission","Update-QSUser")
+    "RoleType"=@("Update-QSResourcePermission")
     "RowLevelPermissionDataSet_FormatVersion"=@("New-QSDataSet","Update-QSDataSet")
     "RowLevelPermissionDataSet_PermissionPolicy"=@("New-QSDataSet","Update-QSDataSet")
     "RowLevelPermissionDataSet_Status"=@("New-QSDataSet","Update-QSDataSet")
     "RowLevelPermissionTagConfiguration_Status"=@("New-QSDataSet","Update-QSDataSet")
     "Schedule_RefreshType"=@("New-QSRefreshSchedule","Update-QSRefreshSchedule")
-    "ScheduleFrequency_Interval"=@("New-QSRefreshSchedule","Update-QSRefreshSchedule")
+    "ScheduleFrequency_Interval"=@("New-QSKnowledgeBaseRefreshSchedule","New-QSRefreshSchedule","Update-QSKnowledgeBaseRefreshSchedule","Update-QSRefreshSchedule")
+    "ScheduleFrequency_RefreshOnDay_DayOfWeek"=@("New-QSKnowledgeBaseRefreshSchedule","Update-QSKnowledgeBaseRefreshSchedule")
     "ScreenCanvasSizeOptions_ResizeOption"=@("New-QSAnalysis","New-QSDashboard","New-QSTemplate","Update-QSAnalysis","Update-QSDashboard","Update-QSTemplate")
     "SelfUpgradeStatus"=@("Update-QSSelfUpgradeConfiguration")
     "Service"=@("Remove-QSIdentityPropagationConfig","Update-QSIdentityPropagationConfig")
@@ -74699,6 +77894,8 @@ $QS_map = @{
     "SortOrder"=@("Get-QSUsersIndexCapacityList")
     "StarburstParameters_AuthenticationType"=@("New-QSDataSource","Update-QSDataSource")
     "StarburstParameters_ProductType"=@("New-QSDataSource","Update-QSDataSource")
+    "State"=@("New-QSKnowledgeBaseRefreshSchedule","Update-QSKnowledgeBaseRefreshSchedule")
+    "Status"=@("Update-QSAccessControlApplication")
     "Topic_UserExperienceVersion"=@("New-QSTopic","Update-QSTopic")
     "Type"=@("Get-QSThemeList","New-QSActionConnector","New-QSDataSource")
     "UseAs"=@("New-QSDataSet")
@@ -74766,9 +77963,13 @@ $QS_SelectCompleters = {
 $QS_SelectMap = @{
     "Select"=@("Set-QSBatchCreateTopicReviewedAnswer",
                "Remove-QSKnowledgeBaseBatch",
+               "Remove-QSPolicyAssignmentByPolicyBatch",
                "Set-QSBatchDeleteTopicReviewedAnswer",
                "Get-QSUserLimitDetailBatch",
+               "Write-QSPolicyAssignmentByPolicyBatch",
                "Stop-QSIngestion",
+               "New-QSAccessControlApplication",
+               "New-QSAccessControlApplicationSecret",
                "New-QSAccountCustomization",
                "New-QSAccountSubscription",
                "New-QSActionConnector",
@@ -74787,8 +77988,10 @@ $QS_SelectMap = @{
                "New-QSGroup",
                "New-QSGroupMembership",
                "New-QSIAMPolicyAssignment",
+               "New-QSInboundConnector",
                "New-QSIngestion",
                "New-QSKnowledgeBase",
+               "New-QSKnowledgeBaseRefreshSchedule",
                "New-QSLimitsProfile",
                "New-QSNamespace",
                "New-QSOAuthClientApplication",
@@ -74803,6 +78006,8 @@ $QS_SelectMap = @{
                "New-QSTopicRefreshSchedule",
                "New-QSTopicV2",
                "New-QSVPCConnection",
+               "Remove-QSAccessControlApplication",
+               "Remove-QSAccessControlApplicationSecret",
                "Remove-QSAccountCustomization",
                "Remove-QSAccountCustomPermission",
                "Remove-QSAccountSubscription",
@@ -74827,10 +78032,13 @@ $QS_SelectMap = @{
                "Remove-QSGroupMembership",
                "Remove-QSIAMPolicyAssignment",
                "Remove-QSIdentityPropagationConfig",
+               "Remove-QSInboundConnector",
                "Remove-QSKnowledgeBase",
+               "Remove-QSKnowledgeBaseRefreshSchedule",
                "Remove-QSLimitsProfile",
                "Remove-QSNamespace",
                "Remove-QSOAuthClientApplication",
+               "Remove-QSPolicyAssignment",
                "Remove-QSRefreshSchedule",
                "Remove-QSRoleCustomPermission",
                "Remove-QSRoleMembership",
@@ -74846,6 +78054,7 @@ $QS_SelectMap = @{
                "Remove-QSUserByPrincipalId",
                "Remove-QSUserCustomPermission",
                "Remove-QSVPCConnection",
+               "Get-QSAccessControlApplicationDetail",
                "Get-QSAccountCustomization",
                "Get-QSAccountCustomPermission",
                "Get-QSAccountSetting",
@@ -74887,17 +78096,20 @@ $QS_SelectMap = @{
                "Get-QSGroup",
                "Get-QSGroupMembership",
                "Get-QSIAMPolicyAssignment",
+               "Get-QSInboundConnectorDetail",
                "Get-QSIngestion",
                "Get-QSIpRestriction",
                "Get-QSKeyRegistration",
                "Get-QSKnowledgeBaseDetail",
                "Get-QSKnowledgeBasePermissionDetail",
+               "Get-QSKnowledgeBaseRefreshScheduleDetail",
                "Get-QSLimitsProfileDetail",
                "Get-QSNamespace",
                "Get-QSOAuthClientApplicationDetail",
                "Get-QSQPersonalizationConfiguration",
                "Get-QSQuickSightQSearchConfiguration",
                "Get-QSRefreshSchedule",
+               "Get-QSResourcePermissionDetail",
                "Get-QSRoleCustomPermission",
                "Get-QSSelfUpgradeConfigurationDetail",
                "Get-QSSpaceDetail",
@@ -74924,7 +78136,9 @@ $QS_SelectMap = @{
                "Get-QSFlowMetadata",
                "Get-QSFlowPermission",
                "Get-QSIdentityContext",
+               "Get-QSPolicyAssignment",
                "Get-QSSessionEmbedUrl",
+               "Get-QSAccessControlApplicationList",
                "Get-QSActionConnectorList",
                "Get-QSAgentList",
                "Get-QSAnalysisList",
@@ -74948,11 +78162,15 @@ $QS_SelectMap = @{
                "Get-QSIAMPolicyAssignmentList",
                "Get-QSIAMPolicyAssignmentsForUserList",
                "Get-QSIdentityPropagationConfigList",
+               "Get-QSInboundConnectorApplicationAssociationList",
+               "Get-QSInboundConnectorList",
                "Get-QSIngestionList",
+               "Get-QSKnowledgeBaseRefreshScheduleList",
                "Get-QSKnowledgeBasisList",
                "Get-QSLimitsProfileList",
                "Get-QSNamespaceList",
                "Get-QSOAuthClientApplicationList",
+               "Get-QSPrincipalsForPolicyList",
                "Get-QSRefreshScheduleList",
                "Get-QSRoleMembershipList",
                "Get-QSSelfUpgradeList",
@@ -74975,6 +78193,7 @@ $QS_SelectMap = @{
                "Get-QSVPCConnectionList",
                "Search-QSQAResult",
                "Write-QSDataSetRefreshProperty",
+               "Write-QSPolicyAssignment",
                "Register-QSUser",
                "Restore-QSAnalysis",
                "Search-QSActionConnector",
@@ -74998,6 +78217,8 @@ $QS_SelectMap = @{
                "Start-QSDashboardSnapshotJobSchedule",
                "Add-QSResourceTag",
                "Remove-QSResourceTag",
+               "Update-QSAccessControlApplication",
+               "Update-QSAccessControlApplicationSecret",
                "Update-QSAccountCustomization",
                "Update-QSAccountCustomPermission",
                "Update-QSAccountSetting",
@@ -75032,16 +78253,20 @@ $QS_SelectMap = @{
                "Update-QSGroup",
                "Update-QSIAMPolicyAssignment",
                "Update-QSIdentityPropagationConfig",
+               "Update-QSInboundConnector",
+               "Update-QSInboundConnectorApplicationAssociation",
                "Update-QSIpRestriction",
                "Update-QSKeyRegistration",
                "Update-QSKnowledgeBase",
                "Update-QSKnowledgeBasePermission",
+               "Update-QSKnowledgeBaseRefreshSchedule",
                "Update-QSLimitsProfile",
                "Update-QSOAuthClientApplication",
                "Update-QSPublicSharingSetting",
                "Update-QSQPersonalizationConfiguration",
                "Update-QSQuickSightQSearchConfiguration",
                "Update-QSRefreshSchedule",
+               "Update-QSResourcePermission",
                "Update-QSRoleCustomPermission",
                "Update-QSSelfUpgrade",
                "Update-QSSelfUpgradeConfiguration",
@@ -75081,6 +78306,13 @@ $RAM_Completers = {
             break
         }
 
+        # Amazon.RAM.PermissionStatus
+        "Get-RAMPermissionList/PermissionStatus"
+        {
+            $v = "ATTACHABLE","DELETED","DELETING","DEPRECATED","UNATTACHABLE"
+            break
+        }
+
         # Amazon.RAM.PermissionTypeFilter
         "Get-RAMPermissionList/PermissionType"
         {
@@ -75097,6 +78329,8 @@ $RAM_Completers = {
 
         # Amazon.RAM.ResourceOwner
         {
+            ($_ -eq "Get-RAMPermissionAssociationList/ResourceOwner") -Or
+            ($_ -eq "Get-RAMPermissionList/ResourceOwner") -Or
             ($_ -eq "Get-RAMPrincipalList/ResourceOwner") -Or
             ($_ -eq "Get-RAMResourceList/ResourceOwner") -Or
             ($_ -eq "Get-RAMResourceShare/ResourceOwner")
@@ -75142,6 +78376,13 @@ $RAM_Completers = {
             break
         }
 
+        # Amazon.RAM.UpdatePermissionStatus
+        "Update-RAMPermission/Status"
+        {
+            $v = "ATTACHABLE","DEPRECATED"
+            break
+        }
+
 
     }
 
@@ -75154,11 +78395,12 @@ $RAM_map = @{
     "AssociationStatus"=@("Get-RAMPermissionAssociationList","Get-RAMResourceShareAssociation","Get-RAMSourceAssociationList")
     "AssociationType"=@("Get-RAMResourceShareAssociation")
     "FeatureSet"=@("Get-RAMPermissionAssociationList")
+    "PermissionStatus"=@("Get-RAMPermissionList")
     "PermissionType"=@("Get-RAMPermissionList")
-    "ResourceOwner"=@("Get-RAMPrincipalList","Get-RAMResourceList","Get-RAMResourceShare")
+    "ResourceOwner"=@("Get-RAMPermissionAssociationList","Get-RAMPermissionList","Get-RAMPrincipalList","Get-RAMResourceList","Get-RAMResourceShare")
     "ResourceRegionScope"=@("Get-RAMPendingInvitationResourceList","Get-RAMResourceList","Get-RAMResourceTypeList")
     "ResourceShareStatus"=@("Get-RAMResourceShare")
-    "Status"=@("Get-RAMReplacePermissionAssociationsWorkList")
+    "Status"=@("Get-RAMReplacePermissionAssociationsWorkList","Update-RAMPermission")
 }
 
 _awsArgumentCompleterRegistration $RAM_Completers $RAM_map
@@ -75245,6 +78487,7 @@ $RAM_SelectMap = @{
                "Set-RAMDefaultPermissionVersion",
                "Add-RAMResourceTag",
                "Remove-RAMResourceTag",
+               "Update-RAMPermission",
                "Update-RAMResourceShare")
 }
 
@@ -75549,6 +78792,13 @@ $RDS_Completers = {
             break
         }
 
+        # Amazon.RDS.EndDateType
+        "Edit-RDSDBCapacityReservation/EndDateType"
+        {
+            $v = "limited","unlimited"
+            break
+        }
+
         # Amazon.RDS.EndpointNetworkType
         {
             ($_ -eq "New-RDSDBProxy/EndpointNetworkType") -Or
@@ -75626,6 +78876,7 @@ $RDS_map = @{
     "ClusterScalabilityType"=@("New-RDSDBCluster")
     "DatabaseInsightsMode"=@("Edit-RDSDBCluster","Edit-RDSDBInstance","New-RDSDBCluster","New-RDSDBInstance","New-RDSDBInstanceReadReplica","Restore-RDSDBInstanceFromS3")
     "DefaultAuthScheme"=@("Edit-RDSDBProxy","New-RDSDBProxy")
+    "EndDateType"=@("Edit-RDSDBCapacityReservation")
     "EndpointNetworkType"=@("New-RDSDBProxy","New-RDSDBProxyEndpoint")
     "EngineFamily"=@("New-RDSDBProxy")
     "MasterUserAuthenticationType"=@("Edit-RDSDBCluster","Edit-RDSDBInstance","New-RDSDBCluster","New-RDSDBInstance")
@@ -75695,6 +78946,7 @@ $RDS_SelectMap = @{
                "Submit-RDSPendingMaintenanceAction",
                "Enable-RDSDBSecurityGroupIngress",
                "Reset-RDSDBCluster",
+               "Stop-RDSDBCapacityReservation",
                "Stop-RDSExportTask",
                "Copy-RDSDBClusterParameterGroup",
                "Copy-RDSDBClusterSnapshot",
@@ -75703,6 +78955,7 @@ $RDS_SelectMap = @{
                "Copy-RDSOptionGroup",
                "New-RDSBlueGreenDeployment",
                "New-RDSCustomDBEngineVersion",
+               "New-RDSDBCapacityReservation",
                "New-RDSDBCluster",
                "New-RDSDBClusterEndpoint",
                "New-RDSDBClusterParameterGroup",
@@ -75746,6 +78999,7 @@ $RDS_SelectMap = @{
                "Get-RDSAccountAttribute",
                "Get-RDSBlueGreenDeployment",
                "Get-RDSCertificate",
+               "Get-RDSDBCapacityReservationDetail",
                "Get-RDSDBClusterAutomatedBackup",
                "Get-RDSDBClusterBacktrackList",
                "Get-RDSDBClusterEndpoint",
@@ -75800,6 +79054,7 @@ $RDS_SelectMap = @{
                "Edit-RDSCertificate",
                "Edit-RDSCurrentDBClusterCapacity",
                "Edit-RDSCustomDBEngineVersion",
+               "Edit-RDSDBCapacityReservation",
                "Edit-RDSDBCluster",
                "Edit-RDSDBClusterEndpoint",
                "Edit-RDSDBClusterParameterGroup",
@@ -77734,6 +80989,36 @@ $IAMRA_Completers = {
             break
         }
 
+        # Amazon.IAMRolesAnywhere.TipStatus
+        {
+            ($_ -eq "New-IAMRAProfile/TipConfiguration_Status") -Or
+            ($_ -eq "Update-IAMRAProfile/TipConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.IAMRolesAnywhere.TipSubjectSource
+        {
+            ($_ -eq "New-IAMRAProfile/TipConfiguration_SubjectSource") -Or
+            ($_ -eq "Update-IAMRAProfile/TipConfiguration_SubjectSource")
+        }
+        {
+            $v = "x509SAN/URI","x509Subject/CN"
+            break
+        }
+
+        # Amazon.IAMRolesAnywhere.TipSubjectType
+        {
+            ($_ -eq "New-IAMRAProfile/TipConfiguration_SubjectType") -Or
+            ($_ -eq "Update-IAMRAProfile/TipConfiguration_SubjectType")
+        }
+        {
+            $v = "user","workload"
+            break
+        }
+
         # Amazon.IAMRolesAnywhere.TrustAnchorType
         {
             ($_ -eq "New-IAMRATrustAnchor/Source_SourceType") -Or
@@ -77755,6 +81040,9 @@ $IAMRA_Completers = {
 $IAMRA_map = @{
     "CertificateField"=@("Remove-IAMRAAttributeMapping","Write-IAMRAAttributeMapping")
     "Source_SourceType"=@("New-IAMRATrustAnchor","Update-IAMRATrustAnchor")
+    "TipConfiguration_Status"=@("New-IAMRAProfile","Update-IAMRAProfile")
+    "TipConfiguration_SubjectSource"=@("New-IAMRAProfile","Update-IAMRAProfile")
+    "TipConfiguration_SubjectType"=@("New-IAMRAProfile","Update-IAMRAProfile")
 }
 
 _awsArgumentCompleterRegistration $IAMRA_Completers $IAMRA_map
@@ -78129,10 +81417,17 @@ $R53R_Completers = {
             break
         }
 
+        # Amazon.Route53Resolver.FirewallDomainStatusFilter
+        "Get-R53RFirewallRuleDomainList/QueryOptions_DomainStatus"
+        {
+            $v = "ALLOWED","DENIED","OBSERVED"
+            break
+        }
+
         # Amazon.Route53Resolver.FirewallDomainUpdateOperation
         "Edit-R53RFirewallDomain/Operation"
         {
-            $v = "ADD","REMOVE","REPLACE"
+            $v = "ADD","DENY","REMOVE","REPLACE"
             break
         }
 
@@ -78140,6 +81435,20 @@ $R53R_Completers = {
         "Edit-R53RFirewallConfig/FirewallFailOpen"
         {
             $v = "DISABLED","ENABLED","USE_LOCAL_RESOURCE_SETTING"
+            break
+        }
+
+        # Amazon.Route53Resolver.FirewallRuleDomainSortBy
+        "Get-R53RFirewallRuleDomainList/QueryOptions_SortBy"
+        {
+            $v = "DAILY_TOTAL","TIME_ADDED","TOTAL_REQUESTS"
+            break
+        }
+
+        # Amazon.Route53Resolver.FirewallRuleDomainSortOrder
+        "Get-R53RFirewallRuleDomainList/QueryOptions_SortOrder"
+        {
+            $v = "ASC","DESC"
             break
         }
 
@@ -78222,6 +81531,9 @@ $R53R_map = @{
     "FirewallRuleType_DnsThreatProtection_ConfidenceThreshold"=@("Edit-R53RFirewallRule","New-R53RFirewallRule")
     "MutationProtection"=@("Edit-R53RFirewallRuleGroupAssociation","New-R53RFirewallRuleGroupAssociation")
     "Operation"=@("Edit-R53RFirewallDomain","Import-R53RFirewallDomainList")
+    "QueryOptions_DomainStatus"=@("Get-R53RFirewallRuleDomainList")
+    "QueryOptions_SortBy"=@("Get-R53RFirewallRuleDomainList")
+    "QueryOptions_SortOrder"=@("Get-R53RFirewallRuleDomainList")
     "ResolverEndpointType"=@("New-R53RResolverEndpoint","Update-R53RResolverEndpoint")
     "RuleType"=@("New-R53RResolverRule")
     "SortOrder"=@("Get-R53RResolverQueryLogConfigAssociationList","Get-R53RResolverQueryLogConfigList")
@@ -78323,6 +81635,7 @@ $R53R_SelectMap = @{
                "Get-R53RFirewallConfigList",
                "Get-R53RFirewallDomainListList",
                "Get-R53RFirewallDomain",
+               "Get-R53RFirewallRuleDomainList",
                "Get-R53RFirewallRuleGroupAssociationList",
                "Get-R53RFirewallRuleGroupList",
                "Get-R53RFirewallRuleList",
@@ -78365,7 +81678,17 @@ $R53_Completers = {
         # Amazon.Route53.AccountLimitType
         "Get-R53AccountLimit/Type"
         {
-            $v = "MAX_HEALTH_CHECKS_BY_OWNER","MAX_HOSTED_ZONES_BY_OWNER","MAX_REUSABLE_DELEGATION_SETS_BY_OWNER","MAX_TRAFFIC_POLICIES_BY_OWNER","MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER"
+            $v = "MAX_HEALTH_CHECKS_BY_OWNER","MAX_HEALTH_CHECK_SOURCES_BY_OWNER","MAX_HOSTED_ZONES_BY_OWNER","MAX_REUSABLE_DELEGATION_SETS_BY_OWNER","MAX_TRAFFIC_POLICIES_BY_OWNER","MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER"
+            break
+        }
+
+        # Amazon.Route53.ChangeHistorySortOrder
+        {
+            ($_ -eq "Get-R53HostedZoneChangeBatchList/SortOrder") -Or
+            ($_ -eq "Get-R53ResourceRecordSetChangeList/SortOrder")
+        }
+        {
+            $v = "ASCENDING","DESCENDING"
             break
         }
 
@@ -78376,6 +81699,13 @@ $R53_Completers = {
         }
         {
             $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
+            break
+        }
+
+        # Amazon.Route53.EndpointType
+        "New-R53HealthCheck/HealthCheckConfig_EndpointType"
+        {
+            $v = "PRIVATE","PUBLIC"
             break
         }
 
@@ -78390,6 +81720,16 @@ $R53_Completers = {
         "Get-R53HostedZoneLimit/Type"
         {
             $v = "MAX_RRSETS_BY_ZONE","MAX_VPCS_ASSOCIATED_BY_ZONE"
+            break
+        }
+
+        # Amazon.Route53.HostedZoneTier
+        {
+            ($_ -eq "New-R53HostedZone/HostedZoneConfig_HostedZoneTier") -Or
+            ($_ -eq "Update-R53HostedZoneTier/HostedZoneTier")
+        }
+        {
+            $v = "ADVANCED","STANDARD"
             break
         }
 
@@ -78419,8 +81759,10 @@ $R53_Completers = {
 
         # Amazon.Route53.RRType
         {
+            ($_ -eq "Get-R53ResourceRecordSetChangeList/RecordType") -Or
             ($_ -eq "Test-R53DNSAnswer/RecordType") -Or
             ($_ -eq "Get-R53ResourceRecordSet/StartRecordType") -Or
+            ($_ -eq "Get-R53ResourceRecordSetProtectionList/StartRecordType") -Or
             ($_ -eq "Get-R53TrafficPolicyInstanceList/TrafficPolicyInstanceTypeMarker") -Or
             ($_ -eq "Get-R53TrafficPolicyInstancesByHostedZone/TrafficPolicyInstanceTypeMarker") -Or
             ($_ -eq "Get-R53TrafficPolicyInstancesByPolicy/TrafficPolicyInstanceTypeMarker")
@@ -78437,7 +81779,7 @@ $R53_Completers = {
             ($_ -eq "Get-R53TagsForResourceList/ResourceType")
         }
         {
-            $v = "healthcheck","hostedzone"
+            $v = "healthcheck","healthchecksource","hostedzone"
             break
         }
 
@@ -78465,13 +81807,17 @@ $R53_Completers = {
 
 $R53_map = @{
     "AlarmIdentifier_Region"=@("New-R53HealthCheck","Update-R53HealthCheck")
+    "HealthCheckConfig_EndpointType"=@("New-R53HealthCheck")
     "HealthCheckConfig_InsufficientDataHealthStatus"=@("New-R53HealthCheck")
     "HealthCheckConfig_Type"=@("New-R53HealthCheck")
+    "HostedZoneConfig_HostedZoneTier"=@("New-R53HostedZone")
+    "HostedZoneTier"=@("Update-R53HostedZoneTier")
     "HostedZoneType"=@("Get-R53HostedZoneList")
     "InsufficientDataHealthStatus"=@("Update-R53HealthCheck")
-    "RecordType"=@("Test-R53DNSAnswer")
+    "RecordType"=@("Get-R53ResourceRecordSetChangeList","Test-R53DNSAnswer")
     "ResourceType"=@("Edit-R53TagsForResource","Get-R53TagsForResource","Get-R53TagsForResourceList")
-    "StartRecordType"=@("Get-R53ResourceRecordSet")
+    "SortOrder"=@("Get-R53HostedZoneChangeBatchList","Get-R53ResourceRecordSetChangeList")
+    "StartRecordType"=@("Get-R53ResourceRecordSet","Get-R53ResourceRecordSetProtectionList")
     "TrafficPolicyInstanceTypeMarker"=@("Get-R53TrafficPolicyInstanceList","Get-R53TrafficPolicyInstancesByHostedZone","Get-R53TrafficPolicyInstancesByPolicy")
     "Type"=@("Get-R53AccountLimit","Get-R53HostedZoneLimit","Get-R53ReusableDelegationSetLimit")
     "VPC_VPCRegion"=@("New-R53HostedZone","New-R53VPCAssociationAuthorization","Register-R53VPCWithHostedZone","Remove-R53VPCAssociationAuthorization","Unregister-R53VPCFromHostedZone")
@@ -78535,9 +81881,11 @@ $R53_SelectMap = @{
                "Edit-R53TagsForResource",
                "New-R53CidrCollection",
                "New-R53HealthCheck",
+               "New-R53HealthCheckSource",
                "New-R53HostedZone",
                "New-R53KeySigningKey",
                "New-R53QueryLoggingConfig",
+               "New-R53ResourceRecordSetProtection",
                "New-R53ReusableDelegationSet",
                "New-R53TrafficPolicy",
                "New-R53TrafficPolicyInstance",
@@ -78546,9 +81894,11 @@ $R53_SelectMap = @{
                "Disable-R53KeySigningKey",
                "Remove-R53CidrCollection",
                "Remove-R53HealthCheck",
+               "Remove-R53HealthCheckSource",
                "Remove-R53HostedZone",
                "Remove-R53KeySigningKey",
                "Remove-R53QueryLoggingConfig",
+               "Remove-R53ResourceRecordSetProtection",
                "Remove-R53ReusableDelegationSet",
                "Remove-R53TrafficPolicy",
                "Remove-R53TrafficPolicyInstance",
@@ -78564,8 +81914,10 @@ $R53_SelectMap = @{
                "Get-R53HealthCheck",
                "Get-R53HealthCheckCount",
                "Get-R53HealthCheckLastFailureReason",
+               "Get-R53HealthCheckSource",
                "Get-R53HealthCheckStatus",
                "Get-R53HostedZone",
+               "Get-R53HostedZoneChangeBatch",
                "Get-R53HostedZoneCount",
                "Get-R53HostedZoneLimit",
                "Get-R53QueryLoggingConfig",
@@ -78579,9 +81931,14 @@ $R53_SelectMap = @{
                "Get-R53CidrLocationList",
                "Get-R53GeoLocationList",
                "Get-R53HealthCheckList",
+               "Get-R53HealthChecksBySourceList",
+               "Get-R53HealthCheckSourceList",
+               "Get-R53HostedZoneChangeBatchList",
                "Get-R53HostedZoneList",
                "Get-R53HostedZonesByVPC",
                "Get-R53QueryLoggingConfigList",
+               "Get-R53ResourceRecordSetChangeList",
+               "Get-R53ResourceRecordSetProtectionList",
                "Get-R53ResourceRecordSet",
                "Get-R53ReusableDelegationSetList",
                "Get-R53TagsForResource",
@@ -78596,6 +81953,7 @@ $R53_SelectMap = @{
                "Update-R53HealthCheck",
                "Update-R53HostedZoneComment",
                "Update-R53HostedZoneFeature",
+               "Update-R53HostedZoneTier",
                "Update-R53TrafficPolicyComment",
                "Update-R53TrafficPolicyInstance",
                "Get-R53HostedZonesByName")
@@ -78774,6 +82132,7 @@ $R53D_SelectMap = @{
                "Update-R53DDomainRenewal",
                "Send-R53DContactReachabilityEmail",
                "Send-R53DOperationAuthorization",
+               "Restore-R53DDomain",
                "Get-R53DDomainAuthCode",
                "Invoke-R53DDomainTransfer",
                "Move-R53DDomainToAnotherAwsAccount",
@@ -78899,7 +82258,17 @@ $R53GR_Completers = {
             ($_ -eq "Update-R53GRAccessSource/IpAddressType")
         }
         {
-            $v = "IPV4","IPV6"
+            $v = "IPV4","IPV6","NONE"
+            break
+        }
+
+        # Amazon.Route53GlobalResolver.PublicIpStatus
+        {
+            ($_ -eq "New-R53GRGlobalResolver/PublicIpStatus") -Or
+            ($_ -eq "Update-R53GRGlobalResolver/PublicIpStatus")
+        }
+        {
+            $v = "DISABLED_RELEASED","DISABLED_RESERVED","ENABLED_RESERVED"
             break
         }
 
@@ -78922,6 +82291,7 @@ $R53GR_map = @{
     "FirewallRulesFailOpen"=@("New-R53GRDNSView","Update-R53GRDNSView")
     "IpAddressType"=@("New-R53GRAccessSource","New-R53GRGlobalResolver","Update-R53GRAccessSource","Update-R53GRGlobalResolver")
     "Protocol"=@("New-R53GRAccessSource","Update-R53GRAccessSource")
+    "PublicIpStatus"=@("New-R53GRGlobalResolver","Update-R53GRGlobalResolver")
 }
 
 _awsArgumentCompleterRegistration $R53GR_Completers $R53GR_map
@@ -78980,12 +82350,14 @@ $R53GR_SelectMap = @{
                "Update-R53GRFirewallRuleBatch",
                "New-R53GRAccessSource",
                "New-R53GRAccessToken",
+               "New-R53GRCoreNetworkEndpoint",
                "New-R53GRDNSView",
                "New-R53GRFirewallDomainList",
                "New-R53GRFirewallRule",
                "New-R53GRGlobalResolver",
                "Remove-R53GRAccessSource",
                "Remove-R53GRAccessToken",
+               "Remove-R53GRCoreNetworkEndpoint",
                "Remove-R53GRDNSView",
                "Remove-R53GRFirewallDomainList",
                "Remove-R53GRFirewallRule",
@@ -78995,6 +82367,7 @@ $R53GR_SelectMap = @{
                "Enable-R53GRDNSView",
                "Get-R53GRAccessSource",
                "Get-R53GRAccessToken",
+               "Get-R53GRCoreNetworkEndpoint",
                "Get-R53GRDNSView",
                "Get-R53GRFirewallDomainList",
                "Get-R53GRFirewallRule",
@@ -79004,6 +82377,7 @@ $R53GR_SelectMap = @{
                "Import-R53GRFirewallDomainList",
                "Get-R53GRAccessSourceList",
                "Get-R53GRAccessTokenList",
+               "Get-R53GRCoreNetworkEndpointList",
                "Get-R53GRDNSViewList",
                "Get-R53GRFirewallDomainListList",
                "Get-R53GRFirewallDomain",
@@ -79017,6 +82391,7 @@ $R53GR_SelectMap = @{
                "Remove-R53GRResourceTag",
                "Update-R53GRAccessSource",
                "Update-R53GRAccessToken",
+               "Update-R53GRCoreNetworkEndpoint",
                "Update-R53GRDNSView",
                "Edit-R53GRFirewallDomain",
                "Update-R53GRFirewallRule",
@@ -79091,11 +82466,12 @@ $R53P_SelectMap = @{
                "Get-R53PResourceTag",
                "Add-R53PResourceTag",
                "Remove-R53PResourceTag",
+               "Update-R53PProfileAssociation",
                "Update-R53PProfileResourceAssociation")
 }
 
 _awsArgumentCompleterRegistration $R53P_SelectCompleters $R53P_SelectMap
-# Argument completions for service Amazon RTBFabric
+# Argument completions for service RTBFabric
 
 
 $RTB_Completers = {
@@ -79120,6 +82496,13 @@ $RTB_Completers = {
             break
         }
 
+        # Amazon.RTBFabric.ModuleVersionStatus
+        "Get-RTBAvailableModuleVersionList/Status"
+        {
+            $v = "ACTIVE","CREATE_FAILED","CREATING","DEPRECATED"
+            break
+        }
+
         # Amazon.RTBFabric.Protocol
         {
             ($_ -eq "New-RTBResponderGateway/ManagedEndpointConfiguration_AutoScalingGroups_HealthCheckConfig_Protocol") -Or
@@ -79129,6 +82512,27 @@ $RTB_Completers = {
         }
         {
             $v = "HTTP","HTTPS"
+            break
+        }
+
+        # Amazon.RTBFabric.SubscriptionType
+        "Get-RTBAvailableModuleList/SubscriptionType"
+        {
+            $v = "AWS_BUILT_IN","MARKETPLACE","PRIVATE"
+            break
+        }
+
+        # Amazon.RTBFabric.UpdateStatus
+        "Get-RTBUpdateList/Status"
+        {
+            $v = "FAILED","IN_PROGRESS","SUCCESSFUL"
+            break
+        }
+
+        # Amazon.RTBFabric.UpdateType
+        "Get-RTBUpdateList/Type"
+        {
+            $v = "GATEWAY_CONFIG_UPDATE","LINK_CONFIG_UPDATE","LINK_FLOW_UPDATE","ROUTING_RULE_UPDATE"
             break
         }
 
@@ -79145,6 +82549,9 @@ $RTB_map = @{
     "GatewayType"=@("New-RTBResponderGateway")
     "ManagedEndpointConfiguration_AutoScalingGroups_HealthCheckConfig_Protocol"=@("New-RTBResponderGateway","Update-RTBResponderGateway")
     "Protocol"=@("New-RTBResponderGateway","Update-RTBResponderGateway")
+    "Status"=@("Get-RTBAvailableModuleVersionList","Get-RTBUpdateList")
+    "SubscriptionType"=@("Get-RTBAvailableModuleList")
+    "Type"=@("Get-RTBUpdateList")
 }
 
 _awsArgumentCompleterRegistration $RTB_Completers $RTB_map
@@ -79212,6 +82619,8 @@ $RTB_SelectMap = @{
                "Remove-RTBRequesterGateway",
                "Remove-RTBResponderGateway",
                "Remove-RTBCertificate",
+               "Get-RTBAvailableModule",
+               "Get-RTBAvailableModuleVersion",
                "Get-RTBCertificateAssociation",
                "Get-RTBInboundExternalLink",
                "Get-RTBLink",
@@ -79219,12 +82628,17 @@ $RTB_SelectMap = @{
                "Get-RTBOutboundExternalLink",
                "Get-RTBRequesterGateway",
                "Get-RTBResponderGateway",
+               "Get-RTBUpdate",
+               "Get-RTBAvailableModuleList",
+               "Get-RTBAvailableModuleVersionList",
                "Get-RTBCertificateAssociationList",
                "Get-RTBLinkRoutingRuleList",
                "Get-RTBLinkList",
                "Get-RTBRequesterGatewayList",
                "Get-RTBResponderGatewayList",
                "Get-RTBResourceTag",
+               "Get-RTBUpdateList",
+               "Write-RTBLinkFlow",
                "Deny-RTBLink",
                "Add-RTBResourceTag",
                "Remove-RTBResourceTag",
@@ -79652,7 +83066,7 @@ $SMR_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SMR_SelectCompleters $SMR_SelectMap
-# Argument completions for service Amazon Simple Storage Service (S3)
+# Argument completions for service Amazon Simple Storage Service
 
 
 $S3_Completers = {
@@ -80227,22 +83641,22 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Write-S3Object",
-               "Dismount-S3PSDrive",
-               "Get-S3MultipartUpload",
-               "Read-S3Object",
-               "Mount-S3PSDrive",
                "Remove-S3Bucket",
+               "Remove-S3Object",
                "Test-S3Bucket",
-               "Get-S3PreSignedURL",
-               "Copy-S3Object",
+               "Dismount-S3PSDrive",
+               "Mount-S3PSDrive",
                "New-S3Bucket",
+               "Copy-S3Object",
+               "Read-S3Object",
+               "Get-S3PreSignedURL",
+               "Write-S3Object",
                "Remove-S3MultipartUpload",
-               "Remove-S3Object")
+               "Get-S3MultipartUpload")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
-# Argument completions for service Amazon S3 Control
+# Argument completions for service AWS S3 Control
 
 
 $S3C_Completers = {
@@ -80309,6 +83723,16 @@ $S3C_Completers = {
         }
         {
             $v = "DIRECTORY_GROUP","DIRECTORY_USER","IAM"
+            break
+        }
+
+        # Amazon.S3Control.InstanceScope
+        {
+            ($_ -eq "Get-S3CCallerAccessGrantList/InstanceScope") -Or
+            ($_ -eq "Get-S3CDataAccess/InstanceScope")
+        }
+        {
+            $v = "ALL","SELF"
             break
         }
 
@@ -80493,6 +83917,7 @@ $S3C_map = @{
     "ExpandedPrefixesDataExport_S3BucketDestination_OutputSchemaVersion"=@("Write-S3CStorageLensConfiguration")
     "Grantee_GranteeType"=@("New-S3CAccessGrant")
     "GranteeType"=@("Get-S3CAccessGrantList")
+    "InstanceScope"=@("Get-S3CCallerAccessGrantList","Get-S3CDataAccess")
     "LegalHold_Status"=@("New-S3CJob")
     "ManifestOutputLocation_ManifestFormat"=@("New-S3CJob")
     "NewObjectMetadata_SSEAlgorithm"=@("New-S3CJob")
@@ -80865,10 +84290,34 @@ $S3T_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.S3Tables.CompressionCodec
+        "Start-S3TTableMigration/DestinationTable_Properties_CompressionCodec"
+        {
+            $v = "gzip","snappy","uncompressed","zstd"
+            break
+        }
+
+        # Amazon.S3Tables.DataFileFormat
+        "Start-S3TTableMigration/DestinationTable_Properties_WriteFormat"
+        {
+            $v = "parquet"
+            break
+        }
+
         # Amazon.S3Tables.IcebergCompactionStrategy
-        "Write-S3TTableMaintenanceConfiguration/IcebergCompaction_Strategy"
+        {
+            ($_ -eq "Start-S3TTableMigration/DataMigration_MaintenanceSettings_IcebergCompaction_Strategy") -Or
+            ($_ -eq "Write-S3TTableMaintenanceConfiguration/IcebergCompaction_Strategy")
+        }
         {
             $v = "auto","binpack","sort","z-order"
+            break
+        }
+
+        # Amazon.S3Tables.IncompatibleValuesPolicy
+        "Start-S3TTableMigration/DataMigration_MigrationPolicies_IncompatibleValuesPolicy"
+        {
+            $v = "fail","setNull"
             break
         }
 
@@ -80882,6 +84331,27 @@ $S3T_Completers = {
             break
         }
 
+        # Amazon.S3Tables.MigrationRequestedState
+        "Update-S3TTableMigration/RequestedState"
+        {
+            $v = "cancelled","queued"
+            break
+        }
+
+        # Amazon.S3Tables.MigrationSourceType
+        "Start-S3TTableMigration/SourceType"
+        {
+            $v = "glueTable"
+            break
+        }
+
+        # Amazon.S3Tables.MigrationState
+        "Get-S3TTableMigrationList/State"
+        {
+            $v = "cancelled","cancelling","failed","migrating","new","pendingReview","planning","queued","succeeded"
+            break
+        }
+
         # Amazon.S3Tables.OpenTableFormat
         "New-S3TTable/Format"
         {
@@ -80889,8 +84359,18 @@ $S3T_Completers = {
             break
         }
 
+        # Amazon.S3Tables.PartitionDateSource
+        "Write-S3TTableBucketLogging/TableBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"
+        {
+            $v = "DeliveryTime","EventTime"
+            break
+        }
+
         # Amazon.S3Tables.SchemaV2FieldType
-        "New-S3TTable/Metadata_Iceberg_SchemaV2_Type"
+        {
+            ($_ -eq "Start-S3TTableMigration/DestinationTable_Schema_Type") -Or
+            ($_ -eq "New-S3TTable/Metadata_Iceberg_SchemaV2_Type")
+        }
         {
             $v = "struct"
             break
@@ -80898,6 +84378,7 @@ $S3T_Completers = {
 
         # Amazon.S3Tables.SSEAlgorithm
         {
+            ($_ -eq "Start-S3TTableMigration/DestinationTable_EncryptionConfiguration_SseAlgorithm") -Or
             ($_ -eq "New-S3TTable/EncryptionConfiguration_SseAlgorithm") -Or
             ($_ -eq "New-S3TTableBucket/EncryptionConfiguration_SseAlgorithm") -Or
             ($_ -eq "Write-S3TTableBucketEncryption/EncryptionConfiguration_SseAlgorithm")
@@ -80909,6 +84390,7 @@ $S3T_Completers = {
 
         # Amazon.S3Tables.StorageClass
         {
+            ($_ -eq "Start-S3TTableMigration/DestinationTable_StorageClassConfiguration_StorageClass") -Or
             ($_ -eq "New-S3TTable/StorageClassConfiguration_StorageClass") -Or
             ($_ -eq "New-S3TTableBucket/StorageClassConfiguration_StorageClass") -Or
             ($_ -eq "Write-S3TTableBucketStorageClass/StorageClassConfiguration_StorageClass")
@@ -80946,6 +84428,13 @@ $S3T_Completers = {
             break
         }
 
+        # Amazon.S3Tables.UnmatchedSourceFieldsPolicy
+        "Start-S3TTableMigration/DataMigration_MigrationPolicies_UnmatchedSourceFieldsPolicy"
+        {
+            $v = "drop","fail"
+            break
+        }
+
 
     }
 
@@ -80955,11 +84444,23 @@ $S3T_Completers = {
 }
 
 $S3T_map = @{
+    "DataMigration_MaintenanceSettings_IcebergCompaction_Strategy"=@("Start-S3TTableMigration")
+    "DataMigration_MigrationPolicies_IncompatibleValuesPolicy"=@("Start-S3TTableMigration")
+    "DataMigration_MigrationPolicies_UnmatchedSourceFieldsPolicy"=@("Start-S3TTableMigration")
+    "DestinationTable_EncryptionConfiguration_SseAlgorithm"=@("Start-S3TTableMigration")
+    "DestinationTable_Properties_CompressionCodec"=@("Start-S3TTableMigration")
+    "DestinationTable_Properties_WriteFormat"=@("Start-S3TTableMigration")
+    "DestinationTable_Schema_Type"=@("Start-S3TTableMigration")
+    "DestinationTable_StorageClassConfiguration_StorageClass"=@("Start-S3TTableMigration")
     "EncryptionConfiguration_SseAlgorithm"=@("New-S3TTable","New-S3TTableBucket","Write-S3TTableBucketEncryption")
     "Format"=@("New-S3TTable")
     "IcebergCompaction_Strategy"=@("Write-S3TTableMaintenanceConfiguration")
     "Metadata_Iceberg_SchemaV2_Type"=@("New-S3TTable")
+    "RequestedState"=@("Update-S3TTableMigration")
+    "SourceType"=@("Start-S3TTableMigration")
+    "State"=@("Get-S3TTableMigrationList")
     "StorageClassConfiguration_StorageClass"=@("New-S3TTable","New-S3TTableBucket","Write-S3TTableBucketStorageClass")
+    "TableBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"=@("Write-S3TTableBucketLogging")
     "Type"=@("Get-S3TTableBucketList","Write-S3TTableBucketMaintenanceConfiguration","Write-S3TTableMaintenanceConfiguration")
     "Value_Status"=@("Write-S3TTableBucketMaintenanceConfiguration","Write-S3TTableMaintenanceConfiguration","Write-S3TTableRecordExpirationConfiguration")
 }
@@ -81014,7 +84515,8 @@ $S3T_SelectCompleters = {
 }
 
 $S3T_SelectMap = @{
-    "Select"=@("New-S3TNamespace",
+    "Select"=@("Complete-S3TTableMigration",
+               "New-S3TNamespace",
                "New-S3TTable",
                "New-S3TTableBucket",
                "Remove-S3TNamespace",
@@ -81026,10 +84528,12 @@ $S3T_SelectMap = @{
                "Remove-S3TTableBucketReplication",
                "Remove-S3TTablePolicy",
                "Remove-S3TTableReplication",
+               "Unregister-S3TTableReplication",
                "Get-S3TNamespace",
                "Get-S3TTable",
                "Get-S3TTableBucket",
                "Get-S3TTableBucketEncryption",
+               "Get-S3TTableBucketLogging",
                "Get-S3TTableBucketMaintenanceConfiguration",
                "Get-S3TTableBucketMetricsConfiguration",
                "Get-S3TTableBucketPolicy",
@@ -81039,6 +84543,7 @@ $S3T_SelectMap = @{
                "Get-S3TTableMaintenanceConfiguration",
                "Get-S3TTableMaintenanceJobStatus",
                "Get-S3TTableMetadataLocation",
+               "Get-S3TTableMigration",
                "Get-S3TTablePolicy",
                "Get-S3TTableRecordExpirationConfiguration",
                "Get-S3TTableRecordExpirationJobStatus",
@@ -81047,9 +84552,11 @@ $S3T_SelectMap = @{
                "Get-S3TTableStorageClass",
                "Get-S3TNamespaceList",
                "Get-S3TTableBucketList",
+               "Get-S3TTableMigrationList",
                "Get-S3TTableList",
                "Get-S3TResourceTag",
                "Write-S3TTableBucketEncryption",
+               "Write-S3TTableBucketLogging",
                "Write-S3TTableBucketMaintenanceConfiguration",
                "Write-S3TTableBucketMetricsConfiguration",
                "Write-S3TTableBucketPolicy",
@@ -81060,9 +84567,12 @@ $S3T_SelectMap = @{
                "Write-S3TTableRecordExpirationConfiguration",
                "Write-S3TTableReplication",
                "Rename-S3TTable",
+               "Start-S3TTableMigration",
+               "Sync-S3TTableMigration",
                "Add-S3TResourceTag",
                "Remove-S3TResourceTag",
-               "Update-S3TTableMetadataLocation")
+               "Update-S3TTableMetadataLocation",
+               "Update-S3TTableMigration")
 }
 
 _awsArgumentCompleterRegistration $S3T_SelectCompleters $S3T_SelectMap
@@ -81196,7 +84706,8 @@ $S3V_SelectMap = @{
                "Search-S3VVector",
                "Add-S3VResourceTag",
                "Remove-S3VResourceTag",
-               "Update-S3VIndexMode")
+               "Update-S3VIndexMode",
+               "Update-S3VMetadataConfiguration")
 }
 
 _awsArgumentCompleterRegistration $S3V_SelectCompleters $S3V_SelectMap
@@ -81452,6 +84963,62 @@ $SMFS_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SMFS_SelectCompleters $SMFS_SelectMap
+# Argument completions for service Amazon SageMaker Gateway Runtime
+
+
+$SMGWR_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.SMGWR.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$SMGWR_SelectMap = @{
+    "Select"=@("Invoke-SMGWRGlobalInferenceGateway",
+               "Invoke-SMGWRGlobalInferenceGatewayWithResponseStream")
+}
+
+_awsArgumentCompleterRegistration $SMGWR_SelectCompleters $SMGWR_SelectMap
 # Argument completions for service SageMaker Geospatial
 
 
@@ -81649,6 +85216,62 @@ $SMGS_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SMGS_SelectCompleters $SMGS_SelectMap
+# Argument completions for service Amazon SageMaker Inference Router Runtime
+
+
+$SMIRR_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.SMIRR.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$SMIRR_SelectMap = @{
+    "Select"=@("Invoke-SMIRRInferenceRouter",
+               "Invoke-SMIRRInferenceRouterAsync")
+}
+
+_awsArgumentCompleterRegistration $SMIRR_SelectCompleters $SMIRR_SelectMap
 # Argument completions for service Amazon SageMaker Metrics Service
 
 
@@ -82072,6 +85695,27 @@ $SM_Completers = {
         }
         {
             $v = "Automatic","None"
+            break
+        }
+
+        # Amazon.SageMaker.ClusterOperationSortBy
+        "Get-SMClusterOperationList/SortBy"
+        {
+            $v = "CreationTime"
+            break
+        }
+
+        # Amazon.SageMaker.ClusterOperationStatus
+        "Get-SMClusterOperationList/Status"
+        {
+            $v = "Done","InProgress","Superseded"
+            break
+        }
+
+        # Amazon.SageMaker.ClusterOperationType
+        "Get-SMClusterOperationList/Type"
+        {
+            $v = "DeepHealthCheck","Scaling"
             break
         }
 
@@ -82558,7 +86202,7 @@ $SM_Completers = {
             ($_ -eq "Stop-SMJob/JobCategory")
         }
         {
-            $v = "AgentRFT","AgentRFTEvaluation"
+            $v = "AgentRFT","AgentRFTEvaluation","DataQualityEvaluation","DataTransformation","SyntheticDataGeneration"
             break
         }
 
@@ -82981,6 +86625,13 @@ $SM_Completers = {
             break
         }
 
+        # Amazon.SageMaker.PipelineManagedBy
+        "Get-SMPipelineList/ManagedBy"
+        {
+            $v = "AWS","CUSTOMER"
+            break
+        }
+
         # Amazon.SageMaker.PreemptTeamTasks
         {
             ($_ -eq "New-SMComputeQuota/ComputeQuotaConfig_PreemptTeamTask") -Or
@@ -83319,6 +86970,7 @@ $SM_Completers = {
             ($_ -eq "Get-SMClusterEventList/SortOrder") -Or
             ($_ -eq "Get-SMClusterList/SortOrder") -Or
             ($_ -eq "Get-SMClusterNodeList/SortOrder") -Or
+            ($_ -eq "Get-SMClusterOperationList/SortOrder") -Or
             ($_ -eq "Get-SMClusterSchedulerConfigList/SortOrder") -Or
             ($_ -eq "Get-SMCompilationJobList/SortOrder") -Or
             ($_ -eq "Get-SMComputeQuotaList/SortOrder") -Or
@@ -83746,6 +87398,7 @@ $SM_map = @{
     "JobCategory"=@("Get-SMJobDetail","Get-SMJobList","Get-SMJobSchemaVersionDetail","Get-SMJobSchemaVersionList","New-SMJob","Remove-SMJob","Stop-SMJob")
     "JobType"=@("New-SMImageVersion","New-SMInferenceRecommendationsJob","Update-SMImageVersion")
     "LinearStepSize_Type"=@("New-SMEndpoint","Update-SMEndpoint")
+    "ManagedBy"=@("Get-SMPipelineList")
     "ManagedConfiguration_ManagedStorageType"=@("New-SMModelPackageGroup")
     "ManagedStorageType"=@("New-SMModelPackage")
     "MaximumBatchSize_Type"=@("New-SMEndpoint","Update-SMClusterSoftware","Update-SMEndpoint","Update-SMInferenceComponent")
@@ -83785,8 +87438,8 @@ $SM_map = @{
     "ServerlessJobConfig_JobType"=@("New-SMTrainingJob")
     "ServerlessJobConfig_Peft"=@("New-SMTrainingJob")
     "SkipModelValidation"=@("New-SMModelPackage")
-    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
-    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
+    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
+    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
     "SpaceSettings_AppType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_CodeEditorAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_JupyterLabAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
@@ -83798,7 +87451,7 @@ $SM_map = @{
     "Specification_InstanceType"=@("New-SMInferenceComponent","Update-SMInferenceComponent")
     "Specification_SchedulingConfig_AvailabilityZoneBalance_EnforcementMode"=@("New-SMInferenceComponent","Update-SMInferenceComponent")
     "Specification_SchedulingConfig_PlacementStrategy"=@("New-SMInferenceComponent","Update-SMInferenceComponent")
-    "Status"=@("Get-SMClusterSchedulerConfigList","Get-SMComputeQuotaList","Get-SMInferenceRecommendationsJobStepList","Get-SMMlflowAppList","New-SMAction","Update-SMAction")
+    "Status"=@("Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMComputeQuotaList","Get-SMInferenceRecommendationsJobStepList","Get-SMMlflowAppList","New-SMAction","Update-SMAction")
     "Status_PrimaryStatus"=@("New-SMTrialComponent","Update-SMTrialComponent")
     "StatusEqual"=@("Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMCompilationJobList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMHyperParameterTuningJobList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMModelCardExportJobList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMProcessingJobList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingSessionList","Get-SMTransformJobList")
     "StepType"=@("Get-SMInferenceRecommendationsJobStepList")
@@ -83826,7 +87479,7 @@ $SM_map = @{
     "TrustedIdentityPropagationSettings_Status"=@("New-SMDomain","Update-SMDomain")
     "TtlDuration_Unit"=@("New-SMFeatureGroup","Update-SMFeatureGroup")
     "TuningObjective_Type"=@("New-SMHyperParameterTuningJob")
-    "Type"=@("Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMPartnerApp")
+    "Type"=@("Get-SMClusterOperationList","Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMPartnerApp")
     "UnifiedStudioSettings_StudioWebPortalAccess"=@("New-SMDomain","Update-SMDomain")
     "VendorGuidance"=@("New-SMImageVersion","Update-SMImageVersion")
     "WarmPoolStatusEqual"=@("Get-SMTrainingJobList")
@@ -83884,6 +87537,7 @@ $SM_SelectCompleters = {
 
 $SM_SelectMap = @{
     "Select"=@("Add-SMAssociation",
+               "Add-SMInferenceGateway",
                "Add-SMResourceTag",
                "Register-SMTrialComponent",
                "Mount-SMClusterNodeNetworkInterface",
@@ -83904,6 +87558,7 @@ $SM_SelectMap = @{
                "New-SMAutoMLJob",
                "New-SMAutoMLJobV2",
                "New-SMCluster",
+               "New-SMClusterExtension",
                "New-SMClusterSchedulerConfig",
                "New-SMCodeRepository",
                "New-SMCompilationJob",
@@ -83920,6 +87575,7 @@ $SM_SelectMap = @{
                "New-SMExperiment",
                "New-SMFeatureGroup",
                "New-SMFlowDefinition",
+               "New-SMGlobalInferenceGateway",
                "New-SMHub",
                "New-SMHubContentPresignedUrl",
                "New-SMHubContentReference",
@@ -83930,6 +87586,7 @@ $SM_SelectMap = @{
                "New-SMInferenceComponent",
                "New-SMInferenceExperiment",
                "New-SMInferenceRecommendationsJob",
+               "New-SMInferenceRouter",
                "New-SMJob",
                "New-SMLabelingJob",
                "New-SMMlflowApp",
@@ -83976,6 +87633,7 @@ $SM_SelectMap = @{
                "Remove-SMArtifact",
                "Remove-SMAssociation",
                "Remove-SMCluster",
+               "Remove-SMClusterExtension",
                "Remove-SMClusterSchedulerConfig",
                "Remove-SMCodeRepository",
                "Remove-SMCompilationJob",
@@ -83988,9 +87646,11 @@ $SM_SelectMap = @{
                "Remove-SMEdgeDeploymentStage",
                "Remove-SMEndpoint",
                "Remove-SMEndpointConfig",
+               "Remove-SMEndpointPolicy",
                "Remove-SMExperiment",
                "Remove-SMFeatureGroup",
                "Remove-SMFlowDefinition",
+               "Remove-SMGlobalInferenceGateway",
                "Remove-SMHub",
                "Remove-SMHubContent",
                "Remove-SMHubContentReference",
@@ -84000,6 +87660,7 @@ $SM_SelectMap = @{
                "Remove-SMImageVersion",
                "Remove-SMInferenceComponent",
                "Remove-SMInferenceExperiment",
+               "Remove-SMInferenceRouter",
                "Remove-SMJob",
                "Remove-SMMlflowApp",
                "Remove-SMMlflowTrackingServer",
@@ -84040,9 +87701,12 @@ $SM_SelectMap = @{
                "Get-SMArtifact",
                "Get-SMAutoMLJob",
                "Get-SMAutoMLJobV2",
+               "Get-SMCapacityReservationDetail",
                "Get-SMCluster",
                "Get-SMClusterEvent",
+               "Get-SMClusterExtensionDetail",
                "Get-SMClusterNode",
+               "Get-SMClusterOperationDetail",
                "Get-SMClusterSchedulerConfig",
                "Get-SMCodeRepository",
                "Get-SMCompilationJob",
@@ -84060,6 +87724,7 @@ $SM_SelectMap = @{
                "Get-SMFeatureGroup",
                "Get-SMFeatureMetadata",
                "Get-SMFlowDefinition",
+               "Get-SMGlobalInferenceGatewayDetail",
                "Get-SMHub",
                "Get-SMHubContent",
                "Get-SMHumanTaskUi",
@@ -84069,6 +87734,7 @@ $SM_SelectMap = @{
                "Get-SMInferenceComponent",
                "Get-SMInferenceExperiment",
                "Get-SMInferenceRecommendationsJob",
+               "Get-SMInferenceRouterDetail",
                "Get-SMJobDetail",
                "Get-SMJobSchemaVersionDetail",
                "Get-SMLabelingJob",
@@ -84094,6 +87760,7 @@ $SM_SelectMap = @{
                "Get-SMProcessingJob",
                "Get-SMProject",
                "Get-SMReservedCapacity",
+               "Get-SMResourceAssociationDetail",
                "Get-SMSpace",
                "Get-SMStudioLifecycleConfig",
                "Get-SMSubscribedWorkteam",
@@ -84112,7 +87779,9 @@ $SM_SelectMap = @{
                "Unregister-SMTrialComponent",
                "Enable-SMSagemakerServicecatalogPortfolio",
                "Set-SMTrainingPlanExtension",
+               "Get-SMCapacityReservationUsage",
                "Get-SMDeviceFleetReport",
+               "Get-SMEndpointPolicy",
                "Get-SMLineageGroupPolicy",
                "Get-SMModelPackageGroupPolicy",
                "Get-SMSagemakerServicecatalogPortfolioStatus",
@@ -84131,8 +87800,12 @@ $SM_SelectMap = @{
                "Get-SMAssociationList",
                "Get-SMAutoMLJobList",
                "Get-SMCandidatesForAutoMLJobList",
+               "Get-SMCapacityReservationList",
                "Get-SMClusterEventList",
+               "Get-SMClusterExtensionList",
+               "Get-SMClusterExtensionVersionList",
                "Get-SMClusterNodeList",
+               "Get-SMClusterOperationList",
                "Get-SMClusterList",
                "Get-SMClusterSchedulerConfigList",
                "Get-SMCodeRepositoryList",
@@ -84150,6 +87823,7 @@ $SM_SelectMap = @{
                "Get-SMExperimentList",
                "Get-SMFeatureGroupList",
                "Get-SMFlowDefinitionList",
+               "Get-SMGlobalInferenceGatewayList",
                "Get-SMHubContentList",
                "Get-SMHubContentVersionList",
                "Get-SMHubList",
@@ -84159,8 +87833,10 @@ $SM_SelectMap = @{
                "Get-SMImageVersionList",
                "Get-SMInferenceComponentList",
                "Get-SMInferenceExperimentList",
+               "Get-SMInferenceGatewayList",
                "Get-SMInferenceRecommendationsJobList",
                "Get-SMInferenceRecommendationsJobStepList",
+               "Get-SMInferenceRouterList",
                "Get-SMJobList",
                "Get-SMJobSchemaVersionList",
                "Get-SMLabelingJobList",
@@ -84210,9 +87886,12 @@ $SM_SelectMap = @{
                "Get-SMUserProfileList",
                "Get-SMWorkforceList",
                "Get-SMWorkteamList",
+               "Move-SMClusterNode",
+               "Write-SMEndpointPolicy",
                "Write-SMModelPackageGroupPolicy",
                "Find-SMLineage",
                "Register-SMDevice",
+               "Remove-SMInferenceGateway",
                "Invoke-SMUiTemplateRendering",
                "Restart-SMPipelineExecution",
                "Search-SMResource",
@@ -84251,6 +87930,7 @@ $SM_SelectMap = @{
                "Update-SMAppImageConfig",
                "Update-SMArtifact",
                "Update-SMCluster",
+               "Update-SMClusterExtension",
                "Update-SMClusterSchedulerConfig",
                "Update-SMClusterSoftware",
                "Update-SMCodeRepository",
@@ -84264,6 +87944,7 @@ $SM_SelectMap = @{
                "Update-SMExperiment",
                "Update-SMFeatureGroup",
                "Update-SMFeatureMetadata",
+               "Update-SMGlobalInferenceGateway",
                "Update-SMHub",
                "Update-SMHubContent",
                "Update-SMHubContentReference",
@@ -84272,6 +87953,7 @@ $SM_SelectMap = @{
                "Update-SMInferenceComponent",
                "Update-SMInferenceComponentRuntimeConfig",
                "Update-SMInferenceExperiment",
+               "Update-SMInferenceRouter",
                "Update-SMMlflowApp",
                "Update-SMMlflowTrackingServer",
                "Update-SMModelCard",
@@ -84833,6 +88515,13 @@ $SEC_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.SecretsManager.ReplicaRestrictionType
+        "Add-SECCrossAccountReplica/ReplicaRestriction"
+        {
+            $v = "NoRestriction","SameOrg"
+            break
+        }
+
         # Amazon.SecretsManager.SortByType
         "Get-SECSecretList/SortBy"
         {
@@ -84856,6 +88545,7 @@ $SEC_Completers = {
 }
 
 $SEC_map = @{
+    "ReplicaRestriction"=@("Add-SECCrossAccountReplica")
     "SortBy"=@("Get-SECSecretList")
     "SortOrder"=@("Get-SECSecretList")
 }
@@ -84910,15 +88600,18 @@ $SEC_SelectCompleters = {
 }
 
 $SEC_SelectMap = @{
-    "Select"=@("Get-SECBatchSecretValue",
+    "Select"=@("Add-SECCrossAccountReplica",
+               "Get-SECBatchSecretValue",
                "Stop-SECSecretRotation",
                "New-SECSecret",
                "Remove-SECResourcePolicy",
                "Remove-SECSecret",
                "Get-SECSecret",
+               "Remove-SECCrossAccountReplica",
                "Get-SECRandomPassword",
                "Get-SECResourcePolicy",
                "Get-SECSecretValue",
+               "Get-SECResourcePolicyList",
                "Get-SECSecretList",
                "Get-SECSecretVersionIdList",
                "Write-SECResourcePolicy",
@@ -85086,6 +88779,16 @@ $SECAG_Completers = {
             break
         }
 
+        # Amazon.SecurityAgent.CleanUpStrategy
+        {
+            ($_ -eq "New-SECAGPentest/CleanUpStrategy") -Or
+            ($_ -eq "Update-SECAGPentest/CleanUpStrategy")
+        }
+        {
+            $v = "BEST_EFFORT_DELETE","RETAIN_ALL"
+            break
+        }
+
         # Amazon.SecurityAgent.CodeRemediationStrategy
         {
             ($_ -eq "New-SECAGCodeReview/CodeRemediationStrategy") -Or
@@ -85162,14 +88865,14 @@ $SECAG_Completers = {
             ($_ -eq "Remove-SECAGMembership/MemberType")
         }
         {
-            $v = "USER"
+            $v = "GROUP","USER"
             break
         }
 
         # Amazon.SecurityAgent.MembershipTypeFilter
         "Get-SECAGMembershipList/MemberType"
         {
-            $v = "ALL","USER"
+            $v = "ALL","GROUP","USER"
             break
         }
 
@@ -85297,6 +89000,7 @@ $SECAG_Completers = {
 
 $SECAG_map = @{
     "ArtifactType"=@("Add-SECAGArtifact")
+    "CleanUpStrategy"=@("New-SECAGPentest","Update-SECAGPentest")
     "CodeRemediationStrategy"=@("New-SECAGCodeReview","New-SECAGPentest","Update-SECAGCodeReview","Update-SECAGPentest")
     "Confidence"=@("Get-SECAGFindingList")
     "Config_User_Role"=@("New-SECAGMembership")
@@ -85445,6 +89149,7 @@ $SECAG_SelectMap = @{
                "Get-SECAGThreatModelJobTaskList",
                "Get-SECAGThreatModelList",
                "Get-SECAGThreatList",
+               "Resume-SECAGPentestJob",
                "Start-SECAGCodeRemediation",
                "Start-SECAGCodeReviewJob",
                "Start-SECAGPentestJob",
@@ -85470,7 +89175,7 @@ $SECAG_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SECAG_SelectCompleters $SECAG_SelectMap
-# Argument completions for service AWS Security Hub
+# Argument completions for service AWS SecurityHub
 
 
 $SHUB_Completers = {
@@ -85486,6 +89191,8 @@ $SHUB_Completers = {
             ($_ -eq "Get-SHUBFindingsV2/Filters_CompositeOperator") -Or
             ($_ -eq "Get-SHUBResourcesTrendsV2/Filters_CompositeOperator") -Or
             ($_ -eq "Get-SHUBResourcesV2/Filters_CompositeOperator") -Or
+            ($_ -eq "Get-SHUBSoftwareResourcesV2/Filters_CompositeOperator") -Or
+            ($_ -eq "Get-SHUBSoftwareV2/Filters_CompositeOperator") -Or
             ($_ -eq "New-SHUBAutomationRuleV2/OcsfFindingCriteria_CompositeOperator") -Or
             ($_ -eq "Update-SHUBAutomationRuleV2/OcsfFindingCriteria_CompositeOperator") -Or
             ($_ -eq "Start-SHUBExportJobV2/OutputConfiguration_Findings_Filters_CompositeOperator")
@@ -85512,14 +89219,14 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.ConfigurationPolicyAssociationStatus
         "Get-SHUBConfigurationPolicyAssociationList/Filters_AssociationStatus"
         {
-            $v = "FAILED","PENDING","SUCCESS"
+            $v = "DISABLED","FAILED","PENDING","SUCCESS"
             break
         }
 
         # Amazon.SecurityHub.ConnectorProviderName
         "Get-SHUBConnectorsV2List/ProviderName"
         {
-            $v = "AZURE","JIRA_CLOUD","SERVICENOW"
+            $v = "AZURE","GCP","JIRA_CLOUD","SERVICENOW"
             break
         }
 
@@ -85550,7 +89257,7 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.CspmConnectorProviderName
         "Get-SHUBConnectorList/ProviderName"
         {
-            $v = "AZURE"
+            $v = "AZURE","GCP"
             break
         }
 
@@ -85606,6 +89313,18 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.GcpScopeType
+        {
+            ($_ -eq "New-SHUBConnector/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "New-SHUBConnectorV2/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "Update-SHUBConnector/Provider_GCP_ScopeConfiguration_ScopeType") -Or
+            ($_ -eq "Update-SHUBConnectorV2/Provider_GCP_ScopeConfiguration_ScopeType")
+        }
+        {
+            $v = "ORGANIZATION","PROJECT"
+            break
+        }
+
         # Amazon.SecurityHub.GuidanceFormat
         "Get-SHUBRemediationsV2/GuidanceFormat"
         {
@@ -85623,7 +89342,7 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.OrganizationConfigurationStatus
         "Update-SHUBOrganizationConfiguration/OrganizationConfiguration_Status"
         {
-            $v = "ENABLED","FAILED","PENDING"
+            $v = "DISABLED","ENABLED","FAILED","PENDING"
             break
         }
 
@@ -85684,7 +89403,8 @@ $SHUB_Completers = {
         # Amazon.SecurityHub.SortOrder
         {
             ($_ -eq "Get-SHUBFindingStatisticsV2/SortOrder") -Or
-            ($_ -eq "Get-SHUBResourcesStatisticsV2/SortOrder")
+            ($_ -eq "Get-SHUBResourcesStatisticsV2/SortOrder") -Or
+            ($_ -eq "Get-SHUBSoftwareStatisticsV2/SortOrder")
         }
         {
             $v = "asc","desc"
@@ -85732,7 +89452,7 @@ $SHUB_map = @{
     "FeatureName"=@("Disable-SHUBSecurityHubFeatureV2","Enable-SHUBSecurityHubFeatureV2")
     "Filters_AssociationStatus"=@("Get-SHUBConfigurationPolicyAssociationList")
     "Filters_AssociationType"=@("Get-SHUBConfigurationPolicyAssociationList")
-    "Filters_CompositeOperator"=@("Get-SHUBFindingsTrendsV2","Get-SHUBFindingsV2","Get-SHUBResourcesTrendsV2","Get-SHUBResourcesV2")
+    "Filters_CompositeOperator"=@("Get-SHUBFindingsTrendsV2","Get-SHUBFindingsV2","Get-SHUBResourcesTrendsV2","Get-SHUBResourcesV2","Get-SHUBSoftwareResourcesV2","Get-SHUBSoftwareV2")
     "GuidanceFormat"=@("Get-SHUBRemediationsV2")
     "Mode"=@("New-SHUBTicketV2")
     "OcsfFindingCriteria_CompositeOperator"=@("New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
@@ -85741,11 +89461,12 @@ $SHUB_map = @{
     "OutputConfiguration_Findings_Filters_CompositeOperator"=@("Start-SHUBExportJobV2")
     "OutputConfiguration_Findings_Format"=@("Start-SHUBExportJobV2")
     "Provider_Azure_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
+    "Provider_GCP_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
     "ProviderName"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
     "RecordState"=@("Update-SHUBFinding")
     "RuleStatus"=@("New-SHUBAutomationRule","New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
     "Severity_Label"=@("Update-SHUBFindingsBatch")
-    "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2")
+    "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2","Get-SHUBSoftwareStatisticsV2")
     "Status"=@("Get-SHUBExportJobsV2List")
     "VerificationState"=@("Update-SHUBFindingsBatch")
     "Workflow_Status"=@("Update-SHUBFindingsBatch")
@@ -85886,6 +89607,9 @@ $SHUB_SelectMap = @{
                "Get-SHUBResourcesTrendsV2",
                "Get-SHUBResourcesV2",
                "Get-SHUBSecurityControlDefinition",
+               "Get-SHUBSoftwareResourcesV2",
+               "Get-SHUBSoftwareStatisticsV2",
+               "Get-SHUBSoftwareV2",
                "Send-SHUBMemberInvitation",
                "Get-SHUBAggregatorsV2List",
                "Get-SHUBAutomationRuleList",
@@ -86819,7 +90543,7 @@ $SD_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SD_SelectCompleters $SD_SelectMap
-# Argument completions for service Amazon Simple Email Service V2 (SES V2)
+# Argument completions for service Amazon Simple Email Service
 
 
 $SES2_Completers = {
@@ -86827,6 +90551,13 @@ $SES2_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.SimpleEmailV2.AccountSharedPoolDeliveryMode
+        "Write-SES2AccountDeliveryAttribute/SharedPoolDeliveryMode"
+        {
+            $v = "GLOBAL","REGIONAL"
+            break
+        }
+
         # Amazon.SimpleEmailV2.BehaviorOnMxFailure
         "Write-SES2EmailIdentityMailFromAttribute/BehaviorOnMxFailure"
         {
@@ -86981,6 +90712,16 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.SharedPoolDeliveryMode
+        {
+            ($_ -eq "New-SES2ConfigurationSet/DeliveryOptions_SharedPoolDeliveryMode") -Or
+            ($_ -eq "Write-SES2ConfigurationSetDeliveryOption/SharedPoolDeliveryMode")
+        }
+        {
+            $v = "ACCOUNT","GLOBAL","REGIONAL"
+            break
+        }
+
         # Amazon.SimpleEmailV2.SignatureFormat
         {
             ($_ -eq "New-SES2ConfigurationSet/MessageSecurityOptions_SigningScheme_SmimeScheme_SignatureFormat") -Or
@@ -87061,6 +90802,7 @@ $SES2_map = @{
     "ContactListDestination_ContactListImportAction"=@("New-SES2ImportJob")
     "DashboardAttributes_EngagementMetric"=@("Write-SES2AccountVdmAttribute")
     "DashboardOptions_EngagementMetric"=@("New-SES2ConfigurationSet","Write-SES2ConfigurationSetVdmOption")
+    "DeliveryOptions_SharedPoolDeliveryMode"=@("New-SES2ConfigurationSet")
     "DeliveryOptions_TlsPolicy"=@("New-SES2ConfigurationSet")
     "DkimSigningAttributes_DomainSigningAttributesOrigin"=@("New-SES2EmailIdentity")
     "DkimSigningAttributes_NextSigningKeyLength"=@("New-SES2EmailIdentity")
@@ -87081,6 +90823,7 @@ $SES2_map = @{
     "ReputationEntityType"=@("Get-SES2ReputationEntity","Update-SES2ReputationEntityCustomerManagedStatus","Update-SES2ReputationEntityPolicy")
     "ScalingMode"=@("New-SES2DedicatedIpPool","Write-SES2DedicatedIpPoolScalingAttribute")
     "SendingStatus"=@("Update-SES2ReputationEntityCustomerManagedStatus")
+    "SharedPoolDeliveryMode"=@("Write-SES2AccountDeliveryAttribute","Write-SES2ConfigurationSetDeliveryOption")
     "SigningAttributes_DomainSigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributes_NextSigningKeyLength"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
@@ -87227,6 +90970,7 @@ $SES2_SelectMap = @{
                "Get-SES2TenantResourceList",
                "Get-SES2TenantList",
                "Write-SES2AccountDedicatedIpWarmupAttribute",
+               "Write-SES2AccountDeliveryAttribute",
                "Write-SES2AccountDetail",
                "Write-SES2AccountPricingAttribute",
                "Write-SES2AccountSendingAttribute",
@@ -87472,8 +91216,34 @@ $SGND_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SGND_SelectCompleters $SGND_SelectMap
-# Argument completions for service AWS Sign-In Data Plane
+# Argument completions for service AWS Sign-In Service
 
+
+$AMSP_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.Signin.SessionStatus
+        "Get-AMSPSessionList/Status"
+        {
+            $v = "ACTIVE","REVOKED"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$AMSP_map = @{
+    "Status"=@("Get-AMSPSessionList")
+}
+
+_awsArgumentCompleterRegistration $AMSP_Completers $AMSP_map
 
 $AMSP_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
@@ -87523,14 +91293,19 @@ $AMSP_SelectCompleters = {
 }
 
 $AMSP_SelectMap = @{
-    "Select"=@("New-AMSPOAuth2Token",
+    "Select"=@("Revoke-AMSPSessionBatch",
+               "New-AMSPBearerToken",
+               "New-AMSPOAuth2Token",
                "New-AMSPOAuth2TokenWithIAM",
+               "New-AMSPOAuth2TokenWithTokenExchange",
                "Remove-AMSPConsoleAuthorizationConfiguration",
                "Remove-AMSPResourcePermissionStatement",
                "Get-AMSPConsoleAuthorizationConfiguration",
                "Get-AMSPResourcePolicy",
+               "Get-AMSPSession",
                "Invoke-AMSPIntrospectOAuth2TokenWithIAM",
                "Get-AMSPResourcePermissionStatementList",
+               "Get-AMSPSessionList",
                "Write-AMSPConsoleAuthorizationConfiguration",
                "Write-AMSPResourcePermissionStatement",
                "Revoke-AMSPOAuth2TokenWithIAM")
@@ -88646,7 +92421,7 @@ $SMSAP_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SMSAP_SelectCompleters $SMSAP_SelectMap
-# Argument completions for service AWS Systems Manager
+# Argument completions for service Amazon Simple Systems Manager (SSM)
 
 
 $SSM_Completers = {
@@ -88692,6 +92467,13 @@ $SSM_Completers = {
         "Remove-SSMResourcePolicy/DeletionMode"
         {
             $v = "RemoveSharing","RollbackMigration"
+            break
+        }
+
+        # Amazon.SimpleSystemsManagement.DHMCPermissionModel
+        "Register-SSMDefaultHostManagementConfiguration/PermissionModel"
+        {
+            $v = "SELF_MANAGED","SERVICE_MANAGED"
             break
         }
 
@@ -88949,6 +92731,7 @@ $SSM_map = @{
     "NotificationConfig_NotificationType"=@("Register-SSMTaskWithMaintenanceWindow","Send-SSMCommand","Update-SSMMaintenanceWindowTask")
     "OperatingSystem"=@("Get-SSMDefaultPatchBaseline","Get-SSMPatchBaselineForPatchGroup","Get-SSMPatchProperty","New-SSMPatchBaseline")
     "PatchSet"=@("Get-SSMPatchProperty")
+    "PermissionModel"=@("Register-SSMDefaultHostManagementConfiguration")
     "PermissionType"=@("Edit-SSMDocumentPermission","Get-SSMDocumentPermission")
     "Property"=@("Get-SSMPatchProperty")
     "RejectedPatchesAction"=@("New-SSMPatchBaseline","Update-SSMPatchBaseline")
@@ -89043,6 +92826,7 @@ $SSM_SelectMap = @{
                "Remove-SSMPatchBaseline",
                "Remove-SSMResourceDataSync",
                "Remove-SSMResourcePolicy",
+               "Unregister-SSMDefaultHostManagementConfiguration",
                "Unregister-SSMManagedInstance",
                "Unregister-SSMPatchBaselineForPatchGroup",
                "Unregister-SSMTargetFromMaintenanceWindow",
@@ -89134,6 +92918,7 @@ $SSM_SelectMap = @{
                "Write-SSMInventory",
                "Write-SSMParameter",
                "Write-SSMResourcePolicy",
+               "Register-SSMDefaultHostManagementConfiguration",
                "Register-SSMDefaultPatchBaseline",
                "Register-SSMPatchBaselineForPatchGroup",
                "Register-SSMTargetWithMaintenanceWindow",
@@ -89407,6 +93192,13 @@ $SSOADMN_Completers = {
             break
         }
 
+        # Amazon.SSOAdmin.RegionScope
+        "Get-SSOADMNInstanceList/RegionScope"
+        {
+            $v = "ALL_REGIONS","CURRENT_REGION"
+            break
+        }
+
         # Amazon.SSOAdmin.SignInOrigin
         {
             ($_ -eq "New-SSOADMNApplication/SignInOptions_Origin") -Or
@@ -89469,6 +93261,7 @@ $SSOADMN_map = @{
     "PortalOptions_Visibility"=@("New-SSOADMNApplication")
     "PrincipalType"=@("Get-SSOADMNAccountAssignmentsForPrincipalList","Get-SSOADMNApplicationAssignment","Get-SSOADMNApplicationAssignmentsForPrincipalList","New-SSOADMNAccountAssignment","New-SSOADMNApplicationAssignment","Remove-SSOADMNAccountAssignment","Remove-SSOADMNApplicationAssignment")
     "ProvisioningStatus"=@("Get-SSOADMNAccountsForProvisionedPermissionSetList","Get-SSOADMNPermissionSetsProvisionedToAccountList")
+    "RegionScope"=@("Get-SSOADMNInstanceList")
     "SignInOptions_Origin"=@("New-SSOADMNApplication","Update-SSOADMNApplication")
     "Status"=@("New-SSOADMNApplication","Update-SSOADMNApplication")
     "TargetType"=@("Add-SSOADMNPermissionSetProvision","New-SSOADMNAccountAssignment","Remove-SSOADMNAccountAssignment")
@@ -90165,8 +93958,34 @@ $SG_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SG_SelectCompleters $SG_SelectMap
-# Argument completions for service AWS Security Token Service (STS)
+# Argument completions for service AWS Security Token Service
 
+
+$STS_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.SecurityToken.WebIdentityTokenSubjectModeType
+        "Get-STSWebIdentityToken/SubjectMode"
+        {
+            $v = "AWSIdentity","OriginIdentity"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$STS_map = @{
+    "SubjectMode"=@("Get-STSWebIdentityToken")
+}
+
+_awsArgumentCompleterRegistration $STS_Completers $STS_map
 
 $STS_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
@@ -90223,10 +94042,11 @@ $STS_SelectMap = @{
                "Get-STSCallerIdentity",
                "Get-STSDelegatedAccessToken",
                "Get-STSFederationToken",
+               "Get-STSScopedCredential",
                "Get-STSSessionToken",
                "Get-STSWebIdentityToken",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -91003,7 +94823,7 @@ $CWSYN_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CWSYN_SelectCompleters $CWSYN_SelectMap
-# Argument completions for service AWS Tax Settings
+# Argument completions for service Tax Settings
 
 
 $TSA_Completers = {
@@ -91075,6 +94895,16 @@ $TSA_Completers = {
         }
         {
             $v = "Authorized","Non-authorized"
+            break
+        }
+
+        # Amazon.TaxSettings.NorwayTaxRegistrationNumberType
+        {
+            ($_ -eq "Write-TSATaxRegistration/TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_TaxRegistrationNumberType") -Or
+            ($_ -eq "Write-TSATaxRegistrationBatch/TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_TaxRegistrationNumberType")
+        }
+        {
+            $v = "LocalRegistrationNumber","TaxRegistrationNumber"
             break
         }
 
@@ -91153,7 +94983,17 @@ $TSA_Completers = {
             ($_ -eq "Write-TSATaxRegistrationBatch/TaxRegistrationEntry_RegistrationType")
         }
         {
-            $v = "CNPJ","CPF","GST","NIP","NRIC","PAN","SST","TIN","VAT"
+            $v = "CDI","CI","CNPJ","CPF","CUIT","GST","NIE","NIP","NRIC","PAN","RUT","SST","TIN","VAT"
+            break
+        }
+
+        # Amazon.TaxSettings.UaeTaxRegistrationNumberType
+        {
+            ($_ -eq "Write-TSATaxRegistration/TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TaxRegistrationNumberType") -Or
+            ($_ -eq "Write-TSATaxRegistrationBatch/TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TaxRegistrationNumberType")
+        }
+        {
+            $v = "LocalTaxRegistrationNumber","VATTaxRegistrationNumber"
             break
         }
 
@@ -91197,7 +95037,9 @@ $TSA_map = @{
     "SpainAdditionalInfo_RegistrationType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TaxRegistrationEntry_AdditionalTaxInformation_ChileAdditionalInfo_DocumentType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TaxRegistrationEntry_AdditionalTaxInformation_ItalyAdditionalInfo_CustomerType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
+    "TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_TaxRegistrationNumberType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TaxRegistrationEntry_AdditionalTaxInformation_PolandAdditionalInfo_TaxRegistrationNumberType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
+    "TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TaxRegistrationNumberType"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TaxRegistrationEntry_RegistrationType"=@("Write-TSASupplementalTaxRegistration","Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TaxRegistrationEntry_Sector"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
     "TurkeyAdditionalInfo_Industry"=@("Write-TSATaxRegistration","Write-TSATaxRegistrationBatch")
@@ -91292,6 +95134,52 @@ $TXT_Completers = {
             break
         }
 
+        # Amazon.Textract.PIIRedactionMaskMode
+        {
+            ($_ -eq "New-TXTProject/SensitiveDataConfiguration_PiiEntitiesConfiguration_RedactionMaskMode") -Or
+            ($_ -eq "Update-TXTProject/SensitiveDataConfiguration_PiiEntitiesConfiguration_RedactionMaskMode")
+        }
+        {
+            $v = "ENTITY_TYPE","PII"
+            break
+        }
+
+        # Amazon.Textract.ResourceOwner
+        "Get-TXTBlueprintList/ResourceOwner"
+        {
+            $v = "ACCOUNT","SERVICE"
+            break
+        }
+
+        # Amazon.Textract.SensitiveDataDetectionMode
+        {
+            ($_ -eq "New-TXTProject/SensitiveDataConfiguration_DetectionMode") -Or
+            ($_ -eq "Update-TXTProject/SensitiveDataConfiguration_DetectionMode")
+        }
+        {
+            $v = "DETECTION","DETECTION_AND_REDACTION","DISABLED"
+            break
+        }
+
+        # Amazon.Textract.State
+        {
+            ($_ -eq "New-TXTProject/ExtractionConfiguration_BoundingBox_State") -Or
+            ($_ -eq "Update-TXTProject/ExtractionConfiguration_BoundingBox_State") -Or
+            ($_ -eq "New-TXTProject/ExtractionConfiguration_OutputFormat_AdditionalFileFormat_State") -Or
+            ($_ -eq "Update-TXTProject/ExtractionConfiguration_OutputFormat_AdditionalFileFormat_State") -Or
+            ($_ -eq "New-TXTProject/GenerativeConfiguration_FigureCaption_State") -Or
+            ($_ -eq "Update-TXTProject/GenerativeConfiguration_FigureCaption_State") -Or
+            ($_ -eq "New-TXTProject/GenerativeConfiguration_Summarization_State") -Or
+            ($_ -eq "Update-TXTProject/GenerativeConfiguration_Summarization_State") -Or
+            ($_ -eq "Start-TXTDocumentInsight/NotificationConfiguration_EventBridgeConfiguration_State") -Or
+            ($_ -eq "New-TXTProject/SplitterConfiguration_State") -Or
+            ($_ -eq "Update-TXTProject/SplitterConfiguration_State")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
 
     }
 
@@ -91302,6 +95190,15 @@ $TXT_Completers = {
 
 $TXT_map = @{
     "AutoUpdate"=@("New-TXTAdapter","Update-TXTAdapter")
+    "ExtractionConfiguration_BoundingBox_State"=@("New-TXTProject","Update-TXTProject")
+    "ExtractionConfiguration_OutputFormat_AdditionalFileFormat_State"=@("New-TXTProject","Update-TXTProject")
+    "GenerativeConfiguration_FigureCaption_State"=@("New-TXTProject","Update-TXTProject")
+    "GenerativeConfiguration_Summarization_State"=@("New-TXTProject","Update-TXTProject")
+    "NotificationConfiguration_EventBridgeConfiguration_State"=@("Start-TXTDocumentInsight")
+    "ResourceOwner"=@("Get-TXTBlueprintList")
+    "SensitiveDataConfiguration_DetectionMode"=@("New-TXTProject","Update-TXTProject")
+    "SensitiveDataConfiguration_PiiEntitiesConfiguration_RedactionMaskMode"=@("New-TXTProject","Update-TXTProject")
+    "SplitterConfiguration_State"=@("New-TXTProject","Update-TXTProject")
 }
 
 _awsArgumentCompleterRegistration $TXT_Completers $TXT_map
@@ -91359,26 +95256,39 @@ $TXT_SelectMap = @{
                "Invoke-TXTAnalyzeID",
                "New-TXTAdapter",
                "New-TXTAdapterVersion",
+               "New-TXTBlueprint",
+               "New-TXTBlueprintVersion",
+               "New-TXTProject",
                "Remove-TXTAdapter",
                "Remove-TXTAdapterVersion",
+               "Remove-TXTBlueprint",
+               "Remove-TXTProject",
                "Find-TXTDocumentText",
                "Get-TXTAdapter",
                "Get-TXTAdapterVersion",
+               "Get-TXTBlueprint",
                "Get-TXTDocumentAnalysis",
+               "Get-TXTDocumentInsight",
                "Get-TXTDocumentTextDetection",
                "Get-TXTExpenseAnalysis",
                "Get-TXTLendingAnalysis",
                "Get-TXTLendingAnalysisSummary",
+               "Get-TXTProject",
                "Get-TXTAdapterList",
                "Get-TXTAdapterVersionList",
+               "Get-TXTBlueprintList",
+               "Get-TXTProjectList",
                "Get-TXTResourceTag",
                "Start-TXTDocumentAnalysis",
+               "Start-TXTDocumentInsight",
                "Start-TXTDocumentTextDetection",
                "Start-TXTExpenseAnalysis",
                "Start-TXTLendingAnalysis",
                "Add-TXTResourceTag",
                "Remove-TXTResourceTag",
-               "Update-TXTAdapter")
+               "Update-TXTAdapter",
+               "Update-TXTBlueprint",
+               "Update-TXTProject")
 }
 
 _awsArgumentCompleterRegistration $TXT_SelectCompleters $TXT_SelectMap
@@ -91472,6 +95382,7 @@ $TIDB_Completers = {
             ($_ -eq "New-TIDBDbParameterGroup/InfluxDBv3Enterprise_ParquetMemCacheQueryPathDuration_DurationType") -Or
             ($_ -eq "New-TIDBDbParameterGroup/InfluxDBv3Enterprise_PreemptiveCacheAge_DurationType") -Or
             ($_ -eq "New-TIDBDbParameterGroup/InfluxDBv3Enterprise_RetentionCheckInterval_DurationType") -Or
+            ($_ -eq "New-TIDBDbParameterGroup/Parameters_InfluxDBv3Enterprise_SnapshotDuration_DurationType") -Or
             ($_ -eq "New-TIDBDbParameterGroup/ReplicationInterval_DurationType") -Or
             ($_ -eq "New-TIDBDbParameterGroup/StorageCacheSnapshotWriteColdDuration_DurationType") -Or
             ($_ -eq "New-TIDBDbParameterGroup/StorageCompactFullWriteColdDuration_DurationType") -Or
@@ -91592,6 +95503,7 @@ $TIDB_map = @{
     "InfluxDBv3Enterprise_PreemptiveCacheAge_DurationType"=@("New-TIDBDbParameterGroup")
     "InfluxDBv3Enterprise_RetentionCheckInterval_DurationType"=@("New-TIDBDbParameterGroup")
     "NetworkType"=@("New-TIDBDbCluster","New-TIDBDbInstance","Restore-TIDBFromDbBackup")
+    "Parameters_InfluxDBv3Enterprise_SnapshotDuration_DurationType"=@("New-TIDBDbParameterGroup")
     "ReplicationInterval_DurationType"=@("New-TIDBDbParameterGroup")
     "RestoreMode"=@("Restore-TIDBFromDbBackup")
     "StorageCacheSnapshotWriteColdDuration_DurationType"=@("New-TIDBDbParameterGroup")
@@ -91951,158 +95863,6 @@ $TSW_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $TSW_SelectCompleters $TSW_SelectMap
-# Argument completions for service AWS Telco Network Builder
-
-
-$TNB_Completers = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Amazon.Tnb.DescriptorContentType
-        "Get-TNBSolFunctionPackageDescriptor/Accept"
-        {
-            $v = "text/plain"
-            break
-        }
-
-        # Amazon.Tnb.NsdOperationalState
-        "Update-TNBSolNetworkPackage/NsdOperationalState"
-        {
-            $v = "DISABLED","ENABLED"
-            break
-        }
-
-        # Amazon.Tnb.OperationalState
-        "Update-TNBSolFunctionPackage/OperationalState"
-        {
-            $v = "DISABLED","ENABLED"
-            break
-        }
-
-        # Amazon.Tnb.PackageContentType
-        {
-            ($_ -eq "Get-TNBSolFunctionPackageContent/Accept") -Or
-            ($_ -eq "Get-TNBSolNetworkPackageContent/Accept") -Or
-            ($_ -eq "Test-TNBSolFunctionPackageContent/ContentType") -Or
-            ($_ -eq "Test-TNBSolNetworkPackageContent/ContentType") -Or
-            ($_ -eq "Write-TNBSolFunctionPackageContent/ContentType") -Or
-            ($_ -eq "Write-TNBSolNetworkPackageContent/ContentType")
-        }
-        {
-            $v = "application/zip"
-            break
-        }
-
-        # Amazon.Tnb.UpdateSolNetworkType
-        "Update-TNBSolNetworkInstance/UpdateType"
-        {
-            $v = "MODIFY_VNF_INFORMATION","UPDATE_NS"
-            break
-        }
-
-
-    }
-
-    $v |
-        Where-Object { $_ -like "$wordToComplete*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$TNB_map = @{
-    "Accept"=@("Get-TNBSolFunctionPackageContent","Get-TNBSolFunctionPackageDescriptor","Get-TNBSolNetworkPackageContent")
-    "ContentType"=@("Test-TNBSolFunctionPackageContent","Test-TNBSolNetworkPackageContent","Write-TNBSolFunctionPackageContent","Write-TNBSolNetworkPackageContent")
-    "NsdOperationalState"=@("Update-TNBSolNetworkPackage")
-    "OperationalState"=@("Update-TNBSolFunctionPackage")
-    "UpdateType"=@("Update-TNBSolNetworkInstance")
-}
-
-_awsArgumentCompleterRegistration $TNB_Completers $TNB_map
-
-$TNB_SelectCompleters = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.TNB.$($commandName.Replace('-', ''))Cmdlet]"
-    if (-not $cmdletType) {
-        return
-    }
-    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
-    if (-not $awsCmdletAttribute) {
-        return
-    }
-    $type = $awsCmdletAttribute.SelectReturnType
-    if (-not $type) {
-        return
-    }
-
-    $splitSelect = $wordToComplete -Split '\.'
-    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
-        $propertyName = $_
-        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
-        if ($properties.Length -ne 1) {
-            break
-        }
-        $type = $properties.PropertyType
-        $prefix += "$($properties.Name)."
-
-        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
-        if ($asEnumerableType -and $type -ne [System.String]) {
-            $type =  $asEnumerableType.GetGenericArguments()[0]
-        }
-    }
-
-    $v = @( '*' )
-    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
-    if ($properties) {
-        $v += ($properties | ForEach-Object { $prefix + $_ })
-    }
-    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
-    if ($parameters) {
-        $v += ($parameters | ForEach-Object { "^$_" })
-    }
-
-    $v |
-        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
-        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-$TNB_SelectMap = @{
-    "Select"=@("Stop-TNBSolNetworkOperation",
-               "New-TNBSolFunctionPackage",
-               "New-TNBSolNetworkInstance",
-               "New-TNBSolNetworkPackage",
-               "Remove-TNBSolFunctionPackage",
-               "Remove-TNBSolNetworkInstance",
-               "Remove-TNBSolNetworkPackage",
-               "Get-TNBSolFunctionInstance",
-               "Get-TNBSolFunctionPackage",
-               "Get-TNBSolFunctionPackageContent",
-               "Get-TNBSolFunctionPackageDescriptor",
-               "Get-TNBSolNetworkInstance",
-               "Get-TNBSolNetworkOperation",
-               "Get-TNBSolNetworkPackage",
-               "Get-TNBSolNetworkPackageContent",
-               "Get-TNBSolNetworkPackageDescriptor",
-               "Start-TNBSolNetworkInstance",
-               "Get-TNBSolFunctionInstanceList",
-               "Get-TNBSolFunctionPackageList",
-               "Get-TNBSolNetworkInstanceList",
-               "Get-TNBSolNetworkOperationList",
-               "Get-TNBSolNetworkPackageList",
-               "Get-TNBResourceTag",
-               "Write-TNBSolFunctionPackageContent",
-               "Write-TNBSolNetworkPackageContent",
-               "Add-TNBResourceTag",
-               "Stop-TNBSolNetworkInstance",
-               "Remove-TNBResourceTag",
-               "Update-TNBSolFunctionPackage",
-               "Update-TNBSolNetworkInstance",
-               "Update-TNBSolNetworkPackage",
-               "Test-TNBSolFunctionPackageContent",
-               "Test-TNBSolNetworkPackageContent")
-}
-
-_awsArgumentCompleterRegistration $TNB_SelectCompleters $TNB_SelectMap
 # Argument completions for service Amazon Transcribe Service
 
 
@@ -92157,6 +95917,13 @@ $TRS_Completers = {
             break
         }
 
+        # Amazon.TranscribeService.LanguageDetectionMode
+        "Invoke-TRSTranscribeAudio/LanguageDetectionMode"
+        {
+            $v = "IDENTIFY_LANGUAGE"
+            break
+        }
+
         # Amazon.TranscribeService.MediaFormat
         {
             ($_ -eq "Start-TRSMedicalTranscriptionJob/MediaFormat") -Or
@@ -92204,6 +95971,7 @@ $TRS_Completers = {
 
         # Amazon.TranscribeService.RedactionOutput
         {
+            ($_ -eq "Invoke-TRSTranscribeAudio/ContentRedaction_RedactionOutput") -Or
             ($_ -eq "Start-TRSCallAnalyticsJob/ContentRedaction_RedactionOutput") -Or
             ($_ -eq "Start-TRSTranscriptionJob/ContentRedaction_RedactionOutput")
         }
@@ -92214,6 +95982,7 @@ $TRS_Completers = {
 
         # Amazon.TranscribeService.RedactionType
         {
+            ($_ -eq "Invoke-TRSTranscribeAudio/ContentRedaction_RedactionType") -Or
             ($_ -eq "Start-TRSCallAnalyticsJob/ContentRedaction_RedactionType") -Or
             ($_ -eq "Start-TRSTranscriptionJob/ContentRedaction_RedactionType")
         }
@@ -92226,6 +95995,13 @@ $TRS_Completers = {
         "Start-TRSMedicalTranscriptionJob/Specialty"
         {
             $v = "PRIMARYCARE"
+            break
+        }
+
+        # Amazon.TranscribeService.SyncLanguage
+        "Invoke-TRSTranscribeAudio/Language"
+        {
+            $v = "de","en","es","fr","it","ja","ko","pt","zh-CN","zh-HK","zh-TW"
             break
         }
 
@@ -92250,7 +96026,8 @@ $TRS_Completers = {
         {
             ($_ -eq "Start-TRSCallAnalyticsJob/Settings_VocabularyFilterMethod") -Or
             ($_ -eq "Start-TRSMedicalScribeJob/Settings_VocabularyFilterMethod") -Or
-            ($_ -eq "Start-TRSTranscriptionJob/Settings_VocabularyFilterMethod")
+            ($_ -eq "Start-TRSTranscriptionJob/Settings_VocabularyFilterMethod") -Or
+            ($_ -eq "Invoke-TRSTranscribeAudio/VocabularyFilterSettings_VocabularyFilterMethod")
         }
         {
             $v = "mask","remove","tag"
@@ -92279,10 +96056,12 @@ $TRS_map = @{
     "BaseModelName"=@("New-TRSLanguageModel")
     "ClinicalNoteGenerationSettings_NoteTemplate"=@("Start-TRSMedicalScribeJob")
     "ContentIdentificationType"=@("Start-TRSMedicalTranscriptionJob")
-    "ContentRedaction_RedactionOutput"=@("Start-TRSCallAnalyticsJob","Start-TRSTranscriptionJob")
-    "ContentRedaction_RedactionType"=@("Start-TRSCallAnalyticsJob","Start-TRSTranscriptionJob")
+    "ContentRedaction_RedactionOutput"=@("Invoke-TRSTranscribeAudio","Start-TRSCallAnalyticsJob","Start-TRSTranscriptionJob")
+    "ContentRedaction_RedactionType"=@("Invoke-TRSTranscribeAudio","Start-TRSCallAnalyticsJob","Start-TRSTranscriptionJob")
     "InputType"=@("New-TRSCallAnalyticsCategory","Update-TRSCallAnalyticsCategory")
+    "Language"=@("Invoke-TRSTranscribeAudio")
     "LanguageCode"=@("New-TRSLanguageModel","New-TRSMedicalVocabulary","New-TRSVocabulary","New-TRSVocabularyFilter","Start-TRSMedicalTranscriptionJob","Start-TRSTranscriptionJob","Update-TRSMedicalVocabulary","Update-TRSVocabulary")
+    "LanguageDetectionMode"=@("Invoke-TRSTranscribeAudio")
     "MediaFormat"=@("Start-TRSMedicalTranscriptionJob","Start-TRSTranscriptionJob")
     "PatientContext_Pronoun"=@("Start-TRSMedicalScribeJob")
     "Settings_VocabularyFilterMethod"=@("Start-TRSCallAnalyticsJob","Start-TRSMedicalScribeJob","Start-TRSTranscriptionJob")
@@ -92291,6 +96070,7 @@ $TRS_map = @{
     "Status"=@("Get-TRSCallAnalyticsJobList","Get-TRSMedicalScribeJobList","Get-TRSMedicalTranscriptionJobList","Get-TRSTranscriptionJobList")
     "StatusEqual"=@("Get-TRSLanguageModelList")
     "Type"=@("Start-TRSMedicalTranscriptionJob")
+    "VocabularyFilterSettings_VocabularyFilterMethod"=@("Invoke-TRSTranscribeAudio")
 }
 
 _awsArgumentCompleterRegistration $TRS_Completers $TRS_map
@@ -92381,6 +96161,7 @@ $TRS_SelectMap = @{
                "Start-TRSMedicalTranscriptionJob",
                "Start-TRSTranscriptionJob",
                "Add-TRSResourceTag",
+               "Invoke-TRSTranscribeAudio",
                "Remove-TRSResourceTag",
                "Update-TRSCallAnalyticsCategory",
                "Update-TRSLanguageModel",
@@ -93567,7 +97348,7 @@ $VID_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $VID_SelectCompleters $VID_SelectMap
-# Argument completions for service VPC Lattice
+# Argument completions for service Amazon VPC Lattice
 
 
 $VPCL_Completers = {
@@ -93636,7 +97417,10 @@ $VPCL_Completers = {
         }
 
         # Amazon.VPCLattice.ResourceConfigDnsResolution
-        "New-VPCLResourceGateway/ResourceConfigDnsResolution"
+        {
+            ($_ -eq "New-VPCLResourceGateway/ResourceConfigDnsResolution") -Or
+            ($_ -eq "Update-VPCLResourceGateway/ResourceConfigDnsResolution")
+        }
         {
             $v = "IN_VPC","PUBLIC"
             break
@@ -93721,7 +97505,7 @@ $VPCL_map = @{
     "HealthCheck_ProtocolVersion"=@("New-VPCLTargetGroup","Update-VPCLTargetGroup")
     "IpAddressType"=@("New-VPCLResourceGateway")
     "Protocol"=@("New-VPCLListener","New-VPCLResourceConfiguration")
-    "ResourceConfigDnsResolution"=@("New-VPCLResourceGateway")
+    "ResourceConfigDnsResolution"=@("New-VPCLResourceGateway","Update-VPCLResourceGateway")
     "ServiceNetworkLogType"=@("New-VPCLAccessLogSubscription")
     "TargetGroupType"=@("Get-VPCLTargetGroupList")
     "Type"=@("New-VPCLResourceConfiguration","New-VPCLTargetGroup")
@@ -94201,7 +97985,7 @@ $WAF_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $WAF_SelectCompleters $WAF_SelectMap
-# Argument completions for service AWS WAF V2
+# Argument completions for service AWS WAFV2
 
 
 $WAF2_Completers = {
@@ -94209,6 +97993,16 @@ $WAF2_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.WAFV2.AnalyticsMode
+        {
+            ($_ -eq "New-WAF2WebACL/AnalyticsConfig_Mode") -Or
+            ($_ -eq "Update-WAF2WebACL/AnalyticsConfig_Mode")
+        }
+        {
+            $v = "CROSS_REGION","DISABLED"
+            break
+        }
+
         # Amazon.WAFV2.Currency
         {
             ($_ -eq "Get-WAF2RevenueStatistic/Currency") -Or
@@ -94230,6 +98024,23 @@ $WAF2_Completers = {
         }
         {
             $v = "REAL","TEST"
+            break
+        }
+
+        # Amazon.WAFV2.EventActorSortBy
+        "Get-WAF2EventActorList/SortBy"
+        {
+            $v = "EVENT_COUNT"
+            break
+        }
+
+        # Amazon.WAFV2.EventSortBy
+        {
+            ($_ -eq "Get-WAF2EventList/SortBy") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/SortBy")
+        }
+        {
+            $v = "CONFIDENCE","END_TIME","START_TIME"
             break
         }
 
@@ -94325,7 +98136,7 @@ $WAF2_Completers = {
         # Amazon.WAFV2.ResourceType
         "Get-WAF2ResourcesForWebACLList/ResourceType"
         {
-            $v = "AGENTCORE_GATEWAY","AMPLIFY","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","VERIFIED_ACCESS_INSTANCE"
+            $v = "AGENTCORE_GATEWAY","AMPLIFY","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","ELB_PROXY","VERIFIED_ACCESS_INSTANCE"
             break
         }
 
@@ -94336,6 +98147,11 @@ $WAF2_Completers = {
             ($_ -eq "Get-WAF2AvailableManagedRuleGroupList/Scope") -Or
             ($_ -eq "Get-WAF2AvailableManagedRuleGroupVersionList/Scope") -Or
             ($_ -eq "Get-WAF2DecryptedAPIKey/Scope") -Or
+            ($_ -eq "Get-WAF2Event/Scope") -Or
+            ($_ -eq "Get-WAF2EventActor/Scope") -Or
+            ($_ -eq "Get-WAF2EventActorList/Scope") -Or
+            ($_ -eq "Get-WAF2EventList/Scope") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/Scope") -Or
             ($_ -eq "Get-WAF2IPSet/Scope") -Or
             ($_ -eq "Get-WAF2IPSetList/Scope") -Or
             ($_ -eq "Get-WAF2LoggingConfigurationList/Scope") -Or
@@ -94388,6 +98204,8 @@ $WAF2_Completers = {
 
         # Amazon.WAFV2.SortOrder
         {
+            ($_ -eq "Get-WAF2EventList/SortOrder") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/SortOrder") -Or
             ($_ -eq "Get-WAF2RevenueStatistic/SortOrder") -Or
             ($_ -eq "Get-WAF2SettlementRecordList/SortOrder")
         }
@@ -94412,6 +98230,7 @@ $WAF2_Completers = {
 }
 
 $WAF2_map = @{
+    "AnalyticsConfig_Mode"=@("New-WAF2WebACL","Update-WAF2WebACL")
     "Currency"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2SettlementRecordList")
     "GroupBy"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsTimeSeries")
     "Interval"=@("Get-WAF2RevenueStatisticsTimeSeries")
@@ -94425,9 +98244,9 @@ $WAF2_map = @{
     "OnSourceDDoSProtectionConfig_ALBLowReputationMode"=@("New-WAF2WebACL","Update-WAF2WebACL")
     "Platform"=@("Get-WAF2MobileSdkRelease","Get-WAF2MobileSdkReleaseList","New-WAF2MobileSdkReleaseUrl")
     "ResourceType"=@("Get-WAF2ResourcesForWebACLList")
-    "Scope"=@("Get-WAF2AllManagedProduct","Get-WAF2APIKeyList","Get-WAF2AvailableManagedRuleGroupList","Get-WAF2AvailableManagedRuleGroupVersionList","Get-WAF2DecryptedAPIKey","Get-WAF2IPSet","Get-WAF2IPSetList","Get-WAF2LoggingConfigurationList","Get-WAF2ManagedProductsByVendor","Get-WAF2ManagedRuleGroup","Get-WAF2ManagedRuleSet","Get-WAF2ManagedRuleSetList","Get-WAF2RateBasedStatementManagedKey","Get-WAF2RegexPatternSet","Get-WAF2RegexPatternSetList","Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2RuleGroup","Get-WAF2RuleGroupList","Get-WAF2SampledRequest","Get-WAF2SettlementRecordList","Get-WAF2TopPathStatisticsByTraffic","Get-WAF2WebACL","Get-WAF2WebACLsList","New-WAF2APIKey","New-WAF2IPSet","New-WAF2RegexPatternSet","New-WAF2RuleGroup","New-WAF2WebACL","Remove-WAF2APIKey","Remove-WAF2IPSet","Remove-WAF2RegexPatternSet","Remove-WAF2RuleGroup","Remove-WAF2WebACL","Test-WAF2Capacity","Update-WAF2IPSet","Update-WAF2ManagedRuleSetVersionExpiryDate","Update-WAF2RegexPatternSet","Update-WAF2RuleGroup","Update-WAF2WebACL","Write-WAF2ManagedRuleSetVersion")
-    "SortBy"=@("Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
-    "SortOrder"=@("Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
+    "Scope"=@("Get-WAF2AllManagedProduct","Get-WAF2APIKeyList","Get-WAF2AvailableManagedRuleGroupList","Get-WAF2AvailableManagedRuleGroupVersionList","Get-WAF2DecryptedAPIKey","Get-WAF2Event","Get-WAF2EventActor","Get-WAF2EventActorList","Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2IPSet","Get-WAF2IPSetList","Get-WAF2LoggingConfigurationList","Get-WAF2ManagedProductsByVendor","Get-WAF2ManagedRuleGroup","Get-WAF2ManagedRuleSet","Get-WAF2ManagedRuleSetList","Get-WAF2RateBasedStatementManagedKey","Get-WAF2RegexPatternSet","Get-WAF2RegexPatternSetList","Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2RuleGroup","Get-WAF2RuleGroupList","Get-WAF2SampledRequest","Get-WAF2SettlementRecordList","Get-WAF2TopPathStatisticsByTraffic","Get-WAF2WebACL","Get-WAF2WebACLsList","New-WAF2APIKey","New-WAF2IPSet","New-WAF2RegexPatternSet","New-WAF2RuleGroup","New-WAF2WebACL","Remove-WAF2APIKey","Remove-WAF2IPSet","Remove-WAF2RegexPatternSet","Remove-WAF2RuleGroup","Remove-WAF2WebACL","Test-WAF2Capacity","Update-WAF2IPSet","Update-WAF2ManagedRuleSetVersionExpiryDate","Update-WAF2RegexPatternSet","Update-WAF2RuleGroup","Update-WAF2WebACL","Write-WAF2ManagedRuleSetVersion")
+    "SortBy"=@("Get-WAF2EventActorList","Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
+    "SortOrder"=@("Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
     "StatisticType"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsTimeSeries")
 }
 
@@ -94502,6 +98321,8 @@ $WAF2_SelectMap = @{
                "Remove-WAF2WebACLFromResource",
                "New-WAF2MobileSdkReleaseUrl",
                "Get-WAF2DecryptedAPIKey",
+               "Get-WAF2Event",
+               "Get-WAF2EventActor",
                "Get-WAF2IPSet",
                "Get-WAF2LoggingConfiguration",
                "Get-WAF2ManagedRuleSet",
@@ -94520,6 +98341,9 @@ $WAF2_SelectMap = @{
                "Get-WAF2APIKeyList",
                "Get-WAF2AvailableManagedRuleGroupList",
                "Get-WAF2AvailableManagedRuleGroupVersionList",
+               "Get-WAF2EventActorList",
+               "Get-WAF2EventList",
+               "Get-WAF2EventsByWebACLList",
                "Get-WAF2IPSetList",
                "Get-WAF2LoggingConfigurationList",
                "Get-WAF2ManagedRuleSetList",
@@ -94648,6 +98472,23 @@ $WAT_Completers = {
         "Get-WATLensList/LensType"
         {
             $v = "AWS_OFFICIAL","CUSTOM_SELF","CUSTOM_SHARED"
+            break
+        }
+
+        # Amazon.WellArchitected.OrganizationalReportFormat
+        {
+            ($_ -eq "Get-WATAgentOrganizationalReportData/Format") -Or
+            ($_ -eq "Send-WATAgentOrganizationalReportDataToS3/Format")
+        }
+        {
+            $v = "CSV","JSON","PARQUET"
+            break
+        }
+
+        # Amazon.WellArchitected.OrganizationalReportState
+        "Get-WATAgentOrganizationalReportList/State"
+        {
+            $v = "AGGREGATING","COMPLETED","COMPRESSING","DELETING","DISCOVERING","FAILED","SNAPSHOTTING"
             break
         }
 
@@ -94820,7 +98661,7 @@ $WAT_map = @{
     "DiscoveryIntegrationStatus"=@("Update-WATGlobalSetting")
     "Environment"=@("New-WATWorkload","Update-WATWorkload")
     "FeedbackCategory"=@("Write-WATAgentRecommendationFeedback")
-    "Format"=@("Get-WATConsolidatedReport")
+    "Format"=@("Get-WATAgentOrganizationalReportData","Get-WATConsolidatedReport","Send-WATAgentOrganizationalReportDataToS3")
     "ImprovementStatus"=@("Update-WATWorkload")
     "IntegratingService"=@("Update-WATIntegration")
     "JiraConfiguration_IntegrationStatus"=@("Update-WATGlobalSetting")
@@ -94838,7 +98679,7 @@ $WAT_map = @{
     "RemediationType"=@("Get-WATAgentRecommendation")
     "ShareInvitationAction"=@("Update-WATShareInvitation")
     "ShareResourceType"=@("Get-WATShareInvitationList")
-    "State"=@("Get-WATAgentRecommendationList")
+    "State"=@("Get-WATAgentOrganizationalReportList","Get-WATAgentRecommendationList")
     "Status"=@("Get-WATLensShareList","Get-WATProfileShareList","Get-WATTemplateShareList","Get-WATWorkloadShareList","Update-WATAgentRecommendationStatus")
     "Type"=@("Get-WATAgentRecommendationItemList","Write-WATAgentRecommendationFeedback")
 }
@@ -94895,8 +98736,11 @@ $WAT_SelectCompleters = {
 $WAT_SelectMap = @{
     "Select"=@("Register-WATLens",
                "Register-WATProfile",
+               "New-WATAgentBasicProfile",
                "New-WATAgentContext",
                "New-WATAgentGoal",
+               "New-WATAgentOrganizationalProfile",
+               "New-WATAgentOrganizationalReport",
                "New-WATAgentProfile",
                "New-WATLensShare",
                "New-WATLensVersion",
@@ -94909,7 +98753,10 @@ $WAT_SelectMap = @{
                "New-WATWorkloadShare",
                "Remove-WATAgentContext",
                "Remove-WATAgentGoal",
+               "Remove-WATAgentOrganizationalReport",
                "Remove-WATAgentProfile",
+               "Remove-WATAgentProfilePolicy",
+               "Remove-WATAgentRecommendationPolicy",
                "Remove-WATLens",
                "Remove-WATLensShare",
                "Remove-WATProfile",
@@ -94923,9 +98770,14 @@ $WAT_SelectMap = @{
                "Export-WATLens",
                "Get-WATAgentContext",
                "Get-WATAgentGoal",
+               "Get-WATAgentOrganizationalReport",
+               "Get-WATAgentOrganizationalReportData",
+               "Get-WATAgentPreference",
                "Get-WATAgentProfile",
+               "Get-WATAgentProfilePolicy",
                "Get-WATAgentRecommendation",
                "Get-WATAgentRecommendationGeneration",
+               "Get-WATAgentRecommendationPolicy",
                "Get-WATAnswer",
                "Get-WATConsolidatedReport",
                "Get-WATGlobalSetting",
@@ -94943,6 +98795,7 @@ $WAT_SelectMap = @{
                "Import-WATLens",
                "Get-WATAgentContextList",
                "Get-WATAgentGoalList",
+               "Get-WATAgentOrganizationalReportList",
                "Get-WATAgentProfileList",
                "Get-WATAgentRecommendationGenerationList",
                "Get-WATAgentRecommendationItemList",
@@ -94966,12 +98819,17 @@ $WAT_SelectMap = @{
                "Get-WATTemplateShareList",
                "Get-WATWorkloadList",
                "Get-WATWorkloadShareList",
+               "Write-WATAgentPreference",
+               "Write-WATAgentProfilePolicy",
                "Write-WATAgentRecommendationFeedback",
+               "Write-WATAgentRecommendationPolicy",
+               "Send-WATAgentOrganizationalReportDataToS3",
                "Start-WATAgentRecommendationGeneration",
                "Add-WATResourceTag",
                "Remove-WATResourceTag",
                "Update-WATAgentContext",
                "Update-WATAgentGoal",
+               "Update-WATAgentOrganizationalProfile",
                "Update-WATAgentProfile",
                "Update-WATAgentRecommendationStatus",
                "Update-WATAnswer",
@@ -96003,7 +99861,10 @@ $WKSI_Completers = {
         }
 
         # Amazon.WorkspacesInstances.VolumeTypeEnum
-        "New-WKSIVolume/VolumeType"
+        {
+            ($_ -eq "Edit-WKSIVolume/VolumeType") -Or
+            ($_ -eq "New-WKSIVolume/VolumeType")
+        }
         {
             $v = "gp2","gp3","io1","io2","sc1","st1","standard"
             break
@@ -96038,7 +99899,7 @@ $WKSI_map = @{
     "PrivateDnsNameOptions_HostnameType"=@("New-WKSIWorkspaceInstance")
     "SpotOptions_InstanceInterruptionBehavior"=@("New-WKSIWorkspaceInstance")
     "SpotOptions_SpotInstanceType"=@("New-WKSIWorkspaceInstance")
-    "VolumeType"=@("New-WKSIVolume")
+    "VolumeType"=@("Edit-WKSIVolume","New-WKSIVolume")
 }
 
 _awsArgumentCompleterRegistration $WKSI_Completers $WKSI_map
@@ -96102,6 +99963,7 @@ $WKSI_SelectMap = @{
                "Get-WKSIRegionList",
                "Get-WKSIResourceTag",
                "Get-WKSIWorkspaceInstanceList",
+               "Edit-WKSIVolume",
                "Add-WKSIResourceTag",
                "Remove-WKSIResourceTag")
 }
@@ -96669,6 +100531,13 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.ImageValidationMode
+        "Import-WKSCustomWorkspaceImage/ImageValidationMode"
+        {
+            $v = "CUSTOMER_MANAGED","SERVICE_MANAGED"
+            break
+        }
+
         # Amazon.WorkSpaces.LogUploadEnum
         "Edit-WKSClientProperty/ClientProperties_LogUploadEnabled"
         {
@@ -96679,7 +100548,7 @@ $WKS_Completers = {
         # Amazon.WorkSpaces.OperatingSystemName
         "Edit-WKSWorkspaceProperty/WorkspaceProperties_OperatingSystemName"
         {
-            $v = "AMAZON_LINUX_2","RHEL_8","ROCKY_8","UBUNTU_18_04","UBUNTU_20_04","UBUNTU_22_04","UNKNOWN","WINDOWS_10","WINDOWS_11","WINDOWS_7","WINDOWS_SERVER_2016","WINDOWS_SERVER_2019","WINDOWS_SERVER_2022","WINDOWS_SERVER_2025"
+            $v = "AMAZON_LINUX_2","RHEL_10","RHEL_8","RHEL_9","ROCKY_10","ROCKY_8","ROCKY_9","UBUNTU_18_04","UBUNTU_20_04","UBUNTU_22_04","UBUNTU_24_04","UBUNTU_26_04","UNKNOWN","WINDOWS_10","WINDOWS_11","WINDOWS_7","WINDOWS_SERVER_2016","WINDOWS_SERVER_2019","WINDOWS_SERVER_2022","WINDOWS_SERVER_2025"
             break
         }
 
@@ -96711,7 +100580,9 @@ $WKS_Completers = {
         {
             ($_ -eq "Edit-WKSClientProperty/ClientProperties_ReconnectEnabled") -Or
             ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_ChangeComputeType") -Or
+            ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_EnableEndUserAdvisor") -Or
             ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_IncreaseVolumeSize") -Or
+            ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_NestedVirtualization") -Or
             ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_RebuildWorkspace") -Or
             ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_RestartWorkspace") -Or
             ($_ -eq "Edit-WKSSelfservicePermission/SelfservicePermissions_SwitchRunningMode")
@@ -96777,6 +100648,13 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.WorkspaceOSUserMode
+        "Register-WKSWorkspaceDirectory/WorkspaceOsUserMode"
+        {
+            $v = "DOMAIN_JOIN","ENTRA_JOIN","LOCAL_USER","SELF_MANAGED"
+            break
+        }
+
         # Amazon.WorkSpaces.WorkspaceType
         "Register-WKSWorkspaceDirectory/WorkspaceType"
         {
@@ -96805,6 +100683,7 @@ $WKS_map = @{
     "GlobalAccelerator_Mode"=@("Edit-WKSStreamingProperty","Edit-WKSWorkspaceProperty")
     "GlobalAccelerator_PreferredProtocol"=@("Edit-WKSStreamingProperty","Edit-WKSWorkspaceProperty")
     "ImageType"=@("Get-WKSWorkspaceImage")
+    "ImageValidationMode"=@("Import-WKSCustomWorkspaceImage")
     "IngestionProcess"=@("Import-WKSWorkspaceImage")
     "LicenseType"=@("Get-WKSApplication")
     "OsVersion"=@("Import-WKSCustomWorkspaceImage")
@@ -96813,7 +100692,9 @@ $WKS_map = @{
     "RunningMode"=@("New-WKSWorkspacesPool","Update-WKSWorkspacesPool")
     "SamlProperties_Status"=@("Edit-WKSSamlProperty")
     "SelfservicePermissions_ChangeComputeType"=@("Edit-WKSSelfservicePermission")
+    "SelfservicePermissions_EnableEndUserAdvisor"=@("Edit-WKSSelfservicePermission")
     "SelfservicePermissions_IncreaseVolumeSize"=@("Edit-WKSSelfservicePermission")
+    "SelfservicePermissions_NestedVirtualization"=@("Edit-WKSSelfservicePermission")
     "SelfservicePermissions_RebuildWorkspace"=@("Edit-WKSSelfservicePermission")
     "SelfservicePermissions_RestartWorkspace"=@("Edit-WKSSelfservicePermission")
     "SelfservicePermissions_SwitchRunningMode"=@("Edit-WKSSelfservicePermission")
@@ -96829,6 +100710,7 @@ $WKS_map = @{
     "WorkspaceAccessProperties_DeviceTypeWindow"=@("Edit-WKSWorkspaceAccessProperty")
     "WorkspaceAccessProperties_DeviceTypeWorkSpacesThinClient"=@("Edit-WKSWorkspaceAccessProperty")
     "WorkspaceAccessProperties_DeviceTypeZeroClient"=@("Edit-WKSWorkspaceAccessProperty")
+    "WorkspaceOsUserMode"=@("Register-WKSWorkspaceDirectory")
     "WorkspaceProperties_ComputeTypeName"=@("Edit-WKSWorkspaceProperty")
     "WorkspaceProperties_OperatingSystemName"=@("Edit-WKSWorkspaceProperty")
     "WorkspaceProperties_RunningMode"=@("Edit-WKSWorkspaceProperty")
@@ -97132,44 +101014,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -97209,3 +101053,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

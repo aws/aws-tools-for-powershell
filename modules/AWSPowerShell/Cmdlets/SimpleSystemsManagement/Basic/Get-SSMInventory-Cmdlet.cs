@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMInventory")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.InventoryResultEntity")]
-    [AWSCmdlet("Calls the AWS Systems Manager GetInventory API operation.", Operation = new[] {"GetInventory"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetInventoryResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) GetInventory API operation.", Operation = new[] {"GetInventory"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetInventoryResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.InventoryResultEntity or Amazon.SimpleSystemsManagement.Model.GetInventoryResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.InventoryResultEntity objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.GetInventoryResponse) can be returned by specifying '-Select *'."
@@ -53,9 +53,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// you aggregate by using an expression that uses the <c>AWS:InstanceInformation.PlatformType</c>
         /// type, you can see a count of how many Windows and Linux managed nodes exist in your
         /// inventoried fleet.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -68,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more filters. Use a filter to return a more specific list of results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -83,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>The list of inventory item types to return.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -396,7 +399,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.GetInventoryResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.GetInventoryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "GetInventory");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "GetInventory");
             try
             {
                 return client.GetInventoryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

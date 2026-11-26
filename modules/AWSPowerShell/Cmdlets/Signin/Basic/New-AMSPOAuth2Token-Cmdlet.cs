@@ -30,29 +30,12 @@ using Amazon.Signin.Model;
 namespace Amazon.PowerShell.Cmdlets.AMSP
 {
     /// <summary>
-    /// CreateOAuth2Token API
-    /// 
-    ///  
-    /// <para>
-    /// Path: /v1/token Request Method: POST Content-Type: application/json or application/x-www-form-urlencoded
-    /// </para><para>
-    /// This API implements OAuth 2.0 flows for AWS Sign-In CLI clients, supporting both:
-    /// </para><ol><li>Authorization code redemption (grant_type=authorization_code) - NOT idempotent</li><li>Token refresh (grant_type=refresh_token) - Idempotent within token validity window</li></ol><para>
-    /// The operation behavior is determined by the grant_type parameter in the request body:
-    /// </para><para><strong>Authorization Code Flow (NOT Idempotent):</strong></para><ul><li>JSON or form-encoded body with client_id, grant_type=authorization_code,
-    /// code, redirect_uri, code_verifier</li><li>Returns access_token, token_type, expires_in,
-    /// refresh_token, and id_token</li><li>Each authorization code can only be used ONCE
-    /// for security (prevents replay attacks)</li></ul><para><strong>Token Refresh Flow (Idempotent):</strong></para><ul><li>JSON or form-encoded body with client_id, grant_type=refresh_token, refresh_token</li><li>Returns access_token, token_type, expires_in, and refresh_token (no id_token)</li><li>Multiple calls with same refresh_token return consistent results within validity
-    /// window</li></ul><para>
-    /// Authentication and authorization:
-    /// </para><ul><li>Confidential clients: sigv4 signing required with signin:ExchangeToken permissions</li><li>CLI clients (public): authn/authz skipped based on client_id &amp; grant_type</li></ul><para>
-    /// Note: This operation cannot be marked as @idempotent because it handles both idempotent
-    /// (token refresh) and non-idempotent (auth code redemption) flows in a single endpoint.
-    /// </para>
+    /// Exchanges an authorization code or refresh token for an OAuth 2.0 access token and
+    /// refresh token.
     /// </summary>
     [Cmdlet("New", "AMSPOAuth2Token", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Signin.Model.CreateOAuth2TokenResponseBody")]
-    [AWSCmdlet("Calls the AWS Sign-In Data Plane CreateOAuth2Token API operation.", Operation = new[] {"CreateOAuth2Token"}, SelectReturnType = typeof(Amazon.Signin.Model.CreateOAuth2TokenResponse))]
+    [AWSCmdlet("Calls the AWS Sign-In Service CreateOAuth2Token API operation.", Operation = new[] {"CreateOAuth2Token"}, SelectReturnType = typeof(Amazon.Signin.Model.CreateOAuth2TokenResponse))]
     [AWSCmdletOutput("Amazon.Signin.Model.CreateOAuth2TokenResponseBody or Amazon.Signin.Model.CreateOAuth2TokenResponse",
         "This cmdlet returns an Amazon.Signin.Model.CreateOAuth2TokenResponseBody object.",
         "The service call response (type Amazon.Signin.Model.CreateOAuth2TokenResponse) can be returned by specifying '-Select *'."
@@ -66,8 +49,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_ClientId
         /// <summary>
         /// <para>
-        /// <para>The client identifier (ARN) used during Sign-In onboarding Required for both authorization
-        /// code and refresh token flows</para>
+        /// The OAuth 2.0 client identifier. Expected values:
+        /// "arn:aws:signin:::devtools/same-device" or "arn:aws:signin:::devtools/cross-device".
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -84,7 +67,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_Code
         /// <summary>
         /// <para>
-        /// <para>The authorization code received from /v1/authorize Required only when grant_type=authorization_code</para>
+        /// The authorization code received from the "/v1/authorize"
+        /// endpoint. Required when "grant_type=authorization_code".
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -94,8 +78,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_CodeVerifier
         /// <summary>
         /// <para>
-        /// <para>PKCE code verifier to prove possession of the original code challenge Required only
-        /// when grant_type=authorization_code</para>
+        /// The PKCE code verifier that proves possession
+        /// of the original code challenge. Required when "grant_type=authorization_code".
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -105,8 +89,9 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_GrantType
         /// <summary>
         /// <para>
-        /// <para>OAuth 2.0 grant type - determines which flow is used Must be "authorization_code"
-        /// or "refresh_token"</para>
+        /// The OAuth 2.0 grant type. Supported values:
+        /// - "authorization_code" - Exchange an authorization code for tokens. - "refresh_token"
+        /// - Use a refresh token to obtain a new access token.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -123,8 +108,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_RedirectUri
         /// <summary>
         /// <para>
-        /// <para>The redirect URI that must match the original authorization request Required only
-        /// when grant_type=authorization_code</para>
+        /// The redirect URI that was used in the original
+        /// authorization request. Must match exactly. Required when "grant_type=authorization_code".
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -134,7 +119,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter TokenInput_RefreshToken
         /// <summary>
         /// <para>
-        /// <para>The refresh token returned from auth_code redemption Required only when grant_type=refresh_token</para>
+        /// The refresh token issued by a previous token
+        /// response. Required when "grant_type=refresh_token".
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -325,7 +311,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         
         private Amazon.Signin.Model.CreateOAuth2TokenResponse CallAWSServiceOperation(IAmazonSignin client, Amazon.Signin.Model.CreateOAuth2TokenRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Data Plane", "CreateOAuth2Token");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Service", "CreateOAuth2Token");
             try
             {
                 return client.CreateOAuth2TokenAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -90,7 +90,7 @@ namespace Amazon.PowerShell.Cmdlets.CP
         /// <para>The creator of the action being called. There are three valid values for the <c>Owner</c>
         /// field in the action category section within your pipeline structure: <c>AWS</c>, <c>ThirdParty</c>,
         /// and <c>Custom</c>. For more information, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers">Valid
-        /// Action Types and Providers in CodePipeline</a>.</para>
+        /// Action Types and Providers in CodePipeline </a>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -111,7 +111,7 @@ namespace Amazon.PowerShell.Cmdlets.CP
         /// by the action category. For example, an action in the Deploy category type might have
         /// a provider of CodeDeploy, which would be specified as <c>CodeDeploy</c>. For more
         /// information, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers">Valid
-        /// Action Types and Providers in CodePipeline</a>.</para>
+        /// Action Types and Providers in CodePipeline </a>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -132,9 +132,10 @@ namespace Amazon.PowerShell.Cmdlets.CP
         /// this value must be null or an empty map. For an action type with a queryable property,
         /// you must supply that property as a key in the map. Only jobs whose action configuration
         /// matches the mapped value are returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

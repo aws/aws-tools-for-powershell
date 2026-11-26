@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Edit", "DOCDBClusterSnapshotAttribute", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.DocDB.Model.DBClusterSnapshotAttributesResult")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) ModifyDBClusterSnapshotAttribute API operation.", Operation = new[] {"ModifyDBClusterSnapshotAttribute"}, SelectReturnType = typeof(Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility ModifyDBClusterSnapshotAttribute API operation.", Operation = new[] {"ModifyDBClusterSnapshotAttribute"}, SelectReturnType = typeof(Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.DBClusterSnapshotAttributesResult or Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeResponse",
         "This cmdlet returns an Amazon.DocDB.Model.DBClusterSnapshotAttributesResult object.",
         "The service call response (type Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeResponse) can be returned by specifying '-Select *'."
@@ -104,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// it to <c>all</c>. Do not add the <c>all</c> value for any manual cluster snapshots
         /// that contain private information that you don't want to be available to all Amazon
         /// Web Services accounts.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -123,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// copy or restore the cluster snapshot, set it to <c>all</c> . If you specify <c>all</c>,
         /// an Amazon Web Services account whose account ID is explicitly added to the <c>restore</c>
         /// attribute can still copy or restore a manual cluster snapshot.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -268,7 +270,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.ModifyDBClusterSnapshotAttributeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "ModifyDBClusterSnapshotAttribute");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "ModifyDBClusterSnapshotAttribute");
             try
             {
                 return client.ModifyDBClusterSnapshotAttributeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

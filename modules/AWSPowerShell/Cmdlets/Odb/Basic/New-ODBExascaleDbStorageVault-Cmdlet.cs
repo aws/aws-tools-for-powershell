@@ -31,10 +31,16 @@ namespace Amazon.PowerShell.Cmdlets.ODB
 {
     /// <summary>
     /// Creates an Exascale storage vault.
+    /// 
+    ///  
+    /// <para>
+    /// To create the Exascale storage vault on dedicated Exadata infrastructure, specify
+    /// <c>cloudExadataInfrastructureId</c>.
+    /// </para>
     /// </summary>
     [Cmdlet("New", "ODBExascaleDbStorageVault", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse")]
-    [AWSCmdlet("Calls the Oracle Database@Amazon Web Services CreateExascaleDbStorageVault API operation.", Operation = new[] {"CreateExascaleDbStorageVault"}, SelectReturnType = typeof(Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse))]
+    [AWSCmdlet("Calls the odb CreateExascaleDbStorageVault API operation.", Operation = new[] {"CreateExascaleDbStorageVault"}, SelectReturnType = typeof(Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse))]
     [AWSCmdletOutput("Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse",
         "This cmdlet returns an Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse object containing multiple properties."
     )]
@@ -82,6 +88,21 @@ namespace Amazon.PowerShell.Cmdlets.ODB
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String AvailabilityZoneId { get; set; }
+        #endregion
+        
+        #region Parameter CloudExadataInfrastructureId
+        /// <summary>
+        /// <para>
+        /// <para>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure
+        /// on which to create the Exascale storage vault. Specify this value to create the Exascale
+        /// storage vault on dedicated Exadata infrastructure that has Exascale storage configured.
+        /// If you specify <c>availabilityZone</c> or <c>availabilityZoneId</c>, the value must
+        /// match the Availability Zone of the Exadata infrastructure. If you specify neither,
+        /// the service uses the Availability Zone of the Exadata infrastructure.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CloudExadataInfrastructureId { get; set; }
         #endregion
         
         #region Parameter Description
@@ -229,6 +250,7 @@ namespace Amazon.PowerShell.Cmdlets.ODB
             context.AvailabilityZone = this.AvailabilityZone;
             context.AvailabilityZoneId = this.AvailabilityZoneId;
             context.ClientToken = this.ClientToken;
+            context.CloudExadataInfrastructureId = this.CloudExadataInfrastructureId;
             context.Description = this.Description;
             context.DisplayName = this.DisplayName;
             #if MODULAR
@@ -290,6 +312,10 @@ namespace Amazon.PowerShell.Cmdlets.ODB
             {
                 request.ClientToken = cmdletContext.ClientToken;
             }
+            if (cmdletContext.CloudExadataInfrastructureId != null)
+            {
+                request.CloudExadataInfrastructureId = cmdletContext.CloudExadataInfrastructureId;
+            }
             if (cmdletContext.Description != null)
             {
                 request.Description = cmdletContext.Description;
@@ -349,7 +375,7 @@ namespace Amazon.PowerShell.Cmdlets.ODB
         
         private Amazon.Odb.Model.CreateExascaleDbStorageVaultResponse CallAWSServiceOperation(IAmazonOdb client, Amazon.Odb.Model.CreateExascaleDbStorageVaultRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Oracle Database@Amazon Web Services", "CreateExascaleDbStorageVault");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "odb", "CreateExascaleDbStorageVault");
             try
             {
                 return client.CreateExascaleDbStorageVaultAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -374,6 +400,7 @@ namespace Amazon.PowerShell.Cmdlets.ODB
             public System.String AvailabilityZone { get; set; }
             public System.String AvailabilityZoneId { get; set; }
             public System.String ClientToken { get; set; }
+            public System.String CloudExadataInfrastructureId { get; set; }
             public System.String Description { get; set; }
             public System.String DisplayName { get; set; }
             public System.Int32? HighCapacityDatabaseStorageTotalSizeInGBs { get; set; }

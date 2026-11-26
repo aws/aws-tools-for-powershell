@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2InstanceTypeOffering")]
     [OutputType("Amazon.EC2.Model.InstanceTypeOffering")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeInstanceTypeOfferings API operation.", Operation = new[] {"DescribeInstanceTypeOfferings"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceTypeOfferingsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeInstanceTypeOfferings API operation.", Operation = new[] {"DescribeInstanceTypeOfferings"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceTypeOfferingsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.InstanceTypeOffering or Amazon.EC2.Model.DescribeInstanceTypeOfferingsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.InstanceTypeOffering objects.",
         "The service call response (type Amazon.EC2.Model.DescribeInstanceTypeOfferingsResponse) can be returned by specifying '-Select *'."
@@ -64,9 +64,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. Filter names and values are case-sensitive.</para><ul><li><para><c>instance-type</c> - The instance type. For a list of possible values, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html">Instance</a>.</para></li><li><para><c>location</c> - The location. For a list of possible identifiers, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">Regions
         /// and Zones</a>.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -375,7 +376,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeInstanceTypeOfferingsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeInstanceTypeOfferingsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeInstanceTypeOfferings");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeInstanceTypeOfferings");
             try
             {
                 return client.DescribeInstanceTypeOfferingsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

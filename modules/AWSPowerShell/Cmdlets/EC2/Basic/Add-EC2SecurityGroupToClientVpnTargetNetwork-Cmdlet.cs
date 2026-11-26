@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Add", "EC2SecurityGroupToClientVpnTargetNetwork", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) ApplySecurityGroupsToClientVpnTargetNetwork API operation.", Operation = new[] {"ApplySecurityGroupsToClientVpnTargetNetwork"}, SelectReturnType = typeof(Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud ApplySecurityGroupsToClientVpnTargetNetwork API operation.", Operation = new[] {"ApplySecurityGroupsToClientVpnTargetNetwork"}, SelectReturnType = typeof(Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkResponse))]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkResponse) can be returned by specifying '-Select *'."
@@ -81,9 +81,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The IDs of the security groups to apply to the associated target network. Up to 5
         /// security groups can be applied to an associated target network.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -254,7 +255,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.ApplySecurityGroupsToClientVpnTargetNetworkRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "ApplySecurityGroupsToClientVpnTargetNetwork");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "ApplySecurityGroupsToClientVpnTargetNetwork");
             try
             {
                 return client.ApplySecurityGroupsToClientVpnTargetNetworkAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Approve", "EC2AddressTransfer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.AddressTransfer")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) AcceptAddressTransfer API operation.", Operation = new[] {"AcceptAddressTransfer"}, SelectReturnType = typeof(Amazon.EC2.Model.AcceptAddressTransferResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud AcceptAddressTransfer API operation.", Operation = new[] {"AcceptAddressTransfer"}, SelectReturnType = typeof(Amazon.EC2.Model.AcceptAddressTransferResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.AddressTransfer or Amazon.EC2.Model.AcceptAddressTransferResponse",
         "This cmdlet returns an Amazon.EC2.Model.AddressTransfer object.",
         "The service call response (type Amazon.EC2.Model.AcceptAddressTransferResponse) can be returned by specifying '-Select *'."
@@ -82,9 +82,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// Use the tag key in the filter name and the tag value as the filter value. For example,
         /// to find all resources that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>,
         /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -214,7 +215,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.AcceptAddressTransferResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.AcceptAddressTransferRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "AcceptAddressTransfer");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "AcceptAddressTransfer");
             try
             {
                 return client.AcceptAddressTransferAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Get", "ECRAuthorizationToken")]
     [OutputType("Amazon.ECR.Model.AuthorizationData")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry GetAuthorizationToken API operation.", Operation = new[] {"GetAuthorizationToken"}, SelectReturnType = typeof(Amazon.ECR.Model.GetAuthorizationTokenResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry GetAuthorizationToken API operation.", Operation = new[] {"GetAuthorizationToken"}, SelectReturnType = typeof(Amazon.ECR.Model.GetAuthorizationTokenResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.AuthorizationData or Amazon.ECR.Model.GetAuthorizationTokenResponse",
         "This cmdlet returns a collection of Amazon.ECR.Model.AuthorizationData objects.",
         "The service call response (type Amazon.ECR.Model.GetAuthorizationTokenResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>A list of Amazon Web Services account IDs that are associated with the registries
         /// for which to get AuthorizationData objects. If you do not specify a registry, the
         /// default registry is assumed.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// <para>This parameter is deprecated.</para>
@@ -164,7 +165,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.GetAuthorizationTokenResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.GetAuthorizationTokenRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "GetAuthorizationToken");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "GetAuthorizationToken");
             try
             {
                 return client.GetAuthorizationTokenAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

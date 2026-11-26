@@ -45,6 +45,17 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the RTMP application. Together with the stream name, the application name
+        /// forms the RTMP URL path, in the pattern <c>rtmp://ingestAddress/applicationName/streamName</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName { get; set; }
+        #endregion
+        
         #region Parameter Arn
         /// <summary>
         /// <para>
@@ -60,6 +71,17 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String Arn { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic
+        /// <summary>
+        /// <para>
+        /// <para>The configuration for automatic encryption, where MediaConnect determines the encryption
+        /// key when the endpoint connects.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.MediaConnect.Model.AutomaticEndpointEncryptionConfiguration Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic { get; set; }
         #endregion
         
         #region Parameter SourceTransitDecryption_EncryptionKeyConfiguration_Automatic
@@ -81,6 +103,16 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public Amazon.MediaConnect.Model.AutomaticEncryptionKeyConfiguration Configuration_MediaLiveChannel_SourceTransitDecryption_EncryptionKeyConfiguration_Automatic { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic
+        /// <summary>
+        /// <para>
+        /// <para>The naming configuration where MediaConnect generates the application and stream names.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.MediaConnect.Model.AutomaticRtmpPushNamingConfiguration Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic { get; set; }
         #endregion
         
         #region Parameter TransitEncryption_EncryptionKeyConfiguration_Automatic
@@ -147,6 +179,30 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.MediaConnect.RouterInputTransitEncryptionKeyType")]
         public Amazon.MediaConnect.RouterInputTransitEncryptionKeyType TransitEncryption_EncryptionKeyType { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType
+        /// <summary>
+        /// <para>
+        /// <para>The type of secret used to encrypt the connection. Valid values include the following:</para><ul><li><para><c>AES_128_KEY</c> – A 128-bit AES encryption key.</para></li><li><para><c>AES_192_KEY</c> – A 192-bit AES encryption key.</para></li><li><para><c>AES_256_KEY</c> – A 256-bit AES encryption key.</para></li><li><para><c>SRT_PASSPHRASE</c> – An SRT passphrase.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaConnect.EndpointEncryptionSecretType")]
+        public Amazon.MediaConnect.EndpointEncryptionSecretType Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_DestinationEndpoint_EndpointLifecycleManagement
+        /// <summary>
+        /// <para>
+        /// <para>The entity that manages the lifecycle of the associated destination endpoint. Valid
+        /// values include the following:</para><ul><li><para><c>MANAGED</c> – MediaConnect manages the lifecycle of the associated destination
+        /// endpoint.</para></li><li><para><c>UNMANAGED</c> – You manage the lifecycle of the associated destination endpoint.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaConnect.EndpointLifecycle")]
+        public Amazon.MediaConnect.EndpointLifecycle Configuration_DestinationEndpoint_EndpointLifecycleManagement { get; set; }
         #endregion
         
         #region Parameter MediaConnectFlow_FlowArn
@@ -267,6 +323,17 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         public System.String Name { get; set; }
         #endregion
         
+        #region Parameter Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType
+        /// <summary>
+        /// <para>
+        /// <para>The naming type. If you specify it, it must match the naming configuration.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaConnect.RtmpPushNamingType")]
+        public Amazon.MediaConnect.RtmpPushNamingType Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType { get; set; }
+        #endregion
+        
         #region Parameter Failover_NetworkInterfaceArn
         /// <summary>
         /// <para>
@@ -310,6 +377,16 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Configuration_Standard_ProtocolConfiguration_Rist_Port")]
         public System.Int32? Rist_Port { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Standard_ProtocolConfiguration_RtmpPush_Port
+        /// <summary>
+        /// <para>
+        /// <para>The port number for the RTMP protocol. The only valid value is <c>1935</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Configuration_Standard_ProtocolConfiguration_RtmpPush_Port { get; set; }
         #endregion
         
         #region Parameter Rtp_Port
@@ -470,6 +547,19 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         public Amazon.MediaConnect.RoutingScope RoutingScope { get; set; }
         #endregion
         
+        #region Parameter Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the Secrets Manager secret that holds the key or passphrase. The secret
+        /// must be encrypted with a customer managed Amazon Web Services KMS key that is enabled
+        /// and symmetric; it cannot use the Amazon Web Services managed key <c>aws/secretsmanager</c>.
+        /// The secret must be in the same Amazon Web Services account and Region as the endpoint.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn { get; set; }
+        #endregion
+        
         #region Parameter SourceTransitDecryption_EncryptionKeyConfiguration_SecretsManager_SecretArn
         /// <summary>
         /// <para>
@@ -557,6 +647,18 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         public Amazon.MediaConnect.FailoverInputSourcePriorityMode Failover_SourcePriorityMode { get; set; }
         #endregion
         
+        #region Parameter Configuration_DestinationEndpoint_SourceTransitDecryptionType
+        /// <summary>
+        /// <para>
+        /// <para>The type of transit decryption applied to the source content that this router input
+        /// receives. Valid values include the following:</para><ul><li><para><c>SECRETS_MANAGER</c> – The decryption key or passphrase is stored in Secrets Manager.</para></li><li><para><c>AUTOMATIC</c> – MediaConnect determines the decryption key when the endpoint connects.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaConnect.EndpointEncryptionType")]
+        public Amazon.MediaConnect.EndpointEncryptionType Configuration_DestinationEndpoint_SourceTransitDecryptionType { get; set; }
+        #endregion
+        
         #region Parameter ContentQualityAnalysisConfiguration_ContentLevel_BlackFrames_State
         /// <summary>
         /// <para>
@@ -599,6 +701,17 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Configuration_Standard_ProtocolConfiguration_SrtCaller_StreamId")]
         public System.String SrtCaller_StreamId { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the RTMP stream. The stream name forms the final segment of the RTMP URL
+        /// path.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName { get; set; }
         #endregion
         
         #region Parameter ContentQualityAnalysisConfiguration_ContentLevel_BlackFrames_ThresholdSecond
@@ -714,6 +827,11 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
                 WriteWarning("You are passing $null as a value for parameter Arn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.Configuration_DestinationEndpoint_EndpointLifecycleManagement = this.Configuration_DestinationEndpoint_EndpointLifecycleManagement;
+            context.Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic = this.Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic;
+            context.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn = this.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn;
+            context.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType = this.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType;
+            context.Configuration_DestinationEndpoint_SourceTransitDecryptionType = this.Configuration_DestinationEndpoint_SourceTransitDecryptionType;
             context.Failover_NetworkInterfaceArn = this.Failover_NetworkInterfaceArn;
             context.Failover_PrimarySourceIndex = this.Failover_PrimarySourceIndex;
             if (this.Failover_ProtocolConfiguration != null)
@@ -744,6 +862,11 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
             context.Standard_Protocol = this.Standard_Protocol;
             context.Rist_Port = this.Rist_Port;
             context.Rist_RecoveryLatencyMillisecond = this.Rist_RecoveryLatencyMillisecond;
+            context.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic = this.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic;
+            context.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName = this.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName;
+            context.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName = this.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName;
+            context.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType = this.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType;
+            context.Configuration_Standard_ProtocolConfiguration_RtmpPush_Port = this.Configuration_Standard_ProtocolConfiguration_RtmpPush_Port;
             context.Rtp_ForwardErrorCorrection = this.Rtp_ForwardErrorCorrection;
             context.Rtp_Port = this.Rtp_Port;
             context.SrtCaller_DecryptionConfiguration_EncryptionKey_RoleArn = this.SrtCaller_DecryptionConfiguration_EncryptionKey_RoleArn;
@@ -797,6 +920,116 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
              // populate Configuration
             var requestConfigurationIsNull = true;
             request.Configuration = new Amazon.MediaConnect.Model.RouterInputConfiguration();
+            Amazon.MediaConnect.Model.DestinationEndpointRouterInputConfiguration requestConfiguration_configuration_DestinationEndpoint = null;
+            
+             // populate DestinationEndpoint
+            var requestConfiguration_configuration_DestinationEndpointIsNull = true;
+            requestConfiguration_configuration_DestinationEndpoint = new Amazon.MediaConnect.Model.DestinationEndpointRouterInputConfiguration();
+            Amazon.MediaConnect.EndpointLifecycle requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_EndpointLifecycleManagement = null;
+            if (cmdletContext.Configuration_DestinationEndpoint_EndpointLifecycleManagement != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_EndpointLifecycleManagement = cmdletContext.Configuration_DestinationEndpoint_EndpointLifecycleManagement;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_EndpointLifecycleManagement != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint.EndpointLifecycleManagement = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_EndpointLifecycleManagement;
+                requestConfiguration_configuration_DestinationEndpointIsNull = false;
+            }
+            Amazon.MediaConnect.EndpointEncryptionType requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionType = null;
+            if (cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryptionType != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionType = cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryptionType;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionType != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint.SourceTransitDecryptionType = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionType;
+                requestConfiguration_configuration_DestinationEndpointIsNull = false;
+            }
+            Amazon.MediaConnect.Model.EndpointEncryptionConfiguration requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption = null;
+            
+             // populate SourceTransitDecryption
+            var requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionIsNull = true;
+            requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption = new Amazon.MediaConnect.Model.EndpointEncryptionConfiguration();
+            Amazon.MediaConnect.Model.AutomaticEndpointEncryptionConfiguration requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_Automatic = null;
+            if (cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_Automatic = cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_Automatic != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption.Automatic = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_Automatic;
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionIsNull = false;
+            }
+            Amazon.MediaConnect.Model.SecretsManagerEndpointEncryptionConfiguration requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager = null;
+            
+             // populate SecretsManager
+            var requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManagerIsNull = true;
+            requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager = new Amazon.MediaConnect.Model.SecretsManagerEndpointEncryptionConfiguration();
+            Amazon.MediaConnect.EndpointEncryptionSecretType requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType = null;
+            if (cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType = cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager.EncryptionSecretType = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType;
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManagerIsNull = false;
+            }
+            Amazon.MediaConnect.Model.EndpointEncryptionSecretConfiguration requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret = null;
+            
+             // populate EncryptionSecret
+            var requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretIsNull = true;
+            requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret = new Amazon.MediaConnect.Model.EndpointEncryptionSecretConfiguration();
+            System.String requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn = null;
+            if (cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn = cmdletContext.Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret.SecretArn = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn;
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret should be set to null
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretIsNull)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret = null;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager.EncryptionSecret = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret;
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManagerIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager should be set to null
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManagerIsNull)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager = null;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption.SecretsManager = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption_configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager;
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption should be set to null
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryptionIsNull)
+            {
+                requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption = null;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption != null)
+            {
+                requestConfiguration_configuration_DestinationEndpoint.SourceTransitDecryption = requestConfiguration_configuration_DestinationEndpoint_configuration_DestinationEndpoint_SourceTransitDecryption;
+                requestConfiguration_configuration_DestinationEndpointIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_DestinationEndpoint should be set to null
+            if (requestConfiguration_configuration_DestinationEndpointIsNull)
+            {
+                requestConfiguration_configuration_DestinationEndpoint = null;
+            }
+            if (requestConfiguration_configuration_DestinationEndpoint != null)
+            {
+                request.Configuration.DestinationEndpoint = requestConfiguration_configuration_DestinationEndpoint;
+                requestConfigurationIsNull = false;
+            }
             Amazon.MediaConnect.Model.MediaConnectFlowRouterInputConfiguration requestConfiguration_configuration_MediaConnectFlow = null;
             
              // populate MediaConnectFlow
@@ -1060,6 +1293,101 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
             if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_Rtp != null)
             {
                 requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration.Rtp = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_Rtp;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfigurationIsNull = false;
+            }
+            Amazon.MediaConnect.Model.RtmpPushRouterInputConfiguration requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush = null;
+            
+             // populate RtmpPush
+            var requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPushIsNull = true;
+            requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush = new Amazon.MediaConnect.Model.RtmpPushRouterInputConfiguration();
+            Amazon.MediaConnect.RtmpPushNamingType requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType = null;
+            if (cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType = cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush.NamingType = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPushIsNull = false;
+            }
+            System.Int32? requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_Port = null;
+            if (cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_Port != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_Port = cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_Port.Value;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_Port != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush.Port = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_Port.Value;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPushIsNull = false;
+            }
+            Amazon.MediaConnect.Model.RtmpPushNamingConfiguration requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration = null;
+            
+             // populate NamingConfiguration
+            var requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfigurationIsNull = true;
+            requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration = new Amazon.MediaConnect.Model.RtmpPushNamingConfiguration();
+            Amazon.MediaConnect.Model.AutomaticRtmpPushNamingConfiguration requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic = null;
+            if (cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic = cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration.Automatic = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfigurationIsNull = false;
+            }
+            Amazon.MediaConnect.Model.ManualRtmpPushNamingConfiguration requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual = null;
+            
+             // populate Manual
+            var requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_ManualIsNull = true;
+            requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual = new Amazon.MediaConnect.Model.ManualRtmpPushNamingConfiguration();
+            System.String requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName = null;
+            if (cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName = cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual.ApplicationName = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_ManualIsNull = false;
+            }
+            System.String requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName = null;
+            if (cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName = cmdletContext.Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual.StreamName = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_ManualIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual should be set to null
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_ManualIsNull)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual = null;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration.Manual = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfigurationIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration should be set to null
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfigurationIsNull)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration = null;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush.NamingConfiguration = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush_configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration;
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPushIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush should be set to null
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPushIsNull)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush = null;
+            }
+            if (requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush != null)
+            {
+                requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration.RtmpPush = requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_RtmpPush;
                 requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfigurationIsNull = false;
             }
             Amazon.MediaConnect.Model.SrtListenerRouterInputConfiguration requestConfiguration_configuration_Standard_configuration_Standard_ProtocolConfiguration_configuration_Standard_ProtocolConfiguration_SrtListener = null;
@@ -1796,6 +2124,11 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String Arn { get; set; }
+            public Amazon.MediaConnect.EndpointLifecycle Configuration_DestinationEndpoint_EndpointLifecycleManagement { get; set; }
+            public Amazon.MediaConnect.Model.AutomaticEndpointEncryptionConfiguration Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic { get; set; }
+            public System.String Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn { get; set; }
+            public Amazon.MediaConnect.EndpointEncryptionSecretType Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType { get; set; }
+            public Amazon.MediaConnect.EndpointEncryptionType Configuration_DestinationEndpoint_SourceTransitDecryptionType { get; set; }
             public System.String Failover_NetworkInterfaceArn { get; set; }
             public System.Int32? Failover_PrimarySourceIndex { get; set; }
             public List<Amazon.MediaConnect.Model.FailoverRouterInputProtocolConfiguration> Failover_ProtocolConfiguration { get; set; }
@@ -1820,6 +2153,11 @@ namespace Amazon.PowerShell.Cmdlets.EMCN
             public Amazon.MediaConnect.RouterInputProtocol Standard_Protocol { get; set; }
             public System.Int32? Rist_Port { get; set; }
             public System.Int64? Rist_RecoveryLatencyMillisecond { get; set; }
+            public Amazon.MediaConnect.Model.AutomaticRtmpPushNamingConfiguration Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic { get; set; }
+            public System.String Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName { get; set; }
+            public System.String Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName { get; set; }
+            public Amazon.MediaConnect.RtmpPushNamingType Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType { get; set; }
+            public System.Int32? Configuration_Standard_ProtocolConfiguration_RtmpPush_Port { get; set; }
             public Amazon.MediaConnect.ForwardErrorCorrectionState Rtp_ForwardErrorCorrection { get; set; }
             public System.Int32? Rtp_Port { get; set; }
             public System.String SrtCaller_DecryptionConfiguration_EncryptionKey_RoleArn { get; set; }

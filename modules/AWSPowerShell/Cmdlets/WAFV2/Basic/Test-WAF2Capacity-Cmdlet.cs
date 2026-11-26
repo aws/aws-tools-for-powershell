@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
     /// </summary>
     [Cmdlet("Test", "WAF2Capacity")]
     [OutputType("System.Int64")]
-    [AWSCmdlet("Calls the AWS WAF V2 CheckCapacity API operation.", Operation = new[] {"CheckCapacity"}, SelectReturnType = typeof(Amazon.WAFV2.Model.CheckCapacityResponse))]
+    [AWSCmdlet("Calls the AWS WAFV2 CheckCapacity API operation.", Operation = new[] {"CheckCapacity"}, SelectReturnType = typeof(Amazon.WAFV2.Model.CheckCapacityResponse))]
     [AWSCmdletOutput("System.Int64 or Amazon.WAFV2.Model.CheckCapacityResponse",
         "This cmdlet returns a collection of System.Int64 objects.",
         "The service call response (type Amazon.WAFV2.Model.CheckCapacityResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>
         /// <para>An array of <a>Rule</a> that you're configuring to use in a rule group or web ACL.
         /// </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -207,7 +208,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         
         private Amazon.WAFV2.Model.CheckCapacityResponse CallAWSServiceOperation(IAmazonWAFV2 client, Amazon.WAFV2.Model.CheckCapacityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAF V2", "CheckCapacity");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAFV2", "CheckCapacity");
             try
             {
                 return client.CheckCapacityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service AWS Systems Manager
+# Argument completions for service Amazon Simple Systems Manager (SSM)
 
 
 $SSM_Completers = {
@@ -118,6 +118,13 @@ $SSM_Completers = {
         "Remove-SSMResourcePolicy/DeletionMode"
         {
             $v = "RemoveSharing","RollbackMigration"
+            break
+        }
+
+        # Amazon.SimpleSystemsManagement.DHMCPermissionModel
+        "Register-SSMDefaultHostManagementConfiguration/PermissionModel"
+        {
+            $v = "SELF_MANAGED","SERVICE_MANAGED"
             break
         }
 
@@ -375,6 +382,7 @@ $SSM_map = @{
     "NotificationConfig_NotificationType"=@("Register-SSMTaskWithMaintenanceWindow","Send-SSMCommand","Update-SSMMaintenanceWindowTask")
     "OperatingSystem"=@("Get-SSMDefaultPatchBaseline","Get-SSMPatchBaselineForPatchGroup","Get-SSMPatchProperty","New-SSMPatchBaseline")
     "PatchSet"=@("Get-SSMPatchProperty")
+    "PermissionModel"=@("Register-SSMDefaultHostManagementConfiguration")
     "PermissionType"=@("Edit-SSMDocumentPermission","Get-SSMDocumentPermission")
     "Property"=@("Get-SSMPatchProperty")
     "RejectedPatchesAction"=@("New-SSMPatchBaseline","Update-SSMPatchBaseline")
@@ -469,6 +477,7 @@ $SSM_SelectMap = @{
                "Remove-SSMPatchBaseline",
                "Remove-SSMResourceDataSync",
                "Remove-SSMResourcePolicy",
+               "Unregister-SSMDefaultHostManagementConfiguration",
                "Unregister-SSMManagedInstance",
                "Unregister-SSMPatchBaselineForPatchGroup",
                "Unregister-SSMTargetFromMaintenanceWindow",
@@ -560,6 +569,7 @@ $SSM_SelectMap = @{
                "Write-SSMInventory",
                "Write-SSMParameter",
                "Write-SSMResourcePolicy",
+               "Register-SSMDefaultHostManagementConfiguration",
                "Register-SSMDefaultPatchBaseline",
                "Register-SSMPatchBaselineForPatchGroup",
                "Register-SSMTargetWithMaintenanceWindow",

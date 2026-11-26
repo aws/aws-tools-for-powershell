@@ -64,9 +64,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <para>
         /// <para>One or more filters to scope the tags to return. The maximum number of filters per
         /// filter type (for example, <c>auto-scaling-group</c>) is 1000.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -75,11 +76,26 @@ namespace Amazon.PowerShell.Cmdlets.AS
         public Amazon.AutoScaling.Model.Filter[] Filter { get; set; }
         #endregion
         
+        #region Parameter IncludeManagedResource
+        /// <summary>
+        /// <para>
+        /// <para> Specifies whether to include tags for managed Auto Scaling groups in the response.
+        /// When set to <c>true</c> (default), the response includes tags for managed Auto Scaling
+        /// groups. </para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("IncludeManagedResources")]
+        public System.Boolean? IncludeManagedResource { get; set; }
+        #endregion
+        
         #region Parameter MaxRecord
         /// <summary>
         /// <para>
         /// <para>The maximum number of items to return with this call. The default value is <c>50</c>
-        /// and the maximum value is <c>100</c>.</para>
+        /// and the maximum value is <c>100</c>.</para><para>A response can contain fewer items than the value specified by <c>MaxRecords</c>,
+        /// even when more items are available. To retrieve the additional items, use the <c>NextToken</c>
+        /// value in a subsequent call rather than relying on the number of items in the response.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -151,6 +167,7 @@ namespace Amazon.PowerShell.Cmdlets.AS
             {
                 context.Filter = new List<Amazon.AutoScaling.Model.Filter>(this.Filter);
             }
+            context.IncludeManagedResource = this.IncludeManagedResource;
             context.MaxRecord = this.MaxRecord;
             #if !MODULAR
             if (ParameterWasBound(nameof(this.MaxRecord)) && this.MaxRecord.HasValue)
@@ -184,6 +201,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
             if (cmdletContext.Filter != null)
             {
                 request.Filters = cmdletContext.Filter;
+            }
+            if (cmdletContext.IncludeManagedResource != null)
+            {
+                request.IncludeManagedResources = cmdletContext.IncludeManagedResource.Value;
             }
             if (cmdletContext.MaxRecord != null)
             {
@@ -247,6 +268,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
             if (cmdletContext.Filter != null)
             {
                 request.Filters = cmdletContext.Filter;
+            }
+            if (cmdletContext.IncludeManagedResource != null)
+            {
+                request.IncludeManagedResources = cmdletContext.IncludeManagedResource.Value;
             }
             
             // Initialize loop variants and commence piping
@@ -355,6 +380,7 @@ namespace Amazon.PowerShell.Cmdlets.AS
         internal partial class CmdletContext : ExecutorContext
         {
             public List<Amazon.AutoScaling.Model.Filter> Filter { get; set; }
+            public System.Boolean? IncludeManagedResource { get; set; }
             public int? MaxRecord { get; set; }
             public System.String NextToken { get; set; }
             public System.Func<Amazon.AutoScaling.Model.DescribeTagsResponse, GetASTagCmdlet, object> Select { get; set; } =

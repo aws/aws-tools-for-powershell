@@ -215,9 +215,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <summary>
         /// <para>
         /// <para>One or more CloudWatch alarm names. Use a "," to separate the alarms.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -303,9 +304,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// request parameter and omit the <c>launchType</c> request parameter.</para></note><para>If a <c>capacityProviderStrategy</c> is specified, the <c>launchType</c> parameter
         /// must be omitted. If no <c>capacityProviderStrategy</c> or <c>launchType</c> is specified,
         /// the <c>defaultCapacityProviderStrategy</c> for the cluster is used.</para><para>A capacity provider strategy can contain a maximum of 20 capacity providers.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -322,6 +324,28 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
         public System.String Cluster { get; set; }
+        #endregion
+        
+        #region Parameter ServiceConnectConfiguration_ContainerConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The settings for the Service Connect proxy container that Amazon ECS adds to each
+        /// task in this service. Each object in the list sets exactly one setting, and each setting
+        /// can appear only once in the list.</para><para>Your changes to these settings apply only to tasks that Amazon ECS launches after
+        /// you update the service. Your running tasks keep their existing settings until Amazon
+        /// ECS replaces them. If you update the <c>serviceConnectConfiguration</c> of your service
+        /// and don't include <c>containerConfigurations</c>, the proxy container settings return
+        /// to their defaults.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ServiceConnectConfiguration_ContainerConfigurations")]
+        public Amazon.ECS.Model.ServiceConnectContainerConfiguration[] ServiceConnectConfiguration_ContainerConfiguration { get; set; }
         #endregion
         
         #region Parameter DesiredCount
@@ -422,6 +446,23 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         public Amazon.ECS.ServiceConnectAccessLoggingFormat AccessLogConfiguration_Format { get; set; }
         #endregion
         
+        #region Parameter GatewayConnector
+        /// <summary>
+        /// <para>
+        /// <para>The gateway connectors that attach the service to a gateway ingress path. You can
+        /// specify at most one gateway connector.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("GatewayConnectors")]
+        public Amazon.ECS.Model.GatewayConnector[] GatewayConnector { get; set; }
+        #endregion
+        
         #region Parameter HealthCheckGracePeriodSecond
         /// <summary>
         /// <para>
@@ -491,9 +532,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>
         /// <para>An array of deployment lifecycle hook objects to run custom logic or pause the deployment
         /// at specific stages of the deployment lifecycle.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -536,9 +578,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// groups for these services, you must choose <c>ip</c> as the target type, not <c>instance</c>.
         /// This is because tasks that use the <c>awsvpc</c> network mode are associated with
         /// an elastic network interface, not an Amazon EC2 instance.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -553,7 +596,8 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>The log driver to use for the container.</para><para>For tasks on Fargate, the supported log drivers are <c>awslogs</c>, <c>splunk</c>,
         /// and <c>awsfirelens</c>.</para><para>For tasks hosted on Amazon EC2 instances, the supported log drivers are <c>awslogs</c>,
         /// <c>fluentd</c>, <c>gelf</c>, <c>json-file</c>, <c>journald</c>, <c>syslog</c>, <c>splunk</c>,
-        /// and <c>awsfirelens</c>.</para><para>For more information about using the <c>awslogs</c> log driver, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html">Send
+        /// and <c>awsfirelens</c>.</para><para>For tasks on Amazon ECS Managed Instances, the supported log drivers are <c>awslogs</c>,
+        /// <c>splunk</c>, <c>awsfirelens</c>, and <c>json-file</c>.</para><para>For more information about using the <c>awslogs</c> log driver, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html">Send
         /// Amazon ECS logs to CloudWatch</a> in the <i>Amazon Elastic Container Service Developer
         /// Guide</i>.</para><para>For more information about using the <c>awsfirelens</c> log driver, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html">Send
         /// Amazon ECS logs to an Amazon Web Services service or Amazon Web Services Partner</a>.</para><note><para>If you have a custom driver that isn't listed, you can fork the Amazon ECS container
@@ -605,9 +649,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <summary>
         /// <para>
         /// <para>The list of metric configurations for the service monitoring.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -752,9 +797,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// instance. To check the Docker Remote API version on your container instance, log in
         /// to your container instance and run the following command: <c>sudo docker version --format
         /// '{{.Server.APIVersion}}'</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -769,9 +815,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>An array of placement constraint objects to use for tasks in your service. You can
         /// specify a maximum of 10 constraints for each task. This limit includes constraints
         /// in the task definition and those specified at runtime.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -785,9 +832,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>
         /// <para>The placement strategy objects to use for tasks in your service. You can specify a
         /// maximum of 5 strategy rules for each service.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -915,9 +963,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>
         /// <para>The secrets to pass to the log configuration. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html">Specifying
         /// sensitive data</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -932,9 +981,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>The IDs of the security groups associated with the task or service. If you don't specify
         /// a security group, the default security group for the VPC is used. There's a limit
         /// of 5 security groups that can be specified.</para><note><para>All specified security groups must be from the same VPC.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -970,9 +1020,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html">Service
         /// discovery</a>.</para><note><para>Each service may be associated with one service registry. Multiple service registries
         /// for each service isn't supported.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -992,9 +1043,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// balancer that's attached to the service or by other means.</para><para>An object selects a port from the task definition, assigns a name for the Cloud Map
         /// service, and a list of aliases (endpoints) and ports for client applications to refer
         /// to this service.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1072,9 +1124,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>
         /// <para>The IDs of the subnets associated with the task or service. There's a limit of 16
         /// subnets that can be specified.</para><note><para>All specified subnets must be from the same VPC.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1096,9 +1149,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// as a prefix for either keys or values as it is reserved for Amazon Web Services use.
         /// You cannot edit or delete tag keys or values with this prefix. Tags with this prefix
         /// do not count against your tags per resource limit.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1191,9 +1245,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>The configuration for a volume specified in the task definition as a volume that is
         /// configured at launch time. Currently, the only supported volume type is an Amazon
         /// EBS volume.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1206,9 +1261,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <summary>
         /// <para>
         /// <para>The VPC Lattice configuration for the service being created.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1312,6 +1368,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             context.DesiredCount = this.DesiredCount;
             context.EnableECSManagedTag = this.EnableECSManagedTag;
             context.EnableExecuteCommand = this.EnableExecuteCommand;
+            if (this.GatewayConnector != null)
+            {
+                context.GatewayConnector = new List<Amazon.ECS.Model.GatewayConnector>(this.GatewayConnector);
+            }
             context.HealthCheckGracePeriodSecond = this.HealthCheckGracePeriodSecond;
             context.LaunchType = this.LaunchType;
             if (this.LoadBalancer != null)
@@ -1345,6 +1405,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             context.SchedulingStrategy = this.SchedulingStrategy;
             context.AccessLogConfiguration_Format = this.AccessLogConfiguration_Format;
             context.AccessLogConfiguration_IncludeQueryParameter = this.AccessLogConfiguration_IncludeQueryParameter;
+            if (this.ServiceConnectConfiguration_ContainerConfiguration != null)
+            {
+                context.ServiceConnectConfiguration_ContainerConfiguration = new List<Amazon.ECS.Model.ServiceConnectContainerConfiguration>(this.ServiceConnectConfiguration_ContainerConfiguration);
+            }
             context.ServiceConnectConfiguration_Enabled = this.ServiceConnectConfiguration_Enabled;
             context.LogConfiguration_LogDriver = this.LogConfiguration_LogDriver;
             if (this.LogConfiguration_Option != null)
@@ -1750,6 +1814,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             {
                 request.EnableExecuteCommand = cmdletContext.EnableExecuteCommand.Value;
             }
+            if (cmdletContext.GatewayConnector != null)
+            {
+                request.GatewayConnectors = cmdletContext.GatewayConnector;
+            }
             if (cmdletContext.HealthCheckGracePeriodSecond != null)
             {
                 request.HealthCheckGracePeriodSeconds = cmdletContext.HealthCheckGracePeriodSecond.Value;
@@ -1863,6 +1931,16 @@ namespace Amazon.PowerShell.Cmdlets.ECS
              // populate ServiceConnectConfiguration
             var requestServiceConnectConfigurationIsNull = true;
             request.ServiceConnectConfiguration = new Amazon.ECS.Model.ServiceConnectConfiguration();
+            List<Amazon.ECS.Model.ServiceConnectContainerConfiguration> requestServiceConnectConfiguration_serviceConnectConfiguration_ContainerConfiguration = null;
+            if (cmdletContext.ServiceConnectConfiguration_ContainerConfiguration != null)
+            {
+                requestServiceConnectConfiguration_serviceConnectConfiguration_ContainerConfiguration = cmdletContext.ServiceConnectConfiguration_ContainerConfiguration;
+            }
+            if (requestServiceConnectConfiguration_serviceConnectConfiguration_ContainerConfiguration != null)
+            {
+                request.ServiceConnectConfiguration.ContainerConfigurations = requestServiceConnectConfiguration_serviceConnectConfiguration_ContainerConfiguration;
+                requestServiceConnectConfigurationIsNull = false;
+            }
             System.Boolean? requestServiceConnectConfiguration_serviceConnectConfiguration_Enabled = null;
             if (cmdletContext.ServiceConnectConfiguration_Enabled != null)
             {
@@ -2085,6 +2163,7 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             public System.Int32? DesiredCount { get; set; }
             public System.Boolean? EnableECSManagedTag { get; set; }
             public System.Boolean? EnableExecuteCommand { get; set; }
+            public List<Amazon.ECS.Model.GatewayConnector> GatewayConnector { get; set; }
             public System.Int32? HealthCheckGracePeriodSecond { get; set; }
             public Amazon.ECS.LaunchType LaunchType { get; set; }
             public List<Amazon.ECS.Model.LoadBalancer> LoadBalancer { get; set; }
@@ -2100,6 +2179,7 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             public Amazon.ECS.SchedulingStrategy SchedulingStrategy { get; set; }
             public Amazon.ECS.ServiceConnectAccessLoggingFormat AccessLogConfiguration_Format { get; set; }
             public Amazon.ECS.ServiceConnectIncludeQueryParameters AccessLogConfiguration_IncludeQueryParameter { get; set; }
+            public List<Amazon.ECS.Model.ServiceConnectContainerConfiguration> ServiceConnectConfiguration_ContainerConfiguration { get; set; }
             public System.Boolean? ServiceConnectConfiguration_Enabled { get; set; }
             public Amazon.ECS.LogDriver LogConfiguration_LogDriver { get; set; }
             public Dictionary<System.String, System.String> LogConfiguration_Option { get; set; }

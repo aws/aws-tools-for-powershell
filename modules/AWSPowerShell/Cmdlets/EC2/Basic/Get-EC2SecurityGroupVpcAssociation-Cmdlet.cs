@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2SecurityGroupVpcAssociation")]
     [OutputType("Amazon.EC2.Model.SecurityGroupVpcAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeSecurityGroupVpcAssociations API operation.", Operation = new[] {"DescribeSecurityGroupVpcAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeSecurityGroupVpcAssociations API operation.", Operation = new[] {"DescribeSecurityGroupVpcAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.SecurityGroupVpcAssociation or Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.SecurityGroupVpcAssociation objects.",
         "The service call response (type Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Security group VPC association filters.</para><ul><li><para><c>group-id</c>: The security group ID.</para></li><li><para><c>group-owner-id</c>: The group owner ID.</para></li><li><para><c>state</c>: The state of the association.</para></li><li><para><c>vpc-id</c>: The ID of the associated VPC.</para></li><li><para><c>vpc-owner-id</c>: The account ID of the VPC owner.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -236,7 +237,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeSecurityGroupVpcAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeSecurityGroupVpcAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeSecurityGroupVpcAssociations");
             try
             {
                 return client.DescribeSecurityGroupVpcAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

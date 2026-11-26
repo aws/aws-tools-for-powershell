@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CFN
     /// for troubleshooting a failed update rollback, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed">Update
     /// rollback failed</a>.
     /// </para><para><c>ForceRollback</c> and <c>ResourcesToSkip</c> are mutually exclusive. For details,
-    /// see <a>ContinueUpdateRollbackInput$ForceRollback</a>.
+    /// see the <c>ForceRollback</c> parameter.
     /// </para>
     /// </summary>
     [Cmdlet("Resume", "CFNUpdateRollback", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -125,9 +125,10 @@ namespace Amazon.PowerShell.Cmdlets.CFN
         /// parent stack. For an example of a continue update rollback operation with nested stacks,
         /// see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html#nested-stacks">Continue
         /// rolling back from failed nested stack updates</a>.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

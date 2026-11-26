@@ -34,8 +34,8 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// have only one policy, so a request made to this API replaces any existing policy associated
     /// with the specified access point.
     /// 
-    ///   
-    /// <para>
+    ///  
+    /// <para></para><para>
     /// All Amazon S3 on Outposts REST API requests for this action require an additional
     /// parameter of <c>x-amz-outpost-id</c> to be passed with the request. In addition, you
     /// must use an S3 on Outposts endpoint hostname prefix instead of <c>s3-control</c>.
@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("Write", "S3CAccessPointPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon S3 Control PutAccessPointPolicy API operation.", Operation = new[] {"PutAccessPointPolicy"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutAccessPointPolicyResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control PutAccessPointPolicy API operation.", Operation = new[] {"PutAccessPointPolicy"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutAccessPointPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.S3Control.Model.PutAccessPointPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.S3Control.Model.PutAccessPointPolicyResponse) be returned by specifying '-Select *'."
@@ -251,7 +251,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.PutAccessPointPolicyResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.PutAccessPointPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "PutAccessPointPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "PutAccessPointPolicy");
             try
             {
                 return client.PutAccessPointPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

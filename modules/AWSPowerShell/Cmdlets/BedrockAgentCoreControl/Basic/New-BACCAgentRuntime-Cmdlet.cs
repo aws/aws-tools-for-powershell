@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("New", "BACCAgentRuntime", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer CreateAgentRuntime API operation.", Operation = new[] {"CreateAgentRuntime"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control CreateAgentRuntime API operation.", Operation = new[] {"CreateAgentRuntime"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse object containing multiple properties."
     )]
@@ -54,9 +54,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// Each key is a scope from <c>allowedScopes</c> that the service uses for token validation.
         /// Each value is the corresponding scope that the service advertises to clients. Scopes
         /// without a mapping entry appear unchanged to clients.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -86,9 +87,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>Represents individual audience values that are validated in the incoming JWT token
         /// validation process.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -102,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>Represents individual client IDs that are validated in the incoming JWT token validation
         /// process.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -113,13 +116,33 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String[] CustomJWTAuthorizer_AllowedClient { get; set; }
         #endregion
         
+        #region Parameter AllowedPort
+        /// <summary>
+        /// <para>
+        /// <para>The additional ports on the AgentCore Runtime that are reachable through the runtime's
+        /// session URL. Specify one to five non-overlapping entries, each containing either a
+        /// single port or an inclusive port range. Ports must be between <c>8000</c> and <c>12000</c>,
+        /// excluding the reserved port <c>8443</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("AllowedPorts")]
+        public Amazon.BedrockAgentCoreControl.Model.AllowedPort[] AllowedPort { get; set; }
+        #endregion
+        
         #region Parameter CustomJWTAuthorizer_AllowedScope
         /// <summary>
         /// <para>
         /// <para>An array of scopes that are allowed to access the token.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -149,6 +172,26 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String CapacityProviderConfiguration_CapacityProviderArn { get; set; }
         #endregion
         
+        #region Parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The private certificate authority (CA) configurations for the identity provider. Use
+        /// this to have AgentCore Identity trust a private CA when establishing TLS connections
+        /// to identity provider endpoints. You can specify only one certificate authority configuration
+        /// in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon
+        /// Web Services Secrets Manager secret. You can use this only together with <c>privateEndpoint</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfigurations")]
+        public Amazon.BedrockAgentCoreControl.Model.CertificateConfiguration[] AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration { get; set; }
+        #endregion
+        
         #region Parameter ContainerConfiguration_ContainerUri
         /// <summary>
         /// <para>
@@ -165,9 +208,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>An array of objects that define a custom claim validation name, value, and operation
         /// </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -214,9 +258,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The entry point for the code execution, specifying the function or method that should
         /// be invoked when the code runs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -229,9 +274,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>Environment variables to set in the AgentCore Runtime environment.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -245,9 +291,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem
         /// configurations to provide persistent storage to your AgentCore Runtime sessions.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -261,9 +308,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The list of hosting environments whose workloads are allowed to invoke the target.
         /// At launch, the only supported hosting environment is AgentCore Gateway.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -305,6 +353,29 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public Amazon.BedrockAgentCoreControl.NetworkMode NetworkConfiguration_NetworkMode { get; set; }
         #endregion
         
+        #region Parameter HooksConfiguration_Build_Warmup_Action_HttpPost_Path
+        /// <summary>
+        /// <para>
+        /// <para>The path in the agent's container that AgentCore Runtime sends the <c>POST</c> request
+        /// to.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String HooksConfiguration_Build_Warmup_Action_HttpPost_Path { get; set; }
+        #endregion
+        
+        #region Parameter ProtocolConfiguration_Path
+        /// <summary>
+        /// <para>
+        /// <para>The path on which the agent server accepts requests. The path must begin with <c>/</c>.
+        /// When this field is omitted, the default is <c>/invocations</c> for <c>HTTP</c> and
+        /// <c>AGUI</c>, <c>/mcp</c> for <c>MCP</c>, and <c>/</c> for <c>A2A</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProtocolConfiguration_Path { get; set; }
+        #endregion
+        
         #region Parameter PlatformVersion
         /// <summary>
         /// <para>
@@ -313,6 +384,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String PlatformVersion { get; set; }
+        #endregion
+        
+        #region Parameter HooksConfiguration_Build_Warmup_Action_HttpPost_Port
+        /// <summary>
+        /// <para>
+        /// <para>The port in the agent's container that AgentCore Runtime sends the <c>POST</c> request
+        /// to. If you don't specify a port, the default is the runtime's server port: the port
+        /// in the protocol configuration if one is set, otherwise the protocol's default port.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? HooksConfiguration_Build_Warmup_Action_HttpPost_Port { get; set; }
+        #endregion
+        
+        #region Parameter ProtocolConfiguration_Port
+        /// <summary>
+        /// <para>
+        /// <para>The port on which the agent server listens. The port must be between <c>8000</c> and
+        /// <c>12000</c>, excluding the reserved port <c>8443</c>. When this field is omitted,
+        /// the default is <c>8080</c> for <c>HTTP</c> and <c>AGUI</c>, <c>8000</c> for <c>MCP</c>,
+        /// and <c>9000</c> for <c>A2A</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? ProtocolConfiguration_Port { get; set; }
         #endregion
         
         #region Parameter S3_Prefix
@@ -331,9 +427,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The private endpoint overrides for the custom JWT authorizer configuration.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -342,13 +439,28 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public Amazon.BedrockAgentCoreControl.Model.PrivateEndpointOverride[] AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpointOverride { get; set; }
         #endregion
         
+        #region Parameter CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode
+        /// <summary>
+        /// <para>
+        /// <para>The privilege mode of the agents. If you omit this field, the agents run in <c>STANDARD</c>
+        /// privilege mode. The following values are possible:</para><ul><li><para><c>STANDARD</c> – The agent runs without elevated privileges. This is the default.</para></li><li><para><c>PRIVILEGED</c> – The agent runs with elevated privileges on its instance. Use
+        /// this mode for agents that build container images, run containers, or install system
+        /// packages. A session that runs a <c>PRIVILEGED</c> agent runs only that agent.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PrivilegeMode")]
+        public Amazon.BedrockAgentCoreControl.PrivilegeMode CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode { get; set; }
+        #endregion
+        
         #region Parameter RequestHeaderConfiguration_RequestHeaderAllowlist
         /// <summary>
         /// <para>
         /// <para>A list of HTTP request headers that are allowed to be passed through to the runtime.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -359,7 +471,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter NetworkConfiguration_NetworkModeConfig_RequireServiceS3Endpoint
         /// <summary>
         /// <para>
-        /// <para><note><para>This field applies only to Agent Runtimes. It is not applicable to Browsers or Code
+        /// <note><para>This field applies only to Agent Runtimes. It is not applicable to Browsers or Code
         /// Interpreters.</para></note><para>Controls whether a service-managed Amazon S3 gateway endpoint is provisioned in the
         /// VPC network topology for the agent runtime. This gateway is used by Amazon Bedrock
         /// AgentCore Runtime to download code and container images during agent startup.</para><para>Starting May 5, 2026, Amazon Bedrock AgentCore Runtime is gradually rolling out a
@@ -375,7 +487,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// agent startup. If this field is not specified or is set to <c>true</c>, the service-managed
         /// Amazon S3 gateway remains provisioned.</para><para>This field is only supported in the <c>UpdateAgentRuntime</c> API for pre-rollout
         /// agent runtimes. Passing this field in a <c>CreateAgentRuntime</c> request returns
-        /// a <c>ValidationException</c>.</para></para>
+        /// a <c>ValidationException</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -390,6 +502,23 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier { get; set; }
+        #endregion
+        
+        #region Parameter ResourceConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The resource configurations for the AgentCore Runtime, such as the minimum amount
+        /// of memory to allocate to the runtime. You can specify at most one resource configuration.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ResourceConfigurations")]
+        public Amazon.BedrockAgentCoreControl.Model.ResourceConfiguration[] ResourceConfiguration { get; set; }
         #endregion
         
         #region Parameter RoleArn
@@ -441,9 +570,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The security group IDs to associate with the VPC Lattice resource gateway. If not
         /// specified, the default security group for the VPC is used.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -456,9 +586,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The security groups associated with the VPC configuration.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -483,9 +614,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The subnet IDs within the VPC where the VPC Lattice resource gateway is placed.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -498,9 +630,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The subnets associated with the VPC configuration.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -513,9 +646,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>Tags to apply to the managed VPC Lattice resource gateway.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -529,9 +663,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize
         /// your resources in different ways, for example, by purpose, owner, or environment.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -566,9 +701,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <summary>
         /// <para>
         /// <para>The list of workload identities that are allowed to invoke the target.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -649,6 +785,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 WriteWarning("You are passing $null as a value for parameter AgentRuntimeName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.AllowedPort != null)
+            {
+                context.AllowedPort = new List<Amazon.BedrockAgentCoreControl.Model.AllowedPort>(this.AllowedPort);
+            }
             if (this.AuthorizerConfiguration_CustomJWTAuthorizer_AdvertisedScopeMapping != null)
             {
                 context.AuthorizerConfiguration_CustomJWTAuthorizer_AdvertisedScopeMapping = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -676,6 +816,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (this.AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity != null)
             {
                 context.AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity = new List<System.String>(this.AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity);
+            }
+            if (this.AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration != null)
+            {
+                context.AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration = new List<Amazon.BedrockAgentCoreControl.Model.CertificateConfiguration>(this.AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration);
             }
             if (this.CustomJWTAuthorizer_CustomClaim != null)
             {
@@ -707,6 +851,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 context.AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpointOverride = new List<Amazon.BedrockAgentCoreControl.Model.PrivateEndpointOverride>(this.AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpointOverride);
             }
             context.CapacityProviderConfiguration_CapacityProviderArn = this.CapacityProviderConfiguration_CapacityProviderArn;
+            context.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode = this.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode;
             context.ClientToken = this.ClientToken;
             context.Description = this.Description;
             if (this.EnvironmentVariable != null)
@@ -721,6 +866,8 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 context.FilesystemConfiguration = new List<Amazon.BedrockAgentCoreControl.Model.FilesystemConfiguration>(this.FilesystemConfiguration);
             }
+            context.HooksConfiguration_Build_Warmup_Action_HttpPost_Path = this.HooksConfiguration_Build_Warmup_Action_HttpPost_Path;
+            context.HooksConfiguration_Build_Warmup_Action_HttpPost_Port = this.HooksConfiguration_Build_Warmup_Action_HttpPost_Port;
             context.LifecycleConfiguration_IdleRuntimeSessionTimeout = this.LifecycleConfiguration_IdleRuntimeSessionTimeout;
             context.LifecycleConfiguration_MaxLifetime = this.LifecycleConfiguration_MaxLifetime;
             context.NetworkConfiguration_NetworkMode = this.NetworkConfiguration_NetworkMode;
@@ -734,10 +881,16 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 context.NetworkModeConfig_Subnet = new List<System.String>(this.NetworkModeConfig_Subnet);
             }
             context.PlatformVersion = this.PlatformVersion;
+            context.ProtocolConfiguration_Path = this.ProtocolConfiguration_Path;
+            context.ProtocolConfiguration_Port = this.ProtocolConfiguration_Port;
             context.ProtocolConfiguration_ServerProtocol = this.ProtocolConfiguration_ServerProtocol;
             if (this.RequestHeaderConfiguration_RequestHeaderAllowlist != null)
             {
                 context.RequestHeaderConfiguration_RequestHeaderAllowlist = new List<System.String>(this.RequestHeaderConfiguration_RequestHeaderAllowlist);
+            }
+            if (this.ResourceConfiguration != null)
+            {
+                context.ResourceConfiguration = new List<Amazon.BedrockAgentCoreControl.Model.ResourceConfiguration>(this.ResourceConfiguration);
             }
             context.RoleArn = this.RoleArn;
             #if MODULAR
@@ -903,6 +1056,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 request.AgentRuntimeName = cmdletContext.AgentRuntimeName;
             }
+            if (cmdletContext.AllowedPort != null)
+            {
+                request.AllowedPorts = cmdletContext.AllowedPort;
+            }
             
              // populate AuthorizerConfiguration
             var requestAuthorizerConfigurationIsNull = true;
@@ -950,6 +1107,16 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_customJWTAuthorizer_AllowedScope != null)
             {
                 requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer.AllowedScopes = requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_customJWTAuthorizer_AllowedScope;
+                requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizerIsNull = false;
+            }
+            List<Amazon.BedrockAgentCoreControl.Model.CertificateConfiguration> requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_authorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration = null;
+            if (cmdletContext.AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration != null)
+            {
+                requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_authorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration = cmdletContext.AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration;
+            }
+            if (requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_authorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration != null)
+            {
+                requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer.CertificateConfigurations = requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_authorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration;
                 requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizerIsNull = false;
             }
             List<Amazon.BedrockAgentCoreControl.Model.CustomClaimValidationType> requestAuthorizerConfiguration_authorizerConfiguration_CustomJWTAuthorizer_customJWTAuthorizer_CustomClaim = null;
@@ -1161,6 +1328,46 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 request.CapacityProviderConfiguration.CapacityProviderArn = requestCapacityProviderConfiguration_capacityProviderConfiguration_CapacityProviderArn;
                 requestCapacityProviderConfigurationIsNull = false;
             }
+            Amazon.BedrockAgentCoreControl.Model.OperatingSystemConfiguration requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration = null;
+            
+             // populate OperatingSystemConfiguration
+            var requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfigurationIsNull = true;
+            requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration = new Amazon.BedrockAgentCoreControl.Model.OperatingSystemConfiguration();
+            Amazon.BedrockAgentCoreControl.Model.LinuxOperatingSystemConfiguration requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux = null;
+            
+             // populate Linux
+            var requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_LinuxIsNull = true;
+            requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux = new Amazon.BedrockAgentCoreControl.Model.LinuxOperatingSystemConfiguration();
+            Amazon.BedrockAgentCoreControl.PrivilegeMode requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode = null;
+            if (cmdletContext.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode != null)
+            {
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode = cmdletContext.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode;
+            }
+            if (requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode != null)
+            {
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux.PrivilegeMode = requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_capacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode;
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_LinuxIsNull = false;
+            }
+             // determine if requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux should be set to null
+            if (requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_LinuxIsNull)
+            {
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux = null;
+            }
+            if (requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux != null)
+            {
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration.Linux = requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration_Linux;
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfigurationIsNull = false;
+            }
+             // determine if requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration should be set to null
+            if (requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfigurationIsNull)
+            {
+                requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration = null;
+            }
+            if (requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration != null)
+            {
+                request.CapacityProviderConfiguration.OperatingSystemConfiguration = requestCapacityProviderConfiguration_capacityProviderConfiguration_OperatingSystemConfiguration;
+                requestCapacityProviderConfigurationIsNull = false;
+            }
              // determine if request.CapacityProviderConfiguration should be set to null
             if (requestCapacityProviderConfigurationIsNull)
             {
@@ -1181,6 +1388,95 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (cmdletContext.FilesystemConfiguration != null)
             {
                 request.FilesystemConfigurations = cmdletContext.FilesystemConfiguration;
+            }
+            
+             // populate HooksConfiguration
+            var requestHooksConfigurationIsNull = true;
+            request.HooksConfiguration = new Amazon.BedrockAgentCoreControl.Model.RuntimeHooksConfiguration();
+            Amazon.BedrockAgentCoreControl.Model.BuildLifecycleHooks requestHooksConfiguration_hooksConfiguration_Build = null;
+            
+             // populate Build
+            var requestHooksConfiguration_hooksConfiguration_BuildIsNull = true;
+            requestHooksConfiguration_hooksConfiguration_Build = new Amazon.BedrockAgentCoreControl.Model.BuildLifecycleHooks();
+            Amazon.BedrockAgentCoreControl.Model.LifecycleHook requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup = null;
+            
+             // populate Warmup
+            var requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_WarmupIsNull = true;
+            requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup = new Amazon.BedrockAgentCoreControl.Model.LifecycleHook();
+            Amazon.BedrockAgentCoreControl.Model.LifecycleHookAction requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action = null;
+            
+             // populate Action
+            var requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_ActionIsNull = true;
+            requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action = new Amazon.BedrockAgentCoreControl.Model.LifecycleHookAction();
+            Amazon.BedrockAgentCoreControl.Model.HttpPostLifecycleHookAction requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost = null;
+            
+             // populate HttpPost
+            var requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPostIsNull = true;
+            requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost = new Amazon.BedrockAgentCoreControl.Model.HttpPostLifecycleHookAction();
+            System.String requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Path = null;
+            if (cmdletContext.HooksConfiguration_Build_Warmup_Action_HttpPost_Path != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Path = cmdletContext.HooksConfiguration_Build_Warmup_Action_HttpPost_Path;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Path != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost.Path = requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Path;
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPostIsNull = false;
+            }
+            System.Int32? requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Port = null;
+            if (cmdletContext.HooksConfiguration_Build_Warmup_Action_HttpPost_Port != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Port = cmdletContext.HooksConfiguration_Build_Warmup_Action_HttpPost_Port.Value;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Port != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost.Port = requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost_hooksConfiguration_Build_Warmup_Action_HttpPost_Port.Value;
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPostIsNull = false;
+            }
+             // determine if requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost should be set to null
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPostIsNull)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost = null;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action.HttpPost = requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action_hooksConfiguration_Build_Warmup_Action_HttpPost;
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_ActionIsNull = false;
+            }
+             // determine if requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action should be set to null
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_ActionIsNull)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action = null;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup.Action = requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup_hooksConfiguration_Build_Warmup_Action;
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_WarmupIsNull = false;
+            }
+             // determine if requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup should be set to null
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_WarmupIsNull)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup = null;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup != null)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build.Warmup = requestHooksConfiguration_hooksConfiguration_Build_hooksConfiguration_Build_Warmup;
+                requestHooksConfiguration_hooksConfiguration_BuildIsNull = false;
+            }
+             // determine if requestHooksConfiguration_hooksConfiguration_Build should be set to null
+            if (requestHooksConfiguration_hooksConfiguration_BuildIsNull)
+            {
+                requestHooksConfiguration_hooksConfiguration_Build = null;
+            }
+            if (requestHooksConfiguration_hooksConfiguration_Build != null)
+            {
+                request.HooksConfiguration.Build = requestHooksConfiguration_hooksConfiguration_Build;
+                requestHooksConfigurationIsNull = false;
+            }
+             // determine if request.HooksConfiguration should be set to null
+            if (requestHooksConfigurationIsNull)
+            {
+                request.HooksConfiguration = null;
             }
             
              // populate LifecycleConfiguration
@@ -1283,6 +1579,26 @@ namespace Amazon.PowerShell.Cmdlets.BACC
              // populate ProtocolConfiguration
             var requestProtocolConfigurationIsNull = true;
             request.ProtocolConfiguration = new Amazon.BedrockAgentCoreControl.Model.ProtocolConfiguration();
+            System.String requestProtocolConfiguration_protocolConfiguration_Path = null;
+            if (cmdletContext.ProtocolConfiguration_Path != null)
+            {
+                requestProtocolConfiguration_protocolConfiguration_Path = cmdletContext.ProtocolConfiguration_Path;
+            }
+            if (requestProtocolConfiguration_protocolConfiguration_Path != null)
+            {
+                request.ProtocolConfiguration.Path = requestProtocolConfiguration_protocolConfiguration_Path;
+                requestProtocolConfigurationIsNull = false;
+            }
+            System.Int32? requestProtocolConfiguration_protocolConfiguration_Port = null;
+            if (cmdletContext.ProtocolConfiguration_Port != null)
+            {
+                requestProtocolConfiguration_protocolConfiguration_Port = cmdletContext.ProtocolConfiguration_Port.Value;
+            }
+            if (requestProtocolConfiguration_protocolConfiguration_Port != null)
+            {
+                request.ProtocolConfiguration.Port = requestProtocolConfiguration_protocolConfiguration_Port.Value;
+                requestProtocolConfigurationIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.ServerProtocol requestProtocolConfiguration_protocolConfiguration_ServerProtocol = null;
             if (cmdletContext.ProtocolConfiguration_ServerProtocol != null)
             {
@@ -1316,6 +1632,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (requestRequestHeaderConfigurationIsNull)
             {
                 request.RequestHeaderConfiguration = null;
+            }
+            if (cmdletContext.ResourceConfiguration != null)
+            {
+                request.ResourceConfigurations = cmdletContext.ResourceConfiguration;
             }
             if (cmdletContext.RoleArn != null)
             {
@@ -1360,7 +1680,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "CreateAgentRuntime");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "CreateAgentRuntime");
             try
             {
                 return client.CreateAgentRuntimeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -1387,12 +1707,14 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public Amazon.BedrockAgentCoreControl.AgentManagedRuntimeType CodeConfiguration_Runtime { get; set; }
             public System.String ContainerConfiguration_ContainerUri { get; set; }
             public System.String AgentRuntimeName { get; set; }
+            public List<Amazon.BedrockAgentCoreControl.Model.AllowedPort> AllowedPort { get; set; }
             public Dictionary<System.String, System.String> AuthorizerConfiguration_CustomJWTAuthorizer_AdvertisedScopeMapping { get; set; }
             public List<System.String> CustomJWTAuthorizer_AllowedAudience { get; set; }
             public List<System.String> CustomJWTAuthorizer_AllowedClient { get; set; }
             public List<System.String> CustomJWTAuthorizer_AllowedScope { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.HostingEnvironment> AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_HostingEnvironment { get; set; }
             public List<System.String> AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity { get; set; }
+            public List<Amazon.BedrockAgentCoreControl.Model.CertificateConfiguration> AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.CustomClaimValidationType> CustomJWTAuthorizer_CustomClaim { get; set; }
             public System.String CustomJWTAuthorizer_DiscoveryUrl { get; set; }
             public Amazon.BedrockAgentCoreControl.EndpointIpAddressType AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType { get; set; }
@@ -1404,10 +1726,13 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.String AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.PrivateEndpointOverride> AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpointOverride { get; set; }
             public System.String CapacityProviderConfiguration_CapacityProviderArn { get; set; }
+            public Amazon.BedrockAgentCoreControl.PrivilegeMode CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode { get; set; }
             public System.String ClientToken { get; set; }
             public System.String Description { get; set; }
             public Dictionary<System.String, System.String> EnvironmentVariable { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.FilesystemConfiguration> FilesystemConfiguration { get; set; }
+            public System.String HooksConfiguration_Build_Warmup_Action_HttpPost_Path { get; set; }
+            public System.Int32? HooksConfiguration_Build_Warmup_Action_HttpPost_Port { get; set; }
             public System.Int32? LifecycleConfiguration_IdleRuntimeSessionTimeout { get; set; }
             public System.Int32? LifecycleConfiguration_MaxLifetime { get; set; }
             public Amazon.BedrockAgentCoreControl.NetworkMode NetworkConfiguration_NetworkMode { get; set; }
@@ -1415,8 +1740,11 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public List<System.String> NetworkModeConfig_SecurityGroup { get; set; }
             public List<System.String> NetworkModeConfig_Subnet { get; set; }
             public System.String PlatformVersion { get; set; }
+            public System.String ProtocolConfiguration_Path { get; set; }
+            public System.Int32? ProtocolConfiguration_Port { get; set; }
             public Amazon.BedrockAgentCoreControl.ServerProtocol ProtocolConfiguration_ServerProtocol { get; set; }
             public List<System.String> RequestHeaderConfiguration_RequestHeaderAllowlist { get; set; }
+            public List<Amazon.BedrockAgentCoreControl.Model.ResourceConfiguration> ResourceConfiguration { get; set; }
             public System.String RoleArn { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse, NewBACCAgentRuntimeCmdlet, object> Select { get; set; } =

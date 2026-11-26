@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FarmId
         /// <summary>
         /// <para>
-        /// <para>The farm ID of the job.</para>
+        /// The farm ID of the job.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -64,10 +64,12 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FilterExpressions_Filter
         /// <summary>
         /// <para>
-        /// <para>The filters to use for the search.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// The filters to use for the search.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -79,7 +81,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter ItemOffset
         /// <summary>
         /// <para>
-        /// <para>The offset for the search results.</para>
+        /// The offset for the search results.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -95,7 +97,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FilterExpressions_Operator
         /// <summary>
         /// <para>
-        /// <para>The operators to include in the search.</para>
+        /// The operators to include in the search.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -106,10 +108,12 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter QueueId
         /// <summary>
         /// <para>
-        /// <para>The queue ID to use in the job search.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// The queue ID to use in the job search.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -128,10 +132,12 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter SortExpression
         /// <summary>
         /// <para>
-        /// <para>The search terms for a resource.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// The search terms for a resource.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -143,7 +149,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter PageSize
         /// <summary>
         /// <para>
-        /// <para>Specifies the number of results to return.</para>
+        /// Specifies the number of results to return.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

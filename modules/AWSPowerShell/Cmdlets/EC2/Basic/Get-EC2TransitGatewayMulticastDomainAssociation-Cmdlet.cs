@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayMulticastDomainAssociation")]
     [OutputType("Amazon.EC2.Model.TransitGatewayMulticastDomainAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetTransitGatewayMulticastDomainAssociations API operation.", Operation = new[] {"GetTransitGatewayMulticastDomainAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetTransitGatewayMulticastDomainAssociations API operation.", Operation = new[] {"GetTransitGatewayMulticastDomainAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayMulticastDomainAssociation or Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayMulticastDomainAssociation objects.",
         "The service call response (type Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. The possible values are:</para><ul><li><para><c>resource-id</c> - The ID of the resource.</para></li><li><para><c>resource-type</c> - The type of resource. The valid value is: <c>vpc</c>.</para></li><li><para><c>state</c> - The state of the subnet association. Valid values are <c>associated</c>
         /// | <c>associating</c> | <c>disassociated</c> | <c>disassociating</c>.</para></li><li><para><c>subnet-id</c> - The ID of the subnet.</para></li><li><para><c>transit-gateway-attachment-id</c> - The id of the transit gateway attachment.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -379,7 +380,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetTransitGatewayMulticastDomainAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetTransitGatewayMulticastDomainAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetTransitGatewayMulticastDomainAssociations");
             try
             {
                 return client.GetTransitGatewayMulticastDomainAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

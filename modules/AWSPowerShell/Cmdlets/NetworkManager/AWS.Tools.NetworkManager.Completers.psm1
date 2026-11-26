@@ -101,6 +101,19 @@ $NMGR_Completers = {
             break
         }
 
+        # Amazon.NetworkManager.NatGatewaySupportValue
+        {
+            ($_ -eq "New-NMGRConnectAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRDirectConnectGatewayAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRSiteToSiteVpnAttachment/NatGatewaySupport") -Or
+            ($_ -eq "New-NMGRVpcAttachment/NatGatewaySupport") -Or
+            ($_ -eq "Update-NMGRAttachmentNatConfiguration/NatGatewaySupport")
+        }
+        {
+            $v = "DISABLE","ENABLE"
+            break
+        }
+
         # Amazon.NetworkManager.PeeringState
         "Get-NMGRPeeringList/State"
         {
@@ -133,6 +146,7 @@ $NMGR_Completers = {
 $NMGR_map = @{
     "Alias"=@("Get-NMGRCoreNetworkPolicy")
     "AttachmentType"=@("Get-NMGRAttachmentList")
+    "NatGatewaySupport"=@("New-NMGRConnectAttachment","New-NMGRDirectConnectGatewayAttachment","New-NMGRSiteToSiteVpnAttachment","New-NMGRVpcAttachment","Update-NMGRAttachmentNatConfiguration")
     "Options_Protocol"=@("New-NMGRConnectAttachment")
     "PeeringType"=@("Get-NMGRPeeringList")
     "State"=@("Get-NMGRAttachmentList","Get-NMGRPeeringList")
@@ -190,12 +204,14 @@ $NMGR_SelectCompleters = {
 $NMGR_SelectMap = @{
     "Select"=@("Confirm-NMGRAttachment",
                "Add-NMGRConnectPeerAssociation",
+               "Add-NMGRContextStore",
                "Register-NMGRCustomerGateway",
                "Register-NMGRLink",
                "Register-NMGRTransitGatewayConnectPeer",
                "New-NMGRConnectAttachment",
                "New-NMGRConnection",
                "New-NMGRConnectPeer",
+               "New-NMGRContextStore",
                "New-NMGRCoreNetwork",
                "New-NMGRCoreNetworkPrefixListAssociation",
                "New-NMGRDevice",
@@ -210,6 +226,7 @@ $NMGR_SelectMap = @{
                "Remove-NMGRAttachment",
                "Remove-NMGRConnection",
                "Remove-NMGRConnectPeer",
+               "Remove-NMGRContextStore",
                "Remove-NMGRCoreNetwork",
                "Remove-NMGRCoreNetworkPolicyVersion",
                "Remove-NMGRCoreNetworkPrefixListAssociation",
@@ -222,6 +239,7 @@ $NMGR_SelectMap = @{
                "Unregister-NMGRTransitGateway",
                "Get-NMGRGlobalNetwork",
                "Remove-NMGRConnectPeerAssociation",
+               "Unregister-NMGRContextStore",
                "Unregister-NMGRCustomerGateway",
                "Unregister-NMGRLink",
                "Unregister-NMGRTransitGatewayConnectPeer",
@@ -230,6 +248,9 @@ $NMGR_SelectMap = @{
                "Get-NMGRConnection",
                "Get-NMGRConnectPeer",
                "Get-NMGRConnectPeerAssociation",
+               "Get-NMGRContextStore",
+               "Get-NMGRContextStoreAssociation",
+               "Get-NMGRContextVersion",
                "Get-NMGRCoreNetwork",
                "Get-NMGRCoreNetworkChangeEvent",
                "Get-NMGRCoreNetworkChangeSet",
@@ -253,9 +274,14 @@ $NMGR_SelectMap = @{
                "Get-NMGRTransitGatewayRegistration",
                "Get-NMGRTransitGatewayRouteTableAttachment",
                "Get-NMGRVpcAttachment",
+               "Get-NMGRAttachmentNatConfigurationList",
                "Get-NMGRAttachmentRoutingPolicyAssociationList",
                "Get-NMGRAttachmentList",
                "Get-NMGRConnectPeerList",
+               "Get-NMGRContextChangeList",
+               "Get-NMGRContextList",
+               "Get-NMGRContextStoreAssociationList",
+               "Get-NMGRContextStoreList",
                "Get-NMGRCoreNetworkPolicyVersionList",
                "Get-NMGRCoreNetworkPrefixListAssociationList",
                "Get-NMGRCoreNetworkRoutingInformationList",
@@ -274,7 +300,9 @@ $NMGR_SelectMap = @{
                "Start-NMGRRouteAnalysis",
                "Add-NMGRResourceTag",
                "Remove-NMGRResourceTag",
+               "Update-NMGRAttachmentNatConfiguration",
                "Update-NMGRConnection",
+               "Update-NMGRContextStore",
                "Update-NMGRCoreNetwork",
                "Update-NMGRDevice",
                "Update-NMGRDirectConnectGatewayAttachment",

@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FarmId
         /// <summary>
         /// <para>
-        /// <para>The farm ID for the fleet's farm.</para>
+        /// The farm ID for the fleet's farm.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FleetId
         /// <summary>
         /// <para>
-        /// <para>The fleet ID.</para>
+        /// The fleet ID.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             public System.String FarmId { get; set; }
             public System.String FleetId { get; set; }
             public System.Func<Amazon.Deadline.Model.AssumeFleetRoleForReadResponse, GetADCFleetRoleForReadCmdlet, object> Select { get; set; } =
-                (response, cmdlet) => response.Credentials;
+                (response, cmdlet) => Amazon.PowerShell.Common.SensitiveOutput.TagForHost(response.Credentials, cmdlet, "Credentials");
         }
         
     }

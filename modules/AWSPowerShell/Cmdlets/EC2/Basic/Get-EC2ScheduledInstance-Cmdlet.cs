@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ScheduledInstance")]
     [OutputType("Amazon.EC2.Model.ScheduledInstance")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeScheduledInstances API operation.", Operation = new[] {"DescribeScheduledInstances"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeScheduledInstancesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeScheduledInstances API operation.", Operation = new[] {"DescribeScheduledInstances"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeScheduledInstancesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ScheduledInstance or Amazon.EC2.Model.DescribeScheduledInstancesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ScheduledInstance objects.",
         "The service call response (type Amazon.EC2.Model.DescribeScheduledInstancesResponse) can be returned by specifying '-Select *'."
@@ -71,9 +71,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>availability-zone</c> - The Availability Zone (for example, <c>us-west-2a</c>).</para></li><li><para><c>instance-type</c> - The instance type (for example, <c>c4.large</c>).</para></li><li><para><c>platform</c> - The platform (<c>Linux/UNIX</c> or <c>Windows</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -96,9 +97,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The Scheduled Instance IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -447,7 +449,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeScheduledInstancesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeScheduledInstancesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeScheduledInstances");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeScheduledInstances");
             try
             {
                 return client.DescribeScheduledInstancesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

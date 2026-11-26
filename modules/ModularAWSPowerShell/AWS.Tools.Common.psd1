@@ -64,7 +64,9 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'aws-crt-checksums.dll',
         'AWSSDK.Extensions.CrtIntegration.dll',
         'AWSSDK.Extensions.CborProtocol.dll',
-        'System.Formats.Cbor.dll'
+        'AWSSDK.Extensions.Numerics.dll',
+        'System.Formats.Cbor.dll',
+        'System.IO.Hashing.dll'
     )
 
     # Script files (.ps1) that are run in the caller's environment prior to importing this module
@@ -84,6 +86,7 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
 
     # Modules to import as nested modules of the module specified in ModuleToProcess
     NestedModules = @(
+        'ImportGuard.ps1',
         'AWS.Tools.Common.Completers.psm1',
         'AWS.Tools.Common.Aliases.psm1'
     )
@@ -93,6 +96,15 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
+        'Set-DefaultAWSRegion', 
+        'Clear-DefaultAWSRegion', 
+        'Get-DefaultAWSRegion', 
+        'Get-AWSRegion', 
+        'Get-AWSService', 
+        'Get-AWSCmdletName', 
+        'Get-AWSSigV4Signature', 
+        'Get-AWSSigV4SignedRequest', 
+        'Get-AWSSigV4PreSignedURL', 
         'Initialize-AWSDefaultConfiguration', 
         'Clear-AWSDefaultConfiguration', 
         'Get-AWSPowerShellVersion', 
@@ -106,27 +118,21 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Get-AWSCredential', 
         'Set-AWSSamlEndpoint', 
         'Set-AWSSamlRoleProfile', 
+        'Get-AWSPublicIpAddressRange', 
+        'Remove-AWSCredentialProfile', 
         'Invoke-AWSLogin', 
         'Invoke-AWSLogout', 
         'Set-AWSProxy', 
         'Clear-AWSProxy', 
-        'Add-AWSLoggingListener', 
-        'Remove-AWSLoggingListener', 
-        'Set-AWSResponseLogging', 
-        'Enable-AWSMetricsLogging', 
-        'Disable-AWSMetricsLogging', 
-        'Get-AWSPublicIpAddressRange', 
-        'Set-DefaultAWSRegion', 
-        'Clear-DefaultAWSRegion', 
-        'Get-DefaultAWSRegion', 
-        'Get-AWSRegion', 
         'Invoke-AWSSSOLogin', 
         'Initialize-AWSSSOConfiguration', 
         'Set-AWSSSOSessionConfiguration', 
         'Invoke-AWSSSOLogout', 
-        'Get-AWSService', 
-        'Get-AWSCmdletName', 
-        'Remove-AWSCredentialProfile')
+        'Add-AWSLoggingListener', 
+        'Remove-AWSLoggingListener', 
+        'Set-AWSResponseLogging', 
+        'Enable-AWSMetricsLogging', 
+        'Disable-AWSMetricsLogging')
 
     # Variables to export from this module
     VariablesToExport = '*'

@@ -35,8 +35,9 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
     /// for each Region.
     /// 
     ///  <note><para>
-    /// This operation doesn't support selective updates. The request replaces the stored
-    /// configuration, so include every setting that you want to keep.
+    /// This operation doesn't support selective updates. The request replaces the entire
+    /// distribution configuration, so include every setting that you want to keep. Any optional
+    /// property that you omit is removed or reset to its default.
     /// </para></note>
     /// </summary>
     [Cmdlet("Update", "EC2IBDistributionConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -86,9 +87,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         /// <para>The distribution settings for the configuration. Each entry defines how output images
         /// are distributed in one target Amazon Web Services Region. A Region can appear at most
         /// once in the list. This list replaces the configuration's existing distributions entirely.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

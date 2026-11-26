@@ -41,6 +41,13 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// To get information about more than one parameter at a time, use the <a>GetParameters</a>
     /// operation.
     /// </para></note><note><para>
+    /// This operation is authorized against the <c>ssm:GetParameter</c> action. Denying that
+    /// action alone doesn't restrict <a>GetParameters</a>, <a>GetParameterHistory</a>, or
+    /// <a>GetParametersByPath</a>, each of which is authorized against its own action. For
+    /// more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html">How
+    /// Parameter Store authorizes parameter retrieval</a> in the <i>Amazon Web Services Systems
+    /// Manager User Guide</i>.
+    /// </para></note><note><para>
     /// Parameter Store throughput defines the number of API transactions per second (TPS)
     /// that Systems Manager can process. This applies to <c>GetParameter</c>, <c>GetParameters</c>,
     /// and <c>PutParameter</c> API calls for your Amazon Web Services account and Amazon
@@ -59,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMParameter")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.Parameter")]
-    [AWSCmdlet("Calls the AWS Systems Manager GetParameter API operation.", Operation = new[] {"GetParameter"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParameterResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) GetParameter API operation.", Operation = new[] {"GetParameter"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParameterResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.Parameter or Amazon.SimpleSystemsManagement.Model.GetParameterResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.Parameter object.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.GetParameterResponse) can be returned by specifying '-Select *'."
@@ -198,7 +205,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.GetParameterResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.GetParameterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "GetParameter");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "GetParameter");
             try
             {
                 return client.GetParameterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

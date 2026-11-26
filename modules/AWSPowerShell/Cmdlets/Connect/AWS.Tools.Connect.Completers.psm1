@@ -260,6 +260,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.ContentDisposition
+        "Get-CONNAttachedFile/UrlContentDisposition"
+        {
+            $v = "ATTACHMENT","INLINE"
+            break
+        }
+
         # Amazon.Connect.DataTableAttributeValueType
         {
             ($_ -eq "New-CONNDataTableAttribute/ValueType") -Or
@@ -366,7 +373,7 @@ $CONN_Completers = {
             ($_ -eq "Update-CONNEvaluationForm/LanguageConfiguration_FormLanguage")
         }
         {
-            $v = "de-DE","en-US","es-ES","fr-FR","it-IT","ja-JP","ko-KR","ms-MY","pt-BR","zh-CN"
+            $v = "af-ZA","am-ET","ar-AE","ar-SA","be-BY","bg-BG","bn-BD","bs-BA","ca-ES","ckb-IQ","ckb-IR","cs-CZ","cy-GB","da-DK","de-AT","de-CH","de-DE","el-GR","en-AB","en-AU","en-GB","en-IE","en-IN","en-NZ","en-SG","en-US","en-WL","en-ZA","es-ES","es-MX","es-US","et-EE","eu-ES","fa-AF","fa-IR","fi-FI","fr-BE","fr-CA","fr-FR","ga-IE","gl-ES","gu-IN","he-IL","hi-IN","hmn","hr-HR","ht-HT","hu-HU","hy-AM","id-ID","is-IS","it-IT","ja-JP","jv-ID","ka-GE","kk-KZ","km-KH","kn-IN","ko-KR","lg-UG","lo-LA","lt-LT","lv-LV","mk-MK","ml-IN","mr-IN","ms-MY","my-MM","ne-NP","nl-BE","nl-NL","no-NO","or-IN","pa-IN","pl-PL","ps-AF","pt-BR","pt-PT","ro-RO","ru-RU","si-LK","sk-SK","sl-SI","so-SO","sq-AL","sr-RS","su-ID","sv-SE","sw-BI","sw-KE","sw-RW","sw-TZ","sw-UG","ta-IN","te-IN","th-TH","tl-PH","tr-TR","uk-UA","uz-UZ","vi-VN","xh-ZA","yue-HK","zh-CN","zh-TW","zu-ZA"
             break
         }
 
@@ -406,7 +413,7 @@ $CONN_Completers = {
             ($_ -eq "Start-CONNAttachedFileUpload/FileUseCaseType")
         }
         {
-            $v = "ATTACHMENT","CONTACT_ANALYSIS","EMAIL_MESSAGE","EMAIL_MESSAGE_PLAIN_TEXT","EMAIL_MESSAGE_PLAIN_TEXT_REDACTED","EMAIL_MESSAGE_REDACTED","VOICE_RECORDING"
+            $v = "ATTACHMENT","CONTACT_ANALYSIS","EMAIL_MESSAGE","EMAIL_MESSAGE_PLAIN_TEXT","EMAIL_MESSAGE_PLAIN_TEXT_REDACTED","EMAIL_MESSAGE_REDACTED","VOICEMAIL_ANALYSIS","VOICEMAIL_ANALYSIS_REDACTED","VOICEMAIL_RECORDING","VOICEMAIL_RECORDING_REDACTED","VOICE_RECORDING"
             break
         }
 
@@ -744,6 +751,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.SessionEntityType
+        "Remove-CONNAllEntitySession/EntityType"
+        {
+            $v = "USER"
+            break
+        }
+
         # Amazon.Connect.SortableFieldName
         "Search-CONNContact/Sort_FieldName"
         {
@@ -879,6 +893,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.UpdateOutboundEmailMessageSourceType
+        "Update-CONNOutboundEmailContactMessage/EmailMessage_MessageSourceType"
+        {
+            $v = "RAW"
+            break
+        }
+
         # Amazon.Connect.UseCaseType
         "New-CONNUseCase/UseCaseType"
         {
@@ -999,8 +1020,8 @@ $CONN_map = @{
     "DecimalCondition_ComparisonType"=@("Search-CONNContactEvaluation")
     "DestinationEndpoint_Type"=@("Start-CONNOutboundChatContact")
     "DeviceType"=@("New-CONNPushNotificationRegistration")
-    "EmailMessage_MessageSourceType"=@("Send-CONNOutboundEmail","Start-CONNEmailContact","Start-CONNOutboundEmailContact")
-    "EntityType"=@("Add-CONNSecurityProfile","Get-CONNEntitySecurityProfileList","Unregister-CONNSecurityProfile")
+    "EmailMessage_MessageSourceType"=@("Send-CONNOutboundEmail","Start-CONNEmailContact","Start-CONNOutboundEmailContact","Update-CONNOutboundEmailContactMessage")
+    "EntityType"=@("Add-CONNSecurityProfile","Get-CONNEntitySecurityProfileList","Remove-CONNAllEntitySession","Unregister-CONNSecurityProfile")
     "EntryPoint_Type"=@("New-CONNTestCase","Update-CONNTestCase")
     "Event_Type"=@("Send-CONNChatIntegrationEvent")
     "EventSourceName"=@("Get-CONNRuleList")
@@ -1078,6 +1099,7 @@ $CONN_map = @{
     "TriggerEventSource_EventSourceName"=@("New-CONNRule")
     "Type"=@("Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
     "Unit"=@("New-CONNMetric","Update-CONNMetricContent")
+    "UrlContentDisposition"=@("Get-CONNAttachedFile")
     "UseCaseType"=@("New-CONNUseCase")
     "ValueLockLevel"=@("New-CONNDataTable","Update-CONNDataTableMetadata")
     "ValueType"=@("New-CONNDataTableAttribute","Update-CONNDataTableAttribute")
@@ -1211,6 +1233,7 @@ $CONN_SelectMap = @{
                "New-CONNWorkspace",
                "New-CONNWorkspacePage",
                "Disable-CONNEvaluationForm",
+               "Remove-CONNAllEntitySession",
                "Remove-CONNAttachedFile",
                "Remove-CONNContactData",
                "Remove-CONNContactEvaluation",
@@ -1374,6 +1397,7 @@ $CONN_SelectMap = @{
                "Get-CONNQueueList",
                "Get-CONNQuickConnectList",
                "Get-CONNRealtimeContactAnalysisSegmentsV2List",
+               "Get-CONNReplicationFindingList",
                "Get-CONNRoutingProfileManualAssignmentQueueList",
                "Get-CONNRoutingProfileQueueList",
                "Get-CONNRoutingProfileList",
@@ -1498,6 +1522,7 @@ $CONN_SelectMap = @{
                "Update-CONNMetricContent",
                "Update-CONNMetricMetadata",
                "Update-CONNNotificationContent",
+               "Update-CONNOutboundEmailContactMessage",
                "Update-CONNParticipantAuthentication",
                "Update-CONNParticipantRoleConfig",
                "Update-CONNPhoneNumber",

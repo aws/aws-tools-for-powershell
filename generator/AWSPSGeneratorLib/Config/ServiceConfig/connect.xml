@@ -387,6 +387,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAllEntitySessions" Verb="Remove" Noun="AllEntitySession" ShouldProcessTarget="EntityId,InstanceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteAttachedFile" Verb="Remove" Noun="AttachedFile" ShouldProcessTarget="FileId" PipelineParameter="AssociatedResourceArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1038,6 +1042,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListRealtimeContactAnalysisSegmentsV2" OutputProperty="*" Verb="Get" Noun="RealtimeContactAnalysisSegmentsV2List" PipelineParameter="ContactId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListReplicationFindings" OutputProperty="*" Verb="Get" Noun="ReplicationFindingList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1846,6 +1854,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateNotificationContent" Verb="Update" Noun="NotificationContent" ShouldProcessTarget="InstanceId,NotificationId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateOutboundEmailContactMessage" OutputProperty="ContactId" Verb="Update" Noun="OutboundEmailContactMessage" ShouldProcessTarget="ContactId,InstanceId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

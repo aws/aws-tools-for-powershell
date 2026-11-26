@@ -63,10 +63,13 @@ namespace Amazon.PowerShell.Cmdlets.AG
         /// in the incoming request. The method invocation is authorized if any method scopes
         /// matches a claimed scope in the access token. Otherwise, the invocation is not authorized.
         /// When the method scope is configured, the client must provide an access token instead
-        /// of an identity token for authorization purposes.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// of an identity token for authorization purposes. The scopes are also used with a <c>JWT</c>
+        /// authorizer. When scopes are configured, the <c>scope</c> (or <c>scp</c>) claim of
+        /// the token must contain at least one of the configured scopes.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -79,8 +82,9 @@ namespace Amazon.PowerShell.Cmdlets.AG
         /// <summary>
         /// <para>
         /// <para>The method's authorization type. Valid values are <c>NONE</c> for open access, <c>AWS_IAM</c>
-        /// for using AWS IAM permissions, <c>CUSTOM</c> for using a custom authorizer, or <c>COGNITO_USER_POOLS</c>
-        /// for using a Cognito user pool.</para>
+        /// for using Amazon Web Services IAM permissions, <c>CUSTOM</c> for using a custom authorizer,
+        /// <c>COGNITO_USER_POOLS</c> for using a Cognito user pool, or <c>JWT</c> for using a
+        /// JWT authorizer.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -141,9 +145,10 @@ namespace Amazon.PowerShell.Cmdlets.AG
         /// <para>Specifies the Model resources used for the request's content type. Request models
         /// are represented as a key/value map, with a content type as the key and a Model name
         /// as the value.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -163,9 +168,10 @@ namespace Amazon.PowerShell.Cmdlets.AG
         /// is required (<c>true</c>) or optional (<c>false</c>). The method request parameter
         /// names defined here are available in Integration to be mapped to integration request
         /// parameters or body-mapping templates.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

@@ -90,6 +90,18 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.DNSExpiryExceptionPolicy
+        {
+            ($_ -eq "New-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy")
+        }
+        {
+            $v = "CONTINUE","DROP","REJECT"
+            break
+        }
+
         # Amazon.NetworkFirewall.EnabledAnalysisType
         "Start-NWFWAnalysisReport/AnalysisType"
         {
@@ -101,15 +113,45 @@ $NWFW_Completers = {
         {
             ($_ -eq "New-NWFWFirewall/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWFirewallPolicy/EncryptionConfiguration_Type") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWRuleGroup/EncryptionConfiguration_Type") -Or
             ($_ -eq "New-NWFWTLSInspectionConfiguration/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWFirewallEncryptionConfiguration/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWFirewallPolicy/EncryptionConfiguration_Type") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWRuleGroup/EncryptionConfiguration_Type") -Or
             ($_ -eq "Update-NWFWTLSInspectionConfiguration/EncryptionConfiguration_Type")
         }
         {
             $v = "AWS_OWNED_KMS_KEY","CUSTOMER_KMS"
+            break
+        }
+
+        # Amazon.NetworkFirewall.EnforcementMode
+        "New-NWFWFirewall/IgwFirewallConfiguration_EnforcementMode"
+        {
+            $v = "POLICY_CONTROLLED"
+            break
+        }
+
+        # Amazon.NetworkFirewall.FirewallType
+        {
+            ($_ -eq "Get-NWFWFirewall/FirewallType") -Or
+            ($_ -eq "Get-NWFWFirewallList/FirewallType") -Or
+            ($_ -eq "Get-NWFWLoggingConfiguration/FirewallType") -Or
+            ($_ -eq "Join-NWFWAvailabilityZone/FirewallType") -Or
+            ($_ -eq "Register-NWFWFirewallPolicy/FirewallType") -Or
+            ($_ -eq "Remove-NWFWAvailabilityZone/FirewallType") -Or
+            ($_ -eq "Remove-NWFWFirewall/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallAnalysisSetting/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallDeleteProtection/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallDescription/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallEncryptionConfiguration/FirewallType") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyChangeProtection/FirewallType") -Or
+            ($_ -eq "Update-NWFWLoggingConfiguration/FirewallType")
+        }
+        {
+            $v = "FIREWALL","IGW_FIREWALL"
             break
         }
 
@@ -122,6 +164,8 @@ $NWFW_Completers = {
 
         # Amazon.NetworkFirewall.GeneratedRulesType
         {
+            ($_ -eq "New-NWFWRuleGroup/FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType") -Or
+            ($_ -eq "Update-NWFWRuleGroup/FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType") -Or
             ($_ -eq "New-NWFWRuleGroup/RulesSourceList_GeneratedRulesType") -Or
             ($_ -eq "Update-NWFWRuleGroup/RulesSourceList_GeneratedRulesType")
         }
@@ -137,18 +181,23 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.ProxyRulePhaseAction
+        # Amazon.NetworkFirewall.PolicyDefaultAction
         {
-            ($_ -eq "Update-NWFWProxyRule/Action") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PostRESPONSE") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PostRESPONSE") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PreDNS") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PreDNS") -Or
-            ($_ -eq "New-NWFWProxyConfiguration/DefaultRulePhaseActions_PreREQUEST") -Or
-            ($_ -eq "Update-NWFWProxyConfiguration/DefaultRulePhaseActions_PreREQUEST")
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_FirewallDefaultAction") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_FirewallDefaultAction")
         }
         {
-            $v = "ALERT","ALLOW","DENY"
+            $v = "ACCEPT","ALERT","DROP","REJECT"
+            break
+        }
+
+        # Amazon.NetworkFirewall.PolicyMode
+        {
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_PolicyMode") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_PolicyMode")
+        }
+        {
+            $v = "ENFORCE","MONITOR"
             break
         }
 
@@ -166,10 +215,22 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.RuleGroupRequestPhase
-        "Update-NWFWProxyRulePriority/RuleGroupRequestPhase"
+        # Amazon.NetworkFirewall.ResourceType
+        "Get-NWFWResourcesInContextStoreList/Filters_ResourceType"
         {
-            $v = "POST_RES","PRE_DNS","PRE_REQ"
+            $v = "SecurityGroup","Subnet","TGWAttachment","VPC"
+            break
+        }
+
+        # Amazon.NetworkFirewall.Route53ResolvedIPValidationAction
+        {
+            ($_ -eq "New-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "Update-NWFWFirewallPolicy/FirewallPolicy_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_Action") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_Route53ResolvedIPValidation_Action")
+        }
+        {
+            $v = "ALERT","DROP","REJECT"
             break
         }
 
@@ -184,7 +245,7 @@ $NWFW_Completers = {
             ($_ -eq "Update-NWFWRuleGroup/Type")
         }
         {
-            $v = "STATEFUL","STATEFUL_DOMAIN","STATELESS"
+            $v = "FIREWALL","IPS","STATEFUL","STATEFUL_DOMAIN","STATELESS"
             break
         }
 
@@ -200,6 +261,16 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.RuleOutputFormat
+        {
+            ($_ -eq "Get-NWFWFirewallPolicyV2Detail/RuleOutputFormat") -Or
+            ($_ -eq "Get-NWFWRuleGroup/RuleOutputFormat")
+        }
+        {
+            $v = "FIREWALL_RULES","RULES_STRING"
+            break
+        }
+
         # Amazon.NetworkFirewall.StreamExceptionPolicy
         {
             ($_ -eq "New-NWFWFirewallPolicy/StatefulEngineOptions_StreamExceptionPolicy") -Or
@@ -210,6 +281,16 @@ $NWFW_Completers = {
             break
         }
 
+        # Amazon.NetworkFirewall.StreamExceptionPolicyV2
+        {
+            ($_ -eq "New-NWFWFirewallPolicyV2/FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy") -Or
+            ($_ -eq "Update-NWFWFirewallPolicyV2/FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy")
+        }
+        {
+            $v = "DROP","REJECT"
+            break
+        }
+
         # Amazon.NetworkFirewall.SubscriptionStatus
         "Get-NWFWRuleGroupList/SubscriptionStatus"
         {
@@ -217,13 +298,10 @@ $NWFW_Completers = {
             break
         }
 
-        # Amazon.NetworkFirewall.TlsInterceptMode
+        # Amazon.NetworkFirewall.TransparentFilteringNatScope
+        "New-NWFWFirewall/TransparentFilteringNatScope"
         {
-            ($_ -eq "New-NWFWProxy/TlsInterceptProperties_TlsInterceptMode") -Or
-            ($_ -eq "Update-NWFWProxy/TlsInterceptProperties_TlsInterceptMode")
-        }
-        {
-            $v = "DISABLED","ENABLED"
+            $v = "NAT_ALL","NAT_NONE"
             break
         }
 
@@ -236,15 +314,22 @@ $NWFW_Completers = {
 }
 
 $NWFW_map = @{
-    "Action"=@("Update-NWFWProxyRule")
     "AnalysisType"=@("Start-NWFWAnalysisReport")
-    "DefaultRulePhaseActions_PostRESPONSE"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "DefaultRulePhaseActions_PreDNS"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "DefaultRulePhaseActions_PreREQUEST"=@("New-NWFWProxyConfiguration","Update-NWFWProxyConfiguration")
-    "EncryptionConfiguration_Type"=@("New-NWFWFirewall","New-NWFWFirewallPolicy","New-NWFWRuleGroup","New-NWFWTLSInspectionConfiguration","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicy","Update-NWFWRuleGroup","Update-NWFWTLSInspectionConfiguration")
+    "EncryptionConfiguration_Type"=@("New-NWFWFirewall","New-NWFWFirewallPolicy","New-NWFWFirewallPolicyV2","New-NWFWRuleGroup","New-NWFWTLSInspectionConfiguration","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicy","Update-NWFWFirewallPolicyV2","Update-NWFWRuleGroup","Update-NWFWTLSInspectionConfiguration")
+    "Filters_ResourceType"=@("Get-NWFWResourcesInContextStoreList")
+    "FirewallPolicy_Route53ResolvedIPValidation_Action"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
+    "FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
+    "FirewallPolicyV2_FirewallDefaultAction"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_PolicyMode"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_Route53ResolvedIPValidation_Action"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallPolicyV2_StatefulEngineOptions_StreamExceptionPolicy"=@("New-NWFWFirewallPolicyV2","Update-NWFWFirewallPolicyV2")
+    "FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
+    "FirewallType"=@("Get-NWFWFirewall","Get-NWFWFirewallList","Get-NWFWLoggingConfiguration","Join-NWFWAvailabilityZone","Register-NWFWFirewallPolicy","Remove-NWFWAvailabilityZone","Remove-NWFWFirewall","Update-NWFWFirewallAnalysisSetting","Update-NWFWFirewallDeleteProtection","Update-NWFWFirewallDescription","Update-NWFWFirewallEncryptionConfiguration","Update-NWFWFirewallPolicyChangeProtection","Update-NWFWLoggingConfiguration")
     "FlowOperationType"=@("Get-NWFWFlowOperationList")
+    "IgwFirewallConfiguration_EnforcementMode"=@("New-NWFWFirewall")
     "ManagedType"=@("Get-NWFWRuleGroupList")
-    "RuleGroupRequestPhase"=@("Update-NWFWProxyRulePriority")
+    "RuleOutputFormat"=@("Get-NWFWFirewallPolicyV2Detail","Get-NWFWRuleGroup")
     "RulesSourceList_GeneratedRulesType"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
     "Scope"=@("Get-NWFWRuleGroupList")
     "StatefulEngineOptions_RuleOrder"=@("New-NWFWFirewallPolicy","Update-NWFWFirewallPolicy")
@@ -252,7 +337,7 @@ $NWFW_map = @{
     "StatefulRuleOptions_RuleOrder"=@("New-NWFWRuleGroup","Update-NWFWRuleGroup")
     "SubnetMapping_IPAddressType"=@("New-NWFWVpcEndpointAssociation")
     "SubscriptionStatus"=@("Get-NWFWRuleGroupList")
-    "TlsInterceptProperties_TlsInterceptMode"=@("New-NWFWProxy","Update-NWFWProxy")
+    "TransparentFilteringNatScope"=@("New-NWFWFirewall")
     "Type"=@("Get-NWFWRuleGroup","Get-NWFWRuleGroupList","Get-NWFWRuleGroupMetadata","Get-NWFWRuleGroupSummary","New-NWFWContainerAssociation","New-NWFWRuleGroup","Remove-NWFWRuleGroup","Update-NWFWContainerAssociation","Update-NWFWRuleGroup")
 }
 
@@ -310,25 +395,19 @@ $NWFW_SelectMap = @{
                "Join-NWFWAvailabilityZone",
                "Register-NWFWFirewallPolicy",
                "Register-NWFWSubnet",
-               "Mount-NWFWRuleGroupsToProxyConfiguration",
                "New-NWFWContainerAssociation",
                "New-NWFWFirewall",
                "New-NWFWFirewallPolicy",
-               "New-NWFWProxy",
-               "New-NWFWProxyConfiguration",
-               "New-NWFWProxyRuleGroup",
-               "New-NWFWProxyRule",
+               "New-NWFWFirewallPolicyV2",
                "New-NWFWRuleGroup",
                "New-NWFWTLSInspectionConfiguration",
                "New-NWFWVpcEndpointAssociation",
                "Remove-NWFWContainerAssociation",
                "Remove-NWFWFirewall",
                "Remove-NWFWFirewallPolicy",
+               "Remove-NWFWFirewallPolicyV2",
                "Remove-NWFWNetworkFirewallTransitGatewayAttachment",
                "Remove-NWFWProxy",
-               "Remove-NWFWProxyConfiguration",
-               "Remove-NWFWProxyRuleGroup",
-               "Remove-NWFWProxyRule",
                "Remove-NWFWResourcePolicy",
                "Remove-NWFWRuleGroup",
                "Remove-NWFWTLSInspectionConfiguration",
@@ -337,31 +416,28 @@ $NWFW_SelectMap = @{
                "Get-NWFWFirewall",
                "Get-NWFWFirewallMetadata",
                "Get-NWFWFirewallPolicy",
+               "Get-NWFWFirewallPolicyV2Detail",
                "Get-NWFWFlowOperation",
                "Get-NWFWLoggingConfiguration",
                "Get-NWFWProxyDetail",
-               "Get-NWFWProxyConfigurationDetail",
-               "Get-NWFWProxyRuleDetail",
-               "Get-NWFWProxyRuleGroupDetail",
                "Get-NWFWResourcePolicy",
                "Get-NWFWRuleGroup",
                "Get-NWFWRuleGroupMetadata",
                "Get-NWFWRuleGroupSummary",
                "Get-NWFWTLSInspectionConfiguration",
                "Get-NWFWVpcEndpointAssociation",
-               "Dismount-NWFWRuleGroupsFromProxyConfiguration",
                "Remove-NWFWAvailabilityZone",
                "Unregister-NWFWSubnet",
                "Get-NWFWAnalysisReportResult",
                "Get-NWFWAnalysisReportList",
                "Get-NWFWContainerAssociationList",
+               "Get-NWFWContextStoreList",
                "Get-NWFWFirewallPolicyList",
+               "Get-NWFWFirewallPoliciesV2List",
                "Get-NWFWFirewallList",
                "Get-NWFWFlowOperationResultList",
                "Get-NWFWFlowOperationList",
-               "Get-NWFWProxyList",
-               "Get-NWFWProxyConfigurationList",
-               "Get-NWFWProxyRuleGroupList",
+               "Get-NWFWResourcesInContextStoreList",
                "Get-NWFWRuleGroupList",
                "Get-NWFWResourceTag",
                "Get-NWFWTLSInspectionConfigurationList",
@@ -381,12 +457,8 @@ $NWFW_SelectMap = @{
                "Update-NWFWFirewallEncryptionConfiguration",
                "Update-NWFWFirewallPolicy",
                "Update-NWFWFirewallPolicyChangeProtection",
+               "Update-NWFWFirewallPolicyV2",
                "Update-NWFWLoggingConfiguration",
-               "Update-NWFWProxy",
-               "Update-NWFWProxyConfiguration",
-               "Update-NWFWProxyRule",
-               "Update-NWFWProxyRuleGroupPriority",
-               "Update-NWFWProxyRulePriority",
                "Update-NWFWProxySetting",
                "Update-NWFWRuleGroup",
                "Update-NWFWSubnetChangeProtection",

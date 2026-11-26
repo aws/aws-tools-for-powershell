@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Get", "DOCCertificate")]
     [OutputType("Amazon.DocDB.Model.Certificate")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) DescribeCertificates API operation.", Operation = new[] {"DescribeCertificates"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeCertificatesResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility DescribeCertificates API operation.", Operation = new[] {"DescribeCertificates"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeCertificatesResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.Certificate or Amazon.DocDB.Model.DescribeCertificatesResponse",
         "This cmdlet returns a collection of Amazon.DocDB.Model.Certificate objects.",
         "The service call response (type Amazon.DocDB.Model.DescribeCertificatesResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>This parameter is not currently supported.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -344,7 +345,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.DescribeCertificatesResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.DescribeCertificatesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "DescribeCertificates");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "DescribeCertificates");
             try
             {
                 return client.DescribeCertificatesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

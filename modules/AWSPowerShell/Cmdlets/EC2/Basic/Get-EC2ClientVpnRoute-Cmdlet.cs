@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ClientVpnRoute")]
     [OutputType("Amazon.EC2.Model.ClientVpnRoute")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeClientVpnRoutes API operation.", Operation = new[] {"DescribeClientVpnRoutes"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnRoutesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeClientVpnRoutes API operation.", Operation = new[] {"DescribeClientVpnRoutes"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnRoutesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ClientVpnRoute or Amazon.EC2.Model.DescribeClientVpnRoutesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ClientVpnRoute objects.",
         "The service call response (type Amazon.EC2.Model.DescribeClientVpnRoutesResponse) can be returned by specifying '-Select *'."
@@ -79,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. Filter names and values are case-sensitive.</para><ul><li><para><c>destination-cidr</c> - The CIDR of the route destination.</para></li><li><para><c>origin</c> - How the route was associated with the Client VPN endpoint (<c>associate</c>
         /// | <c>add-route</c>).</para></li><li><para><c>target-subnet</c> - The ID of the subnet through which traffic is routed.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -379,7 +380,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeClientVpnRoutesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeClientVpnRoutesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeClientVpnRoutes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeClientVpnRoutes");
             try
             {
                 return client.DescribeClientVpnRoutesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

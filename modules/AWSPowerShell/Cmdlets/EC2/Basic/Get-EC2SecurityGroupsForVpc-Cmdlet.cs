@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2SecurityGroupsForVpc")]
     [OutputType("Amazon.EC2.Model.SecurityGroupForVpc")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetSecurityGroupsForVpc API operation.", Operation = new[] {"GetSecurityGroupsForVpc"}, SelectReturnType = typeof(Amazon.EC2.Model.GetSecurityGroupsForVpcResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetSecurityGroupsForVpc API operation.", Operation = new[] {"GetSecurityGroupsForVpc"}, SelectReturnType = typeof(Amazon.EC2.Model.GetSecurityGroupsForVpcResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.SecurityGroupForVpc or Amazon.EC2.Model.GetSecurityGroupsForVpcResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.SecurityGroupForVpc objects.",
         "The service call response (type Amazon.EC2.Model.GetSecurityGroupsForVpcResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The filters. If using multiple filters, the results include security groups which
         /// match all filters.</para><ul><li><para><c>group-id</c>: The security group ID.</para></li><li><para><c>description</c>: The security group's description.</para></li><li><para><c>group-name</c>: The security group name.</para></li><li><para><c>owner-id</c>: The security group owner ID.</para></li><li><para><c>primary-vpc-id</c>: The VPC ID in which the security group was created.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -266,7 +267,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetSecurityGroupsForVpcResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetSecurityGroupsForVpcRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetSecurityGroupsForVpc");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetSecurityGroupsForVpc");
             try
             {
                 return client.GetSecurityGroupsForVpcAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

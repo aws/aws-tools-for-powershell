@@ -58,7 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2CreditSpecification")]
     [OutputType("Amazon.EC2.Model.InstanceCreditSpecification")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeInstanceCreditSpecifications API operation.", Operation = new[] {"DescribeInstanceCreditSpecifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceCreditSpecificationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeInstanceCreditSpecifications API operation.", Operation = new[] {"DescribeInstanceCreditSpecifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceCreditSpecificationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.InstanceCreditSpecification or Amazon.EC2.Model.DescribeInstanceCreditSpecificationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.InstanceCreditSpecification objects.",
         "The service call response (type Amazon.EC2.Model.DescribeInstanceCreditSpecificationsResponse) can be returned by specifying '-Select *'."
@@ -85,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>instance-id</c> - The ID of the instance.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -100,9 +101,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The instance IDs.</para><para>Default: Describes all your instances.</para><para>Constraints: Maximum 1000 explicitly specified instance IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -400,7 +402,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeInstanceCreditSpecificationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeInstanceCreditSpecificationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeInstanceCreditSpecifications");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeInstanceCreditSpecifications");
             try
             {
                 return client.DescribeInstanceCreditSpecificationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

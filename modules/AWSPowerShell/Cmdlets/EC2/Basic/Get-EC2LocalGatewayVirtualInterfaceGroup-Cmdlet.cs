@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2LocalGatewayVirtualInterfaceGroup")]
     [OutputType("Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeLocalGatewayVirtualInterfaceGroups API operation.", Operation = new[] {"DescribeLocalGatewayVirtualInterfaceGroups"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeLocalGatewayVirtualInterfaceGroups API operation.", Operation = new[] {"DescribeLocalGatewayVirtualInterfaceGroups"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup or Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup objects.",
         "The service call response (type Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>One or more filters.</para><ul><li><para><c>local-gateway-id</c> - The ID of a local gateway.</para></li><li><para><c>local-gateway-virtual-interface-group-id</c> - The ID of the virtual interface
         /// group.</para></li><li><para><c>local-gateway-virtual-interface-id</c> - The ID of the virtual interface.</para></li><li><para><c>owner-id</c> - The ID of the Amazon Web Services account that owns the local gateway
         /// virtual interface group.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -78,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the virtual interface groups.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -375,7 +377,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeLocalGatewayVirtualInterfaceGroupsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeLocalGatewayVirtualInterfaceGroups");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeLocalGatewayVirtualInterfaceGroups");
             try
             {
                 return client.DescribeLocalGatewayVirtualInterfaceGroupsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -32,10 +32,19 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// <summary>
     /// Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds
     /// to create a parameter with the same name.
+    /// 
+    ///  <important><para>
+    /// This operation is authorized against the <c>ssm:DeleteParameters</c> action, not against
+    /// <c>ssm:DeleteParameter</c>. Denying <c>ssm:DeleteParameter</c> for a parameter doesn't
+    /// prevent a principal from deleting that parameter with this operation. For more information,
+    /// see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html">Restricting
+    /// access to specific parameters and paths</a> in the <i>Amazon Web Services Systems
+    /// Manager User Guide</i>.
+    /// </para></important>
     /// </summary>
     [Cmdlet("Remove", "SSMParameterCollection", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse")]
-    [AWSCmdlet("Calls the AWS Systems Manager DeleteParameters API operation.", Operation = new[] {"DeleteParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DeleteParameters API operation.", Operation = new[] {"DeleteParameters"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse object containing multiple properties."
     )]
@@ -51,9 +60,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>The names of the parameters to delete. After deleting a parameter, wait for at least
         /// 30 seconds to create a parameter with the same name.</para><note><para>You can't enter the Amazon Resource Name (ARN) for a parameter, only the parameter
         /// name itself.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -180,7 +190,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DeleteParametersResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DeleteParametersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DeleteParameters");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DeleteParameters");
             try
             {
                 return client.DeleteParametersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

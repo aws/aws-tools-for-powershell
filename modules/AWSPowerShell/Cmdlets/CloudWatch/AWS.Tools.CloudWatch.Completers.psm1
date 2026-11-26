@@ -80,6 +80,20 @@ $CW_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.CloudWatch.AnomalyDetectorAdaptationSpeed
+        "Write-CWAnomalyDetector/Configuration_AdaptationSpeed"
+        {
+            $v = "FAST","NORMAL","SLOW"
+            break
+        }
+
+        # Amazon.CloudWatch.AnomalyDetectorOutlierFilteringStrength
+        "Write-CWAnomalyDetector/Configuration_OutlierFilteringStrength"
+        {
+            $v = "MINIMAL","MODERATE","STRICT"
+            break
+        }
+
         # Amazon.CloudWatch.ComparisonOperator
         {
             ($_ -eq "Write-CWLogAlarm/ComparisonOperator") -Or
@@ -101,6 +115,13 @@ $CW_Completers = {
         "Write-CWMetricStream/OutputFormat"
         {
             $v = "json","opentelemetry0.7","opentelemetry1.0"
+            break
+        }
+
+        # Amazon.CloudWatch.QueryType
+        "Write-CWMetricDataQueryDefinition/Type"
+        {
+            $v = "METRIC_MATH","PROMQL","SQL"
             break
         }
 
@@ -162,12 +183,15 @@ $CW_Completers = {
 
 $CW_map = @{
     "ComparisonOperator"=@("Write-CWLogAlarm","Write-CWMetricAlarm")
+    "Configuration_AdaptationSpeed"=@("Write-CWAnomalyDetector")
+    "Configuration_OutlierFilteringStrength"=@("Write-CWAnomalyDetector")
     "HistoryItemType"=@("Get-CWAlarmHistory")
     "OutputFormat"=@("Write-CWMetricStream")
     "RecentlyActive"=@("Get-CWMetricList")
     "ScanBy"=@("Get-CWAlarmHistory","Get-CWMetricData")
     "StateValue"=@("Get-CWAlarm","Set-CWAlarmState")
     "Statistic"=@("Get-CWAlarmForMetric","Write-CWMetricAlarm")
+    "Type"=@("Write-CWMetricDataQueryDefinition")
     "Unit"=@("Get-CWAlarmForMetric","Get-CWMetricStatistic","Write-CWMetricAlarm")
 }
 
@@ -228,6 +252,7 @@ $CW_SelectMap = @{
                "Remove-CWAnomalyDetector",
                "Remove-CWDashboard",
                "Remove-CWInsightRule",
+               "Remove-CWMetricDataQueryDefinition",
                "Remove-CWMetricStream",
                "Remove-CWResourceMetricsConfiguration",
                "Get-CWAlarmContributor",
@@ -246,6 +271,7 @@ $CW_SelectMap = @{
                "Get-CWDataset",
                "Get-CWInsightRuleReport",
                "Get-CWMetricData",
+               "Get-CWMetricDataQueryDefinition",
                "Get-CWMetricStatistic",
                "Get-CWMetricStream",
                "Get-CWMetricWidgetImage",
@@ -254,6 +280,7 @@ $CW_SelectMap = @{
                "Get-CWAlarmMuteRuleList",
                "Get-CWDashboardList",
                "Get-CWManagedInsightRule",
+               "Get-CWMetricDataQueryDefinitionList",
                "Get-CWMetricList",
                "Get-CWMetricStreamList",
                "Get-CWResourceTag",
@@ -266,6 +293,7 @@ $CW_SelectMap = @{
                "Write-CWManagedInsightRule",
                "Write-CWMetricAlarm",
                "Write-CWMetricData",
+               "Write-CWMetricDataQueryDefinition",
                "Write-CWMetricStream",
                "Set-CWAlarmState",
                "Start-CWMetricStream",

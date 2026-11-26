@@ -33,8 +33,20 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// Retrieve information about one or more parameters under a specified level in a hierarchy.
     /// 
     /// 
-    ///  
-    /// <para>
+    ///  <important><para>
+    /// This operation is authorized against the <c>ssm:GetParametersByPath</c> action for
+    /// the path that you specify in the request. It isn't authorized against the individual
+    /// parameters that it returns, and it isn't authorized against <c>ssm:GetParameter</c>.
+    /// A principal who is allowed to call this operation for the path <c>/a</c> with <c>Recursive</c>
+    /// set to <c>true</c> receives every parameter under that path, including <c>/a/b</c>,
+    /// even if a policy explicitly denies access to <c>/a/b</c>.
+    /// </para><para>
+    /// To prevent a parameter from being returned by this operation, deny the <c>ssm:GetParametersByPath</c>
+    /// action on every ancestor path that could include the parameter in its results. For
+    /// more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html">Restricting
+    /// access to specific parameters and paths</a> in the <i>Amazon Web Services Systems
+    /// Manager User Guide</i>.
+    /// </para></important><para>
     /// Request results are returned on a best-effort basis. If you specify <c>MaxResults</c>
     /// in the request, the response includes information up to the limit specified. The number
     /// of items returned, however, can be between zero and the value of <c>MaxResults</c>.
@@ -49,7 +61,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMParametersByPath")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.Parameter")]
-    [AWSCmdlet("Calls the AWS Systems Manager GetParametersByPath API operation.", Operation = new[] {"GetParametersByPath"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParametersByPathResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) GetParametersByPath API operation.", Operation = new[] {"GetParametersByPath"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetParametersByPathResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.Parameter or Amazon.SimpleSystemsManagement.Model.GetParametersByPathResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.Parameter objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.GetParametersByPathResponse) can be returned by specifying '-Select *'."
@@ -66,9 +78,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>Filters to limit the request results.</para><note><para>The following <c>Key</c> values are supported for <c>GetParametersByPath</c>: <c>Type</c>,
         /// <c>KeyId</c>, and <c>Label</c>.</para><para>The following <c>Key</c> values aren't supported for <c>GetParametersByPath</c>: <c>tag</c>,
         /// <c>DataType</c>, <c>Name</c>, <c>Path</c>, and <c>Tier</c>.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -101,11 +114,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         #region Parameter Recursive
         /// <summary>
         /// <para>
-        /// <para>Retrieve all parameters within a hierarchy.</para><important><para>If a user has access to a path, then the user can access all levels of that path.
-        /// For example, if a user has permission to access path <c>/a</c>, then the user can
-        /// also access <c>/a/b</c>. Even if a user has explicitly been denied access in IAM for
-        /// parameter <c>/a/b</c>, they can still call the GetParametersByPath API operation recursively
-        /// for <c>/a</c> and view <c>/a/b</c>.</para></important>
+        /// <para>Retrieve all parameters within a hierarchy.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -432,7 +441,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.GetParametersByPathResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.GetParametersByPathRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "GetParametersByPath");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "GetParametersByPath");
             try
             {
                 return client.GetParametersByPathAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

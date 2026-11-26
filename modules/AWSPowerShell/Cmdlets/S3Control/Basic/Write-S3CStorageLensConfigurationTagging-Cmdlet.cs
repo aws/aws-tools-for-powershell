@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("Write", "S3CStorageLensConfigurationTagging", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon S3 Control PutStorageLensConfigurationTagging API operation.", Operation = new[] {"PutStorageLensConfigurationTagging"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutStorageLensConfigurationTaggingResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control PutStorageLensConfigurationTagging API operation.", Operation = new[] {"PutStorageLensConfigurationTagging"}, SelectReturnType = typeof(Amazon.S3Control.Model.PutStorageLensConfigurationTaggingResponse))]
     [AWSCmdletOutput("None or Amazon.S3Control.Model.PutStorageLensConfigurationTaggingResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.S3Control.Model.PutStorageLensConfigurationTaggingResponse) be returned by specifying '-Select *'."
@@ -94,9 +94,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <summary>
         /// <para>
         /// <para>The tag set of the S3 Storage Lens configuration.</para><note><para>You can set up to a maximum of 50 tags.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -244,7 +245,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.PutStorageLensConfigurationTaggingResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.PutStorageLensConfigurationTaggingRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "PutStorageLensConfigurationTagging");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "PutStorageLensConfigurationTagging");
             try
             {
                 return client.PutStorageLensConfigurationTaggingAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.WKS
     /// Contact your account team to be allow-listed to use this value. For more information,
     /// see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.
     /// </para></li><li><para>
-    /// You don't need to specify the <c>PCOIP</c> protocol for Linux bundles because <c>DCV</c>
+    /// You don't need to specify the <c>PCOIP</c> protocol for Linux bundles because DCV
     /// (formerly WSP) is the default protocol for those bundles.
     /// </para></li><li><para>
     /// User-decoupled WorkSpaces are only supported by Amazon WorkSpaces Core.
@@ -65,9 +65,10 @@ namespace Amazon.PowerShell.Cmdlets.WKS
         /// <summary>
         /// <para>
         /// <para>The WorkSpaces to create. You can specify up to 25 WorkSpaces.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

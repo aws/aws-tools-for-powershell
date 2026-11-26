@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayPolicyTableAssociation")]
     [OutputType("Amazon.EC2.Model.TransitGatewayPolicyTableAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetTransitGatewayPolicyTableAssociations API operation.", Operation = new[] {"GetTransitGatewayPolicyTableAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetTransitGatewayPolicyTableAssociations API operation.", Operation = new[] {"GetTransitGatewayPolicyTableAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayPolicyTableAssociation or Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayPolicyTableAssociation objects.",
         "The service call response (type Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The filters associated with the transit gateway policy table.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -262,7 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetTransitGatewayPolicyTableAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetTransitGatewayPolicyTableAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetTransitGatewayPolicyTableAssociations");
             try
             {
                 return client.GetTransitGatewayPolicyTableAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

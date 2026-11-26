@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2LocalGatewayRouteTableVirtualInterfaceGroupAssociation")]
     [OutputType("Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations API operation.", Operation = new[] {"DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations API operation.", Operation = new[] {"DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation or Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.LocalGatewayRouteTableVirtualInterfaceGroupAssociation objects.",
         "The service call response (type Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse) can be returned by specifying '-Select *'."
@@ -66,9 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// of the association.</para></li><li><para><c>local-gateway-route-table-virtual-interface-group-id</c> - The ID of the virtual
         /// interface group.</para></li><li><para><c>owner-id</c> - The ID of the Amazon Web Services account that owns the local gateway
         /// virtual interface group association.</para></li><li><para><c>state</c> - The state of the association.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -81,9 +82,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the associations.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -378,7 +380,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations");
             try
             {
                 return client.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

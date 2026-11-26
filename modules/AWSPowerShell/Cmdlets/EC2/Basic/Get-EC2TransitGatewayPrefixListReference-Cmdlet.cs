@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayPrefixListReference")]
     [OutputType("Amazon.EC2.Model.TransitGatewayPrefixListReference")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetTransitGatewayPrefixListReferences API operation.", Operation = new[] {"GetTransitGatewayPrefixListReferences"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetTransitGatewayPrefixListReferences API operation.", Operation = new[] {"GetTransitGatewayPrefixListReferences"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayPrefixListReference or Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayPrefixListReference objects.",
         "The service call response (type Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesResponse) can be returned by specifying '-Select *'."
@@ -65,9 +65,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// values are <c>vpc</c> | <c>vpn</c> | <c>direct-connect-gateway</c> | <c>peering</c>.</para></li><li><para><c>attachment.transit-gateway-attachment-id</c> - The ID of the attachment.</para></li><li><para><c>is-blackhole</c> - Whether traffic matching the route is blocked (<c>true</c>
         /// | <c>false</c>).</para></li><li><para><c>prefix-list-id</c> - The ID of the prefix list.</para></li><li><para><c>prefix-list-owner-id</c> - The ID of the owner of the prefix list.</para></li><li><para><c>state</c> - The state of the prefix list reference (<c>pending</c> | <c>available</c>
         /// | <c>modifying</c> | <c>deleting</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -266,7 +267,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetTransitGatewayPrefixListReferencesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetTransitGatewayPrefixListReferences");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetTransitGatewayPrefixListReferences");
             try
             {
                 return client.GetTransitGatewayPrefixListReferencesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

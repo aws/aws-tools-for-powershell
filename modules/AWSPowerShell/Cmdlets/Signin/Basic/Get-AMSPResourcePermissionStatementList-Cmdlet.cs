@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
     /// </summary>
     [Cmdlet("Get", "AMSPResourcePermissionStatementList")]
     [OutputType("Amazon.Signin.Model.PermissionStatementSummary")]
-    [AWSCmdlet("Calls the AWS Sign-In Data Plane ListResourcePermissionStatements API operation.", Operation = new[] {"ListResourcePermissionStatements"}, SelectReturnType = typeof(Amazon.Signin.Model.ListResourcePermissionStatementsResponse))]
+    [AWSCmdlet("Calls the AWS Sign-In Service ListResourcePermissionStatements API operation.", Operation = new[] {"ListResourcePermissionStatements"}, SelectReturnType = typeof(Amazon.Signin.Model.ListResourcePermissionStatementsResponse))]
     [AWSCmdletOutput("Amazon.Signin.Model.PermissionStatementSummary or Amazon.Signin.Model.ListResourcePermissionStatementsResponse",
         "This cmdlet returns a collection of Amazon.Signin.Model.PermissionStatementSummary objects.",
         "The service call response (type Amazon.Signin.Model.ListResourcePermissionStatementsResponse) can be returned by specifying '-Select *'."
@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// <para>Maximum number of results to return</para>
+        /// Maximum number of results to return
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -64,7 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter NextToken
         /// <summary>
         /// <para>
-        /// <para>Token for pagination</para>
+        /// Token for pagination
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> This parameter is only used if you are manually controlling output pagination of the service API call.
@@ -207,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         
         private Amazon.Signin.Model.ListResourcePermissionStatementsResponse CallAWSServiceOperation(IAmazonSignin client, Amazon.Signin.Model.ListResourcePermissionStatementsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Data Plane", "ListResourcePermissionStatements");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Service", "ListResourcePermissionStatements");
             try
             {
                 return client.ListResourcePermissionStatementsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

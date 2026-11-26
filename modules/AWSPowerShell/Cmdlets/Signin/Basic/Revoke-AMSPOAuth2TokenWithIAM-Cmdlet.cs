@@ -30,21 +30,11 @@ using Amazon.Signin.Model;
 namespace Amazon.PowerShell.Cmdlets.AMSP
 {
     /// <summary>
-    /// Grants permission to revoke an OAuth 2.0 refresh token and its associated refresh
-    /// tokens
-    /// 
-    ///  
-    /// <para>
-    /// Revokes a refresh_token issued by AWS Sign-In, invalidating the entire token chain
-    /// so that the refresh_token can no longer be used to mint new access_tokens.
-    /// </para><para>
-    /// Idempotency: revoking an already-revoked, expired, or otherwise invalid token still
-    /// returns 200 OK with an empty body. Only the refresh_token type is accepted.
-    /// </para>
+    /// Revokes an OAuth 2.0 refresh token and its associated token chain.
     /// </summary>
     [Cmdlet("Revoke", "AMSPOAuth2TokenWithIAM", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Sign-In Data Plane RevokeOAuth2TokenWithIAM API operation.", Operation = new[] {"RevokeOAuth2TokenWithIAM"}, SelectReturnType = typeof(Amazon.Signin.Model.RevokeOAuth2TokenWithIAMResponse))]
+    [AWSCmdlet("Calls the AWS Sign-In Service RevokeOAuth2TokenWithIAM API operation.", Operation = new[] {"RevokeOAuth2TokenWithIAM"}, SelectReturnType = typeof(Amazon.Signin.Model.RevokeOAuth2TokenWithIAMResponse))]
     [AWSCmdletOutput("None or Amazon.Signin.Model.RevokeOAuth2TokenWithIAMResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.Signin.Model.RevokeOAuth2TokenWithIAMResponse) be returned by specifying '-Select *'."
@@ -58,8 +48,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter Token
         /// <summary>
         /// <para>
-        /// <para>The refresh_token to revoke. Must be a refresh_token issued by AWS Sign-In (prefix
-        /// "ASOR"); access_tokens are not accepted for revocation.</para>
+        /// The refresh token to revoke. Must be a refresh token
+        /// issued by AWS Sign-In. Access tokens are not accepted for revocation.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -180,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         
         private Amazon.Signin.Model.RevokeOAuth2TokenWithIAMResponse CallAWSServiceOperation(IAmazonSignin client, Amazon.Signin.Model.RevokeOAuth2TokenWithIAMRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Data Plane", "RevokeOAuth2TokenWithIAM");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Service", "RevokeOAuth2TokenWithIAM");
             try
             {
                 return client.RevokeOAuth2TokenWithIAMAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -260,7 +260,7 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         /// to protect your data. These services do not support asymmetric KMS keys or HMAC KMS
         /// keys.</para></important><para>KMS supports the following key specs for KMS keys:</para><ul><li><para>Symmetric encryption key (default)</para><ul><li><para><c>SYMMETRIC_DEFAULT</c></para></li></ul></li><li><para>HMAC keys (symmetric)</para><ul><li><para><c>HMAC_224</c></para></li><li><para><c>HMAC_256</c></para></li><li><para><c>HMAC_384</c></para></li><li><para><c>HMAC_512</c></para></li></ul></li><li><para>Asymmetric RSA key pairs (encryption and decryption -or- signing and verification)</para><ul><li><para><c>RSA_2048</c></para></li><li><para><c>RSA_3072</c></para></li><li><para><c>RSA_4096</c></para></li></ul></li><li><para>Asymmetric NIST-standard elliptic curve key pairs (signing and verification -or- deriving
         /// shared secrets)</para><ul><li><para><c>ECC_NIST_P256</c> (secp256r1)</para></li><li><para><c>ECC_NIST_P384</c> (secp384r1)</para></li><li><para><c>ECC_NIST_P521</c> (secp521r1)</para></li><li><para><c>ECC_NIST_EDWARDS25519</c> (ed25519) - signing and verification only</para><ul><li><para><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm
-        /// requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"><c>MessageType:RAW</c></a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"><c>MessageType:DIGEST</c></a>. These message types cannot be used interchangeably.</para></li></ul></li></ul></li><li><para>Other asymmetric elliptic curve key pairs (signing and verification)</para><ul><li><para><c>ECC_SECG_P256K1</c> (secp256k1), commonly used for cryptocurrencies.</para></li></ul></li><li><para>Asymmetric ML-DSA key pairs (signing and verification)</para><ul><li><para><c>ML_DSA_44</c></para></li><li><para><c>ML_DSA_65</c></para></li><li><para><c>ML_DSA_87</c></para></li></ul></li><li><para>SM2 key pairs (encryption and decryption -or- signing and verification -or- deriving
+        /// requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"><c>MessageType:RAW</c></a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"><c>MessageType:DIGEST</c></a>. These message types cannot be used interchangeably.</para></li></ul></li></ul></li><li><para>Other asymmetric elliptic curve key pairs (signing and verification)</para><ul><li><para><c>ECC_SECG_P256K1</c> (secp256k1), commonly used for cryptocurrencies.</para></li></ul></li><li><para>Asymmetric ML-DSA key pairs (signing and verification)</para><ul><li><para><c>ML_DSA_44</c></para></li><li><para><c>ML_DSA_65</c></para></li><li><para><c>ML_DSA_87</c></para></li></ul></li><li><para>Asymmetric ML-KEM key pairs (establishing shared secrets)</para><ul><li><para><c>ML_KEM_512</c></para></li><li><para><c>ML_KEM_768</c></para></li><li><para><c>ML_KEM_1024</c></para></li></ul><para>The ML-KEM key specs are not available in China Regions.</para></li><li><para>SM2 key pairs (encryption and decryption -or- signing and verification -or- deriving
         /// shared secrets)</para><ul><li><para><c>SM2</c> (China Regions only)</para></li></ul></li></ul>
         /// </para>
         /// </summary>
@@ -278,7 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         /// it is required. You can't change the <a href="https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#key-usage"><c>KeyUsage</c></a> value after the KMS key is created. Each KMS key can have only
         /// one key usage. This follows key usage best practices according to <a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">NIST
         /// SP 800-57 Recommendations for Key Management</a>, section 5.2, Key usage.</para><para>Select only one valid value.</para><ul><li><para>For symmetric encryption KMS keys, omit the parameter or specify <c>ENCRYPT_DECRYPT</c>.</para></li><li><para>For HMAC KMS keys (symmetric), specify <c>GENERATE_VERIFY_MAC</c>.</para></li><li><para>For asymmetric KMS keys with RSA key pairs, specify <c>ENCRYPT_DECRYPT</c> or <c>SIGN_VERIFY</c>.</para></li><li><para>For asymmetric KMS keys with NIST-standard elliptic curve key pairs, specify <c>SIGN_VERIFY</c>
-        /// or <c>KEY_AGREEMENT</c>.</para></li><li><para>For asymmetric KMS keys with <c>ECC_SECG_P256K1</c> key pairs, specify <c>SIGN_VERIFY</c>.</para></li><li><para>For asymmetric KMS keys with ML-DSA key pairs, specify <c>SIGN_VERIFY</c>.</para></li><li><para>For asymmetric KMS keys with SM2 key pairs (China Regions only), specify <c>ENCRYPT_DECRYPT</c>,
+        /// or <c>KEY_AGREEMENT</c>.</para></li><li><para>For asymmetric KMS keys with <c>ECC_SECG_P256K1</c> key pairs, specify <c>SIGN_VERIFY</c>.</para></li><li><para>For asymmetric KMS keys with ML-DSA key pairs, specify <c>SIGN_VERIFY</c>.</para></li><li><para>For asymmetric KMS keys with ML-KEM key pairs, specify <c>ENCAPSULATE_DECAPSULATE</c>.</para></li><li><para>For asymmetric KMS keys with SM2 key pairs (China Regions only), specify <c>ENCRYPT_DECRYPT</c>,
         /// <c>SIGN_VERIFY</c>, or <c>KEY_AGREEMENT</c>.</para></li></ul>
         /// </para>
         /// </summary>
@@ -376,9 +376,10 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         /// a cost allocation report with usage and costs aggregated by tags. Tags can also be
         /// used to control access to a KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/tagging-keys.html">Tags
         /// in KMS</a>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -476,8 +477,8 @@ namespace Amazon.PowerShell.Cmdlets.KMS
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.BypassPolicyLockoutSafetyCheck = this.BypassPolicyLockoutSafetyCheck;
-            context.CustomerMasterKeySpec = this.CustomerMasterKeySpec;
             context.CustomKeyStoreId = this.CustomKeyStoreId;
+            context.CustomerMasterKeySpec = this.CustomerMasterKeySpec;
             context.Description = this.Description;
             context.KeySpec = this.KeySpec;
             context.KeyUsage = this.KeyUsage;
@@ -509,13 +510,13 @@ namespace Amazon.PowerShell.Cmdlets.KMS
             {
                 request.BypassPolicyLockoutSafetyCheck = cmdletContext.BypassPolicyLockoutSafetyCheck.Value;
             }
-            if (cmdletContext.CustomerMasterKeySpec != null)
-            {
-                request.CustomerMasterKeySpec = cmdletContext.CustomerMasterKeySpec;
-            }
             if (cmdletContext.CustomKeyStoreId != null)
             {
                 request.CustomKeyStoreId = cmdletContext.CustomKeyStoreId;
+            }
+            if (cmdletContext.CustomerMasterKeySpec != null)
+            {
+                request.CustomerMasterKeySpec = cmdletContext.CustomerMasterKeySpec;
             }
             if (cmdletContext.Description != null)
             {
@@ -605,9 +606,9 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.Boolean? BypassPolicyLockoutSafetyCheck { get; set; }
+            public System.String CustomKeyStoreId { get; set; }
             [System.ObsoleteAttribute]
             public Amazon.KeyManagementService.CustomerMasterKeySpec CustomerMasterKeySpec { get; set; }
-            public System.String CustomKeyStoreId { get; set; }
             public System.String Description { get; set; }
             public Amazon.KeyManagementService.KeySpec KeySpec { get; set; }
             public Amazon.KeyManagementService.KeyUsageType KeyUsage { get; set; }

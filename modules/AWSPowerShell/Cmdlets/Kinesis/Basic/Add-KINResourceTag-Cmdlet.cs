@@ -33,6 +33,11 @@ namespace Amazon.PowerShell.Cmdlets.KIN
     /// Adds or updates tags for the specified Kinesis resource. Each tag is a label consisting
     /// of a user-defined key and value. Tags can help you manage, identify, organize, search
     /// for, and filter resources. You can assign up to 50 tags to a Kinesis resource.
+    /// 
+    ///  
+    /// <para>
+    /// The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer.
+    /// </para>
     /// </summary>
     [Cmdlet("Add", "KINResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -80,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.KIN
         /// <para>An array of tags to be added to the Kinesis resource. A tag consists of a required
         /// key and an optional value. You can add up to 50 tags per resource.</para><para>Tags may only contain Unicode letters, digits, white space, or these symbols: _ .
         /// : / = + - @.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

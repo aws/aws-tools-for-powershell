@@ -112,9 +112,10 @@ namespace Amazon.PowerShell.Cmdlets.CW
         /// <para>The actions to execute when this alarm transitions to the <c>ALARM</c> state from
         /// any other state. Each action is specified as an Amazon Resource Name (ARN). Valid
         /// values:</para><para><b>EC2 actions:</b></para><ul><li><para><c>arn:aws:automate:<i>region</i>:ec2:stop</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:terminate</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:reboot</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:recover</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Stop/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Terminate/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Reboot/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Recover/1.0</c></para></li></ul><para><b>Autoscaling action:</b></para><ul><li><para><c>arn:aws:autoscaling:<i>region</i>:<i>account-id</i>:scalingPolicy:<i>policy-id</i>:autoScalingGroupName/<i>group-friendly-name</i>:policyName/<i>policy-friendly-name</i></c></para></li></ul><para><b>Lambda actions:</b></para><ul><li><para>Invoke the latest version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i></c></para></li><li><para>Invoke a specific version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>version-number</i></c></para></li><li><para>Invoke a function by using an alias Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>alias-name</i></c></para></li></ul><para><b>SNS notification action:</b></para><ul><li><para><c>arn:aws:sns:<i>region</i>:<i>account-id</i>:<i>sns-topic-name</i></c></para></li></ul><para><b>SSM integration actions:</b></para><ul><li><para><c>arn:aws:ssm:<i>region</i>:<i>account-id</i>:opsitem:<i>severity</i>#CATEGORY=<i>category-name</i></c></para></li><li><para><c>arn:aws:ssm-incidents::<i>account-id</i>:responseplan/<i>response-plan-name</i></c></para></li></ul><para><b>Start a Amazon Q Developer operational investigation</b></para><para><c>arn:aws:aiops:<i>region</i>:<i>account-id</i>:investigation-group:<i>investigation-group-id</i></c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -181,15 +182,28 @@ namespace Amazon.PowerShell.Cmdlets.CW
         /// <summary>
         /// <para>
         /// <para>The dimensions for the metric specified in <c>MetricName</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Dimensions")]
         public Amazon.CloudWatch.Model.Dimension[] Dimension { get; set; }
+        #endregion
+        
+        #region Parameter ActionConfiguration_AlarmTagsPropagation_Enabled
+        /// <summary>
+        /// <para>
+        /// <para>Set to <c>true</c> to include the alarm's tags. Set to <c>false</c> to stop including
+        /// them.</para><para>When this is <c>true</c>, you must have the <c>cloudwatch:ListTagsForResource</c>
+        /// permission on the alarm to create or update it.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? ActionConfiguration_AlarmTagsPropagation_Enabled { get; set; }
         #endregion
         
         #region Parameter EvaluateLowSampleCountPercentile
@@ -233,6 +247,23 @@ namespace Amazon.PowerShell.Cmdlets.CW
         public System.Int32? EvaluationPeriod { get; set; }
         #endregion
         
+        #region Parameter ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey
+        /// <summary>
+        /// <para>
+        /// <para>The tag keys to exclude. All of the alarm's tags except those with these keys are
+        /// included.</para><para>You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.</para><para>You can't specify both <c>IncludedTagKeys</c> and <c>ExcludedTagKeys</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ActionConfiguration_AlarmTagsPropagation_ExcludedTagKeys")]
+        public System.String[] ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey { get; set; }
+        #endregion
+        
         #region Parameter ExtendedStatistic
         /// <summary>
         /// <para>
@@ -246,15 +277,32 @@ namespace Amazon.PowerShell.Cmdlets.CW
         public System.String ExtendedStatistic { get; set; }
         #endregion
         
+        #region Parameter ActionConfiguration_AlarmTagsPropagation_IncludedTagKey
+        /// <summary>
+        /// <para>
+        /// <para>The tag keys to include. Only the alarm's tags with these keys are included.</para><para>You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.</para><para>You can't specify both <c>IncludedTagKeys</c> and <c>ExcludedTagKeys</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ActionConfiguration_AlarmTagsPropagation_IncludedTagKeys")]
+        public System.String[] ActionConfiguration_AlarmTagsPropagation_IncludedTagKey { get; set; }
+        #endregion
+        
         #region Parameter InsufficientDataAction
         /// <summary>
         /// <para>
         /// <para>The actions to execute when this alarm transitions to the <c>INSUFFICIENT_DATA</c>
         /// state from any other state. Each action is specified as an Amazon Resource Name (ARN).
         /// Valid values:</para><para><b>EC2 actions:</b></para><ul><li><para><c>arn:aws:automate:<i>region</i>:ec2:stop</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:terminate</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:reboot</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:recover</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Stop/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Terminate/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Reboot/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Recover/1.0</c></para></li></ul><para><b>Autoscaling action:</b></para><ul><li><para><c>arn:aws:autoscaling:<i>region</i>:<i>account-id</i>:scalingPolicy:<i>policy-id</i>:autoScalingGroupName/<i>group-friendly-name</i>:policyName/<i>policy-friendly-name</i></c></para></li></ul><para><b>Lambda actions:</b></para><ul><li><para>Invoke the latest version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i></c></para></li><li><para>Invoke a specific version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>version-number</i></c></para></li><li><para>Invoke a function by using an alias Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>alias-name</i></c></para></li></ul><para><b>SNS notification action:</b></para><ul><li><para><c>arn:aws:sns:<i>region</i>:<i>account-id</i>:<i>sns-topic-name</i></c></para></li></ul><para><b>SSM integration actions:</b></para><ul><li><para><c>arn:aws:ssm:<i>region</i>:<i>account-id</i>:opsitem:<i>severity</i>#CATEGORY=<i>category-name</i></c></para></li><li><para><c>arn:aws:ssm-incidents::<i>account-id</i>:responseplan/<i>response-plan-name</i></c></para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -291,9 +339,10 @@ namespace Amazon.PowerShell.Cmdlets.CW
         /// or <c>ExtendedStatistic</c> parameters of <c>PutMetricAlarm</c> in the same operation.
         /// Instead, you retrieve the metrics you are using in your math expression as part of
         /// the <c>Metrics</c> array.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -317,9 +366,10 @@ namespace Amazon.PowerShell.Cmdlets.CW
         /// <para>
         /// <para>The actions to execute when this alarm transitions to an <c>OK</c> state from any
         /// other state. Each action is specified as an Amazon Resource Name (ARN). Valid values:</para><para><b>EC2 actions:</b></para><ul><li><para><c>arn:aws:automate:<i>region</i>:ec2:stop</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:terminate</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:reboot</c></para></li><li><para><c>arn:aws:automate:<i>region</i>:ec2:recover</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Stop/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Terminate/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Reboot/1.0</c></para></li><li><para><c>arn:aws:swf:<i>region</i>:<i>account-id</i>:action/actions/AWS_EC2.InstanceId.Recover/1.0</c></para></li></ul><para><b>Autoscaling action:</b></para><ul><li><para><c>arn:aws:autoscaling:<i>region</i>:<i>account-id</i>:scalingPolicy:<i>policy-id</i>:autoScalingGroupName/<i>group-friendly-name</i>:policyName/<i>policy-friendly-name</i></c></para></li></ul><para><b>Lambda actions:</b></para><ul><li><para>Invoke the latest version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i></c></para></li><li><para>Invoke a specific version of a Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>version-number</i></c></para></li><li><para>Invoke a function by using an alias Lambda function: <c>arn:aws:lambda:<i>region</i>:<i>account-id</i>:function:<i>function-name</i>:<i>alias-name</i></c></para></li></ul><para><b>SNS notification action:</b></para><ul><li><para><c>arn:aws:sns:<i>region</i>:<i>account-id</i>:<i>sns-topic-name</i></c></para></li></ul><para><b>SSM integration actions:</b></para><ul><li><para><c>arn:aws:ssm:<i>region</i>:<i>account-id</i>:opsitem:<i>severity</i>#CATEGORY=<i>category-name</i></c></para></li><li><para><c>arn:aws:ssm-incidents::<i>account-id</i>:responseplan/<i>response-plan-name</i></c></para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -437,9 +487,10 @@ namespace Amazon.PowerShell.Cmdlets.CW
         /// or <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_UntagResource.html">UntagResource</a>.</para><para>To use this field to set tags for an alarm when you create it, you must be signed
         /// on with both the <c>cloudwatch:PutMetricAlarm</c> and <c>cloudwatch:TagResource</c>
         /// permissions.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -584,6 +635,15 @@ namespace Amazon.PowerShell.Cmdlets.CW
                 context.Select = CreateSelectDelegate<Amazon.CloudWatch.Model.PutMetricAlarmResponse, WriteCWMetricAlarmCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.ActionConfiguration_AlarmTagsPropagation_Enabled = this.ActionConfiguration_AlarmTagsPropagation_Enabled;
+            if (this.ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey != null)
+            {
+                context.ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey = new List<System.String>(this.ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey);
+            }
+            if (this.ActionConfiguration_AlarmTagsPropagation_IncludedTagKey != null)
+            {
+                context.ActionConfiguration_AlarmTagsPropagation_IncludedTagKey = new List<System.String>(this.ActionConfiguration_AlarmTagsPropagation_IncludedTagKey);
+            }
             context.ActionsEnabled = this.ActionsEnabled;
             if (this.AlarmAction != null)
             {
@@ -654,6 +714,60 @@ namespace Amazon.PowerShell.Cmdlets.CW
             // create request
             var request = new Amazon.CloudWatch.Model.PutMetricAlarmRequest();
             
+            
+             // populate ActionConfiguration
+            var requestActionConfigurationIsNull = true;
+            request.ActionConfiguration = new Amazon.CloudWatch.Model.ActionConfiguration();
+            Amazon.CloudWatch.Model.AlarmTagsPropagation requestActionConfiguration_actionConfiguration_AlarmTagsPropagation = null;
+            
+             // populate AlarmTagsPropagation
+            var requestActionConfiguration_actionConfiguration_AlarmTagsPropagationIsNull = true;
+            requestActionConfiguration_actionConfiguration_AlarmTagsPropagation = new Amazon.CloudWatch.Model.AlarmTagsPropagation();
+            System.Boolean? requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_Enabled = null;
+            if (cmdletContext.ActionConfiguration_AlarmTagsPropagation_Enabled != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_Enabled = cmdletContext.ActionConfiguration_AlarmTagsPropagation_Enabled.Value;
+            }
+            if (requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_Enabled != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation.Enabled = requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_Enabled.Value;
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagationIsNull = false;
+            }
+            List<System.String> requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_ExcludedTagKey = null;
+            if (cmdletContext.ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_ExcludedTagKey = cmdletContext.ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey;
+            }
+            if (requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_ExcludedTagKey != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation.ExcludedTagKeys = requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_ExcludedTagKey;
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagationIsNull = false;
+            }
+            List<System.String> requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_IncludedTagKey = null;
+            if (cmdletContext.ActionConfiguration_AlarmTagsPropagation_IncludedTagKey != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_IncludedTagKey = cmdletContext.ActionConfiguration_AlarmTagsPropagation_IncludedTagKey;
+            }
+            if (requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_IncludedTagKey != null)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation.IncludedTagKeys = requestActionConfiguration_actionConfiguration_AlarmTagsPropagation_actionConfiguration_AlarmTagsPropagation_IncludedTagKey;
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagationIsNull = false;
+            }
+             // determine if requestActionConfiguration_actionConfiguration_AlarmTagsPropagation should be set to null
+            if (requestActionConfiguration_actionConfiguration_AlarmTagsPropagationIsNull)
+            {
+                requestActionConfiguration_actionConfiguration_AlarmTagsPropagation = null;
+            }
+            if (requestActionConfiguration_actionConfiguration_AlarmTagsPropagation != null)
+            {
+                request.ActionConfiguration.AlarmTagsPropagation = requestActionConfiguration_actionConfiguration_AlarmTagsPropagation;
+                requestActionConfigurationIsNull = false;
+            }
+             // determine if request.ActionConfiguration should be set to null
+            if (requestActionConfigurationIsNull)
+            {
+                request.ActionConfiguration = null;
+            }
             if (cmdletContext.ActionsEnabled != null)
             {
                 request.ActionsEnabled = cmdletContext.ActionsEnabled.Value;
@@ -928,6 +1042,9 @@ namespace Amazon.PowerShell.Cmdlets.CW
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.Boolean? ActionConfiguration_AlarmTagsPropagation_Enabled { get; set; }
+            public List<System.String> ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey { get; set; }
+            public List<System.String> ActionConfiguration_AlarmTagsPropagation_IncludedTagKey { get; set; }
             public System.Boolean? ActionsEnabled { get; set; }
             public List<System.String> AlarmAction { get; set; }
             public System.String AlarmDescription { get; set; }

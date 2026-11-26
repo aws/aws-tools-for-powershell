@@ -99,10 +99,17 @@ namespace Amazon.PowerShell.Cmdlets.GACL
         #region Parameter IpAddress
         /// <summary>
         /// <para>
-        /// <para>The IP addresses for an accelerator.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// <para>The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include
+        /// the /32 suffix.</para><para>You can update IP addresses only for an accelerator that you created with at least
+        /// one BYOIP address. You can't update an accelerator that has only IP addresses provided
+        /// by Global Accelerator to use BYOIP addresses. Instead, create a new accelerator with
+        /// your BYOIP addresses.</para><para>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update
+        /// an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer
+        /// Guide</i>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -189,11 +196,11 @@ namespace Amazon.PowerShell.Cmdlets.GACL
             }
             #endif
             context.Enabled = this.Enabled;
+            context.IpAddressType = this.IpAddressType;
             if (this.IpAddress != null)
             {
                 context.IpAddress = new List<System.String>(this.IpAddress);
             }
-            context.IpAddressType = this.IpAddressType;
             context.Name = this.Name;
             
             // allow further manipulation of loaded context prior to processing
@@ -219,13 +226,13 @@ namespace Amazon.PowerShell.Cmdlets.GACL
             {
                 request.Enabled = cmdletContext.Enabled.Value;
             }
-            if (cmdletContext.IpAddress != null)
-            {
-                request.IpAddresses = cmdletContext.IpAddress;
-            }
             if (cmdletContext.IpAddressType != null)
             {
                 request.IpAddressType = cmdletContext.IpAddressType;
+            }
+            if (cmdletContext.IpAddress != null)
+            {
+                request.IpAddresses = cmdletContext.IpAddress;
             }
             if (cmdletContext.Name != null)
             {
@@ -288,8 +295,8 @@ namespace Amazon.PowerShell.Cmdlets.GACL
         {
             public System.String AcceleratorArn { get; set; }
             public System.Boolean? Enabled { get; set; }
-            public List<System.String> IpAddress { get; set; }
             public Amazon.GlobalAccelerator.IpAddressType IpAddressType { get; set; }
+            public List<System.String> IpAddress { get; set; }
             public System.String Name { get; set; }
             public System.Func<Amazon.GlobalAccelerator.Model.UpdateAcceleratorResponse, UpdateGACLAcceleratorCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Accelerator;

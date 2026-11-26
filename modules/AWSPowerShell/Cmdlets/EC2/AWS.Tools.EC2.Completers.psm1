@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Amazon Elastic Compute Cloud (EC2)
+# Argument completions for service Amazon Elastic Compute Cloud
 
 
 $EC2_Completers = {
@@ -206,7 +206,9 @@ $EC2_Completers = {
         # Amazon.EC2.BareMetal
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_BareMetal") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BareMetal")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BareMetal") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_BareMetal") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_BareMetal")
         }
         {
             $v = "excluded","included","required"
@@ -233,7 +235,9 @@ $EC2_Completers = {
         # Amazon.EC2.BurstablePerformance
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_BurstablePerformance") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BurstablePerformance")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_BurstablePerformance") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_BurstablePerformance") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_BurstablePerformance")
         }
         {
             $v = "excluded","included","required"
@@ -278,6 +282,13 @@ $EC2_Completers = {
         "Add-EC2CapacityReservation/Tenancy"
         {
             $v = "dedicated","default"
+            break
+        }
+
+        # Amazon.EC2.CapacityUnit
+        "Get-EC2CapacityManagerSupportabilityScore/CapacityUnit"
+        {
+            $v = "instances","vcpus"
             break
         }
 
@@ -561,10 +572,24 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.FlexCostAllocationNetworkResourceScopeType
+        "Register-EC2NetworkingFlexCostAllocationPolicy/NetworkResourceScope_ResourceType"
+        {
+            $v = "account","subnet","vpc"
+            break
+        }
+
+        # Amazon.EC2.FlexCostAllocationNetworkResourceType
+        "New-EC2NetworkingFlexCostAllocationPolicy/NetworkResourceType"
+        {
+            $v = "ec2","natgw","pcx"
+            break
+        }
+
         # Amazon.EC2.FlowLogsResourceType
         "New-EC2FlowLog/ResourceType"
         {
-            $v = "NetworkInterface","RegionalNatGateway","Subnet","TransitGateway","TransitGatewayAttachment","VPC"
+            $v = "CoreNetwork","CoreNetworkAttachment","CoreNetworkEdge","NetworkInterface","RegionalNatGateway","Subnet","TransitGateway","TransitGatewayAttachment","VPC"
             break
         }
 
@@ -815,7 +840,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2IpamPolicyAllocationRule/ResourceType")
         }
         {
-            $v = "alb","eip","rds","rnat"
+            $v = "alb","eip","igw-firewall","lambda-network-connector","rds","rnat"
             break
         }
 
@@ -921,7 +946,9 @@ $EC2_Completers = {
         # Amazon.EC2.LocalStorage
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_LocalStorage") -Or
-            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_LocalStorage")
+            ($_ -eq "Get-EC2SpotPlacementScore/InstanceRequirements_LocalStorage") -Or
+            ($_ -eq "New-EC2CapacityReservationFleet/InstanceRequirements_LocalStorage") -Or
+            ($_ -eq "Get-EC2CapacityManagerSupportabilityScore/InstanceRequirementsWithMetadata_InstanceRequirements_LocalStorage")
         }
         {
             $v = "excluded","included","required"
@@ -1000,6 +1027,17 @@ $EC2_Completers = {
         "New-EC2TransitGateway/Options_MulticastSupport"
         {
             $v = "disable","enable"
+            break
+        }
+
+        # Amazon.EC2.MultipathResilienceMode
+        {
+            ($_ -eq "Edit-EC2VpcPeeringConnectionOption/AccepterPeeringConnectionOptions_MultipathResilienceMode") -Or
+            ($_ -eq "Edit-EC2VpcPeeringConnectionOption/RequesterPeeringConnectionOptions_MultipathResilienceMode") -Or
+            ($_ -eq "New-EC2VpcPeeringConnection/RequesterPeeringConnectionOptions_MultipathResilienceMode")
+        }
+        {
+            $v = "always-on"
             break
         }
 
@@ -1097,6 +1135,13 @@ $EC2_Completers = {
         "Edit-EC2VpcEndpointPayerResponsibility/PayerResponsibility"
         {
             $v = "resource-gateway-account","vpc-endpoint-account","vpc-endpoint-service-account"
+            break
+        }
+
+        # Amazon.EC2.PermissionType
+        "Edit-EC2EndpointServicePermission/PermissionType"
+        {
+            $v = "transit-gateway-attachment","vpc-endpoint"
             break
         }
 
@@ -1328,6 +1373,13 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.SupportabilityMarketType
+        "Get-EC2CapacityManagerSupportabilityScore/MarketType"
+        {
+            $v = "on-demand","spot"
+            break
+        }
+
         # Amazon.EC2.TargetCapacityUnitType
         {
             ($_ -eq "Request-EC2SpotFleet/SpotFleetRequestConfig_TargetCapacityUnitType") -Or
@@ -1400,6 +1452,20 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.TransitGatewayAttachmentNatGatewaySupportValue
+        "Edit-EC2TransitGatewayAttachmentNatConfiguration/NatGatewaySupport"
+        {
+            $v = "disable","enable"
+            break
+        }
+
+        # Amazon.EC2.TransitGatewayAttachmentNatSystemRouteSupportValue
+        "Edit-EC2TransitGatewayAttachmentNatConfiguration/NatSystemRouteSupport"
+        {
+            $v = "disable","enable"
+            break
+        }
+
         # Amazon.EC2.TransitGatewayAttachmentResourceType
         {
             ($_ -eq "New-EC2TransitGatewayMeteringPolicyEntry/DestinationTransitGatewayAttachmentType") -Or
@@ -1414,6 +1480,16 @@ $EC2_Completers = {
         "New-EC2TransitGatewayMeteringPolicyEntry/MeteredAccount"
         {
             $v = "destination-attachment-owner","source-attachment-owner","transit-gateway-owner"
+            break
+        }
+
+        # Amazon.EC2.TransitGatewayPeeringAttachmentMultipathResilienceMode
+        {
+            ($_ -eq "Edit-EC2TransitGatewayPeeringAttachment/Options_MultipathResilienceMode") -Or
+            ($_ -eq "New-EC2TransitGatewayPeeringAttachment/Options_MultipathResilienceMode")
+        }
+        {
+            $v = "always-on"
             break
         }
 
@@ -1444,7 +1520,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2DefaultCreditSpecification/InstanceFamily")
         }
         {
-            $v = "t2","t3","t3a","t4g","t8i"
+            $v = "t2","t3","t3a","t4g","t8i","t9g"
             break
         }
 
@@ -1517,10 +1593,14 @@ $EC2_Completers = {
 
         # Amazon.EC2.VpcEncryptionControlExclusionStateInput
         {
+            ($_ -eq "Edit-EC2AccountVpcEncryptionControl/ApiGatewayV2") -Or
+            ($_ -eq "Edit-EC2VpcEncryptionControl/ApiGatewayV2Exclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/EgressOnlyInternetGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/EgressOnlyInternetGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/ElasticFileSystem") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/ElasticFileSystemExclusion") -Or
+            ($_ -eq "Edit-EC2AccountVpcEncryptionControl/GlobalAccelerator") -Or
+            ($_ -eq "Edit-EC2VpcEncryptionControl/GlobalAcceleratorExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/InternetGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/InternetGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/Lambda") -Or
@@ -1529,8 +1609,10 @@ $EC2_Completers = {
             ($_ -eq "Edit-EC2VpcEncryptionControl/NatGatewayExclusion") -Or
             ($_ -eq "Edit-EC2AccountVpcEncryptionControl/VirtualPrivateGateway") -Or
             ($_ -eq "Edit-EC2VpcEncryptionControl/VirtualPrivateGatewayExclusion") -Or
+            ($_ -eq "New-EC2Vpc/VpcEncryptionControl_ApiGatewayV2Exclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_EgressOnlyInternetGatewayExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_ElasticFileSystemExclusion") -Or
+            ($_ -eq "New-EC2Vpc/VpcEncryptionControl_GlobalAcceleratorExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_InternetGatewayExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_LambdaExclusion") -Or
             ($_ -eq "New-EC2Vpc/VpcEncryptionControl_NatGatewayExclusion") -Or
@@ -1617,10 +1699,13 @@ $EC2_Completers = {
 }
 
 $EC2_map = @{
+    "AccepterPeeringConnectionOptions_MultipathResilienceMode"=@("Edit-EC2VpcPeeringConnectionOption")
     "AddressFamily"=@("New-EC2IpamPool","New-EC2IpamPrefixListResolver")
     "Affinity"=@("Edit-EC2InstancePlacement")
     "Aggregation"=@("Edit-EC2ApplicationStatusCheck","New-EC2ApplicationStatusCheck")
     "AllowedImagesSettingsState"=@("Enable-EC2AllowedImagesSetting")
+    "ApiGatewayV2"=@("Edit-EC2AccountVpcEncryptionControl")
+    "ApiGatewayV2Exclusion"=@("Edit-EC2VpcEncryptionControl")
     "ApplyCancellationCharge"=@("Remove-EC2CapacityReservation")
     "Architecture"=@("Register-EC2Image")
     "AttachmentType"=@("New-EC2VerifiedAccessEndpoint")
@@ -1636,6 +1721,7 @@ $EC2_map = @{
     "CapacityRebalance_ReplacementStrategy"=@("New-EC2Fleet","Request-EC2SpotFleet")
     "CapacityReservationOptions_UsageStrategy"=@("New-EC2Fleet")
     "CapacityReservationSpecification_CapacityReservationPreference"=@("Edit-EC2InstanceCapacityReservationAttribute","New-EC2Instance")
+    "CapacityUnit"=@("Get-EC2CapacityManagerSupportabilityScore")
     "ChronologicalOrder"=@("Get-EC2IpamRoutingPolicyRegistrationDelta")
     "CidrOptions_Protocol"=@("New-EC2VerifiedAccessEndpoint")
     "ConnectivityType"=@("New-EC2NatGateway")
@@ -1662,6 +1748,8 @@ $EC2_map = @{
     "ExportToS3Task_ContainerFormat"=@("New-EC2InstanceExportTask")
     "ExportToS3Task_DiskImageFormat"=@("New-EC2InstanceExportTask")
     "ExternalAuthorityConfiguration_Type"=@("Edit-EC2IpamScope","New-EC2IpamScope")
+    "GlobalAccelerator"=@("Edit-EC2AccountVpcEncryptionControl")
+    "GlobalAcceleratorExclusion"=@("Edit-EC2VpcEncryptionControl")
     "HostMaintenance"=@("Edit-EC2Host","New-EC2Host")
     "HostnameType"=@("Edit-EC2PublicIpDnsNameOption")
     "HostRecovery"=@("Edit-EC2Host","New-EC2Host")
@@ -1677,9 +1765,12 @@ $EC2_map = @{
     "InstanceMatchCriterion"=@("Add-EC2CapacityReservation","Edit-EC2CapacityReservation","New-EC2CapacityReservationFleet")
     "InstanceMetadataTag"=@("Edit-EC2InstanceMetadataDefault","Edit-EC2InstanceMetadataOption")
     "InstancePlatform"=@("Add-EC2CapacityReservation","New-EC2EC2CapacityBlock")
-    "InstanceRequirements_BareMetal"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
-    "InstanceRequirements_BurstablePerformance"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
-    "InstanceRequirements_LocalStorage"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore")
+    "InstanceRequirements_BareMetal"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirements_BurstablePerformance"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirements_LocalStorage"=@("Get-EC2InstanceTypesFromInstanceRequirement","Get-EC2SpotPlacementScore","New-EC2CapacityReservationFleet")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_BareMetal"=@("Get-EC2CapacityManagerSupportabilityScore")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_BurstablePerformance"=@("Get-EC2CapacityManagerSupportabilityScore")
+    "InstanceRequirementsWithMetadata_InstanceRequirements_LocalStorage"=@("Get-EC2CapacityManagerSupportabilityScore")
     "InstanceTenancy"=@("Edit-EC2VpcTenancy","Get-EC2ReservedInstancesOffering","New-EC2Vpc")
     "InstanceType"=@("Get-EC2ReservedInstancesOffering","New-EC2Instance")
     "InterfaceType"=@("New-EC2NetworkInterface")
@@ -1710,6 +1801,7 @@ $EC2_map = @{
     "MacSystemIntegrityProtectionConfiguration_NvramProtection"=@("New-EC2MacSystemIntegrityProtectionModificationTask")
     "MacSystemIntegrityProtectionStatus"=@("New-EC2MacSystemIntegrityProtectionModificationTask")
     "MaintenanceOptions_AutoRecovery"=@("New-EC2Instance")
+    "MarketType"=@("Get-EC2CapacityManagerSupportabilityScore")
     "MetadataOptions_HttpEndpoint"=@("New-EC2Instance")
     "MetadataOptions_HttpProtocolIpv6"=@("New-EC2Instance")
     "MetadataOptions_HttpToken"=@("New-EC2Instance")
@@ -1719,9 +1811,13 @@ $EC2_map = @{
     "Mode"=@("Edit-EC2AccountVpcEncryptionControl","Edit-EC2VpcEncryptionControl","New-EC2LocalGatewayRouteTable")
     "NatGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "NatGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
+    "NatGatewaySupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
+    "NatSystemRouteSupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
     "NestedVirtualization"=@("Edit-EC2InstanceCpuOption")
     "NetworkInterfaceOptions_Protocol"=@("Edit-EC2VerifiedAccessEndpoint","New-EC2VerifiedAccessEndpoint")
     "NetworkPerformanceOptions_BandwidthWeighting"=@("New-EC2Instance")
+    "NetworkResourceScope_ResourceType"=@("Register-EC2NetworkingFlexCostAllocationPolicy")
+    "NetworkResourceType"=@("New-EC2NetworkingFlexCostAllocationPolicy")
     "NetworkType"=@("New-EC2SecondaryNetwork")
     "OfferingClass"=@("Get-EC2ReservedInstance","Get-EC2ReservedInstancesOffering")
     "OfferingType"=@("Get-EC2ReservedInstance","Get-EC2ReservedInstancesOffering")
@@ -1739,6 +1835,7 @@ $EC2_map = @{
     "Options_Igmpv2Support"=@("New-EC2TransitGatewayMulticastDomain")
     "Options_Ipv6Support"=@("Edit-EC2TransitGatewayVpcAttachment","New-EC2TransitGatewayVpcAttachment")
     "Options_MulticastSupport"=@("New-EC2TransitGateway")
+    "Options_MultipathResilienceMode"=@("Edit-EC2TransitGatewayPeeringAttachment","New-EC2TransitGatewayPeeringAttachment")
     "Options_Protocol"=@("New-EC2TransitGatewayConnect")
     "Options_SecurityGroupReferencingSupport"=@("Edit-EC2TransitGateway","Edit-EC2TransitGatewayVpcAttachment","New-EC2TransitGateway","New-EC2TransitGatewayVpcAttachment")
     "Options_StaticSourcesSupport"=@("New-EC2TransitGatewayMulticastDomain")
@@ -1748,6 +1845,7 @@ $EC2_map = @{
     "OutputFormat"=@("New-EC2CapacityManagerDataExport")
     "PayerResponsibility"=@("Edit-EC2VpcEndpointPayerResponsibility","Edit-EC2VpcEndpointServicePayerResponsibility")
     "Permission"=@("New-EC2NetworkInterfacePermission")
+    "PermissionType"=@("Edit-EC2EndpointServicePermission")
     "PersistRoute"=@("Edit-EC2RouteServer","New-EC2RouteServer")
     "Placement_Tenancy"=@("New-EC2Instance","Request-EC2SpotInstance")
     "PrivateDnsHostnameType"=@("Edit-EC2PrivateDnsNameOption")
@@ -1758,6 +1856,7 @@ $EC2_map = @{
     "PublicIpSource"=@("New-EC2IpamPool")
     "RdsOptions_Protocol"=@("New-EC2VerifiedAccessEndpoint")
     "RebootMigration"=@("Edit-EC2InstanceMaintenanceOption")
+    "RequesterPeeringConnectionOptions_MultipathResilienceMode"=@("Edit-EC2VpcPeeringConnectionOption","New-EC2VpcPeeringConnection")
     "ReservationType"=@("New-EC2SubnetCidrReservation")
     "ReservedCapacityOptions_AllocationStrategy"=@("New-EC2Fleet")
     "ResourceType"=@("Edit-EC2IpamPolicyAllocationRule","Get-EC2IpamPolicyAllocationRule","Get-EC2IpamResourceCidr","New-EC2FlowLog")
@@ -1804,8 +1903,10 @@ $EC2_map = @{
     "VirtualPrivateGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "VirtualPrivateGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
     "VolumeType"=@("Copy-EC2Volume","Edit-EC2Volume","New-EC2Volume")
+    "VpcEncryptionControl_ApiGatewayV2Exclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_EgressOnlyInternetGatewayExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_ElasticFileSystemExclusion"=@("New-EC2Vpc")
+    "VpcEncryptionControl_GlobalAcceleratorExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_InternetGatewayExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_LambdaExclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_Mode"=@("New-EC2Vpc")
@@ -1898,7 +1999,9 @@ $EC2_SelectMap = @{
                "Register-EC2InstanceEventWindow",
                "Register-EC2IpamByoasn",
                "Register-EC2IpamResourceDiscovery",
+               "Register-EC2KmsKeyId",
                "Register-EC2NatGatewayAddress",
+               "Register-EC2NetworkingFlexCostAllocationPolicy",
                "Register-EC2RouteServer",
                "Register-EC2RouteTable",
                "Register-EC2SecurityGroupVpc",
@@ -1984,9 +2087,11 @@ $EC2_SelectMap = @{
                "New-EC2LocalGatewayVirtualInterfaceGroup",
                "New-EC2MacSystemIntegrityProtectionModificationTask",
                "New-EC2ManagedPrefixList",
+               "New-EC2MetricCategory",
                "New-EC2NatGateway",
                "New-EC2NetworkAcl",
                "New-EC2NetworkAclEntry",
+               "New-EC2NetworkingFlexCostAllocationPolicy",
                "New-EC2NetworkInsightsAccessScope",
                "New-EC2NetworkInsightsPath",
                "New-EC2NetworkInterface",
@@ -2021,6 +2126,7 @@ $EC2_SelectMap = @{
                "New-EC2TransitGatewayMeteringPolicy",
                "New-EC2TransitGatewayMeteringPolicyEntry",
                "New-EC2TransitGatewayMulticastDomain",
+               "New-EC2TransitGatewayNetworkFunctionAttachment",
                "New-EC2TransitGatewayPeeringAttachment",
                "New-EC2TransitGatewayPolicyTable",
                "New-EC2TransitGatewayPolicyTableEntry",
@@ -2083,9 +2189,11 @@ $EC2_SelectMap = @{
                "Remove-EC2LocalGatewayVirtualInterface",
                "Remove-EC2LocalGatewayVirtualInterfaceGroup",
                "Remove-EC2ManagedPrefixList",
+               "Remove-EC2MetricCategory",
                "Remove-EC2NatGateway",
                "Remove-EC2NetworkAcl",
                "Remove-EC2NetworkAclEntry",
+               "Remove-EC2NetworkingFlexCostAllocationPolicy",
                "Remove-EC2NetworkInsightsAccessScope",
                "Remove-EC2NetworkInsightsAccessScopeAnalysis",
                "Remove-EC2NetworkInsightsAnalysis",
@@ -2119,6 +2227,7 @@ $EC2_SelectMap = @{
                "Remove-EC2TransitGatewayMeteringPolicy",
                "Remove-EC2TransitGatewayMeteringPolicyEntry",
                "Remove-EC2TransitGatewayMulticastDomain",
+               "Remove-EC2TransitGatewayNetworkFunctionAttachment",
                "Remove-EC2TransitGatewayPeeringAttachment",
                "Remove-EC2TransitGatewayPolicyTable",
                "Remove-EC2TransitGatewayPolicyTableEntry",
@@ -2252,9 +2361,12 @@ $EC2_SelectMap = @{
                "Get-EC2MacHost",
                "Get-EC2MacModificationTask",
                "Get-EC2ManagedPrefixList",
+               "Get-EC2MetricCategoryDetail",
                "Get-EC2MovingAddress",
                "Get-EC2NatGateway",
                "Get-EC2NetworkAcl",
+               "Get-EC2NetworkingFlexCostAllocationPolicyDetail",
+               "Get-EC2NetworkingFlexCostAllocationPolicyAssociationDetail",
                "Get-EC2NetworkInsightsAccessScopeAnalysis",
                "Get-EC2NetworkInsightsAccessScope",
                "Get-EC2NetworkInsightsAnalysis",
@@ -2309,6 +2421,7 @@ $EC2_SelectMap = @{
                "Get-EC2TransitGatewayConnect",
                "Get-EC2TransitGatewayMeteringPolicy",
                "Get-EC2TransitGatewayMulticastDomain",
+               "Get-EC2TransitGatewayNetworkFunctionAttachmentDetail",
                "Get-EC2TransitGatewayPeeringAttachment",
                "Get-EC2TransitGatewayPolicyTable",
                "Get-EC2TransitGatewayRouteTableAnnouncement",
@@ -2381,7 +2494,9 @@ $EC2_SelectMap = @{
                "Unregister-EC2InstanceEventWindow",
                "Unregister-EC2IpamByoasn",
                "Unregister-EC2IpamResourceDiscovery",
+               "Unregister-EC2KmsKeyId",
                "Unregister-EC2NatGatewayAddress",
+               "Unregister-EC2NetworkingFlexCostAllocationPolicy",
                "Unregister-EC2RouteServer",
                "Unregister-EC2RouteTable",
                "Unregister-EC2SecurityGroupVpc",
@@ -2430,6 +2545,7 @@ $EC2_SelectMap = @{
                "Get-EC2CapacityManagerMetricData",
                "Get-EC2CapacityManagerMetricDimension",
                "Get-EC2CapacityManagerMonitoredTagKey",
+               "Get-EC2CapacityManagerSupportabilityScore",
                "Get-EC2CapacityReservationUsage",
                "Get-EC2ClientVpnEndpointAuthorizationPolicy",
                "Get-EC2CoipPoolUsage",
@@ -2445,6 +2561,7 @@ $EC2_SelectMap = @{
                "Get-EC2HostReservationPurchasePreview",
                "Get-EC2ImageAncestry",
                "Get-EC2ImageBlockPublicAccessState",
+               "Get-EC2ImageFinding",
                "Get-EC2InstanceMetadataDefault",
                "Get-EC2InstanceTpmEkPub",
                "Get-EC2InstanceTypesFromInstanceRequirement",
@@ -2472,6 +2589,7 @@ $EC2_SelectMap = @{
                "Get-EC2ManagedPrefixListAssociation",
                "Get-EC2ManagedPrefixListEntry",
                "Get-EC2ManagedResourceVisibility",
+               "Get-EC2NetworkingFlexCostAllocationPolicyVersion",
                "Get-EC2NetworkInsightsAccessScopeAnalysisFinding",
                "Get-EC2NetworkInsightsAccessScopeContent",
                "Get-EC2ReservedInstancesExchangeQuote",
@@ -2483,6 +2601,7 @@ $EC2_SelectMap = @{
                "Get-EC2SnapshotBlockPublicAccessState",
                "Get-EC2SpotPlacementScore",
                "Get-EC2SubnetCidrReservation",
+               "Get-EC2TransitGatewayAttachmentNatConfiguration",
                "Get-EC2TransitGatewayAttachmentPropagation",
                "Get-EC2TransitGatewayMeteringPolicyEntry",
                "Get-EC2TransitGatewayMulticastDomainAssociation",
@@ -2548,6 +2667,8 @@ $EC2_SelectMap = @{
                "Edit-EC2LocalGatewayRoute",
                "Edit-EC2ManagedPrefixList",
                "Edit-EC2ManagedResourceVisibility",
+               "Edit-EC2MetricCategory",
+               "Edit-EC2NetworkingFlexCostAllocationPolicy",
                "Edit-EC2NetworkInterfaceAttribute",
                "Edit-EC2PrivateDnsNameOption",
                "Edit-EC2PublicIpDnsNameOption",
@@ -2562,7 +2683,10 @@ $EC2_SelectMap = @{
                "Edit-EC2TrafficMirrorFilterRule",
                "Edit-EC2TrafficMirrorSession",
                "Edit-EC2TransitGateway",
+               "Edit-EC2TransitGatewayAttachmentNatConfiguration",
                "Edit-EC2TransitGatewayMeteringPolicy",
+               "Edit-EC2TransitGatewayNetworkFunctionAttachment",
+               "Edit-EC2TransitGatewayPeeringAttachment",
                "Edit-EC2TransitGatewayPolicyTableEntry",
                "Edit-EC2TransitGatewayPrefixListReference",
                "Edit-EC2TransitGatewayVpcAttachment",
@@ -2673,8 +2797,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2PasswordData",
-               "Get-EC2InstanceMetadata")
+               "Get-EC2InstanceMetadata",
+               "Get-EC2PasswordData")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap

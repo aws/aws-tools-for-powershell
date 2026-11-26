@@ -182,7 +182,7 @@ $LS_Completers = {
         # Amazon.Lightsail.DistributionMetricName
         "Get-LSDistributionMetricData/MetricName"
         {
-            $v = "BytesDownloaded","BytesUploaded","Http4xxErrorRate","Http5xxErrorRate","Requests","TotalErrorRate"
+            $v = "BytesDownloaded","BytesUploaded","Http4xxErrorRate","Http5xxErrorRate","Requests","TotalErrorRate","WafAllowedRequests","WafBlockedRequests"
             break
         }
 
@@ -229,7 +229,7 @@ $LS_Completers = {
         # Amazon.Lightsail.InstanceMetricName
         "Get-LSInstanceMetricData/MetricName"
         {
-            $v = "BurstCapacityPercentage","BurstCapacityTime","CPUUtilization","MetadataNoToken","NetworkIn","NetworkOut","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System"
+            $v = "BurstCapacityPercentage","BurstCapacityTime","CPUUtilization","DiskQueueLength","DiskReadBytes","DiskReadOps","DiskTotalReadTime","DiskTotalWriteTime","DiskWriteBytes","DiskWriteOps","MetadataNoToken","NetworkIn","NetworkOut","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System"
             break
         }
 
@@ -263,7 +263,7 @@ $LS_Completers = {
         # Amazon.Lightsail.MetricName
         "Add-LSAlarm/MetricName"
         {
-            $v = "BurstCapacityPercentage","BurstCapacityTime","ClientTLSNegotiationErrorCount","CPUUtilization","DatabaseConnections","DiskQueueDepth","FreeableMemory","FreeStorageSpace","HealthyHostCount","HTTPCode_Instance_2XX_Count","HTTPCode_Instance_3XX_Count","HTTPCode_Instance_4XX_Count","HTTPCode_Instance_5XX_Count","HTTPCode_LB_4XX_Count","HTTPCode_LB_5XX_Count","InstanceResponseTime","NetworkIn","NetworkOut","NetworkReceiveThroughput","NetworkTransmitThroughput","RejectedConnectionCount","RequestCount","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System","SwapUsage","UnhealthyHostCount"
+            $v = "BurstCapacityPercentage","BurstCapacityTime","ClientTLSNegotiationErrorCount","CPUUtilization","DatabaseConnections","DiskQueueDepth","DiskQueueLength","DiskReadBytes","DiskReadOps","DiskTotalReadTime","DiskTotalWriteTime","DiskWriteBytes","DiskWriteOps","FreeableMemory","FreeStorageSpace","HealthyHostCount","HTTPCode_Instance_2XX_Count","HTTPCode_Instance_3XX_Count","HTTPCode_Instance_4XX_Count","HTTPCode_Instance_5XX_Count","HTTPCode_LB_4XX_Count","HTTPCode_LB_5XX_Count","InstanceResponseTime","NetworkIn","NetworkOut","NetworkReceiveThroughput","NetworkTransmitThroughput","RejectedConnectionCount","RequestCount","StatusCheckFailed","StatusCheckFailed_Instance","StatusCheckFailed_System","SwapUsage","UnhealthyHostCount"
             break
         }
 
@@ -345,7 +345,14 @@ $LS_Completers = {
         # Amazon.Lightsail.ResourceType
         "Set-LSIpAddressType/ResourceType"
         {
-            $v = "Alarm","Bucket","Certificate","CloudFormationStackRecord","ContactMethod","ContainerService","Disk","DiskSnapshot","Distribution","Domain","ExportSnapshotRecord","Instance","InstanceSnapshot","KeyPair","LoadBalancer","LoadBalancerTlsCertificate","PeeredVpc","RelationalDatabase","RelationalDatabaseSnapshot","StaticIp"
+            $v = "Alarm","Bucket","Certificate","CloudFormationStackRecord","ContactMethod","ContainerService","Disk","DiskSnapshot","Distribution","Domain","ExportSnapshotRecord","Instance","InstanceSnapshot","KeyPair","LoadBalancer","LoadBalancerTlsCertificate","PeeredVpc","RelationalDatabase","RelationalDatabaseSnapshot","StaticIp","Subdomain"
+            break
+        }
+
+        # Amazon.Lightsail.SubdomainAssociationAction
+        "Update-LSSubdomainAssociation/Action"
+        {
+            $v = "ASSOCIATE","DISASSOCIATE","TRANSFER"
             break
         }
 
@@ -377,6 +384,7 @@ $LS_Completers = {
 $LS_map = @{
     "Access"=@("Set-LSResourceAccessForBucket")
     "AccessRules_GetObject"=@("Update-LSBucket")
+    "Action"=@("Update-LSSubdomainAssociation")
     "AddOnRequest_AddOnType"=@("Enable-LSAddOn")
     "AddOnType"=@("Disable-LSAddOn")
     "AppCategory"=@("Get-LSBlueprintList","Get-LSBundleList")
@@ -462,6 +470,7 @@ $LS_SelectMap = @{
                "Add-LSInstancesToLoadBalancer",
                "Add-LSLoadBalancerTlsCertificate",
                "Mount-LSStaticIp",
+               "Test-LSSubdomainAvailability",
                "Close-LSInstancePublicPort",
                "Copy-LSSnapshot",
                "New-LSBucket",
@@ -488,6 +497,7 @@ $LS_SelectMap = @{
                "New-LSRelationalDatabase",
                "New-LSRelationalDatabaseFromSnapshot",
                "New-LSRelationalDatabaseSnapshot",
+               "New-LSSubdomain",
                "Remove-LSAlarm",
                "Remove-LSAutoSnapshot",
                "Remove-LSBucket",
@@ -509,6 +519,7 @@ $LS_SelectMap = @{
                "Remove-LSLoadBalancerTlsCertificate",
                "Remove-LSRelationalDatabase",
                "Remove-LSRelationalDatabaseSnapshot",
+               "Remove-LSSubdomain",
                "Dismount-LSCertificateFromDistribution",
                "Dismount-LSDisk",
                "Dismount-LSInstancesFromLoadBalancer",
@@ -583,6 +594,7 @@ $LS_SelectMap = @{
                "Get-LSSetupHistory",
                "Get-LSStaticIp",
                "Get-LSStaticIpList",
+               "Get-LSSubdomain",
                "Import-LSKeyPair",
                "Test-LSVpcPeered",
                "Open-LSInstancePublicPort",
@@ -617,7 +629,8 @@ $LS_SelectMap = @{
                "Update-LSInstanceMetadataOption",
                "Update-LSLoadBalancerAttribute",
                "Update-LSRelationalDatabase",
-               "Update-LSRelationalDatabaseParameter")
+               "Update-LSRelationalDatabaseParameter",
+               "Update-LSSubdomainAssociation")
 }
 
 _awsArgumentCompleterRegistration $LS_SelectCompleters $LS_SelectMap

@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Oracle Database@Amazon Web Services
+# Argument completions for service odb
 
 
 $ODB_Completers = {
@@ -188,6 +188,13 @@ $ODB_Completers = {
             break
         }
 
+        # Amazon.Odb.ExascaleDbStorageVaultType
+        "Get-ODBExascaleDbStorageVaultList/VaultType"
+        {
+            $v = "DEDICATED_INFRASTRUCTURE","EXASCALE_INFRASTRUCTURE"
+            break
+        }
+
         # Amazon.Odb.ExternalIdType
         {
             ($_ -eq "New-ODBAutonomousDatabase/AdminPasswordSourceConfiguration_CustomerManagedAwsSecret_ExternalIdType") -Or
@@ -208,6 +215,8 @@ $ODB_Completers = {
             ($_ -eq "New-ODBCloudVmCluster/LicenseModel") -Or
             ($_ -eq "New-ODBExadbVmCluster/LicenseModel") -Or
             ($_ -eq "Update-ODBAutonomousDatabase/LicenseModel") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/LicenseModel") -Or
+            ($_ -eq "Update-ODBCloudVmCluster/LicenseModel") -Or
             ($_ -eq "Update-ODBExadbVmCluster/LicenseModel")
         }
         {
@@ -229,6 +238,7 @@ $ODB_Completers = {
         {
             ($_ -eq "New-ODBCloudAutonomousVmCluster/MaintenanceWindow_PatchingMode") -Or
             ($_ -eq "New-ODBCloudExadataInfrastructure/MaintenanceWindow_PatchingMode") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/MaintenanceWindow_PatchingMode") -Or
             ($_ -eq "Update-ODBCloudExadataInfrastructure/MaintenanceWindow_PatchingMode")
         }
         {
@@ -247,6 +257,7 @@ $ODB_Completers = {
         {
             ($_ -eq "New-ODBCloudAutonomousVmCluster/MaintenanceWindow_Preference") -Or
             ($_ -eq "New-ODBCloudExadataInfrastructure/MaintenanceWindow_Preference") -Or
+            ($_ -eq "Update-ODBCloudAutonomousVmCluster/MaintenanceWindow_Preference") -Or
             ($_ -eq "Update-ODBCloudExadataInfrastructure/MaintenanceWindow_Preference")
         }
         {
@@ -312,6 +323,16 @@ $ODB_Completers = {
             break
         }
 
+        # Amazon.Odb.VmStorageType
+        {
+            ($_ -eq "New-ODBCloudVmCluster/VmBackupStorageType") -Or
+            ($_ -eq "New-ODBCloudVmCluster/VmFileSystemStorageType")
+        }
+        {
+            $v = "EXASCALE","LOCAL"
+            break
+        }
+
         # Amazon.Odb.WalletPasswordSource
         "New-ODBAutonomousDatabaseWallet/PasswordSource"
         {
@@ -346,10 +367,10 @@ $ODB_map = @{
     "EncryptionKeyConfiguration_AwsEncryptionKey_ExternalIdType"=@("New-ODBAutonomousDatabase","Update-ODBAutonomousDatabase")
     "EncryptionKeyProvider"=@("New-ODBAutonomousDatabase","Update-ODBAutonomousDatabase")
     "KmsAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
-    "LicenseModel"=@("New-ODBAutonomousDatabase","New-ODBCloudAutonomousVmCluster","New-ODBCloudVmCluster","New-ODBExadbVmCluster","Update-ODBAutonomousDatabase","Update-ODBExadbVmCluster")
+    "LicenseModel"=@("New-ODBAutonomousDatabase","New-ODBCloudAutonomousVmCluster","New-ODBCloudVmCluster","New-ODBExadbVmCluster","Update-ODBAutonomousDatabase","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudVmCluster","Update-ODBExadbVmCluster")
     "LongTermBackupSchedule_RepeatCadence"=@("Update-ODBAutonomousDatabase")
-    "MaintenanceWindow_PatchingMode"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudExadataInfrastructure")
-    "MaintenanceWindow_Preference"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudExadataInfrastructure")
+    "MaintenanceWindow_PatchingMode"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudExadataInfrastructure")
+    "MaintenanceWindow_Preference"=@("New-ODBCloudAutonomousVmCluster","New-ODBCloudExadataInfrastructure","Update-ODBCloudAutonomousVmCluster","Update-ODBCloudExadataInfrastructure")
     "OpenMode"=@("Update-ODBAutonomousDatabase")
     "PasswordSource"=@("New-ODBAutonomousDatabaseWallet")
     "PasswordSourceConfiguration_CustomerManagedAwsSecret_ExternalIdType"=@("New-ODBAutonomousDatabaseWallet")
@@ -370,6 +391,9 @@ $ODB_map = @{
     "StsAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
     "Type"=@("Get-ODBAutonomousDatabaseBackupList")
     "UpdateAction"=@("Update-ODBExadbVmCluster")
+    "VaultType"=@("Get-ODBExascaleDbStorageVaultList")
+    "VmBackupStorageType"=@("New-ODBCloudVmCluster")
+    "VmFileSystemStorageType"=@("New-ODBCloudVmCluster")
     "WalletType"=@("New-ODBAutonomousDatabaseWallet")
     "ZeroEtlAccess"=@("New-ODBOdbNetwork","Update-ODBOdbNetwork")
 }
@@ -426,6 +450,7 @@ $ODB_SelectCompleters = {
 $ODB_SelectMap = @{
     "Select"=@("Approve-ODBMarketplaceRegistration",
                "Add-ODBIamRoleToResource",
+               "Add-ODBVirtualMachinesToCloudVmCluster",
                "Add-ODBVirtualMachinesToExadbVmCluster",
                "New-ODBAutonomousDatabase",
                "New-ODBAutonomousDatabaseBackup",
@@ -447,6 +472,7 @@ $ODB_SelectMap = @{
                "Remove-ODBOdbNetwork",
                "Remove-ODBOdbPeeringConnection",
                "Remove-ODBIamRoleFromResource",
+               "Remove-ODBVirtualMachinesFromCloudVmCluster",
                "Remove-ODBVirtualMachinesFromExadbVmCluster",
                "Start-ODBAutonomousDatabaseFailover",
                "Get-ODBAutonomousDatabase",
@@ -468,6 +494,7 @@ $ODB_SelectMap = @{
                "Get-ODBAutonomousDatabaseCharacterSetList",
                "Get-ODBAutonomousDatabaseCloneList",
                "Get-ODBAutonomousDatabasePeerList",
+               "Get-ODBAutonomousDatabaseRefreshableCloneList",
                "Get-ODBAutonomousDatabaseList",
                "Get-ODBAutonomousDatabaseVersionList",
                "Get-ODBAutonomousVirtualMachineList",
@@ -491,6 +518,7 @@ $ODB_SelectMap = @{
                "Restore-ODBAutonomousDatabase",
                "Invoke-ODBAutonomousDatabaseShrink",
                "Start-ODBAutonomousDatabase",
+               "Start-ODBAutonomousDatabaseRefresh",
                "Start-ODBDbNode",
                "Stop-ODBAutonomousDatabase",
                "Stop-ODBDbNode",
@@ -499,8 +527,12 @@ $ODB_SelectMap = @{
                "Remove-ODBResourceTag",
                "Update-ODBAutonomousDatabase",
                "Update-ODBAutonomousDatabaseBackup",
+               "Update-ODBCloudAutonomousVmCluster",
                "Update-ODBCloudExadataInfrastructure",
+               "Update-ODBCloudExadataInfrastructureStorageCapacity",
+               "Update-ODBCloudVmCluster",
                "Update-ODBExadbVmCluster",
+               "Update-ODBExascaleCloudExadataInfrastructure",
                "Update-ODBExascaleDbStorageVault",
                "Update-ODBOdbNetwork",
                "Update-ODBOdbPeeringConnection")

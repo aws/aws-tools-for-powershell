@@ -1,4 +1,1479 @@
-﻿### 5.0.318 (2026-10-14 19:08Z)
+﻿### 5.0.345 (2026-11-25 19:58Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.11.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Elastic Load Balancing for Envoy. Added cmdlets to support the service. Cmdlets for the service have the noun prefix ELBP and can be listed using the command 'Get-AWSCmdletName -Service ELBP'.
+
+### 5.0.344 (2026-11-24 20:00Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.10.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock AgentCore
+    * Modified cmdlet Invoke-BACWebSearch: added parameter UserLocation_Country.
+  * Cmdlets that run in a PowerShell remoting or job session now write a warning, once per cmdlet per session, when their output contains values the service marks sensitive. The session that receives the output hides those values from display only if it has imported the AWS Tools for PowerShell modules. Cmdlet output is unchanged. To silence the warning, use -WarningAction SilentlyContinue.
+  * The text shown in place of a sensitive value changed from `*** sensitive data redacted from host ***` to `*** sensitive data hidden from display ***`. Scripts that match the old text need to be updated.
+
+### 5.0.343 (2026-11-23 21:05Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.9.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon FSx
+    * Added cmdlet Get-FSXClusterPeerDetail leveraging the DescribeClusterPeers service API.
+    * Added cmdlet Get-FSXSnapmirrorPolicyDetail leveraging the DescribeSnapmirrorPolicies service API.
+    * Added cmdlet Get-FSXSnapmirrorRelationshipDetail leveraging the DescribeSnapmirrorRelationships service API.
+    * Added cmdlet Get-FSXSnapshotPolicyDetail leveraging the DescribeSnapshotPolicies service API.
+    * Added cmdlet Get-FSXStorageVirtualMachinePeerDetail leveraging the DescribeStorageVirtualMachinePeers service API.
+    * Added cmdlet New-FSXClusterPeer leveraging the CreateClusterPeer service API.
+    * Added cmdlet New-FSXSnapmirrorPolicy leveraging the CreateSnapmirrorPolicy service API.
+    * Added cmdlet New-FSXSnapmirrorRelationship leveraging the CreateSnapmirrorRelationship service API.
+    * Added cmdlet New-FSXSnapshotPolicy leveraging the CreateSnapshotPolicy service API.
+    * Added cmdlet New-FSXStorageVirtualMachinePeer leveraging the CreateStorageVirtualMachinePeer service API.
+    * Added cmdlet Remove-FSXClusterPeer leveraging the DeleteClusterPeer service API.
+    * Added cmdlet Remove-FSXSnapmirrorPolicy leveraging the DeleteSnapmirrorPolicy service API.
+    * Added cmdlet Remove-FSXSnapmirrorRelationship leveraging the DeleteSnapmirrorRelationship service API.
+    * Added cmdlet Remove-FSXSnapshotPolicy leveraging the DeleteSnapshotPolicy service API.
+    * Added cmdlet Remove-FSXStorageVirtualMachinePeer leveraging the DeleteStorageVirtualMachinePeer service API.
+    * Added cmdlet Update-FSXClusterPeer leveraging the UpdateClusterPeer service API.
+    * Added cmdlet Update-FSXSnapmirrorPolicy leveraging the UpdateSnapmirrorPolicy service API.
+    * Added cmdlet Update-FSXSnapmirrorRelationship leveraging the UpdateSnapmirrorRelationship service API.
+    * Added cmdlet Update-FSXSnapshotPolicy leveraging the UpdateSnapshotPolicy service API.
+    * Added cmdlet Update-FSXStorageVirtualMachinePeer leveraging the UpdateStorageVirtualMachinePeer service API.
+    * Modified cmdlet New-FSXSnapshot: added parameters OntapConfiguration_ExpiryTime, OntapConfiguration_SnaplockExpiryTime and OntapConfiguration_SnapmirrorLabel.
+    * Modified cmdlet New-FSXVolume: added parameters OntapConfiguration_CloneConfiguration_ParentVolumeId and OntapConfiguration_CloneConfiguration_SnapshotId.
+    * Modified cmdlet New-FSXVolumeFromBackup: added parameters OntapConfiguration_CloneConfiguration_ParentVolumeId and OntapConfiguration_CloneConfiguration_SnapshotId.
+    * Modified cmdlet Update-FSXSnapshot: added parameters OntapConfiguration_ExpiryTime, OntapConfiguration_SnaplockExpiryTime and OntapConfiguration_SnapmirrorLabel.
+    * Modified cmdlet Update-FSXVolume: added parameter OntapConfiguration_CloneConfiguration_SplitAction.
+
+### 5.0.342 (2026-11-21 01:22Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.8.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon QuickSight
+    * Added cmdlet Get-QSAccessControlApplicationDetail leveraging the DescribeAccessControlApplication service API.
+    * Added cmdlet Get-QSAccessControlApplicationList leveraging the ListAccessControlApplications service API.
+    * Added cmdlet Get-QSInboundConnectorApplicationAssociationList leveraging the ListInboundConnectorApplicationAssociations service API.
+    * Added cmdlet Get-QSInboundConnectorDetail leveraging the DescribeInboundConnector service API.
+    * Added cmdlet Get-QSInboundConnectorList leveraging the ListInboundConnectors service API.
+    * Added cmdlet Get-QSKnowledgeBaseRefreshScheduleDetail leveraging the DescribeKnowledgeBaseRefreshSchedule service API.
+    * Added cmdlet Get-QSKnowledgeBaseRefreshScheduleList leveraging the ListKnowledgeBaseRefreshSchedules service API.
+    * Added cmdlet Get-QSPolicyAssignment leveraging the GetPolicyAssignment service API.
+    * Added cmdlet Get-QSPrincipalsForPolicyList leveraging the ListPrincipalsForPolicy service API.
+    * Added cmdlet New-QSAccessControlApplication leveraging the CreateAccessControlApplication service API.
+    * Added cmdlet New-QSAccessControlApplicationSecret leveraging the CreateAccessControlApplicationSecret service API.
+    * Added cmdlet New-QSInboundConnector leveraging the CreateInboundConnector service API.
+    * Added cmdlet New-QSKnowledgeBaseRefreshSchedule leveraging the CreateKnowledgeBaseRefreshSchedule service API.
+    * Added cmdlet Remove-QSAccessControlApplication leveraging the DeleteAccessControlApplication service API.
+    * Added cmdlet Remove-QSAccessControlApplicationSecret leveraging the DeleteAccessControlApplicationSecret service API.
+    * Added cmdlet Remove-QSInboundConnector leveraging the DeleteInboundConnector service API.
+    * Added cmdlet Remove-QSKnowledgeBaseRefreshSchedule leveraging the DeleteKnowledgeBaseRefreshSchedule service API.
+    * Added cmdlet Remove-QSPolicyAssignment leveraging the DeletePolicyAssignment service API.
+    * Added cmdlet Remove-QSPolicyAssignmentByPolicyBatch leveraging the BatchDeletePolicyAssignmentByPolicy service API.
+    * Added cmdlet Update-QSAccessControlApplication leveraging the UpdateAccessControlApplication service API.
+    * Added cmdlet Update-QSAccessControlApplicationSecret leveraging the UpdateAccessControlApplicationSecret service API.
+    * Added cmdlet Update-QSInboundConnector leveraging the UpdateInboundConnector service API.
+    * Added cmdlet Update-QSInboundConnectorApplicationAssociation leveraging the UpdateInboundConnectorApplicationAssociations service API.
+    * Added cmdlet Update-QSKnowledgeBaseRefreshSchedule leveraging the UpdateKnowledgeBaseRefreshSchedule service API.
+    * Added cmdlet Write-QSPolicyAssignment leveraging the PutPolicyAssignment service API.
+    * Added cmdlet Write-QSPolicyAssignmentByPolicyBatch leveraging the BatchPutPolicyAssignmentByPolicy service API.
+    * Modified cmdlet New-QSCustomPermission: added parameters Capabilities_CreateAndUpdateLocalMCPAction, Capabilities_LocalMCPAction and Capabilities_UseLocalMCPAction.
+    * Modified cmdlet New-QSDataSet: added parameter UnmaterializedCalculatedColumn.
+    * Modified cmdlet New-QSDataSource: added parameter DataSourceParameters_RedshiftParameters_FederatedCatalog.
+    * Modified cmdlet Update-QSCustomPermission: added parameters Capabilities_CreateAndUpdateLocalMCPAction, Capabilities_LocalMCPAction and Capabilities_UseLocalMCPAction.
+    * Modified cmdlet Update-QSDataSet: added parameter UnmaterializedCalculatedColumn.
+    * Modified cmdlet Update-QSDataSource: added parameter DataSourceParameters_RedshiftParameters_FederatedCatalog.
+  * Amazon SageMaker Service
+    * Added cmdlet Get-SMCapacityReservationDetail leveraging the DescribeCapacityReservation service API.
+    * Added cmdlet Get-SMCapacityReservationList leveraging the ListCapacityReservations service API.
+    * Added cmdlet Get-SMCapacityReservationUsage leveraging the GetCapacityReservationUsage service API.
+    * Added cmdlet Get-SMResourceAssociationDetail leveraging the DescribeResourceAssociations service API.
+
+### 5.0.341 (2026-11-20 20:46Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.7.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Agent Discovery. Added cmdlets to support the service. Cmdlets for the service have the noun prefix AGDS and can be listed using the command 'Get-AWSCmdletName -Service AGDS'.
+  * Agent Registry Control
+    * Added cmdlet Add-AGRCPublisher leveraging the AssociatePublisher service API.
+    * Added cmdlet Get-AGRCPublisher leveraging the GetPublisher service API.
+    * Added cmdlet Get-AGRCPublisherAssociationList leveraging the ListPublisherAssociations service API.
+    * Added cmdlet Get-AGRCPublisherList leveraging the ListPublishers service API.
+    * Added cmdlet New-AGRCPublisher leveraging the CreatePublisher service API.
+    * Added cmdlet Remove-AGRCPublisher leveraging the DeletePublisher service API.
+    * Added cmdlet Test-AGRCPublisher leveraging the ValidatePublisher service API.
+    * Added cmdlet Unregister-AGRCPublisher leveraging the DisassociatePublisher service API.
+    * Added cmdlet Update-AGRCPublisherAssociationApprovalStatus leveraging the UpdatePublisherAssociationApprovalStatus service API.
+    * Modified cmdlet New-AGRCRegistryRecord: added parameters Descriptors_SignatureAgentCard_AdditionalData_Category, Descriptors_SignatureAgentCard_Data, Descriptors_SignatureAgentCard_DataSchemaVersion, Descriptors_SignatureAgentCard_Source_FromUrl_CredentialProviderConfiguration and Descriptors_SignatureAgentCard_Source_FromUrl_Url.
+    * Modified cmdlet Update-AGRCRegistryRecord: added parameters Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_AdditionalData_OptionalValue_Category_OptionalValue, Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_Data_OptionalValue, Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_DataSchemaVersion_OptionalValue, Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_Source_OptionalValue_FromUrl_CredentialProviderConfiguration and Descriptors_OptionalValue_SignatureAgentCard_OptionalValue_Source_OptionalValue_FromUrl_Url.
+  * Amazon Bedrock
+    * Added cmdlet Get-BDRAccountDataRetentionStorage leveraging the GetAccountDataRetentionStorage service API.
+    * Added cmdlet Get-BDROrganizationDataRetentionStorage leveraging the GetOrganizationDataRetentionStorage service API.
+    * Added cmdlet Get-BDRProject leveraging the GetProject service API.
+    * Added cmdlet Get-BDRProjectDataRetentionStorage leveraging the GetProjectDataRetentionStorage service API.
+    * Added cmdlet Get-BDRProjectList leveraging the ListProjects service API.
+    * Added cmdlet Get-BDRTrustedAccessProgram leveraging the GetTrustedAccessProgram service API.
+    * Added cmdlet Get-BDRTrustedAccessProgramAccountEnrollment leveraging the GetTrustedAccessProgramAccountEnrollment service API.
+    * Added cmdlet Get-BDRTrustedAccessProgramList leveraging the ListTrustedAccessPrograms service API.
+    * Added cmdlet Get-BDRTrustedAccessProgramOrganizationEnrollment leveraging the GetTrustedAccessProgramOrganizationEnrollment service API.
+    * Added cmdlet Get-BDRTrustedAccessProgramProjectEnrollment leveraging the GetTrustedAccessProgramProjectEnrollment service API.
+    * Added cmdlet New-BDRProject leveraging the CreateProject service API.
+    * Added cmdlet Remove-BDRAccountDataRetentionStorage leveraging the DeleteAccountDataRetentionStorage service API.
+    * Added cmdlet Remove-BDROrganizationDataRetentionStorage leveraging the DeleteOrganizationDataRetentionStorage service API.
+    * Added cmdlet Remove-BDRProjectDataRetentionStorage leveraging the DeleteProjectDataRetentionStorage service API.
+    * Added cmdlet Set-BDRProjectAsArchived leveraging the ArchiveProject service API.
+    * Added cmdlet Start-BDRTrustedAccessProgramAccountApplication leveraging the StartTrustedAccessProgramAccountApplication service API.
+    * Added cmdlet Start-BDRTrustedAccessProgramOrganizationApplication leveraging the StartTrustedAccessProgramOrganizationApplication service API.
+    * Added cmdlet Start-BDRTrustedAccessProgramProjectApplication leveraging the StartTrustedAccessProgramProjectApplication service API.
+    * Added cmdlet Update-BDRProject leveraging the UpdateProject service API.
+    * Added cmdlet Write-BDRAccountDataRetentionStorage leveraging the PutAccountDataRetentionStorage service API.
+    * Added cmdlet Write-BDROrganizationDataRetentionStorage leveraging the PutOrganizationDataRetentionStorage service API.
+    * Added cmdlet Write-BDRProjectDataRetentionStorage leveraging the PutProjectDataRetentionStorage service API.
+    * Added cmdlet Write-BDRTrustedAccessProgramAccountEnrollment leveraging the PutTrustedAccessProgramAccountEnrollment service API.
+    * Added cmdlet Write-BDRTrustedAccessProgramOrganizationEnrollment leveraging the PutTrustedAccessProgramOrganizationEnrollment service API.
+    * Added cmdlet Write-BDRTrustedAccessProgramProjectEnrollment leveraging the PutTrustedAccessProgramProjectEnrollment service API.
+    * Modified cmdlet Get-BDRFoundationModel: added parameter ProjectIdentifier.
+    * Modified cmdlet Get-BDRFoundationModelList: added parameter ProjectIdentifier.
+    * Modified cmdlet Get-BDRInferenceProfile: added parameter ProjectIdentifier.
+    * Modified cmdlet Get-BDRInferenceProfileList: added parameter ProjectIdentifier.
+  * Amazon Bedrock Runtime
+    * Modified cmdlet Invoke-BDRRConverse: added parameter ProjectIdentifier.
+    * Modified cmdlet Invoke-BDRRConverseStream: added parameter ProjectIdentifier.
+    * Modified cmdlet Invoke-BDRRModel: added parameter ProjectIdentifier.
+    * Modified cmdlet Invoke-BDRRModelWithResponseStream: added parameter ProjectIdentifier.
+  * Amazon DataZone
+    * Added cmdlet Update-DZAssetOwner leveraging the UpdateAssetOwner service API.
+    * Modified cmdlet Update-DZProject: added parameter ProjectProfileAction.
+  * Amazon Omics
+    * Modified cmdlet Start-OMICSRun: added parameters ParametersUri and RequesterPaysEnabled.
+    * Modified cmdlet Start-OMICSRunBatch: added parameter DefaultRunSetting_RequesterPaysEnabled.
+  * Amazon Route 53
+    * Added cmdlet Get-R53HostedZoneChangeBatch leveraging the GetHostedZoneChangeBatch service API.
+    * Added cmdlet Get-R53HostedZoneChangeBatchList leveraging the ListHostedZoneChangeBatches service API.
+    * Added cmdlet Get-R53ResourceRecordSetChangeList leveraging the ListResourceRecordSetChanges service API.
+    * Added cmdlet Update-R53HostedZoneTier leveraging the UpdateHostedZoneTier service API.
+    * Modified cmdlet New-R53HostedZone: added parameters ChangeGuardrail, EnablePublicDNSFallback and HostedZoneConfig_HostedZoneTier.
+    * Modified cmdlet Update-R53HostedZoneFeature: added parameters ChangeGuardrail, DryRun and EnablePublicDNSFallback.
+  * Amazon SageMaker Gateway Runtime. Added cmdlets to support the service. Cmdlets for the service have the noun prefix SMGWR and can be listed using the command 'Get-AWSCmdletName -Service SMGWR'.
+  * Amazon SageMaker Service
+    * Added cmdlet Add-SMInferenceGateway leveraging the AddInferenceGateway service API.
+    * Added cmdlet Get-SMGlobalInferenceGatewayDetail leveraging the DescribeGlobalInferenceGateway service API.
+    * Added cmdlet Get-SMGlobalInferenceGatewayList leveraging the ListGlobalInferenceGateways service API.
+    * Added cmdlet Get-SMInferenceGatewayList leveraging the ListInferenceGateways service API.
+    * Added cmdlet Move-SMClusterNode leveraging the MoveClusterNodes service API.
+    * Added cmdlet New-SMGlobalInferenceGateway leveraging the CreateGlobalInferenceGateway service API.
+    * Added cmdlet Remove-SMGlobalInferenceGateway leveraging the DeleteGlobalInferenceGateway service API.
+    * Added cmdlet Remove-SMInferenceGateway leveraging the RemoveInferenceGateway service API.
+    * Added cmdlet Update-SMGlobalInferenceGateway leveraging the UpdateGlobalInferenceGateway service API.
+  * Amazon Simple Systems Manager (SSM)
+    * Modified cmdlet New-SSMDocument: added parameter CloudProvider.
+    * Modified cmdlet Update-SSMDocument: added parameter CloudProvider.
+  * Amazon Textract
+    * Added cmdlet Get-TXTBlueprint leveraging the GetBlueprint service API.
+    * Added cmdlet Get-TXTBlueprintList leveraging the ListBlueprints service API.
+    * Added cmdlet Get-TXTDocumentInsight leveraging the GetDocumentInsights service API.
+    * Added cmdlet Get-TXTProject leveraging the GetProject service API.
+    * Added cmdlet Get-TXTProjectList leveraging the ListProjects service API.
+    * Added cmdlet New-TXTBlueprint leveraging the CreateBlueprint service API.
+    * Added cmdlet New-TXTBlueprintVersion leveraging the CreateBlueprintVersion service API.
+    * Added cmdlet New-TXTProject leveraging the CreateProject service API.
+    * Added cmdlet Remove-TXTBlueprint leveraging the DeleteBlueprint service API.
+    * Added cmdlet Remove-TXTProject leveraging the DeleteProject service API.
+    * Added cmdlet Start-TXTDocumentInsight leveraging the StartDocumentInsights service API.
+    * Added cmdlet Update-TXTBlueprint leveraging the UpdateBlueprint service API.
+    * Added cmdlet Update-TXTProject leveraging the UpdateProject service API.
+  * Amazon Transcribe Service
+    * Added cmdlet Invoke-TRSTranscribeAudio leveraging the TranscribeAudio service API.
+  * APIPortal. Added cmdlets to support the service. Cmdlets for the service have the noun prefix APIP and can be listed using the command 'Get-AWSCmdletName -Service APIP'.
+  * AWS Backup
+    * Modified cmdlet Update-BAKRegionSetting: added parameter ResourceTypeOptInIncremental.
+  * GLUE
+    * [Breaking Change] Removed cmdlets Remove-GLUEAssetType and Write-GLUEAssetType.
+    * [Breaking Change] Modified cmdlet Search-GLUEAsset: removed parameter FilterClause_AttributeFilter_Operator; added parameter FilterClause_AttributeFilter_Comparator.
+    * [Breaking Change] Modified cmdlet Write-GLUEAttachment: removed parameter FormTypeId; added parameter FormTypeIdentifier.
+  * AWS Marketplace Discovery
+    * Added cmdlet Get-MKTDListingAttributeList leveraging the ListListingAttributes service API.
+  * AWS Network Firewall
+    * Modified cmdlet Get-NWFWFirewall: added parameter FirewallType.
+    * Modified cmdlet Get-NWFWFirewallList: added parameter FirewallType.
+    * Modified cmdlet Get-NWFWLoggingConfiguration: added parameter FirewallType.
+    * Modified cmdlet Join-NWFWAvailabilityZone: added parameter FirewallType.
+    * Modified cmdlet New-NWFWFirewall: added parameter IgwFirewallConfiguration_EnforcementMode.
+    * Modified cmdlet Register-NWFWFirewallPolicy: added parameter FirewallType.
+    * Modified cmdlet Remove-NWFWAvailabilityZone: added parameter FirewallType.
+    * Modified cmdlet Remove-NWFWFirewall: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWFirewallAnalysisSetting: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWFirewallDeleteProtection: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWFirewallDescription: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWFirewallEncryptionConfiguration: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWFirewallPolicyChangeProtection: added parameter FirewallType.
+    * Modified cmdlet Update-NWFWLoggingConfiguration: added parameter FirewallType.
+  * AWS Network Security Manager Customer API
+    * Added cmdlet Get-NSMEntityCoverageList leveraging the ListEntityCoverages service API.
+    * Added cmdlet Get-NSMProtectedResourceCoverageList leveraging the ListProtectedResourceCoverages service API.
+    * Modified cmdlet Get-NSMTemplateList: added parameter TemplateOwner.
+    * Modified cmdlet New-NSMPolicy: added parameters PolicyConfiguration_IgwFirewallConfig_DefaultSubnetConnectivity and PolicyConfiguration_IgwFirewallConfig_SubnetConnectivityOverride.
+    * Modified cmdlet New-NSMScope: added parameter SpecializedScopeType.
+    * Modified cmdlet Update-NSMPolicy: added parameters PolicyConfiguration_IgwFirewallConfig_DefaultSubnetConnectivity and PolicyConfiguration_IgwFirewallConfig_SubnetConnectivityOverride.
+  * AWS Parallel Computing Service
+    * Modified cmdlet New-PCSComputeNodeGroup: added parameters InstanceHealthChecks_DeepHealthChecks_OnStart_Profile, InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction, InstanceHealthChecks_HealthMonitoring_Mode and InstanceHealthChecks_HealthMonitoring_RepairAction.
+    * Modified cmdlet Update-PCSComputeNodeGroup: added parameters InstanceHealthChecks_DeepHealthChecks_OnStart_Profile, InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction, InstanceHealthChecks_HealthMonitoring_Mode and InstanceHealthChecks_HealthMonitoring_RepairAction.
+  * AWS Payments. Added cmdlets to support the service. Cmdlets for the service have the noun prefix PAYM and can be listed using the command 'Get-AWSCmdletName -Service PAYM'.
+  * AWS WAFV2
+    * Added cmdlet Get-WAF2Event leveraging the GetEvent service API.
+    * Added cmdlet Get-WAF2EventActor leveraging the GetEventActor service API.
+    * Added cmdlet Get-WAF2EventActorList leveraging the ListEventActors service API.
+    * Added cmdlet Get-WAF2EventList leveraging the ListEvents service API.
+    * Added cmdlet Get-WAF2EventsByWebACLList leveraging the ListEventsByWebACL service API.
+  * CloudWatch Observability Admin Service
+    * Modified cmdlet New-CWOADMNCentralizationRuleForOrganization: added parameter Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection.
+    * Modified cmdlet Update-CWOADMNCentralizationRuleForOrganization: added parameter Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection.
+  * Compute Optimizer Automation
+    * Added cmdlet Get-COAOrganizationalUnitList leveraging the ListOrganizationalUnits service API.
+    * Added cmdlet Get-COAOrganizationEnrollmentConfigurationList leveraging the ListOrganizationEnrollmentConfigurations service API.
+    * Added cmdlet Remove-COAOrganizationEnrollmentConfiguration leveraging the DeleteOrganizationEnrollmentConfiguration service API.
+    * Added cmdlet Write-COAOrganizationEnrollmentConfiguration leveraging the PutOrganizationEnrollmentConfiguration service API.
+    * Modified cmdlet Get-COAAutomationEventList: added parameter OrganizationalUnitId.
+    * Modified cmdlet Get-COAAutomationEventSummaryList: added parameter OrganizationalUnitId.
+    * Modified cmdlet Get-COAAutomationRulePreviewList: added parameters OrganizationScope_ExcludedAccountId, OrganizationScope_ExcludedOrganizationalUnitId and OrganizationScope_OrganizationalUnitId.
+    * Modified cmdlet Get-COAAutomationRulePreviewSummaryList: added parameters OrganizationScope_ExcludedAccountId, OrganizationScope_ExcludedOrganizationalUnitId and OrganizationScope_OrganizationalUnitId.
+    * Modified cmdlet Get-COARecommendedActionList: added parameter OrganizationalUnitId.
+    * Modified cmdlet Get-COARecommendedActionSummaryList: added parameter OrganizationalUnitId.
+    * Modified cmdlet New-COAAutomationRule: added parameters OrganizationConfiguration_ExcludedAccountId, OrganizationConfiguration_ExcludedOrganizationalUnitId and OrganizationConfiguration_OrganizationalUnitId.
+    * Modified cmdlet Update-COAAutomationRule: added parameters OrganizationConfiguration_ExcludedAccountId, OrganizationConfiguration_ExcludedOrganizationalUnitId and OrganizationConfiguration_OrganizationalUnitId.
+  * Lambda MicroVMs
+    * Modified cmdlet Invoke-LMVM2MicrovmRun: added parameter KmsKeyIdentifier.
+    * Modified cmdlet New-LMVM2MicrovmImage: added parameter KmsKeyIdentifier.
+    * Modified cmdlet Update-LMVM2MicrovmImage: added parameter KmsKeyIdentifier.
+  * odb
+    * Added cmdlet Get-ODBAutonomousDatabaseRefreshableCloneList leveraging the ListAutonomousDatabaseRefreshableClones service API.
+    * Added cmdlet Start-ODBAutonomousDatabaseRefresh leveraging the StartAutonomousDatabaseRefresh service API.
+  * Partner Central Channel API
+    * Added cmdlet Get-PCCChannelContract leveraging the GetChannelContract service API.
+    * Added cmdlet Get-PCCChannelContractList leveraging the ListChannelContracts service API.
+    * Added cmdlet New-PCCChannelContract leveraging the CreateChannelContract service API.
+    * Added cmdlet Stop-PCCChannelContract leveraging the CancelChannelContract service API.
+    * Modified cmdlet Get-PCCProgramManagementAccountList: added parameter Type.
+    * Modified cmdlet New-PCCProgramManagementAccount: added parameter Type.
+    * Modified cmdlet New-PCCRelationship: added parameters AccountScope and StartDate.
+  * Tax Settings
+    * Modified cmdlet Write-TSATaxRegistration: added parameters TaxRegistrationEntry_AdditionalTaxInformation_NewZealandAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_TaxRegistrationNumberType, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_EmiratesId, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TaxRegistrationNumberType, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TradeLicenseNumber and TaxRegistrationEntry_AdditionalTaxInformation_VietnamAdditionalInfo_VatCreditMethod.
+    * Modified cmdlet Write-TSATaxRegistrationBatch: added parameters TaxRegistrationEntry_AdditionalTaxInformation_NewZealandAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_NorwayAdditionalInfo_TaxRegistrationNumberType, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_EmiratesId, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_PeppolId, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TaxRegistrationNumberType, TaxRegistrationEntry_AdditionalTaxInformation_UnitedArabEmiratesAdditionalInfo_TradeLicenseNumber and TaxRegistrationEntry_AdditionalTaxInformation_VietnamAdditionalInfo_VatCreditMethod.
+
+### 5.0.340 (2026-11-19 20:20Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.6.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Agent Registry
+    * Modified cmdlet Search-AGRGDiscoverableRegistryRecord: added parameters NextToken, NoAutoIteration and SearchType.
+  * Agent Registry Control
+    * Modified cmdlet New-AGRCRegistryRecord: added parameters Artifact_Content, Artifact_Sha256, Descriptors_AgentSkillsDefinition_AdditionalData_RepositoryProvider, Descriptors_AgentSkillsDefinition_AdditionalData_SkillPackage_Source_FromUrl_CredentialProviderConfiguration, Descriptors_AgentSkillsDefinition_AdditionalData_SkillPackage_Source_FromUrl_Url and Descriptors_AgentSkillsDefinition_AdditionalData_SourceConfiguration_S3_BucketOwnerAccountId.
+    * Modified cmdlet Update-AGRCRegistryRecord: added parameters Artifact_OptionalValue_Content, Artifact_OptionalValue_Sha256, Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_RepositoryProvider_OptionalValue, Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_SkillPackage_OptionalValue_Source_FromUrl_CredentialProviderConfiguration, Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_SkillPackage_OptionalValue_Source_FromUrl_Url, Descriptors_OptionalValue_AgentSkillsDefinition_OptionalValue_AdditionalData_OptionalValue_SourceConfiguration_OptionalValue_S3_BucketOwnerAccountId and ForceAuthentication.
+  * Amazon AppStream
+    * Modified cmdlet New-APSStack: added parameters WebAuthnRedirection_Enabled and WebAuthnRedirection_ProcessCompatibilityList.
+    * Modified cmdlet Update-APSStack: added parameters WebAuthnRedirection_Enabled and WebAuthnRedirection_ProcessCompatibilityList.
+  * Amazon Bedrock AgentCore
+    * Modified cmdlet Invoke-BACPayment: added parameters PaymentInput_AwsBillingX402_Options_DpopJwk_Crv, PaymentInput_AwsBillingX402_Options_DpopJwk_Kty, PaymentInput_AwsBillingX402_Options_DpopJwk_X, PaymentInput_AwsBillingX402_Options_DpopJwk_Y, PaymentInput_AwsBillingX402_Payload and PaymentInput_AwsBillingX402_Version.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCCapacityProvider: added parameter ComputeConfiguration_Ec2Configuration_LaunchTemplateSource_LaunchParameters_CpuOptions_NestedVirtualization.
+  * Amazon CloudFront
+    * Modified cmdlet New-CFConnectionGroup: added parameter ViewerFallback_DistributionId.
+    * Modified cmdlet New-CFDistributionTenant: added parameter OnDomainTakeover.
+    * Modified cmdlet Update-CFConnectionGroup: added parameter ViewerFallback_DistributionId.
+    * Modified cmdlet Update-CFDistributionTenant: added parameter OnDomainTakeover.
+  * Amazon Cognito Identity Provider
+    * Added cmdlet Get-CGIPCIMDPolicyDetail leveraging the DescribeCIMDPolicy service API.
+    * Added cmdlet Get-CGIPCIMDPolicyList leveraging the ListCIMDPolicies service API.
+    * Added cmdlet Get-CGIPClientMetadataURLsList leveraging the ListClientMetadataURLs service API.
+    * Added cmdlet New-CGIPCIMDPolicy leveraging the CreateCIMDPolicy service API.
+    * Added cmdlet Remove-CGIPCIMDPolicy leveraging the DeleteCIMDPolicy service API.
+    * Added cmdlet Update-CGIPCIMDPolicy leveraging the UpdateCIMDPolicy service API.
+    * Added cmdlet Update-CGIPClientMetadataURLState leveraging the UpdateClientMetadataURLState service API.
+    * Modified cmdlet New-CGIPUserPoolClient: added parameter PublishSecretsInAWSSecretsManager.
+    * Modified cmdlet Update-CGIPUserPoolClient: added parameter PublishSecretsInAWSSecretsManager.
+  * Amazon Connect Cases
+    * Modified cmdlet Update-CCASRelatedItem: added parameter Content_Sla_SlaUpdateConfiguration_TargetSlaMinute.
+  * Amazon EventBridgeV2
+    * Added cmdlet Invoke-EVBV2WebhookCredentialRotation leveraging the RotateWebhookCredentials service API.
+    * Modified cmdlet New-EVBV2EventSource: added parameters Configuration_WebhookEventsConfiguration_AuthConfiguration_BasicHttpAuthConfiguration_Password, Configuration_WebhookEventsConfiguration_AuthConfiguration_BasicHttpAuthConfiguration_Username, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Algorithm, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Delimiter, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Encoding, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_MessageIdHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretEncoding, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretValue, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignatureHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignaturePrefix, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignedMessageComposition, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampPrefix, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampToleranceInSecond, Configuration_WebhookEventsConfiguration_AuthConfiguration_StaticTokenAuthConfiguration_SecretValue, Configuration_WebhookEventsConfiguration_AuthConfiguration_StaticTokenAuthConfiguration_TokenHttpHeader, Configuration_WebhookEventsConfiguration_DeduplicationConfiguration_DeduplicationType, Configuration_WebhookEventsConfiguration_KmsKeyIdentifier, Configuration_WebhookEventsConfiguration_LogConfiguration_IncludePayload, Configuration_WebhookEventsConfiguration_LogConfiguration_Level, Configuration_WebhookEventsConfiguration_MetadataHttpHeader and Configuration_WebhookEventsConfiguration_RoleArn.
+    * Modified cmdlet New-EVBV2Subscriber: added parameters InvokeConfiguration_MskParameters_Ack, InvokeConfiguration_MskParameters_ClientId, InvokeConfiguration_MskParameters_Compression, InvokeConfiguration_MskParameters_Connectivity, InvokeConfiguration_MskParameters_Header, InvokeConfiguration_MskParameters_PartitionKey and InvokeConfiguration_MskParameters_TopicName.
+    * Modified cmdlet Update-EVBV2EventSource: added parameters Configuration_WebhookEventsConfiguration_AuthConfiguration_BasicHttpAuthConfiguration_Password, Configuration_WebhookEventsConfiguration_AuthConfiguration_BasicHttpAuthConfiguration_Username, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Algorithm, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Delimiter, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_Encoding, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_MessageIdHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretEncoding, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SecretValue, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignatureHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignaturePrefix, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_SignedMessageComposition, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampHttpHeader, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampPrefix, Configuration_WebhookEventsConfiguration_AuthConfiguration_HmacAuthConfiguration_TimestampToleranceInSecond, Configuration_WebhookEventsConfiguration_AuthConfiguration_StaticTokenAuthConfiguration_SecretValue, Configuration_WebhookEventsConfiguration_AuthConfiguration_StaticTokenAuthConfiguration_TokenHttpHeader, Configuration_WebhookEventsConfiguration_DeduplicationConfiguration_DeduplicationType, Configuration_WebhookEventsConfiguration_KmsKeyIdentifier, Configuration_WebhookEventsConfiguration_LogConfiguration_IncludePayload, Configuration_WebhookEventsConfiguration_LogConfiguration_Level, Configuration_WebhookEventsConfiguration_MetadataHttpHeader and Configuration_WebhookEventsConfiguration_RoleArn.
+    * Modified cmdlet Update-EVBV2Subscriber: added parameters InvokeConfiguration_MskParameters_Ack, InvokeConfiguration_MskParameters_ClientId, InvokeConfiguration_MskParameters_Compression, InvokeConfiguration_MskParameters_Connectivity, InvokeConfiguration_MskParameters_Header, InvokeConfiguration_MskParameters_PartitionKey and InvokeConfiguration_MskParameters_TopicName.
+  * Amazon Polly
+    * Added cmdlet Get-POLVoiceDetail leveraging the GetVoice service API.
+    * Added cmdlet New-POLVoice leveraging the CreateVoice service API.
+    * Added cmdlet Remove-POLVoice leveraging the DeleteVoice service API.
+  * Amazon Relational Database Service
+    * Modified cmdlet Edit-RDSDBCluster: added parameters DBSubnetGroupName, EnableInternetAccessGateway and EnableVPCNetworking.
+    * Modified cmdlet New-RDSDBCluster: added parameters EnableInternetAccessGateway and EnableVPCNetworking.
+  * Amazon Route 53
+    * Added cmdlet Get-R53HealthChecksBySourceList leveraging the ListHealthChecksBySource service API.
+    * Added cmdlet Get-R53HealthCheckSource leveraging the GetHealthCheckSource service API.
+    * Added cmdlet Get-R53HealthCheckSourceList leveraging the ListHealthCheckSources service API.
+    * Added cmdlet New-R53HealthCheckSource leveraging the CreateHealthCheckSource service API.
+    * Added cmdlet Remove-R53HealthCheckSource leveraging the DeleteHealthCheckSource service API.
+    * Modified cmdlet New-R53HealthCheck: added parameters HealthCheckConfig_EndpointType and HealthCheckConfig_HealthCheckSourceId.
+    * Modified cmdlet Update-R53HealthCheck: added parameter HealthCheckSourceId.
+  * Amazon Route 53 Resolver
+    * Added cmdlet Get-R53RFirewallRuleDomainList leveraging the ListFirewallRuleDomains service API.
+    * Modified cmdlet Edit-R53RFirewallRule: added parameters FirewallRuleType_AutoAllowlist_AutoAllowlistFirewallDomainListId, FirewallRuleType_AutoAllowlist_ImportFromFirewallDomainListId and FirewallRuleType_AutoAllowlist_InitialDataTimeframeHour.
+    * Modified cmdlet New-R53RFirewallRule: added parameters FirewallRuleType_AutoAllowlist_AutoAllowlistFirewallDomainListId, FirewallRuleType_AutoAllowlist_ImportFromFirewallDomainListId and FirewallRuleType_AutoAllowlist_InitialDataTimeframeHour.
+  * Amazon S3 Tables
+    * Added cmdlet Unregister-S3TTableReplication leveraging the DisassociateTableReplication service API.
+  * AWS Billing and Cost Management Pricing Calculator
+    * Added cmdlet Get-BCMPCUsageLinesEstimatedCost leveraging the GetUsageLinesEstimatedCost service API.
+  * AWS Certificate Manager
+    * Modified cmdlet Get-ACMCertificateList: added parameter RootHierarchyType.
+    * Modified cmdlet New-ACMCertificate: added parameters CertificateUsage and RootHierarchyType.
+  * AWS CloudFormation
+    * Modified cmdlet New-CFNStackSet: added parameters ExecutionRoleTemplateBody, ExecutionRoleTemplateUrl and StackSetOutputBucket.
+    * Modified cmdlet Update-CFNStackSet: added parameters ExecutionRoleTemplateBody, ExecutionRoleTemplateUrl, StackSetOutputBucket and UseAdminExecutionRole.
+  * AWS CodeConnections
+    * Modified cmdlet New-CCONConnection: added parameter ProviderEndpoint.
+  * AWS DevOps Agent Service
+    * Modified cmdlet Add-DOPSService: added parameters Configuration_Aws_ServiceManagementRoleArn, Configuration_SourceAwsOrg_AccountType, Configuration_SourceAwsOrg_DeploymentState_DeployedAccountCount, Configuration_SourceAwsOrg_DeploymentState_Issue, Configuration_SourceAwsOrg_DeploymentState_LastEvaluatedAt, Configuration_SourceAwsOrg_OrganizationalUnit_AccountId and Configuration_SourceAwsOrg_OrganizationalUnit_OrganizationalUnitId.
+    * Modified cmdlet New-DOPSAgentSpace: added parameter AwsSourceMode.
+    * Modified cmdlet Update-DOPSAgentSpace: added parameter AwsSourceMode.
+    * Modified cmdlet Update-DOPSAssociation: added parameters Configuration_Aws_ServiceManagementRoleArn, Configuration_SourceAwsOrg_AccountType, Configuration_SourceAwsOrg_DeploymentState_DeployedAccountCount, Configuration_SourceAwsOrg_DeploymentState_Issue, Configuration_SourceAwsOrg_DeploymentState_LastEvaluatedAt, Configuration_SourceAwsOrg_OrganizationalUnit_AccountId and Configuration_SourceAwsOrg_OrganizationalUnit_OrganizationalUnitId.
+  * AWS Elemental MediaLive
+    * Modified cmdlet New-EMLChannel: added parameters JpegXsInputSpecification_Codec, JpegXsInputSpecification_MaximumBitrate and JpegXsInputSpecification_Resolution.
+    * Modified cmdlet Update-EMLChannel: added parameters JpegXsInputSpecification_Codec, JpegXsInputSpecification_MaximumBitrate and JpegXsInputSpecification_Resolution.
+  * AWS Identity and Access Management
+    * Added cmdlet Update-IAMOpenIDConnectProvider leveraging the UpdateOpenIDConnectProvider service API.
+    * Modified cmdlet New-IAMOpenIDConnectProvider: added parameters ContextProvider_KeyDefinitionList, ContextProvider_SubjectSourceKey, ContextProvider_SubjectTypeSourceKey, ContextProvider_SubjectTypeValue and IdentityCenterInstanceArn.
+    * Modified cmdlet New-IAMSAMLProvider: added parameters ContextProvider_KeyDefinitionList, ContextProvider_SubjectSourceKey, ContextProvider_SubjectTypeSourceKey, ContextProvider_SubjectTypeValue and IdentityCenterInstanceArn.
+    * Modified cmdlet Update-IAMSAMLProvider: added parameters ContextProvider_KeyDefinitionList, ContextProvider_SubjectSourceKey, ContextProvider_SubjectTypeSourceKey, ContextProvider_SubjectTypeValue, IdentityCenterInstanceArn, RemoveContextProvider and RemoveIdentityCenterInstance.
+  * AWS Marketplace Catalog Service
+    * Added cmdlet Start-MCATAssessment leveraging the StartAssessment service API.
+    * Modified cmdlet Get-MCATAssessmentList: added parameter AssessmentTargetFilter_EntityIds.
+    * Modified cmdlet Get-MCATEntityList: added parameter EntityTypeFilters_OfferFilters_SubsidiaryAuthorizationId_ValueList.
+  * AWS Marketplace Deployment Service
+    * Added cmdlet Get-MDDeploymentConfiguration leveraging the GetDeploymentConfiguration service API.
+    * Added cmdlet Get-MDDeploymentConfigurationJob leveraging the GetDeploymentConfigurationJob service API.
+    * Added cmdlet Get-MDDeploymentConfigurationJobList leveraging the ListDeploymentConfigurationJobs service API.
+    * Added cmdlet Start-MDDeploymentConfigurationJob leveraging the StartDeploymentConfigurationJob service API.
+  * AWS Parallel Computing Service
+    * Modified cmdlet New-PCSCluster: added parameter SlurmConfiguration_JobSubmitPlugin.
+    * Modified cmdlet Update-PCSCluster: added parameter SlurmConfiguration_JobSubmitPlugin.
+  * AWS Security Token Service
+    * Added cmdlet Get-STSScopedCredential leveraging the GetScopedCredentials service API.
+    * Modified cmdlet Get-STSWebIdentityToken: added parameters Scope and SubjectMode.
+  * Elastic Load Balancing
+    * Modified cmdlet Edit-ELB2Listener: added parameter MutualAuthentication_ClientCertificateIdentityFilter.
+    * Modified cmdlet New-ELB2Listener: added parameter MutualAuthentication_ClientCertificateIdentityFilter.
+  * IAM Roles Anywhere
+    * Modified cmdlet New-IAMRAProfile: added parameters TipConfiguration_Status, TipConfiguration_SubjectSource and TipConfiguration_SubjectType.
+    * Modified cmdlet Update-IAMRAProfile: added parameters TipConfiguration_Status, TipConfiguration_SubjectSource and TipConfiguration_SubjectType.
+  * Inspector2
+    * Modified cmdlet New-INS2CodeSecurityIntegration: added parameters Details_GithubEnterprise_InstanceUrl, Details_GithubEnterprise_VpcConfiguration_CodeConnectionsHostArn, Details_GithubEnterprise_VpcConfiguration_SecurityGroup, Details_GithubEnterprise_VpcConfiguration_SubnetId, Details_GithubEnterprise_VpcConfiguration_TlsCertificate, Details_GithubEnterprise_VpcConfiguration_VpcEndpointId, Details_GithubEnterprise_VpcConfiguration_VpcId, Details_GitlabSelfManaged_VpcConfiguration_CodeConnectionsHostArn, Details_GitlabSelfManaged_VpcConfiguration_SecurityGroup, Details_GitlabSelfManaged_VpcConfiguration_SubnetId, Details_GitlabSelfManaged_VpcConfiguration_TlsCertificate, Details_GitlabSelfManaged_VpcConfiguration_VpcEndpointId and Details_GitlabSelfManaged_VpcConfiguration_VpcId.
+    * Modified cmdlet Update-INS2CodeSecurityIntegration: added parameters Details_Github_StateToken, Details_GithubEnterpriseServer_AppInstallation_Code, Details_GithubEnterpriseServer_AppInstallation_InstallationId, Details_GithubEnterpriseServer_AppInstallation_StateToken, Details_GithubEnterpriseServer_AppRegistration_ManifestCode and Details_GitlabSelfManaged_StateToken.
+  * Managed Streaming for Kafka
+    * Added cmdlet Get-MSKAssessmentDetail leveraging the DescribeAssessment service API.
+    * Added cmdlet Get-MSKAssessmentFindingList leveraging the ListAssessmentFindings service API.
+    * Added cmdlet Get-MSKAssessmentList leveraging the ListAssessments service API.
+    * Added cmdlet Get-MSKTopicReassignmentDetail leveraging the DescribeTopicReassignment service API.
+    * Added cmdlet Get-MSKTopicReassignmentList leveraging the ListTopicReassignments service API.
+    * Added cmdlet New-MSKAssessment leveraging the CreateAssessment service API.
+    * Added cmdlet Remove-MSKAssessment leveraging the DeleteAssessment service API.
+    * Added cmdlet Start-MSKTopicReassignment leveraging the StartTopicReassignment service API.
+    * Added cmdlet Stop-MSKTopicReassignment leveraging the StopTopicReassignment service API.
+    * Modified cmdlet Update-MSKBrokerType: added parameter TopicReassignment.
+  * Partner Central Marketing API. Added cmdlets to support the service. Cmdlets for the service have the noun prefix PCMG and can be listed using the command 'Get-AWSCmdletName -Service PCMG'.
+  * Partner Central Revenue Measurement API
+    * Added cmdlet Update-PCRMMarketplaceRevenueShare leveraging the UpdateMarketplaceRevenueShare service API.
+    * [Breaking Change] Modified cmdlet Get-PCRMMarketplaceRevenueShare: removed parameter ProductId; the type of parameter Revision changed from System.Int32 to System.String; added parameter Identifier.
+    * [Breaking Change] Modified cmdlet Get-PCRMMarketplaceRevenueShareAllocation: removed parameter ProductId; added parameter MarketplaceRevenueShareIdentifier.
+    * [Breaking Change] Modified cmdlet Get-PCRMMarketplaceRevenueShareAllocationList: removed parameters ProductId and Status; added parameters AfterEffectiveUntil, BeforeEffectiveUntil, MarketplaceRevenueShareIdentifier and StatusFilter.
+    * Modified cmdlet Get-PCRMMarketplaceRevenueShareList: added parameter Identifier.
+    * Modified cmdlet Get-PCRMRevenueAttributionList: added parameter ContextFilter.
+    * [Breaking Change] Modified cmdlet New-PCRMMarketplaceRevenueShare: removed parameter ProductId; added parameter Product.
+    * [Breaking Change] Modified cmdlet New-PCRMMarketplaceRevenueShareAllocation: removed parameter ProductId; added parameters MarketplaceRevenueShareIdentifier and MarketplaceRevenueShareRevision.
+    * Modified cmdlet New-PCRMRevenueAttribution: added parameter Context.
+    * [Breaking Change] Modified cmdlet Update-PCRMMarketplaceRevenueShareAllocation: removed parameters EffectiveFrom, EffectiveUntil and ProductId; added parameter MarketplaceRevenueShareIdentifier.
+    * Modified cmdlet Update-PCRMRevenueAttribution: added parameter Context.
+  * Partner Central Selling API
+    * Added cmdlet Get-PCCustomerAccount leveraging the GetCustomerAccount service API.
+    * Added cmdlet Get-PCCustomerAccountBulkJob leveraging the GetCustomerAccountBulkJob service API.
+    * Added cmdlet Get-PCCustomerAccountBulkJobList leveraging the ListCustomerAccountBulkJobs service API.
+    * Added cmdlet Get-PCCustomerAccountBulkJobReportUrl leveraging the GetCustomerAccountBulkJobReportUrl service API.
+    * Added cmdlet Get-PCCustomerAccountBulkJobResultList leveraging the ListCustomerAccountBulkJobResults service API.
+    * Added cmdlet Get-PCCustomerAccountStatistic leveraging the GetCustomerAccountStatistics service API.
+    * Added cmdlet Get-PCEngagementGroupList leveraging the ListEngagementGroups service API.
+    * Added cmdlet Get-PCOpportunityBulkJobList leveraging the ListOpportunityBulkJobs service API.
+    * Added cmdlet Get-PCOpportunityBulkJobReportUrl leveraging the GetOpportunityBulkJobReportUrl service API.
+    * Added cmdlet Get-PCOpportunityBulkJobResultList leveraging the ListOpportunityBulkJobResults service API.
+    * Added cmdlet New-PCCustomerAccount leveraging the CreateCustomerAccount service API.
+    * Added cmdlet Remove-PCCustomerAccount leveraging the DeleteCustomerAccount service API.
+    * Added cmdlet Search-PCCustomerAccount leveraging the SearchCustomerAccounts service API.
+    * Added cmdlet Search-PCEngagement leveraging the SearchEngagements service API.
+    * Added cmdlet Search-PCOpportunity leveraging the SearchOpportunities service API.
+    * Added cmdlet Start-PCCustomerAccountBulkJob leveraging the StartCustomerAccountBulkJob service API.
+    * Added cmdlet Start-PCOpportunityBulkJob leveraging the StartOpportunityBulkJob service API.
+    * Added cmdlet Update-PCCustomerAccount leveraging the UpdateCustomerAccount service API.
+    * Modified cmdlet Invoke-PCCreateEngagementInvitation: added parameters Invitation_Payload_AccountPlanningInvitation_AccountIdentifier, Invitation_Payload_AccountPlanningInvitation_Customer_CompanyName, Invitation_Payload_AccountPlanningInvitation_Customer_CountryCode, Invitation_Payload_AccountPlanningInvitation_Customer_Industry, Invitation_Payload_AccountPlanningInvitation_Customer_WebsiteUrl, Invitation_Payload_AccountPlanningInvitation_PreferredContact_Timezone, Invitation_Payload_AccountPlanningInvitation_PreferredContact_Window, Invitation_Payload_AccountPlanningInvitation_SenderContact and Invitation_Payload_OpportunityInvitation_OpportunityType.
+    * Modified cmdlet New-PCEngagementContext: added parameters Payload_CustomerAccount_AccountIdentifier, Payload_CustomerAccount_Customer_CompanyName, Payload_CustomerAccount_Customer_CountryCode, Payload_CustomerAccount_Customer_Industry, Payload_CustomerAccount_Customer_WebsiteUrl, Payload_Lead_Insights_ChannelRecommendation_BestOutreachWindow and Payload_Lead_Insights_ChannelRecommendation_RecommendedChannel.
+    * Modified cmdlet Update-PCEngagementContext: added parameters Payload_Lead_Insights_ChannelRecommendation_BestOutreachWindow and Payload_Lead_Insights_ChannelRecommendation_RecommendedChannel.
+  * RTBFabric
+    * Added cmdlet Get-RTBAvailableModule leveraging the GetAvailableModule service API.
+    * Added cmdlet Get-RTBAvailableModuleList leveraging the ListAvailableModules service API.
+    * Added cmdlet Get-RTBAvailableModuleVersion leveraging the GetAvailableModuleVersion service API.
+    * Added cmdlet Get-RTBAvailableModuleVersionList leveraging the ListAvailableModuleVersions service API.
+    * Added cmdlet Get-RTBUpdate leveraging the GetUpdate service API.
+    * Added cmdlet Get-RTBUpdateList leveraging the ListUpdates service API.
+    * Added cmdlet Write-RTBLinkFlow leveraging the PutLinkFlows service API.
+    * Modified cmdlet Update-RTBLink: added parameter ClientToken.
+    * Modified cmdlet Update-RTBLinkRoutingRule: added parameter ClientToken.
+
+### 5.0.339 (2026-11-18 20:28Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.5.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCAgentRuntime: added parameter CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameter CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode.
+  * Amazon Cognito Identity Provider
+    * Added cmdlet Get-CGIPPointInTimeRecoveryDetail leveraging the DescribePointInTimeRecovery service API.
+    * Added cmdlet Get-CGIPPointInTimeRecoveryList leveraging the ListPointInTimeRecoveries service API.
+    * Added cmdlet Initialize-CGIPPointInTimeRecovery leveraging the InitiatePointInTimeRecovery service API.
+    * Added cmdlet Start-CGIPPointInTimeRecovery leveraging the StartPointInTimeRecovery service API.
+    * Added cmdlet Stop-CGIPPointInTimeRecovery leveraging the CancelPointInTimeRecovery service API.
+  * Amazon Neptune
+    * Added cmdlet Get-NPTServerlessV2PlatformVersionDetail leveraging the DescribeServerlessV2PlatformVersions service API.
+  * Amazon Simple Email Service
+    * Added cmdlet Write-SES2AccountDeliveryAttribute leveraging the PutAccountDeliveryAttributes service API.
+    * Modified cmdlet New-SES2ConfigurationSet: added parameter DeliveryOptions_SharedPoolDeliveryMode.
+    * Modified cmdlet Write-SES2ConfigurationSetDeliveryOption: added parameter SharedPoolDeliveryMode.
+  * AWS Abuse Signal API. Added cmdlets to support the service. Cmdlets for the service have the noun prefix ABS and can be listed using the command 'Get-AWSCmdletName -Service ABS'.
+  * AWS Clean Rooms Service
+    * Modified cmdlet Import-CRSIntermediateTable: added parameters ComputeConfiguration_JobComputeConfiguration_Worker_Number, ComputeConfiguration_JobComputeConfiguration_Worker_Properties_Spark and ComputeConfiguration_JobComputeConfiguration_Worker_Type.
+    * Modified cmdlet New-CRSIntermediateTable: added parameter PopulationAnalysisConfiguration_JobParameters_AnalysisTemplateArn.
+  * AWS Health APIs and Notifications
+    * [Breaking Change] Modified cmdlet Update-HLTHTag: the type of parameter TagKey changed from Amazon.AWSHealth.Model.ResourceTagKey[] to Amazon.AWSHealth.Model.ConfigureTagsTagKey[].
+    * [Breaking Change] Modified cmdlet Update-HLTHTagsForOrganization: output changed from Amazon.AWSHealth.Model.TagKeyForOrganization to Amazon.AWSHealth.Model.OrganizationTagKey.
+  * AWS Identity and Access Management
+    * Modified cmdlet New-IAMLoginProfile: added parameter MaxSigninSessionDuration.
+    * Modified cmdlet New-IAMRole: added parameter MaxSigninSessionDuration.
+    * Modified cmdlet Update-IAMLoginProfile: added parameters MaxSigninSessionDuration and ResetMaxSigninSessionDuration.
+    * Modified cmdlet Update-IAMRole: added parameters MaxSigninSessionDuration and ResetMaxSigninSessionDuration.
+  * AWS Resilience Hub V2
+    * Modified cmdlet Get-RH2TestTemplateList: added parameters MaxResult, NextToken and NoAutoIteration.
+  * AWS Security Agent
+    * Added cmdlet Resume-SECAGPentestJob leveraging the ResumePentestJob service API.
+    * Modified cmdlet Stop-SECAGPentestJob: added parameter Pause.
+  * AWS Sign-In Service
+    * Added cmdlet Get-AMSPSession leveraging the GetSession service API.
+    * Added cmdlet Get-AMSPSessionList leveraging the ListSessions service API.
+    * Added cmdlet Revoke-AMSPSessionBatch leveraging the BatchRevokeSessions service API.
+    * Modified cmdlet New-AMSPOAuth2TokenWithTokenExchange: added parameters Assertion and ClientId.
+  * AWS WAFV2
+    * Modified cmdlet New-WAF2WebACL: added parameter AnalyticsConfig_Mode.
+    * Modified cmdlet Update-WAF2WebACL: added parameter AnalyticsConfig_Mode.
+
+### 5.0.338 (2026-11-17 20:14Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.4.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon API Gateway
+    * Modified cmdlet New-AGAuthorizer: added parameters JwtConfiguration_DefaultAlgorithm and JwtConfiguration_Issuer.
+  * Amazon Bedrock AgentCore
+    * Added cmdlet Get-BACAgentInsight leveraging the GetAgentInsight service API.
+    * Added cmdlet Get-BACAgentInsightList leveraging the ListAgentInsights service API.
+    * Added cmdlet Get-BACDatasetGeneration leveraging the GetDatasetGeneration service API.
+    * Added cmdlet Get-BACDatasetGenerationList leveraging the ListDatasetGenerations service API.
+    * Added cmdlet Remove-BACDatasetGeneration leveraging the DeleteDatasetGeneration service API.
+    * Added cmdlet Start-BACDatasetGeneration leveraging the StartDatasetGeneration service API.
+    * Added cmdlet Update-BACAgentInsight leveraging the UpdateAgentInsight service API.
+    * Modified cmdlet Start-BACBatchEvaluation: added parameters DatasetExecutionConfig_AgentInvocation_AgentCoreRuntime_AgentRuntimeEndpointArn, DatasetExecutionConfig_AgentInvocation_AgentCoreRuntime_RequestTemplate, DatasetExecutionConfig_Dataset_DatasetId and DatasetExecutionConfig_Dataset_DatasetVersion.
+  * Amazon Bedrock AgentCore Control
+    * Added cmdlet Get-BACCAgentInsightStore leveraging the GetAgentInsightStore service API.
+    * Added cmdlet Get-BACCAgentInsightStoreList leveraging the ListAgentInsightStores service API.
+    * Added cmdlet Update-BACCAgentInsightStore leveraging the UpdateAgentInsightStore service API.
+    * Modified cmdlet Get-BACCDatasetExampleList: added parameters Filter_ExampleField and Filter_GenerationId.
+    * Modified cmdlet Get-BACCDatasetList: added parameter Filter_ExampleCountByField.
+    * Modified cmdlet Get-BACCDatasetVersionList: added parameter Filter_ExampleCountByField.
+  * Amazon Connect Cases
+    * Modified cmdlet Write-CCASCaseEventConfiguration: added parameter EventBridge_IncludedData_CaseData_AutoIncludeField.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2TransitGatewayPeeringAttachment leveraging the ModifyTransitGatewayPeeringAttachment service API.
+    * Modified cmdlet Edit-EC2VpcPeeringConnectionOption: added parameters AccepterPeeringConnectionOptions_AllowMultipathResilience, AccepterPeeringConnectionOptions_MultipathResilienceMode, RequesterPeeringConnectionOptions_AllowMultipathResilience and RequesterPeeringConnectionOptions_MultipathResilienceMode.
+    * Modified cmdlet Edit-EC2VpnTunnelOption: added parameters TunnelOptions_Phase1AdditionalKeyExchange and TunnelOptions_Phase2AdditionalKeyExchange.
+    * Modified cmdlet Get-EC2CapacityBlockOffering: added parameter InstanceTypePreference.
+    * Modified cmdlet New-EC2TransitGatewayPeeringAttachment: added parameters Options_AllowMultipathResilience and Options_MultipathResilienceMode.
+    * Modified cmdlet New-EC2VpcPeeringConnection: added parameters RequesterPeeringConnectionOptions_AllowMultipathResilience and RequesterPeeringConnectionOptions_MultipathResilienceMode.
+  * Amazon ElastiCache
+    * Modified cmdlet New-ECServerlessCache: added parameter Integration.
+  * Amazon Kinesis
+    * Added cmdlet Confirm-KINDeadLetterQueueRecord leveraging the AcknowledgeDeadLetterQueueRecords service API.
+    * Added cmdlet Confirm-KINQueueRecord leveraging the AcknowledgeQueueRecords service API.
+    * Added cmdlet Get-KINQueueDetail leveraging the DescribeQueue service API.
+    * Added cmdlet Get-KINQueueList leveraging the ListQueues service API.
+    * Added cmdlet New-KINQueue leveraging the CreateQueue service API.
+    * Added cmdlet Receive-KINDeadLetterQueueRecord leveraging the ReceiveDeadLetterQueueRecords service API.
+    * Added cmdlet Receive-KINQueueRecord leveraging the ReceiveQueueRecords service API.
+    * Added cmdlet Remove-KINQueue leveraging the DeleteQueue service API.
+    * Added cmdlet Restore-KINDeadLetterQueueRecord leveraging the RestoreDeadLetterQueueRecords service API.
+    * Added cmdlet Update-KINDeadLetterQueueRecordsVisibility leveraging the UpdateDeadLetterQueueRecordsVisibility service API.
+    * Added cmdlet Update-KINQueue leveraging the UpdateQueue service API.
+    * Added cmdlet Update-KINQueueRecordsVisibility leveraging the UpdateQueueRecordsVisibility service API.
+  * Amazon Route 53 Global Resolver
+    * Added cmdlet Get-R53GRCoreNetworkEndpoint leveraging the GetCoreNetworkEndpoint service API.
+    * Added cmdlet Get-R53GRCoreNetworkEndpointList leveraging the ListCoreNetworkEndpoints service API.
+    * Added cmdlet New-R53GRCoreNetworkEndpoint leveraging the CreateCoreNetworkEndpoint service API.
+    * Added cmdlet Remove-R53GRCoreNetworkEndpoint leveraging the DeleteCoreNetworkEndpoint service API.
+    * Added cmdlet Update-R53GRCoreNetworkEndpoint leveraging the UpdateCoreNetworkEndpoint service API.
+    * Modified cmdlet New-R53GRAccessSource: added parameters CoreNetworkEndpointId and Segment.
+    * Modified cmdlet New-R53GRGlobalResolver: added parameter PublicIpStatus.
+    * Modified cmdlet Update-R53GRAccessSource: added parameter DnsViewId.
+    * Modified cmdlet Update-R53GRGlobalResolver: added parameter PublicIpStatus.
+  * Amazon WorkSpaces
+    * Modified cmdlet Edit-WKSSelfservicePermission: added parameters SelfservicePermissions_EnableEndUserAdvisor and SelfservicePermissions_NestedVirtualization.
+  * Application Migration Service
+    * Added cmdlet Get-MGNLaunchConfigurationDefault leveraging the GetLaunchConfigurationDefaults service API.
+    * Added cmdlet Get-MGNNetworkMigrationInsightList leveraging the ListNetworkMigrationInsights service API.
+    * Added cmdlet Get-MGNRemoteSourceActionInvocationList leveraging the ListRemoteSourceActionInvocations service API.
+    * Added cmdlet Get-MGNRemoteSourceActionInvocationResultList leveraging the ListRemoteSourceActionInvocationResults service API.
+    * Added cmdlet Get-MGNRemoteSourceActionJobList leveraging the ListRemoteSourceActionJobs service API.
+    * Added cmdlet Get-MGNRemoteSourceActionList leveraging the ListRemoteSourceActions service API.
+    * Added cmdlet New-MGNRemoteSourceAction leveraging the CreateRemoteSourceAction service API.
+    * Added cmdlet Remove-MGNRemoteSourceAction leveraging the DeleteRemoteSourceAction service API.
+    * Added cmdlet Start-MGNRemoteSourceActionJob leveraging the StartRemoteSourceActionJob service API.
+    * Added cmdlet Update-MGNLaunchConfigurationDefault leveraging the UpdateLaunchConfigurationDefaults service API.
+    * Added cmdlet Update-MGNRemoteSourceAction leveraging the UpdateRemoteSourceAction service API.
+    * Modified cmdlet Get-MGNNetworkMigrationMapperSegmentConstructList: added parameters IncludeConfiguration and IncludeEnrichedProperty.
+    * Modified cmdlet New-MGNLaunchConfigurationTemplate: added parameter MapAutoTaggingKey.
+    * Modified cmdlet New-MGNNetworkMigrationDefinition: added parameter DefinitionType.
+    * Modified cmdlet New-MGNReplicationConfigurationTemplate: added parameter OutpostSnapshotLocation.
+    * Modified cmdlet Update-MGNLaunchConfiguration: added parameter MapAutoTaggingKey.
+    * Modified cmdlet Update-MGNLaunchConfigurationTemplate: added parameter MapAutoTaggingKey.
+    * Modified cmdlet Update-MGNNetworkMigrationDefinition: added parameter DefinitionType.
+    * Modified cmdlet Update-MGNReplicationConfiguration: added parameter OutpostSnapshotLocation.
+    * Modified cmdlet Update-MGNReplicationConfigurationTemplate: added parameter OutpostSnapshotLocation.
+  * AWS Billing
+    * Added cmdlet Invoke-AWSBCreditTransfer leveraging the TransferCredit service API.
+    * Added cmdlet Split-AWSBCredit leveraging the SplitCredit service API.
+  * AWS Config
+    * Modified cmdlet Get-CFGConformancePack: added parameter Filters_Type.
+    * Modified cmdlet Get-CFGConformancePackStatus: added parameter Filters_Type.
+    * Modified cmdlet Write-CFGConformancePack: added parameters Scope_TagKey, Scope_TagValue and Source_SourceIdentifier.
+  * AWS Control Tower
+    * Modified cmdlet Get-ACTEnabledBaselineList: added parameter Filter_SourceDriftStatus.
+  * AWS DevOps Agent Service
+    * Added cmdlet Get-DOPSChat leveraging the GetChat service API.
+    * Added cmdlet Update-DOPSChat leveraging the UpdateChat service API.
+    * Modified cmdlet Get-DOPSChatList: added parameter ArchiveStatus.
+  * AWS Elemental Inference
+    * Added cmdlet Get-EMIFunction leveraging the GetFunction service API.
+    * Added cmdlet Get-EMIFunctionList leveraging the ListFunctions service API.
+    * Added cmdlet Get-EMIQuestionSet leveraging the GetQuestionSet service API.
+    * Added cmdlet Get-EMIQuestionSetList leveraging the ListQuestionSets service API.
+    * Added cmdlet Get-EMIQuestionSetVersionList leveraging the ListQuestionSetVersions service API.
+    * Added cmdlet New-EMIFunction leveraging the CreateFunction service API.
+    * Added cmdlet New-EMIQuestionSet leveraging the CreateQuestionSet service API.
+    * Added cmdlet New-EMIQuestionSetVersion leveraging the CreateQuestionSetVersion service API.
+    * Added cmdlet Remove-EMIFunction leveraging the DeleteFunction service API.
+    * Added cmdlet Remove-EMIQuestionSet leveraging the DeleteQuestionSet service API.
+    * Added cmdlet Remove-EMIQuestionSetVersion leveraging the DeleteQuestionSetVersion service API.
+    * Added cmdlet Update-EMIFunction leveraging the UpdateFunction service API.
+    * Added cmdlet Update-EMIQuestionSet leveraging the UpdateQuestionSet service API.
+  * AWS Lambda
+    * Added cmdlet Remove-LMDurableExecution leveraging the DeleteDurableExecution service API.
+    * Added cmdlet Resume-LMDurableExecution leveraging the ResumeDurableExecution service API.
+    * Added cmdlet Suspend-LMDurableExecution leveraging the PauseDurableExecution service API.
+  * AWS Marketplace Agreement Service
+    * Added cmdlet Approve-MASAgreementApproval leveraging the AcceptAgreementApproval service API.
+    * Added cmdlet Deny-MASAgreementApproval leveraging the RejectAgreementApproval service API.
+    * Added cmdlet Get-MASAgreementApproval leveraging the GetAgreementApproval service API.
+    * Added cmdlet Get-MASAgreementApprovalList leveraging the ListAgreementApprovals service API.
+    * Added cmdlet Get-MASAgreementContact leveraging the GetAgreementContacts service API.
+    * Added cmdlet Get-MASAgreementRequest leveraging the GetAgreementRequest service API.
+    * Added cmdlet Get-MASAgreementRequestApprovalPlan leveraging the GetAgreementRequestApprovalPlans service API.
+    * Added cmdlet Get-MASAgreementRequestList leveraging the ListAgreementRequests service API.
+    * Added cmdlet Get-MASAgreementRequestTerm leveraging the GetAgreementRequestTerms service API.
+    * Added cmdlet Start-MASAgreementApproval leveraging the StartAgreementApprovals service API.
+    * Added cmdlet Stop-MASAgreementRequest leveraging the CancelAgreementRequest service API.
+    * Modified cmdlet New-MASAgreementRequest: added parameters AcceptorContact_CompanyName, AcceptorContact_CountryCode, AcceptorContact_EmailAddress, AcceptorContact_FirstName and AcceptorContact_LastName.
+  * AWS S3 Control
+    * Modified cmdlet Write-S3CStorageLensConfiguration: added parameters StorageLensConfiguration_CostAndUsageReportsPublish_PrefixLevel_IsEnabled, StorageLensConfiguration_CostAndUsageReportsPublish_PrefixLevel_SelectionCriteria_MaxDepth, StorageLensConfiguration_CostAndUsageReportsPublish_PrefixLevel_SelectionCriteria_MinDepth and StorageLensConfiguration_IntAccessTiers_IsEnabled.
+  * AWS SecurityHub
+    * Modified cmdlet New-SHUBConnector: added parameters Provider_GCP_AWSConfigConnectorArn, Provider_GCP_GCPRegion, Provider_GCP_ScopeConfiguration_ScopeType and Provider_GCP_ScopeConfiguration_ScopeValue.
+    * Modified cmdlet New-SHUBConnectorV2: added parameters Provider_GCP_AWSConfigConnectorArn, Provider_GCP_GCPRegion, Provider_GCP_ScopeConfiguration_ScopeType and Provider_GCP_ScopeConfiguration_ScopeValue.
+    * Modified cmdlet Update-SHUBConnector: added parameters Provider_GCP_GCPRegion, Provider_GCP_ScopeConfiguration_ScopeType and Provider_GCP_ScopeConfiguration_ScopeValue.
+    * Modified cmdlet Update-SHUBConnectorV2: added parameters Provider_GCP_GCPRegion, Provider_GCP_ScopeConfiguration_ScopeType and Provider_GCP_ScopeConfiguration_ScopeValue.
+  * CloudWatch Observability Admin Service
+    * Added cmdlet Get-CWOADMNConnector leveraging the GetConnector service API.
+    * Added cmdlet Get-CWOADMNConnectorList leveraging the ListConnectors service API.
+    * Added cmdlet Get-CWOADMNConnectorTelemetryManifest leveraging the GetConnectorTelemetryManifest service API.
+    * Added cmdlet Get-CWOADMNConnectorTelemetrySetup leveraging the GetConnectorTelemetrySetup service API.
+    * Added cmdlet Get-CWOADMNResourcesByConnectorList leveraging the ListResourcesByConnector service API.
+    * Added cmdlet Get-CWOADMNThirdPartyTelemetryEnrichment leveraging the GetThirdPartyTelemetryEnrichment service API.
+    * Added cmdlet Get-CWOADMNThirdPartyTelemetryEnrichmentList leveraging the ListThirdPartyTelemetryEnrichments service API.
+    * Added cmdlet New-CWOADMNConnector leveraging the CreateConnector service API.
+    * Added cmdlet Remove-CWOADMNConnector leveraging the DeleteConnector service API.
+    * Added cmdlet Start-CWOADMNTelemetryPipelineRefresh leveraging the StartTelemetryPipelineRefresh service API.
+    * Added cmdlet Start-CWOADMNThirdPartyTelemetryEnrichment leveraging the StartThirdPartyTelemetryEnrichment service API.
+    * Added cmdlet Stop-CWOADMNThirdPartyTelemetryEnrichment leveraging the StopThirdPartyTelemetryEnrichment service API.
+    * Added cmdlet Write-CWOADMNConnectorTelemetryManifest leveraging the PutConnectorTelemetryManifest service API.
+    * Modified cmdlet New-CWOADMNCentralizationRuleForOrganization: added parameters Rule_Destination_DestinationProfilesConfiguration_BackupConfiguration_Region and Rule_Source_SourceProfilesConfiguration_ProfilesSelectionCriterion.
+    * Modified cmdlet Update-CWOADMNCentralizationRuleForOrganization: added parameters Rule_Destination_DestinationProfilesConfiguration_BackupConfiguration_Region and Rule_Source_SourceProfilesConfiguration_ProfilesSelectionCriterion.
+  * CloudWatch RUM
+    * Modified cmdlet Write-CWRUMRumEvent: added parameter SessionMetadata.
+  * Inspector2
+    * Modified cmdlet New-INS2Connector: added parameters ProviderDetail_Gcp_AutoInstallVMScanner, ProviderDetail_Gcp_AwsConfigConnectorArn, ProviderDetail_Gcp_GcpRegion, ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeType, ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeValue, ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeType, ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeValue, ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeType and ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeValue.
+    * Modified cmdlet Update-INS2Connector: added parameters ProviderDetail_Gcp_AutoInstallVMScanner, ProviderDetail_Gcp_GcpRegion, ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeType, ProviderDetail_Gcp_ScopeConfiguration_ContainerImageScanning_ScopeValue, ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeType, ProviderDetail_Gcp_ScopeConfiguration_ServerlessScanning_ScopeValue, ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeType and ProviderDetail_Gcp_ScopeConfiguration_VmScanning_ScopeValue.
+
+### 5.0.337 (2026-11-16 20:39Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.3.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Athena
+    * Modified cmdlet Get-ATHDatabasisList: added parameter AttributesToGet.
+    * Modified cmdlet Get-ATHTableMetadataList: added parameter AttributesToGet.
+  * Amazon Aurora DSQL
+    * Modified cmdlet New-DSQLCluster: added parameter MetricGroup.
+    * Modified cmdlet Update-DSQLCluster: added parameter MetricGroup.
+  * Amazon Cognito Identity Provider
+    * Added cmdlet Get-CGIPDerivedToken leveraging the GetDerivedToken service API.
+  * Amazon Connect Scheduling. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CNSCH and can be listed using the command 'Get-AWSCmdletName -Service CNSCH'.
+  * Amazon Connect Service
+    * Added cmdlet Remove-CONNAllEntitySession leveraging the DeleteAllEntitySessions service API.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2TransitGatewayNetworkFunctionAttachment leveraging the ModifyTransitGatewayNetworkFunctionAttachment service API.
+    * Added cmdlet Get-EC2TransitGatewayNetworkFunctionAttachmentDetail leveraging the DescribeTransitGatewayNetworkFunctionAttachments service API.
+    * Added cmdlet New-EC2TransitGatewayNetworkFunctionAttachment leveraging the CreateTransitGatewayNetworkFunctionAttachment service API.
+    * Added cmdlet Register-EC2KmsKeyId leveraging the AssociateKmsKeyId service API.
+    * Added cmdlet Remove-EC2TransitGatewayNetworkFunctionAttachment leveraging the DeleteTransitGatewayNetworkFunctionAttachment service API.
+    * Added cmdlet Unregister-EC2KmsKeyId leveraging the DisassociateKmsKeyId service API.
+    * Modified cmdlet Approve-EC2EndpointConnection: added parameter TransitGatewayAttachmentId.
+    * Modified cmdlet Deny-EC2EndpointConnection: added parameter TransitGatewayAttachmentId.
+    * Modified cmdlet Edit-EC2EndpointServicePermission: added parameter PermissionType.
+  * Amazon OpenSearch Memory. Added cmdlets to support the service. Cmdlets for the service have the noun prefix OSM and can be listed using the command 'Get-AWSCmdletName -Service OSM'.
+  * Amazon S3 Vectors
+    * Added cmdlet Update-S3VMetadataConfiguration leveraging the UpdateMetadataConfiguration service API.
+    * Modified cmdlet New-S3VIndex: added parameter MetadataConfiguration_TextSearchConfiguration.
+    * Modified cmdlet Search-S3VVector: added parameters QueryText and ReturnScore.
+  * Amazon SageMaker Inference Router Runtime. Added cmdlets to support the service. Cmdlets for the service have the noun prefix SMIRR and can be listed using the command 'Get-AWSCmdletName -Service SMIRR'.
+  * Amazon SageMaker Service
+    * Added cmdlet Get-SMEndpointPolicy leveraging the GetEndpointPolicy service API.
+    * Added cmdlet Get-SMInferenceRouterDetail leveraging the DescribeInferenceRouter service API.
+    * Added cmdlet Get-SMInferenceRouterList leveraging the ListInferenceRouters service API.
+    * Added cmdlet New-SMInferenceRouter leveraging the CreateInferenceRouter service API.
+    * Added cmdlet Remove-SMEndpointPolicy leveraging the DeleteEndpointPolicy service API.
+    * Added cmdlet Remove-SMInferenceRouter leveraging the DeleteInferenceRouter service API.
+    * Added cmdlet Update-SMInferenceRouter leveraging the UpdateInferenceRouter service API.
+    * Added cmdlet Write-SMEndpointPolicy leveraging the PutEndpointPolicy service API.
+    * Modified cmdlet New-SMEndpointConfig: added parameters CrossRegionTrafficConfig_MaxCrossRegionPercentPerEndpoint and CrossRegionTrafficConfig_MaxInvocationsPerSecondPerInstance.
+  * Amazon WorkSpaces
+    * Modified cmdlet Register-WKSWorkspaceDirectory: added parameter WorkspaceOsUserMode.
+  * AWS Health APIs and Notifications
+    * Added cmdlet Disable-HLTHTag leveraging the DisableTags service API.
+    * Added cmdlet Disable-HLTHTagsForOrganization leveraging the DisableTagsForOrganization service API.
+    * Added cmdlet Enable-HLTHTag leveraging the EnableTags service API.
+    * Added cmdlet Enable-HLTHTagsForOrganization leveraging the EnableTagsForOrganization service API.
+    * Added cmdlet Get-HLTHTagDetail leveraging the DescribeTags service API.
+    * Added cmdlet Get-HLTHTagKeyDetail leveraging the DescribeTagKeys service API.
+    * Added cmdlet Get-HLTHTagKeysForOrganizationDetail leveraging the DescribeTagKeysForOrganization service API.
+    * Added cmdlet Get-HLTHTagsForOrganizationDetail leveraging the DescribeTagsForOrganization service API.
+    * Added cmdlet Get-HLTHTagsOnboardingStatusDetail leveraging the DescribeTagsOnboardingStatus service API.
+    * Added cmdlet Get-HLTHTagsOnboardingStatusForOrganizationDetail leveraging the DescribeTagsOnboardingStatusForOrganization service API.
+    * Added cmdlet Update-HLTHTag leveraging the ConfigureTags service API.
+    * Added cmdlet Update-HLTHTagsForOrganization leveraging the ConfigureTagsForOrganization service API.
+    * Modified cmdlet Get-HLTHAffectedAccountsForOrganization: added parameters Filter_EventArn and Filter_Tag.
+    * [Breaking Change] Modified cmdlet Get-HLTHAffectedEntity: the type of parameter Filter_Tag changed from System.Collections.Hashtable[] to System.Collections.Hashtable.
+    * Modified cmdlet Get-HLTHEntityAggregate: added parameter Filter_Tag.
+    * Modified cmdlet Get-HLTHEntityAggregatesForOrganization: added parameter Filter_Tag.
+    * [Breaking Change] Modified cmdlet Get-HLTHEvent: the type of parameter Filter_Tag changed from System.Collections.Hashtable[] to System.Collections.Hashtable.
+    * [Breaking Change] Modified cmdlet Get-HLTHEventAggregate: the type of parameter Filter_Tag changed from System.Collections.Hashtable[] to System.Collections.Hashtable.
+    * Modified cmdlet Get-HLTHEventsForOrganization: added parameter Filter_Tag.
+  * AWS Key Management Service
+    * Modified cmdlet Get-KMSKeyList: added parameter ResourceOwner.
+  * AWS Lambda
+    * Modified cmdlet Publish-LMFunction: added parameter AcceleratorConfig_AcceleratorMemorySize.
+    * Modified cmdlet Update-LMFunctionConfiguration: added parameter AcceleratorConfig_AcceleratorMemorySize.
+  * AWS Lambda Core
+    * Modified cmdlet New-LMCNetworkConnector: added parameter Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type.
+    * Modified cmdlet Update-LMCNetworkConnector: added parameter Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type.
+  * AWS Network Firewall
+    * Added cmdlet Get-NWFWContextStoreList leveraging the ListContextStores service API.
+    * Added cmdlet Get-NWFWResourcesInContextStoreList leveraging the ListResourcesInContextStore service API.
+    * Modified cmdlet New-NWFWRuleGroup: added parameters FirewallRuleGroup_RuleVariables_ContextSet, IpsRuleGroup_RuleVariables_ContextSet and RuleGroup_RuleVariables_ContextSet.
+    * Modified cmdlet Update-NWFWRuleGroup: added parameters FirewallRuleGroup_RuleVariables_ContextSet, IpsRuleGroup_RuleVariables_ContextSet and RuleGroup_RuleVariables_ContextSet.
+  * AWS Network Manager
+    * Added cmdlet Add-NMGRContextStore leveraging the AssociateContextStore service API.
+    * Added cmdlet Get-NMGRContextChangeList leveraging the ListContextChanges service API.
+    * Added cmdlet Get-NMGRContextList leveraging the ListContexts service API.
+    * Added cmdlet Get-NMGRContextStore leveraging the GetContextStore service API.
+    * Added cmdlet Get-NMGRContextStoreAssociation leveraging the GetContextStoreAssociation service API.
+    * Added cmdlet Get-NMGRContextStoreAssociationList leveraging the ListContextStoreAssociations service API.
+    * Added cmdlet Get-NMGRContextStoreList leveraging the ListContextStores service API.
+    * Added cmdlet Get-NMGRContextVersion leveraging the GetContextVersion service API.
+    * Added cmdlet New-NMGRContextStore leveraging the CreateContextStore service API.
+    * Added cmdlet Remove-NMGRContextStore leveraging the DeleteContextStore service API.
+    * Added cmdlet Unregister-NMGRContextStore leveraging the DisassociateContextStore service API.
+    * Added cmdlet Update-NMGRContextStore leveraging the UpdateContextStore service API.
+  * AWS Well-Architected Tool
+    * Added cmdlet Get-WATAgentOrganizationalReport leveraging the GetAgentOrganizationalReport service API.
+    * Added cmdlet Get-WATAgentOrganizationalReportData leveraging the GetAgentOrganizationalReportData service API.
+    * Added cmdlet Get-WATAgentOrganizationalReportList leveraging the ListAgentOrganizationalReports service API.
+    * Added cmdlet Get-WATAgentPreference leveraging the GetAgentPreferences service API.
+    * Added cmdlet Get-WATAgentProfilePolicy leveraging the GetAgentProfilePolicy service API.
+    * Added cmdlet Get-WATAgentRecommendationPolicy leveraging the GetAgentRecommendationPolicy service API.
+    * Added cmdlet New-WATAgentBasicProfile leveraging the CreateAgentBasicProfile service API.
+    * Added cmdlet New-WATAgentOrganizationalProfile leveraging the CreateAgentOrganizationalProfile service API.
+    * Added cmdlet New-WATAgentOrganizationalReport leveraging the CreateAgentOrganizationalReport service API.
+    * Added cmdlet Remove-WATAgentOrganizationalReport leveraging the DeleteAgentOrganizationalReport service API.
+    * Added cmdlet Remove-WATAgentProfilePolicy leveraging the DeleteAgentProfilePolicy service API.
+    * Added cmdlet Remove-WATAgentRecommendationPolicy leveraging the DeleteAgentRecommendationPolicy service API.
+    * Added cmdlet Send-WATAgentOrganizationalReportDataToS3 leveraging the SendAgentOrganizationalReportDataToS3 service API.
+    * Added cmdlet Update-WATAgentOrganizationalProfile leveraging the UpdateAgentOrganizationalProfile service API.
+    * Added cmdlet Write-WATAgentPreference leveraging the PutAgentPreferences service API.
+    * Added cmdlet Write-WATAgentProfilePolicy leveraging the PutAgentProfilePolicy service API.
+    * Added cmdlet Write-WATAgentRecommendationPolicy leveraging the PutAgentRecommendationPolicy service API.
+    * Modified cmdlet New-WATAgentContext: added parameter Content_OrganizationalUnitId.
+    * Modified cmdlet Update-WATAgentContext: added parameter Content_OrganizationalUnitId.
+  * Connect Health
+    * Added cmdlet Get-CNHDataset leveraging the GetDataset service API.
+    * Added cmdlet Get-CNHDatasetList leveraging the ListDatasets service API.
+    * Added cmdlet Get-CNHMedicalCodingJob leveraging the GetMedicalCodingJob service API.
+    * Added cmdlet New-CNHDataset leveraging the CreateDataset service API.
+    * Added cmdlet Remove-CNHDataset leveraging the DeleteDataset service API.
+    * Added cmdlet Start-CNHMedicalCodingJob leveraging the StartMedicalCodingJob service API.
+    * Added cmdlet Submit-CNHFeedback leveraging the SubmitFeedback service API.
+  * EMR Serverless
+    * Modified cmdlet Start-EMRServerlessJobRun: added parameter FlexExecution_Enabled.
+  * IAM Toolbox (Preview)
+    * Added cmdlet Get-IAMTBRequestAuthorizationPolicy leveraging the GetRequestAuthorizationPolicy service API.
+  * Network Flow Monitor
+    * Added cmdlet Get-NFMMonitorScopeSuggestion leveraging the GetMonitorScopeSuggestions service API.
+    * Added cmdlet Get-NFMPerformanceMonitor leveraging the GetPerformanceMonitor service API.
+    * Added cmdlet Get-NFMPerformanceMonitorList leveraging the ListPerformanceMonitors service API.
+    * Added cmdlet Get-NFMQueryResultsPerformanceMonitor leveraging the GetQueryResultsPerformanceMonitor service API.
+    * Added cmdlet Get-NFMQueryStatusPerformanceMonitor leveraging the GetQueryStatusPerformanceMonitor service API.
+    * Added cmdlet New-NFMPerformanceMonitor leveraging the CreatePerformanceMonitor service API.
+    * Added cmdlet Remove-NFMPerformanceMonitor leveraging the DeletePerformanceMonitor service API.
+    * Added cmdlet Start-NFMQueryPerformanceMonitor leveraging the StartQueryPerformanceMonitor service API.
+    * Added cmdlet Stop-NFMQueryPerformanceMonitor leveraging the StopQueryPerformanceMonitor service API.
+    * Added cmdlet Update-NFMPerformanceMonitor leveraging the UpdatePerformanceMonitor service API.
+
+### 5.0.336 (2026-11-13 20:11Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.2.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon AppStream
+    * Added cmdlet Update-APSImageBuilder leveraging the UpdateImageBuilder service API.
+    * Modified cmdlet New-APSImageBuilder: added parameters AgentAccessConfig_S3BucketArn, AgentAccessConfig_ScreenImageFormat, AgentAccessConfig_ScreenResolution, AgentAccessConfig_ScreenshotsUploadEnabled, AgentAccessConfig_Setting and AgentAccessConfig_UserControlMode.
+    * Modified cmdlet New-APSStack: added parameters AgentAccessConfig_KmsKeyArn and AgentAccessConfig_ReplaySessionEnabled.
+    * Modified cmdlet Update-APSStack: added parameters AgentAccessConfig_KmsKeyArn and AgentAccessConfig_ReplaySessionEnabled.
+  * Amazon Cognito Identity Provider
+    * Modified cmdlet Get-CGIPUserPoolClientList: added parameter ClientType.
+    * Modified cmdlet New-CGIPUserPool: added parameters DcrConfiguration_AllowedScope, DcrConfiguration_AuthenticatedGrantType, DcrConfiguration_EnableStatus, DcrConfiguration_OpenDcrEnabled and DcrConfiguration_OpenDcrGrantType.
+    * Modified cmdlet Update-CGIPUserPool: added parameters DcrConfiguration_AllowedScope, DcrConfiguration_AuthenticatedGrantType, DcrConfiguration_EnableStatus, DcrConfiguration_OpenDcrEnabled and DcrConfiguration_OpenDcrGrantType.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2NetworkingFlexCostAllocationPolicy leveraging the ModifyNetworkingFlexCostAllocationPolicy service API.
+    * Added cmdlet Get-EC2NetworkingFlexCostAllocationPolicyAssociationDetail leveraging the DescribeNetworkingFlexCostAllocationPolicyAssociations service API.
+    * Added cmdlet Get-EC2NetworkingFlexCostAllocationPolicyDetail leveraging the DescribeNetworkingFlexCostAllocationPolicies service API.
+    * Added cmdlet Get-EC2NetworkingFlexCostAllocationPolicyVersion leveraging the GetNetworkingFlexCostAllocationPolicyVersions service API.
+    * Added cmdlet New-EC2NetworkingFlexCostAllocationPolicy leveraging the CreateNetworkingFlexCostAllocationPolicy service API.
+    * Added cmdlet Register-EC2NetworkingFlexCostAllocationPolicy leveraging the AssociateNetworkingFlexCostAllocationPolicy service API.
+    * Added cmdlet Remove-EC2NetworkingFlexCostAllocationPolicy leveraging the DeleteNetworkingFlexCostAllocationPolicies service API.
+    * Added cmdlet Unregister-EC2NetworkingFlexCostAllocationPolicy leveraging the DisassociateNetworkingFlexCostAllocationPolicy service API.
+  * Amazon EventBridge Scheduler
+    * Modified cmdlet New-SCHSchedule: added parameters Target_EventBridgePutEventsV2Parameters_DetailType, Target_EventBridgePutEventsV2Parameters_Source and Target_EventBridgePutRawEventsParameters_Metadata.
+    * Modified cmdlet Update-SCHSchedule: added parameters Target_EventBridgePutEventsV2Parameters_DetailType, Target_EventBridgePutEventsV2Parameters_Source and Target_EventBridgePutRawEventsParameters_Metadata.
+  * Amazon Q Connect
+    * Modified cmdlet Invoke-QCMessageTemplate: added parameters Attributes_CaseAttribute, Attributes_CustomerProfileAttributes_CalculatedAttribute and Attributes_CustomerProfileAttributes_Recommendation.
+    * Modified cmdlet New-QCMessageTemplate: added parameters DefaultAttributes_CaseAttribute, DefaultAttributes_CustomerProfileAttributes_CalculatedAttribute and DefaultAttributes_CustomerProfileAttributes_Recommendation.
+    * Modified cmdlet Update-QCMessageTemplate: added parameters DefaultAttributes_CaseAttribute, DefaultAttributes_CustomerProfileAttributes_CalculatedAttribute and DefaultAttributes_CustomerProfileAttributes_Recommendation.
+  * Amazon SageMaker Service
+    * Added cmdlet Get-SMClusterExtensionVersionList leveraging the ListClusterExtensionVersions service API.
+    * Added cmdlet Get-SMClusterOperationDetail leveraging the DescribeClusterOperation service API.
+    * Added cmdlet Get-SMClusterOperationList leveraging the ListClusterOperations service API.
+    * Modified cmdlet Get-SMClusterEventList: added parameter OperationId.
+  * Amazon Simple Systems Manager (SSM)
+    * Modified cmdlet New-SSMCloudConnector: added parameters Configuration_GcpConfiguration_OrganizationId, Configuration_GcpConfiguration_ServiceAccountEmail, Configuration_GcpConfiguration_Targets_Project and Configuration_GcpConfiguration_WorkloadIdentityPoolProvider.
+    * Modified cmdlet Update-SSMCloudConnector: added parameters Configuration_GcpConfiguration_OrganizationId, Configuration_GcpConfiguration_ServiceAccountEmail, Configuration_GcpConfiguration_Targets_Project and Configuration_GcpConfiguration_WorkloadIdentityPoolProvider.
+  * Amazon VPC Lattice
+    * Modified cmdlet Update-VPCLResourceGateway: added parameter ResourceConfigDnsResolution.
+  * AWS CloudFormation
+    * Added cmdlet Remove-CFNAlias leveraging the RemoveAlias service API.
+    * Added cmdlet Set-CFNAlias leveraging the SetAlias service API.
+  * AWS DevOps Agent Service
+    * Modified cmdlet Add-DOPSService: added parameters Configuration_Msteams_Bidirectional_Enabled and Configuration_Msteams_Bidirectional_RoleArn.
+    * Modified cmdlet Update-DOPSAssociation: added parameters Configuration_Msteams_Bidirectional_Enabled and Configuration_Msteams_Bidirectional_RoleArn.
+  * AWS Lambda
+    * Modified cmdlet Publish-LMFunction: added parameters RuntimeConfig_RuntimeAlias and RuntimeConfig_RuntimeArn.
+    * Modified cmdlet Update-LMFunctionConfiguration: added parameters RuntimeConfig_RuntimeAlias and RuntimeConfig_RuntimeArn.
+  * AWS Lambda Core
+    * Added cmdlet Get-LMCRuntime leveraging the GetRuntime service API.
+    * Added cmdlet Get-LMCRuntimeAlias leveraging the GetRuntimeAlias service API.
+    * Added cmdlet Get-LMCRuntimeAliasList leveraging the ListRuntimeAliases service API.
+    * Added cmdlet Get-LMCRuntimeList leveraging the ListRuntimes service API.
+    * Added cmdlet Get-LMCRuntimeVersion leveraging the GetRuntimeVersion service API.
+    * Added cmdlet Get-LMCRuntimeVersionList leveraging the ListRuntimeVersions service API.
+    * Added cmdlet New-LMCRuntime leveraging the CreateRuntime service API.
+    * Added cmdlet New-LMCRuntimeAlias leveraging the CreateRuntimeAlias service API.
+    * Added cmdlet New-LMCRuntimeVersion leveraging the CreateRuntimeVersion service API.
+    * Added cmdlet Remove-LMCRuntime leveraging the DeleteRuntime service API.
+    * Added cmdlet Remove-LMCRuntimeAlias leveraging the DeleteRuntimeAlias service API.
+    * Added cmdlet Remove-LMCRuntimeVersion leveraging the DeleteRuntimeVersion service API.
+    * Added cmdlet Restore-LMCRuntime leveraging the RestoreRuntime service API.
+    * Added cmdlet Update-LMCRuntime leveraging the UpdateRuntime service API.
+    * Added cmdlet Update-LMCRuntimeAlias leveraging the UpdateRuntimeAlias service API.
+    * Added cmdlet Update-LMCRuntimeVersion leveraging the UpdateRuntimeVersion service API.
+  * NWFW
+    * [Breaking Change] Removed cmdlets Dismount-NWFWRuleGroupsFromProxyConfiguration, Get-NWFWProxyConfigurationDetail, Get-NWFWProxyConfigurationList, Get-NWFWProxyList, Get-NWFWProxyRuleDetail, Get-NWFWProxyRuleGroupDetail, Get-NWFWProxyRuleGroupList, Mount-NWFWRuleGroupsToProxyConfiguration, New-NWFWProxy, New-NWFWProxyConfiguration, New-NWFWProxyRule, New-NWFWProxyRuleGroup, Remove-NWFWProxyConfiguration, Remove-NWFWProxyRule, Remove-NWFWProxyRuleGroup, Update-NWFWProxy, Update-NWFWProxyConfiguration, Update-NWFWProxyRule, Update-NWFWProxyRuleGroupPriority and Update-NWFWProxyRulePriority.
+    * [Breaking Change] Modified cmdlet New-NWFWFirewall: removed parameters NatGatewayMapping and NoSourcePreservation; added parameters NatGatewayCreateMapping, ProxySettings_CertificateArn, ProxySettings_DomainName and TransparentFilteringNatScope.
+    * Modified cmdlet Register-NWFWSubnet: added parameter NatGatewayCreateMapping.
+    * Modified cmdlet Remove-NWFWFirewall: added parameter DeleteAssociatedNatGateway.
+    * Modified cmdlet Update-NWFWProxySetting: added parameters ProxySettings_CertificateArn and ProxySettings_DomainName.
+  * IAM Roles Anywhere
+    * Modified cmdlet Import-IAMRACrl: added parameter AliasName.
+    * Modified cmdlet New-IAMRAProfile: added parameter AliasName.
+    * Modified cmdlet New-IAMRATrustAnchor: added parameter AliasName.
+    * Modified cmdlet Update-IAMRACrl: added parameter AliasName.
+    * Modified cmdlet Update-IAMRAProfile: added parameter AliasName.
+    * Modified cmdlet Update-IAMRATrustAnchor: added parameter AliasName.
+  * Service display names (ServiceName, as shown by Get-AWSService and in cmdlet help) now follow each service's model and may change when a service is renamed. Services whose display name differs from their model switch to the model's name the next time they are updated. Scripts that look up services by display name (`Get-AWSService -Service "<name>"`, `Get-AWSCmdletName -Service "<name>"`) may stop matching; use the noun prefix (for example `-Service CONN`) for stable lookups.
+
+### 5.0.335 (2026-11-12 20:44Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.1.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * [Breaking Change] Removed support for AWS Import/Export
+  * Amazon CloudWatch
+    * Added cmdlet Get-CWMetricDataQueryDefinition leveraging the GetMetricDataQueryDefinition service API.
+    * Added cmdlet Get-CWMetricDataQueryDefinitionList leveraging the ListMetricDataQueryDefinitions service API.
+    * Added cmdlet Remove-CWMetricDataQueryDefinition leveraging the DeleteMetricDataQueryDefinition service API.
+    * Added cmdlet Write-CWMetricDataQueryDefinition leveraging the PutMetricDataQueryDefinition service API.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2MetricCategory leveraging the ModifyMetricCategory service API.
+    * Added cmdlet Get-EC2MetricCategoryDetail leveraging the DescribeMetricCategories service API.
+    * Added cmdlet New-EC2MetricCategory leveraging the CreateMetricCategory service API.
+    * Added cmdlet Remove-EC2MetricCategory leveraging the DeleteMetricCategory service API.
+    * Modified cmdlet Edit-EC2AccountVpcEncryptionControl: added parameters ApiGatewayV2 and GlobalAccelerator.
+    * Modified cmdlet Edit-EC2VpcEncryptionControl: added parameters ApiGatewayV2Exclusion and GlobalAcceleratorExclusion.
+    * Modified cmdlet New-EC2Vpc: added parameters VpcEncryptionControl_ApiGatewayV2Exclusion and VpcEncryptionControl_GlobalAcceleratorExclusion.
+    * Modified cmdlet Start-EC2InstanceMonitoring: added parameter MetricCategoryId.
+    * Modified cmdlet Stop-EC2InstanceMonitoring: added parameter MetricCategoryId.
+  * Amazon GuardDuty
+    * Added cmdlet Get-GDInvestigationRecordList leveraging the ListInvestigationRecords service API.
+    * Modified cmdlet Get-GDInvestigation: added parameter SummaryFormat.
+    * Modified cmdlet Get-GDInvestigationList: added parameter FilterCriteria_Criterion.
+  * Amazon Lightsail
+    * Added cmdlet Get-LSSubdomain leveraging the GetSubdomains service API.
+    * Added cmdlet New-LSSubdomain leveraging the CreateSubdomain service API.
+    * Added cmdlet Remove-LSSubdomain leveraging the DeleteSubdomain service API.
+    * Added cmdlet Test-LSSubdomainAvailability leveraging the CheckSubdomainAvailability service API.
+    * Added cmdlet Update-LSSubdomainAssociation leveraging the UpdateSubdomainAssociation service API.
+    * Modified cmdlet New-LSDistribution: added parameter SubdomainName.
+  * Amazon Route 53
+    * Added cmdlet Get-R53ResourceRecordSetProtectionList leveraging the ListResourceRecordSetProtections service API.
+    * Added cmdlet New-R53ResourceRecordSetProtection leveraging the CreateResourceRecordSetProtections service API.
+    * Added cmdlet Remove-R53ResourceRecordSetProtection leveraging the DeleteResourceRecordSetProtections service API.
+  * AmazonMWAA
+    * Modified cmdlet New-MWAAEnvironment: added parameters IdentityCenterConfiguration_IdentityStoreId, IdentityCenterConfiguration_StartUrl and Team.
+    * Modified cmdlet Update-MWAAEnvironment: added parameters IdentityCenterConfiguration_IdentityStoreId, IdentityCenterConfiguration_StartUrl, Teams_AddOrUpdate and Teams_Remove.
+  * AmazonMWAAServerless
+    * Added cmdlet New-MWAASAirflowUiUrl leveraging the CreateAirflowUiUrl service API.
+  * AWS Elemental MediaConnect
+    * Modified cmdlet New-EMCNRouterInput: added parameters Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType and Configuration_Standard_ProtocolConfiguration_RtmpPush_Port.
+    * Modified cmdlet New-EMCNRouterOutput: added parameters FabricConfiguration_SwitchingConfiguration_Immediate, FabricConfiguration_SwitchingConfiguration_KeyFrame_KeyFrameWaitMillisecond, FabricConfiguration_SwitchingMode, Processors_SingleProgramTransportStreamPidMap_Auto_PidsPerProgram, Processors_SingleProgramTransportStreamPidMap_Auto_StartPid, Processors_SingleProgramTransportStreamPidMap_DefaultAction, Processors_SingleProgramTransportStreamPidMap_ProgramClockReferencePid_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramClockReferencePid_Set, Processors_SingleProgramTransportStreamPidMap_ProgramMapTablePid_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramMapTablePid_Set, Processors_SingleProgramTransportStreamPidMap_ProgramNumber_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramNumber_Set, Processors_SingleProgramTransportStreamPidMap_Rule, Processors_SingleProgramTransportStreamPidMap_TransportStreamId_Passthrough and Processors_SingleProgramTransportStreamPidMap_TransportStreamId_Set.
+    * Modified cmdlet Update-EMCNFlowOutput: added parameters RtmpPushSettings_ApplicationName, RtmpPushSettings_StreamName, RtmpPushSettings_TlsEncryption_EncryptionConfiguration_Public and RtmpPushSettings_TlsEncryption_EncryptionType.
+    * Modified cmdlet Update-EMCNFlowSource: added parameters RtmpPushSettings_NamingConfiguration_Automatic, RtmpPushSettings_NamingConfiguration_Manual_ApplicationName and RtmpPushSettings_NamingConfiguration_Manual_StreamName.
+    * Modified cmdlet Update-EMCNRouterInput: added parameters Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Automatic, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_ApplicationName, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingConfiguration_Manual_StreamName, Configuration_Standard_ProtocolConfiguration_RtmpPush_NamingType and Configuration_Standard_ProtocolConfiguration_RtmpPush_Port.
+    * Modified cmdlet Update-EMCNRouterOutput: added parameters FabricConfiguration_SwitchingConfiguration_Immediate, FabricConfiguration_SwitchingConfiguration_KeyFrame_KeyFrameWaitMillisecond, FabricConfiguration_SwitchingMode, Processors_SingleProgramTransportStreamPidMap_Auto_PidsPerProgram, Processors_SingleProgramTransportStreamPidMap_Auto_StartPid, Processors_SingleProgramTransportStreamPidMap_DefaultAction, Processors_SingleProgramTransportStreamPidMap_ProgramClockReferencePid_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramClockReferencePid_Set, Processors_SingleProgramTransportStreamPidMap_ProgramMapTablePid_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramMapTablePid_Set, Processors_SingleProgramTransportStreamPidMap_ProgramNumber_Passthrough, Processors_SingleProgramTransportStreamPidMap_ProgramNumber_Set, Processors_SingleProgramTransportStreamPidMap_Rule, Processors_SingleProgramTransportStreamPidMap_TransportStreamId_Passthrough and Processors_SingleProgramTransportStreamPidMap_TransportStreamId_Set.
+  * AWS Elemental MediaTailor
+    * Modified cmdlet Write-EMTFunction: added parameters HlsTagProcessorConfiguration_Output, HlsTagProcessorConfiguration_RunCondition, HlsTagProcessorConfiguration_Runtime and HlsTagProcessorConfiguration_TagFilter.
+  * AWS Secrets Manager
+    * Added cmdlet Add-SECCrossAccountReplica leveraging the AssociateCrossAccountReplica service API.
+    * Added cmdlet Get-SECResourcePolicyList leveraging the ListResourcePolicies service API.
+    * Added cmdlet Remove-SECCrossAccountReplica leveraging the DisassociateCrossAccountReplica service API.
+    * Modified cmdlet Get-SECResourcePolicy: added parameter PolicyName.
+    * Modified cmdlet New-SECSecret: added parameter CrossAccountPrimaryARN.
+    * Modified cmdlet Remove-SECResourcePolicy: added parameter PolicyName.
+    * Modified cmdlet Write-SECResourcePolicy: added parameter PolicyName.
+  * AWS Security Agent
+    * Modified cmdlet New-SECAGPentest: added parameter CleanUpStrategy.
+    * Modified cmdlet Update-SECAGPentest: added parameter CleanUpStrategy.
+  * AWS Single Sign-On Admin
+    * Modified cmdlet Update-SSOADMNInstance: added parameters NetworkConfiguration_AllowSourceIp, NetworkConfiguration_ExcludeApplicationArn, NetworkConfiguration_RestrictSourceVpc and NetworkConfiguration_VpceAccessRequired.
+  * Oracle Database@Amazon Web Services
+    * Added cmdlet Add-ODBVirtualMachinesToCloudVmCluster leveraging the AssociateVirtualMachinesToCloudVmCluster service API.
+    * Added cmdlet Remove-ODBVirtualMachinesFromCloudVmCluster leveraging the DisassociateVirtualMachinesFromCloudVmCluster service API.
+    * Added cmdlet Update-ODBCloudAutonomousVmCluster leveraging the UpdateCloudAutonomousVmCluster service API.
+    * Added cmdlet Update-ODBCloudExadataInfrastructureStorageCapacity leveraging the UpdateCloudExadataInfrastructureStorageCapacity service API.
+    * Added cmdlet Update-ODBCloudVmCluster leveraging the UpdateCloudVmCluster service API.
+    * Modified cmdlet Update-ODBCloudExadataInfrastructure: added parameters ComputeCount, DisplayName and StorageCount.
+
+### 5.0.334 (2026-11-12 00:38Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.0.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+
+### 5.0.333 (2026-11-11 20:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.368.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock Agent Core Control Plane Fronting Layer
+    * Modified cmdlet New-BACCAgentRuntime: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet New-BACCGateway: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet New-BACCHarness: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet New-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_CertificateConfiguration.
+    * Modified cmdlet New-BACCPaymentManager: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet New-BACCRegistry: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet Update-BACCGateway: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet Update-BACCHarness: added parameter AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet Update-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_CertificateConfiguration.
+    * Modified cmdlet Update-BACCPaymentManager: added parameter AuthorizerConfiguration_CustomJWTAuthorizer_CertificateConfiguration.
+    * Modified cmdlet Update-BACCRegistry: added parameter AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_CertificateConfiguration.
+  * Amazon Cognito Identity Provider
+    * Added cmdlet Get-CGIPUserPoolClientSessionConfiguration leveraging the GetUserPoolClientSessionConfiguration service API.
+    * Added cmdlet Get-CGIPUserPoolSessionConfiguration leveraging the GetUserPoolSessionConfiguration service API.
+    * Added cmdlet Get-CGIPUserSessionList leveraging the ListUserSessions service API.
+    * Added cmdlet Get-CGIPUserSessionListAdmin leveraging the AdminListUserSessions service API.
+    * Added cmdlet Revoke-CGIPUserSession leveraging the RevokeUserSession service API.
+    * Added cmdlet Revoke-CGIPUserSessionAdmin leveraging the AdminRevokeUserSession service API.
+    * Added cmdlet Set-CGIPUserPoolClientSessionConfiguration leveraging the SetUserPoolClientSessionConfiguration service API.
+    * Added cmdlet Set-CGIPUserPoolSessionConfiguration leveraging the SetUserPoolSessionConfiguration service API.
+    * Modified cmdlet Revoke-CGIPToken: added parameter RevokeAssociatedSession.
+  * Amazon Config
+    * Modified cmdlet Write-CFGConnector: added parameters ConnectorConfiguration_Gcp_GcpOrganizationId, ConnectorConfiguration_Gcp_ServiceAccountEmail and ConnectorConfiguration_Gcp_WorkloadIdentityPoolProvider.
+  * Amazon Connect Cases
+    * Added cmdlet Get-CCASMergeCasesStatus leveraging the GetMergeCasesStatus service API.
+    * Added cmdlet Start-CCASMergeCase leveraging the StartMergeCases service API.
+  * Amazon Kinesis Analytics V2
+    * Added cmdlet Export-KINA2Snapshot leveraging the ExportSnapshot service API.
+    * Added cmdlet Get-KINA2SnapshotDetail leveraging the DescribeSnapshot service API.
+    * Added cmdlet Get-KINA2SnapshotList leveraging the ListSnapshots service API.
+    * Added cmdlet Get-KINA2SnapshotOperationDetail leveraging the DescribeSnapshotOperation service API.
+    * Added cmdlet Get-KINA2SnapshotOperationList leveraging the ListSnapshotOperations service API.
+    * Added cmdlet Import-KINA2Snapshot leveraging the ImportSnapshot service API.
+    * Added cmdlet New-KINA2Snapshot leveraging the CreateSnapshot service API.
+    * Added cmdlet Remove-KINA2Snapshot leveraging the DeleteSnapshot service API.
+  * Amazon Marketplace Metering
+    * Modified cmdlet Send-MMMeteringData: added parameter UsageQuantityAsDecimal.
+
+### 5.0.332 (2026-11-10 20:00Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.367.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock Agent Core Control Plane Fronting Layer
+    * Modified cmdlet New-BACCAgentRuntime: added parameters HooksConfiguration_Build_Warmup_Action_HttpPost_Path, HooksConfiguration_Build_Warmup_Action_HttpPost_Port and ResourceConfiguration.
+    * Modified cmdlet New-BACCGateway: added parameters DomainOverride_AlternateDomain and DomainOverride_DefaultDomain.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameters HooksConfiguration_Build_Warmup_Action_HttpPost_Path, HooksConfiguration_Build_Warmup_Action_HttpPost_Port and ResourceConfiguration.
+    * Modified cmdlet Update-BACCGateway: added parameters DomainOverride_AlternateDomain and DomainOverride_DefaultDomain.
+  * Amazon CloudWatch Omni
+    * Added cmdlet Get-CWOMSpaceDataAccess leveraging the GetSpaceDataAccess service API.
+  * Amazon GameLift Service
+    * Modified cmdlet New-GMLGameSessionQueue: added parameter LogConfiguration_DeliveryDestination.
+    * Modified cmdlet Update-GMLGameSessionQueue: added parameters AddLogDeliveryDestination and RemoveLogDeliveryDestination.
+  * Amazon Lake Formation
+    * Added cmdlet Get-LKFGlueFunctionSessionContext leveraging the GetGlueFunctionSessionContext service API.
+    * Added cmdlet Get-LKFTemporaryGlueFunctionCredential leveraging the GetTemporaryGlueFunctionCredentials service API.
+    * Modified cmdlet Add-LKFLFTagsToResource: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Dismount-LKFRLSPolicy: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Get-LKFLakeFormationOptInList: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Get-LKFPermissionList: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Get-LKFResourceLFTag: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Get-LKFRLSPolicyAttachmentList: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Grant-LKFPermission: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Mount-LKFRLSPolicy: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet New-LKFLakeFormationOptIn: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Remove-LKFLakeFormationOptIn: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Remove-LKFLFTagsFromResource: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+    * Modified cmdlet Revoke-LKFPermission: added parameters Resource_AnyResource_CatalogId, Resource_AnyResource_ResourceType, Resource_UserDefinedFunction_CatalogId, Resource_UserDefinedFunction_DatabaseName, Resource_UserDefinedFunction_Name and Resource_UserDefinedFunction_UserDefinedFunctionWildcard.
+  * Amazon Network Firewall
+    * Added cmdlet Get-NWFWFirewallPoliciesV2List leveraging the ListFirewallPoliciesV2 service API.
+    * Added cmdlet Get-NWFWFirewallPolicyV2Detail leveraging the DescribeFirewallPolicyV2 service API.
+    * Added cmdlet New-NWFWFirewallPolicyV2 leveraging the CreateFirewallPolicyV2 service API.
+    * Added cmdlet Remove-NWFWFirewallPolicyV2 leveraging the DeleteFirewallPolicyV2 service API.
+    * Added cmdlet Update-NWFWFirewallPolicyV2 leveraging the UpdateFirewallPolicyV2 service API.
+    * Modified cmdlet Get-NWFWRuleGroup: added parameter RuleOutputFormat.
+    * Modified cmdlet New-NWFWRuleGroup: added parameters FirewallRuleGroup_ReferenceSets_IPSetReference, FirewallRuleGroup_RulesSource_FirewallRule, FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType, FirewallRuleGroup_RulesSource_RulesSourceList_Target, FirewallRuleGroup_RulesSource_RulesSourceList_TargetType, FirewallRuleGroup_RulesSource_RulesString, FirewallRuleGroup_RuleVariables_IPSet, FirewallRuleGroup_RuleVariables_PortSet, IpsRuleGroup_ReferenceSets_IPSetReference, IpsRuleGroup_RulesSource_RulesString, IpsRuleGroup_RuleVariables_IPSet and IpsRuleGroup_RuleVariables_PortSet.
+    * Modified cmdlet Update-NWFWRuleGroup: added parameters FirewallRuleGroup_ReferenceSets_IPSetReference, FirewallRuleGroup_RulesSource_FirewallRule, FirewallRuleGroup_RulesSource_RulesSourceList_GeneratedRulesType, FirewallRuleGroup_RulesSource_RulesSourceList_Target, FirewallRuleGroup_RulesSource_RulesSourceList_TargetType, FirewallRuleGroup_RulesSource_RulesString, FirewallRuleGroup_RuleVariables_IPSet, FirewallRuleGroup_RuleVariables_PortSet, IpsRuleGroup_ReferenceSets_IPSetReference, IpsRuleGroup_RulesSource_RulesString, IpsRuleGroup_RuleVariables_IPSet and IpsRuleGroup_RuleVariables_PortSet.
+  * Amazon Parallel Computing Service
+    * Modified cmdlet New-PCSComputeNodeGroup: added parameters LaunchTemplateMode, SecurityGroupId and SshKeyName.
+    * Modified cmdlet Update-PCSComputeNodeGroup: added parameters LaunchTemplateMode, SecurityGroupId and SshKeyName.
+  * Amazon Route 53 Profiles
+    * Added cmdlet Update-R53PProfileAssociation leveraging the UpdateProfileAssociation service API.
+    * Modified cmdlet Get-R53PProfileResourceAssociationList: added parameter ResourceArn.
+    * Modified cmdlet New-R53PProfileAssociation: added parameter Priority.
+  * Amazon S3 Tables
+    * Added cmdlet Get-S3TTableBucketLogging leveraging the GetTableBucketLogging service API.
+    * Added cmdlet Write-S3TTableBucketLogging leveraging the PutTableBucketLogging service API.
+  * **BREAKING CHANGE**: Cmdlets whose default output is a single property marked sensitive by the service now redact it on display. For these 57 cmdlets, `Out-File`, `>`, `Out-String`, native pipes and captured child `pwsh` output now write the redaction text (for example `Get-SECRandomPassword > pw.txt`). To get the value, use `-Select <PropertyName>` (for example `-Select RandomPassword`) or run `Set-AWSSensitiveDataConfiguration -ShowSensitiveData $true`. The first time each of these cmdlets redacts in a session, it also writes a host note naming the `-Select` property, which `-InformationAction Ignore` silences. `Format-Table` and `Format-List` now mask sensitive properties on any response type. With redaction on, `Format-Table Key,Value` on a returned tag map prints blank rows. Pipe `.GetEnumerator()` instead.
+
+### 5.0.331 (2026-11-09 20:29Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.366.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Batch
+    * Modified cmdlet Register-BATJobDefinition: added parameters EksProperties_PodProperties_SecurityContext_FsGroup, EksProperties_PodProperties_SecurityContext_RunAsGroup, EksProperties_PodProperties_SecurityContext_RunAsNonRoot, EksProperties_PodProperties_SecurityContext_RunAsUser, EksProperties_PodProperties_SecurityContext_SeccompProfile_LocalhostProfile and EksProperties_PodProperties_SecurityContext_SeccompProfile_Type.
+  * Amazon Bedrock AgentCore Data Plane Fronting Layer
+    * Added cmdlet Invoke-BACWebSearch leveraging the InvokeWebSearch service API.
+  * Amazon EC2 Container Service
+    * Modified cmdlet New-ECSCapacityProvider: added parameter ManagedInstancesProvider_InstanceLaunchTemplate_NitroEnclavesEnabled.
+    * Modified cmdlet Register-ECSTaskDefinition: added parameters TrustedExecutionConfiguration_AttestationPolicy and TrustedExecutionConfiguration_IsolationMode.
+  * Amazon Elasticsearch
+    * Added cmdlet Update-ESClone leveraging the UpdateClone service API.
+    * Modified cmdlet Update-ESElasticsearchDomain: added parameters DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction, DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionInHour and DeploymentStrategyOptions_DeploymentStrategy.
+  * Amazon Glue
+    * Added cmdlet Get-GLUEDataQualityEvaluationConfig leveraging the GetDataQualityEvaluationConfig service API.
+    * Added cmdlet Get-GLUEDataQualityEvaluationConfigList leveraging the ListDataQualityEvaluationConfigs service API.
+    * Added cmdlet New-GLUEDataQualityEvaluationConfig leveraging the CreateDataQualityEvaluationConfig service API.
+    * Added cmdlet Remove-GLUEDataQualityEvaluationConfig leveraging the DeleteDataQualityEvaluationConfig service API.
+    * Added cmdlet Update-GLUEDataQualityEvaluationConfig leveraging the UpdateDataQualityEvaluationConfig service API.
+    * Modified cmdlet Get-GLUEDataQualityResultList: added parameters Filter_DataQualityEvaluationConfig and Filter_EvaluationRunMode.
+    * Modified cmdlet Get-GLUEDataQualityResultsV2List: added parameters Filter_DataQualityEvaluationConfig and Filter_EvaluationRunMode.
+  * Amazon OpenSearch Service
+    * Added cmdlet Update-OSClone leveraging the UpdateClone service API.
+    * Modified cmdlet Update-OSDomain: added parameters DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction, DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionInHour and DeploymentStrategyOptions_DeploymentStrategy.
+  * Amazon S3 Control
+    * Modified cmdlet Get-S3CCallerAccessGrantList: added parameter InstanceScope.
+    * Modified cmdlet Get-S3CDataAccess: added parameter InstanceScope.
+  * Amazon SageMaker Service
+    * Added cmdlet Get-SMClusterExtensionDetail leveraging the DescribeClusterExtension service API.
+    * Added cmdlet Get-SMClusterExtensionList leveraging the ListClusterExtensions service API.
+    * Added cmdlet New-SMClusterExtension leveraging the CreateClusterExtension service API.
+    * Added cmdlet Remove-SMClusterExtension leveraging the DeleteClusterExtension service API.
+    * Added cmdlet Update-SMClusterExtension leveraging the UpdateClusterExtension service API.
+    * Modified cmdlet Get-SMPipeline: added parameter PipelineVersionAlias.
+    * Modified cmdlet Get-SMPipelineExecutionList: added parameter PipelineVersionAlias.
+    * Modified cmdlet Get-SMPipelineList: added parameter ManagedBy.
+    * Modified cmdlet New-SMPipeline: added parameter PipelineVersionAlias.
+    * Modified cmdlet Start-SMPipelineExecution: added parameters PipelineVersionAlias and RoleArn.
+    * Modified cmdlet Update-SMPipeline: added parameter PipelineVersionAlias.
+    * Modified cmdlet Update-SMPipelineVersion: added parameters PipelineVersionAliasOperations_Add and PipelineVersionAliasOperations_Remove.
+  * Amazon Sign-In Data Plane
+    * Added cmdlet New-AMSPBearerToken leveraging the CreateBearerToken service API.
+
+### 5.0.330 (2026-11-06 20:30Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.365.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Agents for Amazon Bedrock
+    * Modified cmdlet Update-AABKnowledgeBase: added parameter MetadataConfiguration.
+  * Amazon Athena
+    * Added cmdlet Get-ATHSystemTableConfiguration leveraging the GetSystemTableConfiguration service API.
+    * Added cmdlet Get-ATHSystemTableStatusList leveraging the ListSystemTableStatuses service API.
+    * Added cmdlet New-ATHSystemTableConfiguration leveraging the CreateSystemTableConfiguration service API.
+    * Added cmdlet Remove-ATHSystemTableConfiguration leveraging the DeleteSystemTableConfiguration service API.
+    * Added cmdlet Update-ATHSystemTableConfiguration leveraging the UpdateSystemTableConfiguration service API.
+    * Modified cmdlet New-ATHWorkGroup: added parameter Configuration_SystemTableStatus.
+  * Amazon Auto Scaling
+    * Modified cmdlet Get-ASAutoScalingGroup: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASAutoScalingInstance: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASNotificationConfiguration: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASPolicy: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASScalingActivity: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASScheduledAction: added parameter IncludeManagedResource.
+    * Modified cmdlet Get-ASTag: added parameter IncludeManagedResource.
+  * Amazon Connect Cases
+    * Added cmdlet New-CCASRelatedItemBatch leveraging the BatchCreateRelatedItem service API.
+    * Added cmdlet Update-CCASCaseBatch leveraging the BatchUpdateCase service API.
+  * Amazon DataZone
+    * Modified cmdlet Update-DZConnection: added parameters Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2ClientApplication_AWSManagedClientApplicationReference, Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2ClientApplication_UserManagedClientApplicationClientId, Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType, Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_TokenUrl, Props_GlueProperties_GlueConnectionInput_AuthenticationConfiguration_OAuth2Properties_TokenUrlParametersMap, Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2ClientApplication_AWSManagedClientApplicationReference, Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2ClientApplication_UserManagedClientApplicationClientId, Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_OAuth2GrantType, Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_TokenUrl and Props_SnowflakeProperties_ConnectivityPropertiesPatch_AuthenticationConfiguration_OAuth2Properties_TokenUrlParametersMap.
+  * Amazon Elemental MediaConvert
+    * Modified cmdlet New-EMCJob: added parameter ElementalInferenceSettings_FeedConfigurationSource_FeedArn.
+    * Modified cmdlet New-EMCJobTemplate: added parameter ElementalInferenceSettings_FeedConfigurationSource_FeedArn.
+    * Modified cmdlet Update-EMCJobTemplate: added parameter ElementalInferenceSettings_FeedConfigurationSource_FeedArn.
+  * Amazon Resource Access Manager (RAM)
+    * Added cmdlet Update-RAMPermission leveraging the UpdatePermission service API.
+    * Modified cmdlet Add-RAMPermissionToResourceShare: added parameter PermissionTemplateParameter.
+    * Modified cmdlet Edit-RAMPermissionAssociation: added parameter PermissionTemplateParameter.
+    * Modified cmdlet Get-RAMPermission: added parameter PermissionTemplateParameter.
+    * Modified cmdlet Get-RAMPermissionAssociationList: added parameters ResourceOwner and ResourceShareArn.
+    * Modified cmdlet Get-RAMPermissionList: added parameters PermissionStatus and ResourceOwner.
+    * Modified cmdlet New-RAMPermission: added parameter PermissionTemplateParameter.
+    * Modified cmdlet New-RAMPermissionVersion: added parameter PermissionTemplateParameter.
+    * Modified cmdlet New-RAMResourceShare: added parameter PermissionTemplateParameter.
+  * Amazon Systems Manager
+    * Added cmdlet Register-SSMDefaultHostManagementConfiguration leveraging the RegisterDefaultHostManagementConfiguration service API.
+    * Added cmdlet Unregister-SSMDefaultHostManagementConfiguration leveraging the DeregisterDefaultHostManagementConfiguration service API.
+
+### 5.0.329 (2026-11-05 20:16Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.364.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Account Access Runtime. Added cmdlets to support the service. Cmdlets for the service have the noun prefix ACCAR and can be listed using the command 'Get-AWSCmdletName -Service ACCAR'.
+  * Amazon Bedrock Agent Runtime
+    * Modified cmdlet Get-BARDocumentContent: added parameter MediaId.
+  * Amazon DataSync
+    * Modified cmdlet New-DSYNLocationAzureBlob: added parameters FederatedIdentity_AwsIamRole, FederatedIdentity_AzureOidc_ClientId and FederatedIdentity_AzureOidc_TenantId.
+    * Modified cmdlet New-DSYNLocationObjectStorage: added parameters FederatedIdentity_AwsIamRole, FederatedIdentity_ExternalIdentity_GoogleOidc_IdentityPoolName, FederatedIdentity_ExternalIdentity_GoogleOidc_IdentityProviderName, FederatedIdentity_ExternalIdentity_GoogleOidc_ProjectName and FederatedIdentity_ExternalIdentity_GoogleOidc_ProjectNumber.
+    * Modified cmdlet Update-DSYNLocationAzureBlob: added parameters FederatedIdentity_AwsIamRole, FederatedIdentity_AzureOidc_ClientId and FederatedIdentity_AzureOidc_TenantId.
+    * Modified cmdlet Update-DSYNLocationObjectStorage: added parameters FederatedIdentity_AwsIamRole, FederatedIdentity_ExternalIdentity_GoogleOidc_IdentityPoolName, FederatedIdentity_ExternalIdentity_GoogleOidc_IdentityProviderName, FederatedIdentity_ExternalIdentity_GoogleOidc_ProjectName and FederatedIdentity_ExternalIdentity_GoogleOidc_ProjectNumber.
+  * Amazon Glue
+    * Added cmdlet Get-GLUEJobUpgradeAnalysis leveraging the GetJobUpgradeAnalysis service API.
+    * Added cmdlet Start-GLUEJobUpgradeAnalysis leveraging the StartJobUpgradeAnalysis service API.
+    * Added cmdlet Stop-GLUEJobUpgradeAnalysis leveraging the StopJobUpgradeAnalysis service API.
+  * Amazon Q Connect
+    * Added cmdlet Register-QCAssistantReplicaKey leveraging the RegisterAssistantReplicaKey service API.
+    * Added cmdlet Register-QCKnowledgeBaseReplicaKey leveraging the RegisterKnowledgeBaseReplicaKey service API.
+    * Modified cmdlet New-QCAssistant: added parameter ServerSideEncryptionConfiguration_ReplicaKmsKey.
+    * Modified cmdlet New-QCKnowledgeBase: added parameter ServerSideEncryptionConfiguration_ReplicaKmsKey.
+  * Amazon QuickSight
+    * Added cmdlet Get-QSResourcePermissionDetail leveraging the DescribeResourcePermissions service API.
+    * Added cmdlet Update-QSResourcePermission leveraging the UpdateResourcePermissions service API.
+  * Amazon Route 53 Domains
+    * Added cmdlet Restore-R53DDomain leveraging the RestoreDomain service API.
+  * Amazon WAF V2
+    * Modified cmdlet New-WAF2RuleGroup: added parameter MonetizationConfig_ConnectedAccountConfig.
+    * Modified cmdlet New-WAF2WebACL: added parameter MonetizationConfig_ConnectedAccountConfig.
+    * Modified cmdlet Update-WAF2RuleGroup: added parameter MonetizationConfig_ConnectedAccountConfig.
+    * Modified cmdlet Update-WAF2WebACL: added parameter MonetizationConfig_ConnectedAccountConfig.
+
+### 5.0.328 (2026-11-04 21:14Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.363.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon AmazonMWAAServerless
+    * Modified cmdlet New-MWAASWorkflow: added parameter Environment_Variable.
+    * Modified cmdlet Update-MWAASWorkflow: added parameter Environment_Variable.
+  * Amazon Application Migration Service
+    * Modified cmdlet New-MGNNetworkMigrationDefinition: added parameter ClientToken.
+  * Amazon Connect Contact Lens
+    * Modified cmdlet Get-CCLRealtimeContactAnalysisSegmentList: added parameters ListFilter_CategoriesAttributeFilter_AndCondition_TagCondition, ListFilter_CategoriesAttributeFilter_OrCondition, ListFilter_CategoriesAttributeFilter_TagCondition_ComparisonType, ListFilter_CategoriesAttributeFilter_TagCondition_TagKey and ListFilter_CategoriesAttributeFilter_TagCondition_TagValue.
+  * Amazon DynamoDB
+    * Added cmdlet Get-DDBBulkOperationDetail leveraging the DescribeBulkOperation service API.
+    * Added cmdlet Get-DDBBulkOperationList leveraging the ListBulkOperations service API.
+    * Added cmdlet Start-DDBBulkPutItem leveraging the StartBulkPutItems service API.
+    * Added cmdlet Stop-DDBBulkOperation leveraging the CancelBulkOperation service API.
+  * Amazon IAM Roles Anywhere
+    * Modified cmdlet New-IAMRATrustAnchor: added parameter CrlDpRevocationEnabled.
+    * Modified cmdlet Update-IAMRATrustAnchor: added parameter CrlDpRevocationEnabled.
+  * Amazon IoT SiteWise
+    * Modified cmdlet New-IOTSWDatasetExportJob: added parameter JobName.
+  * Amazon Polly
+    * Added cmdlet Add-POLResourceTag leveraging the TagResource service API.
+    * Added cmdlet Get-POLResourceTag leveraging the ListTagsForResource service API.
+    * Added cmdlet Remove-POLResourceTag leveraging the UntagResource service API.
+    * Modified cmdlet Write-POLLexicon: added parameter Tag.
+  * Amazon Relational Database Service
+    * Modified cmdlet Copy-RDSDBSnapshot: added parameter TagSpecification.
+  * Amazon S3 Tables
+    * Added cmdlet Complete-S3TTableMigration leveraging the CompleteTableMigration service API.
+    * Added cmdlet Get-S3TTableMigration leveraging the GetTableMigration service API.
+    * Added cmdlet Get-S3TTableMigrationList leveraging the ListTableMigrations service API.
+    * Added cmdlet Start-S3TTableMigration leveraging the StartTableMigration service API.
+    * Added cmdlet Sync-S3TTableMigration leveraging the SyncTableMigration service API.
+    * Added cmdlet Update-S3TTableMigration leveraging the UpdateTableMigration service API.
+  * Amazon Security Hub
+    * Added cmdlet Get-SHUBSoftwareResourcesV2 leveraging the GetSoftwareResourcesV2 service API.
+    * Added cmdlet Get-SHUBSoftwareStatisticsV2 leveraging the GetSoftwareStatisticsV2 service API.
+    * Added cmdlet Get-SHUBSoftwareV2 leveraging the GetSoftwareV2 service API.
+
+### 5.0.327 (2026-10-30 19:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.362.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon CloudWatch Logs
+    * Modified cmdlet Remove-CWLAccountPolicy: added parameter DryRun.
+    * Modified cmdlet Write-CWLAccountPolicy: added parameter DryRun.
+  * Amazon Connect Service
+    * Modified cmdlet Get-CONNRealtimeContactAnalysisSegmentsV2List: added parameters ListFilter_CategoriesAttributeFilter_AndCondition_TagCondition, ListFilter_CategoriesAttributeFilter_OrCondition, ListFilter_CategoriesAttributeFilter_TagCondition_TagKey and ListFilter_CategoriesAttributeFilter_TagCondition_TagValue.
+  * Amazon DocumentDB (with MongoDB compatibility)
+    * Added cmdlet Get-DOCServerlessV2PlatformVersionDetail leveraging the DescribeServerlessV2PlatformVersions service API.
+  * Amazon Lambda
+    * Modified cmdlet New-LMEventSourceMapping: added parameter SelfManagedKafkaEventSourceConfig_ConsumptionMode.
+    * Modified cmdlet Update-LMEventSourceMapping: added parameter SelfManagedKafkaEventSourceConfig_ConsumptionMode.
+  * Amazon Omics
+    * Modified cmdlet Start-OMICSRun: added parameter OutputUriPrefixMode.
+  * Amazon SageMaker Service
+    * Modified cmdlet New-SMInferenceComponent: added parameter Specification_ComputeResourceRequirements_AcceleratorPartitionType.
+    * Modified cmdlet Update-SMInferenceComponent: added parameter Specification_ComputeResourceRequirements_AcceleratorPartitionType.
+  * Amazon Timestream InfluxDB
+    * Modified cmdlet New-TIDBDbCluster: added parameter DeploymentConfiguration_InfluxDBv3Enterprise_NodeGroup.
+    * Modified cmdlet Update-TIDBDbCluster: added parameter DeploymentConfiguration_InfluxDBv3Enterprise_NodeGroup.
+
+### 5.0.326 (2026-10-29 18:54Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.361.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock Agent Core Control Plane Fronting Layer
+    * Modified cmdlet New-BACCAgentRuntime: added parameters AllowedPort, ProtocolConfiguration_Path and ProtocolConfiguration_Port.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameters AllowedPort, ProtocolConfiguration_Path and ProtocolConfiguration_Port.
+  * Amazon Clean Rooms Service
+    * Modified cmdlet New-CRSMembership: added parameter DefaultJobResultConfiguration_OutputConfiguration_S3_ResultFormat.
+    * Modified cmdlet Update-CRSMembership: added parameter DefaultJobResultConfiguration_OutputConfiguration_S3_ResultFormat.
+  * Amazon EC2 Image Builder
+    * Modified cmdlet New-EC2IBImage: added parameters ImageScanningConfiguration_ImageScanningType, ImageScanningConfiguration_ScanResultCondition_FixAvailable and ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel.
+    * Modified cmdlet New-EC2IBImagePipeline: added parameters ImageScanningConfiguration_ImageScanningType, ImageScanningConfiguration_ScanResultCondition_FixAvailable and ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel.
+    * Modified cmdlet Update-EC2IBImagePipeline: added parameters ImageScanningConfiguration_ImageScanningType, ImageScanningConfiguration_ScanResultCondition_FixAvailable and ImageScanningConfiguration_ScanResultCondition_MaximumSeverityLabel.
+  * Amazon Elastic MapReduce
+    * Modified cmdlet Write-EMRBlockPublicAccessConfiguration: added parameters BlockPublicAccessConfiguration_Classification, BlockPublicAccessConfiguration_Configuration and BlockPublicAccessConfiguration_Property.
+  * Amazon Lightsail
+    * Modified cmdlet Get-LSInstance: added parameter IncludeHealthStatus.
+    * Modified cmdlet Get-LSInstanceList: added parameter IncludeHealthStatus.
+  * Amazon WAF V2
+    * Modified cmdlet New-WAF2WebACL: added parameter AssociationConfig_ChallengeJavascriptSdkInjection.
+    * Modified cmdlet Update-WAF2WebACL: added parameter AssociationConfig_ChallengeJavascriptSdkInjection.
+
+### 5.0.325 (2026-10-28 19:02Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.360.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Connect Participant Service
+    * Modified cmdlet Get-CONNPAttachment: added parameter UrlContentDisposition.
+  * Amazon Connect Service
+    * Modified cmdlet New-CONNTaskTemplate: added parameter ContactHooks_WrapUpFlowId.
+    * Modified cmdlet Update-CONNTaskTemplate: added parameter ContactHooks_WrapUpFlowId.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Get-EC2CapacityManagerSupportabilityScore leveraging the GetCapacityManagerSupportabilityScores service API.
+    * Modified cmdlet New-EC2CapacityReservationFleet: added parameters AvailabilityZone, AvailabilityZoneId, InstanceRequirements_AcceleratorCount_Max, InstanceRequirements_AcceleratorCount_Min, InstanceRequirements_AcceleratorManufacturer, InstanceRequirements_AcceleratorName, InstanceRequirements_AcceleratorTotalMemoryMiB_Max, InstanceRequirements_AcceleratorTotalMemoryMiB_Min, InstanceRequirements_AcceleratorType, InstanceRequirements_AllowedInstanceType, InstanceRequirements_BareMetal, InstanceRequirements_BaselineEbsBandwidthMbps_Max, InstanceRequirements_BaselineEbsBandwidthMbps_Min, InstanceRequirements_BaselinePerformanceFactors_Cpu_Reference, InstanceRequirements_BurstablePerformance, InstanceRequirements_CpuManufacturer, InstanceRequirements_ExcludedInstanceType, InstanceRequirements_InstanceGeneration, InstanceRequirements_LocalStorage, InstanceRequirements_LocalStorageType, InstanceRequirements_MaxSpotPriceAsPercentageOfOptimalOnDemandPrice, InstanceRequirements_MemoryGiBPerVCpu_Max, InstanceRequirements_MemoryGiBPerVCpu_Min, InstanceRequirements_MemoryMiB_Max, InstanceRequirements_MemoryMiB_Min, InstanceRequirements_NetworkBandwidthGbps_Max, InstanceRequirements_NetworkBandwidthGbps_Min, InstanceRequirements_NetworkInterfaceCount_Max, InstanceRequirements_NetworkInterfaceCount_Min, InstanceRequirements_OnDemandMaxPricePercentageOverLowestPrice, InstanceRequirements_RequireEncryptionInTransit, InstanceRequirements_RequireHibernateSupport, InstanceRequirements_SpotMaxPricePercentageOverLowestPrice, InstanceRequirements_TotalLocalStorageGB_Max, InstanceRequirements_TotalLocalStorageGB_Min, InstanceRequirements_VCpuCount_Max and InstanceRequirements_VCpuCount_Min.
+  * Amazon Interactive Video Service
+    * Modified cmdlet Add-IVSAdBreak: added parameters AdBreakId and TargetStartAt.
+  * Amazon Managed Streaming for Kafka Connect
+    * Modified cmdlet Update-MSKCConnector: added parameters Plugin, UseDefaultWorkerConfiguration, WorkerConfiguration_Revision and WorkerConfiguration_WorkerConfigurationArn.
+  * Amazon NeptuneData
+    * Added cmdlet Get-NEPTIndexRebuildList leveraging the ListIndexRebuilds service API.
+    * Added cmdlet Get-NEPTIndexRebuildStatus leveraging the GetIndexRebuildStatus service API.
+    * Added cmdlet Get-NEPTStorageInfo leveraging the GetStorageInfo service API.
+    * Added cmdlet Start-NEPTIndexRebuild leveraging the StartIndexRebuild service API.
+    * Added cmdlet Stop-NEPTIndexRebuild leveraging the CancelIndexRebuild service API.
+  * Amazon OpenSearch Service
+    * Added cmdlet Add-OSReplicationPeer leveraging the AddReplicationPeer service API.
+    * Added cmdlet Compare-OSDomainConfiguration leveraging the CompareDomainConfiguration service API.
+    * Added cmdlet Get-OSDomainReplication leveraging the DescribeDomainReplication service API.
+    * Added cmdlet Remove-OSReplicationPeer leveraging the RemoveReplicationPeer service API.
+    * Added cmdlet Start-OSReplicationFailover leveraging the FailoverReplication service API.
+    * Added cmdlet Start-OSReplicationSwitchover leveraging the SwitchoverReplication service API.
+  * Amazon Security Agent
+    * Modified cmdlet New-SECAGCodeReview: added parameter Assets_ClientCertificate.
+    * Modified cmdlet New-SECAGPentest: added parameter Assets_ClientCertificate.
+    * Modified cmdlet New-SECAGThreatModel: added parameter Assets_ClientCertificate.
+    * Modified cmdlet Update-SECAGCodeReview: added parameter Assets_ClientCertificate.
+    * Modified cmdlet Update-SECAGPentest: added parameter Assets_ClientCertificate.
+    * Modified cmdlet Update-SECAGThreatModel: added parameter Assets_ClientCertificate.
+
+### 5.0.324 (2026-10-27 19:05Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.359.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock Agent Core Control Plane Fronting Layer
+    * Added cmdlet Reset-BACCTokenVaultKeyMaterial leveraging the ResetTokenVaultKeyMaterial service API.
+    * Modified cmdlet New-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_OnBehalfOfAuthenticationConfig_ClientAuthenticationMethod.
+    * Modified cmdlet Update-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_OnBehalfOfTokenExchangeConfig_OnBehalfOfAuthenticationConfig_ClientAuthenticationMethod.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Get-EC2ImageFinding leveraging the GetImageFindings service API.
+  * Amazon Inspector2
+    * Added cmdlet Get-INS2OnDemandScanList leveraging the ListOnDemandScans service API.
+    * Added cmdlet Get-INS2OnDemandScanStatus leveraging the GetOnDemandScanStatus service API.
+    * Added cmdlet Start-INS2OnDemandScan leveraging the StartOnDemandScan service API.
+    * Modified cmdlet Get-INS2CoverageList: added parameter FilterCriteria_MachineImageTag.
+    * Modified cmdlet Get-INS2CoverageStatisticList: added parameter FilterCriteria_MachineImageTag.
+    * Modified cmdlet Get-INS2FindingAggregationList: added parameter AggregationRequest_AmiAggregation_ScanSource.
+    * Modified cmdlet Get-INS2FindingList: added parameters FilterCriteria_MachineImageId, FilterCriteria_MachineImageName, FilterCriteria_MachineImageOwnerAccountId and FilterCriteria_MachineImagePlatform.
+    * Modified cmdlet New-INS2Filter: added parameters FilterCriteria_MachineImageId, FilterCriteria_MachineImageName, FilterCriteria_MachineImageOwnerAccountId and FilterCriteria_MachineImagePlatform.
+    * Modified cmdlet New-INS2FindingsReport: added parameters FilterCriteria_MachineImageId, FilterCriteria_MachineImageName, FilterCriteria_MachineImageOwnerAccountId, FilterCriteria_MachineImagePlatform and S3Destination_ExpectedBucketOwner.
+    * Modified cmdlet New-INS2SbomExport: added parameter S3Destination_ExpectedBucketOwner.
+    * Modified cmdlet Update-INS2Configuration: added parameters AmiConfiguration_CreatedWithin, AmiConfiguration_LastLaunchedWithin, AmiConfiguration_ScanModeConfiguration_ExcludeBackupDlmAmi, AmiConfiguration_ScanModeConfiguration_ExcludeCopiedAmi, AmiConfiguration_ScanModeConfiguration_ScanMode, AmiConfiguration_ScanModeConfiguration_Tag and UpdateConfigurationInheritance_AmiConfiguration.
+    * Modified cmdlet Update-INS2Filter: added parameters FilterCriteria_MachineImageId, FilterCriteria_MachineImageName, FilterCriteria_MachineImageOwnerAccountId and FilterCriteria_MachineImagePlatform.
+    * Modified cmdlet Update-INS2OrganizationConfiguration: added parameter AutoEnable_Ami.
+  * Amazon License Manager
+    * Modified cmdlet New-LICMGrant: added parameters GrantType, Options_ActivationOverrideBehavior and Options_DesiredStatus.
+    * Modified cmdlet New-LICMGrantVersion: added parameter Options_DesiredStatus.
+  * Amazon Lightsail
+    * Modified cmdlet Start-LSInstance: added parameter AttributeUpdates_BundleId.
+
+### 5.0.323 (2026-10-26 19:03Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.358.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Billing
+    * Added cmdlet Add-AWSBContract leveraging the AssociateContract service API.
+    * Added cmdlet Get-AWSBContractInformation leveraging the GetContractInformation service API.
+    * Added cmdlet Get-AWSBContractList leveraging the ListContracts service API.
+    * Added cmdlet Get-AWSBContractualInvestmentAttestationList leveraging the ListContractualInvestmentAttestations service API.
+    * Added cmdlet Get-AWSBContractualInvestmentList leveraging the ListContractualInvestments service API.
+    * Added cmdlet Get-AWSBContractualInvestmentSummaryList leveraging the ListContractualInvestmentSummaries service API.
+    * Added cmdlet New-AWSBContractualInvestmentAttestation leveraging the CreateContractualInvestmentAttestation service API.
+    * Added cmdlet Remove-AWSBContract leveraging the DisassociateContract service API.
+    * Added cmdlet Stop-AWSBContractualInvestmentAttestation leveraging the CancelContractualInvestmentAttestation service API.
+  * Amazon Connect Service
+    * Added cmdlet Update-CONNOutboundEmailContactMessage leveraging the UpdateOutboundEmailContactMessage service API.
+    * Modified cmdlet Update-CONNContact: added parameter AdditionalRecipients_CcEmailAddress.
+  * Amazon EC2 Container Registry
+    * Added cmdlet Get-ECRReplicationBackfillList leveraging the ListReplicationBackfills service API.
+    * Added cmdlet Get-ECRReplicationBackfillResultDetail leveraging the DescribeReplicationBackfillResults service API.
+    * Added cmdlet Start-ECRReplicationBackfill leveraging the StartReplicationBackfill service API.
+    * Added cmdlet Stop-ECRReplicationBackfill leveraging the StopReplicationBackfill service API.
+  * Amazon Elastic Container Service for Kubernetes
+    * Modified cmdlet New-EKSCluster: added parameter KubernetesNetworkConfig_ElasticLoadBalancing_GatewayApi_Crds_Managed.
+    * Modified cmdlet Update-EKSClusterConfig: added parameter KubernetesNetworkConfig_ElasticLoadBalancing_GatewayApi_Crds_Managed.
+  * Amazon Elemental MediaConnect
+    * Added cmdlet Connect-EMCNEndpoint leveraging the ConnectEndpoints service API.
+    * Added cmdlet Disconnect-EMCNEndpoint leveraging the DisconnectEndpoints service API.
+    * Added cmdlet Get-EMCNDestinationEndpoint leveraging the GetDestinationEndpoint service API.
+    * Added cmdlet Get-EMCNDestinationEndpointBatch leveraging the BatchGetDestinationEndpoint service API.
+    * Added cmdlet Get-EMCNDestinationEndpointList leveraging the ListDestinationEndpoints service API.
+    * Added cmdlet Get-EMCNSourceEndpoint leveraging the GetSourceEndpoint service API.
+    * Added cmdlet Get-EMCNSourceEndpointBatch leveraging the BatchGetSourceEndpoint service API.
+    * Added cmdlet Get-EMCNSourceEndpointList leveraging the ListSourceEndpoints service API.
+    * Added cmdlet Register-EMCNDestinationEndpoint leveraging the RegisterDestinationEndpoint service API.
+    * Added cmdlet Register-EMCNSourceEndpoint leveraging the RegisterSourceEndpoint service API.
+    * Added cmdlet Unregister-EMCNDestinationEndpoint leveraging the DeregisterDestinationEndpoint service API.
+    * Added cmdlet Unregister-EMCNSourceEndpoint leveraging the DeregisterSourceEndpoint service API.
+    * Added cmdlet Update-EMCNDestinationEndpoint leveraging the UpdateDestinationEndpoint service API.
+    * Added cmdlet Update-EMCNSourceEndpoint leveraging the UpdateSourceEndpoint service API.
+    * Modified cmdlet New-EMCNRouterInput: added parameters Configuration_DestinationEndpoint_EndpointLifecycleManagement, Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic, Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn, Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType and Configuration_DestinationEndpoint_SourceTransitDecryptionType.
+    * Modified cmdlet New-EMCNRouterOutput: added parameters Configuration_SourceEndpoint_DestinationTransitEncryption_Automatic, Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecret_SecretArn, Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType, Configuration_SourceEndpoint_DestinationTransitEncryptionType and Configuration_SourceEndpoint_EndpointLifecycleManagement.
+    * Modified cmdlet Update-EMCNRouterInput: added parameters Configuration_DestinationEndpoint_EndpointLifecycleManagement, Configuration_DestinationEndpoint_SourceTransitDecryption_Automatic, Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecret_SecretArn, Configuration_DestinationEndpoint_SourceTransitDecryption_SecretsManager_EncryptionSecretType and Configuration_DestinationEndpoint_SourceTransitDecryptionType.
+    * Modified cmdlet Update-EMCNRouterOutput: added parameters Configuration_SourceEndpoint_DestinationTransitEncryption_Automatic, Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecret_SecretArn, Configuration_SourceEndpoint_DestinationTransitEncryption_SecretsManager_EncryptionSecretType, Configuration_SourceEndpoint_DestinationTransitEncryptionType and Configuration_SourceEndpoint_EndpointLifecycleManagement.
+  * Amazon Interactive Video Service
+    * Added cmdlet Get-IVSFailoverSlateConfiguration leveraging the GetFailoverSlateConfiguration service API.
+    * Added cmdlet Get-IVSFailoverSlateConfigurationList leveraging the ListFailoverSlateConfigurations service API.
+    * Added cmdlet New-IVSFailoverSlateConfiguration leveraging the CreateFailoverSlateConfiguration service API.
+    * Added cmdlet Remove-IVSFailoverSlateConfiguration leveraging the DeleteFailoverSlateConfiguration service API.
+    * Added cmdlet Update-IVSFailoverSlateConfiguration leveraging the UpdateFailoverSlateConfiguration service API.
+    * Modified cmdlet Get-IVSChannelList: added parameter FilterByFailoverSlateConfigurationArn.
+    * Modified cmdlet New-IVSChannel: added parameter FailoverSlateConfigurationArn.
+    * Modified cmdlet Update-IVSChannel: added parameter FailoverSlateConfigurationArn.
+  * Amazon Key Management Service
+    * Added cmdlet Invoke-KMSDecapsulate leveraging the Decapsulate service API.
+    * Added cmdlet Invoke-KMSEncapsulate leveraging the Encapsulate service API.
+  * Amazon Lightsail
+    * Modified cmdlet New-LSDistribution: added parameters EnableWaf and WafRule.
+    * Modified cmdlet Update-LSDistribution: added parameters EnableWaf and WafRule.
+  * Amazon Marketplace Catalog Service
+    * Modified cmdlet Get-MCATEntityList: added parameters EntityTypeFilters_SubsidiaryAuthorizationFilters_CreatedDate_DateRange_AfterValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_CreatedDate_DateRange_BeforeValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_EntityId_ValueList, EntityTypeFilters_SubsidiaryAuthorizationFilters_LastModifiedDate_DateRange_AfterValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_LastModifiedDate_DateRange_BeforeValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_Name_ValueList, EntityTypeFilters_SubsidiaryAuthorizationFilters_Name_WildCardValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_ResourceId_ValueList, EntityTypeFilters_SubsidiaryAuthorizationFilters_ResourceName_ValueList, EntityTypeFilters_SubsidiaryAuthorizationFilters_ResourceName_WildCardValue, EntityTypeFilters_SubsidiaryAuthorizationFilters_Status_ValueList, EntityTypeFilters_SubsidiaryAuthorizationFilters_SubsidiaryAccountId_ValueList, EntityTypeSort_SubsidiaryAuthorizationSort_SortBy and EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder.
+  * Amazon Oracle Database@Amazon Web Services
+    * Added cmdlet Update-ODBExascaleCloudExadataInfrastructure leveraging the UpdateExascaleCloudExadataInfrastructure service API.
+    * Modified cmdlet Get-ODBExascaleDbStorageVaultList: added parameters CloudExadataInfrastructureId and VaultType.
+    * Modified cmdlet New-ODBCloudVmCluster: added parameters ExascaleDbStorageVaultId, FileSystemConfigurationDetail, VmBackupStorageType and VmFileSystemStorageType.
+    * Modified cmdlet New-ODBExascaleDbStorageVault: added parameter CloudExadataInfrastructureId.
+  * Amazon Sign-In Data Plane
+    * Added cmdlet New-AMSPOAuth2TokenWithTokenExchange leveraging the CreateOAuth2TokenWithTokenExchange service API.
+  * Amazon Single Sign-On Admin
+    * Modified cmdlet Get-SSOADMNInstanceList: added parameter RegionScope.
+  * Amazon Tax Settings
+    * Modified cmdlet Write-TSATaxRegistration: added parameters TaxRegistrationEntry_AdditionalTaxInformation_GermanyAdditionalInfo_EconomicIdentificationNumber, TaxRegistrationEntry_AdditionalTaxInformation_GermanyAdditionalInfo_Steuernummer, TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_CfdiUsageCode, TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_TaxRegime and TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_TaxRegimeFullName.
+    * Modified cmdlet Write-TSATaxRegistrationBatch: added parameters TaxRegistrationEntry_AdditionalTaxInformation_GermanyAdditionalInfo_EconomicIdentificationNumber, TaxRegistrationEntry_AdditionalTaxInformation_GermanyAdditionalInfo_Steuernummer, TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_CfdiUsageCode, TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_TaxRegime and TaxRegistrationEntry_AdditionalTaxInformation_MexicoAdditionalInfo_TaxRegimeFullName.
+
+### 5.0.322 (2026-10-22 19:08Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.357.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock Agent Core Control Plane Fronting Layer
+    * Modified cmdlet New-BACCEvaluator: added parameter EvaluatorConfig_LlmAsAJudge_RatingScale_MultiDimensional.
+    * Modified cmdlet Update-BACCEvaluator: added parameter EvaluatorConfig_LlmAsAJudge_RatingScale_MultiDimensional.
+  * Amazon Connect Service
+    * Added cmdlet Get-CONNReplicationFindingList leveraging the ListReplicationFindings service API.
+  * Amazon Continuum. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CONT and can be listed using the command 'Get-AWSCmdletName -Service CONT'.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2TransitGatewayAttachmentNatConfiguration leveraging the ModifyTransitGatewayAttachmentNatConfiguration service API.
+    * Added cmdlet Get-EC2TransitGatewayAttachmentNatConfiguration leveraging the GetTransitGatewayAttachmentNatConfiguration service API.
+  * Amazon Elemental Inference
+    * Added cmdlet Get-EMIScheduleActionList leveraging the ListScheduleActions service API.
+    * Added cmdlet New-EMIScheduleAction leveraging the CreateScheduleAction service API.
+    * Added cmdlet Remove-EMIScheduleAction leveraging the DeleteScheduleAction service API.
+  * Amazon Interactive Video Service RealTime
+    * Added cmdlet Revoke-IVSRTConnectionToken leveraging the RevokeConnectionToken service API.
+  * Amazon Managed Streaming for Kafka Connect
+    * Added cmdlet Resume-MSKCConnector leveraging the ResumeConnector service API.
+    * Added cmdlet Suspend-MSKCConnector leveraging the PauseConnector service API.
+    * Modified cmdlet Update-MSKCConnector: added parameter SkipHealthValidation.
+  * Amazon Network Manager
+    * Added cmdlet Get-NMGRAttachmentNatConfigurationList leveraging the ListAttachmentNatConfigurations service API.
+    * Added cmdlet Update-NMGRAttachmentNatConfiguration leveraging the UpdateAttachmentNatConfiguration service API.
+    * Modified cmdlet Get-NMGRCoreNetworkRoutingInformationList: added parameters ExactPrefixMatch, LongestPrefixMatch, SubnetOfMatch and SupernetOfMatch.
+    * Modified cmdlet Get-NMGRNetworkRoute: added parameters MaxResult, NextToken and NoAutoIteration.
+    * Modified cmdlet New-NMGRConnectAttachment: added parameters NatGatewayRule and NatGatewaySupport.
+    * Modified cmdlet New-NMGRDirectConnectGatewayAttachment: added parameters NatGatewayRule, NatGatewaySupport and NatSystemRouteSupport.
+    * Modified cmdlet New-NMGRSiteToSiteVpnAttachment: added parameters NatGatewayRule, NatGatewaySupport and NatSystemRouteSupport.
+    * Modified cmdlet New-NMGRVpcAttachment: added parameters NatGatewayRule and NatGatewaySupport.
+  * Amazon OpenSearch Serverless
+    * Added cmdlet Get-OSSIngestionJob leveraging the GetIngestionJob service API.
+    * Added cmdlet Get-OSSIngestionJobList leveraging the ListIngestionJobs service API.
+    * Added cmdlet Get-OSSIngestionStream leveraging the GetIngestionStream service API.
+    * Added cmdlet Get-OSSIngestionStreamList leveraging the ListIngestionStreams service API.
+    * Added cmdlet New-OSSIngestionJob leveraging the CreateIngestionJob service API.
+    * Added cmdlet New-OSSIngestionStream leveraging the CreateIngestionStream service API.
+    * Added cmdlet Remove-OSSIngestionStream leveraging the DeleteIngestionStream service API.
+    * Added cmdlet Stop-OSSIngestionJob leveraging the CancelIngestionJob service API.
+    * Modified cmdlet Update-OSSCollection: added parameters EncryptionConfig_AWSOwnedKey and EncryptionConfig_KmsKeyArn.
+
+### 5.0.321 (2026-10-21 19:06Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.356.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * 
+    * Added cmdlet Get-AWSSigV4PreSignedURL.
+    * Added cmdlet Get-AWSSigV4Signature.
+    * Added cmdlet Get-AWSSigV4SignedRequest.
+  * Amazon Auto Scaling
+    * Added cmdlet Get-ASAccountSettingDetail leveraging the DescribeAccountSettings service API.
+    * Added cmdlet Write-ASAccountSetting leveraging the PutAccountSetting service API.
+  * Amazon DataZone
+    * Added cmdlet Get-DZDesignation leveraging the GetDesignation service API.
+    * Added cmdlet Get-DZDesignationList leveraging the ListDesignations service API.
+    * Added cmdlet New-DZDesignation leveraging the CreateDesignation service API.
+    * Added cmdlet Remove-DZDesignation leveraging the DeleteDesignation service API.
+    * Added cmdlet Update-DZDesignation leveraging the UpdateDesignation service API.
+    * Modified cmdlet Add-DZPolicyGrant: added parameter Principal_Project_UserCreatedDesignationId.
+    * Modified cmdlet New-DZProjectMembership: added parameter UserCreatedDesignationId.
+    * Modified cmdlet Remove-DZPolicyGrant: added parameter Principal_Project_UserCreatedDesignationId.
+  * Amazon DevOps Agent Service
+    * Modified cmdlet Add-DOPSService: added parameters Configuration_Msteams_TeamId, Configuration_Msteams_TeamName, Configuration_Msteams_TransmissionTarget_OpsOncallTarget_ChannelId, Configuration_Msteams_TransmissionTarget_OpsOncallTarget_ChannelName, Configuration_Msteams_TransmissionTarget_OpsSRETarget_ChannelId and Configuration_Msteams_TransmissionTarget_OpsSRETarget_ChannelName.
+    * Modified cmdlet Update-DOPSAssociation: added parameters Configuration_Msteams_TeamId, Configuration_Msteams_TeamName, Configuration_Msteams_TransmissionTarget_OpsOncallTarget_ChannelId, Configuration_Msteams_TransmissionTarget_OpsOncallTarget_ChannelName, Configuration_Msteams_TransmissionTarget_OpsSRETarget_ChannelId and Configuration_Msteams_TransmissionTarget_OpsSRETarget_ChannelName.
+  * AHL
+    * [Breaking Change] Removed cmdlet Update-AHLProfileWithAgent.
+  * Amazon Network Firewall
+    * Modified cmdlet Get-NWFWFlowOperation: added parameter AvailabilityZoneId.
+    * Modified cmdlet Get-NWFWFlowOperationList: added parameter AvailabilityZoneId.
+    * Modified cmdlet Get-NWFWFlowOperationResultList: added parameter AvailabilityZoneId.
+    * Modified cmdlet New-NWFWFirewallPolicy: added parameters FirewallPolicy_Route53ResolvedIPValidation_Action, FirewallPolicy_Route53ResolvedIPValidation_BypassDestinationValidationIPRange, FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy, FirewallPolicy_Route53ResolvedIPValidation_DNSFirewallRuleGroupId and FirewallPolicy_Route53ResolvedIPValidation_SourceIPRange.
+    * Modified cmdlet Start-NWFWFlowCapture: added parameter AvailabilityZoneId.
+    * Modified cmdlet Start-NWFWFlowFlush: added parameter AvailabilityZoneId.
+    * Modified cmdlet Update-NWFWFirewallPolicy: added parameters FirewallPolicy_Route53ResolvedIPValidation_Action, FirewallPolicy_Route53ResolvedIPValidation_BypassDestinationValidationIPRange, FirewallPolicy_Route53ResolvedIPValidation_DNSExpiryExceptionPolicy, FirewallPolicy_Route53ResolvedIPValidation_DNSFirewallRuleGroupId and FirewallPolicy_Route53ResolvedIPValidation_SourceIPRange.
+  * Amazon QuickSight
+    * Modified cmdlet New-QSDataSource: added parameters Credentials_OneDriveClientCredentials_CertThumbprint, Credentials_OneDriveClientCredentials_KmsKeyArn, Credentials_ServiceAccountCredentials_AdminAccountEmail, Credentials_ServiceAccountCredentials_ClientEmail, Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey, Credentials_SharePointClientCredentials_CertThumbprint and Credentials_SharePointClientCredentials_KmsKeyArn.
+    * Modified cmdlet Update-QSDataSource: added parameters Credentials_OneDriveClientCredentials_CertThumbprint, Credentials_OneDriveClientCredentials_KmsKeyArn, Credentials_ServiceAccountCredentials_AdminAccountEmail, Credentials_ServiceAccountCredentials_ClientEmail, Credentials_ServiceAccountCredentials_ServiceAccountPrivateKey, Credentials_SharePointClientCredentials_CertThumbprint and Credentials_SharePointClientCredentials_KmsKeyArn.
+  * Added Get-AWSSigV4Signature, Get-AWSSigV4SignedRequest and Get-AWSSigV4PreSignedURL cmdlets to sign arbitrary HTTP requests with AWS Signature Version 4, for example to call Amazon API Gateway APIs with IAM authorization using Invoke-RestMethod.
+
+### 5.0.320 (2026-10-20 19:13Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.355.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock
+    * Modified cmdlet New-BDRGuardrail: added parameter ContextualGroundingPolicyConfig_TierConfig_TierName.
+    * Modified cmdlet Update-BDRGuardrail: added parameter ContextualGroundingPolicyConfig_TierConfig_TierName.
+  * Amazon Clean Rooms Service
+    * Modified cmdlet New-CRSConfiguredTable: added parameters TableReference_Databricks_ConnectionType_DeltaSharing_DeltaShareEndpoint, TableReference_Databricks_ConnectionType_DeltaSharing_ShareName, TableReference_Databricks_SchemaName, TableReference_Databricks_TableName and TableReference_Databricks_WorkspaceUrl.
+    * Modified cmdlet Update-CRSConfiguredTable: added parameters TableReference_Databricks_ConnectionType_DeltaSharing_DeltaShareEndpoint, TableReference_Databricks_ConnectionType_DeltaSharing_ShareName, TableReference_Databricks_SchemaName, TableReference_Databricks_TableName and TableReference_Databricks_WorkspaceUrl.
+  * Amazon CloudWatch
+    * Modified cmdlet Write-CWAnomalyDetector: added parameters Configuration_AdaptationSpeed and Configuration_OutlierFilteringStrength.
+  * Amazon DynamoDB
+    * Modified cmdlet Update-DDBTable: added parameter DisassociationProtectionEnabled.
+  * Amazon EC2 Container Service
+    * Added cmdlet Add-ECSGatewayWithCluster leveraging the AssociateGatewayWithCluster service API.
+    * Added cmdlet Get-ECSGatewayClusterAssociationList leveraging the ListGatewayClusterAssociations service API.
+    * Added cmdlet Get-ECSGatewayDetail leveraging the DescribeGateway service API.
+    * Added cmdlet Get-ECSGatewayList leveraging the ListGateways service API.
+    * Added cmdlet Get-ECSGatewayResourceDetail leveraging the DescribeGatewayResources service API.
+    * Added cmdlet Get-ECSGatewayRouteDetail leveraging the DescribeGatewayRoute service API.
+    * Added cmdlet Get-ECSGatewayRouteList leveraging the ListGatewayRoutes service API.
+    * Added cmdlet New-ECSGateway leveraging the CreateGateway service API.
+    * Added cmdlet Remove-ECSGateway leveraging the DeleteGateway service API.
+    * Added cmdlet Remove-ECSGatewayFromCluster leveraging the DisassociateGatewayFromCluster service API.
+    * Added cmdlet Update-ECSGateway leveraging the UpdateGateway service API.
+    * Modified cmdlet New-ECSService: added parameter GatewayConnector.
+    * Modified cmdlet Update-ECSService: added parameter GatewayConnector.
+  * Amazon ElastiCache
+    * Added cmdlet Initialize-ECMigration leveraging the PrepareMigration service API.
+    * Added cmdlet Stop-ECMigration leveraging the StopMigration service API.
+    * Modified cmdlet Complete-ECMigration: added parameter ServerlessCacheName.
+    * Modified cmdlet Start-ECMigration: added parameters AutoCutover, ClearTargetCacheData and ServerlessCacheName.
+  * Amazon Marketplace Catalog Service
+    * Modified cmdlet Get-MCATEntityList: added parameters EntityTypeFilters_ExpressPrivateOfferConfigurationFilters_EntityId_ValueList, EntityTypeFilters_ExpressPrivateOfferConfigurationFilters_ProductId_ValueList, EntityTypeFilters_ExpressPrivateOfferConfigurationFilters_State_ValueList, EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy and EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder.
+  * Amazon Relational Database Service
+    * Added cmdlet Edit-RDSDBCapacityReservation leveraging the ModifyDBCapacityReservation service API.
+    * Added cmdlet Get-RDSDBCapacityReservationDetail leveraging the DescribeDBCapacityReservations service API.
+    * Added cmdlet New-RDSDBCapacityReservation leveraging the CreateDBCapacityReservation service API.
+    * Added cmdlet Stop-RDSDBCapacityReservation leveraging the CancelDBCapacityReservation service API.
+    * Modified cmdlet Edit-RDSDBInstance: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet New-RDSDBInstance: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet New-RDSDBInstanceReadReplica: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet Restore-RDSDBInstanceFromDBSnapshot: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet Restore-RDSDBInstanceFromS3: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet Restore-RDSDBInstanceToPointInTime: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet Start-RDSDBInstance: added parameter DBCapacityReservationIdentifier.
+    * Modified cmdlet Stop-RDSDBInstance: added parameter DetachFromDBCapacityReservation.
+
+### 5.0.319 (2026-10-19 19:17Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.0.354.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * [Breaking Change] Removed support for Amazon FinSpace Public API
+  * [Breaking Change] Removed support for Amazon FinSpace User Environment Management Service
+  * [Breaking Change] Removed support for Amazon Telco Network Builder
+  * Amazon Agents for Amazon Bedrock
+    * Added cmdlet Get-AABRetrievalInstruction leveraging the GetRetrievalInstruction service API.
+    * Added cmdlet Get-AABRetrievalInstructionList leveraging the ListRetrievalInstructions service API.
+    * Added cmdlet Get-AABRetrievalInstructionVersionList leveraging the ListRetrievalInstructionVersions service API.
+    * Added cmdlet New-AABRetrievalInstruction leveraging the CreateRetrievalInstruction service API.
+    * Added cmdlet New-AABRetrievalInstructionVersion leveraging the CreateRetrievalInstructionVersion service API.
+    * Added cmdlet Remove-AABRetrievalInstruction leveraging the DeleteRetrievalInstruction service API.
+    * Added cmdlet Update-AABRetrievalInstruction leveraging the UpdateRetrievalInstruction service API.
+  * Amazon Bedrock Agent Runtime
+    * Modified cmdlet Invoke-BARAgenticRetrieveStream: added parameters RetrievalInstructionConfiguration_RetrievalInstructionId and RetrievalInstructionConfiguration_Version.
+  * Amazon CloudWatch
+    * Modified cmdlet Write-CWCompositeAlarm: added parameters ActionConfiguration_AlarmTagsPropagation_Enabled, ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey and ActionConfiguration_AlarmTagsPropagation_IncludedTagKey.
+    * Modified cmdlet Write-CWLogAlarm: added parameters ActionConfiguration_AlarmTagsPropagation_Enabled, ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey and ActionConfiguration_AlarmTagsPropagation_IncludedTagKey.
+    * Modified cmdlet Write-CWMetricAlarm: added parameters ActionConfiguration_AlarmTagsPropagation_Enabled, ActionConfiguration_AlarmTagsPropagation_ExcludedTagKey and ActionConfiguration_AlarmTagsPropagation_IncludedTagKey.
+  * Amazon CloudWatch Logs
+    * Modified cmdlet Find-CWLDelivery: added parameter DeliverySourceName.
+    * Modified cmdlet Find-CWLDeliveryDestination: added parameter Name.
+    * Modified cmdlet Find-CWLDeliverySource: added parameter ResourceArn.
+  * Amazon CloudWatch Observability Admin Service
+    * Modified cmdlet New-CWOADMNCentralizationRuleForOrganization: added parameter Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection.
+    * Modified cmdlet Update-CWOADMNCentralizationRuleForOrganization: added parameter Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection.
+  * Amazon CodeDeploy
+    * Modified cmdlet New-CDDeployment: added parameter Ec2DeploymentOptions_AutoScalingGroupProcessesToSuspend.
+    * Modified cmdlet New-CDDeploymentGroup: added parameter Ec2DeploymentOptions_AutoScalingGroupProcessesToSuspend.
+    * Modified cmdlet Update-CDDeploymentGroup: added parameter Ec2DeploymentOptions_AutoScalingGroupProcessesToSuspend.
+  * Amazon Connect Service
+    * Modified cmdlet Get-CONNAttachedFile: added parameter UrlContentDisposition.
+  * Amazon EC2 Container Service
+    * Modified cmdlet New-ECSService: added parameter ServiceConnectConfiguration_ContainerConfiguration.
+    * Modified cmdlet Update-ECSService: added parameter ServiceConnectConfiguration_ContainerConfiguration.
+  * Amazon GuardDuty
+    * Modified cmdlet New-GDPublishingDestination: added parameter DestinationProperties_ExpectedBucketOwner.
+    * Modified cmdlet Update-GDPublishingDestination: added parameter DestinationProperties_ExpectedBucketOwner.
+  * Amazon Timestream InfluxDB
+    * Modified cmdlet New-TIDBDbParameterGroup: added parameters Parameters_InfluxDBv3Enterprise_SnapshotDuration_DurationType, Parameters_InfluxDBv3Enterprise_SnapshotDuration_Value, Parameters_InfluxDBv3Enterprise_SnapshotSize_Absolute, Parameters_InfluxDBv3Enterprise_SnapshotSize_Percent, Parameters_InfluxDBv3Enterprise_UpgradePachaTree and Parameters_InfluxDBv3Enterprise_WalBufferSize.
+  * Amazon WorkSpaces
+    * Modified cmdlet Import-WKSCustomWorkspaceImage: added parameter ImageValidationMode.
+  * Amazon Workspaces Instances
+    * Added cmdlet Edit-WKSIVolume leveraging the ModifyVolume service API.
+  * Amazon X-Ray
+    * Modified cmdlet Update-XRTraceSegmentDestination: added parameter CloudWatchLogsConfiguration_SpansLogGroupKmsKeyId.
+
+### 5.0.318 (2026-10-14 19:08Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.0.353.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon CloudFront
     * Modified cmdlet New-CFVpcOrigin: added parameter VpcOriginEndpointConfig_IpAddressType.

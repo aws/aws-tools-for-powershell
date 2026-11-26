@@ -80,6 +80,16 @@ $LMC_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.LambdaCore.ElasticIpType
+        {
+            ($_ -eq "New-LMCNetworkConnector/Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type") -Or
+            ($_ -eq "Update-LMCNetworkConnector/Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type")
+        }
+        {
+            $v = "None","ServiceManaged"
+            break
+        }
+
         # Amazon.LambdaCore.NetworkConnectorState
         {
             ($_ -eq "Get-LMCNetworkConnectorList/State") -Or
@@ -100,6 +110,18 @@ $LMC_Completers = {
             break
         }
 
+        # Amazon.LambdaCore.RuntimeReleaseState
+        {
+            ($_ -eq "New-LMCRuntime/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "New-LMCRuntimeAlias/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "Update-LMCRuntime/ReleaseLifecycle_ReleaseState") -Or
+            ($_ -eq "Update-LMCRuntimeAlias/ReleaseLifecycle_ReleaseState")
+        }
+        {
+            $v = "DEPRECATED","GA","PREVIEW"
+            break
+        }
+
 
     }
 
@@ -109,7 +131,9 @@ $LMC_Completers = {
 }
 
 $LMC_map = @{
+    "Configuration_VpcEgressConfiguration_ElasticIpConfiguration_Type"=@("New-LMCNetworkConnector","Update-LMCNetworkConnector")
     "Configuration_VpcEgressConfiguration_NetworkProtocol"=@("New-LMCNetworkConnector","Update-LMCNetworkConnector")
+    "ReleaseLifecycle_ReleaseState"=@("New-LMCRuntime","New-LMCRuntimeAlias","Update-LMCRuntime","Update-LMCRuntimeAlias")
     "State"=@("Get-LMCNetworkConnectorList","Get-LMCNetworkConnectorVersionList")
 }
 
@@ -164,11 +188,27 @@ $LMC_SelectCompleters = {
 
 $LMC_SelectMap = @{
     "Select"=@("New-LMCNetworkConnector",
+               "New-LMCRuntime",
+               "New-LMCRuntimeAlias",
+               "New-LMCRuntimeVersion",
                "Remove-LMCNetworkConnector",
+               "Remove-LMCRuntime",
+               "Remove-LMCRuntimeAlias",
+               "Remove-LMCRuntimeVersion",
                "Get-LMCNetworkConnector",
+               "Get-LMCRuntime",
+               "Get-LMCRuntimeAlias",
+               "Get-LMCRuntimeVersion",
                "Get-LMCNetworkConnectorList",
                "Get-LMCNetworkConnectorVersionList",
-               "Update-LMCNetworkConnector")
+               "Get-LMCRuntimeAliasList",
+               "Get-LMCRuntimeList",
+               "Get-LMCRuntimeVersionList",
+               "Restore-LMCRuntime",
+               "Update-LMCNetworkConnector",
+               "Update-LMCRuntime",
+               "Update-LMCRuntimeAlias",
+               "Update-LMCRuntimeVersion")
 }
 
 _awsArgumentCompleterRegistration $LMC_SelectCompleters $LMC_SelectMap

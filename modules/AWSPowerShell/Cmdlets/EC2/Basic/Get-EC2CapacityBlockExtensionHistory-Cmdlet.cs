@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2CapacityBlockExtensionHistory")]
     [OutputType("Amazon.EC2.Model.CapacityBlockExtension")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeCapacityBlockExtensionHistory API operation.", Operation = new[] {"DescribeCapacityBlockExtensionHistory"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeCapacityBlockExtensionHistory API operation.", Operation = new[] {"DescribeCapacityBlockExtensionHistory"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.CapacityBlockExtension or Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.CapacityBlockExtension objects.",
         "The service call response (type Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryResponse) can be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of Capacity Block reservations that you want to display the history for.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -78,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters</para><ul><li><para><c>availability-zone</c> - The Availability Zone of the extension.</para></li><li><para><c>availability-zone-id</c> - The Availability Zone ID of the extension.</para></li><li><para><c>capacity-block-extension-offering-id</c> - The ID of the extension offering.</para></li><li><para><c>capacity-block-extension-status</c> - The status of the extension (<c>payment-pending</c>
         /// | <c>payment-failed</c> | <c>payment-succeeded</c>).</para></li><li><para><c>capacity-reservation-id</c> - The reservation ID of the extension.</para></li><li><para><c>instance-type</c> - The instance type of the extension.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -260,7 +262,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeCapacityBlockExtensionHistoryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeCapacityBlockExtensionHistory");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeCapacityBlockExtensionHistory");
             try
             {
                 return client.DescribeCapacityBlockExtensionHistoryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

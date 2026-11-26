@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ImageUsageReportEntry")]
     [OutputType("Amazon.EC2.Model.ImageUsageReportEntry")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeImageUsageReportEntries API operation.", Operation = new[] {"DescribeImageUsageReportEntries"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeImageUsageReportEntriesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeImageUsageReportEntries API operation.", Operation = new[] {"DescribeImageUsageReportEntries"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeImageUsageReportEntriesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ImageUsageReportEntry or Amazon.EC2.Model.DescribeImageUsageReportEntriesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ImageUsageReportEntry objects.",
         "The service call response (type Amazon.EC2.Model.DescribeImageUsageReportEntriesResponse) can be returned by specifying '-Select *'."
@@ -70,10 +70,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>The filters.</para><ul><li><para><c>account-id</c> - A 12-digit Amazon Web Services account ID.</para></li><li><para><c>creation-time</c> - The time when the report was created, in the ISO 8601 format
         /// in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <c>2025-11-29T11:04:43.305Z</c>.
         /// You can use a wildcard (<c>*</c>), for example, <c>2025-11-29T*</c>, which matches
-        /// an entire day.</para></li><li><para><c>resource-type</c> - The resource type (<c>ec2:Instance</c> | <c>ec2:LaunchTemplate</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// an entire day.</para></li><li><para><c>resource-type</c> - The resource type (<c>ec2:Instance</c> | <c>ec2:LaunchTemplate</c>
+        /// | <c>imagebuilder:ImageRecipe</c> | <c>imagebuilder:ContainerRecipe</c>).</para></li></ul><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -87,9 +89,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The IDs of the images for filtering the report entries. If specified, only report
         /// entries containing these images are returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -102,9 +105,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the usage reports.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -307,7 +311,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeImageUsageReportEntriesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeImageUsageReportEntriesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeImageUsageReportEntries");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeImageUsageReportEntries");
             try
             {
                 return client.DescribeImageUsageReportEntriesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -101,6 +101,13 @@ $MCAT_Completers = {
             break
         }
 
+        # Amazon.MarketplaceCatalog.ExpressPrivateOfferConfigurationSortBy
+        "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"
+        {
+            $v = "EntityId","LastModifiedDate","ProductId","State"
+            break
+        }
+
         # Amazon.MarketplaceCatalog.Intent
         "Start-MCATChangeSet/Intent"
         {
@@ -125,7 +132,7 @@ $MCAT_Completers = {
         # Amazon.MarketplaceCatalog.OfferSortBy
         "Get-MCATEntityList/OfferSort_SortBy"
         {
-            $v = "AvailabilityEndDate","BuyerAccounts","CreatedBySource","EntityId","LastModifiedDate","Name","OfferSetId","ProductId","ReleaseDate","ResaleAuthorizationId","State","TargetAgreementId","TargetAgreementIntent","Targeting"
+            $v = "AvailabilityEndDate","BuyerAccounts","CreatedBySource","EntityId","LastModifiedDate","Name","OfferSetId","ProductId","ReleaseDate","ResaleAuthorizationId","State","SubsidiaryAuthorizationId","TargetAgreementId","TargetAgreementIntent","Targeting"
             break
         }
 
@@ -155,6 +162,8 @@ $MCAT_Completers = {
             ($_ -eq "Get-MCATEntityList/AmiProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/ContainerProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/DataProductSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/MachineLearningProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSetSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSort_SortOrder") -Or
@@ -165,6 +174,13 @@ $MCAT_Completers = {
         }
         {
             $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+        # Amazon.MarketplaceCatalog.SubsidiaryAuthorizationSortBy
+        "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"
+        {
+            $v = "CreatedDate","EntityId","LastModifiedDate","ResourceId","Status","SubsidiaryAccountId"
             break
         }
 
@@ -183,6 +199,10 @@ $MCAT_map = @{
     "ContainerProductSort_SortOrder"=@("Get-MCATEntityList")
     "DataProductSort_SortBy"=@("Get-MCATEntityList")
     "DataProductSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder"=@("Get-MCATEntityList")
     "Intent"=@("Start-MCATChangeSet")
     "MachineLearningProductSort_SortBy"=@("Get-MCATEntityList")
     "MachineLearningProductSort_SortOrder"=@("Get-MCATEntityList")
@@ -260,6 +280,7 @@ $MCAT_SelectMap = @{
                "Get-MCATEntityList",
                "Get-MCATResourceTag",
                "Write-MCATResourcePolicy",
+               "Start-MCATAssessment",
                "Start-MCATChangeSet",
                "Add-MCATResourceTag",
                "Remove-MCATResourceTag")

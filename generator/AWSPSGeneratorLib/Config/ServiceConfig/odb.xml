@@ -5,7 +5,7 @@
     <C2jFilename>odb</C2jFilename>
     <AssemblyName>Odb</AssemblyName>
     <ServiceNounPrefix>ODB</ServiceNounPrefix>
-    <ServiceName>Oracle Database@Amazon Web Services</ServiceName>
+    <ServiceName>odb</ServiceName>
     <ServiceId>odb</ServiceId>
     <ServiceClientInterface>IAmazonOdb</ServiceClientInterface>
     <ServiceClient>AmazonOdbClient</ServiceClient>
@@ -24,6 +24,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="AssociateIamRoleToResource" Verb="Add" Noun="IamRoleToResource" ShouldProcessTarget="IamRoleArn,ResourceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssociateVirtualMachinesToCloudVmCluster" OutputProperty="*" Verb="Add" Noun="VirtualMachinesToCloudVmCluster" ShouldProcessTarget="CloudVmClusterId" PipelineParameter="CloudVmClusterId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -111,6 +115,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateVirtualMachinesFromCloudVmCluster" OutputProperty="*" Verb="Remove" Noun="VirtualMachinesFromCloudVmCluster" ShouldProcessTarget="CloudVmClusterId" PipelineParameter="CloudVmClusterId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DisassociateVirtualMachinesFromExadbVmCluster" OutputProperty="*" Verb="Remove" Noun="VirtualMachinesFromExadbVmCluster" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="ExadbVmClusterId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -192,6 +200,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListAutonomousDatabasePeers" OutputProperty="AutonomousDatabasePeers" Verb="Get" Noun="AutonomousDatabasePeerList" PipelineParameter="AutonomousDatabaseId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAutonomousDatabaseRefreshableClones" OutputProperty="AutonomousDatabaseRefreshableClones" Verb="Get" Noun="AutonomousDatabaseRefreshableCloneList" PipelineParameter="AutonomousDatabaseId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -287,6 +299,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="StartAutonomousDatabaseRefresh" OutputProperty="*" Verb="Start" Noun="AutonomousDatabaseRefresh" ShouldProcessTarget="AutonomousDatabaseId" PipelineParameter="AutonomousDatabaseId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="StartDbNode" OutputProperty="*" Verb="Start" Noun="DbNode" ShouldProcessTarget="DbNodeId" PipelineParameter="DbNodeId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -319,11 +335,27 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateCloudAutonomousVmCluster" OutputProperty="*" Verb="Update" Noun="CloudAutonomousVmCluster" ShouldProcessTarget="CloudAutonomousVmClusterId" PipelineParameter="CloudAutonomousVmClusterId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateCloudExadataInfrastructure" OutputProperty="*" Verb="Update" Noun="CloudExadataInfrastructure" ShouldProcessTarget="CloudExadataInfrastructureId" PipelineParameter="CloudExadataInfrastructureId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateCloudExadataInfrastructureStorageCapacity" OutputProperty="*" Verb="Update" Noun="CloudExadataInfrastructureStorageCapacity" ShouldProcessTarget="CloudExadataInfrastructureId" PipelineParameter="CloudExadataInfrastructureId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateCloudVmCluster" OutputProperty="*" Verb="Update" Noun="CloudVmCluster" ShouldProcessTarget="CloudVmClusterId" PipelineParameter="CloudVmClusterId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateExadbVmCluster" OutputProperty="*" Verb="Update" Noun="ExadbVmCluster" ShouldProcessTarget="ExadbVmClusterId" PipelineParameter="ExadbVmClusterId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateExascaleCloudExadataInfrastructure" OutputProperty="*" Verb="Update" Noun="ExascaleCloudExadataInfrastructure" ShouldProcessTarget="CloudExadataInfrastructureId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

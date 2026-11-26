@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2InstanceEventWindow")]
     [OutputType("Amazon.EC2.Model.InstanceEventWindow")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeInstanceEventWindows API operation.", Operation = new[] {"DescribeInstanceEventWindows"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceEventWindowsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeInstanceEventWindows API operation.", Operation = new[] {"DescribeInstanceEventWindows"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceEventWindowsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.InstanceEventWindow or Amazon.EC2.Model.DescribeInstanceEventWindowsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.InstanceEventWindow objects.",
         "The service call response (type Amazon.EC2.Model.DescribeInstanceEventWindowsResponse) can be returned by specifying '-Select *'."
@@ -86,9 +86,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// value. </para></li><li><para><c>tag-value</c> - The value of a tag assigned to the event window. Use this filter
         /// to find all event windows that have a tag with a specific value, regardless of the
         /// tag key. </para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -101,9 +102,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the event windows.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -284,7 +286,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeInstanceEventWindowsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeInstanceEventWindowsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeInstanceEventWindows");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeInstanceEventWindows");
             try
             {
                 return client.DescribeInstanceEventWindowsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

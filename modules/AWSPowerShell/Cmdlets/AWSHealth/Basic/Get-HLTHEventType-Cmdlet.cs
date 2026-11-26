@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
     /// </summary>
     [Cmdlet("Get", "HLTHEventType")]
     [OutputType("Amazon.AWSHealth.Model.EventType")]
-    [AWSCmdlet("Calls the AWS Health DescribeEventTypes API operation.", Operation = new[] {"DescribeEventTypes"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeEventTypesResponse))]
+    [AWSCmdlet("Calls the AWS Health APIs and Notifications DescribeEventTypes API operation.", Operation = new[] {"DescribeEventTypes"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeEventTypesResponse))]
     [AWSCmdletOutput("Amazon.AWSHealth.Model.EventType or Amazon.AWSHealth.Model.DescribeEventTypesResponse",
         "This cmdlet returns a collection of Amazon.AWSHealth.Model.EventType objects.",
         "The service call response (type Amazon.AWSHealth.Model.DescribeEventTypesResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>A list of actionability values to filter event types. Possible values are <c>ACTION_REQUIRED</c>,
         /// <c>ACTION_MAY_BE_REQUIRED</c> and <c>INFORMATIONAL</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -79,9 +80,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>A list of event type category codes. Possible values are <c>issue</c>, <c>accountNotification</c>,
         /// or <c>scheduledChange</c>. Currently, the <c>investigation</c> value isn't supported
         /// at this time.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -94,9 +96,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A list of event type codes.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -121,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>A list of persona classifications to filter event types. Possible values are <c>OPERATIONS</c>,
         /// <c>SECURITY</c>, and <c>BILLING</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -137,9 +141,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>The Amazon Web Services services associated with the event. For example, <c>EC2</c>,
         /// <c>RDS</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -552,7 +557,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         
         private Amazon.AWSHealth.Model.DescribeEventTypesResponse CallAWSServiceOperation(IAmazonAWSHealth client, Amazon.AWSHealth.Model.DescribeEventTypesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health", "DescribeEventTypes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health APIs and Notifications", "DescribeEventTypes");
             try
             {
                 return client.DescribeEventTypesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

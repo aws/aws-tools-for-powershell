@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
     /// </summary>
     [Cmdlet("Get", "SHUBEnabledStandard")]
     [OutputType("Amazon.SecurityHub.Model.StandardsSubscription")]
-    [AWSCmdlet("Calls the AWS Security Hub GetEnabledStandards API operation.", Operation = new[] {"GetEnabledStandards"}, SelectReturnType = typeof(Amazon.SecurityHub.Model.GetEnabledStandardsResponse))]
+    [AWSCmdlet("Calls the AWS SecurityHub GetEnabledStandards API operation.", Operation = new[] {"GetEnabledStandards"}, SelectReturnType = typeof(Amazon.SecurityHub.Model.GetEnabledStandardsResponse))]
     [AWSCmdletOutput("Amazon.SecurityHub.Model.StandardsSubscription or Amazon.SecurityHub.Model.GetEnabledStandardsResponse",
         "This cmdlet returns a collection of Amazon.SecurityHub.Model.StandardsSubscription objects.",
         "The service call response (type Amazon.SecurityHub.Model.GetEnabledStandardsResponse) can be returned by specifying '-Select *'."
@@ -49,7 +49,8 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
         /// <summary>
         /// <para>
         /// <para>A list of cloud providers to filter the enabled standards by. For example, specify
-        /// <c>Azure</c> to return only enabled standards that evaluate Azure resources.</para><para />
+        /// <c>Azure</c> to return only enabled standards that evaluate Azure resources, or <c>GCP</c>
+        /// to return only enabled standards that evaluate GCP resources.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -368,7 +369,7 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
         
         private Amazon.SecurityHub.Model.GetEnabledStandardsResponse CallAWSServiceOperation(IAmazonSecurityHub client, Amazon.SecurityHub.Model.GetEnabledStandardsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Security Hub", "GetEnabledStandards");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS SecurityHub", "GetEnabledStandards");
             try
             {
                 return client.GetEnabledStandardsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

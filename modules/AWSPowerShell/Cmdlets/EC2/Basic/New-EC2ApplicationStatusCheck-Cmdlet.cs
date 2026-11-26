@@ -59,7 +59,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2ApplicationStatusCheck", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.ApplicationStatusCheckResponseObject")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateApplicationStatusCheck API operation.", Operation = new[] {"CreateApplicationStatusCheck"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateApplicationStatusCheckResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateApplicationStatusCheck API operation.", Operation = new[] {"CreateApplicationStatusCheck"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateApplicationStatusCheckResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ApplicationStatusCheckResponseObject or Amazon.EC2.Model.CreateApplicationStatusCheckResponse",
         "This cmdlet returns an Amazon.EC2.Model.ApplicationStatusCheckResponseObject object.",
         "The service call response (type Amazon.EC2.Model.CreateApplicationStatusCheckResponse) can be returned by specifying '-Select *'."
@@ -125,9 +125,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// define the network path from a source subnet to one or more destination subnets for
         /// cross-Availability Zone or Availability Zone to Local Zone health checking. If omitted,
         /// health checks are performed in the same subnet as the instance.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -252,9 +253,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply to the application status check.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -487,7 +489,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateApplicationStatusCheckResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateApplicationStatusCheckRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateApplicationStatusCheck");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateApplicationStatusCheck");
             try
             {
                 return client.CreateApplicationStatusCheckAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

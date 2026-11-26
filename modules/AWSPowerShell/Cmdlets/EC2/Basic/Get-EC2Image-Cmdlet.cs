@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2Image")]
     [OutputType("Amazon.EC2.Model.Image")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeImages API operation.", Operation = new[] {"DescribeImages"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeImagesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeImages API operation.", Operation = new[] {"DescribeImages"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeImagesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.Image or Amazon.EC2.Model.DescribeImagesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.Image objects.",
         "The service call response (type Amazon.EC2.Model.DescribeImagesResponse) can be returned by specifying '-Select *'."
@@ -99,9 +99,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// are shared with the account’s organization or organizational unit (OU) are not returned.</para></li><li><para>If you specify <c>self</c> or your own Amazon Web Services account ID, AMIs shared
         /// with your account are returned. In addition, AMIs that are shared with the organization
         /// or OU of which you are member are also returned. </para></li><li><para>If you specify <c>all</c>, all public AMIs are returned.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -148,7 +149,23 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace
         /// under <c>aws/service/</c>. Returns all AMIs that have ever been associated with the
         /// parameter, including previous versions.</para></li><li><para><c>ramdisk-id</c> - The RAM disk ID.</para></li><li><para><c>root-device-name</c> - The device name of the root device volume (for example,
-        /// <c>/dev/sda1</c>).</para></li><li><para><c>root-device-type</c> - The type of the root device volume (<c>ebs</c> | <c>instance-store</c>).</para></li><li><para><c>source-image-id</c> - The ID of the source AMI from which the AMI was created.</para></li><li><para><c>source-image-region</c> - The Region of the source AMI.</para></li><li><para><c>source-instance-id</c> - The ID of the instance that the AMI was created from
+        /// <c>/dev/sda1</c>).</para></li><li><para><c>root-device-type</c> - The type of the root device volume (<c>ebs</c> | <c>instance-store</c>).</para></li><li><para><c>scan-result.critical-fix-available-since</c> - The earliest date and time, in
+        /// the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
+        /// Inspector reported a fix as available for a <c>critical</c> severity finding on the
+        /// AMI.</para></li><li><para><c>scan-result.finding-scan-date</c> - The date and time, in the ISO 8601 format
+        /// in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector
+        /// scan of the AMI.</para></li><li><para><c>scan-result.high-fix-available-since</c> - The earliest date and time, in the
+        /// ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
+        /// reported a fix as available for a <c>high</c> severity finding on the AMI.</para></li><li><para><c>scan-result.highest-finding-severity-label</c> - The highest severity among the
+        /// AMI's Amazon Inspector findings, whether or not a fix is available. The valid values
+        /// are the following Amazon Inspector severity levels:</para><ul><li><para><c>informational</c> - CVSS score of 0.</para></li><li><para><c>low</c> - CVSS score of 0.1 to 3.9.</para></li><li><para><c>medium</c> - CVSS score of 4.0 to 6.9.</para></li><li><para><c>high</c> - CVSS score of 7.0 to 8.9.</para></li><li><para><c>critical</c> - CVSS score of 9.0 to 10.0.</para></li></ul></li><li><para><c>scan-result.informational-fix-available-since</c> - The earliest date and time,
+        /// in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
+        /// Inspector reported a fix as available for an <c>informational</c> severity finding
+        /// on the AMI.</para></li><li><para><c>scan-result.low-fix-available-since</c> - The earliest date and time, in the ISO
+        /// 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
+        /// reported a fix as available for a <c>low</c> severity finding on the AMI.</para></li><li><para><c>scan-result.medium-fix-available-since</c> - The earliest date and time, in the
+        /// ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
+        /// reported a fix as available for a <c>medium</c> severity finding on the AMI.</para></li><li><para><c>source-image-id</c> - The ID of the source AMI from which the AMI was created.</para></li><li><para><c>source-image-region</c> - The Region of the source AMI.</para></li><li><para><c>source-instance-id</c> - The ID of the instance that the AMI was created from
         /// if the AMI was created using CreateImage. This filter is applicable only if the AMI
         /// was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</para></li><li><para><c>state</c> - The state of the image (<c>available</c> | <c>pending</c> | <c>failed</c>).</para></li><li><para><c>state-reason-code</c> - The reason code for the state change.</para></li><li><para><c>state-reason-message</c> - The message for the state change.</para></li><li><para><c>sriov-net-support</c> - A value of <c>simple</c> indicates that enhanced networking
         /// with the Intel 82599 VF interface is enabled.</para></li><li><para><c>tag:&lt;key&gt;</c> - The key/value combination of a tag assigned to the resource.
@@ -156,9 +173,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// to find all resources that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>,
         /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li><li><para><c>virtualization-type</c> - The virtualization type (<c>paravirtual</c> | <c>hvm</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -171,9 +189,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The image IDs.</para><para>Default: Describes all images available to you.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -210,9 +229,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// of Amazon Web Services account IDs, <c>self</c>, <c>amazon</c>, <c>aws-backup-vault</c>,
         /// and <c>aws-marketplace</c>. If you omit this parameter, the results include all images
         /// for which you have launch permissions, regardless of ownership.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -419,7 +439,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeImagesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeImagesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeImages");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeImages");
             try
             {
                 return client.DescribeImagesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

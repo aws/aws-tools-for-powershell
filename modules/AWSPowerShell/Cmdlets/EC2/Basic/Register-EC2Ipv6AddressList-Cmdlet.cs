@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Register", "EC2Ipv6AddressList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.AssignIpv6AddressesResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) AssignIpv6Addresses API operation.", Operation = new[] {"AssignIpv6Addresses"}, SelectReturnType = typeof(Amazon.EC2.Model.AssignIpv6AddressesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud AssignIpv6Addresses API operation.", Operation = new[] {"AssignIpv6Addresses"}, SelectReturnType = typeof(Amazon.EC2.Model.AssignIpv6AddressesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.AssignIpv6AddressesResponse",
         "This cmdlet returns an Amazon.EC2.Model.AssignIpv6AddressesResponse object containing multiple properties."
     )]
@@ -78,9 +78,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The IPv6 addresses to be assigned to the network interface. You can't use this option
         /// if you're specifying a number of IPv6 addresses.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -105,9 +106,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more IPv6 prefixes assigned to the network interface. You can't use this option
         /// if you use the <c>Ipv6PrefixCount</c> option.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -267,7 +269,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.AssignIpv6AddressesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.AssignIpv6AddressesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "AssignIpv6Addresses");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "AssignIpv6Addresses");
             try
             {
                 return client.AssignIpv6AddressesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

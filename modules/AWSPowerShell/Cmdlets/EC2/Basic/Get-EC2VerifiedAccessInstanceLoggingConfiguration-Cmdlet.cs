@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2VerifiedAccessInstanceLoggingConfiguration")]
     [OutputType("Amazon.EC2.Model.VerifiedAccessInstanceLoggingConfiguration")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVerifiedAccessInstanceLoggingConfigurations API operation.", Operation = new[] {"DescribeVerifiedAccessInstanceLoggingConfigurations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVerifiedAccessInstanceLoggingConfigurations API operation.", Operation = new[] {"DescribeVerifiedAccessInstanceLoggingConfigurations"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VerifiedAccessInstanceLoggingConfiguration or Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.VerifiedAccessInstanceLoggingConfiguration objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more filters. Filter names and values are case-sensitive.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -76,9 +77,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the Verified Access instances.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -257,7 +259,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVerifiedAccessInstanceLoggingConfigurationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVerifiedAccessInstanceLoggingConfigurations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVerifiedAccessInstanceLoggingConfigurations");
             try
             {
                 return client.DescribeVerifiedAccessInstanceLoggingConfigurationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

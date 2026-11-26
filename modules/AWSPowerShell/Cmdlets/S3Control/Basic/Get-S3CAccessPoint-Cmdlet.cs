@@ -32,8 +32,8 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// <summary>
     /// Returns configuration information about the specified access point.
     /// 
-    ///   
-    /// <para>
+    ///  
+    /// <para></para><para>
     /// All Amazon S3 on Outposts REST API requests for this action require an additional
     /// parameter of <c>x-amz-outpost-id</c> to be passed with the request. In addition, you
     /// must use an S3 on Outposts endpoint hostname prefix instead of <c>s3-control</c>.
@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("Get", "S3CAccessPoint")]
     [OutputType("Amazon.S3Control.Model.GetAccessPointResponse")]
-    [AWSCmdlet("Calls the Amazon S3 Control GetAccessPoint API operation.", Operation = new[] {"GetAccessPoint"}, SelectReturnType = typeof(Amazon.S3Control.Model.GetAccessPointResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control GetAccessPoint API operation.", Operation = new[] {"GetAccessPoint"}, SelectReturnType = typeof(Amazon.S3Control.Model.GetAccessPointResponse))]
     [AWSCmdletOutput("Amazon.S3Control.Model.GetAccessPointResponse",
         "This cmdlet returns an Amazon.S3Control.Model.GetAccessPointResponse object containing multiple properties."
     )]
@@ -201,7 +201,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.GetAccessPointResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.GetAccessPointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "GetAccessPoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "GetAccessPoint");
             try
             {
                 return client.GetAccessPointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

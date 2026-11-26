@@ -35,10 +35,6 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="AttachRuleGroupsToProxyConfiguration" OutputProperty="*" Verb="Mount" Noun="RuleGroupsToProxyConfiguration" ShouldProcessTarget="UpdateToken" PipelineParameter="UpdateToken" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
         <ServiceOperation MethodName="CreateContainerAssociation" OutputProperty="*" Verb="New" Noun="ContainerAssociation" ShouldProcessTarget="ContainerAssociationName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -56,19 +52,7 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="CreateProxy" OutputProperty="*" Verb="New" Noun="Proxy" ShouldProcessTarget="ProxyName" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="CreateProxyConfiguration" OutputProperty="*" Verb="New" Noun="ProxyConfiguration" ShouldProcessTarget="ProxyConfigurationName" PipelineParameter="ProxyConfigurationName" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="CreateProxyRuleGroup" OutputProperty="*" Verb="New" Noun="ProxyRuleGroup" ShouldProcessTarget="ProxyRuleGroupName" PipelineParameter="ProxyRuleGroupName" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="CreateProxyRules" OutputProperty="*" Verb="New" Noun="ProxyRule" ShouldProcessTarget="ProxyRuleGroupName" PipelineParameter="" NoPipelineParameter="true">
+        <ServiceOperation MethodName="CreateFirewallPolicyV2" OutputProperty="*" Verb="New" Noun="FirewallPolicyV2" ShouldProcessTarget="FirewallPolicyV2Name" PipelineParameter="FirewallPolicyV2Name" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -108,23 +92,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteFirewallPolicyV2" OutputProperty="FirewallPolicyV2Response" Verb="Remove" Noun="FirewallPolicyV2" ShouldProcessTarget="FirewallPolicyV2Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteNetworkFirewallTransitGatewayAttachment" OutputProperty="*" Verb="Remove" Noun="NetworkFirewallTransitGatewayAttachment" ShouldProcessTarget="TransitGatewayAttachmentId" PipelineParameter="TransitGatewayAttachmentId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteProxy" OutputProperty="*" Verb="Remove" Noun="Proxy" ShouldProcessTarget="NatGatewayId" PipelineParameter="NatGatewayId" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DeleteProxyConfiguration" OutputProperty="*" Verb="Remove" Noun="ProxyConfiguration" ShouldProcessTarget="ProxyConfigurationName" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DeleteProxyRuleGroup" OutputProperty="*" Verb="Remove" Noun="ProxyRuleGroup" ShouldProcessTarget="ProxyRuleGroupName" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DeleteProxyRules" OutputProperty="ProxyRuleGroup" Verb="Remove" Noun="ProxyRule" ShouldProcessTarget="Rules" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -160,6 +136,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeFirewallPolicyV2" OutputProperty="*" Verb="Get" Noun="FirewallPolicyV2Detail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeFlowOperation" OutputProperty="*" Verb="Get" Noun="FlowOperation" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -169,18 +149,6 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeProxy" OutputProperty="*" Verb="Get" Noun="ProxyDetail" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DescribeProxyConfiguration" OutputProperty="*" Verb="Get" Noun="ProxyConfigurationDetail" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DescribeProxyRule" OutputProperty="*" Verb="Get" Noun="ProxyRuleDetail" PipelineParameter="ProxyRuleName" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DescribeProxyRuleGroup" OutputProperty="*" Verb="Get" Noun="ProxyRuleGroupDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -208,10 +176,6 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DetachRuleGroupsFromProxyConfiguration" OutputProperty="*" Verb="Dismount" Noun="RuleGroupsFromProxyConfiguration" ShouldProcessTarget="UpdateToken" PipelineParameter="UpdateToken" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
         <ServiceOperation MethodName="DisassociateAvailabilityZones" OutputProperty="*" Verb="Remove" Noun="AvailabilityZone" ShouldProcessTarget="FirewallName" PipelineParameter="FirewallName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -232,7 +196,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListContextStores" OutputProperty="ContextStores" Verb="Get" Noun="ContextStoreList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListFirewallPolicies" OutputProperty="FirewallPolicies" Verb="Get" Noun="FirewallPolicyList" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListFirewallPoliciesV2" OutputProperty="FirewallPoliciesV2" Verb="Get" Noun="FirewallPoliciesV2List" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -248,15 +220,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListProxies" OutputProperty="Proxies" Verb="Get" Noun="ProxyList" PipelineParameter="" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="ListProxyConfigurations" OutputProperty="ProxyConfigurations" Verb="Get" Noun="ProxyConfigurationList" PipelineParameter="" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="ListProxyRuleGroups" OutputProperty="ProxyRuleGroups" Verb="Get" Noun="ProxyRuleGroupList" PipelineParameter="" NoPipelineParameter="false">
+        <ServiceOperation MethodName="ListResourcesInContextStore" OutputProperty="ResourceContexts" Verb="Get" Noun="ResourcesInContextStoreList" PipelineParameter="ContextStoreId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -341,27 +305,11 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateFirewallPolicyV2" OutputProperty="*" Verb="Update" Noun="FirewallPolicyV2" ShouldProcessTarget="UpdateToken" PipelineParameter="UpdateToken" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateLoggingConfiguration" OutputProperty="*" Verb="Update" Noun="LoggingConfiguration" AnonymousShouldProcessTarget="true" PipelineParameter="FirewallArn" NoPipelineParameter="false" LegacyV4Pagination="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="UpdateProxy" OutputProperty="*" Verb="Update" Noun="Proxy" ShouldProcessTarget="NatGatewayId" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="UpdateProxyConfiguration" OutputProperty="*" Verb="Update" Noun="ProxyConfiguration" ShouldProcessTarget="UpdateToken" PipelineParameter="UpdateToken" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="UpdateProxyRule" OutputProperty="*" Verb="Update" Noun="ProxyRule" ShouldProcessTarget="ProxyRuleName" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="UpdateProxyRuleGroupPriorities" OutputProperty="*" Verb="Update" Noun="ProxyRuleGroupPriority" ShouldProcessTarget="UpdateToken" PipelineParameter="UpdateToken" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="UpdateProxyRulePriorities" OutputProperty="*" Verb="Update" Noun="ProxyRulePriority" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

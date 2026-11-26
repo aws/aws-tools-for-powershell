@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ClientVpnConnection")]
     [OutputType("Amazon.EC2.Model.ClientVpnConnection")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeClientVpnConnections API operation.", Operation = new[] {"DescribeClientVpnConnections"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnConnectionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeClientVpnConnections API operation.", Operation = new[] {"DescribeClientVpnConnections"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeClientVpnConnectionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ClientVpnConnection or Amazon.EC2.Model.DescribeClientVpnConnectionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ClientVpnConnection objects.",
         "The service call response (type Amazon.EC2.Model.DescribeClientVpnConnectionsResponse) can be returned by specifying '-Select *'."
@@ -80,9 +80,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. Filter names and values are case-sensitive.</para><ul><li><para><c>connection-id</c> - The ID of the connection.</para></li><li><para><c>username</c> - For Active Directory client authentication, the user name of the
         /// client who established the client connection.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -380,7 +381,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeClientVpnConnectionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeClientVpnConnectionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeClientVpnConnections");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeClientVpnConnections");
             try
             {
                 return client.DescribeClientVpnConnectionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

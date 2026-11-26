@@ -80,6 +80,13 @@ $POL_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.Polly.CustomVoiceLanguageCode
+        "New-POLVoice/LanguageCode"
+        {
+            $v = "de-DE","en-US","es-US","fr-FR","hi-IN","it-IT","pt-BR"
+            break
+        }
+
         # Amazon.Polly.Engine
         {
             ($_ -eq "Get-POLSpeech/Engine") -Or
@@ -135,7 +142,7 @@ $POL_Completers = {
             ($_ -eq "Start-POLSpeechSynthesisTask/VoiceId")
         }
         {
-            $v = "Aditi","Adriano","Ambre","Amy","Andres","Aria","Arlet","Arthur","Astrid","Ayanda","Beatrice","Bianca","Brian","Burcu","Camila","Carla","Carmen","Celine","Chantal","Conchita","Cristiano","Daniel","Danielle","Dora","Elin","Emma","Enrique","Ewa","Filiz","Florian","Gabrielle","Geraint","Giorgio","Gregory","Gwyneth","Hala","Hannah","Hans","Hiujin","Ida","Ines","Isabelle","Ivy","Jacek","Jan","Jasmine","Jihye","Jitka","Joanna","Joey","Justin","Kajal","Karl","Kazuha","Kendra","Kevin","Kimberly","Laura","Lea","Lennart","Liam","Lisa","Liv","Lorenzo","Lotte","Lucia","Lupe","Mads","Maja","Marlene","Mathieu","Matthew","Maxim","Mia","Miguel","Mizuki","Naja","Niamh","Nicole","Ola","Olivia","Pedro","Penelope","Raveena","Remi","Ricardo","Ruben","Russell","Ruth","Sabrina","Salli","Seoyeon","Sergio","Sofie","Stephen","Suvi","Takumi","Tatyana","Thiago","Tiffany","Tomoko","Vicki","Vitoria","Zayd","Zeina","Zhiyu"
+            $v = "Aditi","Adriano","Ambre","Amy","Andres","Aria","Arjun","Arlet","Arthur","Astrid","Ayanda","Beatrice","Bianca","Brian","Burcu","Camila","Carla","Carlos","Carmen","Carolina","Celine","Chantal","Conchita","Cristiano","Curtis","Daniel","Danielle","Dora","Elin","Emma","Enrique","Ewa","Filiz","Florian","Gabrielle","Geraint","Giorgio","Gregory","Gwyneth","Hala","Hannah","Hans","Hiujin","Hyunduk","Ida","Ines","Isabelle","Ivy","Jacek","Jan","Jasmine","Jihye","Jitka","Joanna","Joey","Justin","Kajal","Karl","Kazuha","Kendra","Kenneth","Kevin","Kiara","Kimberly","Laura","Lea","Lennart","Leo","Liam","Lisa","Liv","Lorenzo","Lotte","Lucia","Lupe","Mads","Maja","Marlene","Mathieu","Matthew","Maxim","Mia","Miguel","Mizuki","Naja","Nate","Niamh","Nicole","Ola","Olivia","Pedro","Penelope","Raveena","Remi","Ricardo","Ruben","Russell","Ruth","Sabrina","Salli","Seoyeon","Sergio","Sofie","Stephen","Suvi","Takumi","Tatyana","Thiago","Tiffany","Tina","Tomoko","Vicki","Vitoria","Zayd","Zeina","Zhiyu"
             break
         }
 
@@ -149,7 +156,7 @@ $POL_Completers = {
 
 $POL_map = @{
     "Engine"=@("Get-POLSpeech","Get-POLVoice","Start-POLSpeechSynthesisTask")
-    "LanguageCode"=@("Get-POLSpeech","Get-POLVoice","Start-POLSpeechSynthesisTask")
+    "LanguageCode"=@("Get-POLSpeech","Get-POLVoice","New-POLVoice","Start-POLSpeechSynthesisTask")
     "OutputFormat"=@("Get-POLSpeech","Start-POLSpeechSynthesisTask")
     "Status"=@("Get-POLSpeechSynthesisTaskList")
     "TextType"=@("Get-POLSpeech","Start-POLSpeechSynthesisTask")
@@ -206,15 +213,21 @@ $POL_SelectCompleters = {
 }
 
 $POL_SelectMap = @{
-    "Select"=@("Remove-POLLexicon",
+    "Select"=@("New-POLVoice",
+               "Remove-POLLexicon",
+               "Remove-POLVoice",
                "Get-POLVoice",
                "Get-POLLexicon",
                "Get-POLSpeechSynthesisTask",
+               "Get-POLVoiceDetail",
                "Get-POLLexiconList",
                "Get-POLSpeechSynthesisTaskList",
+               "Get-POLResourceTag",
                "Write-POLLexicon",
                "Start-POLSpeechSynthesisTask",
-               "Get-POLSpeech")
+               "Get-POLSpeech",
+               "Add-POLResourceTag",
+               "Remove-POLResourceTag")
 }
 
 _awsArgumentCompleterRegistration $POL_SelectCompleters $POL_SelectMap

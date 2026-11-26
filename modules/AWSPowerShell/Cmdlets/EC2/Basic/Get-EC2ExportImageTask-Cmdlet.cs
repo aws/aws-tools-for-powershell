@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ExportImageTask")]
     [OutputType("Amazon.EC2.Model.ExportImageTask")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeExportImageTasks API operation.", Operation = new[] {"DescribeExportImageTasks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeExportImageTasksResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeExportImageTasks API operation.", Operation = new[] {"DescribeExportImageTasks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeExportImageTasksResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ExportImageTask or Amazon.EC2.Model.DescribeExportImageTasksResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ExportImageTask objects.",
         "The service call response (type Amazon.EC2.Model.DescribeExportImageTasksResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the export image tasks.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -77,9 +78,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>Filter tasks using the <c>task-state</c> filter and one of the following values: <c>active</c>,
         /// <c>completed</c>, <c>deleting</c>, or <c>deleted</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -373,7 +375,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeExportImageTasksResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeExportImageTasksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeExportImageTasks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeExportImageTasks");
             try
             {
                 return client.DescribeExportImageTasksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

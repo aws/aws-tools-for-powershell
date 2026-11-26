@@ -63,14 +63,27 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter TrustedExecutionConfiguration_AttestationPolicy
+        /// <summary>
+        /// <para>
+        /// <para>The base64-encoded attestation policy envelope for the task. The policy specifies
+        /// which containers are allowed to run and the runtime configuration that is cryptographically
+        /// attested. This parameter is required when <c>isolationMode</c> is <c>CONFIDENTIAL_SANDBOX</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TrustedExecutionConfiguration_AttestationPolicy { get; set; }
+        #endregion
+        
         #region Parameter ContainerDefinition
         /// <summary>
         /// <para>
         /// <para>A list of container definitions in JSON format that describe the different containers
         /// that make up your task.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -196,6 +209,29 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         public Amazon.ECS.IpcMode IpcMode { get; set; }
         #endregion
         
+        #region Parameter TrustedExecutionConfiguration_IsolationMode
+        /// <summary>
+        /// <para>
+        /// <para>The isolation mode for tasks that use this task definition. The isolation mode determines
+        /// how a task is isolated from other tasks on the same Amazon EC2 instance.</para><ul><li><para><c>SHARED</c>: The task shares the underlying Amazon EC2 instance with other tasks.
+        /// This is the default isolation mode.</para></li><li><para><c>ISOLATED_SANDBOX</c>: The task runs in its own <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html">Nitro
+        /// Sandbox</a>, which is a lightweight virtual machine that is isolated by the Amazon
+        /// Web Services Nitro System. Each task's sandbox is isolated from every other task's
+        /// sandbox on the same Amazon EC2 instance, so one task can't access another task's memory
+        /// or storage. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html">Isolated
+        /// and confidential tasks</a> in <i>Amazon Elastic Container Service Developer Guide</i>.</para></li><li><para><c>CONFIDENTIAL_SANDBOX</c>: The task runs in its own <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html">Nitro
+        /// Sandbox</a>, which is a lightweight virtual machine that is isolated by the Amazon
+        /// Web Services Nitro System, with cryptographic attestation. The host can't access the
+        /// sandbox's memory or storage, and only the approved workload can decrypt data that
+        /// you encrypt with your Key Management Service key. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html">Isolated
+        /// and confidential tasks</a> in <i>Amazon Elastic Container Service Developer Guide</i>.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ECS.IsolationMode")]
+        public Amazon.ECS.IsolationMode TrustedExecutionConfiguration_IsolationMode { get; set; }
+        #endregion
+        
         #region Parameter Memory
         /// <summary>
         /// <para>
@@ -284,9 +320,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>An array of placement constraint objects to use for the task. You can specify a maximum
         /// of 10 constraints for each task. This limit includes constraints in the task definition
         /// and those specified at runtime.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -313,9 +350,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// list.</para></li><li><para><c>EgressIgnoredIPs</c> - (Required) The egress traffic going to the specified IP
         /// addresses is ignored and not redirected to the <c>ProxyEgressPort</c>. It can be an
         /// empty list.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -330,9 +368,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <para>The task launch type that Amazon ECS validates the task definition against. A client
         /// exception is returned if the task definition doesn't validate against the compatibilities
         /// specified. If no value is specified, the parameter is omitted from the response.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -364,9 +403,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// as a prefix for either keys or values as it is reserved for Amazon Web Services use.
         /// You cannot edit or delete tag keys or values with this prefix. Tags with this prefix
         /// do not count against your tags per resource limit.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -403,9 +443,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <summary>
         /// <para>
         /// <para>A list of volume definitions in JSON format that containers in your task might use.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -418,9 +459,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// <summary>
         /// <para>
         /// <para>The Elastic Inference accelerators to use for the containers in the task.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// <para>This parameter is deprecated.</para>
@@ -527,6 +569,8 @@ namespace Amazon.PowerShell.Cmdlets.ECS
                 context.Tag = new List<Amazon.ECS.Model.Tag>(this.Tag);
             }
             context.TaskRoleArn = this.TaskRoleArn;
+            context.TrustedExecutionConfiguration_AttestationPolicy = this.TrustedExecutionConfiguration_AttestationPolicy;
+            context.TrustedExecutionConfiguration_IsolationMode = this.TrustedExecutionConfiguration_IsolationMode;
             if (this.Volume != null)
             {
                 context.Volume = new List<Amazon.ECS.Model.Volume>(this.Volume);
@@ -690,6 +734,35 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             {
                 request.TaskRoleArn = cmdletContext.TaskRoleArn;
             }
+            
+             // populate TrustedExecutionConfiguration
+            var requestTrustedExecutionConfigurationIsNull = true;
+            request.TrustedExecutionConfiguration = new Amazon.ECS.Model.TrustedExecutionConfiguration();
+            System.String requestTrustedExecutionConfiguration_trustedExecutionConfiguration_AttestationPolicy = null;
+            if (cmdletContext.TrustedExecutionConfiguration_AttestationPolicy != null)
+            {
+                requestTrustedExecutionConfiguration_trustedExecutionConfiguration_AttestationPolicy = cmdletContext.TrustedExecutionConfiguration_AttestationPolicy;
+            }
+            if (requestTrustedExecutionConfiguration_trustedExecutionConfiguration_AttestationPolicy != null)
+            {
+                request.TrustedExecutionConfiguration.AttestationPolicy = requestTrustedExecutionConfiguration_trustedExecutionConfiguration_AttestationPolicy;
+                requestTrustedExecutionConfigurationIsNull = false;
+            }
+            Amazon.ECS.IsolationMode requestTrustedExecutionConfiguration_trustedExecutionConfiguration_IsolationMode = null;
+            if (cmdletContext.TrustedExecutionConfiguration_IsolationMode != null)
+            {
+                requestTrustedExecutionConfiguration_trustedExecutionConfiguration_IsolationMode = cmdletContext.TrustedExecutionConfiguration_IsolationMode;
+            }
+            if (requestTrustedExecutionConfiguration_trustedExecutionConfiguration_IsolationMode != null)
+            {
+                request.TrustedExecutionConfiguration.IsolationMode = requestTrustedExecutionConfiguration_trustedExecutionConfiguration_IsolationMode;
+                requestTrustedExecutionConfigurationIsNull = false;
+            }
+             // determine if request.TrustedExecutionConfiguration should be set to null
+            if (requestTrustedExecutionConfigurationIsNull)
+            {
+                request.TrustedExecutionConfiguration = null;
+            }
             if (cmdletContext.Volume != null)
             {
                 request.Volumes = cmdletContext.Volume;
@@ -770,6 +843,8 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             public Amazon.ECS.OSFamily RuntimePlatform_OperatingSystemFamily { get; set; }
             public List<Amazon.ECS.Model.Tag> Tag { get; set; }
             public System.String TaskRoleArn { get; set; }
+            public System.String TrustedExecutionConfiguration_AttestationPolicy { get; set; }
+            public Amazon.ECS.IsolationMode TrustedExecutionConfiguration_IsolationMode { get; set; }
             public List<Amazon.ECS.Model.Volume> Volume { get; set; }
             public System.Func<Amazon.ECS.Model.RegisterTaskDefinitionResponse, RegisterECSTaskDefinitionCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

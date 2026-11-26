@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMActivation")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.Activation")]
-    [AWSCmdlet("Calls the AWS Systems Manager DescribeActivations API operation.", Operation = new[] {"DescribeActivations"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeActivationsResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DescribeActivations API operation.", Operation = new[] {"DescribeActivations"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeActivationsResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.Activation or Amazon.SimpleSystemsManagement.Model.DescribeActivationsResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.Activation objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.DescribeActivationsResponse) can be returned by specifying '-Select *'."
@@ -52,9 +52,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>A filter to view information about your activations.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -340,7 +341,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DescribeActivationsResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DescribeActivationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DescribeActivations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DescribeActivations");
             try
             {
                 return client.DescribeActivationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

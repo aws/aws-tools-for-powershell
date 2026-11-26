@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Start", "EC2NetworkInsightsAccessScopeAnalysis", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) StartNetworkInsightsAccessScopeAnalysis API operation.", Operation = new[] {"StartNetworkInsightsAccessScopeAnalysis"}, SelectReturnType = typeof(Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud StartNetworkInsightsAccessScopeAnalysis API operation.", Operation = new[] {"StartNetworkInsightsAccessScopeAnalysis"}, SelectReturnType = typeof(Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis or Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisResponse",
         "This cmdlet returns an Amazon.EC2.Model.NetworkInsightsAccessScopeAnalysis object.",
         "The service call response (type Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisResponse) can be returned by specifying '-Select *'."
@@ -78,9 +78,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -227,7 +228,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.StartNetworkInsightsAccessScopeAnalysisRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "StartNetworkInsightsAccessScopeAnalysis");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "StartNetworkInsightsAccessScopeAnalysis");
             try
             {
                 return client.StartNetworkInsightsAccessScopeAnalysisAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

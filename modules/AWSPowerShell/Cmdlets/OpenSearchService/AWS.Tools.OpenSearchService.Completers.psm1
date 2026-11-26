@@ -114,6 +114,13 @@ $OS_Completers = {
             break
         }
 
+        # Amazon.OpenSearchService.CutoverTarget
+        "Update-OSClone/CutoverOptions_Target"
+        {
+            $v = "ClonedCluster","PrimaryCluster"
+            break
+        }
+
         # Amazon.OpenSearchService.DataSourceStatus
         "Update-OSDataSource/Status"
         {
@@ -128,6 +135,13 @@ $OS_Completers = {
         }
         {
             $v = "CapacityOptimized","Default"
+            break
+        }
+
+        # Amazon.OpenSearchService.DeploymentStrategyOverride
+        "Update-OSDomain/DeploymentStrategyOptions_DeploymentStrategy"
+        {
+            $v = "ClonedBlueGreen"
             break
         }
 
@@ -292,6 +306,16 @@ $OS_Completers = {
             break
         }
 
+        # Amazon.OpenSearchService.RetentionAction
+        {
+            ($_ -eq "Update-OSDomain/DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction") -Or
+            ($_ -eq "Update-OSClone/RetentionOptions_RetentionAction")
+        }
+        {
+            $v = "DeletePrimaryCluster","RollbackToPrimaryCluster"
+            break
+        }
+
         # Amazon.OpenSearchService.RolesKeyIdCOption
         {
             ($_ -eq "New-OSDomain/IdentityCenterOptions_RolesKey") -Or
@@ -342,7 +366,14 @@ $OS_Completers = {
             ($_ -eq "Update-OSDomainConfig/DomainEndpointOptions_TLSSecurityPolicy")
         }
         {
-            $v = "Policy-Min-TLS-1-0-2019-07","Policy-Min-TLS-1-2-2019-07","Policy-Min-TLS-1-2-PFS-2023-10","Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+            $v = "Policy-Min-TLS-1-0-2019-07","Policy-Min-TLS-1-2-2019-07","Policy-Min-TLS-1-2-FIPS-PQ-2026-10","Policy-Min-TLS-1-2-PFS-2023-10","Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+            break
+        }
+
+        # Amazon.OpenSearchService.TrafficStrategy
+        "Update-OSClone/TrafficSplitOptions_Strategy"
+        {
+            $v = "ShiftReadTrafficPercent"
             break
         }
 
@@ -374,7 +405,9 @@ $OS_map = @{
     "ClusterConfig_WarmType"=@("New-OSDomain","Update-OSDomainConfig")
     "ConnectionMode"=@("New-OSOutboundConnection")
     "CrossClusterSearch_SkipUnavailable"=@("New-OSOutboundConnection")
-    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-OSDomain","Update-OSDomainConfig")
+    "CutoverOptions_Target"=@("Update-OSClone")
+    "DeploymentStrategyOptions_ClonedBlueGreenOptions_RetentionOptions_RetentionAction"=@("Update-OSDomain")
+    "DeploymentStrategyOptions_DeploymentStrategy"=@("New-OSDomain","Update-OSDomain","Update-OSDomainConfig")
     "DomainEndpointOptions_TLSSecurityPolicy"=@("New-OSDomain","Update-OSDomainConfig")
     "DryRunMode"=@("Update-OSDomainConfig")
     "EBSOptions_VolumeType"=@("New-OSDomain","Update-OSDomainConfig")
@@ -391,11 +424,13 @@ $OS_map = @{
     "PackageConfiguration_ConfigurationRequirement"=@("New-OSPackage","Update-OSPackage")
     "PackageConfiguration_LicenseRequirement"=@("New-OSPackage","Update-OSPackage")
     "PackageType"=@("New-OSPackage")
+    "RetentionOptions_RetentionAction"=@("Update-OSClone")
     "ScheduleAt"=@("Start-OSServiceSoftwareUpdate","Update-OSScheduledAction")
     "Service"=@("Approve-OSVpcEndpointAccess","Revoke-OSVpcEndpointAccess")
     "SortOrder"=@("Get-OSInsightList")
     "Status"=@("Get-OSDomainMaintenanceList","Update-OSDataSource")
     "Thumb"=@("Send-OSInsightFeedback")
+    "TrafficSplitOptions_Strategy"=@("Update-OSClone")
     "UseCase"=@("New-OSDomain","Update-OSDomainConfig")
 }
 
@@ -452,6 +487,7 @@ $OS_SelectMap = @{
     "Select"=@("Approve-OSInboundConnection",
                "Add-OSDataSource",
                "Add-OSDirectQueryDataSource",
+               "Add-OSReplicationPeer",
                "Add-OSResourceTag",
                "Start-OSAssociatePackage",
                "Start-OSOSAssociatePackageList",
@@ -459,6 +495,7 @@ $OS_SelectMap = @{
                "Approve-OSVpcEndpointAccess",
                "Stop-OSDomainConfigChange",
                "Stop-OSServiceSoftwareUpdate",
+               "Compare-OSDomainConfiguration",
                "New-OSApplication",
                "New-OSDomain",
                "New-OSIndex",
@@ -482,6 +519,7 @@ $OS_SelectMap = @{
                "Get-OSDomainConfig",
                "Get-OSDomainHealth",
                "Get-OSDomainNode",
+               "Get-OSDomainReplication",
                "Get-OSDomainList",
                "Get-OSDryRunProgress",
                "Get-OSInboundConnection",
@@ -495,6 +533,7 @@ $OS_SelectMap = @{
                "Dismount-OSDataSource",
                "Start-OSDissociatePackage",
                "Start-OSOSDissociatePackageList",
+               "Start-OSReplicationFailover",
                "Get-OSApplication",
                "Get-OSCapability",
                "Get-OSCompatibleVersion",
@@ -529,13 +568,16 @@ $OS_SelectMap = @{
                "Write-OSDefaultApplicationSetting",
                "Register-OSCapability",
                "Deny-OSInboundConnection",
+               "Remove-OSReplicationPeer",
                "Remove-OSResourceTag",
                "Revoke-OSVpcEndpointAccess",
                "Undo-OSServiceSoftwareUpdate",
                "Start-OSDomainMaintenance",
                "Start-OSMigration",
                "Start-OSServiceSoftwareUpdate",
+               "Start-OSReplicationSwitchover",
                "Update-OSApplication",
+               "Update-OSClone",
                "Update-OSDataSource",
                "Update-OSDirectQueryDataSource",
                "Update-OSDomainConfig",

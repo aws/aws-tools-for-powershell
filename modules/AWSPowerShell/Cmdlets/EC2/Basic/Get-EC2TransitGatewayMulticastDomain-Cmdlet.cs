@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayMulticastDomain")]
     [OutputType("Amazon.EC2.Model.TransitGatewayMulticastDomain")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeTransitGatewayMulticastDomains API operation.", Operation = new[] {"DescribeTransitGatewayMulticastDomains"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeTransitGatewayMulticastDomains API operation.", Operation = new[] {"DescribeTransitGatewayMulticastDomains"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayMulticastDomain or Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayMulticastDomain objects.",
         "The service call response (type Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>One or more filters. The possible values are:</para><ul><li><para><c>state</c> - The state of the transit gateway multicast domain. Valid values are
         /// <c>pending</c> | <c>available</c> | <c>deleting</c> | <c>deleted</c>.</para></li><li><para><c>transit-gateway-id</c> - The ID of the transit gateway.</para></li><li><para><c>transit-gateway-multicast-domain-id</c> - The ID of the transit gateway multicast
         /// domain.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -78,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The ID of the transit gateway multicast domain.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -375,7 +377,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeTransitGatewayMulticastDomainsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeTransitGatewayMulticastDomains");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeTransitGatewayMulticastDomains");
             try
             {
                 return client.DescribeTransitGatewayMulticastDomainsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

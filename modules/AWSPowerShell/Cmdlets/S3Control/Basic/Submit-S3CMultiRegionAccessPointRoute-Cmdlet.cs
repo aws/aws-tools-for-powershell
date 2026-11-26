@@ -54,7 +54,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("Submit", "S3CMultiRegionAccessPointRoute", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon S3 Control SubmitMultiRegionAccessPointRoutes API operation.", Operation = new[] {"SubmitMultiRegionAccessPointRoutes"}, SelectReturnType = typeof(Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control SubmitMultiRegionAccessPointRoutes API operation.", Operation = new[] {"SubmitMultiRegionAccessPointRoutes"}, SelectReturnType = typeof(Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesResponse))]
     [AWSCmdletOutput("None or Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesResponse) be returned by specifying '-Select *'."
@@ -104,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <para>
         /// <para>The different routes that make up the new route configuration. Active routes return
         /// a value of <c>100</c>, and passive routes return a value of <c>0</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -254,7 +255,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.SubmitMultiRegionAccessPointRoutesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "SubmitMultiRegionAccessPointRoutes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "SubmitMultiRegionAccessPointRoutes");
             try
             {
                 return client.SubmitMultiRegionAccessPointRoutesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

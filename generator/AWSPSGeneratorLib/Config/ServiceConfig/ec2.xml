@@ -5,7 +5,7 @@
     <C2jFilename>ec2</C2jFilename>
     <AssemblyName>EC2</AssemblyName>
     <ServiceNounPrefix>EC2</ServiceNounPrefix>
-    <ServiceName>Amazon Elastic Compute Cloud (EC2)</ServiceName>
+    <ServiceName>Amazon Elastic Compute Cloud</ServiceName>
     <ServiceId>EC2</ServiceId>
     <ServiceClientInterface>IAmazonEC2</ServiceClientInterface>
     <ServiceClient>AmazonEC2Client</ServiceClient>
@@ -176,7 +176,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AssociateKmsKeyId" OutputProperty="Return" Verb="Register" Noun="KmsKeyId" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AssociateNatGatewayAddress" OutputProperty="*" Verb="Register" Noun="NatGatewayAddress" ShouldProcessTarget="NatGatewayId" PipelineParameter="NatGatewayId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssociateNetworkingFlexCostAllocationPolicy" OutputProperty="*" Verb="Register" Noun="NetworkingFlexCostAllocationPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -540,6 +548,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateMetricCategory" OutputProperty="MetricCategory" Verb="New" Noun="MetricCategory" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateNatGateway" OutputProperty="*" Verb="New" Noun="NatGateway" ShouldProcessTarget="SubnetId" PipelineParameter="SubnetId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -549,6 +561,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateNetworkAclEntry" Verb="New" Noun="NetworkAclEntry" ShouldProcessTarget="NetworkAclId" PipelineParameter="NetworkAclId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateNetworkingFlexCostAllocationPolicy" OutputProperty="*" Verb="New" Noun="NetworkingFlexCostAllocationPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -703,6 +719,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateTransitGatewayMulticastDomain" OutputProperty="TransitGatewayMulticastDomain" Verb="New" Noun="TransitGatewayMulticastDomain" ShouldProcessTarget="TransitGatewayId" PipelineParameter="TransitGatewayId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateTransitGatewayNetworkFunctionAttachment" OutputProperty="TransitGatewayNetworkFunctionAttachment" Verb="New" Noun="TransitGatewayNetworkFunctionAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -958,6 +978,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteMetricCategory" OutputProperty="MetricCategoryId" Verb="Remove" Noun="MetricCategory" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteNatGateway" OutputProperty="NatGatewayId" Verb="Remove" Noun="NatGateway" ShouldProcessTarget="NatGatewayId" PipelineParameter="NatGatewayId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -967,6 +991,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteNetworkAclEntry" Verb="Remove" Noun="NetworkAclEntry" ShouldProcessTarget="NetworkAclId" ShouldProcessMsgNoun="Network ACL Entry" PositionalParameters="RuleNumber;Egress" PipelineParameter="NetworkAclId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteNetworkingFlexCostAllocationPolicies" OutputProperty="*" Verb="Remove" Noun="NetworkingFlexCostAllocationPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1103,6 +1131,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteTransitGatewayMulticastDomain" OutputProperty="TransitGatewayMulticastDomain" Verb="Remove" Noun="TransitGatewayMulticastDomain" ShouldProcessTarget="TransitGatewayMulticastDomainId" PipelineParameter="TransitGatewayMulticastDomainId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteTransitGatewayNetworkFunctionAttachment" OutputProperty="TransitGatewayNetworkFunctionAttachment" Verb="Remove" Noun="TransitGatewayNetworkFunctionAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1646,6 +1678,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeMetricCategories" OutputProperty="MetricCategories" Verb="Get" Noun="MetricCategoryDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeMovingAddresses" OutputProperty="MovingAddressStatuses" Verb="Get" Noun="MovingAddress" PositionalParameters="Filters" PipelineParameter="PublicIps" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />
@@ -1655,6 +1691,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeNetworkAcls" OutputProperty="NetworkAcls" Verb="Get" Noun="NetworkAcl" PositionalParameters="Filters" PipelineParameter="NetworkAclIds" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeNetworkingFlexCostAllocationPolicies" OutputProperty="FlexCostAllocationPolicies" Verb="Get" Noun="NetworkingFlexCostAllocationPolicyDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeNetworkingFlexCostAllocationPolicyAssociations" OutputProperty="FcaPolicyAssociations" Verb="Get" Noun="NetworkingFlexCostAllocationPolicyAssociationDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1881,6 +1925,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeTransitGatewayMulticastDomains" OutputProperty="TransitGatewayMulticastDomains" Verb="Get" Noun="TransitGatewayMulticastDomain" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeTransitGatewayNetworkFunctionAttachments" OutputProperty="TransitGatewayNetworkFunctionAttachments" Verb="Get" Noun="TransitGatewayNetworkFunctionAttachmentDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2184,7 +2232,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateKmsKeyId" OutputProperty="Return" Verb="Unregister" Noun="KmsKeyId" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DisassociateNatGatewayAddress" OutputProperty="*" Verb="Unregister" Noun="NatGatewayAddress" ShouldProcessTarget="NatGatewayId" PipelineParameter="NatGatewayId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateNetworkingFlexCostAllocationPolicy" OutputProperty="*" Verb="Unregister" Noun="NetworkingFlexCostAllocationPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2380,6 +2436,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetCapacityManagerSupportabilityScores" OutputProperty="*" Verb="Get" Noun="CapacityManagerSupportabilityScore" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetCapacityReservationUsage" OutputProperty="*" Verb="Get" Noun="CapacityReservationUsage" PipelineParameter="CapacityReservationId" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="DisablePagination">
             <Params />
             <TypesNotToFlatten />
@@ -2437,6 +2497,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetImageBlockPublicAccessState" OutputProperty="ImageBlockPublicAccessState" Verb="Get" Noun="ImageBlockPublicAccessState" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetImageFindings" OutputProperty="ImageFindings" Verb="Get" Noun="ImageFinding" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2568,6 +2632,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetNetworkingFlexCostAllocationPolicyVersions" OutputProperty="FcaPolicyVersions" Verb="Get" Noun="NetworkingFlexCostAllocationPolicyVersion" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetNetworkInsightsAccessScopeAnalysisFindings" OutputProperty="*" Verb="Get" Noun="NetworkInsightsAccessScopeAnalysisFinding" PipelineParameter="NetworkInsightsAccessScopeAnalysisId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -2649,6 +2717,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetSubnetCidrReservations" OutputProperty="*" Verb="Get" Noun="SubnetCidrReservation" PipelineParameter="SubnetId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetTransitGatewayAttachmentNatConfiguration" OutputProperty="*" Verb="Get" Noun="TransitGatewayAttachmentNatConfiguration" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2932,6 +3004,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ModifyMetricCategory" OutputProperty="MetricCategory" Verb="Edit" Noun="MetricCategory" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ModifyNetworkingFlexCostAllocationPolicy" OutputProperty="*" Verb="Edit" Noun="NetworkingFlexCostAllocationPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ModifyNetworkInterfaceAttribute" Verb="Edit" Noun="NetworkInterfaceAttribute" ShouldProcessTarget="NetworkInterfaceId" PipelineParameter="NetworkInterfaceId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params>
                 <Param Name="Groups" NewName="Group" Alias="GroupId" />
@@ -2993,7 +3073,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ModifyTransitGatewayAttachmentNatConfiguration" OutputProperty="*" Verb="Edit" Noun="TransitGatewayAttachmentNatConfiguration" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ModifyTransitGatewayMeteringPolicy" OutputProperty="TransitGatewayMeteringPolicy" Verb="Edit" Noun="TransitGatewayMeteringPolicy" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ModifyTransitGatewayNetworkFunctionAttachment" OutputProperty="TransitGatewayNetworkFunctionAttachment" Verb="Edit" Noun="TransitGatewayNetworkFunctionAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ModifyTransitGatewayPeeringAttachment" OutputProperty="TransitGatewayPeeringAttachment" Verb="Edit" Noun="TransitGatewayPeeringAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

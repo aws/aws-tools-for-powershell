@@ -31,7 +31,13 @@ namespace Amazon.PowerShell.Cmdlets.APS
 {
     /// <summary>
     /// Retrieves a list that describes one or more specified image builders, if the image
-    /// builder names are provided. Otherwise, all image builders in the account are described.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// builder names are provided. Otherwise, all image builders in the account are described.
+    /// 
+    ///  
+    /// <para>
+    /// The description of each image builder includes its agent access configuration, if
+    /// agent access is enabled.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "APSImageBuilderList")]
     [OutputType("Amazon.AppStream.Model.ImageBuilder")]
@@ -50,9 +56,10 @@ namespace Amazon.PowerShell.Cmdlets.APS
         /// <summary>
         /// <para>
         /// <para>The names of the image builders to describe.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

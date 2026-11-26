@@ -30,12 +30,12 @@ using Amazon.Signin.Model;
 namespace Amazon.PowerShell.Cmdlets.AMSP
 {
     /// <summary>
-    /// Grants permission to exchange client credentials for an OAuth 2.0 access token scoped
-    /// to a resource that can be used to access AWS services from applications
+    /// Exchanges client credentials for an OAuth 2.0 access token scoped to a resource, which
+    /// you can use to access AWS services from applications.
     /// </summary>
     [Cmdlet("New", "AMSPOAuth2TokenWithIAM", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse")]
-    [AWSCmdlet("Calls the AWS Sign-In Data Plane CreateOAuth2TokenWithIAM API operation.", Operation = new[] {"CreateOAuth2TokenWithIAM"}, SelectReturnType = typeof(Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse))]
+    [AWSCmdlet("Calls the AWS Sign-In Service CreateOAuth2TokenWithIAM API operation.", Operation = new[] {"CreateOAuth2TokenWithIAM"}, SelectReturnType = typeof(Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse))]
     [AWSCmdletOutput("Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse",
         "This cmdlet returns an Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse object containing multiple properties."
     )]
@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter GrantType
         /// <summary>
         /// <para>
-        /// <para>OAuth 2.0 grant type. Must be "client_credentials".</para>
+        /// The OAuth 2.0 grant type. Must be "client_credentials".
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -65,7 +65,8 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         #region Parameter Resource
         /// <summary>
         /// <para>
-        /// <para>The OAuth resource for which the access token is requested. Example: "aws-mcp.amazonaws.com".</para>
+        /// The OAuth resource for which the access token
+        /// is requested. Example: "aws-mcp.amazonaws.com".
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -198,7 +199,7 @@ namespace Amazon.PowerShell.Cmdlets.AMSP
         
         private Amazon.Signin.Model.CreateOAuth2TokenWithIAMResponse CallAWSServiceOperation(IAmazonSignin client, Amazon.Signin.Model.CreateOAuth2TokenWithIAMRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Data Plane", "CreateOAuth2TokenWithIAM");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Sign-In Service", "CreateOAuth2TokenWithIAM");
             try
             {
                 return client.CreateOAuth2TokenWithIAMAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

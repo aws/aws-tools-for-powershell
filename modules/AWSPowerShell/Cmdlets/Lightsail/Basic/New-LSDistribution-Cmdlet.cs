@@ -110,9 +110,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// <summary>
         /// <para>
         /// <para>An array of objects that describe the per-path cache behavior for the distribution.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -149,9 +150,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// <summary>
         /// <para>
         /// <para>The specific cookies to forward to your distribution's origin.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -167,9 +169,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// With a custom error response, you can specify the page to return when the origin responds
         /// with a given HTTP error code. You can also specify the HTTP status code to send to
         /// the viewer.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -236,13 +239,28 @@ namespace Amazon.PowerShell.Cmdlets.LS
         public System.Boolean? EnablePrivateOriginAccess { get; set; }
         #endregion
         
+        #region Parameter EnableWaf
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to enable Web Application Firewall (WAF) for the distribution. WAF
+        /// inspects viewer requests and blocks requests that match the WAF rule groups that you
+        /// enable.</para><para>When you enable WAF without specifying the <c>wafRules</c> parameter, the distribution
+        /// has no WAF rule groups enabled and doesn't block any requests.</para><note><para>WAF is available only for distributions that use the <c>medium_1_0</c> or <c>large_1_0</c>
+        /// bundle.</para></note>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? EnableWaf { get; set; }
+        #endregion
+        
         #region Parameter ForwardedHeaders_HeadersAllowList
         /// <summary>
         /// <para>
         /// <para>The specific headers to forward to your distribution's origin.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -367,9 +385,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// <para>
         /// <para>The specific query strings that the distribution forwards to the origin.</para><para>Your distribution will cache content based on the specified query strings.</para><para>If the <c>option</c> parameter is true, then your distribution forwards all query
         /// strings, regardless of what you specify using the <c>queryStringsAllowList</c> parameter.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -401,13 +420,29 @@ namespace Amazon.PowerShell.Cmdlets.LS
         public System.Int32? Origin_ResponseTimeout { get; set; }
         #endregion
         
+        #region Parameter SubdomainName
+        /// <summary>
+        /// <para>
+        /// <para>The Lightsail subdomain to create and associate with the distribution (for example,
+        /// <c>mysite</c>, for the web address <c>mysite.amazonlightsail.com</c>).</para><para>After the distribution is deployed, Lightsail creates the subdomain and associates
+        /// it with the distribution. If Lightsail can't create or associate the subdomain, it
+        /// still creates the distribution, but the <c>CreateDistribution</c> operation fails
+        /// and the <c>state</c> of the distribution's <c>subdomain</c> is <c>Error</c>. To check
+        /// the status, use the <c>subdomain</c> parameter of the distribution.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubdomainName { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
         /// <para>The tag keys and optional values to add to the distribution during create.</para><para>Use the <c>TagResource</c> action to tag a resource after it's created.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -425,6 +460,27 @@ namespace Amazon.PowerShell.Cmdlets.LS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.Lightsail.ViewerMinimumTlsProtocolVersionEnum")]
         public Amazon.Lightsail.ViewerMinimumTlsProtocolVersionEnum ViewerMinimumTlsProtocolVersion { get; set; }
+        #endregion
+        
+        #region Parameter WafRule
+        /// <summary>
+        /// <para>
+        /// <para>An array of objects that describe the WAF rule groups to enable for the distribution.</para><para>The WAF rule groups that you can specify depend on the bundle of the distribution:</para><ul><li><para><c>medium_1_0</c> – Supports the <c>AWSManagedRulesCommonRuleSet</c>, <c>AWSManagedRulesKnownBadInputsRuleSet</c>,
+        /// and <c>AWSManagedRulesAnonymousIpList</c> rule groups.</para></li><li><para><c>large_1_0</c> – Supports the rule groups for <c>medium_1_0</c>, plus <c>AWSManagedRulesAdminProtectionRuleSet</c>,
+        /// <c>AWSManagedRulesSQLiRuleSet</c>, <c>AWSManagedRulesLinuxRuleSet</c>, <c>AWSManagedRulesUnixRuleSet</c>,
+        /// <c>AWSManagedRulesWindowsRuleSet</c>, <c>AWSManagedRulesPHPRuleSet</c>, <c>AWSManagedRulesWordPressRuleSet</c>,
+        /// <c>AWSManagedRulesAmazonIpReputationList</c>, <c>AWSManagedRulesATPRuleSet</c>, <c>AWSManagedRulesACFPRuleSet</c>,
+        /// and <c>AWSManagedRulesBotControlRuleSet</c> rule groups.</para></li></ul><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("WafRules")]
+        public Amazon.Lightsail.Model.WafRule[] WafRule { get; set; }
         #endregion
         
         #region Parameter Select
@@ -480,10 +536,6 @@ namespace Amazon.PowerShell.Cmdlets.LS
                 WriteWarning("You are passing $null as a value for parameter BundleId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            if (this.CacheBehavior != null)
-            {
-                context.CacheBehavior = new List<Amazon.Lightsail.Model.CacheBehaviorPerPath>(this.CacheBehavior);
-            }
             context.CacheBehaviorSettings_AllowedHTTPMethod = this.CacheBehaviorSettings_AllowedHTTPMethod;
             context.CacheBehaviorSettings_CachedHTTPMethod = this.CacheBehaviorSettings_CachedHTTPMethod;
             context.CacheBehaviorSettings_DefaultTTL = this.CacheBehaviorSettings_DefaultTTL;
@@ -504,6 +556,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
             }
             context.CacheBehaviorSettings_MaximumTTL = this.CacheBehaviorSettings_MaximumTTL;
             context.CacheBehaviorSettings_MinimumTTL = this.CacheBehaviorSettings_MinimumTTL;
+            if (this.CacheBehavior != null)
+            {
+                context.CacheBehavior = new List<Amazon.Lightsail.Model.CacheBehaviorPerPath>(this.CacheBehavior);
+            }
             context.CertificateName = this.CertificateName;
             if (this.CustomErrorResponse != null)
             {
@@ -519,17 +575,23 @@ namespace Amazon.PowerShell.Cmdlets.LS
             }
             #endif
             context.EnablePrivateOriginAccess = this.EnablePrivateOriginAccess;
+            context.EnableWaf = this.EnableWaf;
             context.IpAddressType = this.IpAddressType;
             context.Origin_IpAddressType = this.Origin_IpAddressType;
             context.Origin_Name = this.Origin_Name;
             context.Origin_ProtocolPolicy = this.Origin_ProtocolPolicy;
             context.Origin_RegionName = this.Origin_RegionName;
             context.Origin_ResponseTimeout = this.Origin_ResponseTimeout;
+            context.SubdomainName = this.SubdomainName;
             if (this.Tag != null)
             {
                 context.Tag = new List<Amazon.Lightsail.Model.Tag>(this.Tag);
             }
             context.ViewerMinimumTlsProtocolVersion = this.ViewerMinimumTlsProtocolVersion;
+            if (this.WafRule != null)
+            {
+                context.WafRule = new List<Amazon.Lightsail.Model.WafRule>(this.WafRule);
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -549,10 +611,6 @@ namespace Amazon.PowerShell.Cmdlets.LS
             if (cmdletContext.BundleId != null)
             {
                 request.BundleId = cmdletContext.BundleId;
-            }
-            if (cmdletContext.CacheBehavior != null)
-            {
-                request.CacheBehaviors = cmdletContext.CacheBehavior;
             }
             
              // populate CacheBehaviorSettings
@@ -718,6 +776,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
             {
                 request.CacheBehaviorSettings = null;
             }
+            if (cmdletContext.CacheBehavior != null)
+            {
+                request.CacheBehaviors = cmdletContext.CacheBehavior;
+            }
             if (cmdletContext.CertificateName != null)
             {
                 request.CertificateName = cmdletContext.CertificateName;
@@ -756,6 +818,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
             if (cmdletContext.EnablePrivateOriginAccess != null)
             {
                 request.EnablePrivateOriginAccess = cmdletContext.EnablePrivateOriginAccess.Value;
+            }
+            if (cmdletContext.EnableWaf != null)
+            {
+                request.EnableWaf = cmdletContext.EnableWaf.Value;
             }
             if (cmdletContext.IpAddressType != null)
             {
@@ -820,6 +886,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
             {
                 request.Origin = null;
             }
+            if (cmdletContext.SubdomainName != null)
+            {
+                request.SubdomainName = cmdletContext.SubdomainName;
+            }
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
@@ -827,6 +897,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
             if (cmdletContext.ViewerMinimumTlsProtocolVersion != null)
             {
                 request.ViewerMinimumTlsProtocolVersion = cmdletContext.ViewerMinimumTlsProtocolVersion;
+            }
+            if (cmdletContext.WafRule != null)
+            {
+                request.WafRules = cmdletContext.WafRule;
             }
             
             CmdletOutput output;
@@ -884,7 +958,6 @@ namespace Amazon.PowerShell.Cmdlets.LS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String BundleId { get; set; }
-            public List<Amazon.Lightsail.Model.CacheBehaviorPerPath> CacheBehavior { get; set; }
             public System.String CacheBehaviorSettings_AllowedHTTPMethod { get; set; }
             public System.String CacheBehaviorSettings_CachedHTTPMethod { get; set; }
             public System.Int64? CacheBehaviorSettings_DefaultTTL { get; set; }
@@ -896,20 +969,24 @@ namespace Amazon.PowerShell.Cmdlets.LS
             public List<System.String> ForwardedQueryStrings_QueryStringsAllowList { get; set; }
             public System.Int64? CacheBehaviorSettings_MaximumTTL { get; set; }
             public System.Int64? CacheBehaviorSettings_MinimumTTL { get; set; }
+            public List<Amazon.Lightsail.Model.CacheBehaviorPerPath> CacheBehavior { get; set; }
             public System.String CertificateName { get; set; }
             public List<Amazon.Lightsail.Model.DistributionCustomErrorResponse> CustomErrorResponse { get; set; }
             public Amazon.Lightsail.BehaviorEnum DefaultCacheBehavior_Behavior { get; set; }
             public System.String DefaultRootObject { get; set; }
             public System.String DistributionName { get; set; }
             public System.Boolean? EnablePrivateOriginAccess { get; set; }
+            public System.Boolean? EnableWaf { get; set; }
             public Amazon.Lightsail.IpAddressType IpAddressType { get; set; }
             public Amazon.Lightsail.OriginIpAddressTypeEnum Origin_IpAddressType { get; set; }
             public System.String Origin_Name { get; set; }
             public Amazon.Lightsail.OriginProtocolPolicyEnum Origin_ProtocolPolicy { get; set; }
             public Amazon.Lightsail.RegionName Origin_RegionName { get; set; }
             public System.Int32? Origin_ResponseTimeout { get; set; }
+            public System.String SubdomainName { get; set; }
             public List<Amazon.Lightsail.Model.Tag> Tag { get; set; }
             public Amazon.Lightsail.ViewerMinimumTlsProtocolVersionEnum ViewerMinimumTlsProtocolVersion { get; set; }
+            public List<Amazon.Lightsail.Model.WafRule> WafRule { get; set; }
             public System.Func<Amazon.Lightsail.Model.CreateDistributionResponse, NewLSDistributionCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

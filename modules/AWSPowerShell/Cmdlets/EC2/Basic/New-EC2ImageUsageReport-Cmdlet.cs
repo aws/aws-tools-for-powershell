@@ -32,8 +32,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// <summary>
     /// Creates a report that shows how your image is used across other Amazon Web Services
     /// accounts. The report provides visibility into which accounts are using the specified
-    /// image, and how many resources (EC2 instances or launch templates) are referencing
-    /// it.
+    /// image, and how many resources (EC2 instances, EC2 launch templates, Image Builder
+    /// image recipes, or Image Builder container recipes) are referencing it.
     /// 
     ///  
     /// <para>
@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2ImageUsageReport", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateImageUsageReport API operation.", Operation = new[] {"CreateImageUsageReport"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateImageUsageReportResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateImageUsageReport API operation.", Operation = new[] {"CreateImageUsageReport"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateImageUsageReportResponse))]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.CreateImageUsageReportResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.EC2.Model.CreateImageUsageReportResponse) can be returned by specifying '-Select *'."
@@ -59,9 +59,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The Amazon Web Services account IDs to include in the report. To include all accounts,
         /// omit this parameter.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -103,9 +104,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The resource types to include in the report.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -126,9 +128,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The tags to apply to the report on creation. The <c>ResourceType</c> must be set to
         /// <c>image-usage-report</c>; any other value will cause the report creation to fail.</para><para>To tag a report after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -296,7 +299,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateImageUsageReportResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateImageUsageReportRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateImageUsageReport");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateImageUsageReport");
             try
             {
                 return client.CreateImageUsageReportAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

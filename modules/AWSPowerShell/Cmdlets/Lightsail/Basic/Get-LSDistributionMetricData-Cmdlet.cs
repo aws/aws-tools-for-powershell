@@ -101,7 +101,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// requested an object that could not be found.</para><para><c>Statistics</c>: The most useful statistic is <c>Average</c>.</para><para><c>Unit</c>: The published unit is <c>Percent</c>.</para></li><li><para><b><c>5xxErrorRate</c></b> - The percentage of all viewer requests for which the
         /// response's HTTP status code was 5xx. In these cases, the origin server did not satisfy
         /// the requests. For example, a status code of 503 (Service Unavailable) means that the
-        /// origin server is currently unavailable.</para><para><c>Statistics</c>: The most useful statistic is <c>Average</c>.</para><para><c>Unit</c>: The published unit is <c>Percent</c>.</para></li></ul>
+        /// origin server is currently unavailable.</para><para><c>Statistics</c>: The most useful statistic is <c>Average</c>.</para><para><c>Unit</c>: The published unit is <c>Percent</c>.</para></li><li><para><b><c>WafAllowedRequests</c></b> - The number of viewer requests that Web Application
+        /// Firewall (WAF) allowed. This metric is available only when WAF is enabled for the
+        /// distribution.</para><para><c>Statistics</c>: The most useful statistic is <c>Sum</c>.</para><para><c>Unit</c>: The published unit is <c>None</c>.</para></li><li><para><b><c>WafBlockedRequests</c></b> - The number of viewer requests that WAF blocked.
+        /// This metric is available only when WAF is enabled for the distribution.</para><para><c>Statistics</c>: The most useful statistic is <c>Sum</c>.</para><para><c>Unit</c>: The published unit is <c>None</c>.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -159,9 +162,10 @@ namespace Amazon.PowerShell.Cmdlets.LS
         /// of a metric and how close the average use is to the Minimum and Maximum values. This
         /// comparison helps you to know when to increase or decrease your resources.</para></li><li><para><c>SampleCount</c> - The count, or number, of data points used for the statistical
         /// calculation.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

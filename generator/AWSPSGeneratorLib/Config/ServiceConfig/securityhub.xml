@@ -5,7 +5,7 @@
     <C2jFilename>securityhub</C2jFilename>
     <AssemblyName>SecurityHub</AssemblyName>
     <ServiceNounPrefix>SHUB</ServiceNounPrefix>
-    <ServiceName>AWS Security Hub</ServiceName>
+    <ServiceName>AWS SecurityHub</ServiceName>
     <ServiceId>SecurityHub</ServiceId>
     <ServiceClientInterface>IAmazonSecurityHub</ServiceClientInterface>
     <ServiceClient>AmazonSecurityHubClient</ServiceClient>
@@ -372,6 +372,18 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetSecurityControlDefinition" OutputProperty="SecurityControlDefinition" Verb="Get" Noun="SecurityControlDefinition" PipelineParameter="SecurityControlId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSoftwareResourcesV2" OutputProperty="SoftwareResources" Verb="Get" Noun="SoftwareResourcesV2" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSoftwareStatisticsV2" OutputProperty="GroupByResults" Verb="Get" Noun="SoftwareStatisticsV2" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSoftwareV2" OutputProperty="Software" Verb="Get" Noun="SoftwareV2" PipelineParameter="Filters_CompositeOperator" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -200,6 +200,16 @@ $LM_Completers = {
             break
         }
 
+        # Amazon.Lambda.KafkaEventSourceMappingConsumptionMode
+        {
+            ($_ -eq "New-LMEventSourceMapping/SelfManagedKafkaEventSourceConfig_ConsumptionMode") -Or
+            ($_ -eq "Update-LMEventSourceMapping/SelfManagedKafkaEventSourceConfig_ConsumptionMode")
+        }
+        {
+            $v = "Queue","Stream"
+            break
+        }
+
         # Amazon.Lambda.LogFormat
         {
             ($_ -eq "Publish-LMFunction/LoggingConfig_LogFormat") -Or
@@ -259,7 +269,7 @@ $LM_Completers = {
             ($_ -eq "Update-LMFunctionConfiguration/Runtime")
         }
         {
-            $v = "dotnet10","dotnet6","dotnet8","dotnetcore1.0","dotnetcore2.0","dotnetcore2.1","dotnetcore3.1","go1.x","java11","java11.al2023","java17","java17.al2023","java21","java25","java8","java8.al2","java8.al2023","nodejs","nodejs10.x","nodejs12.x","nodejs14.x","nodejs16.x","nodejs18.x","nodejs20.x","nodejs22.x","nodejs24.x","nodejs26.x","nodejs4.3","nodejs4.3-edge","nodejs6.10","nodejs8.10","provided","provided.al2","provided.al2023","python2.7","python3.10","python3.11","python3.12","python3.13","python3.14","python3.15","python3.6","python3.7","python3.8","python3.9","ruby2.5","ruby2.7","ruby3.2","ruby3.3","ruby3.4","ruby4.0"
+            $v = "custom","dotnet10","dotnet6","dotnet8","dotnetcore1.0","dotnetcore2.0","dotnetcore2.1","dotnetcore3.1","go1.x","java11","java11.al2023","java17","java17.al2023","java21","java25","java8","java8.al2","java8.al2023","nodejs","nodejs10.x","nodejs12.x","nodejs14.x","nodejs16.x","nodejs18.x","nodejs20.x","nodejs22.x","nodejs24.x","nodejs26.x","nodejs4.3","nodejs4.3-edge","nodejs6.10","nodejs8.10","provided","provided.al2","provided.al2023","python2.7","python3.10","python3.11","python3.12","python3.13","python3.14","python3.15","python3.6","python3.7","python3.8","python3.9","ruby2.5","ruby2.7","ruby3.2","ruby3.3","ruby3.4","ruby4.0"
             break
         }
 
@@ -365,6 +375,7 @@ $LM_map = @{
     "Runtime"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "S3ObjectStorageMode"=@("Update-LMFunctionCode")
     "SchemaRegistryConfig_EventRecordFormat"=@("New-LMEventSourceMapping","Update-LMEventSourceMapping")
+    "SelfManagedKafkaEventSourceConfig_ConsumptionMode"=@("New-LMEventSourceMapping","Update-LMEventSourceMapping")
     "SnapStart_ApplyOn"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "StartingPosition"=@("New-LMEventSourceMapping")
     "State"=@("Get-LMCapacityProviderList")
@@ -436,6 +447,7 @@ $LM_SelectMap = @{
                "Remove-LMAlias",
                "Remove-LMCapacityProvider",
                "Remove-LMCodeSigningConfig",
+               "Remove-LMDurableExecution",
                "Remove-LMEventSourceMapping",
                "Remove-LMFunction",
                "Remove-LMFunctionCodeSigningConfig",
@@ -485,6 +497,7 @@ $LM_SelectMap = @{
                "Get-LMProvisionedConcurrencyConfigList",
                "Get-LMResourceTag",
                "Get-LMVersionsByFunction",
+               "Suspend-LMDurableExecution",
                "Publish-LMLayerVersion",
                "Publish-LMVersion",
                "Write-LMFunctionCodeSigningConfig",
@@ -497,6 +510,7 @@ $LM_SelectMap = @{
                "Write-LMRuntimeManagementConfig",
                "Remove-LMLayerVersionPermission",
                "Remove-LMPermission",
+               "Resume-LMDurableExecution",
                "Send-LMDurableExecutionCallbackFailure",
                "Send-LMDurableExecutionCallbackHeartbeat",
                "Send-LMDurableExecutionCallbackSuccess",

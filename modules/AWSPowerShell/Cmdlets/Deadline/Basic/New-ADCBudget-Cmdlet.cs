@@ -48,10 +48,13 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter Action
         /// <summary>
         /// <para>
-        /// <para>The budget actions to specify what happens when the budget runs out.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// The budget actions to specify what happens when
+        /// the budget runs out.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -70,7 +73,8 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter ApproximateDollarLimit
         /// <summary>
         /// <para>
-        /// <para>The dollar limit based on consumed usage.</para>
+        /// The dollar limit based on consumed
+        /// usage.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -115,7 +119,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter Fixed_EndTime
         /// <summary>
         /// <para>
-        /// <para>When the budget ends.</para>
+        /// When the budget ends.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -126,7 +130,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter FarmId
         /// <summary>
         /// <para>
-        /// <para>The farm ID to include in this budget.</para>
+        /// The farm ID to include in this budget.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -143,7 +147,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter UsageTrackingResource_QueueId
         /// <summary>
         /// <para>
-        /// <para>The queue ID.</para>
+        /// The queue ID.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -153,7 +157,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter Fixed_StartTime
         /// <summary>
         /// <para>
-        /// <para>When the budget starts.</para>
+        /// When the budget starts.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -164,11 +168,13 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter Tag
         /// <summary>
         /// <para>
-        /// <para>Each tag consists of a tag key and a tag value. Tag keys and values are both required,
-        /// but tag values can be empty strings.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Each tag consists of a tag key and a tag value. Tag
+        /// keys and values are both required, but tag values can be empty strings.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -180,7 +186,8 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// <para>The unique token which the server uses to recognize retries of the same request.</para>
+        /// The unique token which the server uses to
+        /// recognize retries of the same request.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

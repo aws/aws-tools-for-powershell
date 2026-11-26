@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
     /// </summary>
     [Cmdlet("Get", "ELB2TrustStoreRevocation")]
     [OutputType("Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocation")]
-    [AWSCmdlet("Calls the Elastic Load Balancing V2 DescribeTrustStoreRevocations API operation.", Operation = new[] {"DescribeTrustStoreRevocations"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsResponse))]
+    [AWSCmdlet("Calls the Elastic Load Balancing DescribeTrustStoreRevocations API operation.", Operation = new[] {"DescribeTrustStoreRevocations"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsResponse))]
     [AWSCmdletOutput("Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocation or Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsResponse",
         "This cmdlet returns a collection of Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocation objects.",
         "The service call response (type Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsResponse) can be returned by specifying '-Select *'."
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         /// <summary>
         /// <para>
         /// <para>The revocation IDs of the revocation files you want to describe.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -245,7 +246,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         
         private Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsResponse CallAWSServiceOperation(IAmazonElasticLoadBalancingV2 client, Amazon.ElasticLoadBalancingV2.Model.DescribeTrustStoreRevocationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing V2", "DescribeTrustStoreRevocations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing", "DescribeTrustStoreRevocations");
             try
             {
                 return client.DescribeTrustStoreRevocationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

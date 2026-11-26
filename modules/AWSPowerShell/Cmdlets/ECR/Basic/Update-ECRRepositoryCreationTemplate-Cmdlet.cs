@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Update", "ECRRepositoryCreationTemplate", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry UpdateRepositoryCreationTemplate API operation.", Operation = new[] {"UpdateRepositoryCreationTemplate"}, SelectReturnType = typeof(Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry UpdateRepositoryCreationTemplate API operation.", Operation = new[] {"UpdateRepositoryCreationTemplate"}, SelectReturnType = typeof(Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse",
         "This cmdlet returns an Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse object containing multiple properties."
     )]
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>Updates the list of enumerable strings representing the Amazon ECR repository creation
         /// scenarios that this template will apply towards. The supported scenarios are <c>PULL_THROUGH_CACHE</c>,
         /// <c>REPLICATION</c>, and <c>CREATE_ON_PUSH</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -123,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>
         /// <para>A list of filters that specify which image tags should be excluded from the repository
         /// creation template's image tag mutability setting.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -197,9 +199,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// tag consists of a key and an optional value, both of which you define. Tag keys can
         /// have a maximum character length of 128 characters, and tag values can have a maximum
         /// length of 256 characters.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -396,7 +399,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.UpdateRepositoryCreationTemplateResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.UpdateRepositoryCreationTemplateRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "UpdateRepositoryCreationTemplate");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "UpdateRepositoryCreationTemplate");
             try
             {
                 return client.UpdateRepositoryCreationTemplateAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

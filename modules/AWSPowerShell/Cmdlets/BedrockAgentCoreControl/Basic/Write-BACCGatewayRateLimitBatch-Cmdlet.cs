@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// </summary>
     [Cmdlet("Write", "BACCGatewayRateLimitBatch", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.GatewayRateLimitDetail")]
-    [AWSCmdlet("Calls the Amazon Bedrock Agent Core Control Plane Fronting Layer BatchPutGatewayRateLimits API operation.", Operation = new[] {"BatchPutGatewayRateLimits"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsResponse))]
+    [AWSCmdlet("Calls the Amazon Bedrock AgentCore Control BatchPutGatewayRateLimits API operation.", Operation = new[] {"BatchPutGatewayRateLimits"}, SelectReturnType = typeof(Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsResponse))]
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.GatewayRateLimitDetail or Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsResponse",
         "This cmdlet returns a collection of Amazon.BedrockAgentCoreControl.Model.GatewayRateLimitDetail objects.",
         "The service call response (type Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsResponse) can be returned by specifying '-Select *'."
@@ -69,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// <para>
         /// <para>The complete set of rate limits for this gateway. This operation replaces all existing
         /// rate limits in a single request. If the operation fails, no rate limits are changed.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -228,7 +229,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         
         private Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsResponse CallAWSServiceOperation(IAmazonBedrockAgentCoreControl client, Amazon.BedrockAgentCoreControl.Model.BatchPutGatewayRateLimitsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock Agent Core Control Plane Fronting Layer", "BatchPutGatewayRateLimits");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Bedrock AgentCore Control", "BatchPutGatewayRateLimits");
             try
             {
                 return client.BatchPutGatewayRateLimitsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

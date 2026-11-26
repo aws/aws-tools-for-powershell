@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Stop", "SSMCommand", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Systems Manager CancelCommand API operation.", Operation = new[] {"CancelCommand"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.CancelCommandResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) CancelCommand API operation.", Operation = new[] {"CancelCommand"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.CancelCommandResponse))]
     [AWSCmdletOutput("None or Amazon.SimpleSystemsManagement.Model.CancelCommandResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.SimpleSystemsManagement.Model.CancelCommandResponse) be returned by specifying '-Select *'."
@@ -68,9 +68,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>(Optional) A list of managed node IDs on which you want to cancel the command. If
         /// not provided, the command is canceled on every node on which it was requested.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -194,7 +195,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.CancelCommandResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.CancelCommandRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "CancelCommand");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "CancelCommand");
             try
             {
                 return client.CancelCommandAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

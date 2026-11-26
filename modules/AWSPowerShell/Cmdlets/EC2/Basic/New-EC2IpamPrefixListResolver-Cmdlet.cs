@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2IpamPrefixListResolver", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.IpamPrefixListResolver")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateIpamPrefixListResolver API operation.", Operation = new[] {"CreateIpamPrefixListResolver"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateIpamPrefixListResolverResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateIpamPrefixListResolver API operation.", Operation = new[] {"CreateIpamPrefixListResolver"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateIpamPrefixListResolverResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IpamPrefixListResolver or Amazon.EC2.Model.CreateIpamPrefixListResolverResponse",
         "This cmdlet returns an Amazon.EC2.Model.IpamPrefixListResolver object.",
         "The service call response (type Amazon.EC2.Model.CreateIpamPrefixListResolverResponse) can be returned by specifying '-Select *'."
@@ -125,9 +125,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// the CIDR has to match every condition of that rule. You can create a prefix list resolver
         /// without any CIDR selection rules, but it will generate empty versions (containing
         /// no CIDRs) until you add rules.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -141,9 +142,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The tags to apply to the IPAM prefix list resolver during creation. Tags help you
         /// organize and manage your Amazon Web Services resources.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -314,7 +316,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateIpamPrefixListResolverResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateIpamPrefixListResolverRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateIpamPrefixListResolver");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateIpamPrefixListResolver");
             try
             {
                 return client.CreateIpamPrefixListResolverAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

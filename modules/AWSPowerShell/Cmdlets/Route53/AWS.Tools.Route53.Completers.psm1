@@ -83,7 +83,17 @@ $R53_Completers = {
         # Amazon.Route53.AccountLimitType
         "Get-R53AccountLimit/Type"
         {
-            $v = "MAX_HEALTH_CHECKS_BY_OWNER","MAX_HOSTED_ZONES_BY_OWNER","MAX_REUSABLE_DELEGATION_SETS_BY_OWNER","MAX_TRAFFIC_POLICIES_BY_OWNER","MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER"
+            $v = "MAX_HEALTH_CHECKS_BY_OWNER","MAX_HEALTH_CHECK_SOURCES_BY_OWNER","MAX_HOSTED_ZONES_BY_OWNER","MAX_REUSABLE_DELEGATION_SETS_BY_OWNER","MAX_TRAFFIC_POLICIES_BY_OWNER","MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER"
+            break
+        }
+
+        # Amazon.Route53.ChangeHistorySortOrder
+        {
+            ($_ -eq "Get-R53HostedZoneChangeBatchList/SortOrder") -Or
+            ($_ -eq "Get-R53ResourceRecordSetChangeList/SortOrder")
+        }
+        {
+            $v = "ASCENDING","DESCENDING"
             break
         }
 
@@ -94,6 +104,13 @@ $R53_Completers = {
         }
         {
             $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
+            break
+        }
+
+        # Amazon.Route53.EndpointType
+        "New-R53HealthCheck/HealthCheckConfig_EndpointType"
+        {
+            $v = "PRIVATE","PUBLIC"
             break
         }
 
@@ -108,6 +125,16 @@ $R53_Completers = {
         "Get-R53HostedZoneLimit/Type"
         {
             $v = "MAX_RRSETS_BY_ZONE","MAX_VPCS_ASSOCIATED_BY_ZONE"
+            break
+        }
+
+        # Amazon.Route53.HostedZoneTier
+        {
+            ($_ -eq "New-R53HostedZone/HostedZoneConfig_HostedZoneTier") -Or
+            ($_ -eq "Update-R53HostedZoneTier/HostedZoneTier")
+        }
+        {
+            $v = "ADVANCED","STANDARD"
             break
         }
 
@@ -137,8 +164,10 @@ $R53_Completers = {
 
         # Amazon.Route53.RRType
         {
+            ($_ -eq "Get-R53ResourceRecordSetChangeList/RecordType") -Or
             ($_ -eq "Test-R53DNSAnswer/RecordType") -Or
             ($_ -eq "Get-R53ResourceRecordSet/StartRecordType") -Or
+            ($_ -eq "Get-R53ResourceRecordSetProtectionList/StartRecordType") -Or
             ($_ -eq "Get-R53TrafficPolicyInstanceList/TrafficPolicyInstanceTypeMarker") -Or
             ($_ -eq "Get-R53TrafficPolicyInstancesByHostedZone/TrafficPolicyInstanceTypeMarker") -Or
             ($_ -eq "Get-R53TrafficPolicyInstancesByPolicy/TrafficPolicyInstanceTypeMarker")
@@ -155,7 +184,7 @@ $R53_Completers = {
             ($_ -eq "Get-R53TagsForResourceList/ResourceType")
         }
         {
-            $v = "healthcheck","hostedzone"
+            $v = "healthcheck","healthchecksource","hostedzone"
             break
         }
 
@@ -183,13 +212,17 @@ $R53_Completers = {
 
 $R53_map = @{
     "AlarmIdentifier_Region"=@("New-R53HealthCheck","Update-R53HealthCheck")
+    "HealthCheckConfig_EndpointType"=@("New-R53HealthCheck")
     "HealthCheckConfig_InsufficientDataHealthStatus"=@("New-R53HealthCheck")
     "HealthCheckConfig_Type"=@("New-R53HealthCheck")
+    "HostedZoneConfig_HostedZoneTier"=@("New-R53HostedZone")
+    "HostedZoneTier"=@("Update-R53HostedZoneTier")
     "HostedZoneType"=@("Get-R53HostedZoneList")
     "InsufficientDataHealthStatus"=@("Update-R53HealthCheck")
-    "RecordType"=@("Test-R53DNSAnswer")
+    "RecordType"=@("Get-R53ResourceRecordSetChangeList","Test-R53DNSAnswer")
     "ResourceType"=@("Edit-R53TagsForResource","Get-R53TagsForResource","Get-R53TagsForResourceList")
-    "StartRecordType"=@("Get-R53ResourceRecordSet")
+    "SortOrder"=@("Get-R53HostedZoneChangeBatchList","Get-R53ResourceRecordSetChangeList")
+    "StartRecordType"=@("Get-R53ResourceRecordSet","Get-R53ResourceRecordSetProtectionList")
     "TrafficPolicyInstanceTypeMarker"=@("Get-R53TrafficPolicyInstanceList","Get-R53TrafficPolicyInstancesByHostedZone","Get-R53TrafficPolicyInstancesByPolicy")
     "Type"=@("Get-R53AccountLimit","Get-R53HostedZoneLimit","Get-R53ReusableDelegationSetLimit")
     "VPC_VPCRegion"=@("New-R53HostedZone","New-R53VPCAssociationAuthorization","Register-R53VPCWithHostedZone","Remove-R53VPCAssociationAuthorization","Unregister-R53VPCFromHostedZone")
@@ -253,9 +286,11 @@ $R53_SelectMap = @{
                "Edit-R53TagsForResource",
                "New-R53CidrCollection",
                "New-R53HealthCheck",
+               "New-R53HealthCheckSource",
                "New-R53HostedZone",
                "New-R53KeySigningKey",
                "New-R53QueryLoggingConfig",
+               "New-R53ResourceRecordSetProtection",
                "New-R53ReusableDelegationSet",
                "New-R53TrafficPolicy",
                "New-R53TrafficPolicyInstance",
@@ -264,9 +299,11 @@ $R53_SelectMap = @{
                "Disable-R53KeySigningKey",
                "Remove-R53CidrCollection",
                "Remove-R53HealthCheck",
+               "Remove-R53HealthCheckSource",
                "Remove-R53HostedZone",
                "Remove-R53KeySigningKey",
                "Remove-R53QueryLoggingConfig",
+               "Remove-R53ResourceRecordSetProtection",
                "Remove-R53ReusableDelegationSet",
                "Remove-R53TrafficPolicy",
                "Remove-R53TrafficPolicyInstance",
@@ -282,8 +319,10 @@ $R53_SelectMap = @{
                "Get-R53HealthCheck",
                "Get-R53HealthCheckCount",
                "Get-R53HealthCheckLastFailureReason",
+               "Get-R53HealthCheckSource",
                "Get-R53HealthCheckStatus",
                "Get-R53HostedZone",
+               "Get-R53HostedZoneChangeBatch",
                "Get-R53HostedZoneCount",
                "Get-R53HostedZoneLimit",
                "Get-R53QueryLoggingConfig",
@@ -297,9 +336,14 @@ $R53_SelectMap = @{
                "Get-R53CidrLocationList",
                "Get-R53GeoLocationList",
                "Get-R53HealthCheckList",
+               "Get-R53HealthChecksBySourceList",
+               "Get-R53HealthCheckSourceList",
+               "Get-R53HostedZoneChangeBatchList",
                "Get-R53HostedZoneList",
                "Get-R53HostedZonesByVPC",
                "Get-R53QueryLoggingConfigList",
+               "Get-R53ResourceRecordSetChangeList",
+               "Get-R53ResourceRecordSetProtectionList",
                "Get-R53ResourceRecordSet",
                "Get-R53ReusableDelegationSetList",
                "Get-R53TagsForResource",
@@ -314,6 +358,7 @@ $R53_SelectMap = @{
                "Update-R53HealthCheck",
                "Update-R53HostedZoneComment",
                "Update-R53HostedZoneFeature",
+               "Update-R53HostedZoneTier",
                "Update-R53TrafficPolicyComment",
                "Update-R53TrafficPolicyInstance",
                "Get-R53HostedZonesByName")

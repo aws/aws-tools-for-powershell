@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Get", "DOCPendingMaintenanceAction")]
     [OutputType("Amazon.DocDB.Model.ResourcePendingMaintenanceActions")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) DescribePendingMaintenanceActions API operation.", Operation = new[] {"DescribePendingMaintenanceActions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribePendingMaintenanceActionsResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility DescribePendingMaintenanceActions API operation.", Operation = new[] {"DescribePendingMaintenanceActions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribePendingMaintenanceActionsResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.ResourcePendingMaintenanceActions or Amazon.DocDB.Model.DescribePendingMaintenanceActionsResponse",
         "This cmdlet returns a collection of Amazon.DocDB.Model.ResourcePendingMaintenanceActions objects.",
         "The service call response (type Amazon.DocDB.Model.DescribePendingMaintenanceActionsResponse) can be returned by specifying '-Select *'."
@@ -55,9 +55,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// identified by these ARNs.</para></li><li><para><c>db-instance-id</c> - Accepts instance identifiers and instance ARNs. The results
         /// list includes only pending maintenance actions for the DB instances identified by
         /// these ARNs.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -347,7 +348,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.DescribePendingMaintenanceActionsResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.DescribePendingMaintenanceActionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "DescribePendingMaintenanceActions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "DescribePendingMaintenanceActions");
             try
             {
                 return client.DescribePendingMaintenanceActionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

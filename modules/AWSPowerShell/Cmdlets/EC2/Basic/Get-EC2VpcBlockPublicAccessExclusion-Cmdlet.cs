@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2VpcBlockPublicAccessExclusion")]
     [OutputType("Amazon.EC2.Model.VpcBlockPublicAccessExclusion")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVpcBlockPublicAccessExclusions API operation.", Operation = new[] {"DescribeVpcBlockPublicAccessExclusions"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVpcBlockPublicAccessExclusions API operation.", Operation = new[] {"DescribeVpcBlockPublicAccessExclusions"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VpcBlockPublicAccessExclusion or Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.VpcBlockPublicAccessExclusion objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsResponse) can be returned by specifying '-Select *'."
@@ -67,9 +67,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>IDs of exclusions.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -90,9 +91,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li><li><para><c>tag-value</c>: The value of a tag assigned to the resource. Use this filter to
         /// find all resources assigned a tag with a specific value, regardless of the tag key.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -273,7 +275,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVpcBlockPublicAccessExclusions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVpcBlockPublicAccessExclusions");
             try
             {
                 return client.DescribeVpcBlockPublicAccessExclusionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

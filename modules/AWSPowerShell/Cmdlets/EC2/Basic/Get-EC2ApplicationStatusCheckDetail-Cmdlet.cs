@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ApplicationStatusCheckDetail")]
     [OutputType("Amazon.EC2.Model.ApplicationStatusCheckResponseObject")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeApplicationStatusChecks API operation.", Operation = new[] {"DescribeApplicationStatusChecks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeApplicationStatusChecksResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeApplicationStatusChecks API operation.", Operation = new[] {"DescribeApplicationStatusChecks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeApplicationStatusChecksResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ApplicationStatusCheckResponseObject or Amazon.EC2.Model.DescribeApplicationStatusChecksResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ApplicationStatusCheckResponseObject objects.",
         "The service call response (type Amazon.EC2.Model.DescribeApplicationStatusChecksResponse) can be returned by specifying '-Select *'."
@@ -58,9 +58,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the application status checks to describe.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -85,9 +86,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>aggregation</c> – The aggregation setting. Valid values: <c>included</c> and <c>excluded</c>.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -285,7 +287,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeApplicationStatusChecksResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeApplicationStatusChecksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeApplicationStatusChecks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeApplicationStatusChecks");
             try
             {
                 return client.DescribeApplicationStatusChecksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

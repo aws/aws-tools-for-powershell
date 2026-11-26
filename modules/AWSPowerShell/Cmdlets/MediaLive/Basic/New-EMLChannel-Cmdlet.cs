@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// A list of audio feed inputs that map audio
         /// selectors in the channel to feed inputs on the associated Elemental Inference feed.
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -91,9 +92,10 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// A list of IDs for all the Input
         /// Security Groups attached to the channel.
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -123,13 +125,25 @@ namespace Amazon.PowerShell.Cmdlets.EML
         public Amazon.MediaLive.InputCodec InputSpecification_Codec { get; set; }
         #endregion
         
+        #region Parameter JpegXsInputSpecification_Codec
+        /// <summary>
+        /// <para>
+        /// Input codec. Must be JPEGXS.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaLive.InputCodec")]
+        public Amazon.MediaLive.InputCodec JpegXsInputSpecification_Codec { get; set; }
+        #endregion
+        
         #region Parameter Destination
         /// <summary>
         /// <para>
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -168,9 +182,10 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// array (or omitting the field) disables enrichment. Order is not significant; duplicate
         /// values are not permitted.
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -195,9 +210,10 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// <para>
         /// List of input attachments for channel.
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -273,6 +289,17 @@ namespace Amazon.PowerShell.Cmdlets.EML
         public Amazon.MediaLive.InputMaximumBitrate InputSpecification_MaximumBitrate { get; set; }
         #endregion
         
+        #region Parameter JpegXsInputSpecification_MaximumBitrate
+        /// <summary>
+        /// <para>
+        /// Maximum JPEG XS input bitrate
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaLive.JpegXsInputMaximumBitrate")]
+        public Amazon.MediaLive.JpegXsInputMaximumBitrate JpegXsInputSpecification_MaximumBitrate { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -297,12 +324,13 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// <summary>
         /// <para>
         /// List of public address allocation
-        /// ids to associate with ENIs that will be created in Output VPC.Must specify one for
+        /// ids to associate with ENIs that will be created in Output VPC. Must specify one for
         /// SINGLE_PIPELINE, two for STANDARD channels
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -315,7 +343,7 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// <summary>
         /// <para>
         /// Unique request ID to be specified. This is needed
-        /// to prevent retries fromcreating multiple resources.
+        /// to prevent retries from creating multiple resources.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -344,6 +372,17 @@ namespace Amazon.PowerShell.Cmdlets.EML
         public Amazon.MediaLive.InputResolution InputSpecification_Resolution { get; set; }
         #endregion
         
+        #region Parameter JpegXsInputSpecification_Resolution
+        /// <summary>
+        /// <para>
+        /// Maximum JPEG XS input resolution
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaLive.JpegXsInputResolution")]
+        public Amazon.MediaLive.JpegXsInputResolution JpegXsInputSpecification_Resolution { get; set; }
+        #endregion
+        
         #region Parameter RoleArn
         /// <summary>
         /// <para>
@@ -359,12 +398,13 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// <summary>
         /// <para>
         /// A list of up to 5 EC2 VPC security group
-        /// IDs to attach to the Output VPC network interfaces.If none are specified then the
+        /// IDs to attach to the Output VPC network interfaces. If none are specified then the
         /// VPC default security group will be used
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -376,12 +416,13 @@ namespace Amazon.PowerShell.Cmdlets.EML
         #region Parameter Vpc_SubnetId
         /// <summary>
         /// <para>
-        /// A list of VPC subnet IDs from the same VPC.If
-        /// STANDARD channel, subnet IDs must be mapped to two unique availability zones (AZ).
+        /// A list of VPC subnet IDs from the same VPC.
+        /// If STANDARD channel, subnet IDs must be mapped to two unique availability zones (AZ).
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -395,9 +436,10 @@ namespace Amazon.PowerShell.Cmdlets.EML
         /// <para>
         /// A collection of key-value pairs.
         /// <para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -507,6 +549,9 @@ namespace Amazon.PowerShell.Cmdlets.EML
             context.InputSpecification_Codec = this.InputSpecification_Codec;
             context.InputSpecification_MaximumBitrate = this.InputSpecification_MaximumBitrate;
             context.InputSpecification_Resolution = this.InputSpecification_Resolution;
+            context.JpegXsInputSpecification_Codec = this.JpegXsInputSpecification_Codec;
+            context.JpegXsInputSpecification_MaximumBitrate = this.JpegXsInputSpecification_MaximumBitrate;
+            context.JpegXsInputSpecification_Resolution = this.JpegXsInputSpecification_Resolution;
             context.LinkedChannelSettings_FollowerChannelSettings_LinkedChannelType = this.LinkedChannelSettings_FollowerChannelSettings_LinkedChannelType;
             context.LinkedChannelSettings_FollowerChannelSettings_PrimaryChannelArn = this.LinkedChannelSettings_FollowerChannelSettings_PrimaryChannelArn;
             context.LinkedChannelSettings_PrimaryChannelSettings_LinkedChannelType = this.LinkedChannelSettings_PrimaryChannelSettings_LinkedChannelType;
@@ -721,6 +766,45 @@ namespace Amazon.PowerShell.Cmdlets.EML
             if (requestInputSpecificationIsNull)
             {
                 request.InputSpecification = null;
+            }
+            
+             // populate JpegXsInputSpecification
+            var requestJpegXsInputSpecificationIsNull = true;
+            request.JpegXsInputSpecification = new Amazon.MediaLive.Model.JpegXsInputSpecification();
+            Amazon.MediaLive.InputCodec requestJpegXsInputSpecification_jpegXsInputSpecification_Codec = null;
+            if (cmdletContext.JpegXsInputSpecification_Codec != null)
+            {
+                requestJpegXsInputSpecification_jpegXsInputSpecification_Codec = cmdletContext.JpegXsInputSpecification_Codec;
+            }
+            if (requestJpegXsInputSpecification_jpegXsInputSpecification_Codec != null)
+            {
+                request.JpegXsInputSpecification.Codec = requestJpegXsInputSpecification_jpegXsInputSpecification_Codec;
+                requestJpegXsInputSpecificationIsNull = false;
+            }
+            Amazon.MediaLive.JpegXsInputMaximumBitrate requestJpegXsInputSpecification_jpegXsInputSpecification_MaximumBitrate = null;
+            if (cmdletContext.JpegXsInputSpecification_MaximumBitrate != null)
+            {
+                requestJpegXsInputSpecification_jpegXsInputSpecification_MaximumBitrate = cmdletContext.JpegXsInputSpecification_MaximumBitrate;
+            }
+            if (requestJpegXsInputSpecification_jpegXsInputSpecification_MaximumBitrate != null)
+            {
+                request.JpegXsInputSpecification.MaximumBitrate = requestJpegXsInputSpecification_jpegXsInputSpecification_MaximumBitrate;
+                requestJpegXsInputSpecificationIsNull = false;
+            }
+            Amazon.MediaLive.JpegXsInputResolution requestJpegXsInputSpecification_jpegXsInputSpecification_Resolution = null;
+            if (cmdletContext.JpegXsInputSpecification_Resolution != null)
+            {
+                requestJpegXsInputSpecification_jpegXsInputSpecification_Resolution = cmdletContext.JpegXsInputSpecification_Resolution;
+            }
+            if (requestJpegXsInputSpecification_jpegXsInputSpecification_Resolution != null)
+            {
+                request.JpegXsInputSpecification.Resolution = requestJpegXsInputSpecification_jpegXsInputSpecification_Resolution;
+                requestJpegXsInputSpecificationIsNull = false;
+            }
+             // determine if request.JpegXsInputSpecification should be set to null
+            if (requestJpegXsInputSpecificationIsNull)
+            {
+                request.JpegXsInputSpecification = null;
             }
             
              // populate LinkedChannelSettings
@@ -954,6 +1038,9 @@ namespace Amazon.PowerShell.Cmdlets.EML
             public Amazon.MediaLive.InputCodec InputSpecification_Codec { get; set; }
             public Amazon.MediaLive.InputMaximumBitrate InputSpecification_MaximumBitrate { get; set; }
             public Amazon.MediaLive.InputResolution InputSpecification_Resolution { get; set; }
+            public Amazon.MediaLive.InputCodec JpegXsInputSpecification_Codec { get; set; }
+            public Amazon.MediaLive.JpegXsInputMaximumBitrate JpegXsInputSpecification_MaximumBitrate { get; set; }
+            public Amazon.MediaLive.JpegXsInputResolution JpegXsInputSpecification_Resolution { get; set; }
             public Amazon.MediaLive.LinkedChannelType LinkedChannelSettings_FollowerChannelSettings_LinkedChannelType { get; set; }
             public System.String LinkedChannelSettings_FollowerChannelSettings_PrimaryChannelArn { get; set; }
             public Amazon.MediaLive.LinkedChannelType LinkedChannelSettings_PrimaryChannelSettings_LinkedChannelType { get; set; }

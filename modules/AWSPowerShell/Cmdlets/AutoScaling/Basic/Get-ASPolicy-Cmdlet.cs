@@ -55,15 +55,29 @@ namespace Amazon.PowerShell.Cmdlets.AS
         public System.String AutoScalingGroupName { get; set; }
         #endregion
         
+        #region Parameter IncludeManagedResource
+        /// <summary>
+        /// <para>
+        /// <para> Specifies whether to include scaling policies for managed Auto Scaling groups in
+        /// the response. When set to <c>true</c> (default), the response includes scaling policies
+        /// for managed Auto Scaling groups. </para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("IncludeManagedResources")]
+        public System.Boolean? IncludeManagedResource { get; set; }
+        #endregion
+        
         #region Parameter PolicyName
         /// <summary>
         /// <para>
         /// <para>The names of one or more policies. If you omit this property, all policies are described.
         /// If a group name is provided, the results are limited to that group. If you specify
         /// an unknown policy name, it is ignored with no error.</para><para>Array Members: Maximum number of 50 items.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -77,9 +91,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <para>
         /// <para>One or more policy types. The valid values are <c>SimpleScaling</c>, <c>StepScaling</c>,
         /// <c>TargetTrackingScaling</c>, and <c>PredictiveScaling</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -92,7 +107,9 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <summary>
         /// <para>
         /// <para>The maximum number of items to be returned with each call. The default value is <c>50</c>
-        /// and the maximum value is <c>100</c>.</para>
+        /// and the maximum value is <c>100</c>.</para><para>A response can contain fewer items than the value specified by <c>MaxRecords</c>,
+        /// even when more items are available. To retrieve the additional items, use the <c>NextToken</c>
+        /// value in a subsequent call rather than relying on the number of items in the response.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -161,6 +178,7 @@ namespace Amazon.PowerShell.Cmdlets.AS
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.AutoScalingGroupName = this.AutoScalingGroupName;
+            context.IncludeManagedResource = this.IncludeManagedResource;
             context.MaxRecord = this.MaxRecord;
             #if !MODULAR
             if (ParameterWasBound(nameof(this.MaxRecord)) && this.MaxRecord.HasValue)
@@ -202,6 +220,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
             if (cmdletContext.AutoScalingGroupName != null)
             {
                 request.AutoScalingGroupName = cmdletContext.AutoScalingGroupName;
+            }
+            if (cmdletContext.IncludeManagedResource != null)
+            {
+                request.IncludeManagedResources = cmdletContext.IncludeManagedResource.Value;
             }
             if (cmdletContext.MaxRecord != null)
             {
@@ -273,6 +295,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
             if (cmdletContext.AutoScalingGroupName != null)
             {
                 request.AutoScalingGroupName = cmdletContext.AutoScalingGroupName;
+            }
+            if (cmdletContext.IncludeManagedResource != null)
+            {
+                request.IncludeManagedResources = cmdletContext.IncludeManagedResource.Value;
             }
             if (cmdletContext.PolicyName != null)
             {
@@ -389,6 +415,7 @@ namespace Amazon.PowerShell.Cmdlets.AS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String AutoScalingGroupName { get; set; }
+            public System.Boolean? IncludeManagedResource { get; set; }
             public int? MaxRecord { get; set; }
             public System.String NextToken { get; set; }
             public List<System.String> PolicyName { get; set; }

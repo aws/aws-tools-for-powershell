@@ -66,8 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         #region Parameter AmiId
         /// <summary>
         /// <para>
-        /// <para>The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. If not
-        /// provided, PCS uses the AMI ID specified in the custom launch template.</para>
+        /// <para>The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. This value
+        /// overrides the AMI ID in the custom launch template. Specify an empty string (<c>""</c>)
+        /// to remove the AMI ID from the compute node group and use the AMI ID specified in the
+        /// custom launch template. Omit this value to leave the current setting unchanged.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -145,11 +147,29 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         #region Parameter CustomLaunchTemplate_Id
         /// <summary>
         /// <para>
-        /// <para>The ID of the EC2 launch template to use to provision instances.</para><para> Example: <c>lt-xxxx</c></para>
+        /// <para>The ID of the EC2 launch template to use to provision instances. Specify this value
+        /// together with <c>version</c>.</para><para> Example: <c>lt-xxxx</c></para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String CustomLaunchTemplate_Id { get; set; }
+        #endregion
+        
+        #region Parameter LaunchTemplateMode
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether the compute node group uses a custom launch template or a launch
+        /// template that PCS manages. Omit this value to keep the current mode.</para><para>Valid values:</para><ul><li><para><c>CUSTOM</c> – Use a custom launch template. To switch from <c>MANAGED</c>, also
+        /// provide <c>customLaunchTemplate</c>. If the compute node group already uses <c>CUSTOM</c>
+        /// and you omit <c>customLaunchTemplate</c>, the existing launch template is unchanged.</para></li><li><para><c>MANAGED</c> – Use a launch template created and managed by PCS. Omit <c>customLaunchTemplate</c>.
+        /// Switching to this mode removes the custom launch template association but doesn't
+        /// delete the launch template.</para></li></ul><para>When switching to <c>MANAGED</c>, the compute node group must have <c>amiId</c> and
+        /// <c>securityGroupIds</c> configured. You can set these values in the same request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PCS.LaunchTemplateMode")]
+        public Amazon.PCS.LaunchTemplateMode LaunchTemplateMode { get; set; }
         #endregion
         
         #region Parameter ScalingConfiguration_MaxInstanceCount
@@ -170,6 +190,20 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.Int32? ScalingConfiguration_MinInstanceCount { get; set; }
+        #endregion
+        
+        #region Parameter InstanceHealthChecks_HealthMonitoring_Mode
+        /// <summary>
+        /// <para>
+        /// <para>The health monitoring mode. This value is required when you specify <c>healthMonitoring</c>.
+        /// There is no default value. Valid values:</para><ul><li><para><c>NONE</c> – Turns off health monitoring. You can't specify <c>repairAction</c>
+        /// with this mode.</para></li><li><para><c>STANDARD</c> – Continuously checks running instances for hardware and software
+        /// faults.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PCS.HealthMonitoringMode")]
+        public Amazon.PCS.HealthMonitoringMode InstanceHealthChecks_HealthMonitoring_Mode { get; set; }
         #endregion
         
         #region Parameter NodeLifecycleActions_Stages_NodeBootstrapped
@@ -207,6 +241,24 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         public Amazon.PCS.Model.NodeLifecycleScript[] NodeLifecycleActions_Stages_NodeReady { get; set; }
         #endregion
         
+        #region Parameter InstanceHealthChecks_DeepHealthChecks_OnStart_Profile
+        /// <summary>
+        /// <para>
+        /// <para>The deep health check profile to run. Each profile other than <c>NONE</c> runs NVIDIA
+        /// Data Center GPU Manager (DCGM) diagnostics. More thorough profiles run more tests
+        /// and add more time to instance launch. A profile other than <c>NONE</c> requires instance
+        /// types with NVIDIA GPUs. This value is required when you specify <c>onStart</c>. There
+        /// is no default value. Valid values:</para><ul><li><para><c>NONE</c> – Turns off the deep health check. You can't specify <c>repairAction</c>
+        /// with this profile.</para></li><li><para><c>QUICK</c> – Runs basic GPU tests (DCGM diagnostics level 1). This profile adds
+        /// the least time to instance launch.</para></li><li><para><c>MEDIUM</c> – Runs extended GPU tests (DCGM diagnostics level 2).</para></li><li><para><c>LONG</c> – Runs GPU stress and diagnostic tests (DCGM diagnostics level 3). This
+        /// profile adds the most time to instance launch.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PCS.DeepHealthCheckOnStartProfile")]
+        public Amazon.PCS.DeepHealthCheckOnStartProfile InstanceHealthChecks_DeepHealthChecks_OnStart_Profile { get; set; }
+        #endregion
+        
         #region Parameter PurchaseOption
         /// <summary>
         /// <para>
@@ -225,6 +277,36 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.PCS.PurchaseOption")]
         public Amazon.PCS.PurchaseOption PurchaseOption { get; set; }
+        #endregion
+        
+        #region Parameter InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction
+        /// <summary>
+        /// <para>
+        /// <para>The action that PCS takes when an instance fails the deep health check. You can't
+        /// specify this value when <c>profile</c> is <c>NONE</c>. If you don't specify this value
+        /// and <c>profile</c> isn't <c>NONE</c>, PCS uses <c>AUTO</c>. <c>GetComputeNodeGroup</c>
+        /// doesn't return a <c>repairAction</c> that you didn't specify. Valid values:</para><ul><li><para><c>AUTO</c> – PCS chooses the repair action based on the fault.</para></li><li><para><c>REPLACE</c> – Replaces the instance before it accepts jobs.</para></li><li><para><c>ISOLATE</c> – Stops new jobs on the instance and keeps the instance running until
+        /// you investigate.</para></li><li><para><c>NONE</c> – Records the fault in Slurm and leaves the instance available for jobs.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PCS.DeepHealthCheckOnStartRepairAction")]
+        public Amazon.PCS.DeepHealthCheckOnStartRepairAction InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction { get; set; }
+        #endregion
+        
+        #region Parameter InstanceHealthChecks_HealthMonitoring_RepairAction
+        /// <summary>
+        /// <para>
+        /// <para>The action that PCS takes when health monitoring finds a fault on an instance. You
+        /// can't specify this value when <c>mode</c> is <c>NONE</c>. If you don't specify this
+        /// value and <c>mode</c> isn't <c>NONE</c>, PCS uses <c>AUTO</c>. <c>GetComputeNodeGroup</c>
+        /// doesn't return a <c>repairAction</c> that you didn't specify. Valid values:</para><ul><li><para><c>AUTO</c> – PCS chooses the repair action based on the fault.</para></li><li><para><c>REPLACE</c> – Replaces the instance after running jobs finish.</para></li><li><para><c>ISOLATE</c> – Stops new jobs on the instance and keeps the instance running until
+        /// you investigate.</para></li><li><para><c>NONE</c> – Records the fault in Slurm and leaves the instance available for jobs.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PCS.HealthMonitoringRepairAction")]
+        public Amazon.PCS.HealthMonitoringRepairAction InstanceHealthChecks_HealthMonitoring_RepairAction { get; set; }
         #endregion
         
         #region Parameter SlurmConfiguration_ScaleDownIdleTimeInSecond
@@ -253,6 +335,28 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         public Amazon.PCS.ScriptCachingPolicy NodeLifecycleActions_ScriptCachingPolicy { get; set; }
         #endregion
         
+        #region Parameter SecurityGroupId
+        /// <summary>
+        /// <para>
+        /// <para>The IDs of the EC2 security groups to configure directly on the compute node group.
+        /// The security groups must be in the same VPC as the cluster. PCS uses these security
+        /// groups instead of the security groups in the custom launch template. You can't specify
+        /// this value if the custom launch template defines network interfaces. Specify an empty
+        /// list (<c>[]</c>) to remove the security groups from the compute node group and use
+        /// the security groups in the custom launch template. Omit this value to leave the current
+        /// setting unchanged.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("SecurityGroupIds")]
+        public System.String[] SecurityGroupId { get; set; }
+        #endregion
+        
         #region Parameter SlurmConfiguration_SlurmCustomSetting
         /// <summary>
         /// <para>
@@ -267,6 +371,22 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("SlurmConfiguration_SlurmCustomSettings")]
         public Amazon.PCS.Model.SlurmCustomSetting[] SlurmConfiguration_SlurmCustomSetting { get; set; }
+        #endregion
+        
+        #region Parameter SshKeyName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the EC2 key pair to configure directly on the compute node group. The
+        /// key pair must exist in your account and Amazon Web Services Region. PCS uses this
+        /// key pair instead of the key pair in the custom launch template. Specify an empty string
+        /// (<c>""</c>) to remove the key pair from the compute node group and use the key pair
+        /// in the custom launch template. Omit this value to leave the current setting unchanged.
+        /// You must have permission for <c>ec2:DescribeKeyPairs</c> to specify a key pair. If
+        /// you delete the key pair later, future instance launches can fail.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SshKeyName { get; set; }
         #endregion
         
         #region Parameter SubnetId
@@ -289,7 +409,8 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         #region Parameter CustomLaunchTemplate_Version
         /// <summary>
         /// <para>
-        /// <para>The version of the EC2 launch template to use to provision instances.</para>
+        /// <para>The version of the EC2 launch template to use to provision instances. Specify this
+        /// value together with <c>id</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -304,7 +425,7 @@ namespace Amazon.PowerShell.Cmdlets.PCS
         /// idempotent request, if the original request completes successfully, the subsequent
         /// retries with the same client token return the result from the original successful
         /// request and they have no additional effect. If you don't specify a client token, the
-        /// CLI and SDK automatically generate 1 for you.</para>
+        /// CLI and SDK automatically generate one for you.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -376,6 +497,11 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             context.CustomLaunchTemplate_Id = this.CustomLaunchTemplate_Id;
             context.CustomLaunchTemplate_Version = this.CustomLaunchTemplate_Version;
             context.IamInstanceProfileArn = this.IamInstanceProfileArn;
+            context.InstanceHealthChecks_DeepHealthChecks_OnStart_Profile = this.InstanceHealthChecks_DeepHealthChecks_OnStart_Profile;
+            context.InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction = this.InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction;
+            context.InstanceHealthChecks_HealthMonitoring_Mode = this.InstanceHealthChecks_HealthMonitoring_Mode;
+            context.InstanceHealthChecks_HealthMonitoring_RepairAction = this.InstanceHealthChecks_HealthMonitoring_RepairAction;
+            context.LaunchTemplateMode = this.LaunchTemplateMode;
             context.NodeLifecycleActions_ScriptCachingPolicy = this.NodeLifecycleActions_ScriptCachingPolicy;
             if (this.NodeLifecycleActions_Stages_NodeBootstrapped != null)
             {
@@ -388,6 +514,10 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             context.PurchaseOption = this.PurchaseOption;
             context.ScalingConfiguration_MaxInstanceCount = this.ScalingConfiguration_MaxInstanceCount;
             context.ScalingConfiguration_MinInstanceCount = this.ScalingConfiguration_MinInstanceCount;
+            if (this.SecurityGroupId != null)
+            {
+                context.SecurityGroupId = new List<System.String>(this.SecurityGroupId);
+            }
             if (this.SlurmConfiguration_GresCustomSetting != null)
             {
                 context.SlurmConfiguration_GresCustomSetting = new List<Dictionary<System.String, System.String>>();
@@ -407,6 +537,7 @@ namespace Amazon.PowerShell.Cmdlets.PCS
                 context.SlurmConfiguration_SlurmCustomSetting = new List<Amazon.PCS.Model.SlurmCustomSetting>(this.SlurmConfiguration_SlurmCustomSetting);
             }
             context.SpotOptions_AllocationStrategy = this.SpotOptions_AllocationStrategy;
+            context.SshKeyName = this.SshKeyName;
             if (this.SubnetId != null)
             {
                 context.SubnetId = new List<System.String>(this.SubnetId);
@@ -475,6 +606,104 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             if (cmdletContext.IamInstanceProfileArn != null)
             {
                 request.IamInstanceProfileArn = cmdletContext.IamInstanceProfileArn;
+            }
+            
+             // populate InstanceHealthChecks
+            var requestInstanceHealthChecksIsNull = true;
+            request.InstanceHealthChecks = new Amazon.PCS.Model.UpdateInstanceHealthChecksRequest();
+            Amazon.PCS.Model.DeepHealthChecks requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks = null;
+            
+             // populate DeepHealthChecks
+            var requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecksIsNull = true;
+            requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks = new Amazon.PCS.Model.DeepHealthChecks();
+            Amazon.PCS.Model.DeepHealthCheckOnStart requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart = null;
+            
+             // populate OnStart
+            var requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStartIsNull = true;
+            requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart = new Amazon.PCS.Model.DeepHealthCheckOnStart();
+            Amazon.PCS.DeepHealthCheckOnStartProfile requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_Profile = null;
+            if (cmdletContext.InstanceHealthChecks_DeepHealthChecks_OnStart_Profile != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_Profile = cmdletContext.InstanceHealthChecks_DeepHealthChecks_OnStart_Profile;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_Profile != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart.Profile = requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_Profile;
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStartIsNull = false;
+            }
+            Amazon.PCS.DeepHealthCheckOnStartRepairAction requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_RepairAction = null;
+            if (cmdletContext.InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_RepairAction = cmdletContext.InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_RepairAction != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart.RepairAction = requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart_instanceHealthChecks_DeepHealthChecks_OnStart_RepairAction;
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStartIsNull = false;
+            }
+             // determine if requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart should be set to null
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStartIsNull)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart = null;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks.OnStart = requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks_instanceHealthChecks_DeepHealthChecks_OnStart;
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecksIsNull = false;
+            }
+             // determine if requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks should be set to null
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecksIsNull)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks = null;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks != null)
+            {
+                request.InstanceHealthChecks.DeepHealthChecks = requestInstanceHealthChecks_instanceHealthChecks_DeepHealthChecks;
+                requestInstanceHealthChecksIsNull = false;
+            }
+            Amazon.PCS.Model.HealthMonitoring requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring = null;
+            
+             // populate HealthMonitoring
+            var requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoringIsNull = true;
+            requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring = new Amazon.PCS.Model.HealthMonitoring();
+            Amazon.PCS.HealthMonitoringMode requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_Mode = null;
+            if (cmdletContext.InstanceHealthChecks_HealthMonitoring_Mode != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_Mode = cmdletContext.InstanceHealthChecks_HealthMonitoring_Mode;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_Mode != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring.Mode = requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_Mode;
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoringIsNull = false;
+            }
+            Amazon.PCS.HealthMonitoringRepairAction requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_RepairAction = null;
+            if (cmdletContext.InstanceHealthChecks_HealthMonitoring_RepairAction != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_RepairAction = cmdletContext.InstanceHealthChecks_HealthMonitoring_RepairAction;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_RepairAction != null)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring.RepairAction = requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring_instanceHealthChecks_HealthMonitoring_RepairAction;
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoringIsNull = false;
+            }
+             // determine if requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring should be set to null
+            if (requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoringIsNull)
+            {
+                requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring = null;
+            }
+            if (requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring != null)
+            {
+                request.InstanceHealthChecks.HealthMonitoring = requestInstanceHealthChecks_instanceHealthChecks_HealthMonitoring;
+                requestInstanceHealthChecksIsNull = false;
+            }
+             // determine if request.InstanceHealthChecks should be set to null
+            if (requestInstanceHealthChecksIsNull)
+            {
+                request.InstanceHealthChecks = null;
+            }
+            if (cmdletContext.LaunchTemplateMode != null)
+            {
+                request.LaunchTemplateMode = cmdletContext.LaunchTemplateMode;
             }
             
              // populate NodeLifecycleActions
@@ -563,6 +792,10 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             {
                 request.ScalingConfiguration = null;
             }
+            if (cmdletContext.SecurityGroupId != null)
+            {
+                request.SecurityGroupIds = cmdletContext.SecurityGroupId;
+            }
             
              // populate SlurmConfiguration
             var requestSlurmConfigurationIsNull = true;
@@ -620,6 +853,10 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             if (requestSpotOptionsIsNull)
             {
                 request.SpotOptions = null;
+            }
+            if (cmdletContext.SshKeyName != null)
+            {
+                request.SshKeyName = cmdletContext.SshKeyName;
             }
             if (cmdletContext.SubnetId != null)
             {
@@ -687,16 +924,23 @@ namespace Amazon.PowerShell.Cmdlets.PCS
             public System.String CustomLaunchTemplate_Id { get; set; }
             public System.String CustomLaunchTemplate_Version { get; set; }
             public System.String IamInstanceProfileArn { get; set; }
+            public Amazon.PCS.DeepHealthCheckOnStartProfile InstanceHealthChecks_DeepHealthChecks_OnStart_Profile { get; set; }
+            public Amazon.PCS.DeepHealthCheckOnStartRepairAction InstanceHealthChecks_DeepHealthChecks_OnStart_RepairAction { get; set; }
+            public Amazon.PCS.HealthMonitoringMode InstanceHealthChecks_HealthMonitoring_Mode { get; set; }
+            public Amazon.PCS.HealthMonitoringRepairAction InstanceHealthChecks_HealthMonitoring_RepairAction { get; set; }
+            public Amazon.PCS.LaunchTemplateMode LaunchTemplateMode { get; set; }
             public Amazon.PCS.ScriptCachingPolicy NodeLifecycleActions_ScriptCachingPolicy { get; set; }
             public List<Amazon.PCS.Model.NodeLifecycleScript> NodeLifecycleActions_Stages_NodeBootstrapped { get; set; }
             public List<Amazon.PCS.Model.NodeLifecycleScript> NodeLifecycleActions_Stages_NodeReady { get; set; }
             public Amazon.PCS.PurchaseOption PurchaseOption { get; set; }
             public System.Int32? ScalingConfiguration_MaxInstanceCount { get; set; }
             public System.Int32? ScalingConfiguration_MinInstanceCount { get; set; }
+            public List<System.String> SecurityGroupId { get; set; }
             public List<Dictionary<System.String, System.String>> SlurmConfiguration_GresCustomSetting { get; set; }
             public System.Int32? SlurmConfiguration_ScaleDownIdleTimeInSecond { get; set; }
             public List<Amazon.PCS.Model.SlurmCustomSetting> SlurmConfiguration_SlurmCustomSetting { get; set; }
             public Amazon.PCS.SpotAllocationStrategy SpotOptions_AllocationStrategy { get; set; }
+            public System.String SshKeyName { get; set; }
             public List<System.String> SubnetId { get; set; }
             public System.Func<Amazon.PCS.Model.UpdateComputeNodeGroupResponse, UpdatePCSComputeNodeGroupCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.ComputeNodeGroup;

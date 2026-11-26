@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
     /// </summary>
     [Cmdlet("Get", "DOCOrderableDBInstanceOption")]
     [OutputType("Amazon.DocDB.Model.OrderableDBInstanceOption")]
-    [AWSCmdlet("Calls the Amazon DocumentDB (with MongoDB compatibility) DescribeOrderableDBInstanceOptions API operation.", Operation = new[] {"DescribeOrderableDBInstanceOptions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsResponse))]
+    [AWSCmdlet("Calls the Amazon DocumentDB with MongoDB compatibility DescribeOrderableDBInstanceOptions API operation.", Operation = new[] {"DescribeOrderableDBInstanceOptions"}, SelectReturnType = typeof(Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsResponse))]
     [AWSCmdletOutput("Amazon.DocDB.Model.OrderableDBInstanceOption or Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsResponse",
         "This cmdlet returns a collection of Amazon.DocDB.Model.OrderableDBInstanceOption objects.",
         "The service call response (type Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsResponse) can be returned by specifying '-Select *'."
@@ -88,9 +88,10 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         /// <summary>
         /// <para>
         /// <para>This parameter is not currently supported.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -434,7 +435,7 @@ namespace Amazon.PowerShell.Cmdlets.DOC
         
         private Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsResponse CallAWSServiceOperation(IAmazonDocDB client, Amazon.DocDB.Model.DescribeOrderableDBInstanceOptionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB (with MongoDB compatibility)", "DescribeOrderableDBInstanceOptions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon DocumentDB with MongoDB compatibility", "DescribeOrderableDBInstanceOptions");
             try
             {
                 return client.DescribeOrderableDBInstanceOptionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

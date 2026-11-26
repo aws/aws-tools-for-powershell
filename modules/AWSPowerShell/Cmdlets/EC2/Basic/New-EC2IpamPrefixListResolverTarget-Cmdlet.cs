@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2IpamPrefixListResolverTarget", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.IpamPrefixListResolverTarget")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateIpamPrefixListResolverTarget API operation.", Operation = new[] {"CreateIpamPrefixListResolverTarget"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateIpamPrefixListResolverTargetResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateIpamPrefixListResolverTarget API operation.", Operation = new[] {"CreateIpamPrefixListResolverTarget"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateIpamPrefixListResolverTargetResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IpamPrefixListResolverTarget or Amazon.EC2.Model.CreateIpamPrefixListResolverTargetResponse",
         "This cmdlet returns an Amazon.EC2.Model.IpamPrefixListResolverTarget object.",
         "The service call response (type Amazon.EC2.Model.CreateIpamPrefixListResolverTargetResponse) can be returned by specifying '-Select *'."
@@ -141,9 +141,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The tags to apply to the IPAM prefix list resolver target during creation. Tags help
         /// you organize and manage your Amazon Web Services resources.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -347,7 +348,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateIpamPrefixListResolverTargetResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateIpamPrefixListResolverTargetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateIpamPrefixListResolverTarget");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateIpamPrefixListResolverTarget");
             try
             {
                 return client.CreateIpamPrefixListResolverTargetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

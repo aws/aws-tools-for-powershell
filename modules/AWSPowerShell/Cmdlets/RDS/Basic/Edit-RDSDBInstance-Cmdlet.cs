@@ -54,9 +54,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <para>A list of additional storage volumes to modify or delete for the DB instance. You
         /// can create up to 3 additional storage volumes. Additional storage volumes are supported
         /// for RDS for Oracle and RDS for SQL Server DB instances only.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -218,6 +219,68 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public Amazon.RDS.DatabaseInsightsMode DatabaseInsightsMode { get; set; }
         #endregion
         
+        #region Parameter DBCapacityReservationIdentifier
+        /// <summary>
+        /// <para>
+        /// <para>The identifier or the name of the DB capacity reservation for the DB instance to use.
+        /// You can specify the identifier, which has the prefix <c>dbcr-</c>, or the reservation
+        /// name. After the modification completes, the DB instance uses reserved capacity from
+        /// this reservation.</para><para>You can't change the DB capacity reservation of a DB instance on its own. A request
+        /// that changes the reservation must also change the DB instance class, the Multi-AZ
+        /// setting, the license model, or the engine. Therefore, this request always changes
+        /// the configuration of the DB instance.</para><para>If the DB instance already uses the reservation that you specify, this requirement
+        /// doesn't apply. You can then change another setting, such as the Multi-AZ setting,
+        /// and keep the reservation.</para><para>For a DB instance that uses no reservation, change <c>DBInstanceClass</c> to the DB
+        /// instance class that the reservation reserves. A reservation reserves capacity for
+        /// one DB instance class, so that change moves the DB instance onto the reserved capacity.
+        /// That change also resizes the DB instance, which interrupts it.</para><para>If the DB instance already runs the DB instance class that the reservation reserves,
+        /// change <c>MultiAZ</c> or <c>LicenseModel</c> instead. Only RDS for Oracle and RDS
+        /// for Microsoft SQL Server accept a change of license model, so <c>MultiAZ</c> is the
+        /// remaining choice for every other engine.</para><important><para>If you don't specify this parameter, Amazon RDS moves the DB instance to unreserved
+        /// capacity, and it releases the reserved capacity that the DB instance holds. A request
+        /// that changes the DB instance class, the Multi-AZ setting, the license model, or the
+        /// engine moves the DB instance to different hardware, and Amazon RDS places the DB instance
+        /// on unreserved capacity. Therefore, to keep the DB instance on reserved capacity, specify
+        /// this parameter in every request that changes any of those settings.</para><para>The DB instance keeps its current reservation until Amazon RDS applies the modification.
+        /// Until then, the <c>DBCapacityReservationIdentifier</c> field of the DB instance still
+        /// reports that reservation, and <c>PendingModifiedValues</c> reports no reservation.
+        /// Amazon RDS releases the reserved capacity when it moves the DB instance.</para></important><para>Constraints:</para><ul><li><para>If the request changes which DB capacity reservation the DB instance uses, it must
+        /// also set a new value for <c>DBInstanceClass</c>, <c>MultiAZ</c>, <c>LicenseModel</c>,
+        /// or <c>Engine</c>. The new value must differ from the current value. The only engine
+        /// change that <c>ModifyDBInstance</c> supports is a conversion to the CDB architecture.
+        /// Repeating the current value doesn't satisfy this requirement. This requirement applies
+        /// both when the DB instance uses no reservation, and when it moves to a different reservation.</para></li><li><para>The reservation must reserve capacity for the DB instance class that the DB instance
+        /// uses after the modification, and for the database engine of the DB instance. Therefore,
+        /// when the request changes <c>DBInstanceClass</c>, the reservation reserves capacity
+        /// for a DB instance class that the DB instance doesn't use today.</para></li><li><para>The reservation must be in the <c>active</c> state, and it must not be past its end
+        /// date.</para></li><li><para>The reservation must have available capacity in each Availability Zone that the DB
+        /// instance uses after the modification.</para></li><li><para>The reservation must cover the Availability Zone of the DB instance, except when the
+        /// request changes the DB instance from Multi-AZ to Single-AZ.</para></li><li><para>For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones.
+        /// A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability
+        /// Zones.</para></li><li><para>If the DB instance is already Multi-AZ, the reservation must cover both of its Availability
+        /// Zones. If the request converts the DB instance to Multi-AZ, the reservation must cover
+        /// the current Availability Zone of the DB instance, and Amazon RDS chooses the second
+        /// Availability Zone from the reservation.</para></li><li><para>If the reservation reserves capacity for a specific license model, the license model
+        /// of the DB instance must match it. Amazon RDS checks the license model only when the
+        /// request specifies <c>LicenseModel</c>.</para></li><li><para>You can't specify this parameter together with a change to <c>DBSubnetGroupName</c>.</para></li><li><para>You can't specify this parameter together with a change to both <c>DBInstanceClass</c>
+        /// and <c>LicenseModel</c>. Submit those changes as two separate requests.</para></li><li><para>Can't be specified together with a change to <c>DBInstanceClass</c> when the request
+        /// also changes the DB instance from Multi-AZ to Single-AZ.</para></li><li><para>When the request changes the DB instance from Multi-AZ to Single-AZ, the reservation
+        /// must cover either the primary or the secondary Availability Zone of the DB instance.
+        /// Amazon RDS keeps the DB instance in its primary Availability Zone, and it removes
+        /// the standby replica. Therefore, the primary Availability Zone keeps its unit of reserved
+        /// capacity, and the secondary Availability Zone releases its unit.</para></li><li><para>Can't be specified together with <c>LicenseModel</c> while a modification of the DB
+        /// instance class or the Multi-AZ setting is pending.</para></li><li><para>Can't be specified together with <c>DBInstanceClass</c> or <c>MultiAZ</c> while a
+        /// modification of the license model is pending.</para></li><li><para>When a modification is already pending, the reservation must reserve capacity for
+        /// the DB instance as it will be after both the pending modification and the requested
+        /// modification complete.</para></li><li><para>The DB subnet group must be in a VPC with default tenancy.</para></li><li><para>The DB subnet group must cover each Availability Zone that the DB instance uses.</para></li><li><para>Isn't supported for an RDS on Outposts DB instance.</para></li><li><para>If the reservation expires within one week, you must also enable <c>ApplyImmediately</c>.
+        /// Otherwise, choose a reservation with a later end date.</para></li><li><para>Amazon RDS holds a unit of reserved capacity for the DB instance when it accepts the
+        /// request, even when the modification waits for the maintenance window.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String DBCapacityReservationIdentifier { get; set; }
+        #endregion
+        
         #region Parameter DBInstanceClass
         /// <summary>
         /// <para>
@@ -292,9 +355,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <para>
         /// <para>A list of DB security groups to authorize on this DB instance. Changing this setting
         /// doesn't result in an outage and the change is asynchronously applied as soon as possible.</para><para>This setting doesn't apply to RDS Custom DB instances.</para><para>Constraints:</para><ul><li><para>If supplied, must match existing DB security groups.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -357,9 +421,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <summary>
         /// <para>
         /// <para>The list of log types to disable.</para><para>The following values are valid for each DB engine:</para><ul><li><para>Aurora MySQL - <c>audit | error | general | slowquery</c></para></li><li><para>Aurora PostgreSQL - <c>postgresql</c></para></li><li><para>RDS for MySQL - <c>error | general | slowquery</c></para></li><li><para>RDS for PostgreSQL - <c>postgresql | upgrade</c></para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -398,9 +463,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <para>
         /// <para>The IPv4 DNS IP addresses of your primary and secondary Active Directory domain controllers.</para><para>Constraints:</para><ul><li><para>Two IP addresses must be provided. If there isn't a secondary domain controller, use
         /// the IP address of the primary domain controller for both entries in the list.</para></li></ul><para>Example: <c>123.124.125.126,234.235.236.237</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -473,9 +539,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <summary>
         /// <para>
         /// <para>The list of log types to enable.</para><para>The following values are valid for each DB engine:</para><ul><li><para>Aurora MySQL - <c>audit | error | general | slowquery</c></para></li><li><para>Aurora PostgreSQL - <c>postgresql</c></para></li><li><para>RDS for MySQL - <c>error | general | slowquery</c></para></li><li><para>RDS for PostgreSQL - <c>postgresql | upgrade</c></para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -842,9 +909,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <para>
         /// <para>The number of CPU cores and the number of threads per core for the DB instance class
         /// of the DB instance.</para><para>This setting doesn't apply to RDS Custom DB instances.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -970,9 +1038,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <summary>
         /// <para>
         /// <para>Tags to assign to resources associated with the DB instance.</para><para>Valid Values: </para><ul><li><para><c>auto-backup</c> - The DB instance's automated backup.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1019,9 +1088,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         /// <para>A list of Amazon EC2 VPC security groups to associate with this DB instance. This
         /// change is asynchronously applied as soon as possible.</para><para>This setting doesn't apply to the following DB instances:</para><ul><li><para>Amazon Aurora (The associated list of EC2 VPC security groups is managed by the DB
         /// cluster. For more information, see <c>ModifyDBCluster</c>.)</para></li><li><para>RDS Custom</para></li></ul><para>Constraints:</para><ul><li><para>If supplied, must match existing VPC security group IDs.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -1083,8 +1153,8 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             context.AllocatedStorage = this.AllocatedStorage;
             context.AllowMajorVersionUpgrade = this.AllowMajorVersionUpgrade;
             context.ApplyImmediately = this.ApplyImmediately;
-            context.AutomationMode = this.AutomationMode;
             context.AutoMinorVersionUpgrade = this.AutoMinorVersionUpgrade;
+            context.AutomationMode = this.AutomationMode;
             context.AwsBackupRecoveryPointArn = this.AwsBackupRecoveryPointArn;
             context.BackupRetentionPeriod = this.BackupRetentionPeriod;
             context.CACertificateIdentifier = this.CACertificateIdentifier;
@@ -1098,7 +1168,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
                 context.CloudwatchLogsExportConfiguration_EnableLogType = new List<System.String>(this.CloudwatchLogsExportConfiguration_EnableLogType);
             }
             context.CopyTagsToSnapshot = this.CopyTagsToSnapshot;
-            context.DatabaseInsightsMode = this.DatabaseInsightsMode;
+            context.DBCapacityReservationIdentifier = this.DBCapacityReservationIdentifier;
             context.DBInstanceClass = this.DBInstanceClass;
             context.DBInstanceIdentifier = this.DBInstanceIdentifier;
             #if MODULAR
@@ -1114,6 +1184,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
                 context.DBSecurityGroup = new List<System.String>(this.DBSecurityGroup);
             }
             context.DBSubnetGroupName = this.DBSubnetGroupName;
+            context.DatabaseInsightsMode = this.DatabaseInsightsMode;
             context.DedicatedLogVolume = this.DedicatedLogVolume;
             context.DeletionProtection = this.DeletionProtection;
             context.DisableDomain = this.DisableDomain;
@@ -1204,13 +1275,13 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             {
                 request.ApplyImmediately = cmdletContext.ApplyImmediately.Value;
             }
-            if (cmdletContext.AutomationMode != null)
-            {
-                request.AutomationMode = cmdletContext.AutomationMode;
-            }
             if (cmdletContext.AutoMinorVersionUpgrade != null)
             {
                 request.AutoMinorVersionUpgrade = cmdletContext.AutoMinorVersionUpgrade.Value;
+            }
+            if (cmdletContext.AutomationMode != null)
+            {
+                request.AutomationMode = cmdletContext.AutomationMode;
             }
             if (cmdletContext.AwsBackupRecoveryPointArn != null)
             {
@@ -1261,9 +1332,9 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             {
                 request.CopyTagsToSnapshot = cmdletContext.CopyTagsToSnapshot.Value;
             }
-            if (cmdletContext.DatabaseInsightsMode != null)
+            if (cmdletContext.DBCapacityReservationIdentifier != null)
             {
-                request.DatabaseInsightsMode = cmdletContext.DatabaseInsightsMode;
+                request.DBCapacityReservationIdentifier = cmdletContext.DBCapacityReservationIdentifier;
             }
             if (cmdletContext.DBInstanceClass != null)
             {
@@ -1288,6 +1359,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.DBSubnetGroupName != null)
             {
                 request.DBSubnetGroupName = cmdletContext.DBSubnetGroupName;
+            }
+            if (cmdletContext.DatabaseInsightsMode != null)
+            {
+                request.DatabaseInsightsMode = cmdletContext.DatabaseInsightsMode;
             }
             if (cmdletContext.DedicatedLogVolume != null)
             {
@@ -1532,8 +1607,8 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             public System.Int32? AllocatedStorage { get; set; }
             public System.Boolean? AllowMajorVersionUpgrade { get; set; }
             public System.Boolean? ApplyImmediately { get; set; }
-            public Amazon.RDS.AutomationMode AutomationMode { get; set; }
             public System.Boolean? AutoMinorVersionUpgrade { get; set; }
+            public Amazon.RDS.AutomationMode AutomationMode { get; set; }
             public System.String AwsBackupRecoveryPointArn { get; set; }
             public System.Int32? BackupRetentionPeriod { get; set; }
             public System.String CACertificateIdentifier { get; set; }
@@ -1541,13 +1616,14 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             public List<System.String> CloudwatchLogsExportConfiguration_DisableLogType { get; set; }
             public List<System.String> CloudwatchLogsExportConfiguration_EnableLogType { get; set; }
             public System.Boolean? CopyTagsToSnapshot { get; set; }
-            public Amazon.RDS.DatabaseInsightsMode DatabaseInsightsMode { get; set; }
+            public System.String DBCapacityReservationIdentifier { get; set; }
             public System.String DBInstanceClass { get; set; }
             public System.String DBInstanceIdentifier { get; set; }
             public System.String DBParameterGroupName { get; set; }
             public System.Int32? DBPortNumber { get; set; }
             public List<System.String> DBSecurityGroup { get; set; }
             public System.String DBSubnetGroupName { get; set; }
+            public Amazon.RDS.DatabaseInsightsMode DatabaseInsightsMode { get; set; }
             public System.Boolean? DedicatedLogVolume { get; set; }
             public System.Boolean? DeletionProtection { get; set; }
             public System.Boolean? DisableDomain { get; set; }

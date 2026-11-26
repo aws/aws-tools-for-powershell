@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
     /// </summary>
     [Cmdlet("Get", "ELB2TargetHealth")]
     [OutputType("Amazon.ElasticLoadBalancingV2.Model.TargetHealthDescription")]
-    [AWSCmdlet("Calls the Elastic Load Balancing V2 DescribeTargetHealth API operation.", Operation = new[] {"DescribeTargetHealth"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthResponse))]
+    [AWSCmdlet("Calls the Elastic Load Balancing DescribeTargetHealth API operation.", Operation = new[] {"DescribeTargetHealth"}, SelectReturnType = typeof(Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthResponse))]
     [AWSCmdletOutput("Amazon.ElasticLoadBalancingV2.Model.TargetHealthDescription or Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthResponse",
         "This cmdlet returns a collection of Amazon.ElasticLoadBalancingV2.Model.TargetHealthDescription objects.",
         "The service call response (type Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthResponse) can be returned by specifying '-Select *'."
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         /// <summary>
         /// <para>
         /// <para>Used to include anomaly detection information.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -80,9 +81,10 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         /// <summary>
         /// <para>
         /// <para>The targets.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -199,7 +201,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         
         private Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthResponse CallAWSServiceOperation(IAmazonElasticLoadBalancingV2 client, Amazon.ElasticLoadBalancingV2.Model.DescribeTargetHealthRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing V2", "DescribeTargetHealth");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Elastic Load Balancing", "DescribeTargetHealth");
             try
             {
                 return client.DescribeTargetHealthAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

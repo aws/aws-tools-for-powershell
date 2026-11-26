@@ -71,7 +71,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2VolumeStatus")]
     [OutputType("Amazon.EC2.Model.VolumeStatusItem")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVolumeStatus API operation.", Operation = new[] {"DescribeVolumeStatus"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVolumeStatusResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVolumeStatus API operation.", Operation = new[] {"DescribeVolumeStatus"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVolumeStatusResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VolumeStatusItem or Amazon.EC2.Model.DescribeVolumeStatusResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.VolumeStatusItem objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVolumeStatusResponse) can be returned by specifying '-Select *'."
@@ -97,16 +97,19 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Filter
         /// <summary>
         /// <para>
-        /// <para>The filters.</para><ul><li><para><c>action.code</c> - The action code for the event (for example, <c>enable-volume-io</c>).</para></li><li><para><c>action.description</c> - A description of the action.</para></li><li><para><c>action.event-id</c> - The event ID associated with the action.</para></li><li><para><c>availability-zone</c> - The Availability Zone of the instance.</para></li><li><para><c>event.description</c> - A description of the event.</para></li><li><para><c>event.event-id</c> - The event ID.</para></li><li><para><c>event.event-type</c> - The event type (for <c>io-enabled</c>: <c>passed</c> |
+        /// <para>The filters.</para><ul><li><para><c>action.code</c> - The action code for the event (for example, <c>enable-volume-io</c>).</para></li><li><para><c>action.description</c> - A description of the action.</para></li><li><para><c>action.event-id</c> - The event ID associated with the action.</para></li><li><para><c>attachment-status.instance-id</c> - The ID of the instance that the volume is
+        /// attached to.</para></li><li><para><c>attachment-status.io-performance</c> - The I/O performance status of the volume's
+        /// attachment to the instance.</para></li><li><para><c>availability-zone</c> - The Availability Zone of the instance.</para></li><li><para><c>event.description</c> - A description of the event.</para></li><li><para><c>event.event-id</c> - The event ID.</para></li><li><para><c>event.event-type</c> - The event type (for <c>io-enabled</c>: <c>passed</c> |
         /// <c>failed</c>; for <c>io-performance</c>: <c>io-performance:degraded</c> | <c>io-performance:severely-degraded</c>
         /// | <c>io-performance:stalled</c>).</para></li><li><para><c>event.not-after</c> - The latest end time for the event.</para></li><li><para><c>event.not-before</c> - The earliest start time for the event.</para></li><li><para><c>volume-status.details-name</c> - The cause for <c>volume-status.status</c> (<c>io-enabled</c>
         /// | <c>io-performance</c>).</para></li><li><para><c>volume-status.details-status</c> - The status of <c>volume-status.details-name</c>
         /// (for <c>io-enabled</c>: <c>passed</c> | <c>failed</c>; for <c>io-performance</c>:
         /// <c>normal</c> | <c>degraded</c> | <c>severely-degraded</c> | <c>stalled</c>).</para></li><li><para><c>volume-status.status</c> - The status of the volume (<c>ok</c> | <c>impaired</c>
         /// | <c>warning</c> | <c>insufficient-data</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -132,9 +135,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the volumes.</para><para>Default: Describes all your volumes.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -433,7 +437,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVolumeStatusResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVolumeStatusRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVolumeStatus");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVolumeStatus");
             try
             {
                 return client.DescribeVolumeStatusAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

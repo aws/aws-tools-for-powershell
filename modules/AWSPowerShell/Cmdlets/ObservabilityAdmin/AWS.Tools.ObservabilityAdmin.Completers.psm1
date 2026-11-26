@@ -80,6 +80,26 @@ $CWOADMN_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.ObservabilityAdmin.CentralizeWithDataProtection
+        {
+            ($_ -eq "New-CWOADMNCentralizationRuleForOrganization/Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection") -Or
+            ($_ -eq "Update-CWOADMNCentralizationRuleForOrganization/Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.DeletionProtection
+        {
+            ($_ -eq "New-CWOADMNCentralizationRuleForOrganization/Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection") -Or
+            ($_ -eq "Update-CWOADMNCentralizationRuleForOrganization/Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection")
+        }
+        {
+            $v = "ENABLED"
+            break
+        }
+
         # Amazon.ObservabilityAdmin.DestinationType
         {
             ($_ -eq "New-CWOADMNTelemetryRule/DestinationConfiguration_DestinationType") -Or
@@ -176,7 +196,14 @@ $CWOADMN_Completers = {
             ($_ -eq "Update-CWOADMNTelemetryRuleForOrganization/Rule_ResourceType")
         }
         {
-            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
+            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::CloudWatchOmni","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::NetworkFirewall::Firewall","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.SetupFormat
+        "Get-CWOADMNConnectorTelemetrySetup/Format"
+        {
+            $v = "BICEP"
             break
         }
 
@@ -212,7 +239,21 @@ $CWOADMN_Completers = {
             ($_ -eq "Update-CWOADMNTelemetryRuleForOrganization/Rule_TelemetryType")
         }
         {
-            $v = "Logs","Metrics","Traces"
+            $v = "Insights","Logs","Metrics","Traces"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.ThirdPartyTelemetryEnrichmentStatus
+        "Get-CWOADMNThirdPartyTelemetryEnrichmentList/Status"
+        {
+            $v = "Impaired","Initializing","Running","Stopped"
+            break
+        }
+
+        # Amazon.ObservabilityAdmin.ThirdPartyTelemetrySource
+        "Get-CWOADMNThirdPartyTelemetryEnrichmentList/TelemetrySource"
+        {
+            $v = "Azure"
             break
         }
 
@@ -240,16 +281,21 @@ $CWOADMN_map = @{
     "DestinationConfiguration_DestinationType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "ELBLoadBalancerLoggingParameters_OutputFormat"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "Encryption_SseAlgorithm"=@("New-CWOADMNS3TableIntegration")
+    "Format"=@("Get-CWOADMNConnectorTelemetrySetup")
     "LoggingFilter_DefaultBehavior"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "LogsEncryptionConfiguration_EncryptionConflictResolutionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "LogsEncryptionConfiguration_EncryptionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
+    "Rule_Destination_DestinationLogsConfiguration_LogGroupDeletionProtection"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_Destination_DestinationLogsConfiguration_LogsEncryptionConfiguration_EncryptionScope"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_Destination_DestinationLogsConfiguration_TagPropagationConfiguration_TagConflictResolutionStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_DestinationConfiguration_MskMonitoringParameters_EnhancedMonitoring"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "Rule_ResourceType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
+    "Rule_Source_SourceLogsConfiguration_CentralizeWithDataProtection"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
     "Rule_TelemetryType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
     "SignalType"=@("Test-CWOADMNTelemetryPipeline")
     "SourceLogsConfiguration_EncryptedLogGroupStrategy"=@("New-CWOADMNCentralizationRuleForOrganization","Update-CWOADMNCentralizationRuleForOrganization")
+    "Status"=@("Get-CWOADMNThirdPartyTelemetryEnrichmentList")
+    "TelemetrySource"=@("Get-CWOADMNThirdPartyTelemetryEnrichmentList")
     "WAFLoggingParameters_LogType"=@("New-CWOADMNTelemetryRule","New-CWOADMNTelemetryRuleForOrganization","Update-CWOADMNTelemetryRule","Update-CWOADMNTelemetryRuleForOrganization")
 }
 
@@ -304,18 +350,23 @@ $CWOADMN_SelectCompleters = {
 
 $CWOADMN_SelectMap = @{
     "Select"=@("New-CWOADMNCentralizationRuleForOrganization",
+               "New-CWOADMNConnector",
                "New-CWOADMNDatasetIntegration",
                "New-CWOADMNS3TableIntegration",
                "New-CWOADMNTelemetryPipeline",
                "New-CWOADMNTelemetryRule",
                "New-CWOADMNTelemetryRuleForOrganization",
                "Remove-CWOADMNCentralizationRuleForOrganization",
+               "Remove-CWOADMNConnector",
                "Remove-CWOADMNDatasetIntegration",
                "Remove-CWOADMNS3TableIntegration",
                "Remove-CWOADMNTelemetryPipeline",
                "Remove-CWOADMNTelemetryRule",
                "Remove-CWOADMNTelemetryRuleForOrganization",
                "Get-CWOADMNCentralizationRuleForOrganization",
+               "Get-CWOADMNConnector",
+               "Get-CWOADMNConnectorTelemetryManifest",
+               "Get-CWOADMNConnectorTelemetrySetup",
                "Get-CWOADMNDatasetIntegration",
                "Get-CWOADMNS3TableIntegration",
                "Get-CWOADMNTelemetryEnrichmentStatus",
@@ -324,8 +375,11 @@ $CWOADMN_SelectMap = @{
                "Get-CWOADMNTelemetryPipeline",
                "Get-CWOADMNTelemetryRule",
                "Get-CWOADMNTelemetryRuleForOrganization",
+               "Get-CWOADMNThirdPartyTelemetryEnrichment",
                "Get-CWOADMNCentralizationRulesForOrganizationList",
+               "Get-CWOADMNConnectorList",
                "Get-CWOADMNDatasetIntegrationList",
+               "Get-CWOADMNResourcesByConnectorList",
                "Get-CWOADMNResourceTelemetryList",
                "Get-CWOADMNResourceTelemetryForOrganizationList",
                "Get-CWOADMNS3TableIntegrationList",
@@ -333,12 +387,17 @@ $CWOADMN_SelectMap = @{
                "Get-CWOADMNTelemetryPipelineList",
                "Get-CWOADMNTelemetryRuleList",
                "Get-CWOADMNTelemetryRulesForOrganizationList",
+               "Get-CWOADMNThirdPartyTelemetryEnrichmentList",
+               "Write-CWOADMNConnectorTelemetryManifest",
                "Start-CWOADMNTelemetryEnrichment",
                "Start-CWOADMNTelemetryEvaluation",
                "Start-CWOADMNTelemetryEvaluationForOrganization",
+               "Start-CWOADMNTelemetryPipelineRefresh",
+               "Start-CWOADMNThirdPartyTelemetryEnrichment",
                "Stop-CWOADMNTelemetryEnrichment",
                "Stop-CWOADMNTelemetryEvaluation",
                "Stop-CWOADMNTelemetryEvaluationForOrganization",
+               "Stop-CWOADMNThirdPartyTelemetryEnrichment",
                "Add-CWOADMNResourceTag",
                "Test-CWOADMNTelemetryPipeline",
                "Remove-CWOADMNResourceTag",

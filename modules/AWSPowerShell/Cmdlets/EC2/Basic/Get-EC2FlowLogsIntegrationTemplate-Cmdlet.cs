@@ -45,12 +45,13 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </para></li><li><para>
     /// Create a set of named queries in Athena that you can use to get started quickly
     /// </para></li></ul><note><para><c>GetFlowLogsIntegrationTemplate</c> does not support integration between Amazon
-    /// Web Services Transit Gateway Flow Logs and Amazon Athena.
+    /// Web Services Transit Gateway Flow Logs or Amazon Web Services Cloud WAN Flow Logs
+    /// and Amazon Athena.
     /// </para></note>
     /// </summary>
     [Cmdlet("Get", "EC2FlowLogsIntegrationTemplate")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetFlowLogsIntegrationTemplate API operation.", Operation = new[] {"GetFlowLogsIntegrationTemplate"}, SelectReturnType = typeof(Amazon.EC2.Model.GetFlowLogsIntegrationTemplateResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetFlowLogsIntegrationTemplate API operation.", Operation = new[] {"GetFlowLogsIntegrationTemplate"}, SelectReturnType = typeof(Amazon.EC2.Model.GetFlowLogsIntegrationTemplateResponse))]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.GetFlowLogsIntegrationTemplateResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.EC2.Model.GetFlowLogsIntegrationTemplateResponse) can be returned by specifying '-Select *'."
@@ -65,9 +66,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>Information about the integration with Amazon Athena.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -254,7 +256,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetFlowLogsIntegrationTemplateResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetFlowLogsIntegrationTemplateRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetFlowLogsIntegrationTemplate");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetFlowLogsIntegrationTemplate");
             try
             {
                 return client.GetFlowLogsIntegrationTemplateAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

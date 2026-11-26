@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
     /// </summary>
     [Cmdlet("New", "WAF2RuleGroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.WAFV2.Model.RuleGroupSummary")]
-    [AWSCmdlet("Calls the AWS WAF V2 CreateRuleGroup API operation.", Operation = new[] {"CreateRuleGroup"}, SelectReturnType = typeof(Amazon.WAFV2.Model.CreateRuleGroupResponse))]
+    [AWSCmdlet("Calls the AWS WAFV2 CreateRuleGroup API operation.", Operation = new[] {"CreateRuleGroup"}, SelectReturnType = typeof(Amazon.WAFV2.Model.CreateRuleGroupResponse))]
     [AWSCmdletOutput("Amazon.WAFV2.Model.RuleGroupSummary or Amazon.WAFV2.Model.CreateRuleGroupResponse",
         "This cmdlet returns an Amazon.WAFV2.Model.RuleGroupSummary object.",
         "The service call response (type Amazon.WAFV2.Model.CreateRuleGroupResponse) can be returned by specifying '-Select *'."
@@ -100,13 +100,33 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         public System.Boolean? VisibilityConfig_CloudWatchMetricsEnabled { get; set; }
         #endregion
         
+        #region Parameter MonetizationConfig_ConnectedAccountConfig
+        /// <summary>
+        /// <para>
+        /// <para>The connected account configurations for settling AI bot payments through a connected
+        /// account with a supported third-party payment provider (Stripe), as an alternative
+        /// to the self-managed wallets in <c>CryptoConfig</c>. You can provide <c>CryptoConfig</c>,
+        /// <c>ConnectedAccountConfigs</c>, or both; however, a given blockchain network (chain)
+        /// can be used by only one of them. Currently supports exactly one connected account.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("MonetizationConfig_ConnectedAccountConfigs")]
+        public Amazon.WAFV2.Model.ConnectedAccountConfig[] MonetizationConfig_ConnectedAccountConfig { get; set; }
+        #endregion
+        
         #region Parameter MonetizationConfig_CurrencyMode
         /// <summary>
         /// <para>
-        /// <para>Specifies whether the configuration uses real or test currency. Set to <c>REAL</c>
-        /// to settle payments in USDC on production blockchain networks (Base, Solana). Set to
-        /// <c>TEST</c> to settle on testnet networks (Base Sepolia, Solana Devnet) with tokens
-        /// that have no monetary value. If not specified, defaults to <c>REAL</c>.</para>
+        /// <para>Specifies whether the configuration uses real or test currency. If not specified,
+        /// defaults to <c>REAL</c>. Connected account configurations support production settlement
+        /// only; <c>TEST</c> is not supported when <c>ConnectedAccountConfigs</c> is present.</para><para>Valid values:</para><ul><li><para><c>REAL</c> - Settle payments in USDC on production blockchain networks (Base, Solana).</para></li><li><para><c>TEST</c> - Settle on testnet networks (Base Sepolia, Solana Devnet) with tokens
+        /// that have no monetary value.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -123,9 +143,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// web requests and responses in WAF</a> in the <i>WAF Developer Guide</i>. </para><para>For information about the limits on count and size for custom request and response
         /// settings, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/limits.html">WAF
         /// quotas</a> in the <i>WAF Developer Guide</i>. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -188,9 +209,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>The blockchain payment networks configured to receive payments. You can specify 1
         /// to 2 networks. All networks must be in the same environment-either all production
         /// networks (Base, Solana) or all test networks (Base Sepolia, Solana Devnet).</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -205,9 +227,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <para>The <a>Rule</a> statements used to identify the web requests that you want to manage.
         /// Each rule includes one top-level statement that WAF uses to identify matching web
         /// requests, and parameters that govern how WAF handles them. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -261,9 +284,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <summary>
         /// <para>
         /// <para>An array of key:value pairs to associate with the resource.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -334,6 +358,10 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
                 }
             }
             context.Description = this.Description;
+            if (this.MonetizationConfig_ConnectedAccountConfig != null)
+            {
+                context.MonetizationConfig_ConnectedAccountConfig = new List<Amazon.WAFV2.Model.ConnectedAccountConfig>(this.MonetizationConfig_ConnectedAccountConfig);
+            }
             if (this.MonetizationConfig_CryptoConfig_PaymentNetwork != null)
             {
                 context.MonetizationConfig_CryptoConfig_PaymentNetwork = new List<Amazon.WAFV2.Model.PaymentNetwork>(this.MonetizationConfig_CryptoConfig_PaymentNetwork);
@@ -414,6 +442,16 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
              // populate MonetizationConfig
             var requestMonetizationConfigIsNull = true;
             request.MonetizationConfig = new Amazon.WAFV2.Model.MonetizationConfig();
+            List<Amazon.WAFV2.Model.ConnectedAccountConfig> requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig = null;
+            if (cmdletContext.MonetizationConfig_ConnectedAccountConfig != null)
+            {
+                requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig = cmdletContext.MonetizationConfig_ConnectedAccountConfig;
+            }
+            if (requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig != null)
+            {
+                request.MonetizationConfig.ConnectedAccountConfigs = requestMonetizationConfig_monetizationConfig_ConnectedAccountConfig;
+                requestMonetizationConfigIsNull = false;
+            }
             Amazon.WAFV2.CurrencyMode requestMonetizationConfig_monetizationConfig_CurrencyMode = null;
             if (cmdletContext.MonetizationConfig_CurrencyMode != null)
             {
@@ -544,7 +582,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         
         private Amazon.WAFV2.Model.CreateRuleGroupResponse CallAWSServiceOperation(IAmazonWAFV2 client, Amazon.WAFV2.Model.CreateRuleGroupRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAF V2", "CreateRuleGroup");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS WAFV2", "CreateRuleGroup");
             try
             {
                 return client.CreateRuleGroupAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -567,6 +605,7 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
             public System.Int64? Capacity { get; set; }
             public Dictionary<System.String, Amazon.WAFV2.Model.CustomResponseBody> CustomResponseBody { get; set; }
             public System.String Description { get; set; }
+            public List<Amazon.WAFV2.Model.ConnectedAccountConfig> MonetizationConfig_ConnectedAccountConfig { get; set; }
             public List<Amazon.WAFV2.Model.PaymentNetwork> MonetizationConfig_CryptoConfig_PaymentNetwork { get; set; }
             public Amazon.WAFV2.CurrencyMode MonetizationConfig_CurrencyMode { get; set; }
             public System.String Name { get; set; }

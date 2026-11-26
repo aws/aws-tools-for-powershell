@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("New", "S3CAccessGrantsInstance", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse")]
-    [AWSCmdlet("Calls the Amazon S3 Control CreateAccessGrantsInstance API operation.", Operation = new[] {"CreateAccessGrantsInstance"}, SelectReturnType = typeof(Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control CreateAccessGrantsInstance API operation.", Operation = new[] {"CreateAccessGrantsInstance"}, SelectReturnType = typeof(Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse))]
     [AWSCmdletOutput("Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse",
         "This cmdlet returns an Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse object containing multiple properties."
     )]
@@ -94,9 +94,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <para>The Amazon Web Services resource tags that you are adding to the S3 Access Grants
         /// instance. Each tag is a label consisting of a user-defined key and value. Tags can
         /// help you manage, identify, organize, search for, and filter resources. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -226,7 +227,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.CreateAccessGrantsInstanceResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.CreateAccessGrantsInstanceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "CreateAccessGrantsInstance");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "CreateAccessGrantsInstance");
             try
             {
                 return client.CreateAccessGrantsInstanceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2CoipPoolUsage")]
     [OutputType("Amazon.EC2.Model.GetCoipPoolUsageResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetCoipPoolUsage API operation.", Operation = new[] {"GetCoipPoolUsage"}, SelectReturnType = typeof(Amazon.EC2.Model.GetCoipPoolUsageResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetCoipPoolUsage API operation.", Operation = new[] {"GetCoipPoolUsage"}, SelectReturnType = typeof(Amazon.EC2.Model.GetCoipPoolUsageResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.GetCoipPoolUsageResponse",
         "This cmdlet returns an Amazon.EC2.Model.GetCoipPoolUsageResponse object containing multiple properties."
     )]
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>One or more filters.</para><ul><li><para><c>coip-address-usage.allocation-id</c> - The allocation ID of the address.</para></li><li><para><c>coip-address-usage.aws-account-id</c> - The ID of the Amazon Web Services account
         /// that is using the customer-owned IP address.</para></li><li><para><c>coip-address-usage.aws-service</c> - The Amazon Web Services service that is using
         /// the customer-owned IP address.</para></li><li><para><c>coip-address-usage.co-ip</c> - The customer-owned IP address.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -263,7 +264,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetCoipPoolUsageResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetCoipPoolUsageRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetCoipPoolUsage");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetCoipPoolUsage");
             try
             {
                 return client.GetCoipPoolUsageAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

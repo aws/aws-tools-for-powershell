@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMComplianceItemList")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.ComplianceItem")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListComplianceItems API operation.", Operation = new[] {"ListComplianceItems"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListComplianceItemsResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListComplianceItems API operation.", Operation = new[] {"ListComplianceItems"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListComplianceItemsResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.ComplianceItem or Amazon.SimpleSystemsManagement.Model.ListComplianceItemsResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.ComplianceItem objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListComplianceItemsResponse) can be returned by specifying '-Select *'."
@@ -51,9 +51,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more compliance filters. Use a filter to return a more specific list of results.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -67,9 +68,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>The ID for the resources from which to get compliance information. Currently, you
         /// can only specify one resource ID.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -83,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>The type of resource from which to get compliance information. Currently, the only
         /// supported resource type is <c>ManagedInstance</c>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -395,7 +398,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListComplianceItemsResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListComplianceItemsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListComplianceItems");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListComplianceItems");
             try
             {
                 return client.ListComplianceItemsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

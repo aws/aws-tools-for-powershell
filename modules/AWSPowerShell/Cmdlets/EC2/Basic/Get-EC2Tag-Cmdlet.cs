@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2Tag")]
     [OutputType("Amazon.EC2.Model.TagDescription")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeTags API operation.", Operation = new[] {"DescribeTags"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTagsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeTags API operation.", Operation = new[] {"DescribeTags"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeTagsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TagDescription or Amazon.EC2.Model.DescribeTagsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TagDescription objects.",
         "The service call response (type Amazon.EC2.Model.DescribeTagsResponse) can be returned by specifying '-Select *'."
@@ -75,9 +75,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>The filters.</para><ul><li><para><c>key</c> - The tag key.</para></li><li><para><c>resource-id</c> - The ID of the resource.</para></li><li><para><c>resource-type</c> - The resource type. For a list of possible values, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TagSpecification.html">TagSpecification</a>.</para></li><li><para><c>tag</c>:&lt;key&gt; - The key/value combination of the tag. For example, specify
         /// "tag:Owner" for the filter name and "TeamA" for the filter value to find resources
         /// with the tag "Owner=TeamA".</para></li><li><para><c>value</c> - The tag value.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -355,7 +356,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeTagsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeTagsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeTags");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeTags");
             try
             {
                 return client.DescribeTagsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

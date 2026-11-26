@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMAssociationExecutionTarget")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.AssociationExecutionTarget")]
-    [AWSCmdlet("Calls the AWS Systems Manager DescribeAssociationExecutionTargets API operation.", Operation = new[] {"DescribeAssociationExecutionTargets"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) DescribeAssociationExecutionTargets API operation.", Operation = new[] {"DescribeAssociationExecutionTargets"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.AssociationExecutionTarget or Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.AssociationExecutionTarget objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsResponse) can be returned by specifying '-Select *'."
@@ -83,9 +83,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>Filters for the request. You can specify the following filters and values.</para><para>Status (EQUAL)</para><para>ResourceId (EQUAL)</para><para>ResourceType (EQUAL)</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -401,7 +402,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.DescribeAssociationExecutionTargetsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "DescribeAssociationExecutionTargets");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "DescribeAssociationExecutionTargets");
             try
             {
                 return client.DescribeAssociationExecutionTargetsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

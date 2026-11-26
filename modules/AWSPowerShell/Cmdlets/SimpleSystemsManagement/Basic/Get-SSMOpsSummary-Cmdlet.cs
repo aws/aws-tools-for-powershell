@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMOpsSummary")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.OpsEntity")]
-    [AWSCmdlet("Calls the AWS Systems Manager GetOpsSummary API operation.", Operation = new[] {"GetOpsSummary"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetOpsSummaryResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) GetOpsSummary API operation.", Operation = new[] {"GetOpsSummary"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.GetOpsSummaryResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.OpsEntity or Amazon.SimpleSystemsManagement.Model.GetOpsSummaryResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.OpsEntity objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.GetOpsSummaryResponse) can be returned by specifying '-Select *'."
@@ -53,9 +53,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>Optional aggregators that return counts of OpsData based on one or more expressions.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -68,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>Optional filters used to scope down the returned OpsData. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -83,9 +85,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>The OpsData data type to return.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -414,7 +417,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.GetOpsSummaryResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.GetOpsSummaryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "GetOpsSummary");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "GetOpsSummary");
             try
             {
                 return client.GetOpsSummaryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

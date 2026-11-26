@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMNode")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.Node")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListNodes API operation.", Operation = new[] {"ListNodes"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListNodesResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListNodes API operation.", Operation = new[] {"ListNodes"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListNodesResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.Node or Amazon.SimpleSystemsManagement.Model.ListNodesResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.Node objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListNodesResponse) can be returned by specifying '-Select *'."
@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more filters. Use a filter to return a more specific list of managed nodes.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -235,7 +236,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListNodesResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListNodesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListNodes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListNodes");
             try
             {
                 return client.ListNodesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

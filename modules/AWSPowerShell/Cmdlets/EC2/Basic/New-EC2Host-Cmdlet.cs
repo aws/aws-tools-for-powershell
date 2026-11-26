@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2Host", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) AllocateHosts API operation.", Operation = new[] {"AllocateHosts"}, SelectReturnType = typeof(Amazon.EC2.Model.AllocateHostsResponse), LegacyAlias="New-EC2Hosts")]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud AllocateHosts API operation.", Operation = new[] {"AllocateHosts"}, SelectReturnType = typeof(Amazon.EC2.Model.AllocateHostsResponse), LegacyAlias="New-EC2Hosts")]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.AllocateHostsResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.EC2.Model.AllocateHostsResponse) can be returned by specifying '-Select *'."
@@ -69,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// the Dedicated Hosts in a Region, omit this parameter.</para><ul><li><para>If you specify this parameter, you can omit <b>Quantity</b>. In this case, Amazon
         /// EC2 allocates a Dedicated Host on each specified hardware asset.</para></li><li><para>If you specify both <b>AssetIds</b> and <b>Quantity</b>, then the value for <b>Quantity</b>
         /// must be equal to the number of asset IDs specified.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -198,9 +199,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply to the Dedicated Host during creation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -404,7 +406,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.AllocateHostsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.AllocateHostsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "AllocateHosts");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "AllocateHosts");
             try
             {
                 return client.AllocateHostsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2TransitGatewayConnectPeer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.TransitGatewayConnectPeer")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateTransitGatewayConnectPeer API operation.", Operation = new[] {"CreateTransitGatewayConnectPeer"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateTransitGatewayConnectPeerResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateTransitGatewayConnectPeer API operation.", Operation = new[] {"CreateTransitGatewayConnectPeer"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateTransitGatewayConnectPeerResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayConnectPeer or Amazon.EC2.Model.CreateTransitGatewayConnectPeerResponse",
         "This cmdlet returns an Amazon.EC2.Model.TransitGatewayConnectPeer object.",
         "The service call response (type Amazon.EC2.Model.CreateTransitGatewayConnectPeerResponse) can be returned by specifying '-Select *'."
@@ -74,9 +74,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// size /29 IPv4 CIDR block from the <c>169.254.0.0/16</c> range. The first address from
         /// the range must be configured on the appliance as the BGP IP address. You can also
         /// optionally specify a size /125 IPv6 CIDR block from the <c>fd00::/8</c> range.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -123,9 +124,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply to the Connect peer.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -335,7 +337,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateTransitGatewayConnectPeerResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateTransitGatewayConnectPeerRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateTransitGatewayConnectPeer");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateTransitGatewayConnectPeer");
             try
             {
                 return client.CreateTransitGatewayConnectPeerAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

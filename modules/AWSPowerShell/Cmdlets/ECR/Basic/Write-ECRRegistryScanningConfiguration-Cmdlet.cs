@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
     /// </summary>
     [Cmdlet("Write", "ECRRegistryScanningConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ECR.Model.RegistryScanningConfiguration")]
-    [AWSCmdlet("Calls the Amazon EC2 Container Registry PutRegistryScanningConfiguration API operation.", Operation = new[] {"PutRegistryScanningConfiguration"}, SelectReturnType = typeof(Amazon.ECR.Model.PutRegistryScanningConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Container Registry PutRegistryScanningConfiguration API operation.", Operation = new[] {"PutRegistryScanningConfiguration"}, SelectReturnType = typeof(Amazon.ECR.Model.PutRegistryScanningConfigurationResponse))]
     [AWSCmdletOutput("Amazon.ECR.Model.RegistryScanningConfiguration or Amazon.ECR.Model.PutRegistryScanningConfigurationResponse",
         "This cmdlet returns an Amazon.ECR.Model.RegistryScanningConfiguration object.",
         "The service call response (type Amazon.ECR.Model.PutRegistryScanningConfigurationResponse) can be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>
         /// <para>The scanning rules to use for the registry. A scanning rule is used to determine which
         /// repository filters are used and at what frequency scanning will occur.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -188,7 +189,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         
         private Amazon.ECR.Model.PutRegistryScanningConfigurationResponse CallAWSServiceOperation(IAmazonECR client, Amazon.ECR.Model.PutRegistryScanningConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EC2 Container Registry", "PutRegistryScanningConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Registry", "PutRegistryScanningConfiguration");
             try
             {
                 return client.PutRegistryScanningConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

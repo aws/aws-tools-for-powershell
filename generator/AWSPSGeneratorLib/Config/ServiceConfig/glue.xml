@@ -176,6 +176,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateDataQualityEvaluationConfig" OutputProperty="*" Verb="New" Noun="DataQualityEvaluationConfig" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateDataQualityRuleset" OutputProperty="Name" Verb="New" Noun="DataQualityRuleset" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -313,11 +317,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DeleteAssetType" Verb="Remove" Noun="AssetType" ShouldProcessTarget="Identifier" PipelineParameter="Identifier" NoPipelineParameter="false">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="DeleteAttachment" OutputProperty="AssetIdentifier" Verb="Remove" Noun="Attachment" ShouldProcessTarget="AttachmentName" PipelineParameter="" NoPipelineParameter="true">
+        <ServiceOperation MethodName="DeleteAttachment" OutputProperty="AssetId" Verb="Remove" Noun="Attachment" ShouldProcessTarget="AttachmentName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -362,6 +362,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteDatabase" Verb="Remove" Noun="Database" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDataQualityEvaluationConfig" Verb="Remove" Noun="DataQualityEvaluationConfig" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -597,6 +601,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetDataQualityEvaluationConfig" OutputProperty="*" Verb="Get" Noun="DataQualityEvaluationConfig" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetDataQualityModel" OutputProperty="*" Verb="Get" Noun="DataQualityModel" PipelineParameter="ProfileId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -678,6 +686,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetJobs" OutputProperty="Jobs" Verb="Get" Noun="JobList" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetJobUpgradeAnalysis" OutputProperty="*" Verb="Get" Noun="JobUpgradeAnalysis" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -887,6 +899,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListDataQualityEvaluationConfigs" OutputProperty="DataQualityEvaluationConfigs" Verb="Get" Noun="DataQualityEvaluationConfigList" PipelineParameter="Level" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListDataQualityResults" OutputProperty="Results" Verb="Get" Noun="DataQualityResultList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params>
                 <Param Name="Filter_DataSource_DataQualityGlueTable_AdditionalOptions" NewName="DataQualityGlueTable_AdditionalOption" />
@@ -1043,12 +1059,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="PutAsset" OutputProperty="*" Verb="Write" Noun="Asset" ShouldProcessTarget="AssetTypeId" PipelineParameter="" NoPipelineParameter="true">
-            <Params />
-            <TypesNotToFlatten />
-        </ServiceOperation>
-        <ServiceOperation MethodName="PutAssetType" OutputProperty="*" Verb="Write" Noun="AssetType" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
-            <Params />
+        <ServiceOperation MethodName="PutAsset" OutputProperty="*" Verb="Write" Noun="Asset" ShouldProcessTarget="AssetTypeIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params>
+                <Param Name="AssetTypeIdentifier" NewName="AssetTypeId" />
+            </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutAttachment" OutputProperty="*" Verb="Write" Noun="Attachment" ShouldProcessTarget="AttachmentName" PipelineParameter="" NoPipelineParameter="true">
@@ -1065,8 +1079,12 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="PutDataCatalogExportConfiguration" OutputProperty="*" Verb="Write" Noun="DataCatalogExportConfiguration" ShouldProcessTarget="ExportSetting" PipelineParameter="ExportSetting" NoPipelineParameter="false">
-            <Params />
+        <ServiceOperation MethodName="PutDataCatalogExportConfiguration" OutputProperty="*" Verb="Write" Noun="DataCatalogExportConfiguration" ShouldProcessTarget="Assets_S3TablesExport" PipelineParameter="Assets_S3TablesExport" NoPipelineParameter="false">
+            <Params>
+                <Param Name="Assets_S3TablesExport" NewName="ExportSetting" />
+                <Param Name="S3TablesConfiguration_EncryptionConfiguration_KmsKeyArn" NewName="EncryptionConfiguration_KmsKeyArn" />
+                <Param Name="S3TablesConfiguration_EncryptionConfiguration_SseAlgorithm" NewName="EncryptionConfiguration_SseAlgorithm" />
+            </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutDataQualityProfileAnnotation" Verb="Write" Noun="DataQualityProfileAnnotation" ShouldProcessTarget="ProfileId" PipelineParameter="ProfileId" NoPipelineParameter="false" LegacyV4Pagination="true">
@@ -1189,6 +1207,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="StartJobUpgradeAnalysis" OutputProperty="*" Verb="Start" Noun="JobUpgradeAnalysis" ShouldProcessTarget="JobName" PipelineParameter="JobName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="StartMaterializedViewRefreshTaskRun" OutputProperty="MaterializedViewRefreshTaskRunId" Verb="Start" Noun="MaterializedViewRefreshTaskRun" ShouldProcessTarget="CatalogId,DatabaseName,TableName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -1222,6 +1244,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StopCrawlerSchedule" Verb="Stop" Noun="CrawlerSchedule" ShouldProcessTarget="CrawlerName" PipelineParameter="CrawlerName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StopJobUpgradeAnalysis" Verb="Stop" Noun="JobUpgradeAnalysis" ShouldProcessTarget="AnalysisId,JobName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1326,6 +1352,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateDatabase" Verb="Update" Noun="Database" ShouldProcessTarget="Name" PipelineParameter="DatabaseInput" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateDataQualityEvaluationConfig" OutputProperty="*" Verb="Update" Noun="DataQualityEvaluationConfig" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

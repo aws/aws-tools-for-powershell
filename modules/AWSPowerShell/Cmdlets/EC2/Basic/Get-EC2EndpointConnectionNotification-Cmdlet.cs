@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2EndpointConnectionNotification")]
     [OutputType("Amazon.EC2.Model.ConnectionNotification")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeVpcEndpointConnectionNotifications API operation.", Operation = new[] {"DescribeVpcEndpointConnectionNotifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeVpcEndpointConnectionNotifications API operation.", Operation = new[] {"DescribeVpcEndpointConnectionNotifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ConnectionNotification or Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ConnectionNotification objects.",
         "The service call response (type Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsResponse) can be returned by specifying '-Select *'."
@@ -72,9 +72,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>connection-notification-arn</c> - The ARN of the SNS topic for the notification.</para></li><li><para><c>connection-notification-id</c> - The ID of the notification.</para></li><li><para><c>connection-notification-state</c> - The state of the notification (<c>Enabled</c>
         /// | <c>Disabled</c>).</para></li><li><para><c>connection-notification-type</c> - The type of notification (<c>Topic</c>).</para></li><li><para><c>service-id</c> - The ID of the endpoint service.</para></li><li><para><c>vpc-endpoint-id</c> - The ID of the VPC endpoint.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -359,7 +360,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeVpcEndpointConnectionNotificationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeVpcEndpointConnectionNotifications");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeVpcEndpointConnectionNotifications");
             try
             {
                 return client.DescribeVpcEndpointConnectionNotificationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

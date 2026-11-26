@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2VpnConcentrator", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.VpnConcentrator")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateVpnConcentrator API operation.", Operation = new[] {"CreateVpnConcentrator"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateVpnConcentratorResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateVpnConcentrator API operation.", Operation = new[] {"CreateVpnConcentrator"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateVpnConcentratorResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.VpnConcentrator or Amazon.EC2.Model.CreateVpnConcentratorResponse",
         "This cmdlet returns an Amazon.EC2.Model.VpnConcentrator object.",
         "The service call response (type Amazon.EC2.Model.CreateVpnConcentratorResponse) can be returned by specifying '-Select *'."
@@ -61,9 +61,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The tags to apply to the VPN concentrator during creation.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -225,7 +226,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateVpnConcentratorResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateVpnConcentratorRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateVpnConcentrator");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateVpnConcentrator");
             try
             {
                 return client.CreateVpnConcentratorAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

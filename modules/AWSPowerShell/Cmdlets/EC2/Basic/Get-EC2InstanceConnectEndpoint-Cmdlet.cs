@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2InstanceConnectEndpoint")]
     [OutputType("Amazon.EC2.Model.Ec2InstanceConnectEndpoint")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeInstanceConnectEndpoints API operation.", Operation = new[] {"DescribeInstanceConnectEndpoints"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceConnectEndpointsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeInstanceConnectEndpoints API operation.", Operation = new[] {"DescribeInstanceConnectEndpoints"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeInstanceConnectEndpointsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.Ec2InstanceConnectEndpoint or Amazon.EC2.Model.DescribeInstanceConnectEndpointsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.Ec2InstanceConnectEndpoint objects.",
         "The service call response (type Amazon.EC2.Model.DescribeInstanceConnectEndpointsResponse) can be returned by specifying '-Select *'."
@@ -71,9 +71,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li><li><para><c>tag-value</c> - The value of a tag assigned to the resource. Use this filter to
         /// find all resources that have a tag with a specific value, regardless of tag key.</para></li><li><para><c>vpc-id</c> - The ID of the VPC in which the EC2 Instance Connect Endpoint was
         /// created.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -86,9 +87,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more EC2 Instance Connect Endpoint IDs.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -269,7 +271,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeInstanceConnectEndpointsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeInstanceConnectEndpointsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeInstanceConnectEndpoints");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeInstanceConnectEndpoints");
             try
             {
                 return client.DescribeInstanceConnectEndpointsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

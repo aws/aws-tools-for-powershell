@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2IpamPolicyAllocationRule")]
     [OutputType("Amazon.EC2.Model.IpamPolicyDocument")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetIpamPolicyAllocationRules API operation.", Operation = new[] {"GetIpamPolicyAllocationRules"}, SelectReturnType = typeof(Amazon.EC2.Model.GetIpamPolicyAllocationRulesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetIpamPolicyAllocationRules API operation.", Operation = new[] {"GetIpamPolicyAllocationRules"}, SelectReturnType = typeof(Amazon.EC2.Model.GetIpamPolicyAllocationRulesResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.IpamPolicyDocument or Amazon.EC2.Model.GetIpamPolicyAllocationRulesResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.IpamPolicyDocument objects.",
         "The service call response (type Amazon.EC2.Model.GetIpamPolicyAllocationRulesResponse) can be returned by specifying '-Select *'."
@@ -76,9 +76,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>One or more filters for the allocation rules.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -118,7 +119,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The resource type for which to get the allocation rules.</para><para>The Amazon Web Services service or resource type that can use IP addresses through
-        /// IPAM policies. Supported services and resource types include:</para><ul><li><para>Elastic IP addresses</para></li></ul>
+        /// IPAM policies. Supported services and resource types include:</para><ul><li><para>Elastic IP addresses</para></li><li><para>Application Load Balancers</para></li><li><para>Amazon RDS</para></li><li><para>NAT gateways in regional availability mode</para></li><li><para>Lambda Network Connector</para></li><li><para>Automated Internet Firewall</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -308,7 +309,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetIpamPolicyAllocationRulesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetIpamPolicyAllocationRulesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetIpamPolicyAllocationRules");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetIpamPolicyAllocationRules");
             try
             {
                 return client.GetIpamPolicyAllocationRulesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
     /// </summary>
     [Cmdlet("Get", "HLTHAffectedEntity")]
     [OutputType("Amazon.AWSHealth.Model.AffectedEntity")]
-    [AWSCmdlet("Calls the AWS Health DescribeAffectedEntities API operation.", Operation = new[] {"DescribeAffectedEntities"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeAffectedEntitiesResponse))]
+    [AWSCmdlet("Calls the AWS Health APIs and Notifications DescribeAffectedEntities API operation.", Operation = new[] {"DescribeAffectedEntities"}, SelectReturnType = typeof(Amazon.AWSHealth.Model.DescribeAffectedEntitiesResponse))]
     [AWSCmdletOutput("Amazon.AWSHealth.Model.AffectedEntity or Amazon.AWSHealth.Model.DescribeAffectedEntitiesResponse",
         "This cmdlet returns a collection of Amazon.AWSHealth.Model.AffectedEntity objects.",
         "The service call response (type Amazon.AWSHealth.Model.DescribeAffectedEntitiesResponse) can be returned by specifying '-Select *'."
@@ -65,9 +65,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A list of entity ARNs (unique identifiers).</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -80,9 +81,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A list of IDs for affected entities.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -96,9 +98,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <para>
         /// <para>A list of event ARNs (unique identifiers). For example: <c>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
         /// "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -118,9 +121,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A list of the most recent dates and times that the entity was updated.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -144,9 +148,10 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         /// <summary>
         /// <para>
         /// <para>A list of entity status codes (<c>IMPAIRED</c>, <c>UNIMPAIRED</c>, or <c>UNKNOWN</c>).</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -158,16 +163,19 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         #region Parameter Filter_Tag
         /// <summary>
         /// <para>
-        /// <para>A map of entity tags attached to the affected entity.</para><note><para>Currently, the <c>tags</c> property isn't supported.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// <para>A map of tag keys to lists of tag values. A tag matches when its key is in the map
+        /// and its value is one of the values listed for that key. The filter matches when at
+        /// least one key in the map matches.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Filter_Tags")]
-        public System.Collections.Hashtable[] Filter_Tag { get; set; }
+        public System.Collections.Hashtable Filter_Tag { get; set; }
         #endregion
         
         #region Parameter MaxResult
@@ -272,15 +280,22 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
             }
             if (this.Filter_Tag != null)
             {
-                context.Filter_Tag = new List<Dictionary<System.String, System.String>>();
-                foreach (var hashTable in this.Filter_Tag)
+                context.Filter_Tag = new Dictionary<System.String, List<System.String>>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Filter_Tag.Keys)
                 {
-                    var d = new Dictionary<System.String, System.String>();
-                    foreach (var hashKey in hashTable.Keys)
+                    object hashValue = this.Filter_Tag[hashKey];
+                    if (hashValue == null)
                     {
-                        d.Add((String)hashKey, (String)(hashTable[hashKey]));
+                        context.Filter_Tag.Add((String)hashKey, null);
+                        continue;
                     }
-                    context.Filter_Tag.Add(d);
+                    var enumerable = SafeEnumerable(hashValue);
+                    var valueSet = new List<System.String>();
+                    foreach (var s in enumerable)
+                    {
+                        valueSet.Add((System.String)s);
+                    }
+                    context.Filter_Tag.Add((String)hashKey, valueSet);
                 }
             }
             context.Locale = this.Locale;
@@ -368,7 +383,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
                 request.Filter.StatusCodes = requestFilter_filter_StatusCode;
                 requestFilterIsNull = false;
             }
-            List<Dictionary<System.String, System.String>> requestFilter_filter_Tag = null;
+            Dictionary<System.String, List<System.String>> requestFilter_filter_Tag = null;
             if (cmdletContext.Filter_Tag != null)
             {
                 requestFilter_filter_Tag = cmdletContext.Filter_Tag;
@@ -500,7 +515,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
                 request.Filter.StatusCodes = requestFilter_filter_StatusCode;
                 requestFilterIsNull = false;
             }
-            List<Dictionary<System.String, System.String>> requestFilter_filter_Tag = null;
+            Dictionary<System.String, List<System.String>> requestFilter_filter_Tag = null;
             if (cmdletContext.Filter_Tag != null)
             {
                 requestFilter_filter_Tag = cmdletContext.Filter_Tag;
@@ -612,7 +627,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
         
         private Amazon.AWSHealth.Model.DescribeAffectedEntitiesResponse CallAWSServiceOperation(IAmazonAWSHealth client, Amazon.AWSHealth.Model.DescribeAffectedEntitiesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health", "DescribeAffectedEntities");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health APIs and Notifications", "DescribeAffectedEntities");
             try
             {
                 return client.DescribeAffectedEntitiesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -637,7 +652,7 @@ namespace Amazon.PowerShell.Cmdlets.HLTH
             public List<System.String> Filter_EventArn { get; set; }
             public List<Amazon.AWSHealth.Model.DateTimeRange> Filter_LastUpdatedTime { get; set; }
             public List<System.String> Filter_StatusCode { get; set; }
-            public List<Dictionary<System.String, System.String>> Filter_Tag { get; set; }
+            public Dictionary<System.String, List<System.String>> Filter_Tag { get; set; }
             public System.String Locale { get; set; }
             public int? MaxResult { get; set; }
             public System.String NextToken { get; set; }

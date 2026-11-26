@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Export", "EC2TransitGatewayRoute", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) ExportTransitGatewayRoutes API operation.", Operation = new[] {"ExportTransitGatewayRoutes"}, SelectReturnType = typeof(Amazon.EC2.Model.ExportTransitGatewayRoutesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud ExportTransitGatewayRoutes API operation.", Operation = new[] {"ExportTransitGatewayRoutes"}, SelectReturnType = typeof(Amazon.EC2.Model.ExportTransitGatewayRoutesResponse))]
     [AWSCmdletOutput("System.String or Amazon.EC2.Model.ExportTransitGatewayRoutesResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.EC2.Model.ExportTransitGatewayRoutesResponse) can be returned by specifying '-Select *'."
@@ -73,9 +73,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// CIDR filter.</para></li><li><para><c>route-search.supernet-of-match</c> - The routes with a CIDR that encompass the
         /// CIDR filter. For example, if you have 10.0.1.0/29 and 10.0.1.0/31 routes in your route
         /// table and you specify supernet-of-match as 10.0.1.0/30, then the result returns 10.0.1.0/29.</para></li><li><para><c>state</c> - The state of the route (<c>active</c> | <c>blackhole</c>).</para></li><li><para><c>transit-gateway-route-destination-cidr-block</c> - The CIDR range.</para></li><li><para><c>type</c> - The type of route (<c>propagated</c> | <c>static</c>).</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -250,7 +251,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.ExportTransitGatewayRoutesResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.ExportTransitGatewayRoutesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "ExportTransitGatewayRoutes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "ExportTransitGatewayRoutes");
             try
             {
                 return client.ExportTransitGatewayRoutesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

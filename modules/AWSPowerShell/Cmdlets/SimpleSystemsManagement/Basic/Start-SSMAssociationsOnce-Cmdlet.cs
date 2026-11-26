@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Start", "SSMAssociationsOnce", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Systems Manager StartAssociationsOnce API operation.", Operation = new[] {"StartAssociationsOnce"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) StartAssociationsOnce API operation.", Operation = new[] {"StartAssociationsOnce"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceResponse))]
     [AWSCmdletOutput("None or Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceResponse) be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>The association IDs that you want to run immediately and only one time.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -178,7 +179,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.StartAssociationsOnceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "StartAssociationsOnce");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "StartAssociationsOnce");
             try
             {
                 return client.StartAssociationsOnceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

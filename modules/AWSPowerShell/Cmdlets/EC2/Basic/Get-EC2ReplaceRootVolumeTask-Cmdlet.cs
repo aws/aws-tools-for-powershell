@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ReplaceRootVolumeTask")]
     [OutputType("Amazon.EC2.Model.ReplaceRootVolumeTask")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeReplaceRootVolumeTasks API operation.", Operation = new[] {"DescribeReplaceRootVolumeTasks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReplaceRootVolumeTasksResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeReplaceRootVolumeTasks API operation.", Operation = new[] {"DescribeReplaceRootVolumeTasks"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReplaceRootVolumeTasksResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.ReplaceRootVolumeTask or Amazon.EC2.Model.DescribeReplaceRootVolumeTasksResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ReplaceRootVolumeTask objects.",
         "The service call response (type Amazon.EC2.Model.DescribeReplaceRootVolumeTasksResponse) can be returned by specifying '-Select *'."
@@ -63,9 +63,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>Filter to use:</para><ul><li><para><c>instance-id</c> - The ID of the instance for which the root volume replacement
         /// task was created.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -78,9 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The ID of the root volume replacement task to view.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -261,7 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeReplaceRootVolumeTasksResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeReplaceRootVolumeTasksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeReplaceRootVolumeTasks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeReplaceRootVolumeTasks");
             try
             {
                 return client.DescribeReplaceRootVolumeTasksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

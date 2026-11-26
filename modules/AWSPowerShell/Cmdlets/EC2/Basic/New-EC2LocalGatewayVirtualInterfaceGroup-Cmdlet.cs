@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("New", "EC2LocalGatewayVirtualInterfaceGroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) CreateLocalGatewayVirtualInterfaceGroup API operation.", Operation = new[] {"CreateLocalGatewayVirtualInterfaceGroup"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud CreateLocalGatewayVirtualInterfaceGroup API operation.", Operation = new[] {"CreateLocalGatewayVirtualInterfaceGroup"}, SelectReturnType = typeof(Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup or Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupResponse",
         "This cmdlet returns an Amazon.EC2.Model.LocalGatewayVirtualInterfaceGroup object.",
         "The service call response (type Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupResponse) can be returned by specifying '-Select *'."
@@ -99,9 +99,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The tags to apply to the local gateway virtual interface group when the resource is
         /// being created.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -241,7 +242,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.CreateLocalGatewayVirtualInterfaceGroupRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "CreateLocalGatewayVirtualInterfaceGroup");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "CreateLocalGatewayVirtualInterfaceGroup");
             try
             {
                 return client.CreateLocalGatewayVirtualInterfaceGroupAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

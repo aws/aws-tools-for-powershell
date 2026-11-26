@@ -56,9 +56,10 @@ namespace Amazon.PowerShell.Cmdlets.R53
         /// <para>
         /// <para>A complex type that contains the ResourceId element for each resource for which you
         /// want to get a list of tags.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -77,7 +78,7 @@ namespace Amazon.PowerShell.Cmdlets.R53
         #region Parameter ResourceType
         /// <summary>
         /// <para>
-        /// <para>The type of the resources.</para><ul><li><para>The resource type for health checks is <c>healthcheck</c>.</para></li><li><para>The resource type for hosted zones is <c>hostedzone</c>.</para></li></ul>
+        /// <para>The type of the resources.</para><ul><li><para>The resource type for health checks is <c>healthcheck</c>.</para></li><li><para>The resource type for health check sources is <c>healthchecksource</c>.</para></li><li><para>The resource type for hosted zones is <c>hostedzone</c>.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR

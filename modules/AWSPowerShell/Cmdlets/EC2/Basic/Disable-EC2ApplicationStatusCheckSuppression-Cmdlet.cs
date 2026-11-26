@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Disable", "EC2ApplicationStatusCheckSuppression", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DisableApplicationStatusCheckSuppression API operation.", Operation = new[] {"DisableApplicationStatusCheckSuppression"}, SelectReturnType = typeof(Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DisableApplicationStatusCheckSuppression API operation.", Operation = new[] {"DisableApplicationStatusCheckSuppression"}, SelectReturnType = typeof(Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse",
         "This cmdlet returns an Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse object containing multiple properties."
     )]
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the instances for which to disable application status check suppression.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -202,7 +203,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DisableApplicationStatusCheckSuppressionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DisableApplicationStatusCheckSuppression");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DisableApplicationStatusCheckSuppression");
             try
             {
                 return client.DisableApplicationStatusCheckSuppressionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

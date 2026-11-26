@@ -301,7 +301,11 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// Amazon Cognito in the request, instead of using the Secure Remote Password (SRP) protocol
         /// to securely transmit the password.</para></li><li><para><c>ALLOW_CUSTOM_AUTH</c>: Enable Lambda trigger based authentication.</para></li><li><para><c>ALLOW_USER_PASSWORD_AUTH</c>: Enable user password-based authentication. In this
         /// flow, Amazon Cognito receives the password in the request instead of using the SRP
-        /// protocol to verify passwords.</para></li><li><para><c>ALLOW_USER_SRP_AUTH</c>: Enable SRP-based authentication.</para></li><li><para><c>ALLOW_REFRESH_TOKEN_AUTH</c>: Enable authflow to refresh tokens.</para></li></ul><para>In some environments, you will see the values <c>ADMIN_NO_SRP_AUTH</c>, <c>CUSTOM_AUTH_FLOW_ONLY</c>,
+        /// protocol to verify passwords.</para></li><li><para><c>ALLOW_USER_SRP_AUTH</c>: Enable SRP-based authentication.</para></li><li><para><c>ALLOW_REFRESH_TOKEN_AUTH</c>: Enable authflow to refresh tokens.</para></li><li><para><c>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</c> – Use this flow to request <c>GetDerivedToken</c>
+        /// token exchanges without an <c>ActorToken</c>. The issued token represents the subject
+        /// user directly.</para></li><li><para><c>ALLOW_TOKEN_EXCHANGE_DELEGATION</c> – Use this flow to request <c>GetDerivedToken</c>
+        /// token exchanges that include an <c>ActorToken</c>. The issued token carries an <c>act</c>
+        /// claim that identifies the intermediary acting on the behalf of the subject.</para></li></ul><para>In some environments, you will see the values <c>ADMIN_NO_SRP_AUTH</c>, <c>CUSTOM_AUTH_FLOW_ONLY</c>,
         /// or <c>USER_PASSWORD_AUTH</c>. You can't assign these legacy <c>ExplicitAuthFlows</c>
         /// values to user pool clients at the same time as values that begin with <c>ALLOW_</c>,
         /// like <c>ALLOW_USER_SRP_AUTH</c>.</para><para />
@@ -420,6 +424,24 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         [Alias("PreventUserExistenceErrors")]
         [AWSConstantClassSource("Amazon.CognitoIdentityProvider.PreventUserExistenceErrorTypes")]
         public Amazon.CognitoIdentityProvider.PreventUserExistenceErrorTypes PreventUserExistenceError { get; set; }
+        #endregion
+        
+        #region Parameter PublishSecretsInAWSSecretsManager
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether Amazon Cognito stores and manages this app client's secret in <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon
+        /// Web Services Secrets Manager</a> instead of returning the plaintext value. Applies
+        /// only when <c>GenerateSecret</c> is <c>true</c>. When you set this parameter to <c>true</c>,
+        /// the response returns <c>ClientSecretArn</c> instead of <c>ClientSecret</c>. Amazon
+        /// Cognito starts the first rotation of the secret right away, and then rotates the secret
+        /// every 7 days by default. You can change the rotation schedule in Secrets Manager.</para><para>Defaults to <c>false</c>. If you don't set this parameter, Amazon Cognito doesn't
+        /// manage the secret in Secrets Manager and returns the plaintext <c>ClientSecret</c>
+        /// value. The Amazon Cognito console turns on this option by default when it creates
+        /// an app client with a generated client secret.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? PublishSecretsInAWSSecretsManager { get; set; }
         #endregion
         
         #region Parameter ReadAttribute
@@ -671,6 +693,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
                 context.LogoutURLs = new List<System.String>(this.LogoutURLs);
             }
             context.PreventUserExistenceError = this.PreventUserExistenceError;
+            context.PublishSecretsInAWSSecretsManager = this.PublishSecretsInAWSSecretsManager;
             if (this.ReadAttribute != null)
             {
                 context.ReadAttribute = new List<System.String>(this.ReadAttribute);
@@ -834,6 +857,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
             if (cmdletContext.PreventUserExistenceError != null)
             {
                 request.PreventUserExistenceErrors = cmdletContext.PreventUserExistenceError;
+            }
+            if (cmdletContext.PublishSecretsInAWSSecretsManager != null)
+            {
+                request.PublishSecretsInAWSSecretsManager = cmdletContext.PublishSecretsInAWSSecretsManager.Value;
             }
             if (cmdletContext.ReadAttribute != null)
             {
@@ -999,6 +1026,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
             public System.Int32? IdTokenValidity { get; set; }
             public List<System.String> LogoutURLs { get; set; }
             public Amazon.CognitoIdentityProvider.PreventUserExistenceErrorTypes PreventUserExistenceError { get; set; }
+            public System.Boolean? PublishSecretsInAWSSecretsManager { get; set; }
             public List<System.String> ReadAttribute { get; set; }
             public Amazon.CognitoIdentityProvider.FeatureType RefreshTokenRotation_Feature { get; set; }
             public System.Int32? RefreshTokenRotation_RetryGracePeriodSecond { get; set; }

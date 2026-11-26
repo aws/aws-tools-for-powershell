@@ -49,9 +49,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         /// <summary>
         /// <para>
         /// <para>Use the following filters to streamline results:</para><ul><li><para><c>name</c></para></li><li><para><c>version</c></para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -63,7 +64,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         #region Parameter ImagePipelineArn
         /// <summary>
         /// <para>
-        /// <para>The Amazon Resource Name (ARN) of the image pipeline whose images you want to view.</para>
+        /// <para>The Amazon Resource Name (ARN) of the image pipeline whose images you want to view.</para><para>If the ARN that you specify doesn't exist, Image Builder returns an empty list rather
+        /// than a <c>ResourceNotFoundException</c> error.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -80,7 +82,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2IB
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// <para>The maximum number of items to return in a single request.</para>
+        /// <para>The maximum number of items to return in a single request. If you don't specify a
+        /// value, Image Builder returns up to 25 items. The largest page size that you can request
+        /// is 100 items. A page can contain fewer items than the maximum, with a <c>nextToken</c>
+        /// to continue paging.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

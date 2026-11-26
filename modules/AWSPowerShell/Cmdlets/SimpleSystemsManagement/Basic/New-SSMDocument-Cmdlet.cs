@@ -39,7 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("New", "SSMDocument", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SimpleSystemsManagement.Model.DocumentDescription")]
-    [AWSCmdlet("Calls the AWS Systems Manager CreateDocument API operation.", Operation = new[] {"CreateDocument"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.CreateDocumentResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) CreateDocument API operation.", Operation = new[] {"CreateDocument"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.CreateDocumentResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.DocumentDescription or Amazon.SimpleSystemsManagement.Model.CreateDocumentResponse",
         "This cmdlet returns an Amazon.SimpleSystemsManagement.Model.DocumentDescription object.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.CreateDocumentResponse) can be returned by specifying '-Select *'."
@@ -54,15 +54,32 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>A list of key-value pairs that describe attachments to a version of a document.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Attachments")]
         public Amazon.SimpleSystemsManagement.Model.AttachmentsSource[] Attachment { get; set; }
+        #endregion
+        
+        #region Parameter CloudProvider
+        /// <summary>
+        /// <para>
+        /// <para>The cloud providers that the document can run against. Valid values include the following:</para><ul><li><para><c>AWS</c> - The document runs against Amazon Web Services resources.</para></li><li><para><c>Azure</c> - The document runs against Microsoft Azure resources.</para></li><li><para><c>GCP</c> - The document runs against Google Cloud resources.</para></li></ul><para>If you don't specify a value, the default is <c>AWS</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CloudProviders")]
+        public System.String[] CloudProvider { get; set; }
         #endregion
         
         #region Parameter Content
@@ -152,9 +169,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// an <c>ApplicationConfiguration</c> document requires an <c>ApplicationConfigurationSchema</c>
         /// document for validation purposes. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html">What
         /// is AppConfig?</a> in the <i>AppConfig User Guide</i>.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -170,9 +188,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// in different ways, such as by purpose, owner, or environment. For example, you might
         /// want to tag an SSM document to identify the types of targets or the environment where
         /// it will run. In this case, you could specify the following key-value pairs:</para><ul><li><para><c>Key=OS,Value=Windows</c></para></li><li><para><c>Key=Environment,Value=Production</c></para></li></ul><note><para>To add tags to an existing SSM document, use the <a>AddTagsToResource</a> operation.</para></note><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -259,6 +278,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
             {
                 context.Attachment = new List<Amazon.SimpleSystemsManagement.Model.AttachmentsSource>(this.Attachment);
             }
+            if (this.CloudProvider != null)
+            {
+                context.CloudProvider = new List<System.String>(this.CloudProvider);
+            }
             context.Content = this.Content;
             #if MODULAR
             if (this.Content == null && ParameterWasBound(nameof(this.Content)))
@@ -305,6 +328,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
             if (cmdletContext.Attachment != null)
             {
                 request.Attachments = cmdletContext.Attachment;
+            }
+            if (cmdletContext.CloudProvider != null)
+            {
+                request.CloudProviders = cmdletContext.CloudProvider;
             }
             if (cmdletContext.Content != null)
             {
@@ -377,7 +404,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.CreateDocumentResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.CreateDocumentRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "CreateDocument");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "CreateDocument");
             try
             {
                 return client.CreateDocumentAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -398,6 +425,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         internal partial class CmdletContext : ExecutorContext
         {
             public List<Amazon.SimpleSystemsManagement.Model.AttachmentsSource> Attachment { get; set; }
+            public List<System.String> CloudProvider { get; set; }
             public System.String Content { get; set; }
             public System.String DisplayName { get; set; }
             public Amazon.SimpleSystemsManagement.DocumentFormat DocumentFormat { get; set; }

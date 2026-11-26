@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2TransitGatewayRouteTableAssociation")]
     [OutputType("Amazon.EC2.Model.TransitGatewayRouteTableAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) GetTransitGatewayRouteTableAssociations API operation.", Operation = new[] {"GetTransitGatewayRouteTableAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud GetTransitGatewayRouteTableAssociations API operation.", Operation = new[] {"GetTransitGatewayRouteTableAssociations"}, SelectReturnType = typeof(Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.TransitGatewayRouteTableAssociation or Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.TransitGatewayRouteTableAssociation objects.",
         "The service call response (type Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsResponse) can be returned by specifying '-Select *'."
@@ -62,9 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. The possible values are:</para><ul><li><para><c>resource-id</c> - The ID of the resource.</para></li><li><para><c>resource-type</c> - The resource type. Valid values are <c>vpc</c> | <c>vpn</c>
         /// | <c>direct-connect-gateway</c> | <c>peering</c> | <c>connect</c>.</para></li><li><para><c>transit-gateway-attachment-id</c> - The ID of the attachment.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -379,7 +380,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.GetTransitGatewayRouteTableAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "GetTransitGatewayRouteTableAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "GetTransitGatewayRouteTableAssociations");
             try
             {
                 return client.GetTransitGatewayRouteTableAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -52,7 +52,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2PrincipalIdFormat")]
     [OutputType("Amazon.EC2.Model.PrincipalIdFormat")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribePrincipalIdFormat API operation.", Operation = new[] {"DescribePrincipalIdFormat"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribePrincipalIdFormatResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribePrincipalIdFormat API operation.", Operation = new[] {"DescribePrincipalIdFormat"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribePrincipalIdFormatResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.PrincipalIdFormat or Amazon.EC2.Model.DescribePrincipalIdFormatResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.PrincipalIdFormat objects.",
         "The service call response (type Amazon.EC2.Model.DescribePrincipalIdFormatResponse) can be returned by specifying '-Select *'."
@@ -87,9 +87,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// | <c>snapshot</c> | <c>subnet</c> | <c>subnet-cidr-block-association</c> | <c>volume</c>
         /// | <c>vpc</c> | <c>vpc-cidr-block-association</c> | <c>vpc-endpoint</c> | <c>vpc-peering-connection</c>
         /// | <c>vpn-connection</c> | <c>vpn-gateway</c></para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -372,7 +373,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribePrincipalIdFormatResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribePrincipalIdFormatRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribePrincipalIdFormat");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribePrincipalIdFormat");
             try
             {
                 return client.DescribePrincipalIdFormatAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

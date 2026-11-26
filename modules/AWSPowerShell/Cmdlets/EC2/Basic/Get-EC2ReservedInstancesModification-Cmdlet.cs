@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2ReservedInstancesModification")]
     [OutputType("Amazon.EC2.Model.ReservedInstancesModification")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribeReservedInstancesModifications API operation.", Operation = new[] {"DescribeReservedInstancesModifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReservedInstancesModificationsResponse), LegacyAlias="Get-EC2ReservedInstancesModifications")]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribeReservedInstancesModifications API operation.", Operation = new[] {"DescribeReservedInstancesModifications"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribeReservedInstancesModificationsResponse), LegacyAlias="Get-EC2ReservedInstancesModifications")]
     [AWSCmdletOutput("Amazon.EC2.Model.ReservedInstancesModification or Amazon.EC2.Model.DescribeReservedInstancesModificationsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.ReservedInstancesModification objects.",
         "The service call response (type Amazon.EC2.Model.DescribeReservedInstancesModificationsResponse) can be returned by specifying '-Select *'."
@@ -68,9 +68,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// Reserved Instances.</para></li><li><para><c>modification-result.target-configuration.instance-type</c> - The instance type
         /// of the new Reserved Instances.</para></li><li><para><c>reserved-instances-id</c> - The ID of the Reserved Instances modified.</para></li><li><para><c>reserved-instances-modification-id</c> - The ID of the modification request.</para></li><li><para><c>status</c> - The status of the Reserved Instances modification request (<c>processing</c>
         /// | <c>fulfilled</c> | <c>failed</c>).</para></li><li><para><c>status-message</c> - The reason for the status.</para></li><li><para><c>update-date</c> - The time when the modification request was last updated.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -83,9 +84,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>IDs for the submitted modification request.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -242,7 +244,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribeReservedInstancesModificationsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribeReservedInstancesModificationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribeReservedInstancesModifications");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribeReservedInstancesModifications");
             try
             {
                 return client.DescribeReservedInstancesModificationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

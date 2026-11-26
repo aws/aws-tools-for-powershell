@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// </summary>
     [Cmdlet("New", "S3CAccessGrant", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.S3Control.Model.CreateAccessGrantResponse")]
-    [AWSCmdlet("Calls the Amazon S3 Control CreateAccessGrant API operation.", Operation = new[] {"CreateAccessGrant"}, SelectReturnType = typeof(Amazon.S3Control.Model.CreateAccessGrantResponse))]
+    [AWSCmdlet("Calls the AWS S3 Control CreateAccessGrant API operation.", Operation = new[] {"CreateAccessGrant"}, SelectReturnType = typeof(Amazon.S3Control.Model.CreateAccessGrantResponse))]
     [AWSCmdletOutput("Amazon.S3Control.Model.CreateAccessGrantResponse",
         "This cmdlet returns an Amazon.S3Control.Model.CreateAccessGrantResponse object containing multiple properties."
     )]
@@ -195,9 +195,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <para>The Amazon Web Services resource tags that you are adding to the access grant. Each
         /// tag is a label consisting of a user-defined key and value. Tags can help you manage,
         /// identify, organize, search for, and filter resources. </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -405,7 +406,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         
         private Amazon.S3Control.Model.CreateAccessGrantResponse CallAWSServiceOperation(IAmazonS3Control client, Amazon.S3Control.Model.CreateAccessGrantRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon S3 Control", "CreateAccessGrant");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS S3 Control", "CreateAccessGrant");
             try
             {
                 return client.CreateAccessGrantAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

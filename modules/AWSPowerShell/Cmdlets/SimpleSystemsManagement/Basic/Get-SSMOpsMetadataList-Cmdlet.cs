@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMOpsMetadataList")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.OpsMetadata")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListOpsMetadata API operation.", Operation = new[] {"ListOpsMetadata"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListOpsMetadataResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListOpsMetadata API operation.", Operation = new[] {"ListOpsMetadata"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListOpsMetadataResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.OpsMetadata or Amazon.SimpleSystemsManagement.Model.ListOpsMetadataResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.OpsMetadata objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListOpsMetadataResponse) can be returned by specifying '-Select *'."
@@ -50,9 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <summary>
         /// <para>
         /// <para>One or more filters to limit the number of OpsMetadata objects returned by the call.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -218,7 +219,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListOpsMetadataResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListOpsMetadataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListOpsMetadata");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListOpsMetadata");
             try
             {
                 return client.ListOpsMetadataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

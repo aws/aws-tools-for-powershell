@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service AWS WAF V2
+# Argument completions for service AWS WAFV2
 
 
 $WAF2_Completers = {
@@ -80,6 +80,16 @@ $WAF2_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.WAFV2.AnalyticsMode
+        {
+            ($_ -eq "New-WAF2WebACL/AnalyticsConfig_Mode") -Or
+            ($_ -eq "Update-WAF2WebACL/AnalyticsConfig_Mode")
+        }
+        {
+            $v = "CROSS_REGION","DISABLED"
+            break
+        }
+
         # Amazon.WAFV2.Currency
         {
             ($_ -eq "Get-WAF2RevenueStatistic/Currency") -Or
@@ -101,6 +111,23 @@ $WAF2_Completers = {
         }
         {
             $v = "REAL","TEST"
+            break
+        }
+
+        # Amazon.WAFV2.EventActorSortBy
+        "Get-WAF2EventActorList/SortBy"
+        {
+            $v = "EVENT_COUNT"
+            break
+        }
+
+        # Amazon.WAFV2.EventSortBy
+        {
+            ($_ -eq "Get-WAF2EventList/SortBy") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/SortBy")
+        }
+        {
+            $v = "CONFIDENCE","END_TIME","START_TIME"
             break
         }
 
@@ -196,7 +223,7 @@ $WAF2_Completers = {
         # Amazon.WAFV2.ResourceType
         "Get-WAF2ResourcesForWebACLList/ResourceType"
         {
-            $v = "AGENTCORE_GATEWAY","AMPLIFY","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","VERIFIED_ACCESS_INSTANCE"
+            $v = "AGENTCORE_GATEWAY","AMPLIFY","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","ELB_PROXY","VERIFIED_ACCESS_INSTANCE"
             break
         }
 
@@ -207,6 +234,11 @@ $WAF2_Completers = {
             ($_ -eq "Get-WAF2AvailableManagedRuleGroupList/Scope") -Or
             ($_ -eq "Get-WAF2AvailableManagedRuleGroupVersionList/Scope") -Or
             ($_ -eq "Get-WAF2DecryptedAPIKey/Scope") -Or
+            ($_ -eq "Get-WAF2Event/Scope") -Or
+            ($_ -eq "Get-WAF2EventActor/Scope") -Or
+            ($_ -eq "Get-WAF2EventActorList/Scope") -Or
+            ($_ -eq "Get-WAF2EventList/Scope") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/Scope") -Or
             ($_ -eq "Get-WAF2IPSet/Scope") -Or
             ($_ -eq "Get-WAF2IPSetList/Scope") -Or
             ($_ -eq "Get-WAF2LoggingConfigurationList/Scope") -Or
@@ -259,6 +291,8 @@ $WAF2_Completers = {
 
         # Amazon.WAFV2.SortOrder
         {
+            ($_ -eq "Get-WAF2EventList/SortOrder") -Or
+            ($_ -eq "Get-WAF2EventsByWebACLList/SortOrder") -Or
             ($_ -eq "Get-WAF2RevenueStatistic/SortOrder") -Or
             ($_ -eq "Get-WAF2SettlementRecordList/SortOrder")
         }
@@ -283,6 +317,7 @@ $WAF2_Completers = {
 }
 
 $WAF2_map = @{
+    "AnalyticsConfig_Mode"=@("New-WAF2WebACL","Update-WAF2WebACL")
     "Currency"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2SettlementRecordList")
     "GroupBy"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsTimeSeries")
     "Interval"=@("Get-WAF2RevenueStatisticsTimeSeries")
@@ -296,9 +331,9 @@ $WAF2_map = @{
     "OnSourceDDoSProtectionConfig_ALBLowReputationMode"=@("New-WAF2WebACL","Update-WAF2WebACL")
     "Platform"=@("Get-WAF2MobileSdkRelease","Get-WAF2MobileSdkReleaseList","New-WAF2MobileSdkReleaseUrl")
     "ResourceType"=@("Get-WAF2ResourcesForWebACLList")
-    "Scope"=@("Get-WAF2AllManagedProduct","Get-WAF2APIKeyList","Get-WAF2AvailableManagedRuleGroupList","Get-WAF2AvailableManagedRuleGroupVersionList","Get-WAF2DecryptedAPIKey","Get-WAF2IPSet","Get-WAF2IPSetList","Get-WAF2LoggingConfigurationList","Get-WAF2ManagedProductsByVendor","Get-WAF2ManagedRuleGroup","Get-WAF2ManagedRuleSet","Get-WAF2ManagedRuleSetList","Get-WAF2RateBasedStatementManagedKey","Get-WAF2RegexPatternSet","Get-WAF2RegexPatternSetList","Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2RuleGroup","Get-WAF2RuleGroupList","Get-WAF2SampledRequest","Get-WAF2SettlementRecordList","Get-WAF2TopPathStatisticsByTraffic","Get-WAF2WebACL","Get-WAF2WebACLsList","New-WAF2APIKey","New-WAF2IPSet","New-WAF2RegexPatternSet","New-WAF2RuleGroup","New-WAF2WebACL","Remove-WAF2APIKey","Remove-WAF2IPSet","Remove-WAF2RegexPatternSet","Remove-WAF2RuleGroup","Remove-WAF2WebACL","Test-WAF2Capacity","Update-WAF2IPSet","Update-WAF2ManagedRuleSetVersionExpiryDate","Update-WAF2RegexPatternSet","Update-WAF2RuleGroup","Update-WAF2WebACL","Write-WAF2ManagedRuleSetVersion")
-    "SortBy"=@("Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
-    "SortOrder"=@("Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
+    "Scope"=@("Get-WAF2AllManagedProduct","Get-WAF2APIKeyList","Get-WAF2AvailableManagedRuleGroupList","Get-WAF2AvailableManagedRuleGroupVersionList","Get-WAF2DecryptedAPIKey","Get-WAF2Event","Get-WAF2EventActor","Get-WAF2EventActorList","Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2IPSet","Get-WAF2IPSetList","Get-WAF2LoggingConfigurationList","Get-WAF2ManagedProductsByVendor","Get-WAF2ManagedRuleGroup","Get-WAF2ManagedRuleSet","Get-WAF2ManagedRuleSetList","Get-WAF2RateBasedStatementManagedKey","Get-WAF2RegexPatternSet","Get-WAF2RegexPatternSetList","Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsSummary","Get-WAF2RevenueStatisticsTimeSeries","Get-WAF2RuleGroup","Get-WAF2RuleGroupList","Get-WAF2SampledRequest","Get-WAF2SettlementRecordList","Get-WAF2TopPathStatisticsByTraffic","Get-WAF2WebACL","Get-WAF2WebACLsList","New-WAF2APIKey","New-WAF2IPSet","New-WAF2RegexPatternSet","New-WAF2RuleGroup","New-WAF2WebACL","Remove-WAF2APIKey","Remove-WAF2IPSet","Remove-WAF2RegexPatternSet","Remove-WAF2RuleGroup","Remove-WAF2WebACL","Test-WAF2Capacity","Update-WAF2IPSet","Update-WAF2ManagedRuleSetVersionExpiryDate","Update-WAF2RegexPatternSet","Update-WAF2RuleGroup","Update-WAF2WebACL","Write-WAF2ManagedRuleSetVersion")
+    "SortBy"=@("Get-WAF2EventActorList","Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
+    "SortOrder"=@("Get-WAF2EventList","Get-WAF2EventsByWebACLList","Get-WAF2RevenueStatistic","Get-WAF2SettlementRecordList")
     "StatisticType"=@("Get-WAF2RevenueStatistic","Get-WAF2RevenueStatisticsTimeSeries")
 }
 
@@ -373,6 +408,8 @@ $WAF2_SelectMap = @{
                "Remove-WAF2WebACLFromResource",
                "New-WAF2MobileSdkReleaseUrl",
                "Get-WAF2DecryptedAPIKey",
+               "Get-WAF2Event",
+               "Get-WAF2EventActor",
                "Get-WAF2IPSet",
                "Get-WAF2LoggingConfiguration",
                "Get-WAF2ManagedRuleSet",
@@ -391,6 +428,9 @@ $WAF2_SelectMap = @{
                "Get-WAF2APIKeyList",
                "Get-WAF2AvailableManagedRuleGroupList",
                "Get-WAF2AvailableManagedRuleGroupVersionList",
+               "Get-WAF2EventActorList",
+               "Get-WAF2EventList",
+               "Get-WAF2EventsByWebACLList",
                "Get-WAF2IPSetList",
                "Get-WAF2LoggingConfigurationList",
                "Get-WAF2ManagedRuleSetList",

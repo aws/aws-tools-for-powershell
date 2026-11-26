@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
     /// </summary>
     [Cmdlet("Get", "SSMOpsItemEvent")]
     [OutputType("Amazon.SimpleSystemsManagement.Model.OpsItemEventSummary")]
-    [AWSCmdlet("Calls the AWS Systems Manager ListOpsItemEvents API operation.", Operation = new[] {"ListOpsItemEvents"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsResponse))]
+    [AWSCmdlet("Calls the Amazon Simple Systems Manager (SSM) ListOpsItemEvents API operation.", Operation = new[] {"ListOpsItemEvents"}, SelectReturnType = typeof(Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsResponse))]
     [AWSCmdletOutput("Amazon.SimpleSystemsManagement.Model.OpsItemEventSummary or Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsResponse",
         "This cmdlet returns a collection of Amazon.SimpleSystemsManagement.Model.OpsItemEventSummary objects.",
         "The service call response (type Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsResponse) can be returned by specifying '-Select *'."
@@ -52,9 +52,10 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         /// <para>
         /// <para>One or more OpsItem filters. Use a filter to return a more specific list of results.
         /// </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -220,7 +221,7 @@ namespace Amazon.PowerShell.Cmdlets.SSM
         
         private Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsResponse CallAWSServiceOperation(IAmazonSimpleSystemsManagement client, Amazon.SimpleSystemsManagement.Model.ListOpsItemEventsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Systems Manager", "ListOpsItemEvents");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Simple Systems Manager (SSM)", "ListOpsItemEvents");
             try
             {
                 return client.ListOpsItemEventsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

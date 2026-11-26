@@ -109,9 +109,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <para>
         /// <para>The dimensions of the metric.</para><para>Conditional: If you published your metric with dimensions, you must specify the same
         /// dimensions in your scaling policy.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -227,9 +228,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <para>
         /// <para>The metrics to include in the target tracking scaling policy, as a metric data query.
         /// This can include both raw metric and metric math expressions.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -245,9 +247,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// </para><para>This is an array, but we currently only support a single metric specification. That
         /// is, you can specify a target value and a single metric pair, or a target value and
         /// one scaling metric and one load metric.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -350,10 +353,13 @@ namespace Amazon.PowerShell.Cmdlets.AS
         #region Parameter PredefinedMetricSpecification_PredefinedMetricType
         /// <summary>
         /// <para>
-        /// <para>The metric type. The following predefined metrics are available:</para><ul><li><para><c>ASGAverageCPUUtilization</c> - Average CPU utilization of the Auto Scaling group.</para></li><li><para><c>ASGAverageNetworkIn</c> - Average number of bytes received on all network interfaces
+        /// <para>The metric type. The following predefined metrics are available:</para><ul><li><para><c>ASGAverageCPUUtilization</c> - Average CPU utilization of the Auto Scaling group.</para></li><li><para><c>ASGAverageCPUUtilizationHighResolution</c> - Average CPU utilization of the Auto
+        /// Scaling group using a high-resolution metric.</para></li><li><para><c>ASGAverageNetworkIn</c> - Average number of bytes received on all network interfaces
         /// by the Auto Scaling group.</para></li><li><para><c>ASGAverageNetworkOut</c> - Average number of bytes sent out on all network interfaces
         /// by the Auto Scaling group.</para></li><li><para><c>ALBRequestCountPerTarget</c> - Average Application Load Balancer request count
-        /// per target for your Auto Scaling group.</para></li></ul>
+        /// per target for your Auto Scaling group.</para></li></ul><important><para>To help ensure that target tracking has metric data to use for the <c>ASGAverageCPUUtilizationHighResolution</c>
+        /// metric type, configure the Auto Scaling group's launch template and existing instances
+        /// to publish high-resolution CPU utilization metrics.</para></important>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -429,9 +435,10 @@ namespace Amazon.PowerShell.Cmdlets.AS
         /// <para>
         /// <para>A set of adjustments that enable you to scale based on the size of the alarm breach.</para><para>Required if the policy type is <c>StepScaling</c>. (Not used with any other policy
         /// type.) </para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>

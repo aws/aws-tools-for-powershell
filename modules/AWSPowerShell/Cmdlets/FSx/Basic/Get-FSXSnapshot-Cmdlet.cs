@@ -30,15 +30,15 @@ using Amazon.FSx.Model;
 namespace Amazon.PowerShell.Cmdlets.FSX
 {
     /// <summary>
-    /// Returns the description of specific Amazon FSx for OpenZFS snapshots, if a <c>SnapshotIds</c>
-    /// value is provided. Otherwise, this operation returns all snapshots owned by your Amazon
-    /// Web Services account in the Amazon Web Services Region of the endpoint that you're
-    /// calling.
+    /// Returns the description of specific Amazon FSx for OpenZFS and Amazon FSx for NetApp
+    /// ONTAP snapshots, if a <c>SnapshotIds</c> value is provided. Otherwise, this operation
+    /// returns all snapshots owned by your Amazon Web Services account in the Amazon Web
+    /// Services Region of the endpoint that you're calling.
     /// 
     ///  
     /// <para>
     /// When retrieving all snapshots, you can optionally specify the <c>MaxResults</c> parameter
-    /// to limit the number of snapshots in a response. If more backups remain, Amazon FSx
+    /// to limit the number of snapshots in a response. If more snapshots remain, Amazon FSx
     /// returns a <c>NextToken</c> value in the response. In this case, send a later request
     /// with the <c>NextToken</c> request parameter set to the value of <c>NextToken</c> from
     /// the last response. 
@@ -54,8 +54,8 @@ namespace Amazon.PowerShell.Cmdlets.FSX
     /// while still including a <c>NextToken</c> value.
     /// </para></li><li><para>
     /// The order of snapshots returned in the response of one <c>DescribeSnapshots</c> call
-    /// and the order of backups returned across the responses of a multi-call iteration is
-    /// unspecified. 
+    /// and the order of snapshots returned across the responses of a multi-call iteration
+    /// is unspecified. 
     /// </para></li></ul><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "FSXSnapshot")]
@@ -102,8 +102,11 @@ namespace Amazon.PowerShell.Cmdlets.FSX
         #region Parameter SnapshotId
         /// <summary>
         /// <para>
-        /// <para>The IDs of the snapshots that you want to retrieve. This parameter value overrides
-        /// any filters. If any IDs aren't found, a <c>SnapshotNotFound</c> error occurs.</para><para />
+        /// <para>The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon
+        /// FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you
+        /// also specify <c>Filters</c>, only snapshots that match both the IDs and the filters
+        /// are returned. If any IDs aren't found, or if a filter excludes any of them, a <c>SnapshotNotFound</c>
+        /// error occurs.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

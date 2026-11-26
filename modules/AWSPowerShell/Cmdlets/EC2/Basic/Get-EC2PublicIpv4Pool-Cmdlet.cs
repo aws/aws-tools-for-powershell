@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </summary>
     [Cmdlet("Get", "EC2PublicIpv4Pool")]
     [OutputType("Amazon.EC2.Model.PublicIpv4Pool")]
-    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud (EC2) DescribePublicIpv4Pools API operation.", Operation = new[] {"DescribePublicIpv4Pools"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribePublicIpv4PoolsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Compute Cloud DescribePublicIpv4Pools API operation.", Operation = new[] {"DescribePublicIpv4Pools"}, SelectReturnType = typeof(Amazon.EC2.Model.DescribePublicIpv4PoolsResponse))]
     [AWSCmdletOutput("Amazon.EC2.Model.PublicIpv4Pool or Amazon.EC2.Model.DescribePublicIpv4PoolsResponse",
         "This cmdlet returns a collection of Amazon.EC2.Model.PublicIpv4Pool objects.",
         "The service call response (type Amazon.EC2.Model.DescribePublicIpv4PoolsResponse) can be returned by specifying '-Select *'."
@@ -53,9 +53,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// to find all resources that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>,
         /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li></ul><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -68,9 +69,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The IDs of the address pools.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -356,7 +358,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         private Amazon.EC2.Model.DescribePublicIpv4PoolsResponse CallAWSServiceOperation(IAmazonEC2 client, Amazon.EC2.Model.DescribePublicIpv4PoolsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud (EC2)", "DescribePublicIpv4Pools");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Compute Cloud", "DescribePublicIpv4Pools");
             try
             {
                 return client.DescribePublicIpv4PoolsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
