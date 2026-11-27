@@ -91,8 +91,8 @@ Param
     [Parameter(ParameterSetName="remote", HelpMessage = "The name of the remote PowerShell repository to publish to. Defaults to PSGallery. Can be set to a local repo name for testing.")]
     [string]$RemoteRepositoryName = "PSGallery",
 
-    [Parameter(ParameterSetName="remote", HelpMessage = "The number of parallel publish workers. Defaults to 3.")]
-    [int]$ThrottleLimit = 3,
+    [Parameter(ParameterSetName="remote", HelpMessage = "The number of parallel publish workers. Defaults to 4.")]
+    [int]$ThrottleLimit = 4,
 
     [Parameter(ParameterSetName="local", Mandatory = $true, HelpMessage = "The name of the local PowerShell repository to publish to.")]
     [string]$LocalRepositoryName,
