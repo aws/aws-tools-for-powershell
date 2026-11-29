@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Write", "EMRAutoScalingPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce PutAutoScalingPolicy API operation.", Operation = new[] {"PutAutoScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon EMR PutAutoScalingPolicy API operation.", Operation = new[] {"PutAutoScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse object containing multiple properties."
     )]
@@ -340,7 +340,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.PutAutoScalingPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "PutAutoScalingPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "PutAutoScalingPolicy");
             try
             {
                 return client.PutAutoScalingPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Start", "EMRSession", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.StartSessionResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce StartSession API operation.", Operation = new[] {"StartSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.StartSessionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR StartSession API operation.", Operation = new[] {"StartSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.StartSessionResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.StartSessionResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.StartSessionResponse object containing multiple properties."
     )]
@@ -627,7 +627,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.StartSessionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.StartSessionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "StartSession");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "StartSession");
             try
             {
                 return client.StartSessionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

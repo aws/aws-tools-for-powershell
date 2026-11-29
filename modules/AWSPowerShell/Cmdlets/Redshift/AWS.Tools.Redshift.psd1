@@ -97,6 +97,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Deny-RSDataShare', 
         'Disable-RSLogging', 
         'Disable-RSSnapshotCopy', 
+        'Edit-RSAccountAttribute', 
         'Edit-RSAquaConfiguration', 
         'Edit-RSAuthenticationProfile', 
         'Edit-RSCluster', 

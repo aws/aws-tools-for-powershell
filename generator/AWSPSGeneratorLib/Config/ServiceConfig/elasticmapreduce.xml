@@ -5,7 +5,7 @@
     <C2jFilename>elasticmapreduce</C2jFilename>
     <AssemblyName>ElasticMapReduce</AssemblyName>
     <ServiceNounPrefix>EMR</ServiceNounPrefix>
-    <ServiceName>Amazon Elastic MapReduce</ServiceName>
+    <ServiceName>Amazon EMR</ServiceName>
     <ServiceId>EMR</ServiceId>
     <ServiceClientInterface>IAmazonElasticMapReduce</ServiceClientInterface>
     <ServiceClient>AmazonElasticMapReduceClient</ServiceClient>
@@ -160,6 +160,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetSystemTablesConfiguration" OutputProperty="Configurations" Verb="Get" Noun="SystemTablesConfiguration" PipelineParameter="Platform" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListBootstrapActions" OutputProperty="BootstrapActions" Verb="Get" Noun="BootstrapActionList" PipelineParameter="ClusterId" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Get-EMRBootstrapActions">
             <Params />
             <TypesNotToFlatten />
@@ -255,6 +259,10 @@
                 <Param Name="ManagedScalingPolicy_ComputeLimits_MinimumCapacityUnits" NewName="ComputeLimits_MinimumCapacityUnit" />
                 <Param Name="ManagedScalingPolicy_ComputeLimits_UnitType" NewName="ComputeLimits_UnitType" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutSystemTablesConfiguration" OutputProperty="Configurations" Verb="Write" Noun="SystemTablesConfiguration" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RemoveAutoScalingPolicy" Verb="Remove" Noun="AutoScalingPolicy" ShouldProcessTarget="ClusterId" PipelineParameter="ClusterId" NoPipelineParameter="false" LegacyV4Pagination="true">

@@ -38,9 +38,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// secondary subnet in the secondary network. After you create a secondary subnet, you
     /// can't change its CIDR block.
     /// </para><para>
-    /// The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-    /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-    /// and the last IP address in each secondary subnet for internal use.
+    /// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For
+    /// an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon
+    /// Web Services reserves IP addresses in each secondary subnet for internal use. In an
+    /// <c>rdma</c> secondary subnet, Amazon Web Services reserves the first four IP addresses
+    /// and the last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services
+    /// reserves the first five IP addresses and the last IP address.
     /// </para>
     /// </summary>
     [Cmdlet("New", "EC2SecondarySubnet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -59,8 +62,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter AvailabilityZone
         /// <summary>
         /// <para>
-        /// <para>The Availability Zone for the secondary subnet. You cannot specify both <c>AvailabilityZone</c>
-        /// and <c>AvailabilityZoneId</c> in the same request.</para>
+        /// <para>The Availability Zone for the secondary subnet. You must specify either <c>AvailabilityZone</c>
+        /// or <c>AvailabilityZoneId</c>, but not both. For a secondary subnet in a <c>virtual-edge</c>
+        /// secondary network, specify the Availability Zone that you specified when you created
+        /// the secondary network.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -70,10 +75,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter AvailabilityZoneId
         /// <summary>
         /// <para>
-        /// <para>The ID of the Availability Zone for the secondary subnet. This option is preferred
-        /// over <c>AvailabilityZone</c> as it provides a consistent identifier across Amazon
-        /// Web Services accounts. You cannot specify both <c>AvailabilityZone</c> and <c>AvailabilityZoneId</c>
-        /// in the same request.</para>
+        /// <para>The ID of the Availability Zone for the secondary subnet. You must specify either
+        /// <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but not both. For a secondary
+        /// subnet in a <c>virtual-edge</c> secondary network, specify the Availability Zone that
+        /// you specified when you created the secondary network. This option is preferred over
+        /// <c>AvailabilityZone</c> because it provides a consistent identifier across Amazon
+        /// Web Services accounts.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -95,19 +102,23 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Ipv4CidrBlock
         /// <summary>
         /// <para>
-        /// <para>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between
-        /// /12 and /28.</para>
+        /// <para>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block
+        /// is between /28 netmask and /12 netmask.</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyString]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String Ipv4CidrBlock { get; set; }
+        #endregion
+        
+        #region Parameter Ipv6CidrBlock
+        /// <summary>
+        /// <para>
+        /// <para>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between
+        /// /44 and /64. Supported only for <c>virtual-edge</c> secondary networks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Ipv6CidrBlock { get; set; }
         #endregion
         
         #region Parameter SecondaryNetworkId
@@ -206,12 +217,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             context.ClientToken = this.ClientToken;
             context.DryRun = this.DryRun;
             context.Ipv4CidrBlock = this.Ipv4CidrBlock;
-            #if MODULAR
-            if (this.Ipv4CidrBlock == null && ParameterWasBound(nameof(this.Ipv4CidrBlock)))
-            {
-                WriteWarning("You are passing $null as a value for parameter Ipv4CidrBlock which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
+            context.Ipv6CidrBlock = this.Ipv6CidrBlock;
             context.SecondaryNetworkId = this.SecondaryNetworkId;
             #if MODULAR
             if (this.SecondaryNetworkId == null && ParameterWasBound(nameof(this.SecondaryNetworkId)))
@@ -258,6 +264,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             if (cmdletContext.Ipv4CidrBlock != null)
             {
                 request.Ipv4CidrBlock = cmdletContext.Ipv4CidrBlock;
+            }
+            if (cmdletContext.Ipv6CidrBlock != null)
+            {
+                request.Ipv6CidrBlock = cmdletContext.Ipv6CidrBlock;
             }
             if (cmdletContext.SecondaryNetworkId != null)
             {
@@ -327,6 +337,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             public System.String ClientToken { get; set; }
             public System.Boolean? DryRun { get; set; }
             public System.String Ipv4CidrBlock { get; set; }
+            public System.String Ipv6CidrBlock { get; set; }
             public System.String SecondaryNetworkId { get; set; }
             public List<Amazon.EC2.Model.TagSpecification> TagSpecification { get; set; }
             public System.Func<Amazon.EC2.Model.CreateSecondarySubnetResponse, NewEC2SecondarySubnetCmdlet, object> Select { get; set; } =

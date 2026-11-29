@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRManagedScalingPolicy")]
     [OutputType("Amazon.ElasticMapReduce.Model.ManagedScalingPolicy")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetManagedScalingPolicy API operation.", Operation = new[] {"GetManagedScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetManagedScalingPolicy API operation.", Operation = new[] {"GetManagedScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.ManagedScalingPolicy or Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.ManagedScalingPolicy object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyResponse) can be returned by specifying '-Select *'."
@@ -155,7 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetManagedScalingPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetManagedScalingPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetManagedScalingPolicy");
             try
             {
                 return client.GetManagedScalingPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

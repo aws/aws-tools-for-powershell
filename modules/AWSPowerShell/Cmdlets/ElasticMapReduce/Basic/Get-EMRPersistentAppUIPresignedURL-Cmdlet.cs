@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRPersistentAppUIPresignedURL")]
     [OutputType("Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetPersistentAppUIPresignedURL API operation.", Operation = new[] {"GetPersistentAppUIPresignedURL"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetPersistentAppUIPresignedURL API operation.", Operation = new[] {"GetPersistentAppUIPresignedURL"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse object containing multiple properties."
     )]
@@ -214,7 +214,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetPersistentAppUIPresignedURLRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetPersistentAppUIPresignedURL");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetPersistentAppUIPresignedURL");
             try
             {
                 return client.GetPersistentAppUIPresignedURLAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

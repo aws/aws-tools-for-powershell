@@ -300,6 +300,28 @@ namespace Amazon.PowerShell.Cmdlets.RS
         public System.String[] IamRole { get; set; }
         #endregion
         
+        #region Parameter IdentityConfiguration_IdentityFederation_Inherited
+        /// <summary>
+        /// <para>
+        /// <para>Whether the identity federation mode is inherited from the account. If <c>false</c>,
+        /// the account-level mode is overridden for this cluster.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IdentityConfiguration_IdentityFederation_Inherited { get; set; }
+        #endregion
+        
+        #region Parameter IdentityConfiguration_SystemRolesFederation_Inherited
+        /// <summary>
+        /// <para>
+        /// <para>Whether the system roles federation setting is inherited from the account. If <c>false</c>,
+        /// the account-level setting is overridden for this cluster.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IdentityConfiguration_SystemRolesFederation_Inherited { get; set; }
+        #endregion
+        
         #region Parameter IpAddressType
         /// <summary>
         /// <para>
@@ -374,6 +396,27 @@ namespace Amazon.PowerShell.Cmdlets.RS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String MasterPasswordSecretKmsKeyId { get; set; }
+        #endregion
+        
+        #region Parameter IdentityConfiguration_IdentityFederation_Mode
+        /// <summary>
+        /// <para>
+        /// <para>The identity federation mode for the cluster, which determines how a TIP for IAM federated
+        /// user's login is handled.</para><para>Valid values are:</para><ul><li><para><c>DEFAULT</c> – Preserves existing IAM role-based access and records the IAM federated
+        /// user's subject in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html">STL_CONNECTION_LOG</a>.
+        /// If the IAM role has no database user, the federated user logs in as the database user
+        /// with the same name, which is created if it doesn't exist. The login fails if that
+        /// database user exists but is not enabled for federation. Does not associate IdP groups
+        /// with database roles.</para></li><li><para><c>FEDERATED</c> – Logs the IAM federated user in as the database user with the same
+        /// name, or creates that user if none exists. Does not associate IdP groups with database
+        /// roles.</para></li><li><para><c>FEDERATED_WITH_GROUPS</c> – Everything in <c>FEDERATED</c>. In addition, associates
+        /// each IdP group with the existing database role with the same name. Associates a group
+        /// with a system-defined role only if the system roles federation setting allows it.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Redshift.IdentityFederationValue")]
+        public Amazon.Redshift.IdentityFederationValue IdentityConfiguration_IdentityFederation_Mode { get; set; }
         #endregion
         
         #region Parameter MultiAZ
@@ -476,6 +519,25 @@ namespace Amazon.PowerShell.Cmdlets.RS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String ReservedNodeId { get; set; }
+        #endregion
+        
+        #region Parameter IdentityConfiguration_SystemRolesFederation_Role
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for
+        /// IAM federated user with groups. An empty list means no system-defined roles. For the
+        /// available roles, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html">System-defined
+        /// roles</a> in the Amazon Redshift Database Developer Guide.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("IdentityConfiguration_SystemRolesFederation_Roles")]
+        public System.String[] IdentityConfiguration_SystemRolesFederation_Role { get; set; }
         #endregion
         
         #region Parameter SnapshotArn
@@ -625,6 +687,13 @@ namespace Amazon.PowerShell.Cmdlets.RS
             {
                 context.IamRole = new List<System.String>(this.IamRole);
             }
+            context.IdentityConfiguration_IdentityFederation_Inherited = this.IdentityConfiguration_IdentityFederation_Inherited;
+            context.IdentityConfiguration_IdentityFederation_Mode = this.IdentityConfiguration_IdentityFederation_Mode;
+            context.IdentityConfiguration_SystemRolesFederation_Inherited = this.IdentityConfiguration_SystemRolesFederation_Inherited;
+            if (this.IdentityConfiguration_SystemRolesFederation_Role != null)
+            {
+                context.IdentityConfiguration_SystemRolesFederation_Role = new List<System.String>(this.IdentityConfiguration_SystemRolesFederation_Role);
+            }
             context.IpAddressType = this.IpAddressType;
             context.KmsKeyId = this.KmsKeyId;
             context.MaintenanceTrackName = this.MaintenanceTrackName;
@@ -736,6 +805,85 @@ namespace Amazon.PowerShell.Cmdlets.RS
             if (cmdletContext.IamRole != null)
             {
                 request.IamRoles = cmdletContext.IamRole;
+            }
+            
+             // populate IdentityConfiguration
+            var requestIdentityConfigurationIsNull = true;
+            request.IdentityConfiguration = new Amazon.Redshift.Model.IdentityConfiguration();
+            Amazon.Redshift.Model.IdentityFederationSetting requestIdentityConfiguration_identityConfiguration_IdentityFederation = null;
+            
+             // populate IdentityFederation
+            var requestIdentityConfiguration_identityConfiguration_IdentityFederationIsNull = true;
+            requestIdentityConfiguration_identityConfiguration_IdentityFederation = new Amazon.Redshift.Model.IdentityFederationSetting();
+            System.Boolean? requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Inherited = null;
+            if (cmdletContext.IdentityConfiguration_IdentityFederation_Inherited != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Inherited = cmdletContext.IdentityConfiguration_IdentityFederation_Inherited.Value;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Inherited != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_IdentityFederation.Inherited = requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Inherited.Value;
+                requestIdentityConfiguration_identityConfiguration_IdentityFederationIsNull = false;
+            }
+            Amazon.Redshift.IdentityFederationValue requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Mode = null;
+            if (cmdletContext.IdentityConfiguration_IdentityFederation_Mode != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Mode = cmdletContext.IdentityConfiguration_IdentityFederation_Mode;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Mode != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_IdentityFederation.Mode = requestIdentityConfiguration_identityConfiguration_IdentityFederation_identityConfiguration_IdentityFederation_Mode;
+                requestIdentityConfiguration_identityConfiguration_IdentityFederationIsNull = false;
+            }
+             // determine if requestIdentityConfiguration_identityConfiguration_IdentityFederation should be set to null
+            if (requestIdentityConfiguration_identityConfiguration_IdentityFederationIsNull)
+            {
+                requestIdentityConfiguration_identityConfiguration_IdentityFederation = null;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_IdentityFederation != null)
+            {
+                request.IdentityConfiguration.IdentityFederation = requestIdentityConfiguration_identityConfiguration_IdentityFederation;
+                requestIdentityConfigurationIsNull = false;
+            }
+            Amazon.Redshift.Model.SystemRolesFederationSetting requestIdentityConfiguration_identityConfiguration_SystemRolesFederation = null;
+            
+             // populate SystemRolesFederation
+            var requestIdentityConfiguration_identityConfiguration_SystemRolesFederationIsNull = true;
+            requestIdentityConfiguration_identityConfiguration_SystemRolesFederation = new Amazon.Redshift.Model.SystemRolesFederationSetting();
+            System.Boolean? requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Inherited = null;
+            if (cmdletContext.IdentityConfiguration_SystemRolesFederation_Inherited != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Inherited = cmdletContext.IdentityConfiguration_SystemRolesFederation_Inherited.Value;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Inherited != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederation.Inherited = requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Inherited.Value;
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederationIsNull = false;
+            }
+            List<System.String> requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Role = null;
+            if (cmdletContext.IdentityConfiguration_SystemRolesFederation_Role != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Role = cmdletContext.IdentityConfiguration_SystemRolesFederation_Role;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Role != null)
+            {
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederation.Roles = requestIdentityConfiguration_identityConfiguration_SystemRolesFederation_identityConfiguration_SystemRolesFederation_Role;
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederationIsNull = false;
+            }
+             // determine if requestIdentityConfiguration_identityConfiguration_SystemRolesFederation should be set to null
+            if (requestIdentityConfiguration_identityConfiguration_SystemRolesFederationIsNull)
+            {
+                requestIdentityConfiguration_identityConfiguration_SystemRolesFederation = null;
+            }
+            if (requestIdentityConfiguration_identityConfiguration_SystemRolesFederation != null)
+            {
+                request.IdentityConfiguration.SystemRolesFederation = requestIdentityConfiguration_identityConfiguration_SystemRolesFederation;
+                requestIdentityConfigurationIsNull = false;
+            }
+             // determine if request.IdentityConfiguration should be set to null
+            if (requestIdentityConfigurationIsNull)
+            {
+                request.IdentityConfiguration = null;
             }
             if (cmdletContext.IpAddressType != null)
             {
@@ -894,6 +1042,10 @@ namespace Amazon.PowerShell.Cmdlets.RS
             public System.String HsmClientCertificateIdentifier { get; set; }
             public System.String HsmConfigurationIdentifier { get; set; }
             public List<System.String> IamRole { get; set; }
+            public System.Boolean? IdentityConfiguration_IdentityFederation_Inherited { get; set; }
+            public Amazon.Redshift.IdentityFederationValue IdentityConfiguration_IdentityFederation_Mode { get; set; }
+            public System.Boolean? IdentityConfiguration_SystemRolesFederation_Inherited { get; set; }
+            public List<System.String> IdentityConfiguration_SystemRolesFederation_Role { get; set; }
             public System.String IpAddressType { get; set; }
             public System.String KmsKeyId { get; set; }
             public System.String MaintenanceTrackName { get; set; }

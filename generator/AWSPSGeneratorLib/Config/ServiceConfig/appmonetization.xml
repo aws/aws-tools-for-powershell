@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>appmonetization</C2jFilename>
+    <AssemblyName>AppMonetization</AssemblyName>
+    <ServiceNounPrefix>APPM</ServiceNounPrefix>
+    <ServiceName>AWS App Monetization</ServiceName>
+    <ServiceId>AppMonetization</ServiceId>
+    <ServiceClientInterface>IAmazonAppMonetization</ServiceClientInterface>
+    <ServiceClient>AmazonAppMonetizationClient</ServiceClient>
+    <ServiceModuleGuid>60d7efc4-cfa9-4d73-8bba-b043cd2e33b2</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="ArchiveMetric" OutputProperty="*" Verb="Set" Noun="MetricAsArchived" ShouldProcessTarget="MetricId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ArchivePlan" OutputProperty="*" Verb="Set" Noun="PlanAsArchived" ShouldProcessTarget="PlanId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelSubscription" OutputProperty="*" Verb="Stop" Noun="Subscription" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateApp" OutputProperty="App" Verb="New" Noun="App" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAppPaymentRegistration" OutputProperty="*" Verb="New" Noun="AppPaymentRegistration" ShouldProcessTarget="AppId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateBillingPortalSession" OutputProperty="*" Verb="New" Noun="BillingPortalSession" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateMetric" OutputProperty="Metric" Verb="New" Noun="Metric" ShouldProcessTarget="AppId,Name,UnitName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateOneTimeCheckoutSession" OutputProperty="*" Verb="New" Noun="OneTimeCheckoutSession" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateOneTimePrice" OutputProperty="OneTimePrice" Verb="New" Noun="OneTimePrice" ShouldProcessTarget="AppId" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreatePlan" OutputProperty="Plan" Verb="New" Noun="Plan" ShouldProcessTarget="AppId" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSubscriptionCheckoutSession" OutputProperty="Outcome" Verb="New" Noun="SubscriptionCheckoutSession" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteApp" OutputProperty="*" Verb="Remove" Noun="App" ShouldProcessTarget="AppId" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteOneTimePrice" Verb="Remove" Noun="OneTimePrice" ShouldProcessTarget="OneTimePriceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteThirdPartyCost" Verb="Remove" Noun="ThirdPartyCost" ShouldProcessTarget="AppId,CostId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetApp" OutputProperty="App" Verb="Get" Noun="App" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppInfraCostSummary" OutputProperty="*" Verb="Get" Noun="AppInfraCostSummary" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppPaymentRegistration" OutputProperty="AppPaymentRegistration" Verb="Get" Noun="AppPaymentRegistration" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppRevenueSummary" OutputProperty="*" Verb="Get" Noun="AppRevenueSummary" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppSubscriptionSummary" OutputProperty="*" Verb="Get" Noun="AppSubscriptionSummary" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppUsageSummary" OutputProperty="*" Verb="Get" Noun="AppUsageSummary" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEntitlementDecision" OutputProperty="*" Verb="Get" Noun="EntitlementDecision" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetMetric" OutputProperty="Metric" Verb="Get" Noun="Metric" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetMetricUsage" OutputProperty="Usage" Verb="Get" Noun="MetricUsage" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetOneTimePrice" OutputProperty="OneTimePrice" Verb="Get" Noun="OneTimePrice" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPlan" OutputProperty="Plan" Verb="Get" Noun="Plan" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPlanRecommendation" OutputProperty="*" Verb="Get" Noun="PlanRecommendation" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSubscription" OutputProperty="*" Verb="Get" Noun="Subscription" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSubscriptionHistory" OutputProperty="Items" Verb="Get" Noun="SubscriptionHistory" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetThirdPartyCost" OutputProperty="Item" Verb="Get" Noun="ThirdPartyCost" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListApps" OutputProperty="Apps" Verb="Get" Noun="AppList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListMetrics" OutputProperty="Metrics" Verb="Get" Noun="MetricList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListOneTimePrices" OutputProperty="OneTimePrices" Verb="Get" Noun="OneTimePriceList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPlans" OutputProperty="Plans" Verb="Get" Noun="PlanList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListSubscriptions" OutputProperty="Items" Verb="Get" Noun="SubscriptionList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListThirdPartyCosts" OutputProperty="Items" Verb="Get" Noun="ThirdPartyCostList" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PublishDraft" OutputProperty="App" Verb="Publish" Noun="Draft" ShouldProcessTarget="AppId" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutAwsServiceEvent" OutputProperty="*" Verb="Write" Noun="AwsServiceEvent" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutCustomCharges" OutputProperty="*" Verb="Write" Noun="CustomCharge" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutEvent" OutputProperty="*" Verb="Write" Noun="Event" ShouldProcessTarget="AppId,UserId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutThirdPartyCost" OutputProperty="Item" Verb="Write" Noun="ThirdPartyCost" ShouldProcessTarget="AppId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateApp" OutputProperty="App" Verb="Update" Noun="App" ShouldProcessTarget="AppId" PipelineParameter="AppId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAppPaymentRegistration" OutputProperty="AppPaymentRegistration" Verb="Update" Noun="AppPaymentRegistration" ShouldProcessTarget="AppId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateMetric" OutputProperty="Metric" Verb="Update" Noun="Metric" ShouldProcessTarget="MetricId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateOneTimePrice" OutputProperty="OneTimePrice" Verb="Update" Noun="OneTimePrice" ShouldProcessTarget="OneTimePriceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdatePlan" OutputProperty="Plan" Verb="Update" Noun="Plan" ShouldProcessTarget="PlanId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

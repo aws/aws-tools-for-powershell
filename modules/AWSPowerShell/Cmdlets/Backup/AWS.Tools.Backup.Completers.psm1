@@ -144,7 +144,7 @@ $BAK_Completers = {
             ($_ -eq "Update-BAKRecoveryPointLifecycle/Lifecycle_DeleteAfterEvent")
         }
         {
-            $v = "DELETE_AFTER_COPY"
+            $v = "DELETE_AFTER_COPY","DELETE_AFTER_NEXT_BACKUP"
             break
         }
 
@@ -235,7 +235,7 @@ $BAK_Completers = {
         # Amazon.Backup.VaultType
         "Get-BAKBackupVaultList/ByVaultType"
         {
-            $v = "BACKUP_VAULT","LOGICALLY_AIR_GAPPED_BACKUP_VAULT","RESTORE_ACCESS_BACKUP_VAULT"
+            $v = "BACKUP_VAULT","LOCAL_BACKUP_VAULT","LOGICALLY_AIR_GAPPED_BACKUP_VAULT","RESTORE_ACCESS_BACKUP_VAULT"
             break
         }
 
@@ -324,6 +324,7 @@ $BAK_SelectMap = @{
                "New-BAKBackupVault",
                "New-BAKFramework",
                "New-BAKLegalHold",
+               "New-BAKLocalBackupVault",
                "New-BAKLogicallyAirGappedBackupVault",
                "New-BAKReportPlan",
                "New-BAKRestoreAccessBackupVault",

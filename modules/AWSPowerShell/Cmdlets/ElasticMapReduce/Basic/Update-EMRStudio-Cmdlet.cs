@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Update", "EMRStudio", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce UpdateStudio API operation.", Operation = new[] {"UpdateStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.UpdateStudioResponse))]
+    [AWSCmdlet("Calls the Amazon EMR UpdateStudio API operation.", Operation = new[] {"UpdateStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.UpdateStudioResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.UpdateStudioResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.UpdateStudioResponse) be returned by specifying '-Select *'."
@@ -259,7 +259,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.UpdateStudioResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.UpdateStudioRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "UpdateStudio");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "UpdateStudio");
             try
             {
                 return client.UpdateStudioAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

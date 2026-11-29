@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Amazon Elastic MapReduce
+# Argument completions for service Amazon EMR
 
 
 $EMR_Completers = {
@@ -251,6 +251,13 @@ $EMR_Completers = {
             break
         }
 
+        # Amazon.ElasticMapReduce.SystemTablesPlatform
+        "Get-EMRSystemTablesConfiguration/Platform"
+        {
+            $v = "EMR_EC2","EMR_EKS","EMR_SERVERLESS"
+            break
+        }
+
 
     }
 
@@ -277,6 +284,7 @@ $EMR_map = @{
     "OnDemandSpecification_AllocationStrategy"=@("Add-EMRInstanceFleet")
     "OutputNotebookFormat"=@("Start-EMRNotebookExecution")
     "PersistentAppUIType"=@("Get-EMRPersistentAppUIPresignedURL")
+    "Platform"=@("Get-EMRSystemTablesConfiguration")
     "ProfilerType"=@("New-EMRPersistentAppUI")
     "RepoUpgradeOnBoot"=@("Start-EMRJobFlow")
     "ScaleDownBehavior"=@("Start-EMRJobFlow")
@@ -366,6 +374,7 @@ $EMR_SelectMap = @{
                "Get-EMRSession",
                "Get-EMRSessionEndpoint",
                "Get-EMRStudioSessionMapping",
+               "Get-EMRSystemTablesConfiguration",
                "Get-EMRBootstrapActionList",
                "Get-EMRClusterList",
                "Get-EMRInstanceFleetList",
@@ -386,6 +395,7 @@ $EMR_SelectMap = @{
                "Write-EMRAutoTerminationPolicy",
                "Write-EMRBlockPublicAccessConfiguration",
                "Write-EMRManagedScalingPolicy",
+               "Write-EMRSystemTablesConfiguration",
                "Remove-EMRAutoScalingPolicy",
                "Remove-EMRAutoTerminationPolicy",
                "Remove-EMRManagedScalingPolicy",

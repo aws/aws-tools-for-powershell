@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Add", "EMRInstanceGroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce AddInstanceGroups API operation.", Operation = new[] {"AddInstanceGroups"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR AddInstanceGroups API operation.", Operation = new[] {"AddInstanceGroups"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse object containing multiple properties."
     )]
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.AddInstanceGroupsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.AddInstanceGroupsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "AddInstanceGroups");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "AddInstanceGroups");
             try
             {
                 return client.AddInstanceGroupsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

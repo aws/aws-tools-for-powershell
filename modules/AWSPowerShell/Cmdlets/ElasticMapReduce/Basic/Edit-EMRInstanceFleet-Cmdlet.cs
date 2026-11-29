@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Edit", "EMRInstanceFleet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ModifyInstanceFleet API operation.", Operation = new[] {"ModifyInstanceFleet"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ModifyInstanceFleetResponse))]
+    [AWSCmdlet("Calls the Amazon EMR ModifyInstanceFleet API operation.", Operation = new[] {"ModifyInstanceFleet"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ModifyInstanceFleetResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.ModifyInstanceFleetResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.ModifyInstanceFleetResponse) be returned by specifying '-Select *'."
@@ -556,7 +556,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ModifyInstanceFleetResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ModifyInstanceFleetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ModifyInstanceFleet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ModifyInstanceFleet");
             try
             {
                 return client.ModifyInstanceFleetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Edit", "EMRCluster", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.Int32")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ModifyCluster API operation.", Operation = new[] {"ModifyCluster"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ModifyClusterResponse))]
+    [AWSCmdlet("Calls the Amazon EMR ModifyCluster API operation.", Operation = new[] {"ModifyCluster"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ModifyClusterResponse))]
     [AWSCmdletOutput("System.Int32 or Amazon.ElasticMapReduce.Model.ModifyClusterResponse",
         "This cmdlet returns a collection of System.Int32 objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ModifyClusterResponse) can be returned by specifying '-Select *'."
@@ -204,7 +204,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ModifyClusterResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ModifyClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ModifyCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ModifyCluster");
             try
             {
                 return client.ModifyClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -94,6 +94,13 @@ $EFS_Completers = {
             break
         }
 
+        # Amazon.ElasticFileSystem.NetworkOrigin
+        "New-EFSMountSession/NetworkOrigin"
+        {
+            $v = "AWS_NETWORK","EXTERNAL_NETWORK"
+            break
+        }
+
         # Amazon.ElasticFileSystem.PerformanceMode
         "New-EFSFileSystem/PerformanceMode"
         {
@@ -144,6 +151,7 @@ $EFS_map = @{
     "BackupPolicy_Status"=@("Write-EFSBackupPolicy")
     "DeletionMode"=@("Remove-EFSReplicationConfiguration")
     "IpAddressType"=@("New-EFSMountTarget")
+    "NetworkOrigin"=@("New-EFSMountSession")
     "PerformanceMode"=@("New-EFSFileSystem")
     "ReplicationOverwriteProtection"=@("Update-EFSFileSystemProtection")
     "ResourceIdType"=@("Write-EFSAccountPreference")
@@ -202,6 +210,7 @@ $EFS_SelectCompleters = {
 $EFS_SelectMap = @{
     "Select"=@("New-EFSAccessPoint",
                "New-EFSFileSystem",
+               "New-EFSMountSession",
                "New-EFSMountTarget",
                "New-EFSReplicationConfiguration",
                "New-EFSTag",

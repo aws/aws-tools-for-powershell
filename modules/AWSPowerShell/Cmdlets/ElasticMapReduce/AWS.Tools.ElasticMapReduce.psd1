@@ -25,7 +25,7 @@
     Copyright = 'Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.'
 
     # Description of the functionality provided by this module
-    Description = 'The ElasticMapReduce module of AWS Tools for PowerShell lets developers and administrators manage Amazon Elastic MapReduce from the PowerShell scripting environment. In order to manage each AWS service, install the corresponding module (e.g. AWS.Tools.EC2, AWS.Tools.S3...).
+    Description = 'The ElasticMapReduce module of AWS Tools for PowerShell lets developers and administrators manage Amazon EMR from the PowerShell scripting environment. In order to manage each AWS service, install the corresponding module (e.g. AWS.Tools.EC2, AWS.Tools.S3...).
 The module AWS.Tools.Installer (https://www.powershellgallery.com/packages/AWS.Tools.Installer/) makes it easier to install, update and uninstall the AWS.Tools modules.
 This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5.1+ and PowerShell Core 6+ on Windows, Linux and macOS. When running on Windows PowerShell, .NET Framework 4.7.2 or newer is required. Alternative modules AWSPowerShell.NetCore and AWSPowerShell, provide support for all AWS services from a single module and also support older versions of Windows PowerShell and .NET Framework.'
 
@@ -124,6 +124,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-EMRStudioSessionMapping', 
         'Get-EMRStudioSessionMappingList', 
         'Get-EMRSupportedInstanceType', 
+        'Get-EMRSystemTablesConfiguration', 
         'New-EMRPersistentAppUI', 
         'New-EMRSecurityConfiguration', 
         'New-EMRStudio', 
@@ -151,7 +152,8 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Write-EMRAutoScalingPolicy', 
         'Write-EMRAutoTerminationPolicy', 
         'Write-EMRBlockPublicAccessConfiguration', 
-        'Write-EMRManagedScalingPolicy')
+        'Write-EMRManagedScalingPolicy', 
+        'Write-EMRSystemTablesConfiguration')
 
     # Variables to export from this module
     VariablesToExport = '*'

@@ -120,9 +120,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter Metadata_Iceberg_WriteOrder_Field
         /// <summary>
         /// <para>
-        /// <para>The list of sort fields that define how data is sorted within files. Each field specifies
-        /// a source field, sort direction, and null ordering. This field is required if <c>writeOrder</c>
-        /// is provided.</para><para />
+        /// <para>The sort fields that define how data is sorted within files. Each field specifies
+        /// a source field, sort direction, and null ordering. A sort order for a migration can
+        /// have at most five fields.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -155,8 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter Metadata_Iceberg_SchemaV2_IdentifierFieldId
         /// <summary>
         /// <para>
-        /// <para>A list of field IDs that are used as the identifier fields for the table. Identifier
-        /// fields uniquely identify a row in the table.</para><para />
+        /// <para>The IDs of the fields that uniquely identify each row in the table.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -217,8 +216,8 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter Metadata_Iceberg_WriteOrder_OrderId
         /// <summary>
         /// <para>
-        /// <para>The unique identifier for this sort order. If not specified, defaults to <c>1</c>.
-        /// The order ID is used by Apache Iceberg to track sort order evolution.</para>
+        /// <para>The ID of the sort order. Use <c>1</c> for a new sort order. Apache Iceberg uses the
+        /// ID to track changes to a table's sort order.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -244,8 +243,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter Metadata_Iceberg_SchemaV2_SchemaId
         /// <summary>
         /// <para>
-        /// <para>An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg
-        /// to track schema evolution.</para>
+        /// <para>An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

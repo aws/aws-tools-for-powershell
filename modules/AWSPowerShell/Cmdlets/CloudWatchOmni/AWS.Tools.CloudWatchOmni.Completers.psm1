@@ -96,7 +96,7 @@ $CWOM_Completers = {
             ($_ -eq "Get-CWOMAccessGrantList/PrincipalType")
         }
         {
-            $v = "ACCESS_PROFILE","AGENT","ALERT","IAM_ROLE","IAM_ROOT","IAM_USER","IDC_GROUP","IDC_USER"
+            $v = "ACCESS_PROFILE","AGENT","ALERT","IAM_ROLE","IAM_ROOT","IAM_USER","IDC_GROUP","IDC_USER","SLO"
             break
         }
 
@@ -116,6 +116,8 @@ $CWOM_Completers = {
 
         # Amazon.CloudWatchOmni.AlertState
         {
+            ($_ -eq "New-CWOMAlert/Rule_SloRule_NoData_TreatAs") -Or
+            ($_ -eq "Update-CWOMAlert/Rule_SloRule_NoData_TreatAs") -Or
             ($_ -eq "New-CWOMAlert/Rule_TelemetryRule_NoData_TreatAs") -Or
             ($_ -eq "Update-CWOMAlert/Rule_TelemetryRule_NoData_TreatAs")
         }
@@ -127,10 +129,24 @@ $CWOM_Completers = {
         # Amazon.CloudWatchOmni.Comparator
         {
             ($_ -eq "New-CWOMAlert/Rule_TelemetryRule_Condition_Comparator") -Or
-            ($_ -eq "Update-CWOMAlert/Rule_TelemetryRule_Condition_Comparator")
+            ($_ -eq "Update-CWOMAlert/Rule_TelemetryRule_Condition_Comparator") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Periods_Bad_Comparator") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Periods_Bad_Comparator") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Periods_Good_Comparator") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Periods_Good_Comparator")
         }
         {
             $v = "GT","GTE","LT","LTE"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.DatasetSourceType
+        {
+            ($_ -eq "Start-CWOMExperimentRun/Dataset_Source") -Or
+            ($_ -eq "Write-CWOMExperimentRunResult/Run_Dataset_Source")
+        }
+        {
+            $v = "AGENTCORE","FILE","OTHER"
             break
         }
 
@@ -151,6 +167,16 @@ $CWOM_Completers = {
             break
         }
 
+        # Amazon.CloudWatchOmni.ExperimentType
+        {
+            ($_ -eq "Get-CWOMExperimentList/ExperimentType") -Or
+            ($_ -eq "New-CWOMExperiment/ExperimentType")
+        }
+        {
+            $v = "DATASET"
+            break
+        }
+
         # Amazon.CloudWatchOmni.IntegrationStatus
         "Get-CWOMIntegrationList/Status"
         {
@@ -164,7 +190,7 @@ $CWOM_Completers = {
             ($_ -eq "New-CWOMIntegration/IntegrationType")
         }
         {
-            $v = "AWS_CONFIG_AZURE_SLREC","AWS_CONFIG_SLREC","AWS_INTEGRATION","EXTERNAL_AGENT","SLACK"
+            $v = "AWS_CONFIG_AZURE_SLREC","AWS_CONFIG_SLREC","AWS_INTEGRATION","EXTERNAL_AGENT","GITHUB","GITHUB_ENTERPRISE","PAGERDUTY","SLACK"
             break
         }
 
@@ -178,7 +204,7 @@ $CWOM_Completers = {
         # Amazon.CloudWatchOmni.OrganizationCredentialType
         "Get-CWOMSpaceCredentialsForOrganization/CredentialType"
         {
-            $v = "SPACE_OPERATION"
+            $v = "PROVISIONING","SPACE_OPERATION"
             break
         }
 
@@ -202,13 +228,79 @@ $CWOM_Completers = {
             break
         }
 
+        # Amazon.CloudWatchOmni.ProducerKind
+        "Write-CWOMExperimentRunResult/Run_Producer_Kind"
+        {
+            $v = "CUSTOM","SDK"
+            break
+        }
+
         # Amazon.CloudWatchOmni.QueryLanguage
         {
             ($_ -eq "New-CWOMAlert/Rule_TelemetryRule_Query_Language") -Or
-            ($_ -eq "Update-CWOMAlert/Rule_TelemetryRule_Query_Language")
+            ($_ -eq "Update-CWOMAlert/Rule_TelemetryRule_Query_Language") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Events_Bad_Language") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Events_Bad_Language") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Events_Good_Language") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Events_Good_Language") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Events_Total_Language") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Events_Total_Language") -Or
+            ($_ -eq "New-CWOMOmniSlo/Sli_Periods_Query_Language") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Sli_Periods_Query_Language")
         }
         {
             $v = "PROMQL","SQL"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.RuleSource
+        {
+            ($_ -eq "Start-CWOMExperimentRun/Rule_Source") -Or
+            ($_ -eq "Write-CWOMExperimentRunResult/Run_Rule_Source")
+        }
+        {
+            $v = "FILE","INLINE"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.Severity
+        "Get-CWOMAnomalyList/Severity"
+        {
+            $v = "critical","high","info","low","medium"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.SloCalendarUnit
+        {
+            ($_ -eq "New-CWOMOmniSlo/Objective_TimeWindow_Calendar_Unit") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Objective_TimeWindow_Calendar_Unit")
+        }
+        {
+            $v = "MONTH","WEEK"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.SloSortField
+        "Get-CWOMOmniSloList/SortBy"
+        {
+            $v = "NAME","STATE"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.SloSortOrder
+        "Get-CWOMOmniSloList/SortOrder"
+        {
+            $v = "ASC","DESC"
+            break
+        }
+
+        # Amazon.CloudWatchOmni.SloWeekDay
+        {
+            ($_ -eq "New-CWOMOmniSlo/Objective_TimeWindow_Calendar_WeekStartDay") -Or
+            ($_ -eq "Update-CWOMOmniSlo/Objective_TimeWindow_Calendar_WeekStartDay")
+        }
+        {
+            $v = "FRIDAY","MONDAY","SATURDAY","SUNDAY","THURSDAY","TUESDAY","WEDNESDAY"
             break
         }
 
@@ -246,19 +338,35 @@ $CWOM_Completers = {
 
 $CWOM_map = @{
     "CredentialType"=@("Get-CWOMSpaceCredentialsForOrganization")
+    "Dataset_Source"=@("Start-CWOMExperimentRun")
     "EdgeFilters_EdgeType"=@("Get-CWOMContextGraph")
     "EncryptionConfiguration_EncryptionStrategy"=@("New-CWOMSpace","Update-CWOMSpace")
+    "ExperimentType"=@("Get-CWOMExperimentList","New-CWOMExperiment")
     "IntegrationType"=@("Get-CWOMIntegrationList","New-CWOMIntegration")
     "NodeFilters_NodeType"=@("Get-CWOMContextGraph")
+    "Objective_TimeWindow_Calendar_Unit"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Objective_TimeWindow_Calendar_WeekStartDay"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
     "Permission"=@("Get-CWOMAccessGrantList","Get-CWOMDomainAccessGrantsForOrganizationList","New-CWOMAccessGrant","New-CWOMDomainAccessGrantForOrganization")
     "Principal_PrincipalType"=@("New-CWOMAccessGrant","New-CWOMDomainAccessGrantForOrganization")
     "PrincipalType"=@("Get-CWOMAccessGrantList","Get-CWOMDomainAccessGrantsForOrganizationList")
+    "Rule_SloRule_NoData_TreatAs"=@("New-CWOMAlert","Update-CWOMAlert")
+    "Rule_Source"=@("Start-CWOMExperimentRun")
     "Rule_TelemetryRule_Condition_Comparator"=@("New-CWOMAlert","Update-CWOMAlert")
     "Rule_TelemetryRule_Condition_ThresholdMode"=@("New-CWOMAlert","Update-CWOMAlert")
     "Rule_TelemetryRule_NoData_TreatAs"=@("New-CWOMAlert","Update-CWOMAlert")
     "Rule_TelemetryRule_Query_Language"=@("New-CWOMAlert","Update-CWOMAlert")
-    "SortBy"=@("Get-CWOMAlertList")
-    "SortOrder"=@("Get-CWOMAlertList")
+    "Run_Dataset_Source"=@("Write-CWOMExperimentRunResult")
+    "Run_Producer_Kind"=@("Write-CWOMExperimentRunResult")
+    "Run_Rule_Source"=@("Write-CWOMExperimentRunResult")
+    "Severity"=@("Get-CWOMAnomalyList")
+    "Sli_Events_Bad_Language"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Sli_Events_Good_Language"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Sli_Events_Total_Language"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Sli_Periods_Bad_Comparator"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Sli_Periods_Good_Comparator"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "Sli_Periods_Query_Language"=@("New-CWOMOmniSlo","Update-CWOMOmniSlo")
+    "SortBy"=@("Get-CWOMAlertList","Get-CWOMOmniSloList")
+    "SortOrder"=@("Get-CWOMAlertList","Get-CWOMOmniSloList")
     "Status"=@("Get-CWOMIntegrationList")
     "TelemetryType"=@("Get-CWOMTelemetryFieldList")
     "Type"=@("Get-CWOMViewList")
@@ -314,15 +422,21 @@ $CWOM_SelectCompleters = {
 }
 
 $CWOM_SelectMap = @{
-    "Select"=@("New-CWOMAccessGrant",
+    "Select"=@("Get-CWOMOmniSloReportBatch",
+               "Complete-CWOMExperimentRun",
+               "New-CWOMAccessGrant",
                "New-CWOMAccessProfile",
                "New-CWOMAlert",
                "New-CWOMDomain",
                "New-CWOMDomainAccessGrantForOrganization",
                "New-CWOMDomainForOrganization",
+               "New-CWOMExperiment",
                "New-CWOMIntegration",
+               "New-CWOMLookup",
                "New-CWOMOmniDashboard",
+               "New-CWOMOmniSlo",
                "New-CWOMOneTimeDeepLinkCode",
+               "New-CWOMProvisioningRolesForOrganization",
                "New-CWOMSpace",
                "New-CWOMView",
                "Remove-CWOMAccessGrant",
@@ -331,8 +445,12 @@ $CWOM_SelectMap = @{
                "Remove-CWOMDomain",
                "Remove-CWOMDomainAccessGrantForOrganization",
                "Remove-CWOMDomainForOrganization",
+               "Remove-CWOMExperiment",
+               "Remove-CWOMExperimentRun",
                "Remove-CWOMIntegration",
+               "Remove-CWOMLookup",
                "Remove-CWOMOmniDashboard",
+               "Remove-CWOMOmniSlo",
                "Remove-CWOMSpace",
                "Remove-CWOMView",
                "Get-CWOMAccessGrant",
@@ -342,9 +460,14 @@ $CWOM_SelectMap = @{
                "Get-CWOMDomain",
                "Get-CWOMDomainAccessGrantForOrganization",
                "Get-CWOMDomainForOrganization",
+               "Get-CWOMExperiment",
+               "Get-CWOMExperimentRun",
                "Get-CWOMIntegration",
                "Get-CWOMIntelligenceConfiguration",
+               "Get-CWOMLookup",
+               "Get-CWOMLookupData",
                "Get-CWOMOmniDashboard",
+               "Get-CWOMOmniSlo",
                "Get-CWOMSpace",
                "Get-CWOMSpaceCredentialsForOrganization",
                "Get-CWOMSpaceDataAccess",
@@ -353,27 +476,40 @@ $CWOM_SelectMap = @{
                "Get-CWOMAccessGrantList",
                "Get-CWOMAccessProfileList",
                "Get-CWOMAlertList",
+               "Get-CWOMAnomalyList",
                "Get-CWOMDomainAccessGrantsForOrganizationList",
                "Get-CWOMDomainList",
+               "Get-CWOMExperimentRunList",
+               "Get-CWOMExperimentList",
                "Get-CWOMIntegrationList",
+               "Get-CWOMLookupList",
+               "Get-CWOMObservationList",
                "Get-CWOMOmniDashboardList",
+               "Get-CWOMOmniSloList",
                "Get-CWOMSpaceList",
                "Get-CWOMSpacesForOrganizationList",
                "Get-CWOMTelemetryFieldList",
                "Get-CWOMTelemetryQuerySessionList",
                "Get-CWOMViewList",
+               "Write-CWOMExperimentRunResult",
                "Write-CWOMIntelligenceConfiguration",
                "Search-CWOMPrincipal",
+               "Start-CWOMExperimentRun",
                "Start-CWOMTelemetryQuery",
                "Start-CWOMTelemetryQuerySession",
+               "Stop-CWOMExperimentRun",
                "Stop-CWOMTelemetryQuery",
                "Stop-CWOMTelemetryQuerySession",
+               "Submit-CWOMFeedback",
                "Update-CWOMAccessProfile",
                "Update-CWOMAlert",
                "Update-CWOMDomain",
                "Update-CWOMDomainForOrganization",
+               "Update-CWOMExperiment",
                "Update-CWOMIntegration",
+               "Update-CWOMLookup",
                "Update-CWOMOmniDashboard",
+               "Update-CWOMOmniSlo",
                "Update-CWOMSpace",
                "Update-CWOMView")
 }

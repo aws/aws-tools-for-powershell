@@ -104,6 +104,13 @@ $S3_Completers = {
             break
         }
 
+        # Amazon.S3.BucketDefaultStorageClass
+        "Write-S3BucketDefaultStorageClass/DefaultStorageClassConfiguration_DefaultStorageClass"
+        {
+            $v = "INTELLIGENT_TIERING","STANDARD"
+            break
+        }
+
         # Amazon.S3.ChecksumAlgorithm
         {
             ($_ -eq "Add-S3PublicAccessBlock/ChecksumAlgorithm") -Or
@@ -122,6 +129,7 @@ $S3_Completers = {
             ($_ -eq "Update-S3ObjectEncryption/ChecksumAlgorithm") -Or
             ($_ -eq "Write-S3BucketAbac/ChecksumAlgorithm") -Or
             ($_ -eq "Write-S3BucketAccelerateConfiguration/ChecksumAlgorithm") -Or
+            ($_ -eq "Write-S3BucketDefaultStorageClass/ChecksumAlgorithm") -Or
             ($_ -eq "Write-S3BucketLogging/ChecksumAlgorithm") -Or
             ($_ -eq "Write-S3BucketNotification/ChecksumAlgorithm") -Or
             ($_ -eq "Write-S3BucketOwnershipControl/ChecksumAlgorithm") -Or
@@ -452,11 +460,12 @@ $S3_map = @{
     "AnnotationTableConfiguration_EncryptionConfiguration_SseAlgorithm"=@("Update-S3BucketMetadataAnnotationTableConfiguration")
     "CannedACL"=@("Set-S3ACL")
     "CannedACLName"=@("Copy-S3Object","New-S3Bucket","Write-S3Object")
-    "ChecksumAlgorithm"=@("Add-S3PublicAccessBlock","Copy-S3Object","New-S3BucketMetadataConfiguration","New-S3BucketMetadataTableConfiguration","Remove-S3Object","Restore-S3Object","Set-S3ACL","Set-S3BucketACL","Set-S3BucketEncryption","Set-S3ObjectACL","Update-S3BucketMetadataAnnotationTableConfiguration","Update-S3BucketMetadataInventoryTableConfiguration","Update-S3BucketMetadataJournalTableConfiguration","Update-S3ObjectEncryption","Write-S3BucketAbac","Write-S3BucketAccelerateConfiguration","Write-S3BucketLogging","Write-S3BucketNotification","Write-S3BucketOwnershipControl","Write-S3BucketPolicy","Write-S3BucketReplication","Write-S3BucketRequestPayment","Write-S3BucketTagging","Write-S3BucketVersioning","Write-S3BucketWebsite","Write-S3CORSConfiguration","Write-S3LifecycleConfiguration","Write-S3Object","Write-S3ObjectAnnotation","Write-S3ObjectLegalHold","Write-S3ObjectLockConfiguration","Write-S3ObjectRetention","Write-S3ObjectTagSet")
+    "ChecksumAlgorithm"=@("Add-S3PublicAccessBlock","Copy-S3Object","New-S3BucketMetadataConfiguration","New-S3BucketMetadataTableConfiguration","Remove-S3Object","Restore-S3Object","Set-S3ACL","Set-S3BucketACL","Set-S3BucketEncryption","Set-S3ObjectACL","Update-S3BucketMetadataAnnotationTableConfiguration","Update-S3BucketMetadataInventoryTableConfiguration","Update-S3BucketMetadataJournalTableConfiguration","Update-S3ObjectEncryption","Write-S3BucketAbac","Write-S3BucketAccelerateConfiguration","Write-S3BucketDefaultStorageClass","Write-S3BucketLogging","Write-S3BucketNotification","Write-S3BucketOwnershipControl","Write-S3BucketPolicy","Write-S3BucketReplication","Write-S3BucketRequestPayment","Write-S3BucketTagging","Write-S3BucketVersioning","Write-S3BucketWebsite","Write-S3CORSConfiguration","Write-S3LifecycleConfiguration","Write-S3Object","Write-S3ObjectAnnotation","Write-S3ObjectLegalHold","Write-S3ObjectLockConfiguration","Write-S3ObjectRetention","Write-S3ObjectTagSet")
     "ChecksumMode"=@("Copy-S3Object","Get-S3ObjectAnnotation","Get-S3ObjectMetadata","Read-S3Object")
     "CopySourceServerSideEncryptionCustomerMethod"=@("Copy-S3Object")
     "DataExport_OutputSchemaVersion"=@("Write-S3BucketAnalyticsConfiguration")
     "DefaultRetention_Mode"=@("Write-S3ObjectLockConfiguration")
+    "DefaultStorageClassConfiguration_DefaultStorageClass"=@("Write-S3BucketDefaultStorageClass")
     "Encoding"=@("Get-S3MultipartUpload","Get-S3Object","Get-S3ObjectV2","Get-S3Version")
     "Encryption_EncryptionType"=@("Restore-S3Object")
     "EncryptionConfiguration_SseAlgorithm"=@("Update-S3BucketMetadataInventoryTableConfiguration")
@@ -573,6 +582,7 @@ $S3_SelectMap = @{
                "Get-S3BucketAccelerateConfiguration",
                "Get-S3BucketACL",
                "Get-S3BucketAnalyticsConfiguration",
+               "Get-S3BucketDefaultStorageClass",
                "Get-S3BucketEncryption",
                "Get-S3BucketIntelligentTieringConfiguration",
                "Get-S3BucketInventoryConfiguration",
@@ -617,6 +627,7 @@ $S3_SelectMap = @{
                "Write-S3BucketAccelerateConfiguration",
                "Set-S3BucketACL",
                "Write-S3BucketAnalyticsConfiguration",
+               "Write-S3BucketDefaultStorageClass",
                "Set-S3BucketEncryption",
                "Write-S3BucketIntelligentTieringConfiguration",
                "Write-S3BucketInventoryConfiguration",
@@ -648,17 +659,17 @@ $S3_SelectMap = @{
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
                "Get-S3MultipartUpload",
+               "Remove-S3MultipartUpload",
+               "New-S3Bucket",
+               "Remove-S3Bucket",
+               "Read-S3Object",
                "Copy-S3Object",
                "Mount-S3PSDrive",
-               "Write-S3Object",
-               "Read-S3Object",
                "Get-S3PreSignedURL",
-               "Dismount-S3PSDrive",
-               "Remove-S3MultipartUpload",
-               "Remove-S3Object",
-               "Remove-S3Bucket",
                "Test-S3Bucket",
-               "New-S3Bucket")
+               "Write-S3Object",
+               "Dismount-S3PSDrive",
+               "Remove-S3Object")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap

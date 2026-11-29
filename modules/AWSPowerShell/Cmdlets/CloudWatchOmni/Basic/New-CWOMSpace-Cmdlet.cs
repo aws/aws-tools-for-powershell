@@ -135,6 +135,17 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public System.String Name { get; set; }
         #endregion
         
+        #region Parameter IdentityCenterConfiguration_Region
+        /// <summary>
+        /// <para>
+        /// The Region where this space sends Identity Center
+        /// requests.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String IdentityCenterConfiguration_Region { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -233,6 +244,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             #endif
             context.EncryptionConfiguration_EncryptionStrategy = this.EncryptionConfiguration_EncryptionStrategy;
             context.EncryptionConfiguration_KmsKeyArn = this.EncryptionConfiguration_KmsKeyArn;
+            context.IdentityCenterConfiguration_Region = this.IdentityCenterConfiguration_Region;
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -309,6 +321,25 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             {
                 request.EncryptionConfiguration = null;
             }
+            
+             // populate IdentityCenterConfiguration
+            var requestIdentityCenterConfigurationIsNull = true;
+            request.IdentityCenterConfiguration = new Amazon.CloudWatchOmni.Model.SpaceIdentityCenterConfiguration();
+            System.String requestIdentityCenterConfiguration_identityCenterConfiguration_Region = null;
+            if (cmdletContext.IdentityCenterConfiguration_Region != null)
+            {
+                requestIdentityCenterConfiguration_identityCenterConfiguration_Region = cmdletContext.IdentityCenterConfiguration_Region;
+            }
+            if (requestIdentityCenterConfiguration_identityCenterConfiguration_Region != null)
+            {
+                request.IdentityCenterConfiguration.Region = requestIdentityCenterConfiguration_identityCenterConfiguration_Region;
+                requestIdentityCenterConfigurationIsNull = false;
+            }
+             // determine if request.IdentityCenterConfiguration should be set to null
+            if (requestIdentityCenterConfigurationIsNull)
+            {
+                request.IdentityCenterConfiguration = null;
+            }
             if (cmdletContext.Name != null)
             {
                 request.Name = cmdletContext.Name;
@@ -378,6 +409,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             public System.String DomainId { get; set; }
             public Amazon.CloudWatchOmni.EncryptionStrategy EncryptionConfiguration_EncryptionStrategy { get; set; }
             public System.String EncryptionConfiguration_KmsKeyArn { get; set; }
+            public System.String IdentityCenterConfiguration_Region { get; set; }
             public System.String Name { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.CloudWatchOmni.Model.CreateSpaceResponse, NewCWOMSpaceCmdlet, object> Select { get; set; } =

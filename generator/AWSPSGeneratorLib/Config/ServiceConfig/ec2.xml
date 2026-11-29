@@ -92,6 +92,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AcceptTransitGatewaySseConnectAttachment" OutputProperty="TransitGatewayAttachment" Verb="Approve" Noun="TransitGatewaySseConnectAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AcceptTransitGatewayVpcAttachment" OutputProperty="TransitGatewayVpcAttachment" Verb="Approve" Noun="TransitGatewayVpcAttachment" ShouldProcessTarget="TransitGatewayAttachmentId" PipelineParameter="TransitGatewayAttachmentId" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Confirm-EC2TransitGatewayVpcAttachment">
             <Params />
             <TypesNotToFlatten />
@@ -642,6 +646,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateSecondaryNetworkAcl" OutputProperty="SecondaryNetworkAcl" Verb="New" Noun="SecondaryNetworkAcl" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSecondaryNetworkAclAssociation" OutputProperty="SecondaryNetworkAclAssociation" Verb="New" Noun="SecondaryNetworkAclAssociation" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSecondaryNetworkAclEntries" OutputProperty="SecondaryNetworkAclEntries" Verb="New" Noun="SecondaryNetworkAclEntry" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateSecondarySubnet" OutputProperty="SecondarySubnet" Verb="New" Noun="SecondarySubnet" ShouldProcessTarget="SecondaryNetworkId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -771,6 +787,30 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateVerifiedAccessTrustProvider" OutputProperty="VerifiedAccessTrustProvider" Verb="New" Noun="VerifiedAccessTrustProvider" ShouldProcessTarget="PolicyReferenceName" PipelineParameter="TrustProviderType" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkGateway" OutputProperty="VirtualEdgeNetworkGateway" Verb="New" Noun="VirtualEdgeNetworkGateway" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkGatewayAllowedAdvertisement" OutputProperty="VirtualEdgeNetworkGatewayAllowedAdvertisement" Verb="New" Noun="VirtualEdgeNetworkGatewayAllowedAdvertisement" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkGatewayRoutes" OutputProperty="VirtualEdgeNetworkGatewayRoutes" Verb="New" Noun="VirtualEdgeNetworkGatewayRoute" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkGatewayRouteTable" OutputProperty="VirtualEdgeNetworkGatewayRouteTable" Verb="New" Noun="VirtualEdgeNetworkGatewayRouteTable" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkGatewayRouteTableAssociation" OutputProperty="VirtualEdgeNetworkGatewayRouteTableAssociation" Verb="New" Noun="VirtualEdgeNetworkGatewayRouteTableAssociation" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateVirtualEdgeNetworkRouteServerPeer" OutputProperty="VirtualEdgeNetworkRouteServerPeer" Verb="New" Noun="VirtualEdgeNetworkRouteServerPeer" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1060,6 +1100,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSecondaryNetworkAcl" OutputProperty="SecondaryNetworkAcl" Verb="Remove" Noun="SecondaryNetworkAcl" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSecondaryNetworkAclAssociation" OutputProperty="SecondaryNetworkAclAssociation" Verb="Remove" Noun="SecondaryNetworkAclAssociation" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSecondaryNetworkAclEntries" OutputProperty="SecondaryNetworkAclEntries" Verb="Remove" Noun="SecondaryNetworkAclEntry" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteSecondarySubnet" OutputProperty="SecondarySubnet" Verb="Remove" Noun="SecondarySubnet" ShouldProcessTarget="SecondarySubnetId" PipelineParameter="SecondarySubnetId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -1183,6 +1235,30 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteVerifiedAccessTrustProvider" OutputProperty="VerifiedAccessTrustProvider" Verb="Remove" Noun="VerifiedAccessTrustProvider" ShouldProcessTarget="VerifiedAccessTrustProviderId" PipelineParameter="VerifiedAccessTrustProviderId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkGateway" OutputProperty="VirtualEdgeNetworkGateway" Verb="Remove" Noun="VirtualEdgeNetworkGateway" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement" OutputProperty="VirtualEdgeNetworkGatewayAllowedAdvertisement" Verb="Remove" Noun="VirtualEdgeNetworkGatewayAllowedAdvertisement" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkGatewayRoutes" OutputProperty="VirtualEdgeNetworkGatewayRoutes" Verb="Remove" Noun="VirtualEdgeNetworkGatewayRoute" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkGatewayRouteTable" OutputProperty="VirtualEdgeNetworkGatewayRouteTable" Verb="Remove" Noun="VirtualEdgeNetworkGatewayRouteTable" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkGatewayRouteTableAssociation" OutputProperty="VirtualEdgeNetworkGatewayRouteTableAssociation" Verb="Remove" Noun="VirtualEdgeNetworkGatewayRouteTableAssociation" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteVirtualEdgeNetworkRouteServerPeer" OutputProperty="VirtualEdgeNetworkRouteServerPeer" Verb="Remove" Noun="VirtualEdgeNetworkRouteServerPeer" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1804,6 +1880,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeSecondaryNetworkAclAssociations" OutputProperty="SecondaryNetworkAclAssociations" Verb="Get" Noun="SecondaryNetworkAclAssociationDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeSecondaryNetworkAclEntries" OutputProperty="SecondaryNetworkAclEntries" Verb="Get" Noun="SecondaryNetworkAclEntryDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeSecondaryNetworkAcls" OutputProperty="SecondaryNetworkAcls" Verb="Get" Noun="SecondaryNetworkAclDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeSecondaryNetworks" OutputProperty="SecondaryNetworks" Verb="Get" Noun="SecondaryNetworkDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -1977,6 +2065,38 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeVerifiedAccessTrustProviders" OutputProperty="VerifiedAccessTrustProviders" Verb="Get" Noun="VerifiedAccessTrustProvider" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements" OutputProperty="VirtualEdgeNetworkGatewayAllowedAdvertisements" Verb="Get" Noun="VirtualEdgeNetworkGatewayAllowedAdvertisementDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayRoutes" OutputProperty="VirtualEdgeNetworkGatewayRoutes" Verb="Get" Noun="VirtualEdgeNetworkGatewayRouteDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayRouteTableAssociations" OutputProperty="VirtualEdgeNetworkGatewayRouteTableAssociations" Verb="Get" Noun="VirtualEdgeNetworkGatewayRouteTableAssociationDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayRouteTableFib" OutputProperty="VirtualEdgeNetworkGatewayRoutes" Verb="Get" Noun="VirtualEdgeNetworkGatewayRouteTableFibDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayRouteTableRib" OutputProperty="VirtualEdgeNetworkGatewayRoutes" Verb="Get" Noun="VirtualEdgeNetworkGatewayRouteTableRibDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGatewayRouteTables" OutputProperty="VirtualEdgeNetworkGatewayRouteTables" Verb="Get" Noun="VirtualEdgeNetworkGatewayRouteTableDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkGateways" OutputProperty="VirtualEdgeNetworkGateways" Verb="Get" Noun="VirtualEdgeNetworkGatewayDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeVirtualEdgeNetworkRouteServerPeers" OutputProperty="VirtualEdgeNetworkRouteServerPeers" Verb="Get" Noun="VirtualEdgeNetworkRouteServerPeerDetail" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -3306,6 +3426,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RejectTransitGatewayPeeringAttachment" OutputProperty="TransitGatewayPeeringAttachment" Verb="Deny" Noun="TransitGatewayPeeringAttachment" ShouldProcessTarget="TransitGatewayAttachmentId" PipelineParameter="TransitGatewayAttachmentId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RejectTransitGatewaySseConnectAttachment" OutputProperty="TransitGatewayAttachment" Verb="Deny" Noun="TransitGatewaySseConnectAttachment" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

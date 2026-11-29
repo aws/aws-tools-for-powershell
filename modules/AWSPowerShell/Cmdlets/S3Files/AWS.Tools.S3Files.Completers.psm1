@@ -87,6 +87,13 @@ $S3F_Completers = {
             break
         }
 
+        # Amazon.S3Files.NetworkOrigin
+        "New-S3FMountSession/NetworkOrigin"
+        {
+            $v = "AWS_NETWORK","EXTERNAL_NETWORK"
+            break
+        }
+
 
     }
 
@@ -97,6 +104,7 @@ $S3F_Completers = {
 
 $S3F_map = @{
     "IpAddressType"=@("New-S3FMountTarget")
+    "NetworkOrigin"=@("New-S3FMountSession")
 }
 
 _awsArgumentCompleterRegistration $S3F_Completers $S3F_map
@@ -151,6 +159,7 @@ $S3F_SelectCompleters = {
 $S3F_SelectMap = @{
     "Select"=@("New-S3FAccessPoint",
                "New-S3FFileSystem",
+               "New-S3FMountSession",
                "New-S3FMountTarget",
                "Remove-S3FAccessPoint",
                "Remove-S3FFileSystem",

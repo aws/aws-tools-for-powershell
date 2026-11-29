@@ -125,6 +125,9 @@
     <Reference Include="AWSSDK.AppConfig">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppConfig.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.AppConfigCloudExtension">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppConfigCloudExtension.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.AppConfigData">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppConfigData.dll</HintPath>
     </Reference>
@@ -154,6 +157,9 @@
     </Reference>
     <Reference Include="AWSSDK.AppMesh">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppMesh.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.AppMonetization">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppMonetization.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AppRegistry">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AppRegistry.dll</HintPath>
@@ -208,6 +214,9 @@
     </Reference>
     <Reference Include="AWSSDK.Backup">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Backup.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.BackupExternal">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.BackupExternal.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.BackupGateway">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.BackupGateway.dll</HintPath>
@@ -304,6 +313,9 @@
     </Reference>
     <Reference Include="AWSSDK.CloudDirectory">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CloudDirectory.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CloudExtensions">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CloudExtensions.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.CloudFormation">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CloudFormation.dll</HintPath>
@@ -454,6 +466,12 @@
     </Reference>
     <Reference Include="AWSSDK.CostOptimizationHub">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CostOptimizationHub.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CredentialBroker">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CredentialBroker.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CredentialBrokerControl">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CredentialBrokerControl.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.CustomerProfiles">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CustomerProfiles.dll</HintPath>
@@ -1460,6 +1478,9 @@
     <Reference Include="AWSSDK.AppConfig">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppConfig.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.AppConfigCloudExtension">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppConfigCloudExtension.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.AppConfigData">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppConfigData.dll</HintPath>
     </Reference>
@@ -1489,6 +1510,9 @@
     </Reference>
     <Reference Include="AWSSDK.AppMesh">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppMesh.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.AppMonetization">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppMonetization.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AppRegistry">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AppRegistry.dll</HintPath>
@@ -1543,6 +1567,9 @@
     </Reference>
     <Reference Include="AWSSDK.Backup">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Backup.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.BackupExternal">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.BackupExternal.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.BackupGateway">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.BackupGateway.dll</HintPath>
@@ -1639,6 +1666,9 @@
     </Reference>
     <Reference Include="AWSSDK.CloudDirectory">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CloudDirectory.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CloudExtensions">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CloudExtensions.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.CloudFormation">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CloudFormation.dll</HintPath>
@@ -1789,6 +1819,12 @@
     </Reference>
     <Reference Include="AWSSDK.CostOptimizationHub">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CostOptimizationHub.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CredentialBroker">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CredentialBroker.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CredentialBrokerControl">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CredentialBrokerControl.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.CustomerProfiles">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CustomerProfiles.dll</HintPath>

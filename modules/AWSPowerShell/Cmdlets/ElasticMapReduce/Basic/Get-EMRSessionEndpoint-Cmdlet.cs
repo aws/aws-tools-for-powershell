@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRSessionEndpoint")]
     [OutputType("Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetSessionEndpoint API operation.", Operation = new[] {"GetSessionEndpoint"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetSessionEndpoint API operation.", Operation = new[] {"GetSessionEndpoint"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse object containing multiple properties."
     )]
@@ -183,7 +183,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetSessionEndpointResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetSessionEndpointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetSessionEndpoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetSessionEndpoint");
             try
             {
                 return client.GetSessionEndpointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

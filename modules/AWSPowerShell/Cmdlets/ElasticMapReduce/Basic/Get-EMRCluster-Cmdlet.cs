@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRCluster")]
     [OutputType("Amazon.ElasticMapReduce.Model.Cluster")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DescribeCluster API operation.", Operation = new[] {"DescribeCluster"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeClusterResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DescribeCluster API operation.", Operation = new[] {"DescribeCluster"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeClusterResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.Cluster or Amazon.ElasticMapReduce.Model.DescribeClusterResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.Cluster object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.DescribeClusterResponse) can be returned by specifying '-Select *'."
@@ -155,7 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DescribeClusterResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DescribeClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DescribeCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DescribeCluster");
             try
             {
                 return client.DescribeClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Write", "EMRManagedScalingPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce PutManagedScalingPolicy API operation.", Operation = new[] {"PutManagedScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon EMR PutManagedScalingPolicy API operation.", Operation = new[] {"PutManagedScalingPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyResponse) be returned by specifying '-Select *'."
@@ -367,7 +367,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.PutManagedScalingPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "PutManagedScalingPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "PutManagedScalingPolicy");
             try
             {
                 return client.PutManagedScalingPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

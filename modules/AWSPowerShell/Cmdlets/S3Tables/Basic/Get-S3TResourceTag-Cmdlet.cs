@@ -38,8 +38,8 @@ namespace Amazon.PowerShell.Cmdlets.S3T
     /// For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
     /// tags for Amazon S3 resources</a>.
     /// </para></note><dl><dt>Permissions</dt><dd><para>
-    /// For tables and table buckets, you must have the <c>s3tables:ListTagsForResource</c>
-    /// permission to use this operation.
+    /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+    /// have the <c>s3tables:ListTagsForResource</c> permission to use this operation.
     /// </para></dd></dl>
     /// </summary>
     [Cmdlet("Get", "S3TResourceTag")]
@@ -59,8 +59,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list
-        /// tags for. The tagged resource can be a table bucket or a table. For a list of all
-        /// S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
+        /// tags for. The tagged resource can be a table bucket, a table, or an S3 Storage Lens
+        /// for Tables configuration. For a list of all S3 resources that support tagging, see
+        /// <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
         /// tags for Amazon S3 resources</a>.</para>
         /// </para>
         /// </summary>

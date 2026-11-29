@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRSession")]
     [OutputType("Amazon.ElasticMapReduce.Model.Session")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetSession API operation.", Operation = new[] {"GetSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetSessionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetSession API operation.", Operation = new[] {"GetSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetSessionResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.Session or Amazon.ElasticMapReduce.Model.GetSessionResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.Session object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.GetSessionResponse) can be returned by specifying '-Select *'."
@@ -182,7 +182,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetSessionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetSessionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetSession");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetSession");
             try
             {
                 return client.GetSessionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

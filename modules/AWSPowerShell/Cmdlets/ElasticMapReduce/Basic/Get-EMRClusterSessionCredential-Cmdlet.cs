@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRClusterSessionCredential")]
     [OutputType("Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetClusterSessionCredentials API operation.", Operation = new[] {"GetClusterSessionCredentials"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetClusterSessionCredentials API operation.", Operation = new[] {"GetClusterSessionCredentials"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse object containing multiple properties."
     )]
@@ -174,7 +174,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetClusterSessionCredentialsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetClusterSessionCredentials");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetClusterSessionCredentials");
             try
             {
                 return client.GetClusterSessionCredentialsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

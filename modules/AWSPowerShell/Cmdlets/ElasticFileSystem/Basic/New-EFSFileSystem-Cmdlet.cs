@@ -149,11 +149,11 @@ namespace Amazon.PowerShell.Cmdlets.EFS
         #region Parameter Encrypted
         /// <summary>
         /// <para>
-        /// <para>A Boolean value that, if true, creates an encrypted file system. When creating an
-        /// encrypted file system, you have the option of specifying an existing Key Management
+        /// <para>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS
+        /// encrypts all new file systems. The file system is encrypted even if you set this value
+        /// to <c>false</c>. When creating a file system, you can specify an existing Key Management
         /// Service key (KMS key). If you don't specify a KMS key, then the default KMS key for
-        /// Amazon EFS, <c>/aws/elasticfilesystem</c>, is used to protect the encrypted file system.
-        /// </para>
+        /// Amazon EFS, <c>/aws/elasticfilesystem</c>, protects the file system. </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -166,8 +166,7 @@ namespace Amazon.PowerShell.Cmdlets.EFS
         /// <para>The ID of the KMS key that you want to use to protect the encrypted file system. This
         /// parameter is required only if you want to use a non-default KMS key. If this parameter
         /// is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS
-        /// key ID using the following formats:</para><ul><li><para>Key ID - A unique identifier of the key, for example <c>1234abcd-12ab-34cd-56ef-1234567890ab</c>.</para></li><li><para>ARN - An Amazon Resource Name (ARN) for the key, for example <c>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</c>.</para></li><li><para>Key alias - A previously created display name for a key, for example <c>alias/projectKey1</c>.</para></li><li><para>Key alias ARN - An ARN for a key alias, for example <c>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</c>.</para></li></ul><para>If you use <c>KmsKeyId</c>, you must set the <a>CreateFileSystemRequest$Encrypted</a>
-        /// parameter to true.</para><important><para>EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys with Amazon
+        /// key ID using the following formats:</para><ul><li><para>Key ID - A unique identifier of the key, for example <c>1234abcd-12ab-34cd-56ef-1234567890ab</c>.</para></li><li><para>ARN - An Amazon Resource Name (ARN) for the key, for example <c>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</c>.</para></li><li><para>Key alias - A previously created display name for a key, for example <c>alias/projectKey1</c>.</para></li><li><para>Key alias ARN - An ARN for a key alias, for example <c>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</c>.</para></li></ul><important><para>EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys with Amazon
         /// EFS file systems.</para></important>
         /// </para>
         /// </summary>

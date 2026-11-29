@@ -73,6 +73,30 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public Amazon.CloudWatchOmni.Comparator Rule_TelemetryRule_Condition_Comparator { get; set; }
         #endregion
         
+        #region Parameter Rule_SloRule_Condition_BurnRate_CriticalThreshold
+        /// <summary>
+        /// <para>
+        /// The alert is CRITICAL when the burn
+        /// rate reaches or exceeds this multiple of the sustainable rate. Greater than 0, and
+        /// greater than warningThreshold when both are set.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Double? Rule_SloRule_Condition_BurnRate_CriticalThreshold { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_Condition_ErrorBudget_CriticalThreshold
+        /// <summary>
+        /// <para>
+        /// The alert is CRITICAL when the consumed
+        /// ratio reaches or exceeds this value. Greater than 0 and at most 1, and greater than
+        /// warningThreshold when both are set.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Double? Rule_SloRule_Condition_ErrorBudget_CriticalThreshold { get; set; }
+        #endregion
+        
         #region Parameter Rule_TelemetryRule_Condition_CriticalThreshold
         /// <summary>
         /// <para>
@@ -103,6 +127,17 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Rule_TelemetryRule_Query_Expression { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_Evaluation_IntervalSecond
+        /// <summary>
+        /// <para>
+        /// The interval between evaluations, in seconds.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_SloRule_Evaluation_IntervalSeconds")]
+        public System.Int32? Rule_SloRule_Evaluation_IntervalSecond { get; set; }
         #endregion
         
         #region Parameter Rule_TelemetryRule_Evaluation_IntervalSecond
@@ -169,6 +204,18 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public System.Boolean? NotificationsEnabled { get; set; }
         #endregion
         
+        #region Parameter Rule_SloRule_Evaluation_PendingDurationSecond
+        /// <summary>
+        /// <para>
+        /// The duration a breach must persist
+        /// before the alert fires, in seconds.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_SloRule_Evaluation_PendingDurationSeconds")]
+        public System.Int32? Rule_SloRule_Evaluation_PendingDurationSecond { get; set; }
+        #endregion
+        
         #region Parameter Rule_TelemetryRule_Evaluation_PendingDurationSecond
         /// <summary>
         /// <para>
@@ -192,6 +239,18 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public System.String ProfileId { get; set; }
         #endregion
         
+        #region Parameter Rule_SloRule_Evaluation_RecoveryDurationSecond
+        /// <summary>
+        /// <para>
+        /// The duration a recovery must persist
+        /// before the alert clears, in seconds.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_SloRule_Evaluation_RecoveryDurationSeconds")]
+        public System.Int32? Rule_SloRule_Evaluation_RecoveryDurationSecond { get; set; }
+        #endregion
+        
         #region Parameter Rule_TelemetryRule_Evaluation_RecoveryDurationSecond
         /// <summary>
         /// <para>
@@ -202,6 +261,31 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Rule_TelemetryRule_Evaluation_RecoveryDurationSeconds")]
         public System.Int32? Rule_TelemetryRule_Evaluation_RecoveryDurationSecond { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_Condition_BurnRate_ShortWindowMinute
+        /// <summary>
+        /// <para>
+        /// The short window of a pair, in multiples
+        /// of 5 minutes from 5 through 10080 and shorter than windowMinutes. Omit for a single
+        /// window. Recommended pairs are 60/5, 360/30, 1440/60 and 4320/360.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_SloRule_Condition_BurnRate_ShortWindowMinutes")]
+        public System.Int32? Rule_SloRule_Condition_BurnRate_ShortWindowMinute { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_SloId
+        /// <summary>
+        /// <para>
+        /// The SLO the alert is built on. It must be in the
+        /// same space as the alert, and the caller must be allowed to read it. Required on create;
+        /// omit on update to keep the current SLO.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Rule_SloRule_SloId { get; set; }
         #endregion
         
         #region Parameter SpaceId
@@ -242,6 +326,18 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public Amazon.CloudWatchOmni.ThresholdMode Rule_TelemetryRule_Condition_ThresholdMode { get; set; }
         #endregion
         
+        #region Parameter Rule_SloRule_NoData_TreatAs
+        /// <summary>
+        /// <para>
+        /// The state to report when an evaluation produces
+        /// no data.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CloudWatchOmni.AlertState")]
+        public Amazon.CloudWatchOmni.AlertState Rule_SloRule_NoData_TreatAs { get; set; }
+        #endregion
+        
         #region Parameter Rule_TelemetryRule_NoData_TreatAs
         /// <summary>
         /// <para>
@@ -254,6 +350,28 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public Amazon.CloudWatchOmni.AlertState Rule_TelemetryRule_NoData_TreatAs { get; set; }
         #endregion
         
+        #region Parameter Rule_SloRule_Condition_BurnRate_WarningThreshold
+        /// <summary>
+        /// <para>
+        /// The alert is WARNING when the burn rate
+        /// reaches or exceeds this multiple of the sustainable rate. Greater than 0.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Double? Rule_SloRule_Condition_BurnRate_WarningThreshold { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_Condition_ErrorBudget_WarningThreshold
+        /// <summary>
+        /// <para>
+        /// The alert is WARNING when the consumed
+        /// ratio reaches or exceeds this value. Greater than 0 and at most 1.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Double? Rule_SloRule_Condition_ErrorBudget_WarningThreshold { get; set; }
+        #endregion
+        
         #region Parameter Rule_TelemetryRule_Condition_WarningThreshold
         /// <summary>
         /// <para>
@@ -263,6 +381,18 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.Double? Rule_TelemetryRule_Condition_WarningThreshold { get; set; }
+        #endregion
+        
+        #region Parameter Rule_SloRule_Condition_BurnRate_WindowMinute
+        /// <summary>
+        /// <para>
+        /// The burn-rate window in multiples of 5 minutes,
+        /// from 5 through 10080 (7 days).
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_SloRule_Condition_BurnRate_WindowMinutes")]
+        public System.Int32? Rule_SloRule_Condition_BurnRate_WindowMinute { get; set; }
         #endregion
         
         #region Parameter Select
@@ -325,6 +455,17 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             }
             context.NotificationsEnabled = this.NotificationsEnabled;
             context.ProfileId = this.ProfileId;
+            context.Rule_SloRule_Condition_BurnRate_CriticalThreshold = this.Rule_SloRule_Condition_BurnRate_CriticalThreshold;
+            context.Rule_SloRule_Condition_BurnRate_ShortWindowMinute = this.Rule_SloRule_Condition_BurnRate_ShortWindowMinute;
+            context.Rule_SloRule_Condition_BurnRate_WarningThreshold = this.Rule_SloRule_Condition_BurnRate_WarningThreshold;
+            context.Rule_SloRule_Condition_BurnRate_WindowMinute = this.Rule_SloRule_Condition_BurnRate_WindowMinute;
+            context.Rule_SloRule_Condition_ErrorBudget_CriticalThreshold = this.Rule_SloRule_Condition_ErrorBudget_CriticalThreshold;
+            context.Rule_SloRule_Condition_ErrorBudget_WarningThreshold = this.Rule_SloRule_Condition_ErrorBudget_WarningThreshold;
+            context.Rule_SloRule_Evaluation_IntervalSecond = this.Rule_SloRule_Evaluation_IntervalSecond;
+            context.Rule_SloRule_Evaluation_PendingDurationSecond = this.Rule_SloRule_Evaluation_PendingDurationSecond;
+            context.Rule_SloRule_Evaluation_RecoveryDurationSecond = this.Rule_SloRule_Evaluation_RecoveryDurationSecond;
+            context.Rule_SloRule_NoData_TreatAs = this.Rule_SloRule_NoData_TreatAs;
+            context.Rule_SloRule_SloId = this.Rule_SloRule_SloId;
             context.Rule_TelemetryRule_Condition_Comparator = this.Rule_TelemetryRule_Condition_Comparator;
             context.Rule_TelemetryRule_Condition_CriticalThreshold = this.Rule_TelemetryRule_Condition_CriticalThreshold;
             context.Rule_TelemetryRule_Condition_ThresholdField = this.Rule_TelemetryRule_Condition_ThresholdField;
@@ -387,6 +528,206 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
              // populate Rule
             var requestRuleIsNull = true;
             request.Rule = new Amazon.CloudWatchOmni.Model.Rule();
+            Amazon.CloudWatchOmni.Model.SloRule requestRule_rule_SloRule = null;
+            
+             // populate SloRule
+            var requestRule_rule_SloRuleIsNull = true;
+            requestRule_rule_SloRule = new Amazon.CloudWatchOmni.Model.SloRule();
+            System.String requestRule_rule_SloRule_rule_SloRule_SloId = null;
+            if (cmdletContext.Rule_SloRule_SloId != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_SloId = cmdletContext.Rule_SloRule_SloId;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_SloId != null)
+            {
+                requestRule_rule_SloRule.SloId = requestRule_rule_SloRule_rule_SloRule_SloId;
+                requestRule_rule_SloRuleIsNull = false;
+            }
+            Amazon.CloudWatchOmni.Model.NoData requestRule_rule_SloRule_rule_SloRule_NoData = null;
+            
+             // populate NoData
+            var requestRule_rule_SloRule_rule_SloRule_NoDataIsNull = true;
+            requestRule_rule_SloRule_rule_SloRule_NoData = new Amazon.CloudWatchOmni.Model.NoData();
+            Amazon.CloudWatchOmni.AlertState requestRule_rule_SloRule_rule_SloRule_NoData_rule_SloRule_NoData_TreatAs = null;
+            if (cmdletContext.Rule_SloRule_NoData_TreatAs != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_NoData_rule_SloRule_NoData_TreatAs = cmdletContext.Rule_SloRule_NoData_TreatAs;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_NoData_rule_SloRule_NoData_TreatAs != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_NoData.TreatAs = requestRule_rule_SloRule_rule_SloRule_NoData_rule_SloRule_NoData_TreatAs;
+                requestRule_rule_SloRule_rule_SloRule_NoDataIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule_rule_SloRule_NoData should be set to null
+            if (requestRule_rule_SloRule_rule_SloRule_NoDataIsNull)
+            {
+                requestRule_rule_SloRule_rule_SloRule_NoData = null;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_NoData != null)
+            {
+                requestRule_rule_SloRule.NoData = requestRule_rule_SloRule_rule_SloRule_NoData;
+                requestRule_rule_SloRuleIsNull = false;
+            }
+            Amazon.CloudWatchOmni.Model.SloAlertCondition requestRule_rule_SloRule_rule_SloRule_Condition = null;
+            
+             // populate Condition
+            var requestRule_rule_SloRule_rule_SloRule_ConditionIsNull = true;
+            requestRule_rule_SloRule_rule_SloRule_Condition = new Amazon.CloudWatchOmni.Model.SloAlertCondition();
+            Amazon.CloudWatchOmni.Model.SloErrorBudgetCondition requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget = null;
+            
+             // populate ErrorBudget
+            var requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudgetIsNull = true;
+            requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget = new Amazon.CloudWatchOmni.Model.SloErrorBudgetCondition();
+            System.Double? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_CriticalThreshold = null;
+            if (cmdletContext.Rule_SloRule_Condition_ErrorBudget_CriticalThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_CriticalThreshold = cmdletContext.Rule_SloRule_Condition_ErrorBudget_CriticalThreshold.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_CriticalThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget.CriticalThreshold = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_CriticalThreshold.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudgetIsNull = false;
+            }
+            System.Double? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_WarningThreshold = null;
+            if (cmdletContext.Rule_SloRule_Condition_ErrorBudget_WarningThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_WarningThreshold = cmdletContext.Rule_SloRule_Condition_ErrorBudget_WarningThreshold.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_WarningThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget.WarningThreshold = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget_rule_SloRule_Condition_ErrorBudget_WarningThreshold.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudgetIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget should be set to null
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudgetIsNull)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget = null;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition.ErrorBudget = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_ErrorBudget;
+                requestRule_rule_SloRule_rule_SloRule_ConditionIsNull = false;
+            }
+            Amazon.CloudWatchOmni.Model.SloBurnRateCondition requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate = null;
+            
+             // populate BurnRate
+            var requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull = true;
+            requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate = new Amazon.CloudWatchOmni.Model.SloBurnRateCondition();
+            System.Double? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_CriticalThreshold = null;
+            if (cmdletContext.Rule_SloRule_Condition_BurnRate_CriticalThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_CriticalThreshold = cmdletContext.Rule_SloRule_Condition_BurnRate_CriticalThreshold.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_CriticalThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate.CriticalThreshold = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_CriticalThreshold.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull = false;
+            }
+            System.Int32? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_ShortWindowMinute = null;
+            if (cmdletContext.Rule_SloRule_Condition_BurnRate_ShortWindowMinute != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_ShortWindowMinute = cmdletContext.Rule_SloRule_Condition_BurnRate_ShortWindowMinute.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_ShortWindowMinute != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate.ShortWindowMinutes = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_ShortWindowMinute.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull = false;
+            }
+            System.Double? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WarningThreshold = null;
+            if (cmdletContext.Rule_SloRule_Condition_BurnRate_WarningThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WarningThreshold = cmdletContext.Rule_SloRule_Condition_BurnRate_WarningThreshold.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WarningThreshold != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate.WarningThreshold = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WarningThreshold.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull = false;
+            }
+            System.Int32? requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WindowMinute = null;
+            if (cmdletContext.Rule_SloRule_Condition_BurnRate_WindowMinute != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WindowMinute = cmdletContext.Rule_SloRule_Condition_BurnRate_WindowMinute.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WindowMinute != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate.WindowMinutes = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate_rule_SloRule_Condition_BurnRate_WindowMinute.Value;
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate should be set to null
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRateIsNull)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate = null;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition.BurnRate = requestRule_rule_SloRule_rule_SloRule_Condition_rule_SloRule_Condition_BurnRate;
+                requestRule_rule_SloRule_rule_SloRule_ConditionIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule_rule_SloRule_Condition should be set to null
+            if (requestRule_rule_SloRule_rule_SloRule_ConditionIsNull)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Condition = null;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Condition != null)
+            {
+                requestRule_rule_SloRule.Condition = requestRule_rule_SloRule_rule_SloRule_Condition;
+                requestRule_rule_SloRuleIsNull = false;
+            }
+            Amazon.CloudWatchOmni.Model.AlertEvaluation requestRule_rule_SloRule_rule_SloRule_Evaluation = null;
+            
+             // populate Evaluation
+            var requestRule_rule_SloRule_rule_SloRule_EvaluationIsNull = true;
+            requestRule_rule_SloRule_rule_SloRule_Evaluation = new Amazon.CloudWatchOmni.Model.AlertEvaluation();
+            System.Int32? requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_IntervalSecond = null;
+            if (cmdletContext.Rule_SloRule_Evaluation_IntervalSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_IntervalSecond = cmdletContext.Rule_SloRule_Evaluation_IntervalSecond.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_IntervalSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation.IntervalSeconds = requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_IntervalSecond.Value;
+                requestRule_rule_SloRule_rule_SloRule_EvaluationIsNull = false;
+            }
+            System.Int32? requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_PendingDurationSecond = null;
+            if (cmdletContext.Rule_SloRule_Evaluation_PendingDurationSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_PendingDurationSecond = cmdletContext.Rule_SloRule_Evaluation_PendingDurationSecond.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_PendingDurationSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation.PendingDurationSeconds = requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_PendingDurationSecond.Value;
+                requestRule_rule_SloRule_rule_SloRule_EvaluationIsNull = false;
+            }
+            System.Int32? requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_RecoveryDurationSecond = null;
+            if (cmdletContext.Rule_SloRule_Evaluation_RecoveryDurationSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_RecoveryDurationSecond = cmdletContext.Rule_SloRule_Evaluation_RecoveryDurationSecond.Value;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_RecoveryDurationSecond != null)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation.RecoveryDurationSeconds = requestRule_rule_SloRule_rule_SloRule_Evaluation_rule_SloRule_Evaluation_RecoveryDurationSecond.Value;
+                requestRule_rule_SloRule_rule_SloRule_EvaluationIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule_rule_SloRule_Evaluation should be set to null
+            if (requestRule_rule_SloRule_rule_SloRule_EvaluationIsNull)
+            {
+                requestRule_rule_SloRule_rule_SloRule_Evaluation = null;
+            }
+            if (requestRule_rule_SloRule_rule_SloRule_Evaluation != null)
+            {
+                requestRule_rule_SloRule.Evaluation = requestRule_rule_SloRule_rule_SloRule_Evaluation;
+                requestRule_rule_SloRuleIsNull = false;
+            }
+             // determine if requestRule_rule_SloRule should be set to null
+            if (requestRule_rule_SloRuleIsNull)
+            {
+                requestRule_rule_SloRule = null;
+            }
+            if (requestRule_rule_SloRule != null)
+            {
+                request.Rule.SloRule = requestRule_rule_SloRule;
+                requestRuleIsNull = false;
+            }
             Amazon.CloudWatchOmni.Model.TelemetryRule requestRule_rule_TelemetryRule = null;
             
              // populate TelemetryRule
@@ -642,6 +983,17 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             public List<Amazon.CloudWatchOmni.Model.NotificationRule> NotificationRule { get; set; }
             public System.Boolean? NotificationsEnabled { get; set; }
             public System.String ProfileId { get; set; }
+            public System.Double? Rule_SloRule_Condition_BurnRate_CriticalThreshold { get; set; }
+            public System.Int32? Rule_SloRule_Condition_BurnRate_ShortWindowMinute { get; set; }
+            public System.Double? Rule_SloRule_Condition_BurnRate_WarningThreshold { get; set; }
+            public System.Int32? Rule_SloRule_Condition_BurnRate_WindowMinute { get; set; }
+            public System.Double? Rule_SloRule_Condition_ErrorBudget_CriticalThreshold { get; set; }
+            public System.Double? Rule_SloRule_Condition_ErrorBudget_WarningThreshold { get; set; }
+            public System.Int32? Rule_SloRule_Evaluation_IntervalSecond { get; set; }
+            public System.Int32? Rule_SloRule_Evaluation_PendingDurationSecond { get; set; }
+            public System.Int32? Rule_SloRule_Evaluation_RecoveryDurationSecond { get; set; }
+            public Amazon.CloudWatchOmni.AlertState Rule_SloRule_NoData_TreatAs { get; set; }
+            public System.String Rule_SloRule_SloId { get; set; }
             public Amazon.CloudWatchOmni.Comparator Rule_TelemetryRule_Condition_Comparator { get; set; }
             public System.Double? Rule_TelemetryRule_Condition_CriticalThreshold { get; set; }
             public System.String Rule_TelemetryRule_Condition_ThresholdField { get; set; }

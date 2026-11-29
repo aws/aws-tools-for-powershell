@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>appconfigcloudextension</C2jFilename>
+    <AssemblyName>AppConfigCloudExtension</AssemblyName>
+    <ServiceNounPrefix>APPCE</ServiceNounPrefix>
+    <ServiceName>AWS AppConfig Cloud Extension</ServiceName>
+    <ServiceId>AppConfigCloudExtension</ServiceId>
+    <ServiceClientInterface>IAmazonAppConfigCloudExtension</ServiceClientInterface>
+    <ServiceClient>AmazonAppConfigCloudExtensionClient</ServiceClient>
+    <ServiceModuleGuid>c7b81a6c-a678-4d34-a5cb-51284e8c39b6</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="GetConfiguration" OutputProperty="*" Verb="Get" Noun="Configuration" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetFlag" OutputProperty="*" Verb="Get" Noun="Flag" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

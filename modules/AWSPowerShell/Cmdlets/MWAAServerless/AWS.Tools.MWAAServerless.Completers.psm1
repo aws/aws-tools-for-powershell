@@ -87,6 +87,16 @@ $MWAAS_Completers = {
             break
         }
 
+        # Amazon.MWAAServerless.OnBehalfOfIdentity
+        {
+            ($_ -eq "New-MWAASWorkflow/OnBehalfOf") -Or
+            ($_ -eq "Update-MWAASWorkflow/OnBehalfOf")
+        }
+        {
+            $v = "EXECUTION_ROLE","ORIGIN_IDENTITY"
+            break
+        }
+
 
     }
 
@@ -97,6 +107,7 @@ $MWAAS_Completers = {
 
 $MWAAS_map = @{
     "EncryptionConfiguration_Type"=@("New-MWAASWorkflow")
+    "OnBehalfOf"=@("New-MWAASWorkflow","Update-MWAASWorkflow")
 }
 
 _awsArgumentCompleterRegistration $MWAAS_Completers $MWAAS_map

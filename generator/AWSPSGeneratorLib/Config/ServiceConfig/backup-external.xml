@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>backup-external</C2jFilename>
+    <AssemblyName>BackupExternal</AssemblyName>
+    <ServiceNounPrefix>BAKX</ServiceNounPrefix>
+    <ServiceName>AWS Backup External</ServiceName>
+    <ServiceId>Backup External</ServiceId>
+    <ServiceClientInterface>IAmazonBackupExternal</ServiceClientInterface>
+    <ServiceClient>AmazonBackupExternalClient</ServiceClient>
+    <ServiceModuleGuid>37c14caf-beb5-4047-8777-7d26708a2fa1</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="AssociateDisk" Verb="Add" Noun="Disk" ShouldProcessTarget="DiskIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAppliance" OutputProperty="*" Verb="New" Noun="Appliance" ShouldProcessTarget="ApplianceName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateResourceProvider" OutputProperty="Arn" Verb="New" Noun="ResourceProvider" ShouldProcessTarget="ApplianceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAppliance" OutputProperty="*" Verb="Remove" Noun="Appliance" ShouldProcessTarget="ApplianceArn" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params>
+                <Param Name="Force" NewName="ForceRemove" AutoApplyAlias="false" />
+            </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteNode" OutputProperty="*" Verb="Remove" Noun="Node" ShouldProcessTarget="NodeArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteResourceProvider" Verb="Remove" Noun="ResourceProvider" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteResourceTarget" Verb="Remove" Noun="ResourceTarget" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetActivationCredentials" OutputProperty="*" Verb="Get" Noun="ActivationCredential" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAgentDownload" OutputProperty="*" Verb="Get" Noun="AgentDownload" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAgentUpgradeSettings" OutputProperty="*" Verb="Get" Noun="AgentUpgradeSetting" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAppliance" OutputProperty="*" Verb="Get" Noun="Appliance" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetApplianceSizingRecommendation" OutputProperty="Projections" Verb="Get" Noun="ApplianceSizingRecommendation" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetNode" OutputProperty="*" Verb="Get" Noun="Node" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetResourceProvider" OutputProperty="*" Verb="Get" Noun="ResourceProvider" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetResourceTarget" OutputProperty="*" Verb="Get" Noun="ResourceTarget" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAppliances" OutputProperty="Appliances" Verb="Get" Noun="ApplianceList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDisks" OutputProperty="Disks" Verb="Get" Noun="DiskList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListNodes" OutputProperty="Nodes" Verb="Get" Noun="NodeList" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListResourceProviders" OutputProperty="Items" Verb="Get" Noun="ResourceProviderList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListResourceTargets" OutputProperty="Items" Verb="Get" Noun="ResourceTargetList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTags" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutAgentUpgradeSettings" Verb="Write" Noun="AgentUpgradeSetting" ShouldProcessTarget="ApplianceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartResourceProviderAgentUpgrade" OutputProperty="UpgradeStartedAt" Verb="Start" Noun="ResourceProviderAgentUpgrade" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartResourceProviderMigration" OutputProperty="MigrationStartedAt" Verb="Start" Noun="ResourceProviderMigration" ShouldProcessTarget="Arn,DestinationApplianceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartResourceProviderSync" OutputProperty="SyncStartedAt" Verb="Start" Noun="ResourceProviderSync" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAppliance" OutputProperty="*" Verb="Update" Noun="Appliance" ShouldProcessTarget="ApplianceArn" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateResourceProvider" Verb="Update" Noun="ResourceProvider" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateResourceTarget" Verb="Update" Noun="ResourceTarget" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="VerifyNodes" OutputProperty="VerifiedNodes" Verb="Confirm" Noun="Node" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="ApplianceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

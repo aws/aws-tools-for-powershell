@@ -69,6 +69,30 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         public Amazon.Glue.ExportSetting ExportSetting { get; set; }
         #endregion
         
+        #region Parameter DataQuality_S3TablesExport
+        /// <summary>
+        /// <para>
+        /// <para>Whether data quality results are exported to S3 Tables. Valid values are <c>ENABLED</c>
+        /// and <c>DISABLED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.ExportSetting")]
+        public Amazon.Glue.ExportSetting DataQuality_S3TablesExport { get; set; }
+        #endregion
+        
+        #region Parameter Lineage_S3TablesExport
+        /// <summary>
+        /// <para>
+        /// <para>Whether lineage events are exported to S3 Tables. Valid values are <c>ENABLED</c>
+        /// and <c>DISABLED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.ExportSetting")]
+        public Amazon.Glue.ExportSetting Lineage_S3TablesExport { get; set; }
+        #endregion
+        
         #region Parameter EncryptionConfiguration_SseAlgorithm
         /// <summary>
         /// <para>
@@ -140,6 +164,8 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             }
             context.ExportSetting = this.ExportSetting;
             context.ClientToken = this.ClientToken;
+            context.DataQuality_S3TablesExport = this.DataQuality_S3TablesExport;
+            context.Lineage_S3TablesExport = this.Lineage_S3TablesExport;
             context.EncryptionConfiguration_KmsKeyArn = this.EncryptionConfiguration_KmsKeyArn;
             context.EncryptionConfiguration_SseAlgorithm = this.EncryptionConfiguration_SseAlgorithm;
             
@@ -180,6 +206,44 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             if (cmdletContext.ClientToken != null)
             {
                 request.ClientToken = cmdletContext.ClientToken;
+            }
+            
+             // populate DataQuality
+            var requestDataQualityIsNull = true;
+            request.DataQuality = new Amazon.Glue.Model.DataQualityExport();
+            Amazon.Glue.ExportSetting requestDataQuality_dataQuality_S3TablesExport = null;
+            if (cmdletContext.DataQuality_S3TablesExport != null)
+            {
+                requestDataQuality_dataQuality_S3TablesExport = cmdletContext.DataQuality_S3TablesExport;
+            }
+            if (requestDataQuality_dataQuality_S3TablesExport != null)
+            {
+                request.DataQuality.S3TablesExport = requestDataQuality_dataQuality_S3TablesExport;
+                requestDataQualityIsNull = false;
+            }
+             // determine if request.DataQuality should be set to null
+            if (requestDataQualityIsNull)
+            {
+                request.DataQuality = null;
+            }
+            
+             // populate Lineage
+            var requestLineageIsNull = true;
+            request.Lineage = new Amazon.Glue.Model.LineageExport();
+            Amazon.Glue.ExportSetting requestLineage_lineage_S3TablesExport = null;
+            if (cmdletContext.Lineage_S3TablesExport != null)
+            {
+                requestLineage_lineage_S3TablesExport = cmdletContext.Lineage_S3TablesExport;
+            }
+            if (requestLineage_lineage_S3TablesExport != null)
+            {
+                request.Lineage.S3TablesExport = requestLineage_lineage_S3TablesExport;
+                requestLineageIsNull = false;
+            }
+             // determine if request.Lineage should be set to null
+            if (requestLineageIsNull)
+            {
+                request.Lineage = null;
             }
             
              // populate S3TablesConfiguration
@@ -282,6 +346,8 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         {
             public Amazon.Glue.ExportSetting ExportSetting { get; set; }
             public System.String ClientToken { get; set; }
+            public Amazon.Glue.ExportSetting DataQuality_S3TablesExport { get; set; }
+            public Amazon.Glue.ExportSetting Lineage_S3TablesExport { get; set; }
             public System.String EncryptionConfiguration_KmsKeyArn { get; set; }
             public System.String EncryptionConfiguration_SseAlgorithm { get; set; }
             public System.Func<Amazon.Glue.Model.PutDataCatalogExportConfigurationResponse, WriteGLUEDataCatalogExportConfigurationCmdlet, object> Select { get; set; } =

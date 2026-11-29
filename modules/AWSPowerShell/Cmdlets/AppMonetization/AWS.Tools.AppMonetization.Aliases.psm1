@@ -1,0 +1,3 @@
+﻿# AppMonetization
+
+Export-ModuleMember -Alias *

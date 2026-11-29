@@ -60,16 +60,18 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Filter
         /// <summary>
         /// <para>
-        /// <para>The filters.</para><ul><li><para><c>attachment.attachment-id</c> - The ID of the secondary interface attachment.</para></li><li><para><c>attachment.instance-id</c> - The ID of the instance to which the secondary interface
-        /// is attached.</para></li><li><para><c>attachment.instance-owner-id</c> - The ID of the Amazon Web Services account that
-        /// owns the instance to which the secondary interface is attached.</para></li><li><para><c>attachment.status</c> - The attachment status (<c>attaching</c> | <c>attached</c>
-        /// | <c>detaching</c> | <c>detached</c>).</para></li><li><para><c>private-ipv4-addresses.private-ip-address</c> - The private IPv4 address associated
-        /// with the secondary interface.</para></li><li><para><c>owner-id</c> - The ID of the Amazon Web Services account that owns the secondary
-        /// interface.</para></li><li><para><c>secondary-interface-arn</c> - The ARN of the secondary interface.</para></li><li><para><c>secondary-interface-id</c> - The ID of the secondary interface.</para></li><li><para><c>secondary-interface-type</c> - The type of secondary interface (<c>secondary</c>).</para></li><li><para><c>secondary-network-id</c> - The ID of the secondary network.</para></li><li><para><c>secondary-network-type</c> - The type of the secondary network (<c>rdma</c>).</para></li><li><para><c>secondary-subnet-id</c> - The ID of the secondary subnet.</para></li><li><para><c>status</c> - The status of the secondary interface (<c>available</c> | <c>in-use</c>).</para></li><li><para><c>tag</c>:&lt;key&gt; - The key/value combination of a tag assigned to the resource.
+        /// <para>The filters. The following are the possible values:</para><ul><li><para><c>attachment.attachment-id</c> – The ID of the secondary interface attachment.</para></li><li><para><c>attachment.ena-queue-count</c> – The number of ENA queues for the secondary interface.</para></li><li><para><c>attachment.instance-id</c> – The ID of the instance to which the secondary interface
+        /// is attached.</para></li><li><para><c>attachment.instance-owner-id</c> – The ID of the Amazon Web Services account that
+        /// owns the instance to which the secondary interface is attached.</para></li><li><para><c>attachment.status</c> – The attachment status (<c>attaching</c> | <c>attached</c>
+        /// | <c>detaching</c> | <c>detached</c>).</para></li><li><para><c>ipv6-addresses.ipv6-address</c> – An IPv6 address associated with the secondary
+        /// interface.</para></li><li><para><c>private-ipv4-addresses.private-ip-address</c> – The private IPv4 address associated
+        /// with the secondary interface.</para></li><li><para><c>owner-id</c> – The ID of the Amazon Web Services account that owns the secondary
+        /// interface.</para></li><li><para><c>secondary-interface-arn</c> – The ARN of the secondary interface.</para></li><li><para><c>secondary-interface-id</c> – The ID of the secondary interface.</para></li><li><para><c>secondary-interface-type</c> – The type of secondary interface (<c>secondary</c>).</para></li><li><para><c>secondary-network-id</c> – The ID of the secondary network.</para></li><li><para><c>secondary-network-type</c> – The type of the secondary network (<c>rdma</c> |
+        /// <c>virtual-edge</c>).</para></li><li><para><c>secondary-subnet-id</c> – The ID of the secondary subnet.</para></li><li><para><c>status</c> – The status of the secondary interface (<c>available</c> | <c>in-use</c>).</para></li><li><para><c>tag</c>:&lt;key&gt; - The key/value combination of a tag assigned to the resource.
         /// Use the tag key in the filter name and the tag value as the filter value. For example,
         /// to find all resources that have a tag with the key <c>Owner</c> and the value <c>TeamA</c>,
-        /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
-        /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li></ul><para />
+        /// specify <c>tag:Owner</c> for the filter name and <c>TeamA</c> for the filter value.</para></li><li><para><c>tag-key</c> – The key of a tag assigned to the resource. Use this filter to find
+        /// all resources assigned a tag with a specific key, regardless of the tag value.</para></li><li><para><c>vlan-mode</c> – The VLAN mode of the secondary interface (<c>access</c>).</para></li></ul><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

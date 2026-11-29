@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRInstanceGroupList")]
     [OutputType("Amazon.ElasticMapReduce.Model.InstanceGroup")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ListInstanceGroups API operation.", Operation = new[] {"ListInstanceGroups"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListInstanceGroupsResponse), LegacyAlias="Get-EMRInstanceGroups")]
+    [AWSCmdlet("Calls the Amazon EMR ListInstanceGroups API operation.", Operation = new[] {"ListInstanceGroups"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListInstanceGroupsResponse), LegacyAlias="Get-EMRInstanceGroups")]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.InstanceGroup or Amazon.ElasticMapReduce.Model.ListInstanceGroupsResponse",
         "This cmdlet returns a collection of Amazon.ElasticMapReduce.Model.InstanceGroup objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ListInstanceGroupsResponse) can be returned by specifying '-Select *'."
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ListInstanceGroupsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ListInstanceGroupsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ListInstanceGroups");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ListInstanceGroups");
             try
             {
                 return client.ListInstanceGroupsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

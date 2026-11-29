@@ -33,7 +33,14 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access
     /// Grants instance. 
     /// 
-    ///  <dl><dt>Permissions</dt><dd><para>
+    ///  
+    /// <para>
+    /// If your IAM Identity Center instance uses the simplified experience for trusted identity
+    /// propagation, you can dissociate it. Your grants that use IAM Identity Center user
+    /// and group IDs keep working. Grants with an application ARN stop giving access. To
+    /// keep access for those users, create grants without an application ARN. Before you
+    /// dissociate, confirm that your users can still access their data.
+    /// </para><dl><dt>Permissions</dt><dd><para>
     /// You must have the <c>s3:DissociateAccessGrantsIdentityCenter</c> permission to use
     /// this operation. 
     /// </para></dd><dt>Additional Permissions</dt><dd><para>

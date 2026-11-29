@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Stop", "EMRSession", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.TerminateSessionResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce TerminateSession API operation.", Operation = new[] {"TerminateSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.TerminateSessionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR TerminateSession API operation.", Operation = new[] {"TerminateSession"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.TerminateSessionResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.TerminateSessionResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.TerminateSessionResponse object containing multiple properties."
     )]
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.TerminateSessionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.TerminateSessionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "TerminateSession");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "TerminateSession");
             try
             {
                 return client.TerminateSessionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

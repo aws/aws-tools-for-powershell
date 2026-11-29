@@ -517,6 +517,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetCatalogDiscovery" OutputProperty="*" Verb="Get" Noun="CatalogDiscovery" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetCatalogImportStatus" OutputProperty="ImportStatus" Verb="Get" Noun="CatalogImportStatus" PipelineParameter="CatalogId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -693,6 +697,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetLineageNode" OutputProperty="*" Verb="Get" Noun="LineageNode" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetMapping" OutputProperty="Mapping" Verb="Get" Noun="Mapping" PipelineParameter="Source" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -786,6 +794,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetSystemLogsForSession" OutputProperty="SystemLogsUrl" Verb="Get" Noun="SystemLogsForSession" PipelineParameter="Id" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSystemTable" OutputProperty="*" Verb="Get" Noun="SystemTable" PipelineParameter="SystemTableType" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1055,6 +1067,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="PostLineageEvent" Verb="Send" Noun="LineageEvent" ShouldProcessTarget="Event" PipelineParameter="Event" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PublishDataQualityResultV2" OutputProperty="ResultId" Verb="Publish" Noun="DataQualityResultV2" ShouldProcessTarget="RulesetName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -1066,6 +1082,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutAttachment" OutputProperty="*" Verb="Write" Noun="Attachment" ShouldProcessTarget="AttachmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutCatalogDiscovery" OutputProperty="*" Verb="Write" Noun="CatalogDiscovery" ShouldProcessTarget="Mode" PipelineParameter="Mode" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1417,6 +1437,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateSourceControlFromJob" OutputProperty="JobName" Verb="Update" Noun="SourceControlFromJob" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateSystemTable" Verb="Update" Noun="SystemTable" ShouldProcessTarget="EncryptionConfiguration_KmsKeyArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

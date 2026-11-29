@@ -125,6 +125,30 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.AgenticConnectorActivationStatus
+        "Get-WKSAgenticConnectorList/ActivationStatus"
+        {
+            $v = "ACTIVATED","ACTIVATION_ERROR","DEACTIVATED","DEACTIVATION_ERROR","PENDING","PENDING_DELETE"
+            break
+        }
+
+        # Amazon.WorkSpaces.AgenticConnectorTargetActivationStatus
+        "Update-WKSAgenticConnectorActivationStatus/ActivationStatus"
+        {
+            $v = "ACTIVATED","DEACTIVATED"
+            break
+        }
+
+        # Amazon.WorkSpaces.AgenticContextType
+        {
+            ($_ -eq "Get-WKSAgenticContextList/ContextType") -Or
+            ($_ -eq "New-WKSAgenticContext/ContextType")
+        }
+        {
+            $v = "SKILL","STEERING","WORKFLOW"
+            break
+        }
+
         # Amazon.WorkSpaces.ApplicationSettingsStatusEnum
         {
             ($_ -eq "New-WKSWorkspacesPool/ApplicationSettings_Status") -Or
@@ -255,6 +279,16 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.ResourceOwnerType
+        {
+            ($_ -eq "Get-WKSAgentEnforcedPolicyList/Owner") -Or
+            ($_ -eq "Get-WKSWorkspaceEnforcedPolicyList/Owner")
+        }
+        {
+            $v = "AMAZON","SELF"
+            break
+        }
+
         # Amazon.WorkSpaces.RunningMode
         "Edit-WKSWorkspaceProperty/WorkspaceProperties_RunningMode"
         {
@@ -334,12 +368,14 @@ $WKS_Completers = {
 }
 
 $WKS_map = @{
+    "ActivationStatus"=@("Get-WKSAgenticConnectorList","Update-WKSAgenticConnectorActivationStatus")
     "ApplicationSettings_Status"=@("New-WKSWorkspacesPool","Update-WKSWorkspacesPool")
     "CertificateBasedAuthProperties_Status"=@("Edit-WKSCertificateBasedAuthProperty")
     "ClientProperties_LogUploadEnabled"=@("Edit-WKSClientProperty")
     "ClientProperties_ReconnectEnabled"=@("Edit-WKSClientProperty")
     "ComputeType"=@("Import-WKSCustomWorkspaceImage")
     "ComputeType_Name"=@("New-WKSWorkspaceBundle")
+    "ContextType"=@("Get-WKSAgenticContextList","New-WKSAgenticContext")
     "DataReplication"=@("Edit-WKSWorkspaceProperty")
     "DedicatedTenancySupport"=@("Edit-WKSAccount")
     "EndpointEncryptionMode"=@("Edit-WKSEndpointEncryptionMode")
@@ -350,6 +386,7 @@ $WKS_map = @{
     "IngestionProcess"=@("Import-WKSWorkspaceImage")
     "LicenseType"=@("Get-WKSApplication")
     "OsVersion"=@("Import-WKSCustomWorkspaceImage")
+    "Owner"=@("Get-WKSAgentEnforcedPolicyList","Get-WKSWorkspaceEnforcedPolicyList")
     "Platform"=@("Import-WKSCustomWorkspaceImage")
     "Protocol"=@("Import-WKSCustomWorkspaceImage")
     "RunningMode"=@("New-WKSWorkspacesPool","Update-WKSWorkspacesPool")
@@ -432,12 +469,28 @@ $WKS_SelectCompleters = {
 
 $WKS_SelectMap = @{
     "Select"=@("Approve-WKSAccountLinkInvitation",
+               "Register-WKSAccountModel",
+               "Register-WKSAgentEnforcedPolicy",
                "Register-WKSConnectionAlias",
                "Register-WKSIpGroup",
+               "Register-WKSWorkspaceAgenticConnector",
+               "Register-WKSWorkspaceAgenticContext",
                "Register-WKSWorkspaceApplication",
+               "Register-WKSWorkspaceEnforcedPolicy",
+               "Register-WKSWorkspaceModel",
                "Approve-WKSIpRule",
+               "Get-WKSAgentEnforcedPolicyBatch",
+               "Get-WKSAgenticConnectorBatch",
+               "Get-WKSAgenticContextMetadataBatch",
+               "Get-WKSAgenticPersonaConfigurationBatch",
+               "Get-WKSAgentRuntimeBatch",
+               "Get-WKSModelBatch",
+               "Get-WKSWorkspaceEnforcedPolicyBatch",
                "Copy-WKSWorkspaceImage",
                "New-WKSAccountLinkInvitation",
+               "New-WKSAgentEnforcedPolicy",
+               "New-WKSAgenticContext",
+               "New-WKSAgenticPersonaConfiguration",
                "New-WKSConnectClientAddIn",
                "New-WKSConnectionAlias",
                "New-WKSIpGroup",
@@ -445,16 +498,21 @@ $WKS_SelectMap = @{
                "New-WKSTag",
                "New-WKSUpdatedWorkspaceImage",
                "New-WKSWorkspaceBundle",
+               "New-WKSWorkspaceEnforcedPolicy",
                "New-WKSWorkspaceImage",
                "New-WKSWorkspace",
                "New-WKSWorkspacesPool",
                "Remove-WKSAccountLinkInvitation",
+               "Remove-WKSAgentEnforcedPolicy",
+               "Remove-WKSAgenticContext",
+               "Remove-WKSAgenticPersonaConfiguration",
                "Remove-WKSClientBranding",
                "Remove-WKSConnectClientAddIn",
                "Remove-WKSConnectionAlias",
                "Remove-WKSIpGroup",
                "Remove-WKSTag",
                "Remove-WKSWorkspaceBundle",
+               "Remove-WKSWorkspaceEnforcedPolicy",
                "Remove-WKSWorkspaceImage",
                "Publish-WKSWorkspaceApplication",
                "Unregister-WKSWorkspaceDirectory",
@@ -482,15 +540,29 @@ $WKS_SelectMap = @{
                "Get-WKSWorkspaceSnapshot",
                "Get-WKSWorkspacesPool",
                "Get-WKSWorkspacesPoolSession",
+               "Unregister-WKSAccountModel",
                "Unregister-WKSConnectionAlias",
                "Unregister-WKSIpGroup",
+               "Unregister-WKSWorkspaceAgenticConnector",
+               "Unregister-WKSWorkspaceAgenticContext",
                "Unregister-WKSWorkspaceApplication",
+               "Unregister-WKSWorkspaceModel",
                "Get-WKSAccountLink",
+               "Get-WKSAgenticAccountSetup",
+               "Get-WKSAgenticContext",
+               "Get-WKSAgenticWorkspaceConfiguration",
                "Import-WKSClientBranding",
                "Import-WKSCustomWorkspaceImage",
                "Import-WKSWorkspaceImage",
                "Get-WKSAccountLinkList",
+               "Get-WKSAccountModelList",
+               "Get-WKSAgentEnforcedPolicyList",
+               "Get-WKSAgenticConnectorList",
+               "Get-WKSAgenticContextList",
+               "Get-WKSAgenticPersonaConfigurationList",
                "Get-WKSAvailableManagementCidrRangeList",
+               "Get-WKSSupportedModelList",
+               "Get-WKSWorkspaceEnforcedPolicyList",
                "Start-WKSWorkspaceMigration",
                "Edit-WKSAccount",
                "Edit-WKSCertificateBasedAuthProperty",
@@ -509,6 +581,7 @@ $WKS_SelectMap = @{
                "Deny-WKSAccountLinkInvitation",
                "Restore-WKSWorkspace",
                "Revoke-WKSIpRule",
+               "Start-WKSAgenticAccountSetup",
                "Start-WKSWorkspace",
                "Start-WKSWorkspacesPool",
                "Stop-WKSWorkspace",
@@ -516,6 +589,7 @@ $WKS_SelectMap = @{
                "Remove-WKSWorkspace",
                "Remove-WKSWorkspacesPool",
                "Remove-WKSWorkspacesPoolSession",
+               "Update-WKSAgenticConnectorActivationStatus",
                "Update-WKSConnectClientAddIn",
                "Update-WKSConnectionAliasPermission",
                "Update-WKSRulesOfIpGroup",

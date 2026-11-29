@@ -32,7 +32,7 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// <summary>
     /// Use this API to list the access grants that grant the caller access to Amazon S3 data
     /// through S3 Access Grants. The caller (grantee) can be an Identity and Access Management
-    /// (IAM) identity or Amazon Web Services Identity Center corporate directory identity.
+    /// (IAM) identity or a corporate directory identity from IAM Identity Center or IAM federation.
     /// You must pass the Amazon Web Services account of the S3 data owner (grantor) in the
     /// request. By default, S3 Access Grants returns grants from the instance of the Amazon
     /// Web Services account ID in the request. To return grants from all instances shared
@@ -46,7 +46,21 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html">List
     /// the caller's access grants</a> in the <i>Amazon S3 User Guide</i>.
     /// 
-    ///  <dl><dt>Permissions</dt><dd><para>
+    ///  
+    /// <para>
+    /// For a corporate user, the results include grants for the IAM role, the user, and the
+    /// user's groups. For users who sign in through IAM federation, they also include grants
+    /// for the user's attributes. S3 Access Grants denies the request if it can't find the
+    /// user in IAM Identity Center. This applies when your IAM identity provider is configured
+    /// for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+    /// access</a>, or when your IAM Identity Center instance uses the simplified experience.
+    /// </para><para>
+    /// Some sessions come from IAM federation or from an IAM Identity Center instance that
+    /// uses the simplified experience for trusted identity propagation. The results for these
+    /// sessions don't include grants with an application ARN, because those grants don't
+    /// match them. For these sessions, the <c>AllowedByApplication</c> filter doesn't change
+    /// the results.
+    /// </para><dl><dt>Permissions</dt><dd><para>
     /// You must have the <c>s3:ListCallerAccessGrants</c> permission to use this operation.
     /// 
     /// </para></dd></dl><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
@@ -86,7 +100,10 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <para>
         /// <para>If this optional parameter is passed in the request, a filter is applied to the results.
         /// The results will include only the access grants for the caller's Identity Center application
-        /// or for any other applications (<c>ALL</c>).</para>
+        /// or for any other applications (<c>ALL</c>).</para><para>Some sessions come from IAM federation or from an IAM Identity Center instance that
+        /// uses the simplified experience for trusted identity propagation. The results for these
+        /// sessions never include grants with an application ARN, so this filter doesn't change
+        /// them.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -141,7 +158,9 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <summary>
         /// <para>
         /// <para>A pagination token to request the next page of results. Pass this value into a subsequent
-        /// <c>List Caller Access Grants</c> request in order to retrieve the next page of results.</para>
+        /// <c>List Caller Access Grants</c> request in order to retrieve the next page of results.</para><para>If the caller's identity changes between requests, the request fails with an <c>InvalidNextToken</c>
+        /// error. For example, this happens when the user is renamed. Start a new request without
+        /// <c>NextToken</c>.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> This parameter is only used if you are manually controlling output pagination of the service API call.

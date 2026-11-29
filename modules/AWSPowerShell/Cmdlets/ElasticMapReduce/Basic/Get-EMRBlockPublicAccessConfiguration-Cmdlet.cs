@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRBlockPublicAccessConfiguration")]
     [OutputType("Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce GetBlockPublicAccessConfiguration API operation.", Operation = new[] {"GetBlockPublicAccessConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon EMR GetBlockPublicAccessConfiguration API operation.", Operation = new[] {"GetBlockPublicAccessConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse object containing multiple properties."
     )]
@@ -127,7 +127,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.GetBlockPublicAccessConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "GetBlockPublicAccessConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "GetBlockPublicAccessConfiguration");
             try
             {
                 return client.GetBlockPublicAccessConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Add", "EMRResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce AddTags API operation.", Operation = new[] {"AddTags"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.AddTagsResponse), LegacyAlias="Add-EMRTag")]
+    [AWSCmdlet("Calls the Amazon EMR AddTags API operation.", Operation = new[] {"AddTags"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.AddTagsResponse), LegacyAlias="Add-EMRTag")]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.AddTagsResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.AddTagsResponse) be returned by specifying '-Select *'."
@@ -228,7 +228,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.AddTagsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.AddTagsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "AddTags");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "AddTags");
             try
             {
                 return client.AddTagsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

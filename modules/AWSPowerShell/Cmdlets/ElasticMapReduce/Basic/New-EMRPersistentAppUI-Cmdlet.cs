@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("New", "EMRPersistentAppUI", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce CreatePersistentAppUI API operation.", Operation = new[] {"CreatePersistentAppUI"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse))]
+    [AWSCmdlet("Calls the Amazon EMR CreatePersistentAppUI API operation.", Operation = new[] {"CreatePersistentAppUI"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse object containing multiple properties."
     )]
@@ -254,7 +254,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.CreatePersistentAppUIResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.CreatePersistentAppUIRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "CreatePersistentAppUI");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "CreatePersistentAppUI");
             try
             {
                 return client.CreatePersistentAppUIAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

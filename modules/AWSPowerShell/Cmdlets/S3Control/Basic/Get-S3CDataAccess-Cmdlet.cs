@@ -38,7 +38,29 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     /// with the caller through Amazon Web Services Resource Access Manager (RAM), set the
     /// <c>InstanceScope</c> parameter to <c>ALL</c>.
     /// 
-    ///  <dl><dt>Permissions</dt><dd><para>
+    ///  
+    /// <para>
+    /// S3 Access Grants considers every identity in a request when it matches grants. It
+    /// matches grants for the IAM role used for the session, the directory user, and the
+    /// user's groups. For users who sign in through IAM federation, it also matches grants
+    /// for the user's attributes. A user's grants can use the user's name or IAM Identity
+    /// Center ID, and S3 Access Grants matches both. A group's grants can use the group's
+    /// display name or ID, and S3 Access Grants matches both. Group grants and grants that
+    /// use an IAM Identity Center ID match federated users only when your IAM identity provider
+    /// is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+    /// access</a>.
+    /// </para><para>
+    /// If more than one grant matches, S3 Access Grants returns credentials for the grant
+    /// whose location most closely matches the requested target. If two grants match the
+    /// target equally closely, a user grant takes priority over a group grant. A group grant
+    /// takes priority over an attribute grant, and an attribute grant over an IAM grant.
+    /// </para><para>
+    /// In some cases, S3 Access Grants looks up the user in IAM Identity Center. This happens
+    /// when your IAM identity provider is configured for group-based access, or when your
+    /// IAM Identity Center instance uses the simplified experience. If S3 Access Grants can't
+    /// find the user, it denies the request. No grant applies, including grants for the IAM
+    /// role. Each user needs an IAM Identity Center username that matches their subject.
+    /// </para><dl><dt>Permissions</dt><dd><para>
     /// You must have the <c>s3:GetDataAccess</c> permission to use this operation. 
     /// </para></dd><dt>Additional Permissions</dt><dd><para>
     /// The IAM role that S3 Access Grants assumes must have the following permissions specified

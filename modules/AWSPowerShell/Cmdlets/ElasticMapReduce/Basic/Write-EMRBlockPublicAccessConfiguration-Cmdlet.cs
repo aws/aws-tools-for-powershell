@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Write", "EMRBlockPublicAccessConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce PutBlockPublicAccessConfiguration API operation.", Operation = new[] {"PutBlockPublicAccessConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon EMR PutBlockPublicAccessConfiguration API operation.", Operation = new[] {"PutBlockPublicAccessConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationResponse) be returned by specifying '-Select *'."
@@ -309,7 +309,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.PutBlockPublicAccessConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "PutBlockPublicAccessConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "PutBlockPublicAccessConfiguration");
             try
             {
                 return client.PutBlockPublicAccessConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

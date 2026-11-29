@@ -36,12 +36,17 @@ namespace Amazon.PowerShell.Cmdlets.S3T
     ///  
     /// <para>
     /// Set <c>requestedState</c> to <c>queued</c> to continue a migration in the <c>pendingReview</c>
-    /// state; the migration moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
-    /// to cancel a migration in the <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>
-    /// or <c>migrating</c> state; the migration moves to <c>cancelling</c>, finishes the
-    /// work in progress, and then ends in the <c>cancelled</c> state, or in the <c>failed</c>
-    /// state if any objects failed to migrate. Data that the migration already committed
-    /// stays in the destination table.
+    /// state. The migration then moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
+    /// to cancel a migration that's <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>,
+    /// or <c>migrating</c>. A migration in the <c>new</c> state moves directly to <c>cancelled</c>.
+    /// From the other states, the migration moves to <c>cancelling</c> and finishes the work
+    /// in progress. It then ends in the <c>cancelled</c> state, or in the <c>failed</c> state
+    /// if any objects failed to migrate. Data that the migration already committed stays
+    /// in the destination table.
+    /// </para><para>
+    /// If you request <c>queued</c> for a migration that's already <c>queued</c> or <c>migrating</c>,
+    /// the request fails with a <c>ConflictException</c>. From any other state except <c>pendingReview</c>,
+    /// it fails with a <c>BadRequestException</c>.
     /// </para><dl><dt>Permissions</dt><dd><ul><li><para>
     /// You must have the <c>s3tables:UpdateTableMigration</c> permission to use this operation.
     /// </para></li></ul></dd></dl>
@@ -74,7 +79,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <para>
         /// <para>The state to move the migration to: <c>queued</c> to continue a migration in the <c>pendingReview</c>
         /// state, or <c>cancelled</c> to cancel a migration in the <c>new</c>, <c>planning</c>,
-        /// <c>pendingReview</c>, <c>queued</c> or <c>migrating</c> state.</para>
+        /// <c>pendingReview</c>, <c>queued</c>, or <c>migrating</c> state.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Stop", "EMRStep", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.CancelStepsInfo")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce CancelSteps API operation.", Operation = new[] {"CancelSteps"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CancelStepsResponse), LegacyAlias="Stop-EMRSteps")]
+    [AWSCmdlet("Calls the Amazon EMR CancelSteps API operation.", Operation = new[] {"CancelSteps"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CancelStepsResponse), LegacyAlias="Stop-EMRSteps")]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.CancelStepsInfo or Amazon.ElasticMapReduce.Model.CancelStepsResponse",
         "This cmdlet returns a collection of Amazon.ElasticMapReduce.Model.CancelStepsInfo objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.CancelStepsResponse) can be returned by specifying '-Select *'."
@@ -231,7 +231,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.CancelStepsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.CancelStepsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "CancelSteps");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "CancelSteps");
             try
             {
                 return client.CancelStepsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -847,7 +847,7 @@ $EC2_Completers = {
         # Amazon.EC2.IpamPoolAwsService
         "New-EC2IpamPool/AwsService"
         {
-            $v = "ec2","global-services"
+            $v = "ec2","global-services","virtual-edge-network"
             break
         }
 
@@ -1256,10 +1256,24 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.SecondaryNetworkAclAddressType
+        "New-EC2SecondaryNetworkAcl/AddressType"
+        {
+            $v = "ipv4","ipv6"
+            break
+        }
+
         # Amazon.EC2.SecondaryNetworkType
         "New-EC2SecondaryNetwork/NetworkType"
         {
-            $v = "rdma"
+            $v = "rdma","virtual-edge"
+            break
+        }
+
+        # Amazon.EC2.SecondaryNetworkVlanMode
+        "New-EC2SecondaryNetwork/VlanMode"
+        {
+            $v = "access"
             break
         }
 
@@ -1472,7 +1486,7 @@ $EC2_Completers = {
             ($_ -eq "New-EC2TransitGatewayMeteringPolicyEntry/SourceTransitGatewayAttachmentType")
         }
         {
-            $v = "client-vpn","connect","direct-connect-gateway","network-function","peering","tgw-peering","vpc","vpn","vpn-concentrator"
+            $v = "client-vpn","connect","direct-connect-gateway","network-function","peering","sse-connect","tgw-peering","vpc","vpn","vpn-concentrator"
             break
         }
 
@@ -1563,6 +1577,27 @@ $EC2_Completers = {
         "New-EC2VerifiedAccessEndpoint/EndpointType"
         {
             $v = "cidr","load-balancer","network-interface","rds"
+            break
+        }
+
+        # Amazon.EC2.VirtualEdgeNetworkGatewayRouteTableAddressType
+        "New-EC2VirtualEdgeNetworkGatewayRouteTable/AddressType"
+        {
+            $v = "ipv4","ipv6"
+            break
+        }
+
+        # Amazon.EC2.VirtualEdgeNetworkRouteServerPeerEndpoint
+        "New-EC2VirtualEdgeNetworkRouteServerPeer/RouteServerEndpoint"
+        {
+            $v = "endpoint-1","endpoint-2"
+            break
+        }
+
+        # Amazon.EC2.VirtualEdgeNetworkRouteServerPeerLivenessDetection
+        "New-EC2VirtualEdgeNetworkRouteServerPeer/BgpOptions_PeerLivenessDetection"
+        {
+            $v = "bfd","bgp-keepalive"
             break
         }
 
@@ -1701,6 +1736,7 @@ $EC2_Completers = {
 $EC2_map = @{
     "AccepterPeeringConnectionOptions_MultipathResilienceMode"=@("Edit-EC2VpcPeeringConnectionOption")
     "AddressFamily"=@("New-EC2IpamPool","New-EC2IpamPrefixListResolver")
+    "AddressType"=@("New-EC2SecondaryNetworkAcl","New-EC2VirtualEdgeNetworkGatewayRouteTable")
     "Affinity"=@("Edit-EC2InstancePlacement")
     "Aggregation"=@("Edit-EC2ApplicationStatusCheck","New-EC2ApplicationStatusCheck")
     "AllowedImagesSettingsState"=@("Enable-EC2AllowedImagesSetting")
@@ -1715,7 +1751,7 @@ $EC2_map = @{
     "AvailabilityMode"=@("New-EC2NatGateway")
     "AwsService"=@("New-EC2IpamPool")
     "BandwidthWeighting"=@("Edit-EC2InstanceNetworkPerformanceOption")
-    "BgpOptions_PeerLivenessDetection"=@("New-EC2RouteServerPeer")
+    "BgpOptions_PeerLivenessDetection"=@("New-EC2RouteServerPeer","New-EC2VirtualEdgeNetworkRouteServerPeer")
     "BootMode"=@("Import-EC2Image","Register-EC2Image")
     "BootModeOverride"=@("New-EC2Image")
     "CapacityRebalance_ReplacementStrategy"=@("New-EC2Fleet","Request-EC2SpotFleet")
@@ -1862,6 +1898,7 @@ $EC2_map = @{
     "ResourceType"=@("Edit-EC2IpamPolicyAllocationRule","Get-EC2IpamPolicyAllocationRule","Get-EC2IpamResourceCidr","New-EC2FlowLog")
     "Rir"=@("New-EC2IpamInternetRegistryAssociation")
     "Role"=@("Get-EC2CapacityReservationBillingRequest")
+    "RouteServerEndpoint"=@("New-EC2VirtualEdgeNetworkRouteServerPeer")
     "RuleAction"=@("Edit-EC2TrafficMirrorFilterRule","New-EC2NetworkAclEntry","New-EC2TrafficMirrorFilterRule","Set-EC2NetworkAclEntry")
     "Schedule"=@("New-EC2CapacityManagerDataExport")
     "Scope"=@("Edit-EC2VpcEndpointPayerResponsibility")
@@ -1902,6 +1939,7 @@ $EC2_map = @{
     "VerificationMethod"=@("Register-EC2IpamPoolCidr")
     "VirtualPrivateGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "VirtualPrivateGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
+    "VlanMode"=@("New-EC2SecondaryNetwork")
     "VolumeType"=@("Copy-EC2Volume","Edit-EC2Volume","New-EC2Volume")
     "VpcEncryptionControl_ApiGatewayV2Exclusion"=@("New-EC2Vpc")
     "VpcEncryptionControl_EgressOnlyInternetGatewayExclusion"=@("New-EC2Vpc")
@@ -1978,6 +2016,7 @@ $EC2_SelectMap = @{
                "Approve-EC2TransitGatewayClientVpnAttachment",
                "Approve-EC2TransitGatewayMulticastDomainAssociation",
                "Approve-EC2TransitGatewayPeeringAttachment",
+               "Approve-EC2TransitGatewaySseConnectAttachment",
                "Approve-EC2TransitGatewayVpcAttachment",
                "Approve-EC2EndpointConnection",
                "Approve-EC2VpcPeeringConnection",
@@ -2107,6 +2146,9 @@ $EC2_SelectMap = @{
                "New-EC2RouteServerPeer",
                "New-EC2RouteTable",
                "New-EC2SecondaryNetwork",
+               "New-EC2SecondaryNetworkAcl",
+               "New-EC2SecondaryNetworkAclAssociation",
+               "New-EC2SecondaryNetworkAclEntry",
                "New-EC2SecondarySubnet",
                "New-EC2SecurityGroup",
                "New-EC2Snapshot",
@@ -2139,6 +2181,12 @@ $EC2_SelectMap = @{
                "New-EC2VerifiedAccessGroup",
                "New-EC2VerifiedAccessInstance",
                "New-EC2VerifiedAccessTrustProvider",
+               "New-EC2VirtualEdgeNetworkGateway",
+               "New-EC2VirtualEdgeNetworkGatewayAllowedAdvertisement",
+               "New-EC2VirtualEdgeNetworkGatewayRoute",
+               "New-EC2VirtualEdgeNetworkGatewayRouteTable",
+               "New-EC2VirtualEdgeNetworkGatewayRouteTableAssociation",
+               "New-EC2VirtualEdgeNetworkRouteServerPeer",
                "New-EC2Volume",
                "New-EC2Vpc",
                "New-EC2VpcBlockPublicAccessExclusion",
@@ -2209,6 +2257,9 @@ $EC2_SelectMap = @{
                "Remove-EC2RouteServerPeer",
                "Remove-EC2RouteTable",
                "Remove-EC2SecondaryNetwork",
+               "Remove-EC2SecondaryNetworkAcl",
+               "Remove-EC2SecondaryNetworkAclAssociation",
+               "Remove-EC2SecondaryNetworkAclEntry",
                "Remove-EC2SecondarySubnet",
                "Remove-EC2SecurityGroup",
                "Remove-EC2Snapshot",
@@ -2240,6 +2291,12 @@ $EC2_SelectMap = @{
                "Remove-EC2VerifiedAccessGroup",
                "Remove-EC2VerifiedAccessInstance",
                "Remove-EC2VerifiedAccessTrustProvider",
+               "Remove-EC2VirtualEdgeNetworkGateway",
+               "Remove-EC2VirtualEdgeNetworkGatewayAllowedAdvertisement",
+               "Remove-EC2VirtualEdgeNetworkGatewayRoute",
+               "Remove-EC2VirtualEdgeNetworkGatewayRouteTable",
+               "Remove-EC2VirtualEdgeNetworkGatewayRouteTableAssociation",
+               "Remove-EC2VirtualEdgeNetworkRouteServerPeer",
                "Remove-EC2Volume",
                "Remove-EC2Vpc",
                "Remove-EC2VpcBlockPublicAccessExclusion",
@@ -2392,6 +2449,9 @@ $EC2_SelectMap = @{
                "Get-EC2ScheduledInstanceAvailability",
                "Get-EC2ScheduledInstance",
                "Get-EC2SecondaryInterfaceDetail",
+               "Get-EC2SecondaryNetworkAclAssociationDetail",
+               "Get-EC2SecondaryNetworkAclEntryDetail",
+               "Get-EC2SecondaryNetworkAclDetail",
                "Get-EC2SecondaryNetworkDetail",
                "Get-EC2SecondarySubnetDetail",
                "Get-EC2SecurityGroupReference",
@@ -2434,6 +2494,14 @@ $EC2_SelectMap = @{
                "Get-EC2VerifiedAccessInstanceLoggingConfiguration",
                "Get-EC2VerifiedAccessInstance",
                "Get-EC2VerifiedAccessTrustProvider",
+               "Get-EC2VirtualEdgeNetworkGatewayAllowedAdvertisementDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayRouteDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayRouteTableAssociationDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayRouteTableFibDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayRouteTableRibDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayRouteTableDetail",
+               "Get-EC2VirtualEdgeNetworkGatewayDetail",
+               "Get-EC2VirtualEdgeNetworkRouteServerPeerDetail",
                "Get-EC2VolumeAttribute",
                "Get-EC2Volume",
                "Get-EC2VolumeModification",
@@ -2737,6 +2805,7 @@ $EC2_SelectMap = @{
                "Deny-EC2TransitGatewayClientVpnAttachment",
                "Deny-EC2TransitGatewayMulticastDomainAssociation",
                "Deny-EC2TransitGatewayPeeringAttachment",
+               "Deny-EC2TransitGatewaySseConnectAttachment",
                "Deny-EC2TransitGatewayVpcAttachment",
                "Deny-EC2EndpointConnection",
                "Deny-EC2VpcPeeringConnection",

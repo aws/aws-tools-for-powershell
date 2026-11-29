@@ -39,6 +39,8 @@ namespace Amazon.PowerShell.Cmdlets.EFS
     /// This operation requires permissions for the <c>elasticfilesystem:DescribeMountTargets</c>
     /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
     /// the file system of the mount target that you specify in <c>MountTargetId</c>.
+    /// </para><para>
+    /// The corresponding CLI command is <c>describe-mount-targets</c>.
     /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "EFSMountTarget")]

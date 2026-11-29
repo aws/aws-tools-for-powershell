@@ -138,7 +138,7 @@ $S3C_Completers = {
             ($_ -eq "Get-S3CAccessGrantList/GranteeType")
         }
         {
-            $v = "DIRECTORY_GROUP","DIRECTORY_USER","IAM"
+            $v = "ATTRIBUTE","DIRECTORY_GROUP","DIRECTORY_USER","IAM"
             break
         }
 

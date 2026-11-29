@@ -52,7 +52,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Set", "EMRVisibleToAllUser", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce SetVisibleToAllUsers API operation.", Operation = new[] {"SetVisibleToAllUsers"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersResponse), LegacyAlias="Set-EMRVisibleToAllUsers")]
+    [AWSCmdlet("Calls the Amazon EMR SetVisibleToAllUsers API operation.", Operation = new[] {"SetVisibleToAllUsers"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersResponse), LegacyAlias="Set-EMRVisibleToAllUsers")]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersResponse) be returned by specifying '-Select *'."
@@ -228,7 +228,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.SetVisibleToAllUsersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "SetVisibleToAllUsers");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "SetVisibleToAllUsers");
             try
             {
                 return client.SetVisibleToAllUsersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

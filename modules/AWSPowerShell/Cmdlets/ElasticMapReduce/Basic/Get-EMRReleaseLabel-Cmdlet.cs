@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRReleaseLabel")]
     [OutputType("Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DescribeReleaseLabel API operation.", Operation = new[] {"DescribeReleaseLabel"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DescribeReleaseLabel API operation.", Operation = new[] {"DescribeReleaseLabel"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse object containing multiple properties."
     )]
@@ -174,7 +174,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DescribeReleaseLabelResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DescribeReleaseLabelRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DescribeReleaseLabel");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DescribeReleaseLabel");
             try
             {
                 return client.DescribeReleaseLabelAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

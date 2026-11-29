@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Remove", "EMRResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce RemoveTags API operation.", Operation = new[] {"RemoveTags"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RemoveTagsResponse), LegacyAlias="Remove-EMRTag")]
+    [AWSCmdlet("Calls the Amazon EMR RemoveTags API operation.", Operation = new[] {"RemoveTags"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RemoveTagsResponse), LegacyAlias="Remove-EMRTag")]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.RemoveTagsResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.RemoveTagsResponse) be returned by specifying '-Select *'."
@@ -231,7 +231,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.RemoveTagsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.RemoveTagsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "RemoveTags");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "RemoveTags");
             try
             {
                 return client.RemoveTagsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

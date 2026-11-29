@@ -37,19 +37,22 @@ namespace Amazon.PowerShell.Cmdlets.S3T
     /// 
     ///  
     /// <para>
-    /// A sync uses the source, destination and data migration settings of the table's migration,
+    /// A sync uses the source, destination, and data migration settings of the table's migration,
     /// and plans the work and writes its reports in the same way as <c>StartTableMigration</c>.
-    /// You can sync after a start or sync that succeeded, failed or was cancelled, if an
+    /// You can sync after a start or sync that succeeded, failed, or was cancelled, if an
     /// earlier start or sync of the table has a valid plan (<c>hasValidPlan</c>). You can't
     /// sync a table while a start or sync is in progress for it, and you can sync a table
-    /// until you call <c>CompleteTableMigration</c> for it. If a source object that an earlier
-    /// migration migrated has since been overwritten, the sync fails.
+    /// until you call <c>CompleteTableMigration</c> for it.
+    /// </para><para>
+    /// If you overwrite a source object after an earlier migration migrated it, the sync
+    /// fails. If no earlier start or sync of the table has a valid plan, you can't sync the
+    /// table. To migrate it again, delete the destination table and start a new migration.
     /// </para><dl><dt>Permissions</dt><dd><ul><li><para>
     /// You must have the <c>s3tables:SyncTableMigration</c> permission to use this operation.
     /// </para></li><li><para>
     /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
     /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-    /// The associated resource is the table.
+    /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table ARN.
     /// </para></li></ul></dd></dl>
     /// </summary>
     [Cmdlet("Sync", "S3TTableMigration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -67,7 +70,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter MigrationOutput_Bucket
         /// <summary>
         /// <para>
-        /// <para>The general purpose bucket that the migration writes every report to.</para>
+        /// <para>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes
+        /// every report to, for example <c>arn:aws:s3:::amzn-s3-demo-bucket</c>. Specify the
+        /// ARN, not the bucket name.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -107,10 +112,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <summary>
         /// <para>
         /// <para>Specifies whether the sync waits in the <c>pendingReview</c> state, so that you can
-        /// review the compatibility reports before it migrates any data. If <c>true</c>, the
-        /// migration continues when you call <c>UpdateTableMigration</c> with <c>requestedState</c>
-        /// set to <c>queued</c>. If you don't continue or cancel the migration within 30 days,
-        /// the migration fails. The default is <c>false</c>.</para>
+        /// review the compatibility reports before it migrates any data. Valid values:</para><ul><li><para><c>true</c> - The sync waits in <c>pendingReview</c> until you call <c>UpdateTableMigration</c>
+        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
+        /// sync within 30 days, the sync fails with <c>internalError</c>.</para></li><li><para><c>false</c> - The sync continues without waiting for review. This is the default.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

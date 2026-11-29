@@ -138,6 +138,26 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         public System.String FederatedCatalog_ConnectionType { get; set; }
         #endregion
         
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the managed crawler.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the managed crawler.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn { get; set; }
+        #endregion
+        
         #region Parameter CatalogInput_CreateDatabaseDefaultPermission
         /// <summary>
         /// <para>
@@ -226,6 +246,46 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         public System.String CatalogInput_Description { get; set; }
         #endregion
         
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode
+        /// <summary>
+        /// <para>
+        /// <para>The code associated with this error.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode
+        /// <summary>
+        /// <para>
+        /// <para>The code associated with this error.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage
+        /// <summary>
+        /// <para>
+        /// <para>A message describing the error.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage
+        /// <summary>
+        /// <para>
+        /// <para>A message describing the error.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage { get; set; }
+        #endregion
+        
         #region Parameter FederatedCatalog_Identifier
         /// <summary>
         /// <para>
@@ -296,6 +356,30 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         public System.Collections.Hashtable CatalogInput_Parameter { get; set; }
         #endregion
         
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute
+        /// <summary>
+        /// <para>
+        /// <para>How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the
+        /// maximum is 10080 (seven days).</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinutes")]
+        public System.Int32? CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute
+        /// <summary>
+        /// <para>
+        /// <para>How often lineage is synchronized, in minutes. The minimum is 1440 (one day) and the
+        /// maximum is 10080 (seven days).</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinutes")]
+        public System.Int32? CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute { get; set; }
+        #endregion
+        
         #region Parameter IcebergOptimizationProperties_Retention
         /// <summary>
         /// <para>
@@ -323,6 +407,62 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("CatalogInput_CatalogProperties_IcebergOptimizationProperties_RoleArn")]
         public System.String IcebergOptimizationProperties_RoleArn { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the IAM role that Glue assumes to synchronize the federated catalog.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status
+        /// <summary>
+        /// <para>
+        /// <para>The provisioning status of the managed crawler: <c>PROVISIONING</c>, <c>PROVISIONED</c>,
+        /// or <c>FAILED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.CrawlerProvisioningStatus")]
+        public Amazon.Glue.CrawlerProvisioningStatus CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status
+        /// <summary>
+        /// <para>
+        /// <para>Whether assets synchronization is <c>ENABLED</c> or <c>DISABLED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.SyncStatus")]
+        public Amazon.Glue.SyncStatus CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status
+        /// <summary>
+        /// <para>
+        /// <para>The provisioning status of the managed crawler: <c>PROVISIONING</c>, <c>PROVISIONED</c>,
+        /// or <c>FAILED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.CrawlerProvisioningStatus")]
+        public Amazon.Glue.CrawlerProvisioningStatus CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status { get; set; }
+        #endregion
+        
+        #region Parameter CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status
+        /// <summary>
+        /// <para>
+        /// <para>Whether lineage synchronization is <c>ENABLED</c> or <c>DISABLED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.SyncStatus")]
+        public Amazon.Glue.SyncStatus CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status { get; set; }
         #endregion
         
         #region Parameter Select
@@ -427,6 +567,19 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             context.FederatedCatalog_ConnectionName = this.FederatedCatalog_ConnectionName;
             context.FederatedCatalog_ConnectionType = this.FederatedCatalog_ConnectionType;
             context.FederatedCatalog_Identifier = this.FederatedCatalog_Identifier;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status = this.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status = this.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status;
+            context.CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn = this.CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn;
             context.CatalogInput_OverwriteChildResourcePermissionsWithDefault = this.CatalogInput_OverwriteChildResourcePermissionsWithDefault;
             if (this.CatalogInput_Parameter != null)
             {
@@ -716,6 +869,241 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
                 requestCatalogInput_catalogInput_FederatedCatalog.Identifier = requestCatalogInput_catalogInput_FederatedCatalog_federatedCatalog_Identifier;
                 requestCatalogInput_catalogInput_FederatedCatalogIsNull = false;
             }
+            Amazon.Glue.Model.SyncConfiguration requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration = null;
+            
+             // populate SyncConfiguration
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfigurationIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration = new Amazon.Glue.Model.SyncConfiguration();
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_RoleArn = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_RoleArn = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_RoleArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration.RoleArn = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_RoleArn;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.Model.AssetsSyncConfiguration requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration = null;
+            
+             // populate AssetsSyncConfiguration
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfigurationIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration = new Amazon.Glue.Model.AssetsSyncConfiguration();
+            System.Int32? requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute.Value;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration.RefreshIntervalMinutes = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute.Value;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.SyncStatus requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration.Status = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.Model.ManagedCrawlerDetails requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails = null;
+            
+             // populate ManagedCrawlerDetails
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetailsIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails = new Amazon.Glue.Model.ManagedCrawlerDetails();
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails.CrawlerArn = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+            Amazon.Glue.CrawlerProvisioningStatus requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails.Status = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+            Amazon.Glue.Model.ErrorDetail requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error = null;
+            
+             // populate Error
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error = new Amazon.Glue.Model.ErrorDetail();
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error.ErrorCode = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = false;
+            }
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error.ErrorMessage = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails.Error = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetailsIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration.ManagedCrawlerDetails = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfigurationIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfigurationIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration.AssetsSyncConfiguration = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.Model.LineageSyncConfiguration requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration = null;
+            
+             // populate LineageSyncConfiguration
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfigurationIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration = new Amazon.Glue.Model.LineageSyncConfiguration();
+            System.Int32? requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute.Value;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration.RefreshIntervalMinutes = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute.Value;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.SyncStatus requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration.Status = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfigurationIsNull = false;
+            }
+            Amazon.Glue.Model.ManagedCrawlerDetails requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails = null;
+            
+             // populate ManagedCrawlerDetails
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetailsIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails = new Amazon.Glue.Model.ManagedCrawlerDetails();
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails.CrawlerArn = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+            Amazon.Glue.CrawlerProvisioningStatus requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails.Status = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+            Amazon.Glue.Model.ErrorDetail requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error = null;
+            
+             // populate Error
+            var requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = true;
+            requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error = new Amazon.Glue.Model.ErrorDetail();
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error.ErrorCode = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = false;
+            }
+            System.String requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = null;
+            if (cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage = cmdletContext.CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error.ErrorMessage = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_ErrorIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails.Error = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetailsIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetailsIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration.ManagedCrawlerDetails = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfigurationIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfigurationIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration.LineageSyncConfiguration = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration_catalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration;
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfigurationIsNull = false;
+            }
+             // determine if requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration should be set to null
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfigurationIsNull)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration = null;
+            }
+            if (requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration != null)
+            {
+                requestCatalogInput_catalogInput_FederatedCatalog.SyncConfiguration = requestCatalogInput_catalogInput_FederatedCatalog_catalogInput_FederatedCatalog_SyncConfiguration;
+                requestCatalogInput_catalogInput_FederatedCatalogIsNull = false;
+            }
              // determine if requestCatalogInput_catalogInput_FederatedCatalog should be set to null
             if (requestCatalogInput_catalogInput_FederatedCatalogIsNull)
             {
@@ -803,6 +1191,19 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             public System.String FederatedCatalog_ConnectionName { get; set; }
             public System.String FederatedCatalog_ConnectionType { get; set; }
             public System.String FederatedCatalog_Identifier { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage { get; set; }
+            public Amazon.Glue.CrawlerProvisioningStatus CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status { get; set; }
+            public System.Int32? CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute { get; set; }
+            public Amazon.Glue.SyncStatus CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage { get; set; }
+            public Amazon.Glue.CrawlerProvisioningStatus CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status { get; set; }
+            public System.Int32? CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute { get; set; }
+            public Amazon.Glue.SyncStatus CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status { get; set; }
+            public System.String CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn { get; set; }
             public Amazon.Glue.OverwriteChildResourcePermissionsWithDefaultEnum CatalogInput_OverwriteChildResourcePermissionsWithDefault { get; set; }
             public Dictionary<System.String, System.String> CatalogInput_Parameter { get; set; }
             public System.String TargetRedshiftCatalog_CatalogArn { get; set; }

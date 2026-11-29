@@ -482,6 +482,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ModifyAccountAttributes" OutputProperty="IdentityConfiguration" Verb="Edit" Noun="AccountAttribute" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="IdentityConfiguration_IdentityFederation_Mode" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ModifyAquaConfiguration" OutputProperty="AquaConfiguration" Verb="Edit" Noun="AquaConfiguration" ShouldProcessTarget="ClusterIdentifier" PipelineParameter="ClusterIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />

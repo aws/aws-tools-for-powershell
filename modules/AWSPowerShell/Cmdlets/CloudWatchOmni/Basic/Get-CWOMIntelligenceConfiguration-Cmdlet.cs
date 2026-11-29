@@ -30,8 +30,10 @@ using Amazon.CloudWatchOmni.Model;
 namespace Amazon.PowerShell.Cmdlets.CWOM
 {
     /// <summary>
-    /// Retrieves the intelligence configuration for the calling account. Account is identified
-    /// via FAS (caller identity). Returns the default configuration if none exists yet.
+    /// Retrieves the intelligence configuration for the calling account in the current Region.
+    /// The account is the account of the caller's credentials; the request does not name
+    /// it. If the account has no configuration yet, the response is the default configuration,
+    /// with intelligenceEnabled set to false.
     /// </summary>
     [Cmdlet("Get", "CWOMIntelligenceConfiguration")]
     [OutputType("Amazon.CloudWatchOmni.Model.GetIntelligenceConfigurationResponse")]

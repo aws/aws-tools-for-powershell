@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRBootstrapActionList")]
     [OutputType("Amazon.ElasticMapReduce.Model.Command")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ListBootstrapActions API operation.", Operation = new[] {"ListBootstrapActions"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListBootstrapActionsResponse), LegacyAlias="Get-EMRBootstrapActions")]
+    [AWSCmdlet("Calls the Amazon EMR ListBootstrapActions API operation.", Operation = new[] {"ListBootstrapActions"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListBootstrapActionsResponse), LegacyAlias="Get-EMRBootstrapActions")]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.Command or Amazon.ElasticMapReduce.Model.ListBootstrapActionsResponse",
         "This cmdlet returns a collection of Amazon.ElasticMapReduce.Model.Command objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ListBootstrapActionsResponse) can be returned by specifying '-Select *'."
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ListBootstrapActionsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ListBootstrapActionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ListBootstrapActions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ListBootstrapActions");
             try
             {
                 return client.ListBootstrapActionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

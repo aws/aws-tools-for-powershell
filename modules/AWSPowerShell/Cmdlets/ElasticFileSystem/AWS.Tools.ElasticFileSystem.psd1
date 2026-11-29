@@ -102,6 +102,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-EFSTag', 
         'New-EFSAccessPoint', 
         'New-EFSFileSystem', 
+        'New-EFSMountSession', 
         'New-EFSMountTarget', 
         'New-EFSReplicationConfiguration', 
         'New-EFSTag', 

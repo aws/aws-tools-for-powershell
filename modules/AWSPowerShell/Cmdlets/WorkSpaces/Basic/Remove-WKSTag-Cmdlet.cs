@@ -49,8 +49,9 @@ namespace Amazon.PowerShell.Cmdlets.WKS
         /// <summary>
         /// <para>
         /// <para>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces,
-        /// registered directories, images, custom bundles, IP access control groups, and connection
-        /// aliases.</para>
+        /// registered directories, images, custom bundles, IP access control groups, connection
+        /// aliases, agentic persona configurations, agentic contexts (Markdown content files
+        /// for agents), WorkSpace-enforced policies, and agent-enforced policies.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

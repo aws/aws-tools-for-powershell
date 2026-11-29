@@ -80,6 +80,13 @@ $S3T_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.S3Tables.ChecksumAlgorithm
+        "Write-S3TRow/ChecksumAlgorithm"
+        {
+            $v = "CRC32","CRC32C","CRC64NVME","SHA1","SHA256"
+            break
+        }
+
         # Amazon.S3Tables.CompressionCodec
         "Start-S3TTableMigration/DestinationTable_Properties_CompressionCodec"
         {
@@ -156,6 +163,13 @@ $S3T_Completers = {
             break
         }
 
+        # Amazon.S3Tables.PayloadFormat
+        "Write-S3TRow/PayloadFormat"
+        {
+            $v = "AVRO","JSON"
+            break
+        }
+
         # Amazon.S3Tables.SchemaV2FieldType
         {
             ($_ -eq "Start-S3TTableMigration/DestinationTable_Schema_Type") -Or
@@ -171,7 +185,9 @@ $S3T_Completers = {
             ($_ -eq "Start-S3TTableMigration/DestinationTable_EncryptionConfiguration_SseAlgorithm") -Or
             ($_ -eq "New-S3TTable/EncryptionConfiguration_SseAlgorithm") -Or
             ($_ -eq "New-S3TTableBucket/EncryptionConfiguration_SseAlgorithm") -Or
-            ($_ -eq "Write-S3TTableBucketEncryption/EncryptionConfiguration_SseAlgorithm")
+            ($_ -eq "Write-S3TTableBucketEncryption/EncryptionConfiguration_SseAlgorithm") -Or
+            ($_ -eq "Write-S3TStorageLensConfiguration/StorageLensConfiguration_DataExport_S3BucketDestination_Encryption_SseAlgorithm") -Or
+            ($_ -eq "Write-S3TStorageLensConfiguration/StorageLensConfiguration_DataExport_StorageLensTableDestination_Encryption_SseAlgorithm")
         }
         {
             $v = "AES256","aws:kms"
@@ -187,6 +203,20 @@ $S3T_Completers = {
         }
         {
             $v = "INTELLIGENT_TIERING","STANDARD"
+            break
+        }
+
+        # Amazon.S3Tables.StorageLensOutputFormat
+        "Write-S3TStorageLensConfiguration/StorageLensConfiguration_DataExport_S3BucketDestination_Format"
+        {
+            $v = "CSV","Parquet"
+            break
+        }
+
+        # Amazon.S3Tables.StorageLensOutputSchemaVersion
+        "Write-S3TStorageLensConfiguration/StorageLensConfiguration_DataExport_S3BucketDestination_OutputSchemaVersion"
+        {
+            $v = "V_1"
             break
         }
 
@@ -234,6 +264,7 @@ $S3T_Completers = {
 }
 
 $S3T_map = @{
+    "ChecksumAlgorithm"=@("Write-S3TRow")
     "DataMigration_MaintenanceSettings_IcebergCompaction_Strategy"=@("Start-S3TTableMigration")
     "DataMigration_MigrationPolicies_IncompatibleValuesPolicy"=@("Start-S3TTableMigration")
     "DataMigration_MigrationPolicies_UnmatchedSourceFieldsPolicy"=@("Start-S3TTableMigration")
@@ -246,10 +277,15 @@ $S3T_map = @{
     "Format"=@("New-S3TTable")
     "IcebergCompaction_Strategy"=@("Write-S3TTableMaintenanceConfiguration")
     "Metadata_Iceberg_SchemaV2_Type"=@("New-S3TTable")
+    "PayloadFormat"=@("Write-S3TRow")
     "RequestedState"=@("Update-S3TTableMigration")
     "SourceType"=@("Start-S3TTableMigration")
     "State"=@("Get-S3TTableMigrationList")
     "StorageClassConfiguration_StorageClass"=@("New-S3TTable","New-S3TTableBucket","Write-S3TTableBucketStorageClass")
+    "StorageLensConfiguration_DataExport_S3BucketDestination_Encryption_SseAlgorithm"=@("Write-S3TStorageLensConfiguration")
+    "StorageLensConfiguration_DataExport_S3BucketDestination_Format"=@("Write-S3TStorageLensConfiguration")
+    "StorageLensConfiguration_DataExport_S3BucketDestination_OutputSchemaVersion"=@("Write-S3TStorageLensConfiguration")
+    "StorageLensConfiguration_DataExport_StorageLensTableDestination_Encryption_SseAlgorithm"=@("Write-S3TStorageLensConfiguration")
     "TableBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"=@("Write-S3TTableBucketLogging")
     "Type"=@("Get-S3TTableBucketList","Write-S3TTableBucketMaintenanceConfiguration","Write-S3TTableMaintenanceConfiguration")
     "Value_Status"=@("Write-S3TTableBucketMaintenanceConfiguration","Write-S3TTableMaintenanceConfiguration","Write-S3TTableRecordExpirationConfiguration")
@@ -310,6 +346,7 @@ $S3T_SelectMap = @{
                "New-S3TTable",
                "New-S3TTableBucket",
                "Remove-S3TNamespace",
+               "Remove-S3TStorageLensConfiguration",
                "Remove-S3TTable",
                "Remove-S3TTableBucket",
                "Remove-S3TTableBucketEncryption",
@@ -319,7 +356,9 @@ $S3T_SelectMap = @{
                "Remove-S3TTablePolicy",
                "Remove-S3TTableReplication",
                "Unregister-S3TTableReplication",
+               "Get-S3TChannel",
                "Get-S3TNamespace",
+               "Get-S3TStorageLensConfiguration",
                "Get-S3TTable",
                "Get-S3TTableBucket",
                "Get-S3TTableBucketEncryption",
@@ -341,10 +380,13 @@ $S3T_SelectMap = @{
                "Get-S3TTableReplicationStatus",
                "Get-S3TTableStorageClass",
                "Get-S3TNamespaceList",
+               "Get-S3TStorageLensConfigurationList",
                "Get-S3TTableBucketList",
                "Get-S3TTableMigrationList",
                "Get-S3TTableList",
                "Get-S3TResourceTag",
+               "Write-S3TRow",
+               "Write-S3TStorageLensConfiguration",
                "Write-S3TTableBucketEncryption",
                "Write-S3TTableBucketLogging",
                "Write-S3TTableBucketMaintenanceConfiguration",

@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Set", "EMRUnhealthyNodeReplacement", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce SetUnhealthyNodeReplacement API operation.", Operation = new[] {"SetUnhealthyNodeReplacement"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementResponse))]
+    [AWSCmdlet("Calls the Amazon EMR SetUnhealthyNodeReplacement API operation.", Operation = new[] {"SetUnhealthyNodeReplacement"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementResponse) be returned by specifying '-Select *'."
@@ -223,7 +223,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.SetUnhealthyNodeReplacementRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "SetUnhealthyNodeReplacement");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "SetUnhealthyNodeReplacement");
             try
             {
                 return client.SetUnhealthyNodeReplacementAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

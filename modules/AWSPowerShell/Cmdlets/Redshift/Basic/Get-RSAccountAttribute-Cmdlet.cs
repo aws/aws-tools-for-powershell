@@ -30,7 +30,8 @@ using Amazon.Redshift.Model;
 namespace Amazon.PowerShell.Cmdlets.RS
 {
     /// <summary>
-    /// Returns a list of attributes attached to an account
+    /// Returns the attributes and account-level settings of your Amazon Redshift account,
+    /// grouped by functional area.
     /// </summary>
     [Cmdlet("Get", "RSAccountAttribute")]
     [OutputType("Amazon.Redshift.Model.AccountAttribute")]

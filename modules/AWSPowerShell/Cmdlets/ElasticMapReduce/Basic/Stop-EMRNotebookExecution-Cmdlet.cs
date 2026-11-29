@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Stop", "EMRNotebookExecution", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce StopNotebookExecution API operation.", Operation = new[] {"StopNotebookExecution"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.StopNotebookExecutionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR StopNotebookExecution API operation.", Operation = new[] {"StopNotebookExecution"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.StopNotebookExecutionResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.StopNotebookExecutionResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.StopNotebookExecutionResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.StopNotebookExecutionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.StopNotebookExecutionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "StopNotebookExecution");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "StopNotebookExecution");
             try
             {
                 return client.StopNotebookExecutionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

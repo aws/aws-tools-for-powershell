@@ -153,6 +153,17 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         public Amazon.Glue.ConnectionType TestConnectionInput_ConnectionType { get; set; }
         #endregion
         
+        #region Parameter TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the credential broker OAuth credential provider
+        /// used to obtain credentials for this connection.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn { get; set; }
+        #endregion
+        
         #region Parameter AuthenticationConfiguration_CustomAuthenticationCredential
         /// <summary>
         /// <para>
@@ -190,6 +201,18 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("TestConnectionInput_AuthenticationConfiguration_KmsKeyArn")]
         public System.String AuthenticationConfiguration_KmsKeyArn { get; set; }
+        #endregion
+        
+        #region Parameter TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType
+        /// <summary>
+        /// <para>
+        /// <para>The OAuth2 grant type the credential broker uses to obtain tokens. Must be one of
+        /// <c>CLIENT_CREDENTIALS</c>, <c>TOKEN_EXCHANGE</c>, <c>JWT_BEARER</c>, or <c>AUTHORIZATION_CODE</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Glue.OAuth2GrantType")]
+        public Amazon.Glue.OAuth2GrantType TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType { get; set; }
         #endregion
         
         #region Parameter OAuth2Properties_OAuth2GrantType
@@ -238,6 +261,23 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("TestConnectionInput_AuthenticationConfiguration_OAuth2Properties_OAuth2Credentials_RefreshToken")]
         public System.String OAuth2Credentials_RefreshToken { get; set; }
+        #endregion
+        
+        #region Parameter TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope
+        /// <summary>
+        /// <para>
+        /// <para>The list of OAuth scopes requested from the credential broker. If omitted, the credential
+        /// provider's default scopes are used.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scopes")]
+        public System.String[] TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope { get; set; }
         #endregion
         
         #region Parameter AuthenticationConfiguration_SecretArn
@@ -346,6 +386,12 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             context.AuthenticationConfiguration_AuthenticationType = this.AuthenticationConfiguration_AuthenticationType;
             context.BasicAuthenticationCredentials_Password = this.BasicAuthenticationCredentials_Password;
             context.BasicAuthenticationCredentials_Username = this.BasicAuthenticationCredentials_Username;
+            context.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn = this.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn;
+            context.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType = this.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType;
+            if (this.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope != null)
+            {
+                context.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope = new List<System.String>(this.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope);
+            }
             if (this.AuthenticationConfiguration_CustomAuthenticationCredential != null)
             {
                 context.AuthenticationConfiguration_CustomAuthenticationCredential = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -509,6 +555,51 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_BasicAuthenticationCredentials != null)
             {
                 requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration.BasicAuthenticationCredentials = requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_BasicAuthenticationCredentials;
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfigurationIsNull = false;
+            }
+            Amazon.Glue.Model.CredentialBrokerProperties requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties = null;
+            
+             // populate CredentialBrokerProperties
+            var requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerPropertiesIsNull = true;
+            requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties = new Amazon.Glue.Model.CredentialBrokerProperties();
+            System.String requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn = null;
+            if (cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn = cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn;
+            }
+            if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties.CredentialProviderArn = requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn;
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerPropertiesIsNull = false;
+            }
+            Amazon.Glue.OAuth2GrantType requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType = null;
+            if (cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType = cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType;
+            }
+            if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties.OAuth2GrantType = requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType;
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerPropertiesIsNull = false;
+            }
+            List<System.String> requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope = null;
+            if (cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope = cmdletContext.TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope;
+            }
+            if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties.Scopes = requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope;
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerPropertiesIsNull = false;
+            }
+             // determine if requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties should be set to null
+            if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerPropertiesIsNull)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties = null;
+            }
+            if (requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties != null)
+            {
+                requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration.CredentialBrokerProperties = requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties;
                 requestTestConnectionInput_testConnectionInput_AuthenticationConfigurationIsNull = false;
             }
             Amazon.Glue.Model.OAuth2PropertiesInput requestTestConnectionInput_testConnectionInput_AuthenticationConfiguration_testConnectionInput_AuthenticationConfiguration_OAuth2Properties = null;
@@ -756,6 +847,9 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
             public Amazon.Glue.AuthenticationType AuthenticationConfiguration_AuthenticationType { get; set; }
             public System.String BasicAuthenticationCredentials_Password { get; set; }
             public System.String BasicAuthenticationCredentials_Username { get; set; }
+            public System.String TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn { get; set; }
+            public Amazon.Glue.OAuth2GrantType TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType { get; set; }
+            public List<System.String> TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope { get; set; }
             public Dictionary<System.String, System.String> AuthenticationConfiguration_CustomAuthenticationCredential { get; set; }
             public System.String AuthenticationConfiguration_KmsKeyArn { get; set; }
             public System.String AuthorizationCodeProperties_AuthorizationCode { get; set; }

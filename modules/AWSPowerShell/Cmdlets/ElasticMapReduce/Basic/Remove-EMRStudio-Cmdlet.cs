@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Remove", "EMRStudio", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DeleteStudio API operation.", Operation = new[] {"DeleteStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DeleteStudioResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DeleteStudio API operation.", Operation = new[] {"DeleteStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DeleteStudioResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.DeleteStudioResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.DeleteStudioResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DeleteStudioResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DeleteStudioRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DeleteStudio");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DeleteStudio");
             try
             {
                 return client.DeleteStudioAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

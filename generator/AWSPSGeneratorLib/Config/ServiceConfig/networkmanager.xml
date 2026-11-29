@@ -92,6 +92,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateSseConnect" OutputProperty="SseConnect" Verb="New" Noun="SseConnect" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="SseVendor" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSseConnectAttachment" OutputProperty="SseConnectAttachment" Verb="New" Noun="SseConnectAttachment" ShouldProcessTarget="CoreNetworkId,SseConnectArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSseConnectTransitGatewayAttachment" OutputProperty="SseConnectTransitGatewayAttachment" Verb="New" Noun="SseConnectTransitGatewayAttachment" ShouldProcessTarget="SseConnectId,TransitGatewayArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateTransitGatewayPeering" OutputProperty="TransitGatewayPeering" Verb="New" Noun="TransitGatewayPeering" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="TransitGatewayArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -153,6 +165,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteSite" OutputProperty="Site" Verb="Remove" Noun="Site" ShouldProcessTarget="SiteId" PipelineParameter="SiteId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSseConnect" OutputProperty="SseConnect" Verb="Remove" Noun="SseConnect" ShouldProcessTarget="SseConnectId" PipelineParameter="SseConnectId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSseConnectTransitGatewayAttachment" OutputProperty="SseConnectTransitGatewayAttachment" Verb="Remove" Noun="SseConnectTransitGatewayAttachment" ShouldProcessTarget="SseConnectTransitGatewayAttachmentId" PipelineParameter="SseConnectTransitGatewayAttachmentId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -295,6 +315,22 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetSseConnect" OutputProperty="SseConnect" Verb="Get" Noun="SseConnect" PipelineParameter="SseConnectId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSseConnectAttachment" OutputProperty="SseConnectAttachment" Verb="Get" Noun="SseConnectAttachment" PipelineParameter="AttachmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSseConnectRoutes" OutputProperty="Routes" Verb="Get" Noun="SseConnectRoute" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSseConnectTransitGatewayAttachment" OutputProperty="SseConnectTransitGatewayAttachment" Verb="Get" Noun="SseConnectTransitGatewayAttachment" PipelineParameter="SseConnectTransitGatewayAttachmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetTransitGatewayConnectPeerAssociations" OutputProperty="TransitGatewayConnectPeerAssociations" Verb="Get" Noun="TransitGatewayConnectPeerAssociation" PipelineParameter="GlobalNetworkId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -368,6 +404,18 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListPeerings" OutputProperty="Peerings" Verb="Get" Noun="PeeringList" PipelineParameter="CoreNetworkId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListSseConnects" OutputProperty="SseConnects" Verb="Get" Noun="SseConnectList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListSseConnectTransitGatewayAttachments" OutputProperty="SseConnectTransitGatewayAttachments" Verb="Get" Noun="SseConnectTransitGatewayAttachmentList" PipelineParameter="SseConnectId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListSSERegions" OutputProperty="Regions" Verb="Get" Noun="SSERegionList" PipelineParameter="SseVendor" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -456,6 +504,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateSite" OutputProperty="Site" Verb="Update" Noun="Site" ShouldProcessTarget="SiteId" PipelineParameter="SiteId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateSseConnect" OutputProperty="SseConnect" Verb="Update" Noun="SseConnect" ShouldProcessTarget="SseConnectId" PipelineParameter="SseConnectId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

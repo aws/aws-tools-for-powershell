@@ -36,26 +36,29 @@ namespace Amazon.PowerShell.Cmdlets.S3T
     /// 
     ///  
     /// <para>
-    /// The namespace must already exist, and a table with the specified name must not. The
-    /// migration creates the table during planning and commits data to it as it runs. Until
-    /// you call <c>CompleteTableMigration</c>, you can read the table but you can't write
-    /// to it. If the migration fails or is cancelled, the table and the data already committed
-    /// to it remain.
+    /// The namespace must already exist. If a table with the specified name already exists,
+    /// the request fails with a <c>ConflictException</c>. The request has no client token.
+    /// If a request times out, call <c>ListTableMigrations</c> to check whether the migration
+    /// started before you retry.
+    /// </para><para>
+    /// The migration creates the table during planning and commits data to it as it runs.
+    /// Until you call <c>CompleteTableMigration</c>, you can read the table, but you can't
+    /// write to it. If the migration fails or is cancelled, the table and the data already
+    /// committed to it remain.
     /// </para><para>
     /// The migration first checks the source and the destination, and writes the table compatibility
     /// and object compatibility reports to the bucket that you specify in <c>migrationOutput</c>.
     /// If you set <c>reviewMigrationPlan</c> to <c>true</c>, the migration waits in the <c>pendingReview</c>
     /// state so that you can review the reports, and continues only when you call <c>UpdateTableMigration</c>
-    /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
-    /// migration within 30 days, the migration fails. Otherwise it continues to migrate the
-    /// data, and writes the object migration report when the migration ends. If planning
+    /// with <c>requestedState</c> set to <c>queued</c>. Otherwise, it continues to migrate
+    /// the data, and writes the object migration report when the migration ends. If planning
     /// fails, the migration writes no object migration report.
     /// </para><dl><dt>Permissions</dt><dd><ul><li><para>
     /// You must have the <c>s3tables:StartTableMigration</c> permission to use this operation.
     /// </para></li><li><para>
     /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
     /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-    /// The associated resource is the table bucket.
+    /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table bucket ARN.
     /// </para></li><li><para>
     /// If <c>destinationTable</c> specifies SSE-KMS encryption, you must have the <c>kms:DescribeKey</c>
     /// and <c>kms:GenerateDataKey</c> permissions on the KMS key. You must also grant the
@@ -78,7 +81,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter MigrationOutput_Bucket
         /// <summary>
         /// <para>
-        /// <para>The general purpose bucket that the migration writes every report to.</para>
+        /// <para>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes
+        /// every report to, for example <c>arn:aws:s3:::amzn-s3-demo-bucket</c>. Specify the
+        /// ARN, not the bucket name.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -136,9 +141,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter DestinationTable_IcebergSortOrder_Field
         /// <summary>
         /// <para>
-        /// <para>The list of sort fields that define how data is sorted within files. Each field specifies
-        /// a source field, sort direction, and null ordering. This field is required if <c>writeOrder</c>
-        /// is provided.</para><para />
+        /// <para>The sort fields that define how data is sorted within files. Each field specifies
+        /// a source field, sort direction, and null ordering. A sort order for a migration can
+        /// have at most five fields.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -182,8 +187,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter DestinationTable_Schema_IdentifierFieldId
         /// <summary>
         /// <para>
-        /// <para>A list of field IDs that are used as the identifier fields for the table. Identifier
-        /// fields uniquely identify a row in the table.</para><para />
+        /// <para>The IDs of the fields that uniquely identify each row in the table.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -201,9 +205,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <para>
         /// <para>The migration policy for a source value that the destination column's type can't hold.
         /// Valid values:</para><ul><li><para><c>fail</c> - Fails the migration. This is the default.</para></li><li><para><c>setNull</c> - Writes null for a value that the destination column's type can't
-        /// hold. If a column's type in a source object is incompatible with the destination column's
-        /// type, the column is null for that whole object.</para></li></ul><para>A required column, or a type that migration doesn't support, fails the migration under
-        /// either value.</para>
+        /// hold. If a column's or nested field's type in a source object is incompatible with
+        /// the destination type, that column or field is null for that whole object.</para></li></ul><para>A value that would be written as null in a required column, or a type that migration
+        /// doesn't support, fails the migration under either value.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -304,8 +308,8 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter DestinationTable_IcebergSortOrder_OrderId
         /// <summary>
         /// <para>
-        /// <para>The unique identifier for this sort order. If not specified, defaults to <c>1</c>.
-        /// The order ID is used by Apache Iceberg to track sort order evolution.</para>
+        /// <para>The ID of the sort order. Use <c>1</c> for a new sort order. Apache Iceberg uses the
+        /// ID to track changes to a table's sort order.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -316,10 +320,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <summary>
         /// <para>
         /// <para>Specifies whether the migration waits in the <c>pendingReview</c> state, so that you
-        /// can review the compatibility reports before it migrates any data. If <c>true</c>,
-        /// the migration continues when you call <c>UpdateTableMigration</c> with <c>requestedState</c>
-        /// set to <c>queued</c>. If you don't continue or cancel the migration within 30 days,
-        /// the migration fails. The default is <c>false</c>.</para>
+        /// can review the compatibility reports before it migrates any data. Valid values:</para><ul><li><para><c>true</c> - The migration waits in <c>pendingReview</c> until you call <c>UpdateTableMigration</c>
+        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
+        /// migration within 30 days, the migration fails with <c>internalError</c>.</para></li><li><para><c>false</c> - The migration continues without waiting for review. This is the default.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -350,8 +353,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter DestinationTable_Schema_SchemaId
         /// <summary>
         /// <para>
-        /// <para>An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg
-        /// to track schema evolution.</para>
+        /// <para>An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -405,7 +407,8 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter DataMigration_MaintenanceSettings_IcebergCompaction_Strategy
         /// <summary>
         /// <para>
-        /// <para>The compaction strategy. The only valid value is <c>binpack</c>, which is the default.</para>
+        /// <para>The compaction strategy. The only valid value is <c>binpack</c>, which is the default.
+        /// The request fails if you specify <c>auto</c>, <c>sort</c>, or <c>z-order</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -499,7 +502,9 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <summary>
         /// <para>
         /// <para>The migration policy for a source field that has no matching column in the destination
-        /// schema. Valid values:</para><ul><li><para><c>fail</c> - Fails the migration. This is the default.</para></li><li><para><c>drop</c> - Leaves source columns that the destination schema doesn't have out
+        /// schema. Valid values:</para><ul><li><para><c>fail</c> - Fails the migration. Source objects under the table location that no
+        /// Amazon Web Services Glue partition references, including objects in a subdirectory
+        /// of an unpartitioned table, also fail the migration. This is the default.</para></li><li><para><c>drop</c> - Leaves source columns that the destination schema doesn't have out
         /// of the destination table, and doesn't migrate source objects outside the Amazon Web
         /// Services Glue table's partition locations.</para></li></ul><para>A destination schema that leaves out a partition column or a field of a struct column
         /// fails the migration under either value.</para>

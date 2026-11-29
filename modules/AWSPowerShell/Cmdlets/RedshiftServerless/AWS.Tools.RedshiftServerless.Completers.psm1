@@ -80,6 +80,16 @@ $RSS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.RedshiftServerless.IdentityFederationMode
+        {
+            ($_ -eq "New-RSSNamespace/IdentityConfiguration_IdentityFederation_Mode") -Or
+            ($_ -eq "Update-RSSNamespace/IdentityConfiguration_IdentityFederation_Mode")
+        }
+        {
+            $v = "DEFAULT","FEDERATED","FEDERATED_WITH_GROUPS"
+            break
+        }
+
         # Amazon.RedshiftServerless.LakehouseIdcRegistration
         "Update-RSSLakehouseConfiguration/LakehouseIdcRegistration"
         {
@@ -162,6 +172,7 @@ $RSS_Completers = {
 
 $RSS_map = @{
     "BreachAction"=@("New-RSSUsageLimit","Update-RSSUsageLimit")
+    "IdentityConfiguration_IdentityFederation_Mode"=@("New-RSSNamespace","Update-RSSNamespace")
     "LakehouseIdcRegistration"=@("Update-RSSLakehouseConfiguration")
     "LakehouseRegistration"=@("Update-RSSLakehouseConfiguration")
     "LogDestinationType"=@("Update-RSSNamespace")

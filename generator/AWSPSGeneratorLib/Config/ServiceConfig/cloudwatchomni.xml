@@ -19,6 +19,14 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="BatchGetOmniSloReport" OutputProperty="*" Verb="Get" Noun="OmniSloReportBatch" PipelineParameter="SpaceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CompleteExperimentRun" OutputProperty="Run" Verb="Complete" Noun="ExperimentRun" ShouldProcessTarget="ExperimentId,RunId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateAccessGrant" OutputProperty="AccessGrant" Verb="New" Noun="AccessGrant" ShouldProcessTarget="DomainId,SpaceId,Name" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -43,7 +51,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateExperiment" OutputProperty="Experiment" Verb="New" Noun="Experiment" ShouldProcessTarget="ExperimentType" PipelineParameter="ExperimentType" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateIntegration" OutputProperty="Integration" Verb="New" Noun="Integration" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateLookup" OutputProperty="*" Verb="New" Noun="Lookup" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -51,7 +67,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateOmniSlo" OutputProperty="Slo" Verb="New" Noun="OmniSlo" ShouldProcessTarget="SpaceId,Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateOneTimeDeepLinkCode" OutputProperty="*" Verb="New" Noun="OneTimeDeepLinkCode" ShouldProcessTarget="DomainId" PipelineParameter="DomainId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateProvisioningRolesForOrganization" OutputProperty="*" Verb="New" Noun="ProvisioningRolesForOrganization" ShouldProcessTarget="DomainId,TargetAccountId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -87,12 +111,30 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteExperiment" Verb="Remove" Noun="Experiment" ShouldProcessTarget="ExperimentId" PipelineParameter="ExperimentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteExperimentRun" Verb="Remove" Noun="ExperimentRun" ShouldProcessTarget="ExperimentId,RunId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteIntegration" Verb="Remove" Noun="Integration" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteLookup" Verb="Remove" Noun="Lookup" ShouldProcessTarget="Identifier" PipelineParameter="Identifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteOmniDashboard" Verb="Remove" Noun="OmniDashboard" ShouldProcessTarget="DashboardId,SpaceId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteOmniSlo" Verb="Remove" Noun="OmniSlo" ShouldProcessTarget="SloId,SpaceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params>
+                <Param Name="Force" NewName="ForceRemove" AutoApplyAlias="false" />
+            </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteSpace" Verb="Remove" Noun="Space" ShouldProcessTarget="SpaceId" PipelineParameter="SpaceId" NoPipelineParameter="false">
@@ -131,6 +173,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetExperiment" OutputProperty="Experiment" Verb="Get" Noun="Experiment" PipelineParameter="ExperimentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetExperimentRun" OutputProperty="Run" Verb="Get" Noun="ExperimentRun" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetIntegration" OutputProperty="Integration" Verb="Get" Noun="Integration" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -139,7 +189,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetLookup" OutputProperty="*" Verb="Get" Noun="Lookup" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetLookupData" OutputProperty="Rows" Verb="Get" Noun="LookupData" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetOmniDashboard" OutputProperty="OmniDashboard" Verb="Get" Noun="OmniDashboard" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetOmniSlo" OutputProperty="Slo" Verb="Get" Noun="OmniSlo" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -175,6 +237,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListAnomalies" OutputProperty="Items" Verb="Get" Noun="AnomalyList" PipelineParameter="Severity" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListDomainAccessGrantsForOrganization" OutputProperty="Items" Verb="Get" Noun="DomainAccessGrantsForOrganizationList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -183,11 +249,31 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListExperimentRuns" OutputProperty="Items" Verb="Get" Noun="ExperimentRunList" PipelineParameter="ExperimentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListExperiments" OutputProperty="Items" Verb="Get" Noun="ExperimentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListIntegrations" OutputProperty="Items" Verb="Get" Noun="IntegrationList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListLookups" OutputProperty="Items" Verb="Get" Noun="LookupList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListObservations" OutputProperty="Items" Verb="Get" Noun="ObservationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListOmniDashboards" OutputProperty="Items" Verb="Get" Noun="OmniDashboardList" PipelineParameter="SpaceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListOmniSlos" OutputProperty="Items" Verb="Get" Noun="OmniSloList" PipelineParameter="SpaceId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -211,11 +297,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="PutExperimentRunResults" OutputProperty="*" Verb="Write" Noun="ExperimentRunResult" ShouldProcessTarget="ExperimentId,RunId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PutIntelligenceConfiguration" OutputProperty="*" Verb="Write" Noun="IntelligenceConfiguration" ShouldProcessTarget="KmsKeyArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="SearchPrincipals" OutputProperty="Results" Verb="Search" Noun="Principal" ShouldProcessTarget="DomainId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartExperimentRun" OutputProperty="Run" Verb="Start" Noun="ExperimentRun" ShouldProcessTarget="ExperimentId" PipelineParameter="ExperimentId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -227,11 +321,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="StopExperimentRun" OutputProperty="Run" Verb="Stop" Noun="ExperimentRun" ShouldProcessTarget="ExperimentId,RunId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="StopTelemetryQuery" Verb="Stop" Noun="TelemetryQuery" ShouldProcessTarget="QueryId" PipelineParameter="QueryId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StopTelemetryQuerySession" Verb="Stop" Noun="TelemetryQuerySession" ShouldProcessTarget="SessionId" PipelineParameter="SessionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SubmitFeedback" Verb="Submit" Noun="Feedback" ShouldProcessTarget="Text" PipelineParameter="Text" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -251,11 +353,23 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateExperiment" OutputProperty="Experiment" Verb="Update" Noun="Experiment" ShouldProcessTarget="ExperimentId" PipelineParameter="ExperimentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateIntegration" OutputProperty="Integration" Verb="Update" Noun="Integration" ShouldProcessTarget="RoleArn" PipelineParameter="RoleArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdateLookup" OutputProperty="*" Verb="Update" Noun="Lookup" ShouldProcessTarget="Identifier" PipelineParameter="Identifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateOmniDashboard" OutputProperty="OmniDashboard" Verb="Update" Noun="OmniDashboard" ShouldProcessTarget="DashboardId,SpaceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateOmniSlo" Verb="Update" Noun="OmniSlo" ShouldProcessTarget="SloId,SpaceId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

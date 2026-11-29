@@ -105,6 +105,26 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         public System.Boolean? FilterCriteria_NotificationsEnabled { get; set; }
         #endregion
         
+        #region Parameter FilterCriteria_SloId
+        /// <summary>
+        /// <para>
+        /// Filter to alerts whose {@code rule.sloRule.sloId}
+        /// matches any entry (OR semantics). Alerts with a telemetryRule never match, and an
+        /// unknown id matches nothing. Combines with the other filters using AND; it is not part
+        /// of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("FilterCriteria_SloIds")]
+        public System.String[] FilterCriteria_SloId { get; set; }
+        #endregion
+        
         #region Parameter SortBy
         /// <summary>
         /// <para>
@@ -242,6 +262,10 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
                 context.FilterCriteria_Name = new List<System.String>(this.FilterCriteria_Name);
             }
             context.FilterCriteria_NotificationsEnabled = this.FilterCriteria_NotificationsEnabled;
+            if (this.FilterCriteria_SloId != null)
+            {
+                context.FilterCriteria_SloId = new List<System.String>(this.FilterCriteria_SloId);
+            }
             if (this.FilterCriteria_StateValue != null)
             {
                 context.FilterCriteria_StateValue = new List<System.String>(this.FilterCriteria_StateValue);
@@ -326,6 +350,16 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             if (requestFilterCriteria_filterCriteria_NotificationsEnabled != null)
             {
                 request.FilterCriteria.NotificationsEnabled = requestFilterCriteria_filterCriteria_NotificationsEnabled.Value;
+                requestFilterCriteriaIsNull = false;
+            }
+            List<System.String> requestFilterCriteria_filterCriteria_SloId = null;
+            if (cmdletContext.FilterCriteria_SloId != null)
+            {
+                requestFilterCriteria_filterCriteria_SloId = cmdletContext.FilterCriteria_SloId;
+            }
+            if (requestFilterCriteria_filterCriteria_SloId != null)
+            {
+                request.FilterCriteria.SloIds = requestFilterCriteria_filterCriteria_SloId;
                 requestFilterCriteriaIsNull = false;
             }
             List<System.String> requestFilterCriteria_filterCriteria_StateValue = null;
@@ -442,6 +476,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             public System.String FilterCriteria_NamePrefix { get; set; }
             public List<System.String> FilterCriteria_Name { get; set; }
             public System.Boolean? FilterCriteria_NotificationsEnabled { get; set; }
+            public List<System.String> FilterCriteria_SloId { get; set; }
             public List<System.String> FilterCriteria_StateValue { get; set; }
             public int? MaxResult { get; set; }
             public System.String NextToken { get; set; }

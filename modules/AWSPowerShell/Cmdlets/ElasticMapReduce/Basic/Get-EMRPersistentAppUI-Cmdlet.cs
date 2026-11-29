@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRPersistentAppUI")]
     [OutputType("Amazon.ElasticMapReduce.Model.PersistentAppUI")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DescribePersistentAppUI API operation.", Operation = new[] {"DescribePersistentAppUI"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribePersistentAppUIResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DescribePersistentAppUI API operation.", Operation = new[] {"DescribePersistentAppUI"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribePersistentAppUIResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.PersistentAppUI or Amazon.ElasticMapReduce.Model.DescribePersistentAppUIResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.PersistentAppUI object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.DescribePersistentAppUIResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DescribePersistentAppUIResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DescribePersistentAppUIRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DescribePersistentAppUI");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DescribePersistentAppUI");
             try
             {
                 return client.DescribePersistentAppUIAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

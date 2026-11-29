@@ -1,0 +1,287 @@
+/*******************************************************************************
+ *  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ *  Licensed under the Apache License, Version 2.0 (the "License"). You may not use
+ *  this file except in compliance with the License. A copy of the License is located at
+ *
+ *  http://aws.amazon.com/apache2.0
+ *
+ *  or in the "license" file accompanying this file.
+ *  This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+ *  CONDITIONS OF ANY KIND, either express or implied. See the License for the
+ *  specific language governing permissions and limitations under the License.
+ * *****************************************************************************
+ *
+ *  AWS Tools for Windows (TM) PowerShell (TM)
+ *
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Management.Automation;
+using System.Text;
+using Amazon.PowerShell.Common;
+using Amazon.Runtime;
+using System.Threading;
+using Amazon.NetworkManager;
+using Amazon.NetworkManager.Model;
+
+#pragma warning disable CS0618, CS0612
+namespace Amazon.PowerShell.Cmdlets.NMGR
+{
+    /// <summary>
+    /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core
+    /// network uses a single attachment to an SSE connect for all Regions, so you don't specify
+    /// an edge location. The SSE connect must be in the <c>AVAILABLE</c> state.
+    /// 
+    ///  
+    /// <para>
+    /// The attachment propagates default routes (<c>0.0.0.0/0</c> and <c>::/0</c>) toward
+    /// your core network. To send traffic to the SSE provider, place the attachment in a
+    /// network function group and use a <c>send-to</c> segment action in your core network
+    /// policy.
+    /// </para>
+    /// </summary>
+    [Cmdlet("New", "NMGRSseConnectAttachment", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
+    [OutputType("Amazon.NetworkManager.Model.SseConnectAttachment")]
+    [AWSCmdlet("Calls the AWS Network Manager CreateSseConnectAttachment API operation.", Operation = new[] {"CreateSseConnectAttachment"}, SelectReturnType = typeof(Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse))]
+    [AWSCmdletOutput("Amazon.NetworkManager.Model.SseConnectAttachment or Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse",
+        "This cmdlet returns an Amazon.NetworkManager.Model.SseConnectAttachment object.",
+        "The service call response (type Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse) can be returned by specifying '-Select *'."
+    )]
+    public partial class NewNMGRSseConnectAttachmentCmdlet : AmazonNetworkManagerClientCmdlet, IExecutor
+    {
+        
+        protected override bool IsGeneratedCmdlet { get; set; } = true;
+        private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter CoreNetworkId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the core network to attach to the SSE connect.</para>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String CoreNetworkId { get; set; }
+        #endregion
+        
+        #region Parameter SseConnectArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the SSE connect.</para>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String SseConnectArn { get; set; }
+        #endregion
+        
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// <para>The tags to apply to the attachment.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public Amazon.NetworkManager.Model.Tag[] Tag { get; set; }
+        #endregion
+        
+        #region Parameter ClientToken
+        /// <summary>
+        /// <para>
+        /// <para>A unique, case-sensitive identifier that you provide to ensure that the operation
+        /// completes no more than one time. If you retry a request with the same client token,
+        /// the operation returns the result of the original request instead of creating another
+        /// resource.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ClientToken { get; set; }
+        #endregion
+        
+        #region Parameter Select
+        /// <summary>
+        /// Use the -Select parameter to control the cmdlet output. The default value is 'SseConnectAttachment'.
+        /// Specifying -Select '*' will result in the cmdlet returning the whole service response (Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse).
+        /// Specifying the name of a property of type Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse will result in that property being returned.
+        /// Specifying -Select '^ParameterName' will result in the cmdlet returning the selected cmdlet parameter value.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public string Select { get; set; } = "SseConnectAttachment";
+        #endregion
+        
+        #region Parameter Force
+        /// <summary>
+        /// This parameter overrides confirmation prompts to force 
+        /// the cmdlet to continue its operation. This parameter should always
+        /// be used with caution.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter Force { get; set; }
+        #endregion
+        
+        protected override void StopProcessing()
+        {
+            base.StopProcessing();
+            _cancellationTokenSource.Cancel();
+        }
+        protected override void ProcessRecord()
+        {
+            base.ProcessRecord();
+            
+            var targetParameterNames = new string[]
+            {
+                nameof(this.CoreNetworkId),
+                nameof(this.SseConnectArn)
+            };
+            var resourceIdentifiersText = FormatParameterValuesForConfirmationMsg(targetParameterNames, MyInvocation.BoundParameters);
+            if (!ConfirmShouldProceed(this.Force.IsPresent, resourceIdentifiersText, "New-NMGRSseConnectAttachment (CreateSseConnectAttachment)"))
+            {
+                return;
+            }
+            
+            var context = new CmdletContext();
+            
+            // allow for manipulation of parameters prior to loading into context
+            PreExecutionContextLoad(context);
+            
+            if (ParameterWasBound(nameof(this.Select)))
+            {
+                context.Select = CreateSelectDelegate<Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse, NewNMGRSseConnectAttachmentCmdlet>(Select) ??
+                    throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
+            }
+            context.ClientToken = this.ClientToken;
+            context.CoreNetworkId = this.CoreNetworkId;
+            #if MODULAR
+            if (this.CoreNetworkId == null && ParameterWasBound(nameof(this.CoreNetworkId)))
+            {
+                WriteWarning("You are passing $null as a value for parameter CoreNetworkId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            context.SseConnectArn = this.SseConnectArn;
+            #if MODULAR
+            if (this.SseConnectArn == null && ParameterWasBound(nameof(this.SseConnectArn)))
+            {
+                WriteWarning("You are passing $null as a value for parameter SseConnectArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            if (this.Tag != null)
+            {
+                context.Tag = new List<Amazon.NetworkManager.Model.Tag>(this.Tag);
+            }
+            
+            // allow further manipulation of loaded context prior to processing
+            PostExecutionContextLoad(context);
+            
+            var output = Execute(context) as CmdletOutput;
+            ProcessOutput(output);
+        }
+        
+        #region IExecutor Members
+        
+        public object Execute(ExecutorContext context)
+        {
+            var cmdletContext = context as CmdletContext;
+            // create request
+            var request = new Amazon.NetworkManager.Model.CreateSseConnectAttachmentRequest();
+            
+            if (cmdletContext.ClientToken != null)
+            {
+                request.ClientToken = cmdletContext.ClientToken;
+            }
+            if (cmdletContext.CoreNetworkId != null)
+            {
+                request.CoreNetworkId = cmdletContext.CoreNetworkId;
+            }
+            if (cmdletContext.SseConnectArn != null)
+            {
+                request.SseConnectArn = cmdletContext.SseConnectArn;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
+            }
+            
+            CmdletOutput output;
+            
+            // issue call
+            var client = Client ?? CreateClient(_CurrentCredentials, _RegionEndpoint);
+            try
+            {
+                var response = CallAWSServiceOperation(client, request);
+                object pipelineOutput = null;
+                pipelineOutput = cmdletContext.Select(response, this);
+                output = new CmdletOutput
+                {
+                    PipelineOutput = pipelineOutput,
+                    ServiceResponse = response
+                };
+            }
+            catch (Exception e)
+            {
+                output = new CmdletOutput { ErrorResponse = e };
+            }
+            
+            return output;
+        }
+        
+        public ExecutorContext CreateContext()
+        {
+            return new CmdletContext();
+        }
+        
+        #endregion
+        
+        #region AWS Service Operation Call
+        
+        private Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse CallAWSServiceOperation(IAmazonNetworkManager client, Amazon.NetworkManager.Model.CreateSseConnectAttachmentRequest request)
+        {
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Network Manager", "CreateSseConnectAttachment");
+            try
+            {
+                return client.CreateSseConnectAttachmentAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
+            }
+            catch (AmazonServiceException exc)
+            {
+                var webException = exc.InnerException as System.Net.WebException;
+                if (webException != null)
+                {
+                    throw new Exception(Utils.Common.FormatNameResolutionFailureMessage(client.Config, webException.Message), webException);
+                }
+                throw;
+            }
+        }
+        
+        #endregion
+        
+        internal partial class CmdletContext : ExecutorContext
+        {
+            public System.String ClientToken { get; set; }
+            public System.String CoreNetworkId { get; set; }
+            public System.String SseConnectArn { get; set; }
+            public List<Amazon.NetworkManager.Model.Tag> Tag { get; set; }
+            public System.Func<Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse, NewNMGRSseConnectAttachmentCmdlet, object> Select { get; set; } =
+                (response, cmdlet) => response.SseConnectAttachment;
+        }
+        
+    }
+}

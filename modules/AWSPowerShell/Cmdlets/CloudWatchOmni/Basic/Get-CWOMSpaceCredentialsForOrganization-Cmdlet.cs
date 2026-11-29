@@ -53,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         /// <summary>
         /// <para>
         /// Selects which member-account credential
-        /// to return. Set this to SPACE_OPERATION.
+        /// to return.
         /// </para>
         /// </summary>
         #if !MODULAR

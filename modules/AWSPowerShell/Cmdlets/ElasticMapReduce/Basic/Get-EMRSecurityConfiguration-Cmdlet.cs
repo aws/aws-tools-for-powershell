@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRSecurityConfiguration")]
     [OutputType("Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DescribeSecurityConfiguration API operation.", Operation = new[] {"DescribeSecurityConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DescribeSecurityConfiguration API operation.", Operation = new[] {"DescribeSecurityConfiguration"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse object containing multiple properties."
     )]
@@ -153,7 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DescribeSecurityConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DescribeSecurityConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DescribeSecurityConfiguration");
             try
             {
                 return client.DescribeSecurityConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

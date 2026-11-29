@@ -102,7 +102,7 @@ namespace Amazon.PowerShell.Cmdlets.BAK
         /// <para>
         /// <para>The event after which a recovery point is deleted. A recovery point with both <c>DeleteAfterDays</c>
         /// and <c>DeleteAfterEvent</c> will delete after whichever condition is satisfied first.
-        /// Not valid as an input.</para>
+        /// Not valid as an input.</para><para>Valid values: <c>DELETE_AFTER_COPY</c> | <c>DELETE_AFTER_NEXT_BACKUP</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

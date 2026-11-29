@@ -171,6 +171,24 @@ namespace Amazon.PowerShell.Cmdlets.MWAAS
         public System.String DefinitionS3Location_ObjectKey { get; set; }
         #endregion
         
+        #region Parameter OnBehalfOf
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether scheduled runs of the workflow carry your identity context in addition
+        /// to the execution role. Identity context is information about your user identity that
+        /// Amazon Web Services propagates with your credentials, for example when you sign in
+        /// through IAM Identity Center. Specify one of the following values:</para><ul><li><para><c>EXECUTION_ROLE</c> – If you specify this value, scheduled runs use only the execution
+        /// role that you specify in <c>RoleArn</c>. This is the default value.</para></li><li><para><c>ORIGIN_IDENTITY</c> – If you specify this value, scheduled runs use the execution
+        /// role that you specify in <c>RoleArn</c>, with your identity context attached. To use
+        /// this value, the workflow definition must include a schedule. The credentials that
+        /// you sign the request with must also include identity context.</para></li></ul><para>If you don't specify this parameter, scheduled runs use <c>EXECUTION_ROLE</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MWAAServerless.OnBehalfOfIdentity")]
+        public Amazon.MWAAServerless.OnBehalfOfIdentity OnBehalfOf { get; set; }
+        #endregion
+        
         #region Parameter RoleArn
         /// <summary>
         /// <para>
@@ -421,6 +439,7 @@ namespace Amazon.PowerShell.Cmdlets.MWAAS
             {
                 context.NetworkConfiguration_SubnetId = new List<System.String>(this.NetworkConfiguration_SubnetId);
             }
+            context.OnBehalfOf = this.OnBehalfOf;
             context.RoleArn = this.RoleArn;
             #if MODULAR
             if (this.RoleArn == null && ParameterWasBound(nameof(this.RoleArn)))
@@ -658,6 +677,10 @@ namespace Amazon.PowerShell.Cmdlets.MWAAS
             {
                 request.NetworkConfiguration = null;
             }
+            if (cmdletContext.OnBehalfOf != null)
+            {
+                request.OnBehalfOf = cmdletContext.OnBehalfOf;
+            }
             if (cmdletContext.RoleArn != null)
             {
                 request.RoleArn = cmdletContext.RoleArn;
@@ -741,6 +764,7 @@ namespace Amazon.PowerShell.Cmdlets.MWAAS
             public System.String Name { get; set; }
             public List<System.String> NetworkConfiguration_SecurityGroupId { get; set; }
             public List<System.String> NetworkConfiguration_SubnetId { get; set; }
+            public Amazon.MWAAServerless.OnBehalfOfIdentity OnBehalfOf { get; set; }
             public System.String RoleArn { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.String TriggerMode { get; set; }

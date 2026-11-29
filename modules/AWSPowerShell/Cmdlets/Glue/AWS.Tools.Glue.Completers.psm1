@@ -97,6 +97,13 @@ $GLUE_Completers = {
             break
         }
 
+        # Amazon.Glue.CatalogDiscoveryMode
+        "Write-GLUECatalogDiscovery/Mode"
+        {
+            $v = "OPTED_IN","OPTED_OUT"
+            break
+        }
+
         # Amazon.Glue.CatalogEncryptionMode
         "Set-GLUEDataCatalogEncryptionSetting/EncryptionAtRest_CatalogEncryptionMode"
         {
@@ -170,6 +177,18 @@ $GLUE_Completers = {
         }
         {
             $v = "DISABLE","ENABLE"
+            break
+        }
+
+        # Amazon.Glue.CrawlerProvisioningStatus
+        {
+            ($_ -eq "New-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status") -Or
+            ($_ -eq "Update-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status") -Or
+            ($_ -eq "New-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status") -Or
+            ($_ -eq "Update-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status")
+        }
+        {
+            $v = "FAILED","PROVISIONED","PROVISIONING"
             break
         }
 
@@ -283,7 +302,11 @@ $GLUE_Completers = {
         }
 
         # Amazon.Glue.ExportSetting
-        "Write-GLUEDataCatalogExportConfiguration/ExportSetting"
+        {
+            ($_ -eq "Write-GLUEDataCatalogExportConfiguration/DataQuality_S3TablesExport") -Or
+            ($_ -eq "Write-GLUEDataCatalogExportConfiguration/ExportSetting") -Or
+            ($_ -eq "Write-GLUEDataCatalogExportConfiguration/Lineage_S3TablesExport")
+        }
         {
             $v = "DISABLED","ENABLED"
             break
@@ -386,9 +409,12 @@ $GLUE_Completers = {
         }
 
         # Amazon.Glue.OAuth2GrantType
-        "Test-GLUEConnection/OAuth2Properties_OAuth2GrantType"
         {
-            $v = "AUTHORIZATION_CODE","CLIENT_CREDENTIALS","JWT_BEARER","REFRESH_TOKEN"
+            ($_ -eq "Test-GLUEConnection/OAuth2Properties_OAuth2GrantType") -Or
+            ($_ -eq "Test-GLUEConnection/TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType")
+        }
+        {
+            $v = "AUTHORIZATION_CODE","CLIENT_CREDENTIALS","JWT_BEARER","REFRESH_TOKEN","TOKEN_EXCHANGE"
             break
         }
 
@@ -583,6 +609,18 @@ $GLUE_Completers = {
             break
         }
 
+        # Amazon.Glue.SyncStatus
+        {
+            ($_ -eq "New-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status") -Or
+            ($_ -eq "Update-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status") -Or
+            ($_ -eq "New-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status") -Or
+            ($_ -eq "Update-GLUECatalog/CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Glue.TableOptimizerType
         {
             ($_ -eq "Get-GLUETableOptimizer/Type") -Or
@@ -704,7 +742,7 @@ $GLUE_Completers = {
             ($_ -eq "Update-GLUEMLTransform/WorkerType")
         }
         {
-            $v = "G.025X","G.12X","G.16X","G.1X","G.2X","G.4X","G.8X","R.1X","R.2X","R.4X","R.8X","Standard","Z.2X"
+            $v = "G.025X","G.12X","G.12X.GRAVITON","G.16X","G.16X.GRAVITON","G.1X","G.1X.GRAVITON","G.2X","G.2X.GRAVITON","G.4X","G.4X.GRAVITON","G.8X","G.8X.GRAVITON","R.1X","R.1X.GRAVITON","R.2X","R.2X.GRAVITON","R.4X","R.4X.GRAVITON","R.8X","R.8X.GRAVITON","Standard","Z.2X"
             break
         }
 
@@ -725,6 +763,10 @@ $GLUE_map = @{
     "AuthenticationConfiguration_AuthenticationType"=@("Test-GLUEConnection")
     "AuthStrategy"=@("Update-GLUEJobFromSourceControl","Update-GLUESourceControlFromJob")
     "CatalogInput_AllowFullTableExternalDataAccess"=@("New-GLUECatalog","Update-GLUECatalog")
+    "CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status"=@("New-GLUECatalog","Update-GLUECatalog")
+    "CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status"=@("New-GLUECatalog","Update-GLUECatalog")
+    "CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status"=@("New-GLUECatalog","Update-GLUECatalog")
+    "CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status"=@("New-GLUECatalog","Update-GLUECatalog")
     "CatalogInput_OverwriteChildResourcePermissionsWithDefault"=@("New-GLUECatalog","Update-GLUECatalog")
     "CloudWatchEncryption_CloudWatchEncryptionMode"=@("New-GLUESecurityConfiguration")
     "Compatibility"=@("New-GLUESchema","Update-GLUESchema")
@@ -772,6 +814,7 @@ $GLUE_map = @{
     "CsvClassifier_ContainsHeader"=@("New-GLUEClassifier","Update-GLUEClassifier")
     "CsvClassifier_Serde"=@("New-GLUEClassifier","Update-GLUEClassifier")
     "DataFormat"=@("Get-GLUESchemaVersionValidity","New-GLUESchema")
+    "DataQuality_S3TablesExport"=@("Write-GLUEDataCatalogExportConfiguration")
     "DataQualityEncryption_DataQualityEncryptionMode"=@("New-GLUESecurityConfiguration")
     "EnableHybrid"=@("Set-GLUEResourcePolicy")
     "EncryptionAtRest_CatalogEncryptionMode"=@("Set-GLUEDataCatalogEncryptionSetting")
@@ -791,9 +834,11 @@ $GLUE_map = @{
     "JobMode"=@("New-GLUEJob")
     "Language"=@("Get-GLUEPlan","New-GLUEScript")
     "Level"=@("Get-GLUEDataQualityEvaluationConfigList","New-GLUEDataQualityEvaluationConfig")
+    "Lineage_S3TablesExport"=@("Write-GLUEDataCatalogExportConfiguration")
     "LineageConfiguration_CrawlerLineageSetting"=@("New-GLUECrawler","Update-GLUECrawler")
     "ManagedRulesetName"=@("New-GLUEDataQualityEvaluationConfig","Update-GLUEDataQualityEvaluationConfig")
     "MlUserDataEncryption_MlUserDataEncryptionMode"=@("New-GLUEMLTransform")
+    "Mode"=@("Write-GLUECatalogDiscovery")
     "OAuth2Properties_OAuth2GrantType"=@("Test-GLUEConnection")
     "Parameters_TransformType"=@("New-GLUEMLTransform","Update-GLUEMLTransform")
     "PolicyExistsCondition"=@("Set-GLUEResourcePolicy")
@@ -827,6 +872,7 @@ $GLUE_map = @{
     "SupportedDialect_Dialect"=@("Get-GLUEUnfilteredTableMetadata")
     "TargetTableConfig_UnnestSpec"=@("New-GLUEIntegrationTableProperty","Update-GLUEIntegrationTableProperty")
     "Telemetry_Engine"=@("Publish-GLUEDataQualityResultV2")
+    "TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType"=@("Test-GLUEConnection")
     "TestConnectionInput_ConnectionType"=@("Test-GLUEConnection")
     "Type"=@("Get-GLUETableOptimizer","Get-GLUETableOptimizerRunList","New-GLUETableOptimizer","New-GLUETrigger","Remove-GLUETableOptimizer","Update-GLUETableOptimizer")
     "UpgradeConsent"=@("Start-GLUEJobUpgradeAnalysis")
@@ -994,6 +1040,7 @@ $GLUE_SelectMap = @{
                "Get-GLUEBlueprintRun",
                "Get-GLUEBlueprintRunList",
                "Get-GLUECatalog",
+               "Get-GLUECatalogDiscovery",
                "Get-GLUECatalogImportStatus",
                "Get-GLUECatalogList",
                "Get-GLUEClassifier",
@@ -1038,6 +1085,7 @@ $GLUE_SelectMap = @{
                "Get-GLUEJobRunList",
                "Get-GLUEJobList",
                "Get-GLUEJobUpgradeAnalysis",
+               "Get-GLUELineageNode",
                "Get-GLUEMapping",
                "Get-GLUEMaterializedViewRefreshTaskRun",
                "Get-GLUEMLTaskRun",
@@ -1062,6 +1110,7 @@ $GLUE_SelectMap = @{
                "Get-GLUEStatement",
                "Get-GLUESystemLogsForJobRun",
                "Get-GLUESystemLogsForSession",
+               "Get-GLUESystemTable",
                "Get-GLUETable",
                "Get-GLUETableOptimizer",
                "Get-GLUETableList",
@@ -1117,9 +1166,11 @@ $GLUE_SelectMap = @{
                "Get-GLUEUsageProfileList",
                "Get-GLUEWorkflowList",
                "Edit-GLUEIntegration",
+               "Send-GLUELineageEvent",
                "Publish-GLUEDataQualityResultV2",
                "Write-GLUEAsset",
                "Write-GLUEAttachment",
+               "Write-GLUECatalogDiscovery",
                "Set-GLUEDataCatalogEncryptionSetting",
                "Write-GLUEDataCatalogExportConfiguration",
                "Write-GLUEDataQualityProfileAnnotation",
@@ -1190,6 +1241,7 @@ $GLUE_SelectMap = @{
                "Update-GLUERegistry",
                "Update-GLUESchema",
                "Update-GLUESourceControlFromJob",
+               "Update-GLUESystemTable",
                "Update-GLUETable",
                "Update-GLUETableOptimizer",
                "Update-GLUETrigger",

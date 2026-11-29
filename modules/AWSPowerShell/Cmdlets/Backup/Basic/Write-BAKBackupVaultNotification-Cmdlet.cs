@@ -89,6 +89,60 @@ namespace Amazon.PowerShell.Cmdlets.BAK
         public System.String BackupVaultName { get; set; }
         #endregion
         
+        #region Parameter ReportsInS3_BucketName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the Amazon S3 bucket that receives the reports.</para><para>The name must be between 3 and 63 characters and can contain only lowercase letters,
+        /// numbers, periods (.), and hyphens (-).</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ReportsInS3_BucketName { get; set; }
+        #endregion
+        
+        #region Parameter ReportsInS3_ExpectedBucketOwner
+        /// <summary>
+        /// <para>
+        /// <para>The 12-digit account ID of the owner of the Amazon S3 bucket. The account must be
+        /// your own account or an account in the same organization in Amazon Web Services Organizations.
+        /// If the bucket is owned by a different account, Backup doesn't deliver the report.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ReportsInS3_ExpectedBucketOwner { get; set; }
+        #endregion
+        
+        #region Parameter ReportsInS3_KeyPrefix
+        /// <summary>
+        /// <para>
+        /// <para>The prefix that Backup adds to the object key of each report. If not specified, there
+        /// is no prefix.</para><para>The prefix can be up to 200 characters and can contain letters, numbers, and the characters
+        /// ! - _ . * ' ( ) /.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ReportsInS3_KeyPrefix { get; set; }
+        #endregion
+        
+        #region Parameter ReportsInS3_ResourceType
+        /// <summary>
+        /// <para>
+        /// <para>The resource types to deliver file-level error reports for. Specify at least one resource
+        /// type, and specify each resource type only once. Each resource type must support file-level
+        /// error reports.</para><para>To get the resource types available in your account, use the <c>GetSupportedResourceTypes</c>
+        /// API.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ReportsInS3_ResourceTypes")]
+        public System.String[] ReportsInS3_ResourceType { get; set; }
+        #endregion
+        
         #region Parameter SNSTopicArn
         /// <summary>
         /// <para>
@@ -169,6 +223,13 @@ namespace Amazon.PowerShell.Cmdlets.BAK
                 WriteWarning("You are passing $null as a value for parameter BackupVaultName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ReportsInS3_BucketName = this.ReportsInS3_BucketName;
+            context.ReportsInS3_ExpectedBucketOwner = this.ReportsInS3_ExpectedBucketOwner;
+            context.ReportsInS3_KeyPrefix = this.ReportsInS3_KeyPrefix;
+            if (this.ReportsInS3_ResourceType != null)
+            {
+                context.ReportsInS3_ResourceType = new List<System.String>(this.ReportsInS3_ResourceType);
+            }
             context.SNSTopicArn = this.SNSTopicArn;
             #if MODULAR
             if (this.SNSTopicArn == null && ParameterWasBound(nameof(this.SNSTopicArn)))
@@ -199,6 +260,55 @@ namespace Amazon.PowerShell.Cmdlets.BAK
             if (cmdletContext.BackupVaultName != null)
             {
                 request.BackupVaultName = cmdletContext.BackupVaultName;
+            }
+            
+             // populate ReportsInS3
+            var requestReportsInS3IsNull = true;
+            request.ReportsInS3 = new Amazon.Backup.Model.ReportsInS3Configuration();
+            System.String requestReportsInS3_reportsInS3_BucketName = null;
+            if (cmdletContext.ReportsInS3_BucketName != null)
+            {
+                requestReportsInS3_reportsInS3_BucketName = cmdletContext.ReportsInS3_BucketName;
+            }
+            if (requestReportsInS3_reportsInS3_BucketName != null)
+            {
+                request.ReportsInS3.BucketName = requestReportsInS3_reportsInS3_BucketName;
+                requestReportsInS3IsNull = false;
+            }
+            System.String requestReportsInS3_reportsInS3_ExpectedBucketOwner = null;
+            if (cmdletContext.ReportsInS3_ExpectedBucketOwner != null)
+            {
+                requestReportsInS3_reportsInS3_ExpectedBucketOwner = cmdletContext.ReportsInS3_ExpectedBucketOwner;
+            }
+            if (requestReportsInS3_reportsInS3_ExpectedBucketOwner != null)
+            {
+                request.ReportsInS3.ExpectedBucketOwner = requestReportsInS3_reportsInS3_ExpectedBucketOwner;
+                requestReportsInS3IsNull = false;
+            }
+            System.String requestReportsInS3_reportsInS3_KeyPrefix = null;
+            if (cmdletContext.ReportsInS3_KeyPrefix != null)
+            {
+                requestReportsInS3_reportsInS3_KeyPrefix = cmdletContext.ReportsInS3_KeyPrefix;
+            }
+            if (requestReportsInS3_reportsInS3_KeyPrefix != null)
+            {
+                request.ReportsInS3.KeyPrefix = requestReportsInS3_reportsInS3_KeyPrefix;
+                requestReportsInS3IsNull = false;
+            }
+            List<System.String> requestReportsInS3_reportsInS3_ResourceType = null;
+            if (cmdletContext.ReportsInS3_ResourceType != null)
+            {
+                requestReportsInS3_reportsInS3_ResourceType = cmdletContext.ReportsInS3_ResourceType;
+            }
+            if (requestReportsInS3_reportsInS3_ResourceType != null)
+            {
+                request.ReportsInS3.ResourceTypes = requestReportsInS3_reportsInS3_ResourceType;
+                requestReportsInS3IsNull = false;
+            }
+             // determine if request.ReportsInS3 should be set to null
+            if (requestReportsInS3IsNull)
+            {
+                request.ReportsInS3 = null;
             }
             if (cmdletContext.SNSTopicArn != null)
             {
@@ -261,6 +371,10 @@ namespace Amazon.PowerShell.Cmdlets.BAK
         {
             public List<System.String> BackupVaultEvent { get; set; }
             public System.String BackupVaultName { get; set; }
+            public System.String ReportsInS3_BucketName { get; set; }
+            public System.String ReportsInS3_ExpectedBucketOwner { get; set; }
+            public System.String ReportsInS3_KeyPrefix { get; set; }
+            public List<System.String> ReportsInS3_ResourceType { get; set; }
             public System.String SNSTopicArn { get; set; }
             public System.Func<Amazon.Backup.Model.PutBackupVaultNotificationsResponse, WriteBAKBackupVaultNotificationCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => null;

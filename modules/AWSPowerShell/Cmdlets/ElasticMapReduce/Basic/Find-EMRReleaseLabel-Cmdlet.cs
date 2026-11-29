@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Find", "EMRReleaseLabel")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ListReleaseLabels API operation.", Operation = new[] {"ListReleaseLabels"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListReleaseLabelsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR ListReleaseLabels API operation.", Operation = new[] {"ListReleaseLabels"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListReleaseLabelsResponse))]
     [AWSCmdletOutput("System.String or Amazon.ElasticMapReduce.Model.ListReleaseLabelsResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ListReleaseLabelsResponse) can be returned by specifying '-Select *'."
@@ -266,7 +266,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ListReleaseLabelsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ListReleaseLabelsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ListReleaseLabels");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ListReleaseLabels");
             try
             {
                 return client.ListReleaseLabelsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

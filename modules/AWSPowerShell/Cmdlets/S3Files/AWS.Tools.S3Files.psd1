@@ -99,6 +99,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-S3FSynchronizationConfiguration', 
         'New-S3FAccessPoint', 
         'New-S3FFileSystem', 
+        'New-S3FMountSession', 
         'New-S3FMountTarget', 
         'Remove-S3FAccessPoint', 
         'Remove-S3FFileSystem', 

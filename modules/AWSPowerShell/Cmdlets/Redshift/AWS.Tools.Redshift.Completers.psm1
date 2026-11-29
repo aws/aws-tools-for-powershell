@@ -119,6 +119,18 @@ $RS_Completers = {
             break
         }
 
+        # Amazon.Redshift.IdentityFederationValue
+        {
+            ($_ -eq "Edit-RSAccountAttribute/IdentityConfiguration_IdentityFederation_Mode") -Or
+            ($_ -eq "Edit-RSCluster/IdentityConfiguration_IdentityFederation_Mode") -Or
+            ($_ -eq "New-RSCluster/IdentityConfiguration_IdentityFederation_Mode") -Or
+            ($_ -eq "Restore-RSFromClusterSnapshot/IdentityConfiguration_IdentityFederation_Mode")
+        }
+        {
+            $v = "DEFAULT","FEDERATED","FEDERATED_WITH_GROUPS"
+            break
+        }
+
         # Amazon.Redshift.LakehouseIdcRegistration
         "Edit-RSLakehouseConfiguration/LakehouseIdcRegistration"
         {
@@ -219,6 +231,7 @@ $RS_map = @{
     "AquaConfigurationStatus"=@("Edit-RSAquaConfiguration","New-RSCluster","Restore-RSFromClusterSnapshot")
     "BreachAction"=@("Edit-RSUsageLimit","New-RSUsageLimit")
     "FeatureType"=@("Get-RSUsageLimit","New-RSUsageLimit")
+    "IdentityConfiguration_IdentityFederation_Mode"=@("Edit-RSAccountAttribute","Edit-RSCluster","New-RSCluster","Restore-RSFromClusterSnapshot")
     "LakehouseIdcRegistration"=@("Edit-RSLakehouseConfiguration")
     "LakehouseRegistration"=@("Edit-RSLakehouseConfiguration")
     "LimitType"=@("New-RSUsageLimit")
@@ -387,6 +400,7 @@ $RS_SelectMap = @{
                "Get-RSReservedNodeExchangeOffering",
                "Get-RSResourcePolicy",
                "Get-RSRecommendationList",
+               "Edit-RSAccountAttribute",
                "Edit-RSAquaConfiguration",
                "Edit-RSAuthenticationProfile",
                "Edit-RSCluster",

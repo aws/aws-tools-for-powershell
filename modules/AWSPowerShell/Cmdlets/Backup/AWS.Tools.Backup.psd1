@@ -158,6 +158,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'New-BAKBackupVault', 
         'New-BAKFramework', 
         'New-BAKLegalHold', 
+        'New-BAKLocalBackupVault', 
         'New-BAKLogicallyAirGappedBackupVault', 
         'New-BAKReportPlan', 
         'New-BAKRestoreAccessBackupVault', 

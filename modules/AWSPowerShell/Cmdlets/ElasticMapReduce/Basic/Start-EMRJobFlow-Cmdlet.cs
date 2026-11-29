@@ -59,7 +59,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Start", "EMRJobFlow", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce RunJobFlow API operation.", Operation = new[] {"RunJobFlow"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RunJobFlowResponse))]
+    [AWSCmdlet("Calls the Amazon EMR RunJobFlow API operation.", Operation = new[] {"RunJobFlow"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RunJobFlowResponse))]
     [AWSCmdletOutput("System.String or Amazon.ElasticMapReduce.Model.RunJobFlowResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.RunJobFlowResponse) can be returned by specifying '-Select *'."
@@ -1841,7 +1841,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.RunJobFlowResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.RunJobFlowRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "RunJobFlow");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "RunJobFlow");
             try
             {
                 return client.RunJobFlowAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

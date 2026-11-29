@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRSecurityConfigurationList")]
     [OutputType("Amazon.ElasticMapReduce.Model.SecurityConfigurationSummary")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ListSecurityConfigurations API operation.", Operation = new[] {"ListSecurityConfigurations"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR ListSecurityConfigurations API operation.", Operation = new[] {"ListSecurityConfigurations"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.SecurityConfigurationSummary or Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsResponse",
         "This cmdlet returns a collection of Amazon.ElasticMapReduce.Model.SecurityConfigurationSummary objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsResponse) can be returned by specifying '-Select *'."
@@ -181,7 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ListSecurityConfigurationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ListSecurityConfigurations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ListSecurityConfigurations");
             try
             {
                 return client.ListSecurityConfigurationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

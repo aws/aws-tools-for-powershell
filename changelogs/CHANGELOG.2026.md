@@ -1,4 +1,198 @@
-﻿### 5.0.346 (2026-11-27 20:02Z)
+﻿### 5.0.347 (2026-11-29 22:20Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.13.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Approve-EC2TransitGatewaySseConnectAttachment leveraging the AcceptTransitGatewaySseConnectAttachment service API.
+    * Added cmdlet Deny-EC2TransitGatewaySseConnectAttachment leveraging the RejectTransitGatewaySseConnectAttachment service API.
+    * Added cmdlet Get-EC2SecondaryNetworkAclAssociationDetail leveraging the DescribeSecondaryNetworkAclAssociations service API.
+    * Added cmdlet Get-EC2SecondaryNetworkAclDetail leveraging the DescribeSecondaryNetworkAcls service API.
+    * Added cmdlet Get-EC2SecondaryNetworkAclEntryDetail leveraging the DescribeSecondaryNetworkAclEntries service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayAllowedAdvertisementDetail leveraging the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayDetail leveraging the DescribeVirtualEdgeNetworkGateways service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayRouteDetail leveraging the DescribeVirtualEdgeNetworkGatewayRoutes service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayRouteTableAssociationDetail leveraging the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayRouteTableDetail leveraging the DescribeVirtualEdgeNetworkGatewayRouteTables service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayRouteTableFibDetail leveraging the DescribeVirtualEdgeNetworkGatewayRouteTableFib service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkGatewayRouteTableRibDetail leveraging the DescribeVirtualEdgeNetworkGatewayRouteTableRib service API.
+    * Added cmdlet Get-EC2VirtualEdgeNetworkRouteServerPeerDetail leveraging the DescribeVirtualEdgeNetworkRouteServerPeers service API.
+    * Added cmdlet New-EC2SecondaryNetworkAcl leveraging the CreateSecondaryNetworkAcl service API.
+    * Added cmdlet New-EC2SecondaryNetworkAclAssociation leveraging the CreateSecondaryNetworkAclAssociation service API.
+    * Added cmdlet New-EC2SecondaryNetworkAclEntry leveraging the CreateSecondaryNetworkAclEntries service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkGateway leveraging the CreateVirtualEdgeNetworkGateway service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkGatewayAllowedAdvertisement leveraging the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkGatewayRoute leveraging the CreateVirtualEdgeNetworkGatewayRoutes service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkGatewayRouteTable leveraging the CreateVirtualEdgeNetworkGatewayRouteTable service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkGatewayRouteTableAssociation leveraging the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service API.
+    * Added cmdlet New-EC2VirtualEdgeNetworkRouteServerPeer leveraging the CreateVirtualEdgeNetworkRouteServerPeer service API.
+    * Added cmdlet Remove-EC2SecondaryNetworkAcl leveraging the DeleteSecondaryNetworkAcl service API.
+    * Added cmdlet Remove-EC2SecondaryNetworkAclAssociation leveraging the DeleteSecondaryNetworkAclAssociation service API.
+    * Added cmdlet Remove-EC2SecondaryNetworkAclEntry leveraging the DeleteSecondaryNetworkAclEntries service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkGateway leveraging the DeleteVirtualEdgeNetworkGateway service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkGatewayAllowedAdvertisement leveraging the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkGatewayRoute leveraging the DeleteVirtualEdgeNetworkGatewayRoutes service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkGatewayRouteTable leveraging the DeleteVirtualEdgeNetworkGatewayRouteTable service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkGatewayRouteTableAssociation leveraging the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service API.
+    * Added cmdlet Remove-EC2VirtualEdgeNetworkRouteServerPeer leveraging the DeleteVirtualEdgeNetworkRouteServerPeer service API.
+    * Modified cmdlet New-EC2SecondaryNetwork: added parameters AvailabilityZone, AvailabilityZoneId, DefaultNativeVlan and VlanMode.
+    * Modified cmdlet New-EC2SecondarySubnet: added parameter Ipv6CidrBlock.
+  * Amazon Elastic File System
+    * Added cmdlet New-EFSMountSession leveraging the CreateMountSession service API.
+  * Amazon EMR
+    * Added cmdlet Get-EMRSystemTablesConfiguration leveraging the GetSystemTablesConfiguration service API.
+    * Added cmdlet Write-EMRSystemTablesConfiguration leveraging the PutSystemTablesConfiguration service API.
+  * Amazon Redshift
+    * Added cmdlet Edit-RSAccountAttribute leveraging the ModifyAccountAttributes service API.
+    * Modified cmdlet Edit-RSCluster: added parameters IdentityConfiguration_IdentityFederation_Inherited, IdentityConfiguration_IdentityFederation_Mode, IdentityConfiguration_SystemRolesFederation_Inherited and IdentityConfiguration_SystemRolesFederation_Role.
+    * Modified cmdlet New-RSCluster: added parameters IdentityConfiguration_IdentityFederation_Inherited, IdentityConfiguration_IdentityFederation_Mode, IdentityConfiguration_SystemRolesFederation_Inherited and IdentityConfiguration_SystemRolesFederation_Role.
+    * Modified cmdlet Restore-RSFromClusterSnapshot: added parameters IdentityConfiguration_IdentityFederation_Inherited, IdentityConfiguration_IdentityFederation_Mode, IdentityConfiguration_SystemRolesFederation_Inherited and IdentityConfiguration_SystemRolesFederation_Role.
+  * Amazon S3 Files
+    * Added cmdlet New-S3FMountSession leveraging the CreateMountSession service API.
+  * Amazon S3 Tables
+    * Added cmdlet Get-S3TChannel leveraging the GetChannel service API.
+    * Added cmdlet Get-S3TStorageLensConfiguration leveraging the GetStorageLensConfiguration service API.
+    * Added cmdlet Get-S3TStorageLensConfigurationList leveraging the ListStorageLensConfigurations service API.
+    * Added cmdlet Remove-S3TStorageLensConfiguration leveraging the DeleteStorageLensConfiguration service API.
+    * Added cmdlet Write-S3TRow leveraging the PutRows service API.
+    * Added cmdlet Write-S3TStorageLensConfiguration leveraging the PutStorageLensConfiguration service API.
+  * Amazon Simple Storage Service
+    * Added cmdlet Get-S3BucketDefaultStorageClass leveraging the GetBucketDefaultStorageClass service API.
+    * Added cmdlet Write-S3BucketDefaultStorageClass leveraging the PutBucketDefaultStorageClass service API.
+    * Modified cmdlet Get-S3PreSignedURL: added parameters PartNumber and UploadId.
+  * Amazon WorkSpaces
+    * Added cmdlet Get-WKSAccountModelList leveraging the ListAccountModels service API.
+    * Added cmdlet Get-WKSAgentEnforcedPolicyBatch leveraging the BatchGetAgentEnforcedPolicy service API.
+    * Added cmdlet Get-WKSAgentEnforcedPolicyList leveraging the ListAgentEnforcedPolicies service API.
+    * Added cmdlet Get-WKSAgenticAccountSetup leveraging the GetAgenticAccountSetup service API.
+    * Added cmdlet Get-WKSAgenticConnectorBatch leveraging the BatchGetAgenticConnector service API.
+    * Added cmdlet Get-WKSAgenticConnectorList leveraging the ListAgenticConnectors service API.
+    * Added cmdlet Get-WKSAgenticContext leveraging the GetAgenticContext service API.
+    * Added cmdlet Get-WKSAgenticContextList leveraging the ListAgenticContexts service API.
+    * Added cmdlet Get-WKSAgenticContextMetadataBatch leveraging the BatchGetAgenticContextMetadata service API.
+    * Added cmdlet Get-WKSAgenticPersonaConfigurationBatch leveraging the BatchGetAgenticPersonaConfiguration service API.
+    * Added cmdlet Get-WKSAgenticPersonaConfigurationList leveraging the ListAgenticPersonaConfigurations service API.
+    * Added cmdlet Get-WKSAgenticWorkspaceConfiguration leveraging the GetAgenticWorkspaceConfiguration service API.
+    * Added cmdlet Get-WKSAgentRuntimeBatch leveraging the BatchGetAgentRuntime service API.
+    * Added cmdlet Get-WKSModelBatch leveraging the BatchGetModel service API.
+    * Added cmdlet Get-WKSSupportedModelList leveraging the ListSupportedModels service API.
+    * Added cmdlet Get-WKSWorkspaceEnforcedPolicyBatch leveraging the BatchGetWorkspaceEnforcedPolicy service API.
+    * Added cmdlet Get-WKSWorkspaceEnforcedPolicyList leveraging the ListWorkspaceEnforcedPolicies service API.
+    * Added cmdlet New-WKSAgentEnforcedPolicy leveraging the CreateAgentEnforcedPolicy service API.
+    * Added cmdlet New-WKSAgenticContext leveraging the CreateAgenticContext service API.
+    * Added cmdlet New-WKSAgenticPersonaConfiguration leveraging the CreateAgenticPersonaConfiguration service API.
+    * Added cmdlet New-WKSWorkspaceEnforcedPolicy leveraging the CreateWorkspaceEnforcedPolicy service API.
+    * Added cmdlet Register-WKSAccountModel leveraging the AssociateAccountModels service API.
+    * Added cmdlet Register-WKSAgentEnforcedPolicy leveraging the AssociateAgentEnforcedPolicy service API.
+    * Added cmdlet Register-WKSWorkspaceAgenticConnector leveraging the AssociateWorkspaceAgenticConnectors service API.
+    * Added cmdlet Register-WKSWorkspaceAgenticContext leveraging the AssociateWorkspaceAgenticContexts service API.
+    * Added cmdlet Register-WKSWorkspaceEnforcedPolicy leveraging the AssociateWorkspaceEnforcedPolicy service API.
+    * Added cmdlet Register-WKSWorkspaceModel leveraging the AssociateWorkspaceModels service API.
+    * Added cmdlet Remove-WKSAgentEnforcedPolicy leveraging the DeleteAgentEnforcedPolicy service API.
+    * Added cmdlet Remove-WKSAgenticContext leveraging the DeleteAgenticContext service API.
+    * Added cmdlet Remove-WKSAgenticPersonaConfiguration leveraging the DeleteAgenticPersonaConfiguration service API.
+    * Added cmdlet Remove-WKSWorkspaceEnforcedPolicy leveraging the DeleteWorkspaceEnforcedPolicy service API.
+    * Added cmdlet Start-WKSAgenticAccountSetup leveraging the StartAgenticAccountSetup service API.
+    * Added cmdlet Unregister-WKSAccountModel leveraging the DisassociateAccountModels service API.
+    * Added cmdlet Unregister-WKSWorkspaceAgenticConnector leveraging the DisassociateWorkspaceAgenticConnectors service API.
+    * Added cmdlet Unregister-WKSWorkspaceAgenticContext leveraging the DisassociateWorkspaceAgenticContexts service API.
+    * Added cmdlet Unregister-WKSWorkspaceModel leveraging the DisassociateWorkspaceModels service API.
+    * Added cmdlet Update-WKSAgenticConnectorActivationStatus leveraging the UpdateAgenticConnectorActivationStatus service API.
+  * AmazonMWAAServerless
+    * Modified cmdlet New-MWAASWorkflow: added parameter OnBehalfOf.
+    * Modified cmdlet Update-MWAASWorkflow: added parameter OnBehalfOf.
+  * AWS App Monetization. Added cmdlets to support the service. Cmdlets for the service have the noun prefix APPM and can be listed using the command 'Get-AWSCmdletName -Service APPM'.
+  * AWS AppConfig Cloud Extension. Added cmdlets to support the service. Cmdlets for the service have the noun prefix APPCE and can be listed using the command 'Get-AWSCmdletName -Service APPCE'.
+  * AWS Backup
+    * Added cmdlet New-BAKLocalBackupVault leveraging the CreateLocalBackupVault service API.
+    * Modified cmdlet Write-BAKBackupVaultNotification: added parameters ReportsInS3_BucketName, ReportsInS3_ExpectedBucketOwner, ReportsInS3_KeyPrefix and ReportsInS3_ResourceType.
+  * AWS Backup External. Added cmdlets to support the service. Cmdlets for the service have the noun prefix BAKX and can be listed using the command 'Get-AWSCmdletName -Service BAKX'.
+  * AWS Certificate Manager
+    * Added cmdlet Get-ACMInventoryConfiguration leveraging the GetInventoryConfiguration service API.
+    * Added cmdlet Get-ACMInventoryFindingList leveraging the ListInventoryFindings service API.
+    * Added cmdlet Get-ACMInventoryInsight leveraging the GetInventoryInsights service API.
+    * Added cmdlet Get-ACMInventoryRelatedResourceList leveraging the ListInventoryRelatedResources service API.
+    * Added cmdlet Get-ACMInventoryUsageList leveraging the ListInventoryUsages service API.
+    * Added cmdlet Invoke-ACMMemberCertificateRenewal leveraging the RenewMemberCertificate service API.
+    * Added cmdlet Remove-ACMMemberCertificate leveraging the DeleteMemberCertificate service API.
+    * Added cmdlet Remove-ACMMemberCertificateAuthority leveraging the DeleteMemberCertificateAuthority service API.
+    * Added cmdlet Restore-ACMMemberCertificateAuthority leveraging the RestoreMemberCertificateAuthority service API.
+    * Added cmdlet Revoke-ACMMemberCertificate leveraging the RevokeMemberCertificate service API.
+    * Added cmdlet Revoke-ACMMemberIssuedCertificate leveraging the RevokeMemberIssuedCertificate service API.
+    * Added cmdlet Search-ACMInventory leveraging the SearchInventory service API.
+    * Added cmdlet Update-ACMMemberCertificateAuthority leveraging the UpdateMemberCertificateAuthority service API.
+    * Added cmdlet Update-ACMMemberCertificateOption leveraging the UpdateMemberCertificateOptions service API.
+    * Added cmdlet Write-ACMInventoryConfiguration leveraging the PutInventoryConfiguration service API.
+  * AWS Cloud Extensions. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CEXT and can be listed using the command 'Get-AWSCmdletName -Service CEXT'.
+  * AWS Glue
+    * Added cmdlet Get-GLUECatalogDiscovery leveraging the GetCatalogDiscovery service API.
+    * Added cmdlet Get-GLUELineageNode leveraging the GetLineageNode service API.
+    * Added cmdlet Get-GLUESystemTable leveraging the GetSystemTable service API.
+    * Added cmdlet Send-GLUELineageEvent leveraging the PostLineageEvent service API.
+    * Added cmdlet Update-GLUESystemTable leveraging the UpdateSystemTable service API.
+    * Added cmdlet Write-GLUECatalogDiscovery leveraging the PutCatalogDiscovery service API.
+    * Modified cmdlet New-GLUECatalog: added parameters CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status and CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn.
+    * Modified cmdlet Test-GLUEConnection: added parameters TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_CredentialProviderArn, TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_OAuth2GrantType and TestConnectionInput_AuthenticationConfiguration_CredentialBrokerProperties_Scope.
+    * Modified cmdlet Update-GLUECatalog: added parameters CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_CrawlerArn, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_ManagedCrawlerDetails_Status, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_RefreshIntervalMinute, CatalogInput_FederatedCatalog_SyncConfiguration_AssetsSyncConfiguration_Status, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_CrawlerArn, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorCode, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Error_ErrorMessage, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_ManagedCrawlerDetails_Status, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_RefreshIntervalMinute, CatalogInput_FederatedCatalog_SyncConfiguration_LineageSyncConfiguration_Status and CatalogInput_FederatedCatalog_SyncConfiguration_RoleArn.
+    * Modified cmdlet Write-GLUEDataCatalogExportConfiguration: added parameters DataQuality_S3TablesExport and Lineage_S3TablesExport.
+  * AWS IAM CredentialBroker. Added cmdlets to support the service. Cmdlets for the service have the noun prefix IAMCR and can be listed using the command 'Get-AWSCmdletName -Service IAMCR'.
+  * AWS IAM CredentialBroker Control. Added cmdlets to support the service. Cmdlets for the service have the noun prefix IAMCB and can be listed using the command 'Get-AWSCmdletName -Service IAMCB'.
+  * AWS Network Manager
+    * Added cmdlet Get-NMGRSseConnect leveraging the GetSseConnect service API.
+    * Added cmdlet Get-NMGRSseConnectAttachment leveraging the GetSseConnectAttachment service API.
+    * Added cmdlet Get-NMGRSseConnectList leveraging the ListSseConnects service API.
+    * Added cmdlet Get-NMGRSseConnectRoute leveraging the GetSseConnectRoutes service API.
+    * Added cmdlet Get-NMGRSseConnectTransitGatewayAttachment leveraging the GetSseConnectTransitGatewayAttachment service API.
+    * Added cmdlet Get-NMGRSseConnectTransitGatewayAttachmentList leveraging the ListSseConnectTransitGatewayAttachments service API.
+    * Added cmdlet Get-NMGRSSERegionList leveraging the ListSSERegions service API.
+    * Added cmdlet New-NMGRSseConnect leveraging the CreateSseConnect service API.
+    * Added cmdlet New-NMGRSseConnectAttachment leveraging the CreateSseConnectAttachment service API.
+    * Added cmdlet New-NMGRSseConnectTransitGatewayAttachment leveraging the CreateSseConnectTransitGatewayAttachment service API.
+    * Added cmdlet Remove-NMGRSseConnect leveraging the DeleteSseConnect service API.
+    * Added cmdlet Remove-NMGRSseConnectTransitGatewayAttachment leveraging the DeleteSseConnectTransitGatewayAttachment service API.
+    * Added cmdlet Update-NMGRSseConnect leveraging the UpdateSseConnect service API.
+  * CloudWatch Omni
+    * Added cmdlet Complete-CWOMExperimentRun leveraging the CompleteExperimentRun service API.
+    * Added cmdlet Get-CWOMAnomalyList leveraging the ListAnomalies service API.
+    * Added cmdlet Get-CWOMExperiment leveraging the GetExperiment service API.
+    * Added cmdlet Get-CWOMExperimentList leveraging the ListExperiments service API.
+    * Added cmdlet Get-CWOMExperimentRun leveraging the GetExperimentRun service API.
+    * Added cmdlet Get-CWOMExperimentRunList leveraging the ListExperimentRuns service API.
+    * Added cmdlet Get-CWOMLookup leveraging the GetLookup service API.
+    * Added cmdlet Get-CWOMLookupData leveraging the GetLookupData service API.
+    * Added cmdlet Get-CWOMLookupList leveraging the ListLookups service API.
+    * Added cmdlet Get-CWOMObservationList leveraging the ListObservations service API.
+    * Added cmdlet Get-CWOMOmniSlo leveraging the GetOmniSlo service API.
+    * Added cmdlet Get-CWOMOmniSloList leveraging the ListOmniSlos service API.
+    * Added cmdlet Get-CWOMOmniSloReportBatch leveraging the BatchGetOmniSloReport service API.
+    * Added cmdlet New-CWOMExperiment leveraging the CreateExperiment service API.
+    * Added cmdlet New-CWOMLookup leveraging the CreateLookup service API.
+    * Added cmdlet New-CWOMOmniSlo leveraging the CreateOmniSlo service API.
+    * Added cmdlet New-CWOMProvisioningRolesForOrganization leveraging the CreateProvisioningRolesForOrganization service API.
+    * Added cmdlet Remove-CWOMExperiment leveraging the DeleteExperiment service API.
+    * Added cmdlet Remove-CWOMExperimentRun leveraging the DeleteExperimentRun service API.
+    * Added cmdlet Remove-CWOMLookup leveraging the DeleteLookup service API.
+    * Added cmdlet Remove-CWOMOmniSlo leveraging the DeleteOmniSlo service API.
+    * Added cmdlet Start-CWOMExperimentRun leveraging the StartExperimentRun service API.
+    * Added cmdlet Stop-CWOMExperimentRun leveraging the StopExperimentRun service API.
+    * Added cmdlet Submit-CWOMFeedback leveraging the SubmitFeedback service API.
+    * Added cmdlet Update-CWOMExperiment leveraging the UpdateExperiment service API.
+    * Added cmdlet Update-CWOMLookup leveraging the UpdateLookup service API.
+    * Added cmdlet Update-CWOMOmniSlo leveraging the UpdateOmniSlo service API.
+    * Added cmdlet Write-CWOMExperimentRunResult leveraging the PutExperimentRunResults service API.
+    * Modified cmdlet Get-CWOMAlertList: added parameter FilterCriteria_SloId.
+    * Modified cmdlet New-CWOMAlert: added parameters Rule_SloRule_Condition_BurnRate_CriticalThreshold, Rule_SloRule_Condition_BurnRate_ShortWindowMinute, Rule_SloRule_Condition_BurnRate_WarningThreshold, Rule_SloRule_Condition_BurnRate_WindowMinute, Rule_SloRule_Condition_ErrorBudget_CriticalThreshold, Rule_SloRule_Condition_ErrorBudget_WarningThreshold, Rule_SloRule_Evaluation_IntervalSecond, Rule_SloRule_Evaluation_PendingDurationSecond, Rule_SloRule_Evaluation_RecoveryDurationSecond, Rule_SloRule_NoData_TreatAs and Rule_SloRule_SloId.
+    * Modified cmdlet New-CWOMDomain: added parameter IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.
+    * Modified cmdlet New-CWOMDomainForOrganization: added parameter IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.
+    * Modified cmdlet New-CWOMSpace: added parameter IdentityCenterConfiguration_Region.
+    * Modified cmdlet Update-CWOMAlert: added parameters Rule_SloRule_Condition_BurnRate_CriticalThreshold, Rule_SloRule_Condition_BurnRate_ShortWindowMinute, Rule_SloRule_Condition_BurnRate_WarningThreshold, Rule_SloRule_Condition_BurnRate_WindowMinute, Rule_SloRule_Condition_ErrorBudget_CriticalThreshold, Rule_SloRule_Condition_ErrorBudget_WarningThreshold, Rule_SloRule_Evaluation_IntervalSecond, Rule_SloRule_Evaluation_PendingDurationSecond, Rule_SloRule_Evaluation_RecoveryDurationSecond, Rule_SloRule_NoData_TreatAs and Rule_SloRule_SloId.
+    * Modified cmdlet Update-CWOMDomain: added parameter IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.
+    * Modified cmdlet Update-CWOMDomainForOrganization: added parameter IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.
+    * Modified cmdlet Update-CWOMSpace: added parameter IdentityCenterConfiguration_Region.
+    * Modified cmdlet Write-CWOMIntelligenceConfiguration: added parameters AutoInvestigation, IntelligenceEnabled and NotificationTarget.
+  * Redshift Serverless
+    * Modified cmdlet New-RSSNamespace: added parameters IdentityConfiguration_IdentityFederation_Inherited, IdentityConfiguration_IdentityFederation_Mode, IdentityConfiguration_SystemRolesFederation_Inherited and IdentityConfiguration_SystemRolesFederation_Role.
+    * Modified cmdlet Update-RSSNamespace: added parameters IdentityConfiguration_IdentityFederation_Inherited, IdentityConfiguration_IdentityFederation_Mode, IdentityConfiguration_SystemRolesFederation_Inherited and IdentityConfiguration_SystemRolesFederation_Role.
+  * Get-S3PreSignedURL now supports the GetPart operation. Setting both UploadId and PartNumber with a Verb of GET produces a url that reads a part of an in-progress multipart upload. With a Verb of PUT the same pair produces an UploadPart url, and UploadId without PartNumber produces a ListParts url, so existing urls are unchanged.
+
+### 5.0.346 (2026-11-27 20:02Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.12.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon CloudWatch
     * Modified cmdlet Start-CWOTelEnrichment: added parameter EnableTagEnrichment.

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRSupportedInstanceType")]
     [OutputType("Amazon.ElasticMapReduce.Model.SupportedInstanceType")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce ListSupportedInstanceTypes API operation.", Operation = new[] {"ListSupportedInstanceTypes"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesResponse))]
+    [AWSCmdlet("Calls the Amazon EMR ListSupportedInstanceTypes API operation.", Operation = new[] {"ListSupportedInstanceTypes"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.SupportedInstanceType or Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesResponse",
         "This cmdlet returns a collection of Amazon.ElasticMapReduce.Model.SupportedInstanceType objects.",
         "The service call response (type Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesResponse) can be returned by specifying '-Select *'."
@@ -212,7 +212,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.ListSupportedInstanceTypesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "ListSupportedInstanceTypes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "ListSupportedInstanceTypes");
             try
             {
                 return client.ListSupportedInstanceTypesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -80,6 +80,20 @@ $ACM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.CertificateManager.AccountScopeMode
+        "Write-ACMInventoryConfiguration/AccountScope_Mode"
+        {
+            $v = "ALL_ACCOUNTS","EXCLUDE","INCLUDE"
+            break
+        }
+
+        # Amazon.CertificateManager.AcmCertificateExport
+        "Update-ACMMemberCertificateOption/Options_Export"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.CertificateManager.AcmeAuthorizationBehavior
         {
             ($_ -eq "New-ACMAcmeEndpoint/AuthorizationBehavior") -Or
@@ -97,6 +111,20 @@ $ACM_Completers = {
         }
         {
             $v = "NOT_REQUIRED","REQUIRED"
+            break
+        }
+
+        # Amazon.CertificateManager.AcmRevocationReason
+        "Revoke-ACMMemberCertificate/RevocationReason"
+        {
+            $v = "AFFILIATION_CHANGED","A_A_COMPROMISE","CA_COMPROMISE","CERTIFICATE_HOLD","CESSATION_OF_OPERATION","KEY_COMPROMISE","PRIVILEGE_WITHDRAWN","REMOVE_FROM_CRL","SUPERCEDED","SUPERSEDED","UNSPECIFIED"
+            break
+        }
+
+        # Amazon.CertificateManager.AcmValidationMethod
+        "Update-ACMMemberCertificateOption/Options_ValidationMethod"
+        {
+            $v = "DNS","EMAIL","HTTP"
             break
         }
 
@@ -152,10 +180,94 @@ $ACM_Completers = {
             break
         }
 
+        # Amazon.CertificateManager.FindingSeverity
+        "Get-ACMInventoryFindingList/Severity"
+        {
+            $v = "CRITICAL","HIGH","INFORMATIONAL","LOW","MEDIUM"
+            break
+        }
+
+        # Amazon.CertificateManager.InventoryNotificationChannel
+        "Write-ACMInventoryConfiguration/ExpiryNotification_Channel"
+        {
+            $v = "SNS"
+            break
+        }
+
+        # Amazon.CertificateManager.InventoryNotificationFrequency
+        "Write-ACMInventoryConfiguration/ExpiryNotification_Frequency"
+        {
+            $v = "DAILY","ONCE","WEEKLY"
+            break
+        }
+
+        # Amazon.CertificateManager.InventorySortOrder
+        "Search-ACMInventory/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+        # Amazon.CertificateManager.InventoryStatus
+        "Write-ACMInventoryConfiguration/Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.CertificateManager.InventoryTier
+        "Write-ACMInventoryConfiguration/InventoryTier"
+        {
+            $v = "ESSENTIALS","PRO"
+            break
+        }
+
         # Amazon.CertificateManager.KeyAlgorithm
         "New-ACMCertificate/KeyAlgorithm"
         {
             $v = "EC_prime256v1","EC_secp384r1","EC_secp521r1","RSA_1024","RSA_2048","RSA_3072","RSA_4096"
+            break
+        }
+
+        # Amazon.CertificateManager.LifecycleManagementStatus
+        "Write-ACMInventoryConfiguration/LifecycleManagement_Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.CertificateManager.PrivateCaCertificateAuthorityStatus
+        "Update-ACMMemberCertificateAuthority/Status"
+        {
+            $v = "ACTIVE","CREATING","DELETED","DISABLED","EXPIRED","FAILED","PENDING_CERTIFICATE"
+            break
+        }
+
+        # Amazon.CertificateManager.PrivateCaCrlType
+        "Update-ACMMemberCertificateAuthority/RevocationConfiguration_CrlConfiguration_CrlType"
+        {
+            $v = "COMPLETE","PARTITIONED"
+            break
+        }
+
+        # Amazon.CertificateManager.PrivateCaRevocationReason
+        "Revoke-ACMMemberIssuedCertificate/RevocationReason"
+        {
+            $v = "AFFILIATION_CHANGED","A_A_COMPROMISE","CERTIFICATE_AUTHORITY_COMPROMISE","CESSATION_OF_OPERATION","KEY_COMPROMISE","PRIVILEGE_WITHDRAWN","SUPERSEDED","UNSPECIFIED"
+            break
+        }
+
+        # Amazon.CertificateManager.PrivateCaS3ObjectAcl
+        "Update-ACMMemberCertificateAuthority/RevocationConfiguration_CrlConfiguration_S3ObjectAcl"
+        {
+            $v = "BUCKET_OWNER_FULL_CONTROL","PUBLIC_READ"
+            break
+        }
+
+        # Amazon.CertificateManager.RegionalScopeMode
+        "Write-ACMInventoryConfiguration/RegionalScope_Mode"
+        {
+            $v = "ALL_REGIONS","EXCLUDE","INCLUDE"
             break
         }
 
@@ -194,6 +306,13 @@ $ACM_Completers = {
             break
         }
 
+        # Amazon.CertificateManager.SortField
+        "Search-ACMInventory/SortBy"
+        {
+            $v = "HIGHEST_FINDING_SEVERITY","NOT_AFTER","NOT_BEFORE","SUBJECT","USAGE_COUNT"
+            break
+        }
+
         # Amazon.CertificateManager.SortOrder
         "Get-ACMCertificateList/SortOrder"
         {
@@ -228,24 +347,34 @@ $ACM_Completers = {
 }
 
 $ACM_map = @{
+    "AccountScope_Mode"=@("Write-ACMInventoryConfiguration")
     "AuthorizationBehavior"=@("New-ACMAcmeEndpoint","Update-ACMAcmeEndpoint")
     "CertificateUsage"=@("New-ACMCertificate")
     "Contact"=@("New-ACMAcmeEndpoint","Update-ACMAcmeEndpoint")
     "Expiration_Type"=@("New-ACMAcmeExternalAccountBinding")
+    "ExpiryNotification_Channel"=@("Write-ACMInventoryConfiguration")
+    "ExpiryNotification_Frequency"=@("Write-ACMInventoryConfiguration")
     "Includes_ExportOption"=@("Get-ACMCertificateList")
     "Includes_ManagedBy"=@("Get-ACMCertificateList")
+    "InventoryTier"=@("Write-ACMInventoryConfiguration")
     "KeyAlgorithm"=@("New-ACMCertificate")
+    "LifecycleManagement_Status"=@("Write-ACMInventoryConfiguration")
     "ManagedBy"=@("New-ACMCertificate")
     "Options_CertificateTransparencyLoggingPreference"=@("New-ACMCertificate","Update-ACMCertificateOption")
-    "Options_Export"=@("New-ACMCertificate","Update-ACMCertificateOption")
-    "Options_ValidationMethod"=@("New-ACMCertificate","Update-ACMCertificateOption")
+    "Options_Export"=@("New-ACMCertificate","Update-ACMCertificateOption","Update-ACMMemberCertificateOption")
+    "Options_ValidationMethod"=@("New-ACMCertificate","Update-ACMCertificateOption","Update-ACMMemberCertificateOption")
     "PrevalidationOptions_DnsPrevalidation_DomainScope_ExactDomain"=@("New-ACMAcmeDomainValidation","Update-ACMAcmeDomainValidation")
     "PrevalidationOptions_DnsPrevalidation_DomainScope_Subdomain"=@("New-ACMAcmeDomainValidation","Update-ACMAcmeDomainValidation")
     "PrevalidationOptions_DnsPrevalidation_DomainScope_Wildcard"=@("New-ACMAcmeDomainValidation","Update-ACMAcmeDomainValidation")
-    "RevocationReason"=@("Revoke-ACMCertificate")
+    "RegionalScope_Mode"=@("Write-ACMInventoryConfiguration")
+    "RevocationConfiguration_CrlConfiguration_CrlType"=@("Update-ACMMemberCertificateAuthority")
+    "RevocationConfiguration_CrlConfiguration_S3ObjectAcl"=@("Update-ACMMemberCertificateAuthority")
+    "RevocationReason"=@("Revoke-ACMCertificate","Revoke-ACMMemberCertificate","Revoke-ACMMemberIssuedCertificate")
     "RootHierarchyType"=@("New-ACMCertificate")
-    "SortBy"=@("Get-ACMCertificateList","Search-ACMCertificate")
-    "SortOrder"=@("Get-ACMCertificateList","Search-ACMCertificate")
+    "Severity"=@("Get-ACMInventoryFindingList")
+    "SortBy"=@("Get-ACMCertificateList","Search-ACMCertificate","Search-ACMInventory")
+    "SortOrder"=@("Get-ACMCertificateList","Search-ACMCertificate","Search-ACMInventory")
+    "Status"=@("Update-ACMMemberCertificateAuthority","Write-ACMInventoryConfiguration")
     "ValidationMethod"=@("New-ACMCertificate")
 }
 
@@ -307,6 +436,8 @@ $ACM_SelectMap = @{
                "Remove-ACMAcmeEndpoint",
                "Remove-ACMAcmeExternalAccountBinding",
                "Remove-ACMCertificate",
+               "Remove-ACMMemberCertificate",
+               "Remove-ACMMemberCertificateAuthority",
                "Get-ACMAcmeAccountDetail",
                "Get-ACMAcmeDomainValidationDetail",
                "Get-ACMAcmeEndpointDetail",
@@ -316,6 +447,8 @@ $ACM_SelectMap = @{
                "Get-ACMAccountConfiguration",
                "Get-ACMAcmeExternalAccountBindingCredential",
                "Get-ACMCertificate",
+               "Get-ACMInventoryConfiguration",
+               "Get-ACMInventoryInsight",
                "Import-ACMCertificate",
                "Get-ACMAcmeAccountList",
                "Get-ACMAcmeDomainValidationList",
@@ -323,22 +456,33 @@ $ACM_SelectMap = @{
                "Get-ACMAcmeExternalAccountBindingList",
                "Get-ACMCertificateDomainValidationList",
                "Get-ACMCertificateList",
+               "Get-ACMInventoryFindingList",
+               "Get-ACMInventoryRelatedResourceList",
+               "Get-ACMInventoryUsageList",
                "Get-ACMCertificateTagList",
                "Get-ACMResourceTag",
                "Write-ACMAccountConfiguration",
+               "Write-ACMInventoryConfiguration",
                "Remove-ACMCertificateTag",
                "Invoke-ACMCertificateRenewal",
+               "Invoke-ACMMemberCertificateRenewal",
                "New-ACMCertificate",
                "Send-ACMValidationEmail",
+               "Restore-ACMMemberCertificateAuthority",
                "Revoke-ACMAcmeAccount",
                "Revoke-ACMAcmeExternalAccountBinding",
                "Revoke-ACMCertificate",
+               "Revoke-ACMMemberCertificate",
+               "Revoke-ACMMemberIssuedCertificate",
                "Search-ACMCertificate",
+               "Search-ACMInventory",
                "Add-ACMResourceTag",
                "Remove-ACMResourceTag",
                "Update-ACMAcmeDomainValidation",
                "Update-ACMAcmeEndpoint",
-               "Update-ACMCertificateOption")
+               "Update-ACMCertificateOption",
+               "Update-ACMMemberCertificateAuthority",
+               "Update-ACMMemberCertificateOption")
 }
 
 _awsArgumentCompleterRegistration $ACM_SelectCompleters $ACM_SelectMap

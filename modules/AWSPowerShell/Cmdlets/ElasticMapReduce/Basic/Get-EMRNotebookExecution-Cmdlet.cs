@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Get", "EMRNotebookExecution")]
     [OutputType("Amazon.ElasticMapReduce.Model.NotebookExecution")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce DescribeNotebookExecution API operation.", Operation = new[] {"DescribeNotebookExecution"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR DescribeNotebookExecution API operation.", Operation = new[] {"DescribeNotebookExecution"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.NotebookExecution or Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.NotebookExecution object.",
         "The service call response (type Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.DescribeNotebookExecutionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "DescribeNotebookExecution");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "DescribeNotebookExecution");
             try
             {
                 return client.DescribeNotebookExecutionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

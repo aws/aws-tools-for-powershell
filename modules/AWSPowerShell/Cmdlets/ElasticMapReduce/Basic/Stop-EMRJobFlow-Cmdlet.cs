@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Stop", "EMRJobFlow", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce TerminateJobFlows API operation.", Operation = new[] {"TerminateJobFlows"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.TerminateJobFlowsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR TerminateJobFlows API operation.", Operation = new[] {"TerminateJobFlows"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.TerminateJobFlowsResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.TerminateJobFlowsResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.TerminateJobFlowsResponse) be returned by specifying '-Select *'."
@@ -189,7 +189,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.TerminateJobFlowsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.TerminateJobFlowsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "TerminateJobFlows");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "TerminateJobFlows");
             try
             {
                 return client.TerminateJobFlowsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

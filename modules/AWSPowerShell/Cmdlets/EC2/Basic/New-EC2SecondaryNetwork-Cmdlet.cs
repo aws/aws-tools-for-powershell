@@ -31,12 +31,6 @@ namespace Amazon.PowerShell.Cmdlets.EC2
 {
     /// <summary>
     /// Creates a secondary network.
-    /// 
-    ///  
-    /// <para>
-    /// The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-    /// addresses) and /12 netmask (1,048,576 IP addresses).
-    /// </para>
     /// </summary>
     [Cmdlet("New", "EC2SecondaryNetwork", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EC2.Model.SecondaryNetwork")]
@@ -50,6 +44,44 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter AvailabilityZone
+        /// <summary>
+        /// <para>
+        /// <para>The Availability Zone or Local Zone where you run the secondary network. You must
+        /// specify either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but not both.
+        /// Supported only for <c>virtual-edge</c> secondary networks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String AvailabilityZone { get; set; }
+        #endregion
+        
+        #region Parameter AvailabilityZoneId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Availability Zone or Local Zone where you run the secondary network.
+        /// You must specify either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but
+        /// not both. This option is preferred over <c>AvailabilityZone</c> because it provides
+        /// a consistent identifier across Amazon Web Services accounts. Supported only for <c>virtual-edge</c>
+        /// secondary networks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String AvailabilityZoneId { get; set; }
+        #endregion
+        
+        #region Parameter DefaultNativeVlan
+        /// <summary>
+        /// <para>
+        /// <para>The default native VLAN ID for the secondary network. Secondary subnets that you create
+        /// in the secondary network use this VLAN. Valid values are from 1 to 4094. The default
+        /// is 1. Supported only for <c>virtual-edge</c> secondary networks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? DefaultNativeVlan { get; set; }
+        #endregion
         
         #region Parameter DryRun
         /// <summary>
@@ -66,25 +98,20 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Ipv4CidrBlock
         /// <summary>
         /// <para>
-        /// <para>The IPv4 CIDR block for the secondary network. The CIDR block size must be between
-        /// /12 and /28.</para>
+        /// <para>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block
+        /// is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
+        /// Required for <c>rdma</c> secondary networks, and not supported for <c>virtual-edge</c>
+        /// secondary networks.</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyString]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String Ipv4CidrBlock { get; set; }
         #endregion
         
         #region Parameter NetworkType
         /// <summary>
         /// <para>
-        /// <para>The type of secondary network.</para>
+        /// <para>The type of secondary network. To create a virtual edge network, specify <c>virtual-edge</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -112,6 +139,18 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("TagSpecifications")]
         public Amazon.EC2.Model.TagSpecification[] TagSpecification { get; set; }
+        #endregion
+        
+        #region Parameter VlanMode
+        /// <summary>
+        /// <para>
+        /// <para>The VLAN mode of the secondary network. Required for <c>virtual-edge</c> secondary
+        /// networks, and not supported for <c>rdma</c> secondary networks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.EC2.SecondaryNetworkVlanMode")]
+        public Amazon.EC2.SecondaryNetworkVlanMode VlanMode { get; set; }
         #endregion
         
         #region Parameter ClientToken
@@ -172,15 +211,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 context.Select = CreateSelectDelegate<Amazon.EC2.Model.CreateSecondaryNetworkResponse, NewEC2SecondaryNetworkCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.AvailabilityZone = this.AvailabilityZone;
+            context.AvailabilityZoneId = this.AvailabilityZoneId;
             context.ClientToken = this.ClientToken;
+            context.DefaultNativeVlan = this.DefaultNativeVlan;
             context.DryRun = this.DryRun;
             context.Ipv4CidrBlock = this.Ipv4CidrBlock;
-            #if MODULAR
-            if (this.Ipv4CidrBlock == null && ParameterWasBound(nameof(this.Ipv4CidrBlock)))
-            {
-                WriteWarning("You are passing $null as a value for parameter Ipv4CidrBlock which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
             context.NetworkType = this.NetworkType;
             #if MODULAR
             if (this.NetworkType == null && ParameterWasBound(nameof(this.NetworkType)))
@@ -192,6 +228,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             {
                 context.TagSpecification = new List<Amazon.EC2.Model.TagSpecification>(this.TagSpecification);
             }
+            context.VlanMode = this.VlanMode;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -208,9 +245,21 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             // create request
             var request = new Amazon.EC2.Model.CreateSecondaryNetworkRequest();
             
+            if (cmdletContext.AvailabilityZone != null)
+            {
+                request.AvailabilityZone = cmdletContext.AvailabilityZone;
+            }
+            if (cmdletContext.AvailabilityZoneId != null)
+            {
+                request.AvailabilityZoneId = cmdletContext.AvailabilityZoneId;
+            }
             if (cmdletContext.ClientToken != null)
             {
                 request.ClientToken = cmdletContext.ClientToken;
+            }
+            if (cmdletContext.DefaultNativeVlan != null)
+            {
+                request.DefaultNativeVlan = cmdletContext.DefaultNativeVlan.Value;
             }
             if (cmdletContext.DryRun != null)
             {
@@ -227,6 +276,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             if (cmdletContext.TagSpecification != null)
             {
                 request.TagSpecifications = cmdletContext.TagSpecification;
+            }
+            if (cmdletContext.VlanMode != null)
+            {
+                request.VlanMode = cmdletContext.VlanMode;
             }
             
             CmdletOutput output;
@@ -283,11 +336,15 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.String AvailabilityZone { get; set; }
+            public System.String AvailabilityZoneId { get; set; }
             public System.String ClientToken { get; set; }
+            public System.Int32? DefaultNativeVlan { get; set; }
             public System.Boolean? DryRun { get; set; }
             public System.String Ipv4CidrBlock { get; set; }
             public Amazon.EC2.SecondaryNetworkType NetworkType { get; set; }
             public List<Amazon.EC2.Model.TagSpecification> TagSpecification { get; set; }
+            public Amazon.EC2.SecondaryNetworkVlanMode VlanMode { get; set; }
             public System.Func<Amazon.EC2.Model.CreateSecondaryNetworkResponse, NewEC2SecondaryNetworkCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.SecondaryNetwork;
         }

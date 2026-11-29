@@ -128,6 +128,13 @@ $NMGR_Completers = {
             break
         }
 
+        # Amazon.NetworkManager.SseLicenseModel
+        "New-NMGRSseConnect/SseLicenseModel"
+        {
+            $v = "AWS_MARKETPLACE","BRING_YOUR_OWN_LICENSE"
+            break
+        }
+
         # Amazon.NetworkManager.TunnelProtocol
         "New-NMGRConnectAttachment/Options_Protocol"
         {
@@ -149,6 +156,7 @@ $NMGR_map = @{
     "NatGatewaySupport"=@("New-NMGRConnectAttachment","New-NMGRDirectConnectGatewayAttachment","New-NMGRSiteToSiteVpnAttachment","New-NMGRVpcAttachment","Update-NMGRAttachmentNatConfiguration")
     "Options_Protocol"=@("New-NMGRConnectAttachment")
     "PeeringType"=@("Get-NMGRPeeringList")
+    "SseLicenseModel"=@("New-NMGRSseConnect")
     "State"=@("Get-NMGRAttachmentList","Get-NMGRPeeringList")
 }
 
@@ -220,6 +228,9 @@ $NMGR_SelectMap = @{
                "New-NMGRLink",
                "New-NMGRSite",
                "New-NMGRSiteToSiteVpnAttachment",
+               "New-NMGRSseConnect",
+               "New-NMGRSseConnectAttachment",
+               "New-NMGRSseConnectTransitGatewayAttachment",
                "New-NMGRTransitGatewayPeering",
                "New-NMGRTransitGatewayRouteTableAttachment",
                "New-NMGRVpcAttachment",
@@ -236,6 +247,8 @@ $NMGR_SelectMap = @{
                "Remove-NMGRPeering",
                "Remove-NMGRResourcePolicy",
                "Remove-NMGRSite",
+               "Remove-NMGRSseConnect",
+               "Remove-NMGRSseConnectTransitGatewayAttachment",
                "Unregister-NMGRTransitGateway",
                "Get-NMGRGlobalNetwork",
                "Remove-NMGRConnectPeerAssociation",
@@ -269,6 +282,10 @@ $NMGR_SelectMap = @{
                "Get-NMGRRouteAnalysis",
                "Get-NMGRSite",
                "Get-NMGRSiteToSiteVpnAttachment",
+               "Get-NMGRSseConnect",
+               "Get-NMGRSseConnectAttachment",
+               "Get-NMGRSseConnectRoute",
+               "Get-NMGRSseConnectTransitGatewayAttachment",
                "Get-NMGRTransitGatewayConnectPeerAssociation",
                "Get-NMGRTransitGatewayPeering",
                "Get-NMGRTransitGatewayRegistration",
@@ -288,6 +305,9 @@ $NMGR_SelectMap = @{
                "Get-NMGRCoreNetworkList",
                "Get-NMGROrganizationServiceAccessStatusList",
                "Get-NMGRPeeringList",
+               "Get-NMGRSseConnectList",
+               "Get-NMGRSseConnectTransitGatewayAttachmentList",
+               "Get-NMGRSSERegionList",
                "Get-NMGRResourceTag",
                "Write-NMGRAttachmentRoutingPolicyLabel",
                "Write-NMGRCoreNetworkPolicy",
@@ -310,6 +330,7 @@ $NMGR_SelectMap = @{
                "Update-NMGRLink",
                "Update-NMGRNetworkResourceMetadata",
                "Update-NMGRSite",
+               "Update-NMGRSseConnect",
                "Update-NMGRVpcAttachment")
 }
 

@@ -28,7 +28,7 @@ using Amazon.ElasticMapReduce.Model;
 
 namespace Amazon.PowerShell.Cmdlets.EMR
 {
-    [AWSClientCmdlet("Amazon Elastic MapReduce", "EMR", "2009-03-31", "ElasticMapReduce")]
+    [AWSClientCmdlet("Amazon EMR", "EMR", "2009-03-31", "ElasticMapReduce")]
     public abstract partial class AmazonElasticMapReduceClientCmdlet : ServiceCmdlet
     {
         protected IAmazonElasticMapReduce Client { get; private set; }

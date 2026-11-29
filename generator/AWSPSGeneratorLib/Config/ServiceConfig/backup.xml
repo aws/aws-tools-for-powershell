@@ -62,6 +62,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateLocalBackupVault" OutputProperty="*" Verb="New" Noun="LocalBackupVault" ShouldProcessTarget="BackupVaultName,ApplianceArn,EncryptionKeyArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateLogicallyAirGappedBackupVault" OutputProperty="*" Verb="New" Noun="LogicallyAirGappedBackupVault" ShouldProcessTarget="BackupVaultName" PipelineParameter="BackupVaultName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />

@@ -32,6 +32,12 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// <summary>
     /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces
     /// prior to deletion.
+    /// 
+    ///  
+    /// <para>
+    /// A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+    /// route server peers, or a secondary network ACL association prior to deletion.
+    /// </para>
     /// </summary>
     [Cmdlet("Remove", "EC2SecondarySubnet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EC2.Model.SecondarySubnet")]

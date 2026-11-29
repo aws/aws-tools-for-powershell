@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Set", "EMRKeepJobFlowAliveWhenNoStep", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce SetKeepJobFlowAliveWhenNoSteps API operation.", Operation = new[] {"SetKeepJobFlowAliveWhenNoSteps"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsResponse))]
+    [AWSCmdlet("Calls the Amazon EMR SetKeepJobFlowAliveWhenNoSteps API operation.", Operation = new[] {"SetKeepJobFlowAliveWhenNoSteps"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsResponse) be returned by specifying '-Select *'."
@@ -219,7 +219,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.SetKeepJobFlowAliveWhenNoStepsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "SetKeepJobFlowAliveWhenNoSteps");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "SetKeepJobFlowAliveWhenNoSteps");
             try
             {
                 return client.SetKeepJobFlowAliveWhenNoStepsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

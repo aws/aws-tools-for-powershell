@@ -1,0 +1,279 @@
+/*******************************************************************************
+ *  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ *  Licensed under the Apache License, Version 2.0 (the "License"). You may not use
+ *  this file except in compliance with the License. A copy of the License is located at
+ *
+ *  http://aws.amazon.com/apache2.0
+ *
+ *  or in the "license" file accompanying this file.
+ *  This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+ *  CONDITIONS OF ANY KIND, either express or implied. See the License for the
+ *  specific language governing permissions and limitations under the License.
+ * *****************************************************************************
+ *
+ *  AWS Tools for Windows (TM) PowerShell (TM)
+ *
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Management.Automation;
+using System.Text;
+using Amazon.PowerShell.Common;
+using Amazon.Runtime;
+using System.Threading;
+using Amazon.WorkSpaces;
+using Amazon.WorkSpaces.Model;
+
+#pragma warning disable CS0618, CS0612
+namespace Amazon.PowerShell.Cmdlets.WKS
+{
+    /// <summary>
+    /// Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name
+    /// must be unique among the agent-enforced policies in your account. If it isn't, the
+    /// operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies the
+    /// existing policy. If your account would exceed its maximum number of agent-enforced
+    /// policies, the operation returns <c>ServiceQuotaExceededException</c>.
+    /// </summary>
+    [Cmdlet("New", "WKSAgentEnforcedPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
+    [OutputType("Amazon.WorkSpaces.Model.AgentEnforcedPolicySummary")]
+    [AWSCmdlet("Calls the Amazon WorkSpaces CreateAgentEnforcedPolicy API operation.", Operation = new[] {"CreateAgentEnforcedPolicy"}, SelectReturnType = typeof(Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse))]
+    [AWSCmdletOutput("Amazon.WorkSpaces.Model.AgentEnforcedPolicySummary or Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse",
+        "This cmdlet returns an Amazon.WorkSpaces.Model.AgentEnforcedPolicySummary object.",
+        "The service call response (type Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse) can be returned by specifying '-Select *'."
+    )]
+    public partial class NewWKSAgentEnforcedPolicyCmdlet : AmazonWorkSpacesClientCmdlet, IExecutor
+    {
+        
+        protected override bool IsGeneratedCmdlet { get; set; } = true;
+        private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter Name
+        /// <summary>
+        /// <para>
+        /// <para>The name of the agent-enforced policy.</para>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String Name { get; set; }
+        #endregion
+        
+        #region Parameter PolicyBody
+        /// <summary>
+        /// <para>
+        /// <para>Specifies the policy document, in JSON format, that defines the enforced policy. It
+        /// can be up to 65,536 characters long and can't contain control characters other than
+        /// tab, line feed, and carriage return.</para>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String PolicyBody { get; set; }
+        #endregion
+        
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// <para>The tags to add to the agent-enforced policy. Each tag key can appear only once.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public Amazon.WorkSpaces.Model.Tag[] Tag { get; set; }
+        #endregion
+        
+        #region Parameter ClientToken
+        /// <summary>
+        /// <para>
+        /// <para>A unique, case-sensitive identifier that you provide to ensure that the operation
+        /// completes no more than one time. If this token matches a previous request with the
+        /// same parameters, the service returns the result of that request and doesn't create
+        /// another agent-enforced policy.</para><para>If you reuse the token with different parameters, the operation returns <c>ValidationException</c>.
+        /// If you deleted the policy created with this token, the operation returns <c>ConflictException</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ClientToken { get; set; }
+        #endregion
+        
+        #region Parameter Select
+        /// <summary>
+        /// Use the -Select parameter to control the cmdlet output. The default value is 'PolicySummary'.
+        /// Specifying -Select '*' will result in the cmdlet returning the whole service response (Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse).
+        /// Specifying the name of a property of type Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse will result in that property being returned.
+        /// Specifying -Select '^ParameterName' will result in the cmdlet returning the selected cmdlet parameter value.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public string Select { get; set; } = "PolicySummary";
+        #endregion
+        
+        #region Parameter Force
+        /// <summary>
+        /// This parameter overrides confirmation prompts to force 
+        /// the cmdlet to continue its operation. This parameter should always
+        /// be used with caution.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter Force { get; set; }
+        #endregion
+        
+        protected override void StopProcessing()
+        {
+            base.StopProcessing();
+            _cancellationTokenSource.Cancel();
+        }
+        protected override void ProcessRecord()
+        {
+            base.ProcessRecord();
+            
+            var resourceIdentifiersText = FormatParameterValuesForConfirmationMsg(nameof(this.Name), MyInvocation.BoundParameters);
+            if (!ConfirmShouldProceed(this.Force.IsPresent, resourceIdentifiersText, "New-WKSAgentEnforcedPolicy (CreateAgentEnforcedPolicy)"))
+            {
+                return;
+            }
+            
+            var context = new CmdletContext();
+            
+            // allow for manipulation of parameters prior to loading into context
+            PreExecutionContextLoad(context);
+            
+            if (ParameterWasBound(nameof(this.Select)))
+            {
+                context.Select = CreateSelectDelegate<Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse, NewWKSAgentEnforcedPolicyCmdlet>(Select) ??
+                    throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
+            }
+            context.ClientToken = this.ClientToken;
+            context.Name = this.Name;
+            #if MODULAR
+            if (this.Name == null && ParameterWasBound(nameof(this.Name)))
+            {
+                WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            context.PolicyBody = this.PolicyBody;
+            #if MODULAR
+            if (this.PolicyBody == null && ParameterWasBound(nameof(this.PolicyBody)))
+            {
+                WriteWarning("You are passing $null as a value for parameter PolicyBody which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            if (this.Tag != null)
+            {
+                context.Tag = new List<Amazon.WorkSpaces.Model.Tag>(this.Tag);
+            }
+            
+            // allow further manipulation of loaded context prior to processing
+            PostExecutionContextLoad(context);
+            
+            var output = Execute(context) as CmdletOutput;
+            ProcessOutput(output);
+        }
+        
+        #region IExecutor Members
+        
+        public object Execute(ExecutorContext context)
+        {
+            var cmdletContext = context as CmdletContext;
+            // create request
+            var request = new Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest();
+            
+            if (cmdletContext.ClientToken != null)
+            {
+                request.ClientToken = cmdletContext.ClientToken;
+            }
+            if (cmdletContext.Name != null)
+            {
+                request.Name = cmdletContext.Name;
+            }
+            if (cmdletContext.PolicyBody != null)
+            {
+                request.PolicyBody = cmdletContext.PolicyBody;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
+            }
+            
+            CmdletOutput output;
+            
+            // issue call
+            var client = Client ?? CreateClient(_CurrentCredentials, _RegionEndpoint);
+            try
+            {
+                var response = CallAWSServiceOperation(client, request);
+                object pipelineOutput = null;
+                pipelineOutput = cmdletContext.Select(response, this);
+                output = new CmdletOutput
+                {
+                    PipelineOutput = pipelineOutput,
+                    ServiceResponse = response
+                };
+            }
+            catch (Exception e)
+            {
+                output = new CmdletOutput { ErrorResponse = e };
+            }
+            
+            return output;
+        }
+        
+        public ExecutorContext CreateContext()
+        {
+            return new CmdletContext();
+        }
+        
+        #endregion
+        
+        #region AWS Service Operation Call
+        
+        private Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse CallAWSServiceOperation(IAmazonWorkSpaces client, Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest request)
+        {
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon WorkSpaces", "CreateAgentEnforcedPolicy");
+            try
+            {
+                return client.CreateAgentEnforcedPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
+            }
+            catch (AmazonServiceException exc)
+            {
+                var webException = exc.InnerException as System.Net.WebException;
+                if (webException != null)
+                {
+                    throw new Exception(Utils.Common.FormatNameResolutionFailureMessage(client.Config, webException.Message), webException);
+                }
+                throw;
+            }
+        }
+        
+        #endregion
+        
+        internal partial class CmdletContext : ExecutorContext
+        {
+            public System.String ClientToken { get; set; }
+            public System.String Name { get; set; }
+            public System.String PolicyBody { get; set; }
+            public List<Amazon.WorkSpaces.Model.Tag> Tag { get; set; }
+            public System.Func<Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse, NewWKSAgentEnforcedPolicyCmdlet, object> Select { get; set; } =
+                (response, cmdlet) => response.PolicySummary;
+        }
+        
+    }
+}

@@ -47,6 +47,17 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled
+        /// <summary>
+        /// <para>
+        /// Whether Spaces in this domain may use Identity
+        /// Center in a different Region.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled { get; set; }
+        #endregion
+        
         #region Parameter IdentityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn
         /// <summary>
         /// <para>
@@ -176,6 +187,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.ClientToken = this.ClientToken;
+            context.IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled = this.IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled;
             context.IdentityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn = this.IdentityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn;
             if (this.IdentityProvider != null)
             {
@@ -239,6 +251,31 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
             if (requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn != null)
             {
                 requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration.IdentityCenterInstanceArn = requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn;
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfigurationIsNull = false;
+            }
+            Amazon.CloudWatchOmni.Model.IdentityCenterCrossRegionConfiguration requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration = null;
+            
+             // populate CrossRegionConfiguration
+            var requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfigurationIsNull = true;
+            requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration = new Amazon.CloudWatchOmni.Model.IdentityCenterCrossRegionConfiguration();
+            System.Boolean? requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled = null;
+            if (cmdletContext.IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled != null)
+            {
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled = cmdletContext.IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.Value;
+            }
+            if (requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled != null)
+            {
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration.Enabled = requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled.Value;
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfigurationIsNull = false;
+            }
+             // determine if requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration should be set to null
+            if (requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfigurationIsNull)
+            {
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration = null;
+            }
+            if (requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration != null)
+            {
+                requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration.CrossRegionConfiguration = requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_identityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration;
                 requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfigurationIsNull = false;
             }
              // determine if requestIdentityProviderConfiguration_identityProviderConfiguration_IdentityCenterConfiguration should be set to null
@@ -324,6 +361,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOM
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String ClientToken { get; set; }
+            public System.Boolean? IdentityProviderConfiguration_IdentityCenterConfiguration_CrossRegionConfiguration_Enabled { get; set; }
             public System.String IdentityProviderConfiguration_IdentityCenterConfiguration_IdentityCenterInstanceArn { get; set; }
             public List<System.String> IdentityProvider { get; set; }
             public System.String Name { get; set; }

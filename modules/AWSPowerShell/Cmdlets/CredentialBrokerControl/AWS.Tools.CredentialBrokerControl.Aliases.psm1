@@ -1,0 +1,3 @@
+﻿# CredentialBrokerControl
+
+Export-ModuleMember -Alias *

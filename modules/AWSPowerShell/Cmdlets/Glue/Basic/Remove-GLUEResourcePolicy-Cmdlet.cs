@@ -31,6 +31,14 @@ namespace Amazon.PowerShell.Cmdlets.GLUE
 {
     /// <summary>
     /// Deletes a specified policy.
+    /// 
+    ///  
+    /// <para>
+    /// To restrict who can delete the Data Catalog resource policy, use a <c>Deny</c> statement
+    /// for <c>glue:DeleteResourcePolicy</c> in an identity-based policy or a service control
+    /// policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy
+    /// from blocking its own removal.
+    /// </para>
     /// </summary>
     [Cmdlet("Remove", "GLUEResourcePolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

@@ -45,7 +45,9 @@ namespace Amazon.PowerShell.Cmdlets.EFS
     /// </para><ul><li><para><c>elasticfilesystem:ModifyMountTargetSecurityGroups</c> action on the mount target's
     /// file system. 
     /// </para></li><li><para><c>ec2:ModifyNetworkInterfaceAttribute</c> action on the mount target's network interface.
-    /// 
+    /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+    /// EFS service-linked role</a>, which performs this action on your behalf by default,
+    /// you must have this permission. 
     /// </para></li></ul>
     /// </summary>
     [Cmdlet("Edit", "EFSMountTargetSecurityGroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

@@ -51,7 +51,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Set", "EMRTerminationProtection", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce SetTerminationProtection API operation.", Operation = new[] {"SetTerminationProtection"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetTerminationProtectionResponse))]
+    [AWSCmdlet("Calls the Amazon EMR SetTerminationProtection API operation.", Operation = new[] {"SetTerminationProtection"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.SetTerminationProtectionResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.SetTerminationProtectionResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.SetTerminationProtectionResponse) be returned by specifying '-Select *'."
@@ -226,7 +226,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.SetTerminationProtectionResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.SetTerminationProtectionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "SetTerminationProtection");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "SetTerminationProtection");
             try
             {
                 return client.SetTerminationProtectionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

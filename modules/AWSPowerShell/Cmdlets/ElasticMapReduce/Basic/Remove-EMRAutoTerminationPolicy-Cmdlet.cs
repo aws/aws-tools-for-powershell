@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("Remove", "EMRAutoTerminationPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce RemoveAutoTerminationPolicy API operation.", Operation = new[] {"RemoveAutoTerminationPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon EMR RemoveAutoTerminationPolicy API operation.", Operation = new[] {"RemoveAutoTerminationPolicy"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.RemoveAutoTerminationPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "RemoveAutoTerminationPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "RemoveAutoTerminationPolicy");
             try
             {
                 return client.RemoveAutoTerminationPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

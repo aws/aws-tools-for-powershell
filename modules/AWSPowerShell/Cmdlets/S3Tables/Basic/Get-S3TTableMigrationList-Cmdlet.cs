@@ -61,8 +61,8 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         #region Parameter HasValidPlan
         /// <summary>
         /// <para>
-        /// <para>The <c>hasValidPlan</c> value to filter the list by. Migrations that are still planning
-        /// aren't listed, whichever value you specify.</para>
+        /// <para>The <c>hasValidPlan</c> value to filter the list by. Whichever value you specify,
+        /// <c>ListTableMigrations</c> lists a migration only after planning records a result.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

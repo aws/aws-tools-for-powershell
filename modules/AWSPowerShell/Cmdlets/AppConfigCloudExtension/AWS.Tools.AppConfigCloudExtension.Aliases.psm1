@@ -1,0 +1,3 @@
+﻿# AppConfigCloudExtension
+
+Export-ModuleMember -Alias *

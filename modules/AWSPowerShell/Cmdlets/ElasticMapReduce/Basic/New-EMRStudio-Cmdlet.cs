@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
     /// </summary>
     [Cmdlet("New", "EMRStudio", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.ElasticMapReduce.Model.CreateStudioResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic MapReduce CreateStudio API operation.", Operation = new[] {"CreateStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CreateStudioResponse))]
+    [AWSCmdlet("Calls the Amazon EMR CreateStudio API operation.", Operation = new[] {"CreateStudio"}, SelectReturnType = typeof(Amazon.ElasticMapReduce.Model.CreateStudioResponse))]
     [AWSCmdletOutput("Amazon.ElasticMapReduce.Model.CreateStudioResponse",
         "This cmdlet returns an Amazon.ElasticMapReduce.Model.CreateStudioResponse object containing multiple properties."
     )]
@@ -541,7 +541,7 @@ namespace Amazon.PowerShell.Cmdlets.EMR
         
         private Amazon.ElasticMapReduce.Model.CreateStudioResponse CallAWSServiceOperation(IAmazonElasticMapReduce client, Amazon.ElasticMapReduce.Model.CreateStudioRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic MapReduce", "CreateStudio");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon EMR", "CreateStudio");
             try
             {
                 return client.CreateStudioAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

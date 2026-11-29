@@ -31,9 +31,9 @@ namespace Amazon.PowerShell.Cmdlets.S3C
 {
     /// <summary>
     /// Creates an access grant that gives a grantee access to your S3 data. The grantee can
-    /// be an IAM user or role or a directory user, or group. Before you can create a grant,
-    /// you must have an S3 Access Grants instance in the same Region as the S3 data. You
-    /// can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>.
+    /// be an IAM user or role, a directory user or group, or an attribute. Before you can
+    /// create a grant, you must have an S3 Access Grants instance in the same Region as the
+    /// S3 data. You can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>.
     /// You must also have registered at least one S3 data location in your S3 Access Grants
     /// instance using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.
     /// 
@@ -41,9 +41,9 @@ namespace Amazon.PowerShell.Cmdlets.S3C
     ///  <dl><dt>Permissions</dt><dd><para>
     /// You must have the <c>s3:CreateAccessGrant</c> permission to use this operation. 
     /// </para></dd><dt>Additional Permissions</dt><dd><para>
-    /// For any directory identity - <c>sso:DescribeInstance</c> and <c>sso:DescribeApplication</c></para><para>
-    /// For directory users - <c>identitystore:DescribeUser</c></para><para>
-    /// For directory groups - <c>identitystore:DescribeGroup</c></para></dd></dl>
+    /// To create a grant with an <c>ApplicationArn</c>, you must also have the <c>sso:DescribeInstance</c>
+    /// permission. Other grants don't require additional permissions.
+    /// </para></dd></dl>
     /// </summary>
     [Cmdlet("New", "S3CAccessGrant", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.S3Control.Model.CreateAccessGrantResponse")]
@@ -100,9 +100,12 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application
-        /// associated with your Identity Center instance. If an application ARN is included in
-        /// the request to create an access grant, the grantee can only access the S3 data through
-        /// this application. </para>
+        /// associated with your Identity Center instance. If you include an application ARN in
+        /// the request, the grantee can access the S3 data only through this application. This
+        /// is an application-scoped grant. You can create one only for a directory user or group.
+        /// Your S3 Access Grants instance must also be associated with an IAM Identity Center
+        /// instance that uses the legacy experience, not the simplified experience for trusted
+        /// identity propagation. Otherwise, the request fails with an <c>InvalidRequest</c> error.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -112,11 +115,21 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         #region Parameter Grantee_GranteeIdentifier
         /// <summary>
         /// <para>
-        /// <para>The unique identifier of the <c>Grantee</c>. If the grantee type is <c>IAM</c>, the
-        /// identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee
-        /// type is a directory user or group, the identifier is 128-bit universally unique identifier
-        /// (UUID) in the format <c>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</c>. You can obtain this
-        /// UUID from your Amazon Web Services IAM Identity Center instance.</para>
+        /// <para>The unique identifier of the <c>Grantee</c>. The format depends on the grantee type:</para><ul><li><para><c>IAM</c> - The IAM Amazon Resource Name (ARN) of the user or role.</para></li><li><para><c>DIRECTORY_USER</c> - The user's name, or the ID that IAM Identity Center uses
+        /// for the user, for example, <c>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</c>. For IAM federation,
+        /// the name is the subject that IAM sets from your identity provider token, for example,
+        /// the user ID <c>00u1a2b3c4EXAMPLE</c>. For IAM Identity Center, the name is the user's
+        /// username.</para></li><li><para><c>DIRECTORY_GROUP</c> - The group's display name in IAM Identity Center, for example,
+        /// <c>finance-analysts</c>, or the group's IAM Identity Center ID.</para></li><li><para><c>ATTRIBUTE</c> - One runtime claim and its value, in the form <c>aws:TransactionContext/IdentityProvider/<i>key</i>=<i>value</i></c>, for example, <c>aws:TransactionContext/IdentityProvider/department=Finance</c>.
+        /// Each attribute grant contains one key and one value.</para></li></ul><para>S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers
+        /// exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that
+        /// the user, group, or attribute exists when you create the grant.</para><para>User names can be up to 128 characters long. They can contain letters, numbers, spaces,
+        /// and the characters <c>_ . : / = + - @</c>. Group names can be up to 128 characters
+        /// long. They can contain any character that IAM Identity Center allows in a group display
+        /// name, such as <c>R&amp;D</c> or <c>Finance (EU)</c>. Attribute keys and values can
+        /// each be up to 128 characters long. Both can contain letters, numbers, and the characters
+        /// <c>_ . : / + - @</c>. Values can also contain spaces and <c>=</c>. As a best practice,
+        /// use an immutable user ID from your identity provider instead of an email address.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -127,11 +140,14 @@ namespace Amazon.PowerShell.Cmdlets.S3C
         /// <summary>
         /// <para>
         /// <para>The type of the grantee to which access has been granted. It can be one of the following
-        /// values:</para><ul><li><para><c>IAM</c> - An IAM user or role.</para></li><li><para><c>DIRECTORY_USER</c> - Your corporate directory user. You can use this option if
-        /// you have added your corporate identity directory to IAM Identity Center and associated
-        /// the IAM Identity Center instance with your S3 Access Grants instance.</para></li><li><para><c>DIRECTORY_GROUP</c> - Your corporate directory group. You can use this option
-        /// if you have added your corporate identity directory to IAM Identity Center and associated
-        /// the IAM Identity Center instance with your S3 Access Grants instance.</para></li></ul>
+        /// values:</para><ul><li><para><c>IAM</c> - An IAM user or role.</para></li><li><para><c>DIRECTORY_USER</c> - A user from your corporate directory. The user can sign in
+        /// through IAM Identity Center or through IAM federation with your external identity
+        /// provider.</para></li><li><para><c>DIRECTORY_GROUP</c> - A group from your corporate directory. Group grants match
+        /// users who sign in through IAM Identity Center. They also match users who sign in through
+        /// IAM federation when the IAM identity provider is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+        /// access</a>.</para></li><li><para><c>ATTRIBUTE</c> - A runtime claim that you map on your IAM identity provider, such
+        /// as a department. The grant matches every user who signs in through IAM federation
+        /// with this runtime claim and value.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
