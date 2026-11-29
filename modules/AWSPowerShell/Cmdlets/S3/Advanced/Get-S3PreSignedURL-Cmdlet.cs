@@ -158,7 +158,38 @@ namespace Amazon.PowerShell.Cmdlets.S3
         [System.Management.Automation.Parameter(Position = 1, ValueFromPipelineByPropertyName = true)]
         public System.String Key { get; set; }
         #endregion
-        
+
+        #region Parameter UploadId
+        /// <summary>
+        /// <para>
+        /// The upload id of the multipart upload for which a pre-signed url should be created.
+        /// </para>
+        /// <para>
+        /// Supplying both UploadId and PartNumber with a Verb of GET creates a url that reads a part
+        /// of an in-progress multipart upload. With a Verb of PUT the same pair creates a url that
+        /// uploads a part. Supplying UploadId without PartNumber creates a url that lists the parts
+        /// of the upload instead.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String UploadId { get; set; }
+        #endregion
+
+        #region Parameter PartNumber
+        /// <summary>
+        /// <para>
+        /// The part number of the multipart upload for which a pre-signed url should be created.
+        /// </para>
+        /// <para>
+        /// Supplying both UploadId and PartNumber with a Verb of GET creates a url that reads a part
+        /// of an in-progress multipart upload. With a Verb of PUT the same pair creates a url that
+        /// uploads a part.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? PartNumber { get; set; }
+        #endregion
+
         #region Parameter Protocol
         /// <summary>
         /// <para>
@@ -240,6 +271,8 @@ namespace Amazon.PowerShell.Cmdlets.S3
 
             context.BucketName = this.BucketName;
             context.Key = this.Key;
+            context.UploadId = this.UploadId;
+            context.PartNumber = this.PartNumber;
             context.ContentType = this.ContentType;
             if (ParameterWasBound("Expire"))
                 context.Expires = this.Expire;
@@ -278,6 +311,14 @@ namespace Amazon.PowerShell.Cmdlets.S3
             if (cmdletContext.Key != null)
             {
                 request.Key = cmdletContext.Key;
+            }
+            if (cmdletContext.UploadId != null)
+            {
+                request.UploadId = cmdletContext.UploadId;
+            }
+            if (cmdletContext.PartNumber != null)
+            {
+                request.PartNumber = cmdletContext.PartNumber.Value;
             }
             if (cmdletContext.ContentType != null)
             {
@@ -427,6 +468,8 @@ namespace Amazon.PowerShell.Cmdlets.S3
         {
             public System.String BucketName { get; set; }
             public System.String Key { get; set; }
+            public System.String UploadId { get; set; }
+            public System.Int32? PartNumber { get; set; }
             public System.String ContentType { get; set; }
             public System.DateTime? Expires { get; set; }
             public Amazon.S3.Protocol? Protocol { get; set; }
