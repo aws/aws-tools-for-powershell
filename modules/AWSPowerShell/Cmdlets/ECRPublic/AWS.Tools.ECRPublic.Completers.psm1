@@ -75,6 +75,81 @@ function _awsArgumentCompleterRegistration()
 # Argument completions for service Amazon Elastic Container Registry Public
 
 
+$ECRP_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.ECRPublic.ImageStatus
+        "Set-ECRPImageStatus/Status"
+        {
+            $v = "ACTIVE","DEPRECATED"
+            break
+        }
+
+        # Amazon.ECRPublic.PublisherReportGranularity
+        "Get-ECRPPublisherReportList/Granularity"
+        {
+            $v = "MONTHLY","WEEKLY"
+            break
+        }
+
+        # Amazon.ECRPublic.PublisherReportType
+        "Get-ECRPPublisherReportList/ReportType"
+        {
+            $v = "SUMMARY","TRENDS"
+            break
+        }
+
+        # Amazon.ECRPublic.RepositoryState
+        "Set-ECRPRepositoryState/State"
+        {
+            $v = "AVAILABLE","DRAFT","HIDDEN"
+            break
+        }
+
+        # Amazon.ECRPublic.RepositoryType
+        {
+            ($_ -eq "Add-ECRPRepository/AssociatedRepositoryType") -Or
+            ($_ -eq "Unregister-ECRPRepository/AssociatedRepositoryType") -Or
+            ($_ -eq "Add-ECRPRepository/RepositoryType") -Or
+            ($_ -eq "Complete-ECRPLayerUpload/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImage/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImageScanFindingDetail/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImageTag/RepositoryType") -Or
+            ($_ -eq "Get-ECRPLayerAvailabilityBatch/RepositoryType") -Or
+            ($_ -eq "Remove-ECRPImageBatch/RepositoryType") -Or
+            ($_ -eq "Send-ECRPLayerPart/RepositoryType") -Or
+            ($_ -eq "Set-ECRPImageStatus/RepositoryType") -Or
+            ($_ -eq "Set-ECRPRepositoryState/RepositoryType") -Or
+            ($_ -eq "Start-ECRPLayerUpload/RepositoryType") -Or
+            ($_ -eq "Unregister-ECRPRepository/RepositoryType") -Or
+            ($_ -eq "Write-ECRPImage/RepositoryType")
+        }
+        {
+            $v = "FREE","PREMIUM"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ECRP_map = @{
+    "AssociatedRepositoryType"=@("Add-ECRPRepository","Unregister-ECRPRepository")
+    "Granularity"=@("Get-ECRPPublisherReportList")
+    "ReportType"=@("Get-ECRPPublisherReportList")
+    "RepositoryType"=@("Add-ECRPRepository","Complete-ECRPLayerUpload","Get-ECRPImage","Get-ECRPImageScanFindingDetail","Get-ECRPImageTag","Get-ECRPLayerAvailabilityBatch","Remove-ECRPImageBatch","Send-ECRPLayerPart","Set-ECRPImageStatus","Set-ECRPRepositoryState","Start-ECRPLayerUpload","Unregister-ECRPRepository","Write-ECRPImage")
+    "State"=@("Set-ECRPRepositoryState")
+    "Status"=@("Set-ECRPImageStatus")
+}
+
+_awsArgumentCompleterRegistration $ECRP_Completers $ECRP_map
+
 $ECRP_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -123,26 +198,45 @@ $ECRP_SelectCompleters = {
 }
 
 $ECRP_SelectMap = @{
-    "Select"=@("Get-ECRPLayerAvailabilityBatch",
+    "Select"=@("Add-ECRPRepository",
+               "Get-ECRPLayerAvailabilityBatch",
                "Remove-ECRPImageBatch",
                "Complete-ECRPLayerUpload",
+               "New-ECRPPremiumRepository",
                "New-ECRPRepository",
+               "Remove-ECRPPremiumRepository",
+               "Remove-ECRPPremiumRepositoryPolicy",
                "Remove-ECRPRepository",
                "Remove-ECRPRepositoryPolicy",
+               "Get-ECRPEntitledImageDetail",
+               "Get-ECRPEntitledImageTagDetail",
+               "Get-ECRPEntitledRepositoryDetail",
                "Get-ECRPImage",
+               "Get-ECRPImageScanFindingDetail",
                "Get-ECRPImageTag",
+               "Get-ECRPPremiumRepositoryDetail",
                "Get-ECRPRegistry",
                "Get-ECRPRepository",
+               "Unregister-ECRPRepository",
                "Get-ECRPAuthorizationToken",
+               "Get-ECRPDownloadUrlForPublisherReport",
+               "Get-ECRPPremiumRepositoryCatalogData",
+               "Get-ECRPPremiumRepositoryPolicy",
                "Get-ECRPRegistryCatalogData",
                "Get-ECRPRepositoryCatalogData",
                "Get-ECRPRepositoryPolicy",
                "Start-ECRPLayerUpload",
+               "Get-ECRPPublisherReportList",
                "Get-ECRPResourceTag",
                "Write-ECRPImage",
+               "Write-ECRPPremiumRepositoryCatalogData",
+               "Write-ECRPPremiumRepositoryProduct",
                "Write-ECRPRegistryCatalogData",
                "Write-ECRPRepositoryCatalogData",
+               "Set-ECRPImageStatus",
+               "Set-ECRPPremiumRepositoryPolicy",
                "Set-ECRPRepositoryPolicy",
+               "Set-ECRPRepositoryState",
                "Add-ECRPResourceTag",
                "Remove-ECRPResourceTag",
                "Send-ECRPLayerPart")

@@ -203,6 +203,23 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String ContainerConfiguration_ContainerUri { get; set; }
         #endregion
         
+        #region Parameter CpuConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported
+        /// only with Runtime platform version V2.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CpuConfigurations")]
+        public Amazon.BedrockAgentCoreControl.Model.CpuConfiguration[] CpuConfiguration { get; set; }
+        #endregion
+        
         #region Parameter CustomJWTAuthorizer_CustomClaim
         /// <summary>
         /// <para>
@@ -846,6 +863,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.CapacityProviderConfiguration_CapacityProviderArn = this.CapacityProviderConfiguration_CapacityProviderArn;
             context.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode = this.CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode;
             context.ClientToken = this.ClientToken;
+            if (this.CpuConfiguration != null)
+            {
+                context.CpuConfiguration = new List<Amazon.BedrockAgentCoreControl.Model.CpuConfiguration>(this.CpuConfiguration);
+            }
             context.Description = this.Description;
             if (this.EnvironmentVariable != null)
             {
@@ -1363,6 +1384,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 request.ClientToken = cmdletContext.ClientToken;
             }
+            if (cmdletContext.CpuConfiguration != null)
+            {
+                request.CpuConfigurations = cmdletContext.CpuConfiguration;
+            }
             if (cmdletContext.Description != null)
             {
                 request.Description = cmdletContext.Description;
@@ -1729,6 +1754,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.String CapacityProviderConfiguration_CapacityProviderArn { get; set; }
             public Amazon.BedrockAgentCoreControl.PrivilegeMode CapacityProviderConfiguration_OperatingSystemConfiguration_Linux_PrivilegeMode { get; set; }
             public System.String ClientToken { get; set; }
+            public List<Amazon.BedrockAgentCoreControl.Model.CpuConfiguration> CpuConfiguration { get; set; }
             public System.String Description { get; set; }
             public Dictionary<System.String, System.String> EnvironmentVariable { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.FilesystemConfiguration> FilesystemConfiguration { get; set; }

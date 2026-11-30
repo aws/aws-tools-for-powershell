@@ -76,9 +76,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter EncryptionConfiguration_KmsKeyArn
         /// <summary>
         /// <para>
-        /// <para>Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key that
-        /// you use to encrypt new Agent Insights. This field is required when <c>mode</c> is
-        /// <c>CUSTOMER_MANAGED_KMS</c> and cannot be specified when <c>mode</c> is <c>AWS_OWNED_KMS_KEY</c>.</para>
+        /// <para>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services
+        /// KMS key that you use to encrypt new Agent Insights. This field is required when <c>mode</c>
+        /// is <c>CUSTOMER_MANAGED_KMS</c> and cannot be specified when <c>mode</c> is <c>AWS_OWNED_KMS_KEY</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

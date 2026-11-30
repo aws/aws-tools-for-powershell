@@ -115,6 +115,33 @@ namespace Amazon.PowerShell.Cmdlets.CPF
         public System.String EventTriggerName { get; set; }
         #endregion
         
+        #region Parameter IntentFilterDefinition_Group
+        /// <summary>
+        /// <para>
+        /// <para>A list of groups of intent conditions. Only one group is supported.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("IntentFilterDefinition_Groups")]
+        public Amazon.CustomerProfiles.Model.IntentFilterGroup[] IntentFilterDefinition_Group { get; set; }
+        #endregion
+        
+        #region Parameter IntentFilterDefinition_LogicalOperator
+        /// <summary>
+        /// <para>
+        /// <para>The operator used to combine the groups.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CustomerProfiles.EventTriggerLogicalOperator")]
+        public Amazon.CustomerProfiles.EventTriggerLogicalOperator IntentFilterDefinition_LogicalOperator { get; set; }
+        #endregion
+        
         #region Parameter ObjectTypeName
         /// <summary>
         /// <para>
@@ -222,6 +249,11 @@ namespace Amazon.PowerShell.Cmdlets.CPF
                 WriteWarning("You are passing $null as a value for parameter EventTriggerName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.IntentFilterDefinition_Group != null)
+            {
+                context.IntentFilterDefinition_Group = new List<Amazon.CustomerProfiles.Model.IntentFilterGroup>(this.IntentFilterDefinition_Group);
+            }
+            context.IntentFilterDefinition_LogicalOperator = this.IntentFilterDefinition_LogicalOperator;
             context.ObjectTypeName = this.ObjectTypeName;
             context.SegmentFilter = this.SegmentFilter;
             
@@ -284,6 +316,35 @@ namespace Amazon.PowerShell.Cmdlets.CPF
             if (cmdletContext.EventTriggerName != null)
             {
                 request.EventTriggerName = cmdletContext.EventTriggerName;
+            }
+            
+             // populate IntentFilterDefinition
+            var requestIntentFilterDefinitionIsNull = true;
+            request.IntentFilterDefinition = new Amazon.CustomerProfiles.Model.IntentFilterDefinition();
+            List<Amazon.CustomerProfiles.Model.IntentFilterGroup> requestIntentFilterDefinition_intentFilterDefinition_Group = null;
+            if (cmdletContext.IntentFilterDefinition_Group != null)
+            {
+                requestIntentFilterDefinition_intentFilterDefinition_Group = cmdletContext.IntentFilterDefinition_Group;
+            }
+            if (requestIntentFilterDefinition_intentFilterDefinition_Group != null)
+            {
+                request.IntentFilterDefinition.Groups = requestIntentFilterDefinition_intentFilterDefinition_Group;
+                requestIntentFilterDefinitionIsNull = false;
+            }
+            Amazon.CustomerProfiles.EventTriggerLogicalOperator requestIntentFilterDefinition_intentFilterDefinition_LogicalOperator = null;
+            if (cmdletContext.IntentFilterDefinition_LogicalOperator != null)
+            {
+                requestIntentFilterDefinition_intentFilterDefinition_LogicalOperator = cmdletContext.IntentFilterDefinition_LogicalOperator;
+            }
+            if (requestIntentFilterDefinition_intentFilterDefinition_LogicalOperator != null)
+            {
+                request.IntentFilterDefinition.LogicalOperator = requestIntentFilterDefinition_intentFilterDefinition_LogicalOperator;
+                requestIntentFilterDefinitionIsNull = false;
+            }
+             // determine if request.IntentFilterDefinition should be set to null
+            if (requestIntentFilterDefinitionIsNull)
+            {
+                request.IntentFilterDefinition = null;
             }
             if (cmdletContext.ObjectTypeName != null)
             {
@@ -354,6 +415,8 @@ namespace Amazon.PowerShell.Cmdlets.CPF
             public System.Int64? EventTriggerLimits_EventExpiration { get; set; }
             public List<Amazon.CustomerProfiles.Model.Period> EventTriggerLimits_Period { get; set; }
             public System.String EventTriggerName { get; set; }
+            public List<Amazon.CustomerProfiles.Model.IntentFilterGroup> IntentFilterDefinition_Group { get; set; }
+            public Amazon.CustomerProfiles.EventTriggerLogicalOperator IntentFilterDefinition_LogicalOperator { get; set; }
             public System.String ObjectTypeName { get; set; }
             public System.String SegmentFilter { get; set; }
             public System.Func<Amazon.CustomerProfiles.Model.UpdateEventTriggerResponse, UpdateCPFEventTriggerCmdlet, object> Select { get; set; } =

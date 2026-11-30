@@ -92,6 +92,17 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Boolean? IncludeEdge { get; set; }
         #endregion
         
+        #region Parameter IncludeSource
+        /// <summary>
+        /// <para>
+        /// <para>Set to <c>True</c> to include the <c>Source</c> of each lineage entity in the response.
+        /// The default is <c>False</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IncludeSource { get; set; }
+        #endregion
+        
         #region Parameter Filters_LineageType
         /// <summary>
         /// <para>
@@ -284,6 +295,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
                 context.Filters_Type = new List<System.String>(this.Filters_Type);
             }
             context.IncludeEdge = this.IncludeEdge;
+            context.IncludeSource = this.IncludeSource;
             context.MaxDepth = this.MaxDepth;
             context.MaxResult = this.MaxResult;
             context.NextToken = this.NextToken;
@@ -396,6 +408,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 request.IncludeEdges = cmdletContext.IncludeEdge.Value;
             }
+            if (cmdletContext.IncludeSource != null)
+            {
+                request.IncludeSource = cmdletContext.IncludeSource.Value;
+            }
             if (cmdletContext.MaxDepth != null)
             {
                 request.MaxDepth = cmdletContext.MaxDepth.Value;
@@ -496,6 +512,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public Dictionary<System.String, System.String> Filters_Property { get; set; }
             public List<System.String> Filters_Type { get; set; }
             public System.Boolean? IncludeEdge { get; set; }
+            public System.Boolean? IncludeSource { get; set; }
             public System.Int32? MaxDepth { get; set; }
             public System.Int32? MaxResult { get; set; }
             public System.String NextToken { get; set; }

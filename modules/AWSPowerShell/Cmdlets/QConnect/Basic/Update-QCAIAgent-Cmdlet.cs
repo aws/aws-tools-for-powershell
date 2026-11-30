@@ -313,6 +313,22 @@ namespace Amazon.PowerShell.Cmdlets.QC
         public System.String EmailResponseAIAgentConfiguration_EmailResponseAIPromptId { get; set; }
         #endregion
         
+        #region Parameter Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry
+        /// <summary>
+        /// <para>
+        /// <para>The context sources for the AI Agent. You can configure between 1 and 20 context sources.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entries")]
+        public Amazon.QConnect.Model.ContextConfigurationEntry[] Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry { get; set; }
+        #endregion
+        
         #region Parameter Configuration_OrchestrationAIAgentConfiguration_InputSchema
         /// <summary>
         /// <para>
@@ -437,6 +453,19 @@ namespace Amazon.PowerShell.Cmdlets.QC
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Configuration_OrchestrationAIAgentConfiguration_Locale")]
         public System.String OrchestrationAIAgentConfiguration_Locale { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter
+        /// <summary>
+        /// <para>
+        /// Maximum size in characters
+        /// of the merged context. Absent means the service merged-context default of 150000 characters
+        /// applies
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacters")]
+        public System.Int32? Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter { get; set; }
         #endregion
         
         #region Parameter Configuration_OrchestrationAIAgentConfiguration_MultiAgentConfiguration
@@ -731,6 +760,11 @@ namespace Amazon.PowerShell.Cmdlets.QC
             context.NoteTakingAIAgentConfiguration_NoteTakingAIGuardrailId = this.NoteTakingAIAgentConfiguration_NoteTakingAIGuardrailId;
             context.NoteTakingAIAgentConfiguration_NoteTakingAIPromptId = this.NoteTakingAIAgentConfiguration_NoteTakingAIPromptId;
             context.OrchestrationAIAgentConfiguration_ConnectInstanceArn = this.OrchestrationAIAgentConfiguration_ConnectInstanceArn;
+            if (this.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry != null)
+            {
+                context.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry = new List<Amazon.QConnect.Model.ContextConfigurationEntry>(this.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry);
+            }
+            context.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter = this.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter;
             if (this.Configuration_OrchestrationAIAgentConfiguration_InputSchema != null)
             {
                 context.Configuration_OrchestrationAIAgentConfiguration_InputSchema = new List<Amazon.Runtime.Documents.Document>(this.Configuration_OrchestrationAIAgentConfiguration_InputSchema);
@@ -1312,6 +1346,41 @@ namespace Amazon.PowerShell.Cmdlets.QC
                 requestConfiguration_configuration_OrchestrationAIAgentConfiguration.ToolConfigurations = requestConfiguration_configuration_OrchestrationAIAgentConfiguration_orchestrationAIAgentConfiguration_ToolConfiguration;
                 requestConfiguration_configuration_OrchestrationAIAgentConfigurationIsNull = false;
             }
+            Amazon.QConnect.Model.ContextConfiguration requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration = null;
+            
+             // populate ContextConfiguration
+            var requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfigurationIsNull = true;
+            requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration = new Amazon.QConnect.Model.ContextConfiguration();
+            List<Amazon.QConnect.Model.ContextConfigurationEntry> requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry = null;
+            if (cmdletContext.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry != null)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry = cmdletContext.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry;
+            }
+            if (requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry != null)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration.Entries = requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry;
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfigurationIsNull = false;
+            }
+            System.Int32? requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter = null;
+            if (cmdletContext.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter != null)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter = cmdletContext.Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter.Value;
+            }
+            if (requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter != null)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration.MaxMergedContextCharacters = requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter.Value;
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfigurationIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration should be set to null
+            if (requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfigurationIsNull)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration = null;
+            }
+            if (requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration != null)
+            {
+                requestConfiguration_configuration_OrchestrationAIAgentConfiguration.ContextConfiguration = requestConfiguration_configuration_OrchestrationAIAgentConfiguration_configuration_OrchestrationAIAgentConfiguration_ContextConfiguration;
+                requestConfiguration_configuration_OrchestrationAIAgentConfigurationIsNull = false;
+            }
              // determine if requestConfiguration_configuration_OrchestrationAIAgentConfiguration should be set to null
             if (requestConfiguration_configuration_OrchestrationAIAgentConfigurationIsNull)
             {
@@ -1421,6 +1490,8 @@ namespace Amazon.PowerShell.Cmdlets.QC
             public System.String NoteTakingAIAgentConfiguration_NoteTakingAIGuardrailId { get; set; }
             public System.String NoteTakingAIAgentConfiguration_NoteTakingAIPromptId { get; set; }
             public System.String OrchestrationAIAgentConfiguration_ConnectInstanceArn { get; set; }
+            public List<Amazon.QConnect.Model.ContextConfigurationEntry> Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry { get; set; }
+            public System.Int32? Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter { get; set; }
             public List<Amazon.Runtime.Documents.Document> Configuration_OrchestrationAIAgentConfiguration_InputSchema { get; set; }
             public System.String OrchestrationAIAgentConfiguration_Locale { get; set; }
             public List<Amazon.QConnect.Model.MultiAgentConfiguration> Configuration_OrchestrationAIAgentConfiguration_MultiAgentConfiguration { get; set; }

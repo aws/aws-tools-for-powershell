@@ -200,6 +200,17 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Boolean? EnableNetworkIsolation { get; set; }
         #endregion
         
+        #region Parameter TracingConfig_EnableTracing
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether tracing is enabled. Set to <c>true</c> to send traces to the log
+        /// group. If you don't specify <c>TracingConfig</c>, tracing is disabled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? TracingConfig_EnableTracing { get; set; }
+        #endregion
+        
         #region Parameter EndpointConfigName
         /// <summary>
         /// <para>
@@ -338,6 +349,17 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Int32? DataCaptureConfig_InitialSamplingPercentage { get; set; }
         #endregion
         
+        #region Parameter TracingConfig_InitialSamplingPercentage
+        /// <summary>
+        /// <para>
+        /// <para>The percentage of inference requests to trace. Valid values: <c>0</c> to <c>100</c>.
+        /// With <c>0</c>, SageMaker traces no requests.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? TracingConfig_InitialSamplingPercentage { get; set; }
+        #endregion
+        
         #region Parameter CaptureContentTypeHeader_JsonContentType
         /// <summary>
         /// <para>
@@ -397,6 +419,18 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String KmsKeyId { get; set; }
+        #endregion
+        
+        #region Parameter TracingConfig_KmsKeyId
+        /// <summary>
+        /// <para>
+        /// <para>The ID or ARN of the Key Management Service key that SageMaker uses to encrypt the
+        /// payloads that it delivers to <c>LargePayloadDeliveryS3Uri</c>. If you specify a key,
+        /// you also need to specify <c>LargePayloadDeliveryS3Uri</c>.</para><para>The <c>KmsKeyId</c> can be any of the following formats, in the endpoint's Region:</para><ul><li><para>Key ID – the unique identifier of the key</para></li><li><para>Key ARN – the Amazon Resource Name (ARN) of the key</para></li><li><para>Alias name – an alias for the key, starting with <c>alias/</c></para></li><li><para>Alias ARN – the ARN of the alias</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TracingConfig_KmsKeyId { get; set; }
         #endregion
         
         #region Parameter InferenceConfig_LabelAttribute
@@ -460,6 +494,19 @@ namespace Amazon.PowerShell.Cmdlets.SM
         [Alias("ExplainerConfig_ClarifyExplainerConfig_ShapConfig_TextConfig_Language")]
         [AWSConstantClassSource("Amazon.SageMaker.ClarifyTextLanguage")]
         public Amazon.SageMaker.ClarifyTextLanguage TextConfig_Language { get; set; }
+        #endregion
+        
+        #region Parameter TracingConfig_LargePayloadDeliveryS3Uri
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon S3 URI that SageMaker delivers large request and response payloads of traced
+        /// requests to. SageMaker truncates payloads larger than 512 KiB in the trace and delivers
+        /// the full payload to the specified S3 URI. If you don't specify one, only the truncated
+        /// payload is available.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TracingConfig_LargePayloadDeliveryS3Uri { get; set; }
         #endregion
         
         #region Parameter ClientConfig_MaxConcurrentInvocationsPerInstance
@@ -928,6 +975,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 context.Tag = new List<Amazon.SageMaker.Model.Tag>(this.Tag);
             }
+            context.TracingConfig_EnableTracing = this.TracingConfig_EnableTracing;
+            context.TracingConfig_InitialSamplingPercentage = this.TracingConfig_InitialSamplingPercentage;
+            context.TracingConfig_KmsKeyId = this.TracingConfig_KmsKeyId;
+            context.TracingConfig_LargePayloadDeliveryS3Uri = this.TracingConfig_LargePayloadDeliveryS3Uri;
             if (this.VpcConfig_SecurityGroupId != null)
             {
                 context.VpcConfig_SecurityGroupId = new List<System.String>(this.VpcConfig_SecurityGroupId);
@@ -1551,6 +1602,55 @@ namespace Amazon.PowerShell.Cmdlets.SM
                 request.Tags = cmdletContext.Tag;
             }
             
+             // populate TracingConfig
+            var requestTracingConfigIsNull = true;
+            request.TracingConfig = new Amazon.SageMaker.Model.TracingConfig();
+            System.Boolean? requestTracingConfig_tracingConfig_EnableTracing = null;
+            if (cmdletContext.TracingConfig_EnableTracing != null)
+            {
+                requestTracingConfig_tracingConfig_EnableTracing = cmdletContext.TracingConfig_EnableTracing.Value;
+            }
+            if (requestTracingConfig_tracingConfig_EnableTracing != null)
+            {
+                request.TracingConfig.EnableTracing = requestTracingConfig_tracingConfig_EnableTracing.Value;
+                requestTracingConfigIsNull = false;
+            }
+            System.Int32? requestTracingConfig_tracingConfig_InitialSamplingPercentage = null;
+            if (cmdletContext.TracingConfig_InitialSamplingPercentage != null)
+            {
+                requestTracingConfig_tracingConfig_InitialSamplingPercentage = cmdletContext.TracingConfig_InitialSamplingPercentage.Value;
+            }
+            if (requestTracingConfig_tracingConfig_InitialSamplingPercentage != null)
+            {
+                request.TracingConfig.InitialSamplingPercentage = requestTracingConfig_tracingConfig_InitialSamplingPercentage.Value;
+                requestTracingConfigIsNull = false;
+            }
+            System.String requestTracingConfig_tracingConfig_KmsKeyId = null;
+            if (cmdletContext.TracingConfig_KmsKeyId != null)
+            {
+                requestTracingConfig_tracingConfig_KmsKeyId = cmdletContext.TracingConfig_KmsKeyId;
+            }
+            if (requestTracingConfig_tracingConfig_KmsKeyId != null)
+            {
+                request.TracingConfig.KmsKeyId = requestTracingConfig_tracingConfig_KmsKeyId;
+                requestTracingConfigIsNull = false;
+            }
+            System.String requestTracingConfig_tracingConfig_LargePayloadDeliveryS3Uri = null;
+            if (cmdletContext.TracingConfig_LargePayloadDeliveryS3Uri != null)
+            {
+                requestTracingConfig_tracingConfig_LargePayloadDeliveryS3Uri = cmdletContext.TracingConfig_LargePayloadDeliveryS3Uri;
+            }
+            if (requestTracingConfig_tracingConfig_LargePayloadDeliveryS3Uri != null)
+            {
+                request.TracingConfig.LargePayloadDeliveryS3Uri = requestTracingConfig_tracingConfig_LargePayloadDeliveryS3Uri;
+                requestTracingConfigIsNull = false;
+            }
+             // determine if request.TracingConfig should be set to null
+            if (requestTracingConfigIsNull)
+            {
+                request.TracingConfig = null;
+            }
+            
              // populate VpcConfig
             var requestVpcConfigIsNull = true;
             request.VpcConfig = new Amazon.SageMaker.Model.VpcConfig();
@@ -1680,6 +1780,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public List<Amazon.SageMaker.Model.ProductionVariant> ProductionVariant { get; set; }
             public List<Amazon.SageMaker.Model.ProductionVariant> ShadowProductionVariant { get; set; }
             public List<Amazon.SageMaker.Model.Tag> Tag { get; set; }
+            public System.Boolean? TracingConfig_EnableTracing { get; set; }
+            public System.Int32? TracingConfig_InitialSamplingPercentage { get; set; }
+            public System.String TracingConfig_KmsKeyId { get; set; }
+            public System.String TracingConfig_LargePayloadDeliveryS3Uri { get; set; }
             public List<System.String> VpcConfig_SecurityGroupId { get; set; }
             public List<System.String> VpcConfig_Subnet { get; set; }
             public System.Func<Amazon.SageMaker.Model.CreateEndpointConfigResponse, NewSMEndpointConfigCmdlet, object> Select { get; set; } =

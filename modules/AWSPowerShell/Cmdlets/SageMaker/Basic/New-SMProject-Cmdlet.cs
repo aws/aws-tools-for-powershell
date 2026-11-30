@@ -30,8 +30,16 @@ using Amazon.SageMaker.Model;
 namespace Amazon.PowerShell.Cmdlets.SM
 {
     /// <summary>
-    /// Creates a machine learning (ML) project that can contain one or more templates that
-    /// set up an ML pipeline from training to deploying an approved model.
+    /// Creates a machine learning (ML) project. You can create the following types of projects:
+    /// 
+    ///  <ul><li><para><c>CLASSIC</c> - A project that contains one or more templates that set up an ML
+    /// pipeline from training to deploying an approved model. To create a <c>CLASSIC</c>
+    /// project, specify <c>ServiceCatalogProvisioningDetails</c> or <c>TemplateProviders</c>.
+    /// </para></li><li><para><c>STANDARD</c> - A project that SageMaker sets up with an Amazon Web Services CodeCommit
+    /// repository and a leaderboard. To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>.
+    /// </para></li></ul><para><c>STANDARD</c> projects are available only in the US East (N. Virginia) and US West
+    /// (Oregon) Regions.
+    /// </para>
     /// </summary>
     [Cmdlet("New", "SMProject", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SageMaker.Model.CreateProjectResponse")]
@@ -44,6 +52,17 @@ namespace Amazon.PowerShell.Cmdlets.SM
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter ProjectConfig_LeaderboardArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of an existing leaderboard to use for the project.
+        /// If you don't specify a leaderboard, SageMaker creates one.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProjectConfig_LeaderboardArn { get; set; }
+        #endregion
         
         #region Parameter ServiceCatalogProvisioningDetails_PathId
         /// <summary>
@@ -117,6 +136,16 @@ namespace Amazon.PowerShell.Cmdlets.SM
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("ServiceCatalogProvisioningDetails_ProvisioningParameters")]
         public Amazon.SageMaker.Model.ProvisioningParameter[] ServiceCatalogProvisioningDetails_ProvisioningParameter { get; set; }
+        #endregion
+        
+        #region Parameter ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName
+        /// <summary>
+        /// <para>
+        /// <para>The name of an existing CodeCommit repository in your account.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName { get; set; }
         #endregion
         
         #region Parameter Tag
@@ -201,6 +230,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
                 context.Select = CreateSelectDelegate<Amazon.SageMaker.Model.CreateProjectResponse, NewSMProjectCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.ProjectConfig_LeaderboardArn = this.ProjectConfig_LeaderboardArn;
+            context.ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName = this.ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName;
             context.ProjectDescription = this.ProjectDescription;
             context.ProjectName = this.ProjectName;
             #if MODULAR
@@ -240,6 +271,65 @@ namespace Amazon.PowerShell.Cmdlets.SM
             // create request
             var request = new Amazon.SageMaker.Model.CreateProjectRequest();
             
+            
+             // populate ProjectConfig
+            var requestProjectConfigIsNull = true;
+            request.ProjectConfig = new Amazon.SageMaker.Model.ProjectConfig();
+            System.String requestProjectConfig_projectConfig_LeaderboardArn = null;
+            if (cmdletContext.ProjectConfig_LeaderboardArn != null)
+            {
+                requestProjectConfig_projectConfig_LeaderboardArn = cmdletContext.ProjectConfig_LeaderboardArn;
+            }
+            if (requestProjectConfig_projectConfig_LeaderboardArn != null)
+            {
+                request.ProjectConfig.LeaderboardArn = requestProjectConfig_projectConfig_LeaderboardArn;
+                requestProjectConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.RepositoryConfig requestProjectConfig_projectConfig_RepositoryConfig = null;
+            
+             // populate RepositoryConfig
+            var requestProjectConfig_projectConfig_RepositoryConfigIsNull = true;
+            requestProjectConfig_projectConfig_RepositoryConfig = new Amazon.SageMaker.Model.RepositoryConfig();
+            Amazon.SageMaker.Model.CodeCommitConfig requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig = null;
+            
+             // populate CodeCommitConfig
+            var requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfigIsNull = true;
+            requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig = new Amazon.SageMaker.Model.CodeCommitConfig();
+            System.String requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig_projectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName = null;
+            if (cmdletContext.ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName != null)
+            {
+                requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig_projectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName = cmdletContext.ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName;
+            }
+            if (requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig_projectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName != null)
+            {
+                requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig.RepositoryName = requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig_projectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName;
+                requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfigIsNull = false;
+            }
+             // determine if requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig should be set to null
+            if (requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfigIsNull)
+            {
+                requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig = null;
+            }
+            if (requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig != null)
+            {
+                requestProjectConfig_projectConfig_RepositoryConfig.CodeCommitConfig = requestProjectConfig_projectConfig_RepositoryConfig_projectConfig_RepositoryConfig_CodeCommitConfig;
+                requestProjectConfig_projectConfig_RepositoryConfigIsNull = false;
+            }
+             // determine if requestProjectConfig_projectConfig_RepositoryConfig should be set to null
+            if (requestProjectConfig_projectConfig_RepositoryConfigIsNull)
+            {
+                requestProjectConfig_projectConfig_RepositoryConfig = null;
+            }
+            if (requestProjectConfig_projectConfig_RepositoryConfig != null)
+            {
+                request.ProjectConfig.RepositoryConfig = requestProjectConfig_projectConfig_RepositoryConfig;
+                requestProjectConfigIsNull = false;
+            }
+             // determine if request.ProjectConfig should be set to null
+            if (requestProjectConfigIsNull)
+            {
+                request.ProjectConfig = null;
+            }
             if (cmdletContext.ProjectDescription != null)
             {
                 request.ProjectDescription = cmdletContext.ProjectDescription;
@@ -360,6 +450,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.String ProjectConfig_LeaderboardArn { get; set; }
+            public System.String ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName { get; set; }
             public System.String ProjectDescription { get; set; }
             public System.String ProjectName { get; set; }
             public System.String ServiceCatalogProvisioningDetails_PathId { get; set; }

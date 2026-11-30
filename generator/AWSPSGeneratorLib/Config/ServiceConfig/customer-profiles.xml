@@ -35,6 +35,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetIntentForProfile" OutputProperty="*" Verb="Get" Noun="IntentForProfileBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="BatchGetProfile" OutputProperty="*" Verb="Get" Noun="GetProfile" PipelineParameter="DomainName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -181,6 +185,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteIntentDefinition" Verb="Remove" Noun="IntentDefinition" ShouldProcessTarget="DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteProfile" OutputProperty="Message" Verb="Remove" Noun="Profile" ShouldProcessTarget="ProfileId" PipelineParameter="ProfileId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -266,6 +274,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetIntegration" OutputProperty="*" Verb="Get" Noun="Integration" PipelineParameter="DomainName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetIntentDefinition" OutputProperty="*" Verb="Get" Noun="IntentDefinition" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -389,6 +401,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListIntentTypes" OutputProperty="Items" Verb="Get" Noun="IntentTypeList" PipelineParameter="IntentDomain" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListObjectTypeAttributes" OutputProperty="Items" Verb="Get" Noun="ObjectTypeAttributeList" PipelineParameter="ObjectTypeName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -488,6 +504,10 @@
                 <Param Name="FlowDefinition_TriggerConfig_TriggerProperties_Scheduled_Timezone" NewName="Scheduled_Timezone" />
                 <Param Name="FlowDefinition_TriggerConfig_TriggerType" NewName="TriggerConfig_TriggerType" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutIntentDefinition" OutputProperty="*" Verb="Write" Noun="IntentDefinition" ShouldProcessTarget="DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutProfileObject" OutputProperty="ProfileObjectUniqueKey" Verb="Write" Noun="ProfileObject" ShouldProcessTarget="Object" PipelineParameter="ObjectTypeName" NoPipelineParameter="false" LegacyV4Pagination="true">

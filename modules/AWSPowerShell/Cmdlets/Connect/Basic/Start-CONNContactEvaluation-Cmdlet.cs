@@ -64,6 +64,27 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public System.String ContactId { get; set; }
         #endregion
         
+        #region Parameter ContactParticipant_ContactParticipantId
+        /// <summary>
+        /// <para>
+        /// <para>The identifier for the contact participant.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ContactParticipant_ContactParticipantId { get; set; }
+        #endregion
+        
+        #region Parameter ContactParticipant_ContactParticipantRole
+        /// <summary>
+        /// <para>
+        /// <para>The role of the contact participant.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Connect.ContactParticipantRole")]
+        public Amazon.Connect.ContactParticipantRole ContactParticipant_ContactParticipantRole { get; set; }
+        #endregion
+        
         #region Parameter AutoEvaluationConfiguration_Enabled
         /// <summary>
         /// <para>
@@ -194,6 +215,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
                 WriteWarning("You are passing $null as a value for parameter ContactId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ContactParticipant_ContactParticipantId = this.ContactParticipant_ContactParticipantId;
+            context.ContactParticipant_ContactParticipantRole = this.ContactParticipant_ContactParticipantRole;
             context.EvaluationFormId = this.EvaluationFormId;
             #if MODULAR
             if (this.EvaluationFormId == null && ParameterWasBound(nameof(this.EvaluationFormId)))
@@ -258,6 +281,35 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (cmdletContext.ContactId != null)
             {
                 request.ContactId = cmdletContext.ContactId;
+            }
+            
+             // populate ContactParticipant
+            var requestContactParticipantIsNull = true;
+            request.ContactParticipant = new Amazon.Connect.Model.EvaluationContactParticipant();
+            System.String requestContactParticipant_contactParticipant_ContactParticipantId = null;
+            if (cmdletContext.ContactParticipant_ContactParticipantId != null)
+            {
+                requestContactParticipant_contactParticipant_ContactParticipantId = cmdletContext.ContactParticipant_ContactParticipantId;
+            }
+            if (requestContactParticipant_contactParticipant_ContactParticipantId != null)
+            {
+                request.ContactParticipant.ContactParticipantId = requestContactParticipant_contactParticipant_ContactParticipantId;
+                requestContactParticipantIsNull = false;
+            }
+            Amazon.Connect.ContactParticipantRole requestContactParticipant_contactParticipant_ContactParticipantRole = null;
+            if (cmdletContext.ContactParticipant_ContactParticipantRole != null)
+            {
+                requestContactParticipant_contactParticipant_ContactParticipantRole = cmdletContext.ContactParticipant_ContactParticipantRole;
+            }
+            if (requestContactParticipant_contactParticipant_ContactParticipantRole != null)
+            {
+                request.ContactParticipant.ContactParticipantRole = requestContactParticipant_contactParticipant_ContactParticipantRole;
+                requestContactParticipantIsNull = false;
+            }
+             // determine if request.ContactParticipant should be set to null
+            if (requestContactParticipantIsNull)
+            {
+                request.ContactParticipant = null;
             }
             if (cmdletContext.EvaluationFormId != null)
             {
@@ -329,6 +381,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public System.Boolean? AutoEvaluationConfiguration_Enabled { get; set; }
             public System.String ClientToken { get; set; }
             public System.String ContactId { get; set; }
+            public System.String ContactParticipant_ContactParticipantId { get; set; }
+            public Amazon.Connect.ContactParticipantRole ContactParticipant_ContactParticipantRole { get; set; }
             public System.String EvaluationFormId { get; set; }
             public System.String InstanceId { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }

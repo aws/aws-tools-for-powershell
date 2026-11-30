@@ -95,8 +95,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentInput_AwsBillingX402_Payload
         /// <summary>
         /// <para>
-        /// <para>The seller's x402 payment requirement for AWS Billing, passed unchanged as a JSON
-        /// object. The service reads the seller-signed quote token from <c>extra.quoteToken</c>
+        /// <para>The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged
+        /// as a JSON object. The service reads the seller-signed quote token from <c>extra.quoteToken</c>
         /// and returns a <c>ValidationException</c> if it is missing or invalid. Any change to
         /// the quote token invalidates its signature.</para>
         /// </para>
@@ -122,7 +122,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         /// payment types, specify the ID of a payment instrument that you created. For the <c>AWS_BILLING_X402</c>
         /// payment type, specify the service-managed instrument ID <c>aws.agentcorepayments.awsbilling.v1</c>.
         /// You don't create this instrument; it's available for any payment manager that has
-        /// an AWS Billing payment connector.</para>
+        /// an Amazon Web Services Billing payment connector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

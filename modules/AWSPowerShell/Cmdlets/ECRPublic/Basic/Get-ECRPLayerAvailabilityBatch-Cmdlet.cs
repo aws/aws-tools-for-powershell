@@ -105,6 +105,18 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         public System.String RepositoryName { get; set; }
         #endregion
         
+        #region Parameter RepositoryType
+        /// <summary>
+        /// <para>
+        /// <para>The type of the repository. If you don't specify a type, Amazon ECR uses <c>FREE</c>.
+        /// Valid values:</para><ul><li><para><c>FREE</c>: A free repository.</para></li><li><para><c>PREMIUM</c>: A premium repository that holds paid content.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ECRPublic.RepositoryType")]
+        public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is '*'.
@@ -153,6 +165,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 WriteWarning("You are passing $null as a value for parameter RepositoryName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.RepositoryType = this.RepositoryType;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -180,6 +193,10 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             if (cmdletContext.RepositoryName != null)
             {
                 request.RepositoryName = cmdletContext.RepositoryName;
+            }
+            if (cmdletContext.RepositoryType != null)
+            {
+                request.RepositoryType = cmdletContext.RepositoryType;
             }
             
             CmdletOutput output;
@@ -239,6 +256,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             public List<System.String> LayerDigest { get; set; }
             public System.String RegistryId { get; set; }
             public System.String RepositoryName { get; set; }
+            public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
             public System.Func<Amazon.ECRPublic.Model.BatchCheckLayerAvailabilityResponse, GetECRPLayerAvailabilityBatchCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

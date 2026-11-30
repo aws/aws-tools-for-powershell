@@ -24,6 +24,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AddCandidate" OutputProperty="CandidateId" Verb="Add" Noun="Candidate" ShouldProcessTarget="LeaderboardArn" PipelineParameter="LeaderboardArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AddInferenceGateway" OutputProperty="*" Verb="Add" Noun="InferenceGateway" ShouldProcessTarget="Name,ClusterArn,Identifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -555,6 +559,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateLeaderboard" OutputProperty="Arn" Verb="New" Noun="Leaderboard" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateMlflowApp" OutputProperty="Arn" Verb="New" Noun="MlflowApp" ShouldProcessTarget="Name,RoleArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -648,6 +656,10 @@
                 <Param Name="NetworkConfig_VpcConfig_SecurityGroupIds" NewName="VpcConfig_SecurityGroupId" />
                 <Param Name="NetworkConfig_VpcConfig_Subnets" NewName="VpcConfig_Subnet" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateModelMonitorConfig" OutputProperty="ModelMonitorConfigArn" Verb="New" Noun="ModelMonitorConfig" ShouldProcessTarget="ModelMonitorConfigName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateModelPackage" OutputProperty="ModelPackageArn" Verb="New" Noun="ModelPackage" ShouldProcessTarget="ModelPackageName" PipelineParameter="ModelPackageName" NoPipelineParameter="false" LegacyV4Pagination="true">
@@ -927,6 +939,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteCandidate" Verb="Remove" Noun="Candidate" ShouldProcessTarget="CandidateId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteCluster" OutputProperty="ClusterArn" Verb="Remove" Noun="Cluster" ShouldProcessTarget="ClusterName" PipelineParameter="ClusterName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1047,6 +1063,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteLeaderboard" Verb="Remove" Noun="Leaderboard" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteMlflowApp" OutputProperty="Arn" Verb="Remove" Noun="MlflowApp" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -1068,6 +1088,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteModelExplainabilityJobDefinition" Verb="Remove" Noun="ModelExplainabilityJobDefinition" ShouldProcessTarget="JobDefinitionName" PipelineParameter="JobDefinitionName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteModelMonitorConfig" Verb="Remove" Noun="ModelMonitorConfig" ShouldProcessTarget="ModelMonitorConfigNameOrArn" PipelineParameter="ModelMonitorConfigNameOrArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1515,6 +1539,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetCandidate" OutputProperty="*" Verb="Get" Noun="Candidate" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetCapacityReservationUsage" OutputProperty="*" Verb="Get" Noun="CapacityReservationUsage" PipelineParameter="SMCapacityReservationArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -1527,7 +1555,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetLeaderboard" OutputProperty="*" Verb="Get" Noun="Leaderboard" PipelineParameter="Arn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetLineageGroupPolicy" OutputProperty="*" Verb="Get" Noun="LineageGroupPolicy" PipelineParameter="LineageGroupName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetModelMonitorConfig" OutputProperty="*" Verb="Get" Noun="ModelMonitorConfig" PipelineParameter="ModelMonitorConfigNameOrArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetModelMonitorExecution" OutputProperty="*" Verb="Get" Noun="ModelMonitorExecution" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1594,6 +1634,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListAutoMLJobs" OutputProperty="AutoMLJobSummaries" Verb="Get" Noun="AutoMLJobList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCandidates" OutputProperty="Items" Verb="Get" Noun="CandidateList" PipelineParameter="LeaderboardArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1765,6 +1809,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListLeaderboards" OutputProperty="Items" Verb="Get" Noun="LeaderboardList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListLineageGroups" OutputProperty="LineageGroupSummaries" Verb="Get" Noun="LineageGroupList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -1798,6 +1846,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListModelMetadata" OutputProperty="ModelMetadataSummaries" Verb="Get" Noun="ModelMetadataList" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListModelMonitorConfigs" OutputProperty="ModelMonitorConfigSummaries" Verb="Get" Noun="ModelMonitorConfigList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListModelMonitorExecutions" OutputProperty="ModelMonitorExecutionSummaries" Verb="Get" Noun="ModelMonitorExecutionList" PipelineParameter="ModelMonitorConfigNameOrArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -2346,6 +2402,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateModelCard" OutputProperty="ModelCardArn" Verb="Update" Noun="ModelCard" ShouldProcessTarget="ModelCardName" PipelineParameter="ModelCardName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateModelMonitorConfig" OutputProperty="*" Verb="Update" Noun="ModelMonitorConfig" ShouldProcessTarget="ModelMonitorConfigNameOrArn" PipelineParameter="ModelMonitorConfigNameOrArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

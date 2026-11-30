@@ -76,6 +76,18 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.String NameContain { get; set; }
         #endregion
         
+        #region Parameter ProjectType
+        /// <summary>
+        /// <para>
+        /// <para>A filter that returns only projects of the specified type. A <c>CLASSIC</c> filter
+        /// also returns projects that have no project type.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.ProjectType")]
+        public Amazon.SageMaker.ProjectType ProjectType { get; set; }
+        #endregion
+        
         #region Parameter SortBy
         /// <summary>
         /// <para>
@@ -170,6 +182,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             context.MaxResult = this.MaxResult;
             context.NameContain = this.NameContain;
             context.NextToken = this.NextToken;
+            context.ProjectType = this.ProjectType;
             context.SortBy = this.SortBy;
             context.SortOrder = this.SortOrder;
             
@@ -205,6 +218,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (cmdletContext.NameContain != null)
             {
                 request.NameContains = cmdletContext.NameContain;
+            }
+            if (cmdletContext.ProjectType != null)
+            {
+                request.ProjectType = cmdletContext.ProjectType;
             }
             if (cmdletContext.SortBy != null)
             {
@@ -298,6 +315,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public System.Int32? MaxResult { get; set; }
             public System.String NameContain { get; set; }
             public System.String NextToken { get; set; }
+            public Amazon.SageMaker.ProjectType ProjectType { get; set; }
             public Amazon.SageMaker.ProjectSortBy SortBy { get; set; }
             public Amazon.SageMaker.ProjectSortOrder SortOrder { get; set; }
             public System.Func<Amazon.SageMaker.Model.ListProjectsResponse, GetSMProjectListCmdlet, object> Select { get; set; } =

@@ -19,6 +19,10 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="AuthorizePaymentIntent" OutputProperty="*" Verb="Approve" Noun="PaymentIntent" ShouldProcessTarget="PaymentIntentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="BatchCreateMemoryRecords" OutputProperty="*" Verb="New" Noun="BatchMemoryRecord" ShouldProcessTarget="MemoryId" PipelineParameter="MemoryId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -31,6 +35,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CancelPaymentIntent" OutputProperty="PaymentIntent" Verb="Stop" Noun="PaymentIntent" ShouldProcessTarget="PaymentIntentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CapturePaymentIntent" OutputProperty="*" Verb="Invoke" Noun="CapturePaymentIntent" ShouldProcessTarget="PaymentIntentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CompleteResourceTokenAuth" Verb="Complete" Noun="ResourceTokenAuth" ShouldProcessTarget="SessionUri" PipelineParameter="SessionUri" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -39,11 +51,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateBuyerApprovalUrl" OutputProperty="*" Verb="New" Noun="BuyerApprovalUrl" ShouldProcessTarget="PaymentIntentId,PaymentManagerArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateEvent" OutputProperty="Event" Verb="New" Noun="Event" ShouldProcessTarget="MemoryId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreatePaymentInstrument" OutputProperty="PaymentInstrument" Verb="New" Noun="PaymentInstrument" ShouldProcessTarget="PaymentConnectorId,PaymentManagerArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreatePaymentIntent" OutputProperty="PaymentIntent" Verb="New" Noun="PaymentIntent" ShouldProcessTarget="PaymentConnectorId,PaymentManagerArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -135,6 +155,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetPaymentIntent" OutputProperty="PaymentIntent" Verb="Get" Noun="PaymentIntent" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetPaymentSession" OutputProperty="PaymentSession" Verb="Get" Noun="PaymentSession" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -168,6 +192,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="IngestData" OutputProperty="SessionId" Verb="Start" Noun="Ingestion" ShouldProcessTarget="ActorId,MemoryId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="InitiatePaymentIntent" OutputProperty="*" Verb="Start" Noun="PaymentIntent" ShouldProcessTarget="PaymentIntentId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

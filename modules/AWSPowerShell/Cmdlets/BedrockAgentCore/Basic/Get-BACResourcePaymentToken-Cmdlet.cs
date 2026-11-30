@@ -66,6 +66,17 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         public System.Boolean? PaymentTokenRequest_CoinbaseCdpTokenRequest_IncludeWalletAuthToken { get; set; }
         #endregion
         
+        #region Parameter PaymentTokenRequest_PayPalTokenRequest
+        /// <summary>
+        /// <para>
+        /// Request for a short-lived PayPal OAuth2
+        /// access token.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.BedrockAgentCore.Model.PayPalTokenRequestInput PaymentTokenRequest_PayPalTokenRequest { get; set; }
+        #endregion
+        
         #region Parameter PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestBody
         /// <summary>
         /// <para>
@@ -154,6 +165,17 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         public System.String ResourceCredentialProviderName { get; set; }
         #endregion
         
+        #region Parameter PaymentTokenRequest_StripeTokenRequest
+        /// <summary>
+        /// <para>
+        /// Request for the Stripe restricted key
+        /// that the credential provider stores.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.BedrockAgentCore.Model.StripeTokenRequestInput PaymentTokenRequest_StripeTokenRequest { get; set; }
+        #endregion
+        
         #region Parameter WorkloadIdentityToken
         /// <summary>
         /// <para>
@@ -206,10 +228,12 @@ namespace Amazon.PowerShell.Cmdlets.BAC
             context.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestHost = this.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestHost;
             context.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestMethod = this.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestMethod;
             context.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestPath = this.PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestPath;
+            context.PaymentTokenRequest_PayPalTokenRequest = this.PaymentTokenRequest_PayPalTokenRequest;
             context.PaymentTokenRequest_StripePrivyTokenRequest_IncludeAuthorizationSignature = this.PaymentTokenRequest_StripePrivyTokenRequest_IncludeAuthorizationSignature;
             context.PaymentTokenRequest_StripePrivyTokenRequest_RequestBody = this.PaymentTokenRequest_StripePrivyTokenRequest_RequestBody;
             context.PaymentTokenRequest_StripePrivyTokenRequest_RequestHost = this.PaymentTokenRequest_StripePrivyTokenRequest_RequestHost;
             context.PaymentTokenRequest_StripePrivyTokenRequest_RequestPath = this.PaymentTokenRequest_StripePrivyTokenRequest_RequestPath;
+            context.PaymentTokenRequest_StripeTokenRequest = this.PaymentTokenRequest_StripeTokenRequest;
             context.ResourceCredentialProviderName = this.ResourceCredentialProviderName;
             #if MODULAR
             if (this.ResourceCredentialProviderName == null && ParameterWasBound(nameof(this.ResourceCredentialProviderName)))
@@ -244,6 +268,26 @@ namespace Amazon.PowerShell.Cmdlets.BAC
              // populate PaymentTokenRequest
             var requestPaymentTokenRequestIsNull = true;
             request.PaymentTokenRequest = new Amazon.BedrockAgentCore.Model.PaymentTokenRequestInput();
+            Amazon.BedrockAgentCore.Model.PayPalTokenRequestInput requestPaymentTokenRequest_paymentTokenRequest_PayPalTokenRequest = null;
+            if (cmdletContext.PaymentTokenRequest_PayPalTokenRequest != null)
+            {
+                requestPaymentTokenRequest_paymentTokenRequest_PayPalTokenRequest = cmdletContext.PaymentTokenRequest_PayPalTokenRequest;
+            }
+            if (requestPaymentTokenRequest_paymentTokenRequest_PayPalTokenRequest != null)
+            {
+                request.PaymentTokenRequest.PayPalTokenRequest = requestPaymentTokenRequest_paymentTokenRequest_PayPalTokenRequest;
+                requestPaymentTokenRequestIsNull = false;
+            }
+            Amazon.BedrockAgentCore.Model.StripeTokenRequestInput requestPaymentTokenRequest_paymentTokenRequest_StripeTokenRequest = null;
+            if (cmdletContext.PaymentTokenRequest_StripeTokenRequest != null)
+            {
+                requestPaymentTokenRequest_paymentTokenRequest_StripeTokenRequest = cmdletContext.PaymentTokenRequest_StripeTokenRequest;
+            }
+            if (requestPaymentTokenRequest_paymentTokenRequest_StripeTokenRequest != null)
+            {
+                request.PaymentTokenRequest.StripeTokenRequest = requestPaymentTokenRequest_paymentTokenRequest_StripeTokenRequest;
+                requestPaymentTokenRequestIsNull = false;
+            }
             Amazon.BedrockAgentCore.Model.StripePrivyTokenRequestInput requestPaymentTokenRequest_paymentTokenRequest_StripePrivyTokenRequest = null;
             
              // populate StripePrivyTokenRequest
@@ -437,10 +481,12 @@ namespace Amazon.PowerShell.Cmdlets.BAC
             public System.String PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestHost { get; set; }
             public Amazon.BedrockAgentCore.PaymentHttpMethodType PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestMethod { get; set; }
             public System.String PaymentTokenRequest_CoinbaseCdpTokenRequest_RequestPath { get; set; }
+            public Amazon.BedrockAgentCore.Model.PayPalTokenRequestInput PaymentTokenRequest_PayPalTokenRequest { get; set; }
             public System.Boolean? PaymentTokenRequest_StripePrivyTokenRequest_IncludeAuthorizationSignature { get; set; }
             public System.String PaymentTokenRequest_StripePrivyTokenRequest_RequestBody { get; set; }
             public System.String PaymentTokenRequest_StripePrivyTokenRequest_RequestHost { get; set; }
             public System.String PaymentTokenRequest_StripePrivyTokenRequest_RequestPath { get; set; }
+            public Amazon.BedrockAgentCore.Model.StripeTokenRequestInput PaymentTokenRequest_StripeTokenRequest { get; set; }
             public System.String ResourceCredentialProviderName { get; set; }
             public System.String WorkloadIdentityToken { get; set; }
             public System.Func<Amazon.BedrockAgentCore.Model.GetResourcePaymentTokenResponse, GetBACResourcePaymentTokenCmdlet, object> Select { get; set; } =

@@ -249,6 +249,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.ContactParticipantRole
+        "Start-CONNContactEvaluation/ContactParticipant_ContactParticipantRole"
+        {
+            $v = "AGENT","AI_AGENT","CUSTOMER","CUSTOM_BOT","LEX_BOT","SYSTEM"
+            break
+        }
+
         # Amazon.Connect.ContactRecordingType
         {
             ($_ -eq "Resume-CONNContactRecording/ContactRecordingType") -Or
@@ -367,6 +374,16 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.EvaluationFormAutomatedParticipantRole
+        {
+            ($_ -eq "New-CONNEvaluationForm/TargetConfiguration_AutomatedParticipantRole") -Or
+            ($_ -eq "Update-CONNEvaluationForm/TargetConfiguration_AutomatedParticipantRole")
+        }
+        {
+            $v = "AI_AGENT","LEX_BOT","SYSTEM"
+            break
+        }
+
         # Amazon.Connect.EvaluationFormLanguageCode
         {
             ($_ -eq "New-CONNEvaluationForm/LanguageConfiguration_FormLanguage") -Or
@@ -403,7 +420,7 @@ $CONN_Completers = {
             ($_ -eq "New-CONNRule/TriggerEventSource_EventSourceName")
         }
         {
-            $v = "OnAfterCallWorkAvailable","OnAfterChatWorkAvailable","OnAlertUpdate","OnCaseCreate","OnCaseUpdate","OnContactEvaluationSubmit","OnEmailAnalysisAvailable","OnMetricDataUpdate","OnPostCallAnalysisAvailable","OnPostChatAnalysisAvailable","OnRealTimeCallAnalysisAvailable","OnRealTimeChatAnalysisAvailable","OnSalesforceCaseCreate","OnSchedulePublish","OnScheduleTimeOffRequestActivity","OnScheduleUpdate","OnSlaBreach","OnZendeskTicketCreate","OnZendeskTicketStatusUpdate"
+            $v = "OnAfterCallWorkAvailable","OnAfterChatWorkAvailable","OnAIAgentLogAvailable","OnAlertUpdate","OnCaseCreate","OnCaseUpdate","OnContactEvaluationSubmit","OnEmailAnalysisAvailable","OnMetricDataUpdate","OnPostCallAnalysisAvailable","OnPostChatAnalysisAvailable","OnRealTimeCallAnalysisAvailable","OnRealTimeChatAnalysisAvailable","OnSalesforceCaseCreate","OnSchedulePublish","OnScheduleTimeOffRequestActivity","OnScheduleUpdate","OnSlaBreach","OnZendeskTicketCreate","OnZendeskTicketStatusUpdate"
             break
         }
 
@@ -626,6 +643,46 @@ $CONN_Completers = {
         }
         {
             $v = "AGENT","CUSTOMER","CUSTOM_BOT","SUPERVISOR","SYSTEM"
+            break
+        }
+
+        # Amazon.Connect.PersonaCommunicationStyle
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_CommunicationStyle") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_CommunicationStyle")
+        }
+        {
+            $v = "CONCISE","STANDARD","TERSE","VERBOSE"
+            break
+        }
+
+        # Amazon.Connect.PersonaCooperativeness
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_Cooperativeness") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_Cooperativeness")
+        }
+        {
+            $v = "COOPERATIVE","NEUTRAL","UNCOOPERATIVE"
+            break
+        }
+
+        # Amazon.Connect.PersonaEmotionalState
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_EmotionalState") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_EmotionalState")
+        }
+        {
+            $v = "ANGRY","ANXIOUS","CONFUSED","FRUSTRATED","HAPPY","NEUTRAL"
+            break
+        }
+
+        # Amazon.Connect.PersonaVoiceEngine
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_VoiceEngine") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_VoiceEngine")
+        }
+        {
+            $v = "GENERATIVE","NEURAL","STANDARD"
             break
         }
 
@@ -942,7 +999,7 @@ $CONN_Completers = {
         # Amazon.Connect.Visibility
         "Update-CONNWorkspaceVisibility/Visibility"
         {
-            $v = "ALL","ASSIGNED","NONE"
+            $v = "ALL","ASSIGNED","NONE","PUBLIC"
             break
         }
 
@@ -1010,6 +1067,7 @@ $CONN_map = @{
     "ContactFlowModuleState"=@("Get-CONNContactFlowModuleList")
     "ContactFlowState"=@("Update-CONNContactFlowMetadata")
     "ContactInteractionType"=@("Get-CONNEvaluationFormAIVersionList")
+    "ContactParticipant_ContactParticipantRole"=@("Start-CONNContactEvaluation")
     "ContactRecordingType"=@("Resume-CONNContactRecording","Stop-CONNContactRecording","Suspend-CONNContactRecording")
     "Content_Type"=@("Send-CONNOutboundWebNotification")
     "Customer_ScreenShare"=@("Start-CONNWebRTCContact")
@@ -1087,9 +1145,14 @@ $CONN_map = @{
     "StorageConfigKinesisVideoStreamConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigS3ConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StringCondition_ComparisonType"=@("Search-CONNAgentStatus","Search-CONNContactEvaluation","Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNDataTable","Search-CONNEmailAddress","Search-CONNEvaluationForm","Search-CONNHoursOfOperation","Search-CONNHoursOfOperationOverride","Search-CONNPredefinedAttribute","Search-CONNPrompt","Search-CONNQueue","Search-CONNQuickConnect","Search-CONNRoutingProfile","Search-CONNSecurityProfile","Search-CONNUser","Search-CONNUserHierarchyGroup","Search-CONNView","Search-CONNWorkspace","Search-CONNWorkspaceAssociation")
+    "SyntheticCustomerConfiguration_Persona_CommunicationStyle"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_Cooperativeness"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_EmotionalState"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_VoiceEngine"=@("New-CONNTestCase","Update-CONNTestCase")
     "SystemEndpoint_Type"=@("Update-CONNContact")
     "TagSearchCondition_TagKeyComparisonType"=@("Search-CONNResourceTag")
     "TagSearchCondition_TagValueComparisonType"=@("Search-CONNResourceTag")
+    "TargetConfiguration_AutomatedParticipantRole"=@("New-CONNEvaluationForm","Update-CONNEvaluationForm")
     "TargetConfiguration_ContactInteractionType"=@("New-CONNEvaluationForm","Update-CONNEvaluationForm")
     "Theme_Dark_Typography_FontFamily_Default"=@("New-CONNWorkspace","Update-CONNWorkspaceTheme")
     "Theme_Light_Typography_FontFamily_Default"=@("New-CONNWorkspace","Update-CONNWorkspaceTheme")

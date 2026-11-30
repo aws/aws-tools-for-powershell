@@ -45,6 +45,17 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter Description
+        /// <summary>
+        /// <para>
+        /// <para>A description of the public registry. This description is shown in the Amazon ECR
+        /// Public Gallery.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Description { get; set; }
+        #endregion
+        
         #region Parameter DisplayName
         /// <summary>
         /// <para>
@@ -55,6 +66,19 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
         public System.String DisplayName { get; set; }
+        #endregion
+        
+        #region Parameter LogoImageBlob
+        /// <summary>
+        /// <para>
+        /// <para>The base64-encoded logo image for the public registry. This logo is shown in the Amazon
+        /// ECR Public Gallery.</para>
+        /// </para>
+        /// <para>The cmdlet will automatically convert the supplied parameter of type string, string[], System.IO.FileInfo or System.IO.Stream to byte[] before supplying it to the service.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Amazon.PowerShell.Common.MemoryStreamParameterConverter]
+        public byte[] LogoImageBlob { get; set; }
         #endregion
         
         #region Parameter Select
@@ -103,7 +127,9 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 context.Select = CreateSelectDelegate<Amazon.ECRPublic.Model.PutRegistryCatalogDataResponse, WriteECRPRegistryCatalogDataCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.Description = this.Description;
             context.DisplayName = this.DisplayName;
+            context.LogoImageBlob = this.LogoImageBlob;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -116,36 +142,57 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         
         public object Execute(ExecutorContext context)
         {
-            var cmdletContext = context as CmdletContext;
-            // create request
-            var request = new Amazon.ECRPublic.Model.PutRegistryCatalogDataRequest();
+            System.IO.MemoryStream _LogoImageBlobStream = null;
             
-            if (cmdletContext.DisplayName != null)
-            {
-                request.DisplayName = cmdletContext.DisplayName;
-            }
-            
-            CmdletOutput output;
-            
-            // issue call
-            var client = Client ?? CreateClient(_CurrentCredentials, _RegionEndpoint);
             try
             {
-                var response = CallAWSServiceOperation(client, request);
-                object pipelineOutput = null;
-                pipelineOutput = cmdletContext.Select(response, this);
-                output = new CmdletOutput
+                var cmdletContext = context as CmdletContext;
+                // create request
+                var request = new Amazon.ECRPublic.Model.PutRegistryCatalogDataRequest();
+                
+                if (cmdletContext.Description != null)
                 {
-                    PipelineOutput = pipelineOutput,
-                    ServiceResponse = response
-                };
+                    request.Description = cmdletContext.Description;
+                }
+                if (cmdletContext.DisplayName != null)
+                {
+                    request.DisplayName = cmdletContext.DisplayName;
+                }
+                if (cmdletContext.LogoImageBlob != null)
+                {
+                    _LogoImageBlobStream = new System.IO.MemoryStream(cmdletContext.LogoImageBlob);
+                    request.LogoImageBlob = _LogoImageBlobStream;
+                }
+                
+                CmdletOutput output;
+                
+                // issue call
+                var client = Client ?? CreateClient(_CurrentCredentials, _RegionEndpoint);
+                try
+                {
+                    var response = CallAWSServiceOperation(client, request);
+                    object pipelineOutput = null;
+                    pipelineOutput = cmdletContext.Select(response, this);
+                    output = new CmdletOutput
+                    {
+                        PipelineOutput = pipelineOutput,
+                        ServiceResponse = response
+                    };
+                }
+                catch (Exception e)
+                {
+                    output = new CmdletOutput { ErrorResponse = e };
+                }
+                
+                return output;
             }
-            catch (Exception e)
+            finally
             {
-                output = new CmdletOutput { ErrorResponse = e };
+                if( _LogoImageBlobStream != null)
+                {
+                    _LogoImageBlobStream.Dispose();
+                }
             }
-            
-            return output;
         }
         
         public ExecutorContext CreateContext()
@@ -179,7 +226,9 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.String Description { get; set; }
             public System.String DisplayName { get; set; }
+            public byte[] LogoImageBlob { get; set; }
             public System.Func<Amazon.ECRPublic.Model.PutRegistryCatalogDataResponse, WriteECRPRegistryCatalogDataCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.RegistryCatalogData;
         }

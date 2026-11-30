@@ -73,6 +73,20 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public System.Boolean? AsDraft { get; set; }
         #endregion
         
+        #region Parameter TargetConfiguration_AutomatedParticipantRole
+        /// <summary>
+        /// <para>
+        /// <para>The role of the automated participant that this evaluation form targets. This applies
+        /// when the <c>ContactInteractionType</c> is <c>AUTOMATED</c>, and identifies which automated
+        /// participant the evaluation is for, such as an Amazon Lex bot (<c>LEX_BOT</c>), an
+        /// AI agent (<c>AI_AGENT</c>), or the system (<c>SYSTEM</c>).</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Connect.EvaluationFormAutomatedParticipantRole")]
+        public Amazon.Connect.EvaluationFormAutomatedParticipantRole TargetConfiguration_AutomatedParticipantRole { get; set; }
+        #endregion
+        
         #region Parameter TargetConfiguration_ContactInteractionType
         /// <summary>
         /// <para>
@@ -391,6 +405,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
                 context.ScoringStrategy_ScoreThreshold = new List<Amazon.Connect.Model.EvaluationFormScoreThreshold>(this.ScoringStrategy_ScoreThreshold);
             }
             context.ScoringStrategy_Status = this.ScoringStrategy_Status;
+            context.TargetConfiguration_AutomatedParticipantRole = this.TargetConfiguration_AutomatedParticipantRole;
             context.TargetConfiguration_ContactInteractionType = this.TargetConfiguration_ContactInteractionType;
             context.Title = this.Title;
             #if MODULAR
@@ -561,6 +576,16 @@ namespace Amazon.PowerShell.Cmdlets.CONN
              // populate TargetConfiguration
             var requestTargetConfigurationIsNull = true;
             request.TargetConfiguration = new Amazon.Connect.Model.EvaluationFormTargetConfiguration();
+            Amazon.Connect.EvaluationFormAutomatedParticipantRole requestTargetConfiguration_targetConfiguration_AutomatedParticipantRole = null;
+            if (cmdletContext.TargetConfiguration_AutomatedParticipantRole != null)
+            {
+                requestTargetConfiguration_targetConfiguration_AutomatedParticipantRole = cmdletContext.TargetConfiguration_AutomatedParticipantRole;
+            }
+            if (requestTargetConfiguration_targetConfiguration_AutomatedParticipantRole != null)
+            {
+                request.TargetConfiguration.AutomatedParticipantRole = requestTargetConfiguration_targetConfiguration_AutomatedParticipantRole;
+                requestTargetConfigurationIsNull = false;
+            }
             Amazon.Connect.ContactInteractionType requestTargetConfiguration_targetConfiguration_ContactInteractionType = null;
             if (cmdletContext.TargetConfiguration_ContactInteractionType != null)
             {
@@ -651,6 +676,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public Amazon.Connect.EvaluationFormScoringMode ScoringStrategy_Mode { get; set; }
             public List<Amazon.Connect.Model.EvaluationFormScoreThreshold> ScoringStrategy_ScoreThreshold { get; set; }
             public Amazon.Connect.EvaluationFormScoringStatus ScoringStrategy_Status { get; set; }
+            public Amazon.Connect.EvaluationFormAutomatedParticipantRole TargetConfiguration_AutomatedParticipantRole { get; set; }
             public Amazon.Connect.ContactInteractionType TargetConfiguration_ContactInteractionType { get; set; }
             public System.String Title { get; set; }
             public System.Func<Amazon.Connect.Model.UpdateEvaluationFormResponse, UpdateCONNEvaluationFormCmdlet, object> Select { get; set; } =

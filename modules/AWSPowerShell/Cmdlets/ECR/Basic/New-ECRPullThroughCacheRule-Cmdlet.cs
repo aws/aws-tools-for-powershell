@@ -51,7 +51,8 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that
-        /// identifies the credentials to authenticate to the upstream registry.</para>
+        /// identifies the credentials to authenticate to the upstream registry. You can't use
+        /// this parameter with the Amazon ECR Public Premium upstream registry.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -61,9 +62,11 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         #region Parameter CustomRoleArn
         /// <summary>
         /// <para>
-        /// <para>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate
-        /// to the ECR upstream registry. This role must be in the same account as the registry
-        /// that you are configuring.</para>
+        /// <para>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate
+        /// to the upstream registry. This role must be in the same account as the registry that
+        /// you are configuring.</para><para>For an Amazon ECR Public Premium upstream registry, specify this role together with
+        /// <c>upstreamRoleArn</c>. If you specify neither role, Amazon ECR uses its service-linked
+        /// role.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -116,7 +119,8 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// <para>
         /// <para>The registry URL of the upstream public registry to use as the source for the pull
         /// through cache rule. The following is the syntax to use for each supported upstream
-        /// registry.</para><ul><li><para>Amazon ECR (<c>ecr</c>) – <c>&lt;accountId&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com</c></para></li><li><para>Amazon ECR Public (<c>ecr-public</c>) – <c>public.ecr.aws</c></para></li><li><para>Docker Hub (<c>docker-hub</c>) – <c>registry-1.docker.io</c></para></li><li><para>GitHub Container Registry (<c>github-container-registry</c>) – <c>ghcr.io</c></para></li><li><para>GitLab Container Registry (<c>gitlab-container-registry</c>) – <c>registry.gitlab.com</c></para></li><li><para>Kubernetes (<c>k8s</c>) – <c>registry.k8s.io</c></para></li><li><para>Microsoft Azure Container Registry (<c>azure-container-registry</c>) – <c>&lt;custom&gt;.azurecr.io</c></para></li><li><para>Quay (<c>quay</c>) – <c>quay.io</c></para></li></ul>
+        /// registry.</para><ul><li><para>Amazon ECR (<c>ecr</c>) – <c>&lt;accountId&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com</c></para></li><li><para>Amazon ECR Public (<c>ecr-public</c>) – <c>public.ecr.aws</c></para></li><li><para>Amazon ECR Public Premium (<c>ecr-public-premium</c>) – <c>ecr-premium.aws.com</c>,
+        /// the registry endpoint for Amazon ECR Public Premium images</para></li><li><para>Docker Hub (<c>docker-hub</c>) – <c>registry-1.docker.io</c></para></li><li><para>GitHub Container Registry (<c>github-container-registry</c>) – <c>ghcr.io</c></para></li><li><para>GitLab Container Registry (<c>gitlab-container-registry</c>) – <c>registry.gitlab.com</c></para></li><li><para>Kubernetes (<c>k8s</c>) – <c>registry.k8s.io</c></para></li><li><para>Microsoft Azure Container Registry (<c>azure-container-registry</c>) – <c>&lt;custom&gt;.azurecr.io</c></para></li><li><para>Quay (<c>quay</c>) – <c>quay.io</c></para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -139,6 +143,19 @@ namespace Amazon.PowerShell.Cmdlets.ECR
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String UpstreamRepositoryPrefix { get; set; }
+        #endregion
+        
+        #region Parameter UpstreamRoleArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the IAM role in the <c>aws</c> partition that Amazon
+        /// ECR assumes through <c>customRoleArn</c> to authenticate to the Amazon ECR Public
+        /// Premium upstream registry. You can use this parameter only for the Amazon ECR Public
+        /// Premium upstream registry, and it requires <c>customRoleArn</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String UpstreamRoleArn { get; set; }
         #endregion
         
         #region Parameter Select
@@ -206,6 +223,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
             }
             #endif
             context.UpstreamRepositoryPrefix = this.UpstreamRepositoryPrefix;
+            context.UpstreamRoleArn = this.UpstreamRoleArn;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -249,6 +267,10 @@ namespace Amazon.PowerShell.Cmdlets.ECR
             if (cmdletContext.UpstreamRepositoryPrefix != null)
             {
                 request.UpstreamRepositoryPrefix = cmdletContext.UpstreamRepositoryPrefix;
+            }
+            if (cmdletContext.UpstreamRoleArn != null)
+            {
+                request.UpstreamRoleArn = cmdletContext.UpstreamRoleArn;
             }
             
             CmdletOutput output;
@@ -312,6 +334,7 @@ namespace Amazon.PowerShell.Cmdlets.ECR
             public Amazon.ECR.UpstreamRegistry UpstreamRegistry { get; set; }
             public System.String UpstreamRegistryUrl { get; set; }
             public System.String UpstreamRepositoryPrefix { get; set; }
+            public System.String UpstreamRoleArn { get; set; }
             public System.Func<Amazon.ECR.Model.CreatePullThroughCacheRuleResponse, NewECRPullThroughCacheRuleCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

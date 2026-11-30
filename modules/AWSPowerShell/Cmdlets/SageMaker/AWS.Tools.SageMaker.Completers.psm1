@@ -80,6 +80,16 @@ $SM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.SageMaker.AccessControlStatus
+        {
+            ($_ -eq "New-SMMlflowApp/AccessControlConfiguration_Status") -Or
+            ($_ -eq "Update-SMMlflowApp/AccessControlConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.SageMaker.AccountDefaultStatus
         {
             ($_ -eq "Get-SMMlflowAppList/AccountDefaultStatus") -Or
@@ -946,7 +956,7 @@ $SM_Completers = {
             ($_ -eq "Stop-SMJob/JobCategory")
         }
         {
-            $v = "AgentRFT","AgentRFTEvaluation","DataQualityEvaluation","DataTransformation","SyntheticDataGeneration"
+            $v = "AgentRFT","AgentRFTEvaluation","DataQualityEvaluation","DataTransformation","GapAnalysis","GenAIEvaluation","SyntheticDataGeneration"
             break
         }
 
@@ -978,6 +988,27 @@ $SM_Completers = {
         "Get-SMLabelingJobList/StatusEqual"
         {
             $v = "Completed","Failed","Initializing","InProgress","Stopped","Stopping"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardSortBy
+        "Get-SMCandidateList/SortBy"
+        {
+            $v = "CREATION_TIME","METRIC"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardSortOrder
+        "Get-SMCandidateList/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardType
+        "New-SMLeaderboard/Type"
+        {
+            $v = "CUSTOMER_MODEL"
             break
         }
 
@@ -1159,6 +1190,20 @@ $SM_Completers = {
         "Get-SMModelCardVersionList/SortBy"
         {
             $v = "Version"
+            break
+        }
+
+        # Amazon.SageMaker.ModelMonitorExecutionStatus
+        "Get-SMModelMonitorExecutionList/StatusEqual"
+        {
+            $v = "Completed","Failed","InProgress","Pending","Stopped","Stopping"
+            break
+        }
+
+        # Amazon.SageMaker.ModelMonitorTargetType
+        "Get-SMModelMonitorConfigList/TargetType"
+        {
+            $v = "BedrockModel","SageMakerEndpoint"
             break
         }
 
@@ -1480,6 +1525,13 @@ $SM_Completers = {
         "Get-SMProjectList/SortOrder"
         {
             $v = "Ascending","Descending"
+            break
+        }
+
+        # Amazon.SageMaker.ProjectType
+        "Get-SMProjectList/ProjectType"
+        {
+            $v = "CLASSIC","STANDARD"
             break
         }
 
@@ -2076,6 +2128,7 @@ $SM_Completers = {
 }
 
 $SM_map = @{
+    "AccessControlConfiguration_Status"=@("New-SMMlflowApp","Update-SMMlflowApp")
     "AccountDefaultStatus"=@("Get-SMMlflowAppList","New-SMMlflowApp","Update-SMMlflowApp")
     "ActivationState"=@("New-SMComputeQuota","Update-SMComputeQuota")
     "AdditionalS3DataSource_CompressionType"=@("New-SMAlgorithm")
@@ -2165,6 +2218,7 @@ $SM_map = @{
     "ProblemType"=@("New-SMAutoMLJob")
     "ProcessingResources_ClusterConfig_SelectedInstanceType"=@("New-SMProcessingJob")
     "Processor"=@("New-SMImageVersion","Update-SMImageVersion")
+    "ProjectType"=@("Get-SMProjectList")
     "Resource"=@("Get-SMSearchSuggestion","Search-SMResource")
     "ResourceSharingConfig_Strategy"=@("New-SMComputeQuota","Update-SMComputeQuota")
     "ResourceSpec_InstanceType"=@("New-SMApp")
@@ -2182,8 +2236,8 @@ $SM_map = @{
     "ServerlessJobConfig_JobType"=@("New-SMTrainingJob")
     "ServerlessJobConfig_Peft"=@("New-SMTrainingJob")
     "SkipModelValidation"=@("New-SMModelPackage")
-    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
-    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
+    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidateList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
+    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidateList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
     "SpaceSettings_AppType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_CodeEditorAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_JupyterLabAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
@@ -2197,7 +2251,7 @@ $SM_map = @{
     "Specification_SchedulingConfig_PlacementStrategy"=@("New-SMInferenceComponent","Update-SMInferenceComponent")
     "Status"=@("Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMComputeQuotaList","Get-SMInferenceRecommendationsJobStepList","Get-SMMlflowAppList","New-SMAction","Update-SMAction")
     "Status_PrimaryStatus"=@("New-SMTrialComponent","Update-SMTrialComponent")
-    "StatusEqual"=@("Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMCompilationJobList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMHyperParameterTuningJobList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMModelCardExportJobList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMProcessingJobList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingSessionList","Get-SMTransformJobList")
+    "StatusEqual"=@("Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMCompilationJobList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMHyperParameterTuningJobList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMModelCardExportJobList","Get-SMModelMonitorExecutionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMProcessingJobList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingSessionList","Get-SMTransformJobList")
     "StepType"=@("Get-SMInferenceRecommendationsJobStepList")
     "StoppingConditions_FlatInvocation"=@("New-SMInferenceRecommendationsJob")
     "StudioLifecycleConfigAppType"=@("New-SMStudioLifecycleConfig")
@@ -2208,6 +2262,7 @@ $SM_map = @{
     "TargetPlatform_Accelerator"=@("New-SMCompilationJob")
     "TargetPlatform_Arch"=@("New-SMCompilationJob")
     "TargetPlatform_Os"=@("New-SMCompilationJob")
+    "TargetType"=@("Get-SMModelMonitorConfigList")
     "TextConfig_Granularity"=@("New-SMEndpointConfig")
     "TextConfig_Language"=@("New-SMEndpointConfig")
     "ThroughputConfig_ThroughputMode"=@("New-SMFeatureGroup","Update-SMFeatureGroup")
@@ -2223,7 +2278,7 @@ $SM_map = @{
     "TrustedIdentityPropagationSettings_Status"=@("New-SMDomain","Update-SMDomain")
     "TtlDuration_Unit"=@("New-SMFeatureGroup","Update-SMFeatureGroup")
     "TuningObjective_Type"=@("New-SMHyperParameterTuningJob")
-    "Type"=@("Get-SMClusterOperationList","Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMPartnerApp")
+    "Type"=@("Get-SMClusterOperationList","Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMLeaderboard","New-SMPartnerApp")
     "UnifiedStudioSettings_StudioWebPortalAccess"=@("New-SMDomain","Update-SMDomain")
     "VendorGuidance"=@("New-SMImageVersion","Update-SMImageVersion")
     "WarmPoolStatusEqual"=@("Get-SMTrainingJobList")
@@ -2281,6 +2336,7 @@ $SM_SelectCompleters = {
 
 $SM_SelectMap = @{
     "Select"=@("Add-SMAssociation",
+               "Add-SMCandidate",
                "Add-SMInferenceGateway",
                "Add-SMResourceTag",
                "Register-SMTrialComponent",
@@ -2333,6 +2389,7 @@ $SM_SelectMap = @{
                "New-SMInferenceRouter",
                "New-SMJob",
                "New-SMLabelingJob",
+               "New-SMLeaderboard",
                "New-SMMlflowApp",
                "New-SMMlflowTrackingServer",
                "New-SMModel",
@@ -2340,6 +2397,7 @@ $SM_SelectMap = @{
                "New-SMModelCard",
                "New-SMModelCardExportJob",
                "New-SMModelExplainabilityJobDefinition",
+               "New-SMModelMonitorConfig",
                "New-SMModelPackage",
                "New-SMModelPackageGroup",
                "New-SMModelQualityJobDefinition",
@@ -2376,6 +2434,7 @@ $SM_SelectMap = @{
                "Remove-SMAppImageConfig",
                "Remove-SMArtifact",
                "Remove-SMAssociation",
+               "Remove-SMCandidate",
                "Remove-SMCluster",
                "Remove-SMClusterExtension",
                "Remove-SMClusterSchedulerConfig",
@@ -2406,12 +2465,14 @@ $SM_SelectMap = @{
                "Remove-SMInferenceExperiment",
                "Remove-SMInferenceRouter",
                "Remove-SMJob",
+               "Remove-SMLeaderboard",
                "Remove-SMMlflowApp",
                "Remove-SMMlflowTrackingServer",
                "Remove-SMModel",
                "Remove-SMModelBiasJobDefinition",
                "Remove-SMModelCard",
                "Remove-SMModelExplainabilityJobDefinition",
+               "Remove-SMModelMonitorConfig",
                "Remove-SMModelPackage",
                "Remove-SMModelPackageGroup",
                "Remove-SMModelPackageGroupPolicy",
@@ -2523,10 +2584,14 @@ $SM_SelectMap = @{
                "Unregister-SMTrialComponent",
                "Enable-SMSagemakerServicecatalogPortfolio",
                "Set-SMTrainingPlanExtension",
+               "Get-SMCandidate",
                "Get-SMCapacityReservationUsage",
                "Get-SMDeviceFleetReport",
                "Get-SMEndpointPolicy",
+               "Get-SMLeaderboard",
                "Get-SMLineageGroupPolicy",
+               "Get-SMModelMonitorConfig",
+               "Get-SMModelMonitorExecution",
                "Get-SMModelPackageGroupPolicy",
                "Get-SMSagemakerServicecatalogPortfolioStatus",
                "Get-SMScalingConfigurationRecommendation",
@@ -2543,6 +2608,7 @@ $SM_SelectMap = @{
                "Get-SMArtifactList",
                "Get-SMAssociationList",
                "Get-SMAutoMLJobList",
+               "Get-SMCandidateList",
                "Get-SMCandidatesForAutoMLJobList",
                "Get-SMCapacityReservationList",
                "Get-SMClusterEventList",
@@ -2585,6 +2651,7 @@ $SM_SelectMap = @{
                "Get-SMJobSchemaVersionList",
                "Get-SMLabelingJobList",
                "Get-SMLabelingJobListForWorkteam",
+               "Get-SMLeaderboardList",
                "Get-SMLineageGroupList",
                "Get-SMMlflowAppList",
                "Get-SMMlflowTrackingServerList",
@@ -2594,6 +2661,8 @@ $SM_SelectMap = @{
                "Get-SMModelCardVersionList",
                "Get-SMModelExplainabilityJobDefinitionList",
                "Get-SMModelMetadataList",
+               "Get-SMModelMonitorConfigList",
+               "Get-SMModelMonitorExecutionList",
                "Get-SMModelPackageGroupList",
                "Get-SMModelPackageList",
                "Get-SMModelQualityJobDefinitionList",
@@ -2701,6 +2770,7 @@ $SM_SelectMap = @{
                "Update-SMMlflowApp",
                "Update-SMMlflowTrackingServer",
                "Update-SMModelCard",
+               "Update-SMModelMonitorConfig",
                "Update-SMModelPackage",
                "Update-SMMonitoringAlert",
                "Update-SMMonitoringSchedule",

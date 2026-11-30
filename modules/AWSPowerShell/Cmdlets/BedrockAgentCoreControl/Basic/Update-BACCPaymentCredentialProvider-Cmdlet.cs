@@ -44,6 +44,19 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion
+        /// <summary>
+        /// <para>
+        /// The Amazon Pay region the merchant's authorization
+        /// token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and
+        /// the x-amz-pay-region value.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.AmazonPayRegionType")]
+        public Amazon.BedrockAgentCoreControl.AmazonPayRegionType ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion { get; set; }
+        #endregion
+        
         #region Parameter ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeyId
         /// <summary>
         /// <para>
@@ -143,6 +156,63 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeySource { get; set; }
         #endregion
         
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken
+        /// <summary>
+        /// <para>
+        /// Inline MWSAuthToken or delegated authorization
+        /// token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores
+        /// it as given and exchanges an MWSAuthToken at vend.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource
+        /// <summary>
+        /// <para>
+        /// Where the authorization token
+        /// is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.SecretSourceType")]
+        public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientId
+        /// <summary>
+        /// <para>
+        /// PayPal REST app client ID.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_PayPalConfiguration_ClientId { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientSecret
+        /// <summary>
+        /// <para>
+        /// Inline client secret. AgentCore stores it
+        /// for you (clientSecretSource MANAGED). Mutually exclusive with clientSecretConfig.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecret { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource
+        /// <summary>
+        /// <para>
+        /// Where the client secret is stored:
+        /// MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.SecretSourceType")]
+        public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource { get; set; }
+        #endregion
+        
         #region Parameter CredentialProviderVendor
         /// <summary>
         /// <para>
@@ -158,6 +228,39 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PaymentCredentialProviderVendorType")]
         public Amazon.BedrockAgentCoreControl.PaymentCredentialProviderVendorType CredentialProviderVendor { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_Environment
+        /// <summary>
+        /// <para>
+        /// Amazon Pay environment: LIVE or SANDBOX.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType")]
+        public Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType ProviderConfigurationInput_AmazonPayConfiguration_Environment { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_Environment
+        /// <summary>
+        /// <para>
+        /// PayPal environment: LIVE or SANDBOX.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PayPalEnvironmentType")]
+        public Amazon.BedrockAgentCoreControl.PayPalEnvironmentType ProviderConfigurationInput_PayPalConfiguration_Environment { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey
+        /// <summary>
+        /// <para>
+        /// <para>The JSON key used to extract the secret value from the Amazon Web Services Secrets
+        /// Manager secret.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey { get; set; }
         #endregion
         
         #region Parameter ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretConfig_JsonKey
@@ -182,6 +285,28 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_JsonKey { get; set; }
         #endregion
         
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey
+        /// <summary>
+        /// <para>
+        /// <para>The JSON key used to extract the secret value from the Amazon Web Services Secrets
+        /// Manager secret.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey
+        /// <summary>
+        /// <para>
+        /// <para>The JSON key used to extract the secret value from the Amazon Web Services Secrets
+        /// Manager secret.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey { get; set; }
+        #endregion
+        
         #region Parameter ProviderConfigurationInput_StripePrivyConfiguration_AppSecretConfig_JsonKey
         /// <summary>
         /// <para>
@@ -204,6 +329,17 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeyConfig_JsonKey { get; set; }
         #endregion
         
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_MerchantId
+        /// <summary>
+        /// <para>
+        /// Amazon Pay merchant ID (Seller ID) of the merchant
+        /// account.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_AmazonPayConfiguration_MerchantId { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -219,6 +355,54 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String Name { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_StripeConfiguration_PublishableKey
+        /// <summary>
+        /// <para>
+        /// Stripe publishable key (pk_live_* or pk_test_*).
+        /// Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider
+        /// record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_
+        /// with rk_test_, pk_live_ with rk_live_).
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_StripeConfiguration_PublishableKey { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_StripeConfiguration_RestrictedKey
+        /// <summary>
+        /// <para>
+        /// The restricted key value, supplied inline.
+        /// Use this when AgentCore should own the secret (MANAGED): the service stores the value
+        /// in a service-linked Secrets Manager secret. Mutually exclusive with restrictedKeyConfig.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKey { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource
+        /// <summary>
+        /// <para>
+        /// Who owns the Secrets Manager secret:
+        /// MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey
+        /// inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.SecretSourceType")]
+        public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Amazon Web Services Secrets Manager secret that stores the secret value.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId { get; set; }
         #endregion
         
         #region Parameter ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretConfig_SecretId
@@ -241,6 +425,26 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_SecretId { get; set; }
         #endregion
         
+        #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Amazon Web Services Secrets Manager secret that stores the secret value.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Amazon Web Services Secrets Manager secret that stores the secret value.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId { get; set; }
+        #endregion
+        
         #region Parameter ProviderConfigurationInput_StripePrivyConfiguration_AppSecretConfig_SecretId
         /// <summary>
         /// <para>
@@ -259,6 +463,16 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeyConfig_SecretId { get; set; }
+        #endregion
+        
+        #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_StoreId
+        /// <summary>
+        /// <para>
+        /// Amazon Pay client store ID of the merchant's store.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfigurationInput_AmazonPayConfiguration_StoreId { get; set; }
         #endregion
         
         #region Parameter ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecret
@@ -344,6 +558,14 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion = this.ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken = this.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey = this.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId = this.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource = this.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_Environment = this.ProviderConfigurationInput_AmazonPayConfiguration_Environment;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_MerchantId = this.ProviderConfigurationInput_AmazonPayConfiguration_MerchantId;
+            context.ProviderConfigurationInput_AmazonPayConfiguration_StoreId = this.ProviderConfigurationInput_AmazonPayConfiguration_StoreId;
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeyId = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeyId;
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecret = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecret;
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretConfig_JsonKey = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretConfig_JsonKey;
@@ -353,6 +575,17 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_JsonKey = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_JsonKey;
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_SecretId = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_SecretId;
             context.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource = this.ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource;
+            context.ProviderConfigurationInput_PayPalConfiguration_ClientId = this.ProviderConfigurationInput_PayPalConfiguration_ClientId;
+            context.ProviderConfigurationInput_PayPalConfiguration_ClientSecret = this.ProviderConfigurationInput_PayPalConfiguration_ClientSecret;
+            context.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey = this.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey;
+            context.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId = this.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId;
+            context.ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource = this.ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource;
+            context.ProviderConfigurationInput_PayPalConfiguration_Environment = this.ProviderConfigurationInput_PayPalConfiguration_Environment;
+            context.ProviderConfigurationInput_StripeConfiguration_PublishableKey = this.ProviderConfigurationInput_StripeConfiguration_PublishableKey;
+            context.ProviderConfigurationInput_StripeConfiguration_RestrictedKey = this.ProviderConfigurationInput_StripeConfiguration_RestrictedKey;
+            context.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey = this.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey;
+            context.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId = this.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId;
+            context.ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource = this.ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource;
             context.ProviderConfigurationInput_StripePrivyConfiguration_AppId = this.ProviderConfigurationInput_StripePrivyConfiguration_AppId;
             context.ProviderConfigurationInput_StripePrivyConfiguration_AppSecret = this.ProviderConfigurationInput_StripePrivyConfiguration_AppSecret;
             context.ProviderConfigurationInput_StripePrivyConfiguration_AppSecretConfig_JsonKey = this.ProviderConfigurationInput_StripePrivyConfiguration_AppSecretConfig_JsonKey;
@@ -391,6 +624,286 @@ namespace Amazon.PowerShell.Cmdlets.BACC
              // populate ProviderConfigurationInput
             var requestProviderConfigurationInputIsNull = true;
             request.ProviderConfigurationInput = new Amazon.BedrockAgentCoreControl.Model.PaymentProviderConfigurationInput();
+            Amazon.BedrockAgentCoreControl.Model.StripeConfigurationInput requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration = null;
+            
+             // populate StripeConfiguration
+            var requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration = new Amazon.BedrockAgentCoreControl.Model.StripeConfigurationInput();
+            System.String requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_PublishableKey = null;
+            if (cmdletContext.ProviderConfigurationInput_StripeConfiguration_PublishableKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_PublishableKey = cmdletContext.ProviderConfigurationInput_StripeConfiguration_PublishableKey;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_PublishableKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration.PublishableKey = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_PublishableKey;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKey = null;
+            if (cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKey = cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKey;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration.RestrictedKey = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKey;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.SecretSourceType requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeySource = null;
+            if (cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeySource = cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeySource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration.RestrictedKeySource = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeySource;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.SecretReference requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig = null;
+            
+             // populate RestrictedKeyConfig
+            var requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfigIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig = new Amazon.BedrockAgentCoreControl.Model.SecretReference();
+            System.String requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey = null;
+            if (cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey = cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig.JsonKey = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfigIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId = null;
+            if (cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId = cmdletContext.ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig.SecretId = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfigIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfigIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration.RestrictedKeyConfig = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration_providerConfigurationInput_StripeConfiguration_RestrictedKeyConfig;
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfigurationIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration != null)
+            {
+                request.ProviderConfigurationInput.StripeConfiguration = requestProviderConfigurationInput_providerConfigurationInput_StripeConfiguration;
+                requestProviderConfigurationInputIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.PayPalConfigurationInput requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration = null;
+            
+             // populate PayPalConfiguration
+            var requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration = new Amazon.BedrockAgentCoreControl.Model.PayPalConfigurationInput();
+            System.String requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientId = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientId = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration.ClientId = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientId;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecret = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecret != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecret = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecret;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecret != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration.ClientSecret = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecret;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.SecretSourceType requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretSource = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretSource = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretSource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration.ClientSecretSource = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretSource;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.PayPalEnvironmentType requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_Environment = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_Environment != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_Environment = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_Environment;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_Environment != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration.Environment = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_Environment;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.SecretReference requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig = null;
+            
+             // populate ClientSecretConfig
+            var requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfigIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig = new Amazon.BedrockAgentCoreControl.Model.SecretReference();
+            System.String requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig.JsonKey = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfigIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId = null;
+            if (cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId = cmdletContext.ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig.SecretId = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfigIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfigIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration.ClientSecretConfig = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration_providerConfigurationInput_PayPalConfiguration_ClientSecretConfig;
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfigurationIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration != null)
+            {
+                request.ProviderConfigurationInput.PayPalConfiguration = requestProviderConfigurationInput_providerConfigurationInput_PayPalConfiguration;
+                requestProviderConfigurationInputIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.AmazonPayConfigurationInput requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration = null;
+            
+             // populate AmazonPayConfiguration
+            var requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration = new Amazon.BedrockAgentCoreControl.Model.AmazonPayConfigurationInput();
+            Amazon.BedrockAgentCoreControl.AmazonPayRegionType requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AmazonPayRegion = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AmazonPayRegion = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AmazonPayRegion != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.AmazonPayRegion = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AmazonPayRegion;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationToken = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationToken = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationToken != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.AuthorizationToken = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationToken;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.SecretSourceType requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.AuthorizationTokenSource = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_Environment = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_Environment != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_Environment = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_Environment;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_Environment != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.Environment = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_Environment;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_MerchantId = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_MerchantId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_MerchantId = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_MerchantId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_MerchantId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.MerchantId = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_MerchantId;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_StoreId = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_StoreId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_StoreId = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_StoreId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_StoreId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.StoreId = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_StoreId;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.SecretReference requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig = null;
+            
+             // populate AuthorizationTokenConfig
+            var requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfigIsNull = true;
+            requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig = new Amazon.BedrockAgentCoreControl.Model.SecretReference();
+            System.String requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig.JsonKey = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfigIsNull = false;
+            }
+            System.String requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId = null;
+            if (cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId = cmdletContext.ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig.SecretId = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfigIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfigIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig != null)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration.AuthorizationTokenConfig = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration_providerConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig;
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull = false;
+            }
+             // determine if requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration should be set to null
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfigurationIsNull)
+            {
+                requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration = null;
+            }
+            if (requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration != null)
+            {
+                request.ProviderConfigurationInput.AmazonPayConfiguration = requestProviderConfigurationInput_providerConfigurationInput_AmazonPayConfiguration;
+                requestProviderConfigurationInputIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.Model.CoinbaseCdpConfigurationInput requestProviderConfigurationInput_providerConfigurationInput_CoinbaseCdpConfiguration = null;
             
              // populate CoinbaseCdpConfiguration
@@ -733,6 +1246,14 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         {
             public Amazon.BedrockAgentCoreControl.PaymentCredentialProviderVendorType CredentialProviderVendor { get; set; }
             public System.String Name { get; set; }
+            public Amazon.BedrockAgentCoreControl.AmazonPayRegionType ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion { get; set; }
+            public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken { get; set; }
+            public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey { get; set; }
+            public System.String ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId { get; set; }
+            public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource { get; set; }
+            public Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType ProviderConfigurationInput_AmazonPayConfiguration_Environment { get; set; }
+            public System.String ProviderConfigurationInput_AmazonPayConfiguration_MerchantId { get; set; }
+            public System.String ProviderConfigurationInput_AmazonPayConfiguration_StoreId { get; set; }
             public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeyId { get; set; }
             public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecret { get; set; }
             public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretConfig_JsonKey { get; set; }
@@ -742,6 +1263,17 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_JsonKey { get; set; }
             public System.String ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretConfig_SecretId { get; set; }
             public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource { get; set; }
+            public System.String ProviderConfigurationInput_PayPalConfiguration_ClientId { get; set; }
+            public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecret { get; set; }
+            public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey { get; set; }
+            public System.String ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId { get; set; }
+            public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource { get; set; }
+            public Amazon.BedrockAgentCoreControl.PayPalEnvironmentType ProviderConfigurationInput_PayPalConfiguration_Environment { get; set; }
+            public System.String ProviderConfigurationInput_StripeConfiguration_PublishableKey { get; set; }
+            public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKey { get; set; }
+            public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey { get; set; }
+            public System.String ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId { get; set; }
+            public Amazon.BedrockAgentCoreControl.SecretSourceType ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource { get; set; }
             public System.String ProviderConfigurationInput_StripePrivyConfiguration_AppId { get; set; }
             public System.String ProviderConfigurationInput_StripePrivyConfiguration_AppSecret { get; set; }
             public System.String ProviderConfigurationInput_StripePrivyConfiguration_AppSecretConfig_JsonKey { get; set; }

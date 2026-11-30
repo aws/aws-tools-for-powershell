@@ -50,10 +50,8 @@ namespace Amazon.PowerShell.Cmdlets.CFN
         #region Parameter Filters_Category
         /// <summary>
         /// <para>
-        /// <para>The category of extensions to return.</para><ul><li><para><c>REGISTERED</c>: Private extensions that have been registered for this account
-        /// and Region.</para></li><li><para><c>ACTIVATED</c>: Public extensions that have been activated for this account and
-        /// Region.</para></li><li><para><c>THIRD_PARTY</c>: Extensions available for use from publishers other than Amazon.
-        /// This includes:</para><ul><li><para>Private extensions registered in the account.</para></li><li><para>Public extensions from publishers other than Amazon, whether activated or not.</para></li></ul></li><li><para><c>AWS_TYPES</c>: Extensions available for use from Amazon.</para></li></ul>
+        /// <para>The category of extensions to return.</para><dl><dt> REGISTERED </dt><dd><para>Private extensions that have been registered for this account and Region.</para></dd><dt> ACTIVATED </dt><dd><para>Public extensions that have been activated for this account and Region.</para></dd><dt> THIRD_PARTY </dt><dd><para>Extensions available for use from publishers other than Amazon. This includes:</para><ul><li><para>Private extensions registered in the account.</para></li><li><para>Public extensions from publishers other than Amazon, whether activated or not.</para></li></ul></dd><dt> AWS_TYPES </dt><dd><para>Extensions available for use from Amazon.</para></dd><dt> AWS_MANAGED </dt><dd><para>Hooks managed by Amazon. Use with <c>Type</c> set to <c>HOOK</c> and <c>Visibility</c>
+        /// set to <c>PUBLIC</c>.</para></dd></dl>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

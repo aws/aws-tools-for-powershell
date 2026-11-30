@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
     /// Beginning with Docker version 1.9, the Docker client compresses image layers before
     /// pushing them to a V2 Docker registry. The output of the <c>docker images</c> command
     /// shows the uncompressed image size. Therefore, it might return a larger image size
-    /// than the image sizes that are returned by <a>DescribeImages</a>.
+    /// than the image sizes that are returned by <c>DescribeImages</c>.
     /// </para></note><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
     /// </summary>
     [Cmdlet("Get", "ECRPImage")]
@@ -95,6 +95,18 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String RepositoryName { get; set; }
+        #endregion
+        
+        #region Parameter RepositoryType
+        /// <summary>
+        /// <para>
+        /// <para>The type of the repository. If you don't specify a type, Amazon ECR uses <c>FREE</c>.
+        /// Valid values:</para><ul><li><para><c>FREE</c>: A free repository.</para></li><li><para><c>PREMIUM</c>: A premium repository that holds paid content.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ECRPublic.RepositoryType")]
+        public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
         #endregion
         
         #region Parameter MaxResult
@@ -202,6 +214,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 WriteWarning("You are passing $null as a value for parameter RepositoryName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.RepositoryType = this.RepositoryType;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -235,6 +248,10 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             if (cmdletContext.RepositoryName != null)
             {
                 request.RepositoryName = cmdletContext.RepositoryName;
+            }
+            if (cmdletContext.RepositoryType != null)
+            {
+                request.RepositoryType = cmdletContext.RepositoryType;
             }
             
             // Initialize loop variant and commence piping
@@ -321,6 +338,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             public System.String NextToken { get; set; }
             public System.String RegistryId { get; set; }
             public System.String RepositoryName { get; set; }
+            public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
             public System.Func<Amazon.ECRPublic.Model.DescribeImagesResponse, GetECRPImageCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.ImageDetails;
         }

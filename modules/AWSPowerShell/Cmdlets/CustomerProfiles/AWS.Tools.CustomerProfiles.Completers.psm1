@@ -127,6 +127,16 @@ $CPF_Completers = {
             break
         }
 
+        # Amazon.CustomerProfiles.EventTriggerLogicalOperator
+        {
+            ($_ -eq "New-CPFEventTrigger/IntentFilterDefinition_LogicalOperator") -Or
+            ($_ -eq "Update-CPFEventTrigger/IntentFilterDefinition_LogicalOperator")
+        }
+        {
+            $v = "ALL","ANY","NONE"
+            break
+        }
+
         # Amazon.CustomerProfiles.Gender
         {
             ($_ -eq "New-CPFProfile/Gender") -Or
@@ -151,6 +161,19 @@ $CPF_Completers = {
         }
         {
             $v = "ALL","ANY","NONE"
+            break
+        }
+
+        # Amazon.CustomerProfiles.IntentDomain
+        {
+            ($_ -eq "Get-CPFIntentDefinition/IntentDomain") -Or
+            ($_ -eq "Get-CPFIntentForProfileBatch/IntentDomain") -Or
+            ($_ -eq "Get-CPFIntentTypeList/IntentDomain") -Or
+            ($_ -eq "Remove-CPFIntentDefinition/IntentDomain") -Or
+            ($_ -eq "Write-CPFIntentDefinition/IntentDomain")
+        }
+        {
+            $v = "DEFAULT"
             break
         }
 
@@ -315,6 +338,8 @@ $CPF_map = @{
     "DataFormat"=@("New-CPFSegmentSnapshot")
     "Filter_Include"=@("New-CPFCalculatedAttributeDefinition")
     "Gender"=@("New-CPFProfile","Update-CPFProfile")
+    "IntentDomain"=@("Get-CPFIntentDefinition","Get-CPFIntentForProfileBatch","Get-CPFIntentTypeList","Remove-CPFIntentDefinition","Write-CPFIntentDefinition")
+    "IntentFilterDefinition_LogicalOperator"=@("New-CPFEventTrigger","Update-CPFEventTrigger")
     "JobSchedule_DayOfTheWeek"=@("New-CPFDomain","Update-CPFDomain")
     "LayoutType"=@("New-CPFDomainLayout","Update-CPFDomainLayout")
     "LogicalOperator"=@("Search-CPFProfile")
@@ -390,6 +415,7 @@ $CPF_SelectMap = @{
     "Select"=@("Add-CPFProfileKey",
                "Add-CPFStreamForSegment",
                "Get-CPFGetCalculatedAttributeForProfile",
+               "Get-CPFIntentForProfileBatch",
                "Get-CPFGetProfile",
                "Write-CPFProfileObjectBatch",
                "New-CPFCalculatedAttributeDefinition",
@@ -413,6 +439,7 @@ $CPF_SelectMap = @{
                "Remove-CPFEventStream",
                "Remove-CPFEventTrigger",
                "Remove-CPFIntegration",
+               "Remove-CPFIntentDefinition",
                "Remove-CPFProfile",
                "Remove-CPFProfileKey",
                "Remove-CPFProfileObject",
@@ -435,6 +462,7 @@ $CPF_SelectMap = @{
                "Get-CPFEventTrigger",
                "Get-CPFIdentityResolutionJob",
                "Get-CPFIntegration",
+               "Get-CPFIntentDefinition",
                "Get-CPFMatch",
                "Get-CPFObjectTypeAttributeStatistic",
                "Get-CPFProfileHistoryRecord",
@@ -465,6 +493,7 @@ $CPF_SelectMap = @{
                "Get-CPFEventTriggerList",
                "Get-CPFIdentityResolutionJobList",
                "Get-CPFIntegrationList",
+               "Get-CPFIntentTypeList",
                "Get-CPFObjectTypeAttributeList",
                "Get-CPFObjectTypeAttributeValueList",
                "Get-CPFProfileAttributeValueList",
@@ -485,6 +514,7 @@ $CPF_SelectMap = @{
                "Merge-CPFProfile",
                "Write-CPFDomainObjectType",
                "Write-CPFIntegration",
+               "Write-CPFIntentDefinition",
                "Write-CPFProfileObject",
                "Write-CPFProfileObjectType",
                "Write-CPFSegmentSubscription",

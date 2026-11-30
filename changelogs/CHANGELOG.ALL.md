@@ -1,4 +1,96 @@
-﻿### 5.0.347 (2026-11-29 22:20Z)
+﻿### 5.0.348 (2026-11-30 07:14Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.14.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock AgentCore
+    * Added cmdlet Approve-BACPaymentIntent leveraging the AuthorizePaymentIntent service API.
+    * Added cmdlet Get-BACPaymentIntent leveraging the GetPaymentIntent service API.
+    * Added cmdlet Invoke-BACCapturePaymentIntent leveraging the CapturePaymentIntent service API.
+    * Added cmdlet New-BACBuyerApprovalUrl leveraging the CreateBuyerApprovalUrl service API.
+    * Added cmdlet New-BACPaymentIntent leveraging the CreatePaymentIntent service API.
+    * Added cmdlet Start-BACPaymentIntent leveraging the InitiatePaymentIntent service API.
+    * Added cmdlet Stop-BACPaymentIntent leveraging the CancelPaymentIntent service API.
+    * Modified cmdlet Get-BACResourcePaymentToken: added parameters PaymentTokenRequest_PayPalTokenRequest and PaymentTokenRequest_StripeTokenRequest.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCAgentRuntime: added parameter CpuConfiguration.
+    * Modified cmdlet New-BACCPaymentCredentialProvider: added parameters ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource, ProviderConfigurationInput_AmazonPayConfiguration_Environment, ProviderConfigurationInput_AmazonPayConfiguration_MerchantId, ProviderConfigurationInput_AmazonPayConfiguration_StoreId, ProviderConfigurationInput_PayPalConfiguration_ClientId, ProviderConfigurationInput_PayPalConfiguration_ClientSecret, ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey, ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId, ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource, ProviderConfigurationInput_PayPalConfiguration_Environment, ProviderConfigurationInput_StripeConfiguration_PublishableKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId and ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameter CpuConfiguration.
+    * Modified cmdlet Update-BACCPaymentCredentialProvider: added parameters ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_JsonKey, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenConfig_SecretId, ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource, ProviderConfigurationInput_AmazonPayConfiguration_Environment, ProviderConfigurationInput_AmazonPayConfiguration_MerchantId, ProviderConfigurationInput_AmazonPayConfiguration_StoreId, ProviderConfigurationInput_PayPalConfiguration_ClientId, ProviderConfigurationInput_PayPalConfiguration_ClientSecret, ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_JsonKey, ProviderConfigurationInput_PayPalConfiguration_ClientSecretConfig_SecretId, ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource, ProviderConfigurationInput_PayPalConfiguration_Environment, ProviderConfigurationInput_StripeConfiguration_PublishableKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_JsonKey, ProviderConfigurationInput_StripeConfiguration_RestrictedKeyConfig_SecretId and ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource.
+  * Amazon Connect Customer Profiles
+    * Added cmdlet Get-CPFIntentDefinition leveraging the GetIntentDefinition service API.
+    * Added cmdlet Get-CPFIntentForProfileBatch leveraging the BatchGetIntentForProfile service API.
+    * Added cmdlet Get-CPFIntentTypeList leveraging the ListIntentTypes service API.
+    * Added cmdlet Remove-CPFIntentDefinition leveraging the DeleteIntentDefinition service API.
+    * Added cmdlet Write-CPFIntentDefinition leveraging the PutIntentDefinition service API.
+    * Modified cmdlet New-CPFEventTrigger: added parameters IntentFilterDefinition_Group and IntentFilterDefinition_LogicalOperator.
+    * Modified cmdlet Update-CPFEventTrigger: added parameters IntentFilterDefinition_Group and IntentFilterDefinition_LogicalOperator.
+  * Amazon Connect Service
+    * Modified cmdlet New-CONNEvaluationForm: added parameter TargetConfiguration_AutomatedParticipantRole.
+    * Modified cmdlet New-CONNTestCase: added parameters EntryPoint_VoiceCallEntryPointParameters_TranscriptionLanguageCode, SyntheticCustomerConfiguration_Enabled, SyntheticCustomerConfiguration_Persona_CommunicationStyle, SyntheticCustomerConfiguration_Persona_Cooperativeness, SyntheticCustomerConfiguration_Persona_DomainKnowledge, SyntheticCustomerConfiguration_Persona_EmotionalState, SyntheticCustomerConfiguration_Persona_Language, SyntheticCustomerConfiguration_Persona_Name, SyntheticCustomerConfiguration_Persona_Voice, SyntheticCustomerConfiguration_Persona_VoiceEngine, SyntheticCustomerConfiguration_Scenario_ExpectedOutcome, SyntheticCustomerConfiguration_Scenario_Goal, SyntheticCustomerConfiguration_Scenario_InitialQuery, SyntheticCustomerConfiguration_Scenario_KnownInput, SyntheticCustomerConfiguration_Scenario_Name and SyntheticCustomerConfiguration_Scenario_StopConditions_MaxTurn.
+    * Modified cmdlet Start-CONNContactEvaluation: added parameters ContactParticipant_ContactParticipantId and ContactParticipant_ContactParticipantRole.
+    * Modified cmdlet Update-CONNEvaluationForm: added parameter TargetConfiguration_AutomatedParticipantRole.
+    * Modified cmdlet Update-CONNTestCase: added parameters EntryPoint_VoiceCallEntryPointParameters_TranscriptionLanguageCode, SyntheticCustomerConfiguration_Enabled, SyntheticCustomerConfiguration_Persona_CommunicationStyle, SyntheticCustomerConfiguration_Persona_Cooperativeness, SyntheticCustomerConfiguration_Persona_DomainKnowledge, SyntheticCustomerConfiguration_Persona_EmotionalState, SyntheticCustomerConfiguration_Persona_Language, SyntheticCustomerConfiguration_Persona_Name, SyntheticCustomerConfiguration_Persona_Voice, SyntheticCustomerConfiguration_Persona_VoiceEngine, SyntheticCustomerConfiguration_Scenario_ExpectedOutcome, SyntheticCustomerConfiguration_Scenario_Goal, SyntheticCustomerConfiguration_Scenario_InitialQuery, SyntheticCustomerConfiguration_Scenario_KnownInput, SyntheticCustomerConfiguration_Scenario_Name and SyntheticCustomerConfiguration_Scenario_StopConditions_MaxTurn.
+  * Amazon Elastic Container Registry
+    * Modified cmdlet New-ECRPullThroughCacheRule: added parameter UpstreamRoleArn.
+    * Modified cmdlet Update-ECRPullThroughCacheRule: added parameter UpstreamRoleArn.
+  * Amazon Elastic Container Registry Public
+    * Added cmdlet Add-ECRPRepository leveraging the AssociateRepositories service API.
+    * Added cmdlet Get-ECRPDownloadUrlForPublisherReport leveraging the GetDownloadUrlForPublisherReport service API.
+    * Added cmdlet Get-ECRPEntitledImageDetail leveraging the DescribeEntitledImages service API.
+    * Added cmdlet Get-ECRPEntitledImageTagDetail leveraging the DescribeEntitledImageTags service API.
+    * Added cmdlet Get-ECRPEntitledRepositoryDetail leveraging the DescribeEntitledRepositories service API.
+    * Added cmdlet Get-ECRPImageScanFindingDetail leveraging the DescribeImageScanFindings service API.
+    * Added cmdlet Get-ECRPPremiumRepositoryCatalogData leveraging the GetPremiumRepositoryCatalogData service API.
+    * Added cmdlet Get-ECRPPremiumRepositoryDetail leveraging the DescribePremiumRepositories service API.
+    * Added cmdlet Get-ECRPPremiumRepositoryPolicy leveraging the GetPremiumRepositoryPolicy service API.
+    * Added cmdlet Get-ECRPPublisherReportList leveraging the ListPublisherReports service API.
+    * Added cmdlet New-ECRPPremiumRepository leveraging the CreatePremiumRepository service API.
+    * Added cmdlet Remove-ECRPPremiumRepository leveraging the DeletePremiumRepository service API.
+    * Added cmdlet Remove-ECRPPremiumRepositoryPolicy leveraging the DeletePremiumRepositoryPolicy service API.
+    * Added cmdlet Set-ECRPImageStatus leveraging the SetImageStatus service API.
+    * Added cmdlet Set-ECRPPremiumRepositoryPolicy leveraging the SetPremiumRepositoryPolicy service API.
+    * Added cmdlet Set-ECRPRepositoryState leveraging the SetRepositoryState service API.
+    * Added cmdlet Unregister-ECRPRepository leveraging the DisassociateRepositories service API.
+    * Added cmdlet Write-ECRPPremiumRepositoryCatalogData leveraging the PutPremiumRepositoryCatalogData service API.
+    * Added cmdlet Write-ECRPPremiumRepositoryProduct leveraging the PutPremiumRepositoryProducts service API.
+    * Modified cmdlet Complete-ECRPLayerUpload: added parameter RepositoryType.
+    * Modified cmdlet Get-ECRPImage: added parameter RepositoryType.
+    * Modified cmdlet Get-ECRPImageTag: added parameter RepositoryType.
+    * Modified cmdlet Get-ECRPLayerAvailabilityBatch: added parameter RepositoryType.
+    * Modified cmdlet New-ECRPRepository: added parameter CatalogData_Category.
+    * Modified cmdlet Remove-ECRPImageBatch: added parameter RepositoryType.
+    * Modified cmdlet Send-ECRPLayerPart: added parameter RepositoryType.
+    * Modified cmdlet Start-ECRPLayerUpload: added parameter RepositoryType.
+    * Modified cmdlet Write-ECRPImage: added parameter RepositoryType.
+    * Modified cmdlet Write-ECRPRegistryCatalogData: added parameters Description and LogoImageBlob.
+    * Modified cmdlet Write-ECRPRepositoryCatalogData: added parameter CatalogData_Category.
+  * Amazon Q Connect
+    * Modified cmdlet New-QCAIAgent: added parameters Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry and Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter.
+    * Modified cmdlet Update-QCAIAgent: added parameters Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_Entry and Configuration_OrchestrationAIAgentConfiguration_ContextConfiguration_MaxMergedContextCharacter.
+  * Amazon SageMaker Service
+    * Added cmdlet Add-SMCandidate leveraging the AddCandidate service API.
+    * Added cmdlet Get-SMCandidate leveraging the GetCandidate service API.
+    * Added cmdlet Get-SMCandidateList leveraging the ListCandidates service API.
+    * Added cmdlet Get-SMLeaderboard leveraging the GetLeaderboard service API.
+    * Added cmdlet Get-SMLeaderboardList leveraging the ListLeaderboards service API.
+    * Added cmdlet Get-SMModelMonitorConfig leveraging the GetModelMonitorConfig service API.
+    * Added cmdlet Get-SMModelMonitorConfigList leveraging the ListModelMonitorConfigs service API.
+    * Added cmdlet Get-SMModelMonitorExecution leveraging the GetModelMonitorExecution service API.
+    * Added cmdlet Get-SMModelMonitorExecutionList leveraging the ListModelMonitorExecutions service API.
+    * Added cmdlet New-SMLeaderboard leveraging the CreateLeaderboard service API.
+    * Added cmdlet New-SMModelMonitorConfig leveraging the CreateModelMonitorConfig service API.
+    * Added cmdlet Remove-SMCandidate leveraging the DeleteCandidate service API.
+    * Added cmdlet Remove-SMLeaderboard leveraging the DeleteLeaderboard service API.
+    * Added cmdlet Remove-SMModelMonitorConfig leveraging the DeleteModelMonitorConfig service API.
+    * Added cmdlet Update-SMModelMonitorConfig leveraging the UpdateModelMonitorConfig service API.
+    * Modified cmdlet Find-SMLineage: added parameter IncludeSource.
+    * Modified cmdlet Get-SMProjectList: added parameter ProjectType.
+    * Modified cmdlet New-SMEndpointConfig: added parameters TracingConfig_EnableTracing, TracingConfig_InitialSamplingPercentage, TracingConfig_KmsKeyId and TracingConfig_LargePayloadDeliveryS3Uri.
+    * Modified cmdlet New-SMMlflowApp: added parameters AccessControlConfiguration_AdminPrincipalArn and AccessControlConfiguration_Status.
+    * Modified cmdlet New-SMProject: added parameters ProjectConfig_LeaderboardArn and ProjectConfig_RepositoryConfig_CodeCommitConfig_RepositoryName.
+    * Modified cmdlet Update-SMMlflowApp: added parameters AccessControlConfiguration_AdminPrincipalArn and AccessControlConfiguration_Status.
+  * AWS CloudFormation
+    * Modified cmdlet Get-CFNHookResult: added parameter HookCategory.
+
+### 5.0.347 (2026-11-29 22:20Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.13.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Elastic Compute Cloud
     * Added cmdlet Approve-EC2TransitGatewaySseConnectAttachment leveraging the AcceptTransitGatewaySseConnectAttachment service API.

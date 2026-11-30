@@ -97,6 +97,13 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.AmountMode
+        "New-BACPaymentIntent/CheckoutDetails_AmountMode"
+        {
+            $v = "EXACT","UPTO"
+            break
+        }
+
         # Amazon.BedrockAgentCore.AutomationStreamStatus
         "Update-BACBrowserStream/AutomationStreamUpdate_StreamStatus"
         {
@@ -115,6 +122,13 @@ $BAC_Completers = {
         "Get-BACBrowserSessionList/Status"
         {
             $v = "READY","TERMINATED"
+            break
+        }
+
+        # Amazon.BedrockAgentCore.CaptureStrategy
+        "New-BACPaymentIntent/CaptureStrategy"
+        {
+            $v = "FUTURE","INSTANT","SETUP"
             break
         }
 
@@ -233,6 +247,19 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.PaymentIntentCurrency
+        {
+            ($_ -eq "Invoke-BACCapturePaymentIntent/CaptureAmount_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Discount_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Shipping_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Tax_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_TotalAmount_Currency")
+        }
+        {
+            $v = "EUR","USD"
+            break
+        }
+
         # Amazon.BedrockAgentCore.PaymentType
         "Invoke-BACPayment/PaymentType"
         {
@@ -315,7 +342,14 @@ $BAC_map = @{
     "Arguments_Language"=@("Invoke-BACCodeInterpreter")
     "Arguments_Runtime"=@("Invoke-BACCodeInterpreter")
     "AutomationStreamUpdate_StreamStatus"=@("Update-BACBrowserStream")
+    "CaptureAmount_Currency"=@("Invoke-BACCapturePaymentIntent")
+    "CaptureStrategy"=@("New-BACPaymentIntent")
     "Chain"=@("Get-BACPaymentInstrumentBalance")
+    "CheckoutDetails_AmountBreakdown_Discount_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountBreakdown_Shipping_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountBreakdown_Tax_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountMode"=@("New-BACPaymentIntent")
+    "CheckoutDetails_TotalAmount_Currency"=@("New-BACPaymentIntent")
     "ExecutionStatus"=@("Update-BACABTest")
     "ExtractionMode"=@("New-BACEvent")
     "Filter_EventFilter"=@("Get-BACSessionList")
@@ -390,13 +424,18 @@ $BAC_SelectCompleters = {
 }
 
 $BAC_SelectMap = @{
-    "Select"=@("New-BACBatchMemoryRecord",
+    "Select"=@("Approve-BACPaymentIntent",
+               "New-BACBatchMemoryRecord",
                "Remove-BACBatchMemoryRecord",
                "Update-BACBatchMemoryRecord",
+               "Stop-BACPaymentIntent",
+               "Invoke-BACCapturePaymentIntent",
                "Complete-BACResourceTokenAuth",
                "New-BACABTest",
+               "New-BACBuyerApprovalUrl",
                "New-BACEvent",
                "New-BACPaymentInstrument",
+               "New-BACPaymentIntent",
                "New-BACPaymentSession",
                "Remove-BACABTest",
                "Remove-BACBatchEvaluation",
@@ -419,6 +458,7 @@ $BAC_SelectMap = @{
                "Get-BACMemoryRecord",
                "Get-BACPaymentInstrument",
                "Get-BACPaymentInstrumentBalance",
+               "Get-BACPaymentIntent",
                "Get-BACPaymentSession",
                "Get-BACRecommendation",
                "Get-BACResourceApiKey",
@@ -428,6 +468,7 @@ $BAC_SelectMap = @{
                "Get-BACWorkloadAccessTokenForJWT",
                "Get-BACWorkloadAccessTokenForUserId",
                "Start-BACIngestion",
+               "Start-BACPaymentIntent",
                "Invoke-BACAgentRuntime",
                "Invoke-BACAgentRuntimeCommand",
                "Invoke-BACBrowser",

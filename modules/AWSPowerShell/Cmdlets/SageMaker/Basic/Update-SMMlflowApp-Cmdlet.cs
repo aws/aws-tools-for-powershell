@@ -56,6 +56,19 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public Amazon.SageMaker.AccountDefaultStatus AccountDefaultStatus { get; set; }
         #endregion
         
+        #region Parameter AccessControlConfiguration_AdminPrincipalArn
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the IAM role that you designate as the Platform Admin for the MLflow App.
+        /// When you use this role while FGAC is enabled, you have unrestricted access inside
+        /// the app. You can set the Platform Admin only with <c>CreateMlflowApp</c> or <c>UpdateMlflowApp</c>,
+        /// not from the MLflow UI or MLflow APIs.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String AccessControlConfiguration_AdminPrincipalArn { get; set; }
+        #endregion
+        
         #region Parameter Arn
         /// <summary>
         /// <para>
@@ -123,6 +136,19 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.String Name { get; set; }
         #endregion
         
+        #region Parameter AccessControlConfiguration_Status
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether the MLflow App uses fine-grained access control (FGAC). If you don't
+        /// specify this parameter, the app doesn't use FGAC. Valid values:</para><ul><li><para><c>ENABLED</c> – You must register each principal other than the Platform Admin and
+        /// grant it access before it has permissions in the app.</para></li><li><para><c>DISABLED</c> – The app uses IAM-only access.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.AccessControlStatus")]
+        public Amazon.SageMaker.AccessControlStatus AccessControlConfiguration_Status { get; set; }
+        #endregion
+        
         #region Parameter WeeklyMaintenanceWindowStart
         /// <summary>
         /// <para>
@@ -181,6 +207,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
                 context.Select = CreateSelectDelegate<Amazon.SageMaker.Model.UpdateMlflowAppResponse, UpdateSMMlflowAppCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.AccessControlConfiguration_AdminPrincipalArn = this.AccessControlConfiguration_AdminPrincipalArn;
+            context.AccessControlConfiguration_Status = this.AccessControlConfiguration_Status;
             context.AccountDefaultStatus = this.AccountDefaultStatus;
             context.Arn = this.Arn;
             #if MODULAR
@@ -213,6 +241,35 @@ namespace Amazon.PowerShell.Cmdlets.SM
             // create request
             var request = new Amazon.SageMaker.Model.UpdateMlflowAppRequest();
             
+            
+             // populate AccessControlConfiguration
+            var requestAccessControlConfigurationIsNull = true;
+            request.AccessControlConfiguration = new Amazon.SageMaker.Model.AccessControlConfiguration();
+            System.String requestAccessControlConfiguration_accessControlConfiguration_AdminPrincipalArn = null;
+            if (cmdletContext.AccessControlConfiguration_AdminPrincipalArn != null)
+            {
+                requestAccessControlConfiguration_accessControlConfiguration_AdminPrincipalArn = cmdletContext.AccessControlConfiguration_AdminPrincipalArn;
+            }
+            if (requestAccessControlConfiguration_accessControlConfiguration_AdminPrincipalArn != null)
+            {
+                request.AccessControlConfiguration.AdminPrincipalArn = requestAccessControlConfiguration_accessControlConfiguration_AdminPrincipalArn;
+                requestAccessControlConfigurationIsNull = false;
+            }
+            Amazon.SageMaker.AccessControlStatus requestAccessControlConfiguration_accessControlConfiguration_Status = null;
+            if (cmdletContext.AccessControlConfiguration_Status != null)
+            {
+                requestAccessControlConfiguration_accessControlConfiguration_Status = cmdletContext.AccessControlConfiguration_Status;
+            }
+            if (requestAccessControlConfiguration_accessControlConfiguration_Status != null)
+            {
+                request.AccessControlConfiguration.Status = requestAccessControlConfiguration_accessControlConfiguration_Status;
+                requestAccessControlConfigurationIsNull = false;
+            }
+             // determine if request.AccessControlConfiguration should be set to null
+            if (requestAccessControlConfigurationIsNull)
+            {
+                request.AccessControlConfiguration = null;
+            }
             if (cmdletContext.AccountDefaultStatus != null)
             {
                 request.AccountDefaultStatus = cmdletContext.AccountDefaultStatus;
@@ -296,6 +353,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.String AccessControlConfiguration_AdminPrincipalArn { get; set; }
+            public Amazon.SageMaker.AccessControlStatus AccessControlConfiguration_Status { get; set; }
             public Amazon.SageMaker.AccountDefaultStatus AccountDefaultStatus { get; set; }
             public System.String Arn { get; set; }
             public System.String ArtifactStoreUri { get; set; }

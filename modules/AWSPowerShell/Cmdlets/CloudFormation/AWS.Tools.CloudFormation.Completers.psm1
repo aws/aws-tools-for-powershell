@@ -123,7 +123,7 @@ $CFN_Completers = {
         # Amazon.CloudFormation.Category
         "Get-CFNTypeList/Filters_Category"
         {
-            $v = "ACTIVATED","AWS_TYPES","REGISTERED","THIRD_PARTY"
+            $v = "ACTIVATED","AWS_MANAGED","AWS_TYPES","REGISTERED","THIRD_PARTY"
             break
         }
 
@@ -195,6 +195,13 @@ $CFN_Completers = {
         "Write-CFNHandlerProgress/ErrorCode"
         {
             $v = "AccessDenied","AlreadyExists","GeneralServiceException","HandlerInternalFailure","InternalFailure","InvalidCredentials","InvalidRequest","InvalidTypeConfiguration","NetworkFailure","NonCompliant","NotFound","NotStabilized","NotUpdatable","ResourceConflict","ServiceInternalError","ServiceLimitExceeded","Throttling","Unknown","UnsupportedTarget"
+            break
+        }
+
+        # Amazon.CloudFormation.HookCategory
+        "Get-CFNHookResult/HookCategory"
+        {
+            $v = "CUSTOM","MANAGED"
             break
         }
 
@@ -367,6 +374,7 @@ $CFN_map = @{
     "ErrorCode"=@("Write-CFNHandlerProgress")
     "Filters_Category"=@("Get-CFNTypeList")
     "Format"=@("Get-CFNGeneratedTemplate")
+    "HookCategory"=@("Get-CFNHookResult")
     "OnFailure"=@("New-CFNStack")
     "OnStackFailure"=@("New-CFNChangeSet")
     "OperationStatus"=@("Write-CFNHandlerProgress")

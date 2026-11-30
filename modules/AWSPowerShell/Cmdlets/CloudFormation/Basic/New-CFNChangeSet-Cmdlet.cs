@@ -261,11 +261,11 @@ namespace Amazon.PowerShell.Cmdlets.CFN
         /// <para>
         /// <para>Determines what action will be taken if stack creation fails. If this parameter is
         /// specified, the <c>DisableRollback</c> parameter to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a>
-        /// API operation must not be specified. This must be one of these values:</para><ul><li><para><c>DELETE</c> - Deletes the change set if the stack creation fails. This is only
-        /// valid when the <c>ChangeSetType</c> parameter is set to <c>CREATE</c>. If the deletion
-        /// of the stack fails, the status of the stack is <c>DELETE_FAILED</c>.</para></li><li><para><c>DO_NOTHING</c> - if the stack creation fails, do nothing. This is equivalent to
+        /// API operation must not be specified. This must be one of these values:</para><ul><li><para><c>DELETE</c> – Deletes the stack if the stack creation fails. This is only valid
+        /// when the <c>ChangeSetType</c> parameter is set to <c>CREATE</c>. If the deletion of
+        /// the stack fails, the status of the stack is <c>DELETE_FAILED</c>.</para></li><li><para><c>DO_NOTHING</c> – If the stack creation fails, do nothing. This is equivalent to
         /// specifying <c>true</c> for the <c>DisableRollback</c> parameter to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a>
-        /// API operation.</para></li><li><para><c>ROLLBACK</c> - if the stack creation fails, roll back the stack. This is equivalent
+        /// API operation.</para></li><li><para><c>ROLLBACK</c> – If the stack creation fails, roll back the stack. This is equivalent
         /// to specifying <c>false</c> for the <c>DisableRollback</c> parameter to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a>
         /// API operation.</para></li></ul><para>For nested stacks, when the <c>OnStackFailure</c> parameter is set to <c>DELETE</c>
         /// for the change set for the parent stack, any failure in a child stack will cause the

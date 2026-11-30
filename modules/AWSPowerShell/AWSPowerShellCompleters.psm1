@@ -10392,6 +10392,26 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_Environment") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_Environment")
+        }
+        {
+            $v = "LIVE","SANDBOX"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.AmazonPayRegionType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion")
+        }
+        {
+            $v = "EU","NA"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.AuthorizerType
         {
             ($_ -eq "New-BACCGateway/AuthorizerType") -Or
@@ -10684,7 +10704,7 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCPaymentConnector/Type")
         }
         {
-            $v = "AwsBilling","CoinbaseCDP","StripePrivy"
+            $v = "AmazonPay","AwsBilling","CoinbaseCDP","PayPal","Stripe","StripePrivy"
             break
         }
 
@@ -10694,7 +10714,7 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCPaymentCredentialProvider/CredentialProviderVendor")
         }
         {
-            $v = "CoinbaseCDP","StripePrivy"
+            $v = "AmazonPay","CoinbaseCDP","PayPal","Stripe","StripePrivy"
             break
         }
 
@@ -10705,6 +10725,16 @@ $BACC_Completers = {
         }
         {
             $v = "AWS_IAM","CUSTOM_JWT"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.PayPalEnvironmentType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_Environment") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_Environment")
+        }
+        {
+            $v = "LIVE","SANDBOX"
             break
         }
 
@@ -10807,10 +10837,16 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SalesforceOauth2ProviderConfig_ClientSecretSource") -Or
             ($_ -eq "New-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SlackOauth2ProviderConfig_ClientSecretSource") -Or
             ($_ -eq "Update-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SlackOauth2ProviderConfig_ClientSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeySource") -Or
@@ -10923,8 +10959,14 @@ $BACC_map = @{
     "PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "ProtocolConfiguration_ServerProtocol"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "ProtocolType"=@("New-BACCGateway","Update-BACCGateway")
+    "ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_AmazonPayConfiguration_Environment"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_PayPalConfiguration_Environment"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeySource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProvisionMode"=@("New-BACCPaymentConnector")
@@ -11195,6 +11237,13 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.AmountMode
+        "New-BACPaymentIntent/CheckoutDetails_AmountMode"
+        {
+            $v = "EXACT","UPTO"
+            break
+        }
+
         # Amazon.BedrockAgentCore.AutomationStreamStatus
         "Update-BACBrowserStream/AutomationStreamUpdate_StreamStatus"
         {
@@ -11213,6 +11262,13 @@ $BAC_Completers = {
         "Get-BACBrowserSessionList/Status"
         {
             $v = "READY","TERMINATED"
+            break
+        }
+
+        # Amazon.BedrockAgentCore.CaptureStrategy
+        "New-BACPaymentIntent/CaptureStrategy"
+        {
+            $v = "FUTURE","INSTANT","SETUP"
             break
         }
 
@@ -11331,6 +11387,19 @@ $BAC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCore.PaymentIntentCurrency
+        {
+            ($_ -eq "Invoke-BACCapturePaymentIntent/CaptureAmount_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Discount_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Shipping_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_AmountBreakdown_Tax_Currency") -Or
+            ($_ -eq "New-BACPaymentIntent/CheckoutDetails_TotalAmount_Currency")
+        }
+        {
+            $v = "EUR","USD"
+            break
+        }
+
         # Amazon.BedrockAgentCore.PaymentType
         "Invoke-BACPayment/PaymentType"
         {
@@ -11413,7 +11482,14 @@ $BAC_map = @{
     "Arguments_Language"=@("Invoke-BACCodeInterpreter")
     "Arguments_Runtime"=@("Invoke-BACCodeInterpreter")
     "AutomationStreamUpdate_StreamStatus"=@("Update-BACBrowserStream")
+    "CaptureAmount_Currency"=@("Invoke-BACCapturePaymentIntent")
+    "CaptureStrategy"=@("New-BACPaymentIntent")
     "Chain"=@("Get-BACPaymentInstrumentBalance")
+    "CheckoutDetails_AmountBreakdown_Discount_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountBreakdown_Shipping_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountBreakdown_Tax_Currency"=@("New-BACPaymentIntent")
+    "CheckoutDetails_AmountMode"=@("New-BACPaymentIntent")
+    "CheckoutDetails_TotalAmount_Currency"=@("New-BACPaymentIntent")
     "ExecutionStatus"=@("Update-BACABTest")
     "ExtractionMode"=@("New-BACEvent")
     "Filter_EventFilter"=@("Get-BACSessionList")
@@ -11488,13 +11564,18 @@ $BAC_SelectCompleters = {
 }
 
 $BAC_SelectMap = @{
-    "Select"=@("New-BACBatchMemoryRecord",
+    "Select"=@("Approve-BACPaymentIntent",
+               "New-BACBatchMemoryRecord",
                "Remove-BACBatchMemoryRecord",
                "Update-BACBatchMemoryRecord",
+               "Stop-BACPaymentIntent",
+               "Invoke-BACCapturePaymentIntent",
                "Complete-BACResourceTokenAuth",
                "New-BACABTest",
+               "New-BACBuyerApprovalUrl",
                "New-BACEvent",
                "New-BACPaymentInstrument",
+               "New-BACPaymentIntent",
                "New-BACPaymentSession",
                "Remove-BACABTest",
                "Remove-BACBatchEvaluation",
@@ -11517,6 +11598,7 @@ $BAC_SelectMap = @{
                "Get-BACMemoryRecord",
                "Get-BACPaymentInstrument",
                "Get-BACPaymentInstrumentBalance",
+               "Get-BACPaymentIntent",
                "Get-BACPaymentSession",
                "Get-BACRecommendation",
                "Get-BACResourceApiKey",
@@ -11526,6 +11608,7 @@ $BAC_SelectMap = @{
                "Get-BACWorkloadAccessTokenForJWT",
                "Get-BACWorkloadAccessTokenForUserId",
                "Start-BACIngestion",
+               "Start-BACPaymentIntent",
                "Invoke-BACAgentRuntime",
                "Invoke-BACAgentRuntimeCommand",
                "Invoke-BACBrowser",
@@ -16518,7 +16601,7 @@ $CFN_Completers = {
         # Amazon.CloudFormation.Category
         "Get-CFNTypeList/Filters_Category"
         {
-            $v = "ACTIVATED","AWS_TYPES","REGISTERED","THIRD_PARTY"
+            $v = "ACTIVATED","AWS_MANAGED","AWS_TYPES","REGISTERED","THIRD_PARTY"
             break
         }
 
@@ -16590,6 +16673,13 @@ $CFN_Completers = {
         "Write-CFNHandlerProgress/ErrorCode"
         {
             $v = "AccessDenied","AlreadyExists","GeneralServiceException","HandlerInternalFailure","InternalFailure","InvalidCredentials","InvalidRequest","InvalidTypeConfiguration","NetworkFailure","NonCompliant","NotFound","NotStabilized","NotUpdatable","ResourceConflict","ServiceInternalError","ServiceLimitExceeded","Throttling","Unknown","UnsupportedTarget"
+            break
+        }
+
+        # Amazon.CloudFormation.HookCategory
+        "Get-CFNHookResult/HookCategory"
+        {
+            $v = "CUSTOM","MANAGED"
             break
         }
 
@@ -16762,6 +16852,7 @@ $CFN_map = @{
     "ErrorCode"=@("Write-CFNHandlerProgress")
     "Filters_Category"=@("Get-CFNTypeList")
     "Format"=@("Get-CFNGeneratedTemplate")
+    "HookCategory"=@("Get-CFNHookResult")
     "OnFailure"=@("New-CFNStack")
     "OnStackFailure"=@("New-CFNChangeSet")
     "OperationStatus"=@("Write-CFNHandlerProgress")
@@ -17626,8 +17717,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18087,9 +18178,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
+    "Select"=@("Write-CSDDocument",
                "Search-CSDDocument",
-               "Write-CSDDocument")
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -23639,6 +23730,13 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.ContactParticipantRole
+        "Start-CONNContactEvaluation/ContactParticipant_ContactParticipantRole"
+        {
+            $v = "AGENT","AI_AGENT","CUSTOMER","CUSTOM_BOT","LEX_BOT","SYSTEM"
+            break
+        }
+
         # Amazon.Connect.ContactRecordingType
         {
             ($_ -eq "Resume-CONNContactRecording/ContactRecordingType") -Or
@@ -23757,6 +23855,16 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.EvaluationFormAutomatedParticipantRole
+        {
+            ($_ -eq "New-CONNEvaluationForm/TargetConfiguration_AutomatedParticipantRole") -Or
+            ($_ -eq "Update-CONNEvaluationForm/TargetConfiguration_AutomatedParticipantRole")
+        }
+        {
+            $v = "AI_AGENT","LEX_BOT","SYSTEM"
+            break
+        }
+
         # Amazon.Connect.EvaluationFormLanguageCode
         {
             ($_ -eq "New-CONNEvaluationForm/LanguageConfiguration_FormLanguage") -Or
@@ -23793,7 +23901,7 @@ $CONN_Completers = {
             ($_ -eq "New-CONNRule/TriggerEventSource_EventSourceName")
         }
         {
-            $v = "OnAfterCallWorkAvailable","OnAfterChatWorkAvailable","OnAlertUpdate","OnCaseCreate","OnCaseUpdate","OnContactEvaluationSubmit","OnEmailAnalysisAvailable","OnMetricDataUpdate","OnPostCallAnalysisAvailable","OnPostChatAnalysisAvailable","OnRealTimeCallAnalysisAvailable","OnRealTimeChatAnalysisAvailable","OnSalesforceCaseCreate","OnSchedulePublish","OnScheduleTimeOffRequestActivity","OnScheduleUpdate","OnSlaBreach","OnZendeskTicketCreate","OnZendeskTicketStatusUpdate"
+            $v = "OnAfterCallWorkAvailable","OnAfterChatWorkAvailable","OnAIAgentLogAvailable","OnAlertUpdate","OnCaseCreate","OnCaseUpdate","OnContactEvaluationSubmit","OnEmailAnalysisAvailable","OnMetricDataUpdate","OnPostCallAnalysisAvailable","OnPostChatAnalysisAvailable","OnRealTimeCallAnalysisAvailable","OnRealTimeChatAnalysisAvailable","OnSalesforceCaseCreate","OnSchedulePublish","OnScheduleTimeOffRequestActivity","OnScheduleUpdate","OnSlaBreach","OnZendeskTicketCreate","OnZendeskTicketStatusUpdate"
             break
         }
 
@@ -24016,6 +24124,46 @@ $CONN_Completers = {
         }
         {
             $v = "AGENT","CUSTOMER","CUSTOM_BOT","SUPERVISOR","SYSTEM"
+            break
+        }
+
+        # Amazon.Connect.PersonaCommunicationStyle
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_CommunicationStyle") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_CommunicationStyle")
+        }
+        {
+            $v = "CONCISE","STANDARD","TERSE","VERBOSE"
+            break
+        }
+
+        # Amazon.Connect.PersonaCooperativeness
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_Cooperativeness") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_Cooperativeness")
+        }
+        {
+            $v = "COOPERATIVE","NEUTRAL","UNCOOPERATIVE"
+            break
+        }
+
+        # Amazon.Connect.PersonaEmotionalState
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_EmotionalState") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_EmotionalState")
+        }
+        {
+            $v = "ANGRY","ANXIOUS","CONFUSED","FRUSTRATED","HAPPY","NEUTRAL"
+            break
+        }
+
+        # Amazon.Connect.PersonaVoiceEngine
+        {
+            ($_ -eq "New-CONNTestCase/SyntheticCustomerConfiguration_Persona_VoiceEngine") -Or
+            ($_ -eq "Update-CONNTestCase/SyntheticCustomerConfiguration_Persona_VoiceEngine")
+        }
+        {
+            $v = "GENERATIVE","NEURAL","STANDARD"
             break
         }
 
@@ -24332,7 +24480,7 @@ $CONN_Completers = {
         # Amazon.Connect.Visibility
         "Update-CONNWorkspaceVisibility/Visibility"
         {
-            $v = "ALL","ASSIGNED","NONE"
+            $v = "ALL","ASSIGNED","NONE","PUBLIC"
             break
         }
 
@@ -24400,6 +24548,7 @@ $CONN_map = @{
     "ContactFlowModuleState"=@("Get-CONNContactFlowModuleList")
     "ContactFlowState"=@("Update-CONNContactFlowMetadata")
     "ContactInteractionType"=@("Get-CONNEvaluationFormAIVersionList")
+    "ContactParticipant_ContactParticipantRole"=@("Start-CONNContactEvaluation")
     "ContactRecordingType"=@("Resume-CONNContactRecording","Stop-CONNContactRecording","Suspend-CONNContactRecording")
     "Content_Type"=@("Send-CONNOutboundWebNotification")
     "Customer_ScreenShare"=@("Start-CONNWebRTCContact")
@@ -24477,9 +24626,14 @@ $CONN_map = @{
     "StorageConfigKinesisVideoStreamConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigS3ConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StringCondition_ComparisonType"=@("Search-CONNAgentStatus","Search-CONNContactEvaluation","Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNDataTable","Search-CONNEmailAddress","Search-CONNEvaluationForm","Search-CONNHoursOfOperation","Search-CONNHoursOfOperationOverride","Search-CONNPredefinedAttribute","Search-CONNPrompt","Search-CONNQueue","Search-CONNQuickConnect","Search-CONNRoutingProfile","Search-CONNSecurityProfile","Search-CONNUser","Search-CONNUserHierarchyGroup","Search-CONNView","Search-CONNWorkspace","Search-CONNWorkspaceAssociation")
+    "SyntheticCustomerConfiguration_Persona_CommunicationStyle"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_Cooperativeness"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_EmotionalState"=@("New-CONNTestCase","Update-CONNTestCase")
+    "SyntheticCustomerConfiguration_Persona_VoiceEngine"=@("New-CONNTestCase","Update-CONNTestCase")
     "SystemEndpoint_Type"=@("Update-CONNContact")
     "TagSearchCondition_TagKeyComparisonType"=@("Search-CONNResourceTag")
     "TagSearchCondition_TagValueComparisonType"=@("Search-CONNResourceTag")
+    "TargetConfiguration_AutomatedParticipantRole"=@("New-CONNEvaluationForm","Update-CONNEvaluationForm")
     "TargetConfiguration_ContactInteractionType"=@("New-CONNEvaluationForm","Update-CONNEvaluationForm")
     "Theme_Dark_Typography_FontFamily_Default"=@("New-CONNWorkspace","Update-CONNWorkspaceTheme")
     "Theme_Light_Typography_FontFamily_Default"=@("New-CONNWorkspace","Update-CONNWorkspaceTheme")
@@ -26690,6 +26844,16 @@ $CPF_Completers = {
             break
         }
 
+        # Amazon.CustomerProfiles.EventTriggerLogicalOperator
+        {
+            ($_ -eq "New-CPFEventTrigger/IntentFilterDefinition_LogicalOperator") -Or
+            ($_ -eq "Update-CPFEventTrigger/IntentFilterDefinition_LogicalOperator")
+        }
+        {
+            $v = "ALL","ANY","NONE"
+            break
+        }
+
         # Amazon.CustomerProfiles.Gender
         {
             ($_ -eq "New-CPFProfile/Gender") -Or
@@ -26714,6 +26878,19 @@ $CPF_Completers = {
         }
         {
             $v = "ALL","ANY","NONE"
+            break
+        }
+
+        # Amazon.CustomerProfiles.IntentDomain
+        {
+            ($_ -eq "Get-CPFIntentDefinition/IntentDomain") -Or
+            ($_ -eq "Get-CPFIntentForProfileBatch/IntentDomain") -Or
+            ($_ -eq "Get-CPFIntentTypeList/IntentDomain") -Or
+            ($_ -eq "Remove-CPFIntentDefinition/IntentDomain") -Or
+            ($_ -eq "Write-CPFIntentDefinition/IntentDomain")
+        }
+        {
+            $v = "DEFAULT"
             break
         }
 
@@ -26878,6 +27055,8 @@ $CPF_map = @{
     "DataFormat"=@("New-CPFSegmentSnapshot")
     "Filter_Include"=@("New-CPFCalculatedAttributeDefinition")
     "Gender"=@("New-CPFProfile","Update-CPFProfile")
+    "IntentDomain"=@("Get-CPFIntentDefinition","Get-CPFIntentForProfileBatch","Get-CPFIntentTypeList","Remove-CPFIntentDefinition","Write-CPFIntentDefinition")
+    "IntentFilterDefinition_LogicalOperator"=@("New-CPFEventTrigger","Update-CPFEventTrigger")
     "JobSchedule_DayOfTheWeek"=@("New-CPFDomain","Update-CPFDomain")
     "LayoutType"=@("New-CPFDomainLayout","Update-CPFDomainLayout")
     "LogicalOperator"=@("Search-CPFProfile")
@@ -26953,6 +27132,7 @@ $CPF_SelectMap = @{
     "Select"=@("Add-CPFProfileKey",
                "Add-CPFStreamForSegment",
                "Get-CPFGetCalculatedAttributeForProfile",
+               "Get-CPFIntentForProfileBatch",
                "Get-CPFGetProfile",
                "Write-CPFProfileObjectBatch",
                "New-CPFCalculatedAttributeDefinition",
@@ -26976,6 +27156,7 @@ $CPF_SelectMap = @{
                "Remove-CPFEventStream",
                "Remove-CPFEventTrigger",
                "Remove-CPFIntegration",
+               "Remove-CPFIntentDefinition",
                "Remove-CPFProfile",
                "Remove-CPFProfileKey",
                "Remove-CPFProfileObject",
@@ -26998,6 +27179,7 @@ $CPF_SelectMap = @{
                "Get-CPFEventTrigger",
                "Get-CPFIdentityResolutionJob",
                "Get-CPFIntegration",
+               "Get-CPFIntentDefinition",
                "Get-CPFMatch",
                "Get-CPFObjectTypeAttributeStatistic",
                "Get-CPFProfileHistoryRecord",
@@ -27028,6 +27210,7 @@ $CPF_SelectMap = @{
                "Get-CPFEventTriggerList",
                "Get-CPFIdentityResolutionJobList",
                "Get-CPFIntegrationList",
+               "Get-CPFIntentTypeList",
                "Get-CPFObjectTypeAttributeList",
                "Get-CPFObjectTypeAttributeValueList",
                "Get-CPFProfileAttributeValueList",
@@ -27048,6 +27231,7 @@ $CPF_SelectMap = @{
                "Merge-CPFProfile",
                "Write-CPFDomainObjectType",
                "Write-CPFIntegration",
+               "Write-CPFIntentDefinition",
                "Write-CPFProfileObject",
                "Write-CPFProfileObjectType",
                "Write-CPFSegmentSubscription",
@@ -33027,10 +33211,10 @@ $DDB_SelectMap = @{
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
                "ConvertTo-DDBItem",
-               "Add-DDBKeySchema",
-               "Add-DDBIndexSchema",
-               "ConvertFrom-DDBItem",
                "New-DDBTable",
+               "ConvertFrom-DDBItem",
+               "Add-DDBIndexSchema",
+               "Add-DDBKeySchema",
                "New-DDBTableSchema")
 }
 
@@ -36064,13 +36248,88 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2InstanceMetadata",
-               "Get-EC2PasswordData")
+               "Get-EC2PasswordData",
+               "Get-EC2InstanceMetadata")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
 # Argument completions for service Amazon Elastic Container Registry Public
 
+
+$ECRP_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.ECRPublic.ImageStatus
+        "Set-ECRPImageStatus/Status"
+        {
+            $v = "ACTIVE","DEPRECATED"
+            break
+        }
+
+        # Amazon.ECRPublic.PublisherReportGranularity
+        "Get-ECRPPublisherReportList/Granularity"
+        {
+            $v = "MONTHLY","WEEKLY"
+            break
+        }
+
+        # Amazon.ECRPublic.PublisherReportType
+        "Get-ECRPPublisherReportList/ReportType"
+        {
+            $v = "SUMMARY","TRENDS"
+            break
+        }
+
+        # Amazon.ECRPublic.RepositoryState
+        "Set-ECRPRepositoryState/State"
+        {
+            $v = "AVAILABLE","DRAFT","HIDDEN"
+            break
+        }
+
+        # Amazon.ECRPublic.RepositoryType
+        {
+            ($_ -eq "Add-ECRPRepository/AssociatedRepositoryType") -Or
+            ($_ -eq "Unregister-ECRPRepository/AssociatedRepositoryType") -Or
+            ($_ -eq "Add-ECRPRepository/RepositoryType") -Or
+            ($_ -eq "Complete-ECRPLayerUpload/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImage/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImageScanFindingDetail/RepositoryType") -Or
+            ($_ -eq "Get-ECRPImageTag/RepositoryType") -Or
+            ($_ -eq "Get-ECRPLayerAvailabilityBatch/RepositoryType") -Or
+            ($_ -eq "Remove-ECRPImageBatch/RepositoryType") -Or
+            ($_ -eq "Send-ECRPLayerPart/RepositoryType") -Or
+            ($_ -eq "Set-ECRPImageStatus/RepositoryType") -Or
+            ($_ -eq "Set-ECRPRepositoryState/RepositoryType") -Or
+            ($_ -eq "Start-ECRPLayerUpload/RepositoryType") -Or
+            ($_ -eq "Unregister-ECRPRepository/RepositoryType") -Or
+            ($_ -eq "Write-ECRPImage/RepositoryType")
+        }
+        {
+            $v = "FREE","PREMIUM"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ECRP_map = @{
+    "AssociatedRepositoryType"=@("Add-ECRPRepository","Unregister-ECRPRepository")
+    "Granularity"=@("Get-ECRPPublisherReportList")
+    "ReportType"=@("Get-ECRPPublisherReportList")
+    "RepositoryType"=@("Add-ECRPRepository","Complete-ECRPLayerUpload","Get-ECRPImage","Get-ECRPImageScanFindingDetail","Get-ECRPImageTag","Get-ECRPLayerAvailabilityBatch","Remove-ECRPImageBatch","Send-ECRPLayerPart","Set-ECRPImageStatus","Set-ECRPRepositoryState","Start-ECRPLayerUpload","Unregister-ECRPRepository","Write-ECRPImage")
+    "State"=@("Set-ECRPRepositoryState")
+    "Status"=@("Set-ECRPImageStatus")
+}
+
+_awsArgumentCompleterRegistration $ECRP_Completers $ECRP_map
 
 $ECRP_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
@@ -36120,26 +36379,45 @@ $ECRP_SelectCompleters = {
 }
 
 $ECRP_SelectMap = @{
-    "Select"=@("Get-ECRPLayerAvailabilityBatch",
+    "Select"=@("Add-ECRPRepository",
+               "Get-ECRPLayerAvailabilityBatch",
                "Remove-ECRPImageBatch",
                "Complete-ECRPLayerUpload",
+               "New-ECRPPremiumRepository",
                "New-ECRPRepository",
+               "Remove-ECRPPremiumRepository",
+               "Remove-ECRPPremiumRepositoryPolicy",
                "Remove-ECRPRepository",
                "Remove-ECRPRepositoryPolicy",
+               "Get-ECRPEntitledImageDetail",
+               "Get-ECRPEntitledImageTagDetail",
+               "Get-ECRPEntitledRepositoryDetail",
                "Get-ECRPImage",
+               "Get-ECRPImageScanFindingDetail",
                "Get-ECRPImageTag",
+               "Get-ECRPPremiumRepositoryDetail",
                "Get-ECRPRegistry",
                "Get-ECRPRepository",
+               "Unregister-ECRPRepository",
                "Get-ECRPAuthorizationToken",
+               "Get-ECRPDownloadUrlForPublisherReport",
+               "Get-ECRPPremiumRepositoryCatalogData",
+               "Get-ECRPPremiumRepositoryPolicy",
                "Get-ECRPRegistryCatalogData",
                "Get-ECRPRepositoryCatalogData",
                "Get-ECRPRepositoryPolicy",
                "Start-ECRPLayerUpload",
+               "Get-ECRPPublisherReportList",
                "Get-ECRPResourceTag",
                "Write-ECRPImage",
+               "Write-ECRPPremiumRepositoryCatalogData",
+               "Write-ECRPPremiumRepositoryProduct",
                "Write-ECRPRegistryCatalogData",
                "Write-ECRPRepositoryCatalogData",
+               "Set-ECRPImageStatus",
+               "Set-ECRPPremiumRepositoryPolicy",
                "Set-ECRPRepositoryPolicy",
+               "Set-ECRPRepositoryState",
                "Add-ECRPResourceTag",
                "Remove-ECRPResourceTag",
                "Send-ECRPLayerPart")
@@ -36229,7 +36507,7 @@ $ECR_Completers = {
         # Amazon.ECR.UpstreamRegistry
         "New-ECRPullThroughCacheRule/UpstreamRegistry"
         {
-            $v = "azure-container-registry","chainguard","docker-hub","ecr","ecr-public","github-container-registry","gitlab-container-registry","k8s","quay"
+            $v = "azure-container-registry","chainguard","docker-hub","ecr","ecr-public","ecr-public-premium","github-container-registry","gitlab-container-registry","k8s","quay"
             break
         }
 
@@ -78359,7 +78637,7 @@ $QS_Completers = {
             ($_ -eq "Update-QSIdentityPropagationConfig/Service")
         }
         {
-            $v = "ATHENA","GLUE_DATA_CATALOG","QBUSINESS","REDSHIFT"
+            $v = "ATHENA","GLUE_DATA_CATALOG","KIRO","QBUSINESS","REDSHIFT"
             break
         }
 
@@ -85065,18 +85343,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
+               "Mount-S3PSDrive",
+               "Test-S3Bucket",
                "Get-S3MultipartUpload",
+               "Remove-S3Bucket",
+               "Copy-S3Object",
                "Remove-S3MultipartUpload",
                "New-S3Bucket",
-               "Remove-S3Bucket",
-               "Read-S3Object",
-               "Copy-S3Object",
-               "Mount-S3PSDrive",
                "Get-S3PreSignedURL",
-               "Test-S3Bucket",
-               "Write-S3Object",
+               "Read-S3Object",
+               "Remove-S3Object",
                "Dismount-S3PSDrive",
-               "Remove-S3Object")
+               "Write-S3Object")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -86811,6 +87089,16 @@ $SM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.SageMaker.AccessControlStatus
+        {
+            ($_ -eq "New-SMMlflowApp/AccessControlConfiguration_Status") -Or
+            ($_ -eq "Update-SMMlflowApp/AccessControlConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.SageMaker.AccountDefaultStatus
         {
             ($_ -eq "Get-SMMlflowAppList/AccountDefaultStatus") -Or
@@ -87677,7 +87965,7 @@ $SM_Completers = {
             ($_ -eq "Stop-SMJob/JobCategory")
         }
         {
-            $v = "AgentRFT","AgentRFTEvaluation","DataQualityEvaluation","DataTransformation","SyntheticDataGeneration"
+            $v = "AgentRFT","AgentRFTEvaluation","DataQualityEvaluation","DataTransformation","GapAnalysis","GenAIEvaluation","SyntheticDataGeneration"
             break
         }
 
@@ -87709,6 +87997,27 @@ $SM_Completers = {
         "Get-SMLabelingJobList/StatusEqual"
         {
             $v = "Completed","Failed","Initializing","InProgress","Stopped","Stopping"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardSortBy
+        "Get-SMCandidateList/SortBy"
+        {
+            $v = "CREATION_TIME","METRIC"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardSortOrder
+        "Get-SMCandidateList/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
+            break
+        }
+
+        # Amazon.SageMaker.LeaderboardType
+        "New-SMLeaderboard/Type"
+        {
+            $v = "CUSTOMER_MODEL"
             break
         }
 
@@ -87890,6 +88199,20 @@ $SM_Completers = {
         "Get-SMModelCardVersionList/SortBy"
         {
             $v = "Version"
+            break
+        }
+
+        # Amazon.SageMaker.ModelMonitorExecutionStatus
+        "Get-SMModelMonitorExecutionList/StatusEqual"
+        {
+            $v = "Completed","Failed","InProgress","Pending","Stopped","Stopping"
+            break
+        }
+
+        # Amazon.SageMaker.ModelMonitorTargetType
+        "Get-SMModelMonitorConfigList/TargetType"
+        {
+            $v = "BedrockModel","SageMakerEndpoint"
             break
         }
 
@@ -88211,6 +88534,13 @@ $SM_Completers = {
         "Get-SMProjectList/SortOrder"
         {
             $v = "Ascending","Descending"
+            break
+        }
+
+        # Amazon.SageMaker.ProjectType
+        "Get-SMProjectList/ProjectType"
+        {
+            $v = "CLASSIC","STANDARD"
             break
         }
 
@@ -88807,6 +89137,7 @@ $SM_Completers = {
 }
 
 $SM_map = @{
+    "AccessControlConfiguration_Status"=@("New-SMMlflowApp","Update-SMMlflowApp")
     "AccountDefaultStatus"=@("Get-SMMlflowAppList","New-SMMlflowApp","Update-SMMlflowApp")
     "ActivationState"=@("New-SMComputeQuota","Update-SMComputeQuota")
     "AdditionalS3DataSource_CompressionType"=@("New-SMAlgorithm")
@@ -88896,6 +89227,7 @@ $SM_map = @{
     "ProblemType"=@("New-SMAutoMLJob")
     "ProcessingResources_ClusterConfig_SelectedInstanceType"=@("New-SMProcessingJob")
     "Processor"=@("New-SMImageVersion","Update-SMImageVersion")
+    "ProjectType"=@("Get-SMProjectList")
     "Resource"=@("Get-SMSearchSuggestion","Search-SMResource")
     "ResourceSharingConfig_Strategy"=@("New-SMComputeQuota","Update-SMComputeQuota")
     "ResourceSpec_InstanceType"=@("New-SMApp")
@@ -88913,8 +89245,8 @@ $SM_map = @{
     "ServerlessJobConfig_JobType"=@("New-SMTrainingJob")
     "ServerlessJobConfig_Peft"=@("New-SMTrainingJob")
     "SkipModelValidation"=@("New-SMModelPackage")
-    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
-    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
+    "SortBy"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidateList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList")
+    "SortOrder"=@("Get-SMActionList","Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAIWorkloadConfigList","Get-SMAlgorithmList","Get-SMAppImageConfigList","Get-SMAppList","Get-SMArtifactList","Get-SMAssociationList","Get-SMAutoMLJobList","Get-SMCandidateList","Get-SMCandidatesForAutoMLJobList","Get-SMClusterEventList","Get-SMClusterList","Get-SMClusterNodeList","Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMCodeRepositoryList","Get-SMCompilationJobList","Get-SMComputeQuotaList","Get-SMConfigList","Get-SMContextList","Get-SMDataQualityJobDefinitionList","Get-SMDeviceFleetList","Get-SMEdgeDeploymentPlanList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMExperimentList","Get-SMFeatureGroupList","Get-SMFlowDefinitionList","Get-SMHubContentList","Get-SMHubContentVersionList","Get-SMHubList","Get-SMHumanTaskUiList","Get-SMHyperParameterTuningJobList","Get-SMImageList","Get-SMImageVersionList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMLabelingJobListForWorkteam","Get-SMLineageGroupList","Get-SMMlflowAppList","Get-SMMlflowTrackingServerList","Get-SMModelBiasJobDefinitionList","Get-SMModelCardExportJobList","Get-SMModelCardList","Get-SMModelCardVersionList","Get-SMModelExplainabilityJobDefinitionList","Get-SMModelList","Get-SMModelPackageGroupList","Get-SMModelPackageList","Get-SMModelQualityJobDefinitionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceLifecycleConfigList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMPipelineExecutionList","Get-SMPipelineExecutionStepList","Get-SMPipelineList","Get-SMPipelineVersionList","Get-SMProcessingJobList","Get-SMProjectList","Get-SMResourceCatalogList","Get-SMSpaceList","Get-SMStudioLifecycleConfigList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingPlanList","Get-SMTransformJobList","Get-SMTrialComponentList","Get-SMTrialList","Get-SMUserProfileList","Get-SMWorkforceList","Get-SMWorkteamList","Search-SMResource")
     "SpaceSettings_AppType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_CodeEditorAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
     "SpaceSettings_JupyterLabAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMSpace","Update-SMSpace")
@@ -88928,7 +89260,7 @@ $SM_map = @{
     "Specification_SchedulingConfig_PlacementStrategy"=@("New-SMInferenceComponent","Update-SMInferenceComponent")
     "Status"=@("Get-SMClusterOperationList","Get-SMClusterSchedulerConfigList","Get-SMComputeQuotaList","Get-SMInferenceRecommendationsJobStepList","Get-SMMlflowAppList","New-SMAction","Update-SMAction")
     "Status_PrimaryStatus"=@("New-SMTrialComponent","Update-SMTrialComponent")
-    "StatusEqual"=@("Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMCompilationJobList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMHyperParameterTuningJobList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMModelCardExportJobList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMProcessingJobList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingSessionList","Get-SMTransformJobList")
+    "StatusEqual"=@("Get-SMAIBenchmarkJobList","Get-SMAIRecommendationJobList","Get-SMAutoMLJobList","Get-SMCandidatesForAutoMLJobList","Get-SMCompilationJobList","Get-SMEdgePackagingJobList","Get-SMEndpointList","Get-SMHyperParameterTuningJobList","Get-SMInferenceComponentList","Get-SMInferenceExperimentList","Get-SMInferenceRecommendationsJobList","Get-SMJobList","Get-SMLabelingJobList","Get-SMModelCardExportJobList","Get-SMModelMonitorExecutionList","Get-SMMonitoringAlertHistoryList","Get-SMMonitoringExecutionList","Get-SMMonitoringScheduleList","Get-SMNotebookInstanceList","Get-SMOptimizationJobList","Get-SMProcessingJobList","Get-SMTrainingJobList","Get-SMTrainingJobsForHyperParameterTuningJobList","Get-SMTrainingSessionList","Get-SMTransformJobList")
     "StepType"=@("Get-SMInferenceRecommendationsJobStepList")
     "StoppingConditions_FlatInvocation"=@("New-SMInferenceRecommendationsJob")
     "StudioLifecycleConfigAppType"=@("New-SMStudioLifecycleConfig")
@@ -88939,6 +89271,7 @@ $SM_map = @{
     "TargetPlatform_Accelerator"=@("New-SMCompilationJob")
     "TargetPlatform_Arch"=@("New-SMCompilationJob")
     "TargetPlatform_Os"=@("New-SMCompilationJob")
+    "TargetType"=@("Get-SMModelMonitorConfigList")
     "TextConfig_Granularity"=@("New-SMEndpointConfig")
     "TextConfig_Language"=@("New-SMEndpointConfig")
     "ThroughputConfig_ThroughputMode"=@("New-SMFeatureGroup","Update-SMFeatureGroup")
@@ -88954,7 +89287,7 @@ $SM_map = @{
     "TrustedIdentityPropagationSettings_Status"=@("New-SMDomain","Update-SMDomain")
     "TtlDuration_Unit"=@("New-SMFeatureGroup","Update-SMFeatureGroup")
     "TuningObjective_Type"=@("New-SMHyperParameterTuningJob")
-    "Type"=@("Get-SMClusterOperationList","Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMPartnerApp")
+    "Type"=@("Get-SMClusterOperationList","Get-SMInferenceExperimentList","New-SMInferenceExperiment","New-SMLeaderboard","New-SMPartnerApp")
     "UnifiedStudioSettings_StudioWebPortalAccess"=@("New-SMDomain","Update-SMDomain")
     "VendorGuidance"=@("New-SMImageVersion","Update-SMImageVersion")
     "WarmPoolStatusEqual"=@("Get-SMTrainingJobList")
@@ -89012,6 +89345,7 @@ $SM_SelectCompleters = {
 
 $SM_SelectMap = @{
     "Select"=@("Add-SMAssociation",
+               "Add-SMCandidate",
                "Add-SMInferenceGateway",
                "Add-SMResourceTag",
                "Register-SMTrialComponent",
@@ -89064,6 +89398,7 @@ $SM_SelectMap = @{
                "New-SMInferenceRouter",
                "New-SMJob",
                "New-SMLabelingJob",
+               "New-SMLeaderboard",
                "New-SMMlflowApp",
                "New-SMMlflowTrackingServer",
                "New-SMModel",
@@ -89071,6 +89406,7 @@ $SM_SelectMap = @{
                "New-SMModelCard",
                "New-SMModelCardExportJob",
                "New-SMModelExplainabilityJobDefinition",
+               "New-SMModelMonitorConfig",
                "New-SMModelPackage",
                "New-SMModelPackageGroup",
                "New-SMModelQualityJobDefinition",
@@ -89107,6 +89443,7 @@ $SM_SelectMap = @{
                "Remove-SMAppImageConfig",
                "Remove-SMArtifact",
                "Remove-SMAssociation",
+               "Remove-SMCandidate",
                "Remove-SMCluster",
                "Remove-SMClusterExtension",
                "Remove-SMClusterSchedulerConfig",
@@ -89137,12 +89474,14 @@ $SM_SelectMap = @{
                "Remove-SMInferenceExperiment",
                "Remove-SMInferenceRouter",
                "Remove-SMJob",
+               "Remove-SMLeaderboard",
                "Remove-SMMlflowApp",
                "Remove-SMMlflowTrackingServer",
                "Remove-SMModel",
                "Remove-SMModelBiasJobDefinition",
                "Remove-SMModelCard",
                "Remove-SMModelExplainabilityJobDefinition",
+               "Remove-SMModelMonitorConfig",
                "Remove-SMModelPackage",
                "Remove-SMModelPackageGroup",
                "Remove-SMModelPackageGroupPolicy",
@@ -89254,10 +89593,14 @@ $SM_SelectMap = @{
                "Unregister-SMTrialComponent",
                "Enable-SMSagemakerServicecatalogPortfolio",
                "Set-SMTrainingPlanExtension",
+               "Get-SMCandidate",
                "Get-SMCapacityReservationUsage",
                "Get-SMDeviceFleetReport",
                "Get-SMEndpointPolicy",
+               "Get-SMLeaderboard",
                "Get-SMLineageGroupPolicy",
+               "Get-SMModelMonitorConfig",
+               "Get-SMModelMonitorExecution",
                "Get-SMModelPackageGroupPolicy",
                "Get-SMSagemakerServicecatalogPortfolioStatus",
                "Get-SMScalingConfigurationRecommendation",
@@ -89274,6 +89617,7 @@ $SM_SelectMap = @{
                "Get-SMArtifactList",
                "Get-SMAssociationList",
                "Get-SMAutoMLJobList",
+               "Get-SMCandidateList",
                "Get-SMCandidatesForAutoMLJobList",
                "Get-SMCapacityReservationList",
                "Get-SMClusterEventList",
@@ -89316,6 +89660,7 @@ $SM_SelectMap = @{
                "Get-SMJobSchemaVersionList",
                "Get-SMLabelingJobList",
                "Get-SMLabelingJobListForWorkteam",
+               "Get-SMLeaderboardList",
                "Get-SMLineageGroupList",
                "Get-SMMlflowAppList",
                "Get-SMMlflowTrackingServerList",
@@ -89325,6 +89670,8 @@ $SM_SelectMap = @{
                "Get-SMModelCardVersionList",
                "Get-SMModelExplainabilityJobDefinitionList",
                "Get-SMModelMetadataList",
+               "Get-SMModelMonitorConfigList",
+               "Get-SMModelMonitorExecutionList",
                "Get-SMModelPackageGroupList",
                "Get-SMModelPackageList",
                "Get-SMModelQualityJobDefinitionList",
@@ -89432,6 +89779,7 @@ $SM_SelectMap = @{
                "Update-SMMlflowApp",
                "Update-SMMlflowTrackingServer",
                "Update-SMModelCard",
+               "Update-SMModelMonitorConfig",
                "Update-SMModelPackage",
                "Update-SMMonitoringAlert",
                "Update-SMMonitoringSchedule",
@@ -95520,8 +95868,8 @@ $STS_SelectMap = @{
                "Get-STSScopedCredential",
                "Get-STSSessionToken",
                "Get-STSWebIdentityToken",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -102563,6 +102911,44 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -102602,41 +102988,3 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

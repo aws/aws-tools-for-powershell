@@ -114,6 +114,26 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.AmazonPayEnvironmentType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_Environment") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_Environment")
+        }
+        {
+            $v = "LIVE","SANDBOX"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.AmazonPayRegionType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion")
+        }
+        {
+            $v = "EU","NA"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.AuthorizerType
         {
             ($_ -eq "New-BACCGateway/AuthorizerType") -Or
@@ -406,7 +426,7 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCPaymentConnector/Type")
         }
         {
-            $v = "AwsBilling","CoinbaseCDP","StripePrivy"
+            $v = "AmazonPay","AwsBilling","CoinbaseCDP","PayPal","Stripe","StripePrivy"
             break
         }
 
@@ -416,7 +436,7 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCPaymentCredentialProvider/CredentialProviderVendor")
         }
         {
-            $v = "CoinbaseCDP","StripePrivy"
+            $v = "AmazonPay","CoinbaseCDP","PayPal","Stripe","StripePrivy"
             break
         }
 
@@ -427,6 +447,16 @@ $BACC_Completers = {
         }
         {
             $v = "AWS_IAM","CUSTOM_JWT"
+            break
+        }
+
+        # Amazon.BedrockAgentCoreControl.PayPalEnvironmentType
+        {
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_Environment") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_Environment")
+        }
+        {
+            $v = "LIVE","SANDBOX"
             break
         }
 
@@ -529,10 +559,16 @@ $BACC_Completers = {
             ($_ -eq "Update-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SalesforceOauth2ProviderConfig_ClientSecretSource") -Or
             ($_ -eq "New-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SlackOauth2ProviderConfig_ClientSecretSource") -Or
             ($_ -eq "Update-BACCOauth2CredentialProvider/Oauth2ProviderConfigInput_SlackOauth2ProviderConfig_ClientSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource") -Or
+            ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource") -Or
+            ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource") -Or
             ($_ -eq "Update-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource") -Or
             ($_ -eq "New-BACCPaymentCredentialProvider/ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeySource") -Or
@@ -645,8 +681,14 @@ $BACC_map = @{
     "PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "ProtocolConfiguration_ServerProtocol"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "ProtocolType"=@("New-BACCGateway","Update-BACCGateway")
+    "ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_AmazonPayConfiguration_Environment"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_CoinbaseCdpConfiguration_ApiKeySecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_CoinbaseCdpConfiguration_WalletSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_PayPalConfiguration_Environment"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
+    "ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_StripePrivyConfiguration_AppSecretSource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProviderConfigurationInput_StripePrivyConfiguration_AuthorizationPrivateKeySource"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
     "ProvisionMode"=@("New-BACCPaymentConnector")

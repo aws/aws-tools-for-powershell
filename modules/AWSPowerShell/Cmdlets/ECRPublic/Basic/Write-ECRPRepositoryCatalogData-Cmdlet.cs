@@ -76,6 +76,23 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         public System.String[] CatalogData_Architecture { get; set; }
         #endregion
         
+        #region Parameter CatalogData_Category
+        /// <summary>
+        /// <para>
+        /// <para>The categories that the repository belongs to in the Amazon ECR Public Gallery. You
+        /// can specify up to three categories, and each category can only be specified once.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CatalogData_Categories")]
+        public System.String[] CatalogData_Category { get; set; }
+        #endregion
+        
         #region Parameter CatalogData_Description
         /// <summary>
         /// <para>
@@ -213,6 +230,10 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             {
                 context.CatalogData_Architecture = new List<System.String>(this.CatalogData_Architecture);
             }
+            if (this.CatalogData_Category != null)
+            {
+                context.CatalogData_Category = new List<System.String>(this.CatalogData_Category);
+            }
             context.CatalogData_Description = this.CatalogData_Description;
             context.CatalogData_LogoImageBlob = this.CatalogData_LogoImageBlob;
             if (this.CatalogData_OperatingSystem != null)
@@ -270,6 +291,16 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 if (requestCatalogData_catalogData_Architecture != null)
                 {
                     request.CatalogData.Architectures = requestCatalogData_catalogData_Architecture;
+                    requestCatalogDataIsNull = false;
+                }
+                List<System.String> requestCatalogData_catalogData_Category = null;
+                if (cmdletContext.CatalogData_Category != null)
+                {
+                    requestCatalogData_catalogData_Category = cmdletContext.CatalogData_Category;
+                }
+                if (requestCatalogData_catalogData_Category != null)
+                {
+                    request.CatalogData.Categories = requestCatalogData_catalogData_Category;
                     requestCatalogDataIsNull = false;
                 }
                 System.String requestCatalogData_catalogData_Description = null;
@@ -391,6 +422,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         {
             public System.String CatalogData_AboutText { get; set; }
             public List<System.String> CatalogData_Architecture { get; set; }
+            public List<System.String> CatalogData_Category { get; set; }
             public System.String CatalogData_Description { get; set; }
             public byte[] CatalogData_LogoImageBlob { get; set; }
             public List<System.String> CatalogData_OperatingSystem { get; set; }

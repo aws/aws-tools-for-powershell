@@ -130,10 +130,22 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
         public System.String RepositoryName { get; set; }
         #endregion
         
+        #region Parameter RepositoryType
+        /// <summary>
+        /// <para>
+        /// <para>The type of the repository. If you don't specify a type, Amazon ECR uses <c>FREE</c>.
+        /// Valid values:</para><ul><li><para><c>FREE</c>: A free repository.</para></li><li><para><c>PREMIUM</c>: A premium repository that holds paid content.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ECRPublic.RepositoryType")]
+        public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
+        #endregion
+        
         #region Parameter UploadId
         /// <summary>
         /// <para>
-        /// <para>The upload ID from a previous <a>InitiateLayerUpload</a> operation to associate with
+        /// <para>The upload ID from a previous <c>InitiateLayerUpload</c> operation to associate with
         /// the layer part upload.</para>
         /// </para>
         /// </summary>
@@ -223,6 +235,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 WriteWarning("You are passing $null as a value for parameter RepositoryName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.RepositoryType = this.RepositoryType;
             context.UploadId = this.UploadId;
             #if MODULAR
             if (this.UploadId == null && ParameterWasBound(nameof(this.UploadId)))
@@ -270,6 +283,10 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
                 if (cmdletContext.RepositoryName != null)
                 {
                     request.RepositoryName = cmdletContext.RepositoryName;
+                }
+                if (cmdletContext.RepositoryType != null)
+                {
+                    request.RepositoryType = cmdletContext.RepositoryType;
                 }
                 if (cmdletContext.UploadId != null)
                 {
@@ -343,6 +360,7 @@ namespace Amazon.PowerShell.Cmdlets.ECRP
             public System.Int64? PartLastByte { get; set; }
             public System.String RegistryId { get; set; }
             public System.String RepositoryName { get; set; }
+            public Amazon.ECRPublic.RepositoryType RepositoryType { get; set; }
             public System.String UploadId { get; set; }
             public System.Func<Amazon.ECRPublic.Model.UploadLayerPartResponse, SendECRPLayerPartCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

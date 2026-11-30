@@ -44,7 +44,13 @@ namespace Amazon.PowerShell.Cmdlets.CFN
     /// by status.
     /// </para></li><li><para><c>TargetId</c> and <c>TargetType</c>: Returns summaries for a specific Hook invocation
     /// target.
-    /// </para></li></ul><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// </para></li><li><para><c>HookCategory</c> only: Returns summaries for the specified category.
+    /// </para></li><li><para><c>HookCategory</c>, <c>TargetId</c>, and <c>TargetType</c> set to <c>CHANGE_SET</c>:
+    /// Returns summaries for the specified category and change set.
+    /// </para></li></ul><para>
+    /// A response can contain no results and a <c>NextToken</c>. Continue calling with <c>NextToken</c>
+    /// until no token is returned.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CFNHookResult")]
     [OutputType("Amazon.CloudFormation.Model.ListHookResultsResponse")]
@@ -57,6 +63,19 @@ namespace Amazon.PowerShell.Cmdlets.CFN
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter HookCategory
+        /// <summary>
+        /// <para>
+        /// <para>Filters results by Hook category. Can be used alone or with a <c>CHANGE_SET</c> target.
+        /// Can't be used with <c>TypeArn</c> or <c>Status</c>. Valid values are:</para><dl><dt> MANAGED </dt><dd><para>Results from Hooks managed by Amazon Web Services.</para></dd><dt> CUSTOM </dt><dd><para>Results from all other Hooks, including Amazon Web Services published Hooks that you
+        /// activate.</para></dd></dl>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CloudFormation.HookCategory")]
+        public Amazon.CloudFormation.HookCategory HookCategory { get; set; }
+        #endregion
         
         #region Parameter Status
         /// <summary>
@@ -159,6 +178,7 @@ namespace Amazon.PowerShell.Cmdlets.CFN
                 context.Select = CreateSelectDelegate<Amazon.CloudFormation.Model.ListHookResultsResponse, GetCFNHookResultCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.HookCategory = this.HookCategory;
             context.NextToken = this.NextToken;
             context.Status = this.Status;
             context.TargetId = this.TargetId;
@@ -182,6 +202,10 @@ namespace Amazon.PowerShell.Cmdlets.CFN
             // create request and set iteration invariants
             var request = new Amazon.CloudFormation.Model.ListHookResultsRequest();
             
+            if (cmdletContext.HookCategory != null)
+            {
+                request.HookCategory = cmdletContext.HookCategory;
+            }
             if (cmdletContext.Status != null)
             {
                 request.Status = cmdletContext.Status;
@@ -277,6 +301,7 @@ namespace Amazon.PowerShell.Cmdlets.CFN
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Amazon.CloudFormation.HookCategory HookCategory { get; set; }
             public System.String NextToken { get; set; }
             public Amazon.CloudFormation.HookStatus Status { get; set; }
             public System.String TargetId { get; set; }

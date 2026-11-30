@@ -2003,7 +2003,7 @@ $QS_Completers = {
             ($_ -eq "Update-QSIdentityPropagationConfig/Service")
         }
         {
-            $v = "ATHENA","GLUE_DATA_CATALOG","QBUSINESS","REDSHIFT"
+            $v = "ATHENA","GLUE_DATA_CATALOG","KIRO","QBUSINESS","REDSHIFT"
             break
         }
 
