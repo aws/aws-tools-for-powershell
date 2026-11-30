@@ -26,7 +26,7 @@ ssm_CreateDocument:
             HashType        : Sha256
             LatestVersion   : 1
             Name            : RunShellScript
-            Owner           : 809632081692
+            Owner           : 123456789012
             Parameters      : {commands}
             PlatformTypes   : {Linux}
             SchemaVersion   : 2.0

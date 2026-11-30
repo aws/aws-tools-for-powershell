@@ -1,1 +1,1 @@
-New-APSUser -UserName Test@lab.com -AuthenticationType USERPOOL -FirstName 'kt' -LastName 'aws' -Select ^UserName
+New-APSUser -UserName Test@example.com -AuthenticationType USERPOOL -FirstName 'kt' -LastName 'aws' -Select ^UserName

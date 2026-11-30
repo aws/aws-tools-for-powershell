@@ -5,7 +5,7 @@ $notification = @{
 }
 
 $addressObject = @{
-    Address = @("user@domain.com")
+    Address = @("user@example.com")
     SubscriptionType = "EMAIL"
 }
 

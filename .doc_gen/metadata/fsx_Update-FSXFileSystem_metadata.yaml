@@ -26,8 +26,8 @@ fsx_UpdateFileSystem:
             Lifecycle            : AVAILABLE
             LustreConfiguration  :
             NetworkInterfaceIds  : {eni-01cd23bc4bdf5678a}
-            OwnerId              : 933303704102
-            ResourceARN          : arn:aws:fsx:eu-west-1:933303704102:file-system/fs-07cd45bc6bdf2674a
+            OwnerId              : 123456789012
+            ResourceARN          : arn:aws:fsx:eu-west-1:123456789012:file-system/fs-07cd45bc6bdf2674a
             StorageCapacity      : 300
             SubnetIds            : {subnet-1d234567}
             Tags                 : {FSx-Service}

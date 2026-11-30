@@ -68,7 +68,7 @@ ec2_DescribeAddresses:
         - description: |-
             <programlisting language="none" role="nocopy">PrivateIpAddress PublicIp
             ---------------- --------
-            10.0.0.99        63.36.5.227</programlisting>
+            10.0.0.99        203.0.113.10</programlisting>
           snippet_files: []
         - description: '<emphasis role="bold">Example 7: This example retrieves all the Elastic IPs with its allocation id, association id and instance ids</emphasis>'
           snippet_files: []
@@ -80,12 +80,12 @@ ec2_DescribeAddresses:
         - description: |-
             <programlisting language="none" role="nocopy">InstanceId          AssociationId              AllocationId               PublicIp
             ----------          -------------              ------------               --------
-                                                           eipalloc-012e3b456789e1fad 17.212.120.178
-            i-0c123dfd3415bac67 eipassoc-0e123456bb7890bdb eipalloc-01cd23ebf45f7890c 17.212.124.77
-                                                           eipalloc-012345678eeabcfad 17.212.225.7
-            i-0123d405c67e89a0c eipassoc-0c123b456783966ba eipalloc-0123cdd456a8f7892 37.216.52.173
+                                                           eipalloc-012e3b456789e1fad 203.0.113.11
+            i-0c123dfd3415bac67 eipassoc-0e123456bb7890bdb eipalloc-01cd23ebf45f7890c 203.0.113.12
+                                                           eipalloc-012345678eeabcfad 203.0.113.13
+            i-0123d405c67e89a0c eipassoc-0c123b456783966ba eipalloc-0123cdd456a8f7892 203.0.113.14
             i-0f1bf2f34c5678d09 eipassoc-0e12934568a952d96 eipalloc-0e1c23e4d5e6789e4 37.218.222.278
-            i-012e3cb4df567e8aa eipassoc-0d1b2fa4d67d03810 eipalloc-0123f456f78a01b58 37.210.82.27
+            i-012e3cb4df567e8aa eipassoc-0d1b2fa4d67d03810 eipalloc-0123f456f78a01b58 203.0.113.15
             i-0123bcf4b567890e1 eipassoc-01d2345f678903fb1 eipalloc-0e1db23cfef5c45c7 37.215.222.270</programlisting>
           snippet_files: []
         - description: "<emphasis role=\"bold\">Example 8: This example fetches list of EC2 IP addresses matching tag key 'Category' with value 'Prod'</emphasis>"
@@ -106,7 +106,7 @@ ec2_DescribeAddresses:
             NetworkInterfaceId      : eni-0123f41d5a60d5f40
             NetworkInterfaceOwnerId : 123456789012
             PrivateIpAddress        : 192.168.1.84
-            PublicIp                : 34.250.81.29
+            PublicIp                : 203.0.113.16
             PublicIpv4Pool          : amazon
             Tags                    : {Category, Name}</programlisting>
           snippet_files: []

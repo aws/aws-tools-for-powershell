@@ -20,7 +20,7 @@ appstream_DeleteUser:
           description: |-
             <programlisting language="none" role="nocopy">Confirm
             Are you sure you want to perform this action?
-            Performing the operation "Remove-APSUser (DeleteUser)" on target "TestUser@lab.com".
+            Performing the operation "Remove-APSUser (DeleteUser)" on target "TestUser@example.com".
             [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): A</programlisting>
   services:
     appstream:

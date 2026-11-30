@@ -1,1 +1,1 @@
-Remove-APSUser -UserName TestUser@lab.com -AuthenticationType USERPOOL
+Remove-APSUser -UserName TestUser@example.com -AuthenticationType USERPOOL

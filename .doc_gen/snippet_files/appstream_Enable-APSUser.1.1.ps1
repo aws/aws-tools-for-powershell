@@ -1,1 +1,1 @@
-Enable-APSUser -AuthenticationType USERPOOL -UserName TestUser@lab.com
+Enable-APSUser -AuthenticationType USERPOOL -UserName TestUser@example.com

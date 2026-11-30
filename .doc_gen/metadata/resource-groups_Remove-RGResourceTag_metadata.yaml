@@ -20,7 +20,7 @@ resource-groups_Untag:
           description: |-
             <programlisting language="none" role="nocopy">Confirm
             Are you sure you want to perform this action?
-            Performing the operation "Remove-RGResourceTag (Untag)" on target "arn:aws:resource-groups:eu-west-1:933303704102:group/workboxes".
+            Performing the operation "Remove-RGResourceTag (Untag)" on target "arn:aws:resource-groups:eu-west-1:123456789012:group/workboxes".
             [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): Y
 
             Arn                                                            Keys

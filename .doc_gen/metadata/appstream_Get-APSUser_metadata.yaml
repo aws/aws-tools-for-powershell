@@ -20,11 +20,11 @@ appstream_DescribeUsers:
           description: |-
             <programlisting language="none" role="nocopy">UserName                   AuthenticationType Enabled
             --------                   ------------------ -------
-            foo1@contoso.com USERPOOL              True
-            foo2@contoso.com        USERPOOL              True
-            foo3@contoso.com    USERPOOL              True
-            foo4@contoso.com   USERPOOL              True
-            foo5@contoso.com         USERPOOL              True</programlisting>
+            foo1@example.com USERPOOL              True
+            foo2@example.com        USERPOOL              True
+            foo3@example.com    USERPOOL              True
+            foo4@example.com   USERPOOL              True
+            foo5@example.com         USERPOOL              True</programlisting>
   services:
     appstream:
       DescribeUsers:

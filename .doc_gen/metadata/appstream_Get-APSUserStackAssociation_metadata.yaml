@@ -20,8 +20,8 @@ appstream_DescribeUserStackAssociations:
           description: |-
             <programlisting language="none" role="nocopy">AuthenticationType SendEmailNotification StackName       UserName
             ------------------ --------------------- ---------       --------
-            USERPOOL           False                 PowershellStack TestUser1@lab.com
-            USERPOOL           False                 PowershellStack TestUser2@lab.com</programlisting>
+            USERPOOL           False                 PowershellStack TestUser1@example.com
+            USERPOOL           False                 PowershellStack TestUser2@example.com</programlisting>
   services:
     appstream:
       DescribeUserStackAssociations:

@@ -26,7 +26,7 @@ fsx_CreateFileSystemFromBackup:
             Lifecycle            : CREATING
             LustreConfiguration  :
             NetworkInterfaceIds  : {}
-            OwnerId              : 933303704102
+            OwnerId              : 123456789012
             ResourceARN          : arn:aws:fsx:eu-west-1:123456789012:file-system/fs-012ff34e56789120
             StorageCapacity      : 300
             SubnetIds            : {subnet-fa1ae23c}

@@ -1,1 +1,1 @@
-Disable-APSUser -AuthenticationType USERPOOL -UserName TestUser@lab.com
+Disable-APSUser -AuthenticationType USERPOOL -UserName TestUser@example.com

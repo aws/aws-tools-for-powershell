@@ -1,5 +1,5 @@
 $IpRange = New-Object -TypeName Amazon.EC2.Model.IpRange
-$IpRange.CidrIp = "5.5.5.5/32"
+$IpRange.CidrIp = "203.0.113.5/32"
 $IpRange.Description = "SSH from Office"
 $IpPermission = New-Object Amazon.EC2.Model.IpPermission
 $IpPermission.IpProtocol = "tcp"
