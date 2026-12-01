@@ -71,8 +71,8 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter CopyTag
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies only]</b> Indicates whether the policy should copy tags from
-        /// the source resource to the snapshot or AMI.</para>
+        /// <para><b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy
+        /// should copy tags from the source resource to the snapshot or AMI.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -83,9 +83,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter PolicyDetails_CopyTag
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies only]</b> Indicates whether the policy should copy tags from
-        /// the source resource to the snapshot or AMI. If you do not specify a value, the default
-        /// is <c>false</c>.</para><para>Default: false</para>
+        /// <para><b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy
+        /// should copy tags from the source resource to the snapshot or AMI. If you do not specify
+        /// a value, the default is <c>false</c>.</para><para>Default: false</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -121,7 +121,8 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         /// <para>
         /// <para><b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI
         /// copies. You can specify up to 3 destination Regions. If you do not want to create
-        /// cross-Region copies, omit this parameter.</para><para />
+        /// cross-Region copies, omit this parameter.</para><para><b>[MultiAvailabilityZone policies only]</b> Use <c>CrossRegionCopyConfiguration</c>
+        /// instead.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -139,7 +140,8 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         /// <para>
         /// <para><b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI
         /// copies. You can specify up to 3 destination Regions. If you do not want to create
-        /// cross-Region copies, omit this parameter.</para><para />
+        /// cross-Region copies, omit this parameter.</para><para><b>[MultiAvailabilityZone policies only]</b> Use <c>CrossRegionCopyConfiguration</c>
+        /// instead.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -177,6 +179,42 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         public System.String Parameters_DescriptionRegex { get; set; }
         #endregion
         
+        #region Parameter CrossRegionCopyConfiguration_Destination
+        /// <summary>
+        /// <para>
+        /// <para>The destination Regions for the snapshot copies, specified as a list of <c>CrossRegionCopyTarget</c>.
+        /// You can specify up to 3 destinations. You can specify each Region only once, and you
+        /// can't specify the Region in which the policy is created.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("CrossRegionCopyConfiguration_Destinations")]
+        public Amazon.DLM.Model.CrossRegionCopyTarget[] CrossRegionCopyConfiguration_Destination { get; set; }
+        #endregion
+        
+        #region Parameter PolicyDetails_CrossRegionCopyConfiguration_Destination
+        /// <summary>
+        /// <para>
+        /// <para>The destination Regions for the snapshot copies, specified as a list of <c>CrossRegionCopyTarget</c>.
+        /// You can specify up to 3 destinations. You can specify each Region only once, and you
+        /// can't specify the Region in which the policy is created.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("PolicyDetails_CrossRegionCopyConfiguration_Destinations")]
+        public Amazon.DLM.Model.CrossRegionCopyTarget[] PolicyDetails_CrossRegionCopyConfiguration_Destination { get; set; }
+        #endregion
+        
         #region Parameter Parameters_EventType
         /// <summary>
         /// <para>
@@ -206,10 +244,10 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter Exclusions_ExcludeBootVolume
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS snapshots only]</b> Indicates whether to exclude volumes
-        /// that are attached to instances as the boot volume. If you exclude boot volumes, only
-        /// volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude
-        /// boot volumes, specify <c>true</c>.</para>
+        /// <para><b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Indicates
+        /// whether to exclude volumes that are attached to instances as the boot volume. If you
+        /// exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed
+        /// up by the policy. To exclude boot volumes, specify <c>true</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -220,10 +258,10 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter PolicyDetails_Exclusions_ExcludeBootVolumes
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS snapshots only]</b> Indicates whether to exclude volumes
-        /// that are attached to instances as the boot volume. If you exclude boot volumes, only
-        /// volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude
-        /// boot volumes, specify <c>true</c>.</para>
+        /// <para><b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Indicates
+        /// whether to exclude volumes that are attached to instances as the boot volume. If you
+        /// exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed
+        /// up by the policy. To exclude boot volumes, specify <c>true</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -253,8 +291,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter Exclusions_ExcludeTag
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS-backed AMIs only]</b> Specifies whether to exclude volumes
-        /// that have specific tags. </para><para />
+        /// <para><b>[Default and MultiAvailabilityZone policies only]</b> Specifies the tags of the
+        /// volumes or instances to exclude. Resources that have any of the specified tags are
+        /// not targeted by the policy.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -270,8 +309,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter PolicyDetails_Exclusions_ExcludeTags
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS-backed AMIs only]</b> Specifies whether to exclude volumes
-        /// that have specific tags. </para><para />
+        /// <para><b>[Default and MultiAvailabilityZone policies only]</b> Specifies the tags of the
+        /// volumes or instances to exclude. Resources that have any of the specified tags are
+        /// not targeted by the policy.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -286,8 +326,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter Exclusions_ExcludeVolumeType
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS snapshots only]</b> Specifies the volume types to exclude.
-        /// Volumes of the specified types will not be targeted by the policy.</para><para />
+        /// <para><b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Specifies
+        /// the volume types to exclude. Volumes of the specified types will not be targeted by
+        /// the policy.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -303,8 +344,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter PolicyDetails_Exclusions_ExcludeVolumeTypes
         /// <summary>
         /// <para>
-        /// <para><b>[Default policies for EBS snapshots only]</b> Specifies the volume types to exclude.
-        /// Volumes of the specified types will not be targeted by the policy.</para><para />
+        /// <para><b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Specifies
+        /// the volume types to exclude. Volumes of the specified types will not be targeted by
+        /// the policy.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -365,6 +407,48 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         public System.Boolean? PolicyDetails_ExtendDeletion { get; set; }
         #endregion
         
+        #region Parameter CrossRegionCopyConfiguration_CopyInterval_Interval
+        /// <summary>
+        /// <para>
+        /// <para>The interval between copies, in the unit that you specify for <c>IntervalUnit</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? CrossRegionCopyConfiguration_CopyInterval_Interval { get; set; }
+        #endregion
+        
+        #region Parameter PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval
+        /// <summary>
+        /// <para>
+        /// <para>The interval between copies, in the unit that you specify for <c>IntervalUnit</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval { get; set; }
+        #endregion
+        
+        #region Parameter CrossRegionCopyConfiguration_CopyInterval_IntervalUnit
+        /// <summary>
+        /// <para>
+        /// <para>The unit of time for the copy interval.</para><ul><li><para><c>HOURS</c>; The interval is specified in hours.</para></li><li><para><c>DAYS</c>; The interval is specified in days.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.DLM.CopyIntervalUnitValues")]
+        public Amazon.DLM.CopyIntervalUnitValues CrossRegionCopyConfiguration_CopyInterval_IntervalUnit { get; set; }
+        #endregion
+        
+        #region Parameter PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit
+        /// <summary>
+        /// <para>
+        /// <para>The unit of time for the copy interval.</para><ul><li><para><c>HOURS</c>; The interval is specified in hours.</para></li><li><para><c>DAYS</c>; The interval is specified in days.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.DLM.CopyIntervalUnitValues")]
+        public Amazon.DLM.CopyIntervalUnitValues PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit { get; set; }
+        #endregion
+        
         #region Parameter Parameters_NoReboot
         /// <summary>
         /// <para>
@@ -399,7 +483,7 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter PolicyDetails_PolicyLanguage
         /// <summary>
         /// <para>
-        /// <para>The type of policy to create. Specify one of the following:</para><ul><li><para><c>SIMPLIFIED</c> To create a default policy.</para></li><li><para><c>STANDARD</c> To create a custom policy.</para></li></ul>
+        /// <para>The type of policy to create. Specify one of the following:</para><ul><li><para><c>SIMPLIFIED</c> To create a default or MultiAvailabilityZone policy.</para></li><li><para><c>STANDARD</c> To create a custom policy.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -449,7 +533,8 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         /// <para>
         /// <para><b>[Default policies only]</b> Specify the type of default policy to create.</para><ul><li><para>To create a default policy for EBS snapshots, that creates snapshots of all volumes
         /// in the Region that do not have recent backups, specify <c>VOLUME</c>.</para></li><li><para>To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from
-        /// all instances in the Region that do not have recent backups, specify <c>INSTANCE</c>.</para></li></ul>
+        /// all instances in the Region that do not have recent backups, specify <c>INSTANCE</c>.</para></li></ul><para><b>[MultiAvailabilityZone policies only]</b> For MultiAvailabilityZone policies,
+        /// this value is always <c>VOLUME</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -569,7 +654,8 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         #region Parameter EventSource_Type
         /// <summary>
         /// <para>
-        /// <para>The source of the event. Currently only managed CloudWatch Events rules are supported.</para>
+        /// <para>The source of the event. Currently only managed Amazon EventBridge (formerly known
+        /// as Amazon CloudWatch) events are supported.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -625,6 +711,12 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             }
             context.CopyTag = this.CopyTag;
             context.CreateInterval = this.CreateInterval;
+            context.CrossRegionCopyConfiguration_CopyInterval_Interval = this.CrossRegionCopyConfiguration_CopyInterval_Interval;
+            context.CrossRegionCopyConfiguration_CopyInterval_IntervalUnit = this.CrossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+            if (this.CrossRegionCopyConfiguration_Destination != null)
+            {
+                context.CrossRegionCopyConfiguration_Destination = new List<Amazon.DLM.Model.CrossRegionCopyTarget>(this.CrossRegionCopyConfiguration_Destination);
+            }
             if (this.CrossRegionCopyTarget != null)
             {
                 context.CrossRegionCopyTarget = new List<Amazon.DLM.Model.CrossRegionCopyTarget>(this.CrossRegionCopyTarget);
@@ -647,6 +739,12 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             }
             context.PolicyDetails_CopyTag = this.PolicyDetails_CopyTag;
             context.PolicyDetails_CreateInterval = this.PolicyDetails_CreateInterval;
+            context.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval = this.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval;
+            context.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit = this.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+            if (this.PolicyDetails_CrossRegionCopyConfiguration_Destination != null)
+            {
+                context.PolicyDetails_CrossRegionCopyConfiguration_Destination = new List<Amazon.DLM.Model.CrossRegionCopyTarget>(this.PolicyDetails_CrossRegionCopyConfiguration_Destination);
+            }
             if (this.PolicyDetails_CrossRegionCopyTarget != null)
             {
                 context.PolicyDetails_CrossRegionCopyTarget = new List<Amazon.DLM.Model.CrossRegionCopyTarget>(this.PolicyDetails_CrossRegionCopyTarget);
@@ -726,6 +824,60 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             if (cmdletContext.CreateInterval != null)
             {
                 request.CreateInterval = cmdletContext.CreateInterval.Value;
+            }
+            
+             // populate CrossRegionCopyConfiguration
+            var requestCrossRegionCopyConfigurationIsNull = true;
+            request.CrossRegionCopyConfiguration = new Amazon.DLM.Model.CrossRegionCopyConfiguration();
+            List<Amazon.DLM.Model.CrossRegionCopyTarget> requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_Destination = null;
+            if (cmdletContext.CrossRegionCopyConfiguration_Destination != null)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_Destination = cmdletContext.CrossRegionCopyConfiguration_Destination;
+            }
+            if (requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_Destination != null)
+            {
+                request.CrossRegionCopyConfiguration.Destinations = requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_Destination;
+                requestCrossRegionCopyConfigurationIsNull = false;
+            }
+            Amazon.DLM.Model.CopyInterval requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval = null;
+            
+             // populate CopyInterval
+            var requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyIntervalIsNull = true;
+            requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval = new Amazon.DLM.Model.CopyInterval();
+            System.Int32? requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_Interval = null;
+            if (cmdletContext.CrossRegionCopyConfiguration_CopyInterval_Interval != null)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_Interval = cmdletContext.CrossRegionCopyConfiguration_CopyInterval_Interval.Value;
+            }
+            if (requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_Interval != null)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval.Interval = requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_Interval.Value;
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyIntervalIsNull = false;
+            }
+            Amazon.DLM.CopyIntervalUnitValues requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_IntervalUnit = null;
+            if (cmdletContext.CrossRegionCopyConfiguration_CopyInterval_IntervalUnit != null)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_IntervalUnit = cmdletContext.CrossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+            }
+            if (requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_IntervalUnit != null)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval.IntervalUnit = requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval_crossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyIntervalIsNull = false;
+            }
+             // determine if requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval should be set to null
+            if (requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyIntervalIsNull)
+            {
+                requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval = null;
+            }
+            if (requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval != null)
+            {
+                request.CrossRegionCopyConfiguration.CopyInterval = requestCrossRegionCopyConfiguration_crossRegionCopyConfiguration_CopyInterval;
+                requestCrossRegionCopyConfigurationIsNull = false;
+            }
+             // determine if request.CrossRegionCopyConfiguration should be set to null
+            if (requestCrossRegionCopyConfigurationIsNull)
+            {
+                request.CrossRegionCopyConfiguration = null;
             }
             if (cmdletContext.CrossRegionCopyTarget != null)
             {
@@ -914,6 +1066,66 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             if (requestPolicyDetails_policyDetails_TargetTag != null)
             {
                 request.PolicyDetails.TargetTags = requestPolicyDetails_policyDetails_TargetTag;
+                requestPolicyDetailsIsNull = false;
+            }
+            Amazon.DLM.Model.CrossRegionCopyConfiguration requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration = null;
+            
+             // populate CrossRegionCopyConfiguration
+            var requestPolicyDetails_policyDetails_CrossRegionCopyConfigurationIsNull = true;
+            requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration = new Amazon.DLM.Model.CrossRegionCopyConfiguration();
+            List<Amazon.DLM.Model.CrossRegionCopyTarget> requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_Destination = null;
+            if (cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_Destination != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_Destination = cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_Destination;
+            }
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_Destination != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration.Destinations = requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_Destination;
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfigurationIsNull = false;
+            }
+            Amazon.DLM.Model.CopyInterval requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval = null;
+            
+             // populate CopyInterval
+            var requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyIntervalIsNull = true;
+            requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval = new Amazon.DLM.Model.CopyInterval();
+            System.Int32? requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval = null;
+            if (cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval = cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval.Value;
+            }
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval.Interval = requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval.Value;
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyIntervalIsNull = false;
+            }
+            Amazon.DLM.CopyIntervalUnitValues requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit = null;
+            if (cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit = cmdletContext.PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+            }
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval.IntervalUnit = requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval_policyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit;
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyIntervalIsNull = false;
+            }
+             // determine if requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval should be set to null
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyIntervalIsNull)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval = null;
+            }
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval != null)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration.CopyInterval = requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration_policyDetails_CrossRegionCopyConfiguration_CopyInterval;
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfigurationIsNull = false;
+            }
+             // determine if requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration should be set to null
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfigurationIsNull)
+            {
+                requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration = null;
+            }
+            if (requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration != null)
+            {
+                request.PolicyDetails.CrossRegionCopyConfiguration = requestPolicyDetails_policyDetails_CrossRegionCopyConfiguration;
                 requestPolicyDetailsIsNull = false;
             }
             Amazon.DLM.Model.EventSource requestPolicyDetails_policyDetails_EventSource = null;
@@ -1150,6 +1362,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         {
             public System.Boolean? CopyTag { get; set; }
             public System.Int32? CreateInterval { get; set; }
+            public System.Int32? CrossRegionCopyConfiguration_CopyInterval_Interval { get; set; }
+            public Amazon.DLM.CopyIntervalUnitValues CrossRegionCopyConfiguration_CopyInterval_IntervalUnit { get; set; }
+            public List<Amazon.DLM.Model.CrossRegionCopyTarget> CrossRegionCopyConfiguration_Destination { get; set; }
             public List<Amazon.DLM.Model.CrossRegionCopyTarget> CrossRegionCopyTarget { get; set; }
             public System.String Description { get; set; }
             public System.Boolean? Exclusions_ExcludeBootVolume { get; set; }
@@ -1160,6 +1375,9 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             public List<Amazon.DLM.Model.Action> PolicyDetails_Action { get; set; }
             public System.Boolean? PolicyDetails_CopyTag { get; set; }
             public System.Int32? PolicyDetails_CreateInterval { get; set; }
+            public System.Int32? PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval { get; set; }
+            public Amazon.DLM.CopyIntervalUnitValues PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit { get; set; }
+            public List<Amazon.DLM.Model.CrossRegionCopyTarget> PolicyDetails_CrossRegionCopyConfiguration_Destination { get; set; }
             public List<Amazon.DLM.Model.CrossRegionCopyTarget> PolicyDetails_CrossRegionCopyTarget { get; set; }
             public System.String Parameters_DescriptionRegex { get; set; }
             public Amazon.DLM.EventTypeValues Parameters_EventType { get; set; }

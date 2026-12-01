@@ -278,7 +278,7 @@ $MGN_Completers = {
             ($_ -eq "Update-MGNLaunchConfigurationDefault/SmallVolumeConfiguration_VolumeType")
         }
         {
-            $v = "gp2","gp3","io1","io2","sc1","st1","standard"
+            $v = "gp2","gp3","gp3a","io1","io2","io2a","sc1","st1","standard"
             break
         }
 

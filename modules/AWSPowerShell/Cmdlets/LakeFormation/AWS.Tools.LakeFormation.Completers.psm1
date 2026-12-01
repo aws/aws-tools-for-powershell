@@ -89,6 +89,7 @@ $LKF_Completers = {
             ($_ -eq "Get-LKFResourceLFTag/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Get-LKFRLSPolicyAttachmentList/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Grant-LKFPermission/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Invoke-LKFAccessAnalysis/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Mount-LKFRLSPolicy/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "New-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Remove-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
@@ -96,7 +97,7 @@ $LKF_Completers = {
             ($_ -eq "Revoke-LKFPermission/Resource_AnyResource_ResourceType")
         }
         {
-            $v = "TABLE"
+            $v = "ALL","TABLE"
             break
         }
 
@@ -158,6 +159,7 @@ $LKF_Completers = {
             ($_ -eq "Revoke-LKFPermission/LFTagPolicy_ResourceType") -Or
             ($_ -eq "Dismount-LKFRLSPolicy/Resource_LFTagPolicy_ResourceType") -Or
             ($_ -eq "Get-LKFRLSPolicyAttachmentList/Resource_LFTagPolicy_ResourceType") -Or
+            ($_ -eq "Invoke-LKFAccessAnalysis/Resource_LFTagPolicy_ResourceType") -Or
             ($_ -eq "Mount-LKFRLSPolicy/Resource_LFTagPolicy_ResourceType")
         }
         {
@@ -192,8 +194,8 @@ $LKF_map = @{
     "CredentialsScope"=@("Get-LKFTemporaryDataLocationCredential")
     "ExternalFiltering_Status"=@("New-LKFLakeFormationIdentityCenterConfiguration","Update-LKFLakeFormationIdentityCenterConfiguration")
     "LFTagPolicy_ResourceType"=@("Add-LKFLFTagsToResource","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Grant-LKFPermission","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
-    "Resource_AnyResource_ResourceType"=@("Add-LKFLFTagsToResource","Dismount-LKFRLSPolicy","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Get-LKFRLSPolicyAttachmentList","Grant-LKFPermission","Mount-LKFRLSPolicy","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
-    "Resource_LFTagPolicy_ResourceType"=@("Dismount-LKFRLSPolicy","Get-LKFRLSPolicyAttachmentList","Mount-LKFRLSPolicy")
+    "Resource_AnyResource_ResourceType"=@("Add-LKFLFTagsToResource","Dismount-LKFRLSPolicy","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Get-LKFRLSPolicyAttachmentList","Grant-LKFPermission","Invoke-LKFAccessAnalysis","Mount-LKFRLSPolicy","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
+    "Resource_LFTagPolicy_ResourceType"=@("Dismount-LKFRLSPolicy","Get-LKFRLSPolicyAttachmentList","Invoke-LKFAccessAnalysis","Mount-LKFRLSPolicy")
     "ResourceShareType"=@("Get-LKFLFTagList")
     "ResourceType"=@("Get-LKFPermissionList")
     "StatusFilter"=@("Get-LKFTransactionList")
@@ -252,6 +254,7 @@ $LKF_SelectCompleters = {
 
 $LKF_SelectMap = @{
     "Select"=@("Add-LKFLFTagsToResource",
+               "Invoke-LKFAccessAnalysis",
                "Mount-LKFRLSPolicy",
                "Grant-LKFPermissionBatch",
                "Revoke-LKFPermissionBatch",

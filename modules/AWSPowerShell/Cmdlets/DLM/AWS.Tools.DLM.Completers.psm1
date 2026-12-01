@@ -80,6 +80,18 @@ $DLM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.DLM.CopyIntervalUnitValues
+        {
+            ($_ -eq "New-DLMLifecyclePolicy/CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "Update-DLMLifecyclePolicy/CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "New-DLMLifecyclePolicy/PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "Update-DLMLifecyclePolicy/PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit")
+        }
+        {
+            $v = "DAYS","HOURS"
+            break
+        }
+
         # Amazon.DLM.DefaultPoliciesTypeValues
         "Get-DLMLifecyclePolicySummary/DefaultPolicyType"
         {
@@ -118,6 +130,16 @@ $DLM_Completers = {
         "Get-DLMLifecyclePolicySummary/State"
         {
             $v = "DISABLED","ENABLED","ERROR"
+            break
+        }
+
+        # Amazon.DLM.PolicyClassValues
+        {
+            ($_ -eq "Get-DLMLifecyclePolicySummary/PolicyClass") -Or
+            ($_ -eq "New-DLMLifecyclePolicy/PolicyClass")
+        }
+        {
+            $v = "MULTI_AVAILABILITY_ZONE_POLICY"
             break
         }
 
@@ -170,10 +192,13 @@ $DLM_Completers = {
 }
 
 $DLM_map = @{
+    "CrossRegionCopyConfiguration_CopyInterval_IntervalUnit"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "DefaultPolicy"=@("New-DLMLifecyclePolicy")
     "DefaultPolicyType"=@("Get-DLMLifecyclePolicySummary")
     "EventSource_Type"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "Parameters_EventType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
+    "PolicyClass"=@("Get-DLMLifecyclePolicySummary","New-DLMLifecyclePolicy")
+    "PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_PolicyLanguage"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_PolicyType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_SimplifiedResourceType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")

@@ -818,6 +818,26 @@ namespace Amazon.PowerShell.Cmdlets.AAB
         public System.String MongoDbAtlasConfiguration_TextIndexName { get; set; }
         #endregion
         
+        #region Parameter TrustedIdentitySource
+        /// <summary>
+        /// <para>
+        /// <para>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced
+        /// sessions. An identity source is an AWS IAM Identity Center identity store or an AWS
+        /// Identity and Access Management (IAM) identity provider.</para><para>By default, the knowledge base trusts sessions from an identity store or identity
+        /// provider in your account. Use this list to also trust identity sources in other accounts.
+        /// The list applies only when <c>userContextModeForRetrieval</c> isn't <c>API_INPUT_ONLY</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("TrustedIdentitySources")]
+        public Amazon.BedrockAgent.Model.TrustedIdentitySource[] TrustedIdentitySource { get; set; }
+        #endregion
+        
         #region Parameter KnowledgeBaseConfiguration_SqlKnowledgeBaseConfiguration_RedshiftConfiguration_QueryEngineConfiguration_ProvisionedConfiguration_AuthConfiguration_Type
         /// <summary>
         /// <para>
@@ -892,6 +912,19 @@ namespace Amazon.PowerShell.Cmdlets.AAB
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.BedrockAgent.KnowledgeBaseStorageType")]
         public Amazon.BedrockAgent.KnowledgeBaseStorageType StorageConfiguration_Type { get; set; }
+        #endregion
+        
+        #region Parameter UserContextModeForRetrieval
+        /// <summary>
+        /// <para>
+        /// <para>Specifies the end-user identity that you want the knowledge base to use to filter
+        /// retrieval results by document access controls. If you don't specify a value, the knowledge
+        /// base uses <c>API_INPUT_ONLY</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgent.UserContextModeForRetrieval")]
+        public Amazon.BedrockAgent.UserContextModeForRetrieval UserContextModeForRetrieval { get; set; }
         #endregion
         
         #region Parameter KnowledgeBaseConfiguration_SqlKnowledgeBaseConfiguration_RedshiftConfiguration_QueryEngineConfiguration_ProvisionedConfiguration_AuthConfiguration_UsernamePasswordSecretArn
@@ -1303,6 +1336,11 @@ namespace Amazon.PowerShell.Cmdlets.AAB
                     context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
                 }
             }
+            if (this.TrustedIdentitySource != null)
+            {
+                context.TrustedIdentitySource = new List<Amazon.BedrockAgent.Model.TrustedIdentitySource>(this.TrustedIdentitySource);
+            }
+            context.UserContextModeForRetrieval = this.UserContextModeForRetrieval;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -2657,6 +2695,14 @@ namespace Amazon.PowerShell.Cmdlets.AAB
             {
                 request.Tags = cmdletContext.Tag;
             }
+            if (cmdletContext.TrustedIdentitySource != null)
+            {
+                request.TrustedIdentitySources = cmdletContext.TrustedIdentitySource;
+            }
+            if (cmdletContext.UserContextModeForRetrieval != null)
+            {
+                request.UserContextModeForRetrieval = cmdletContext.UserContextModeForRetrieval;
+            }
             
             CmdletOutput output;
             
@@ -2800,6 +2846,8 @@ namespace Amazon.PowerShell.Cmdlets.AAB
             public System.String S3VectorsConfiguration_VectorBucketArn { get; set; }
             public Amazon.BedrockAgent.KnowledgeBaseStorageType StorageConfiguration_Type { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
+            public List<Amazon.BedrockAgent.Model.TrustedIdentitySource> TrustedIdentitySource { get; set; }
+            public Amazon.BedrockAgent.UserContextModeForRetrieval UserContextModeForRetrieval { get; set; }
             public System.Func<Amazon.BedrockAgent.Model.CreateKnowledgeBaseResponse, NewAABKnowledgeBaseCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.KnowledgeBase;
         }

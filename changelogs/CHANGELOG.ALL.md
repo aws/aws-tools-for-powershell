@@ -1,4 +1,22 @@
-﻿### 5.0.348 (2026-11-30 07:14Z)
+﻿### 5.0.349 (2026-12-01 03:35Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.15.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Agents for Amazon Bedrock
+    * Modified cmdlet New-AABKnowledgeBase: added parameters TrustedIdentitySource and UserContextModeForRetrieval.
+    * Modified cmdlet Update-AABKnowledgeBase: added parameters TrustedIdentitySource and UserContextModeForRetrieval.
+  * Amazon Data Lifecycle Manager
+    * Modified cmdlet Get-DLMLifecyclePolicySummary: added parameter PolicyClass.
+    * Modified cmdlet New-DLMLifecyclePolicy: added parameters CrossRegionCopyConfiguration_CopyInterval_Interval, CrossRegionCopyConfiguration_CopyInterval_IntervalUnit, CrossRegionCopyConfiguration_Destination, PolicyClass, PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval, PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit and PolicyDetails_CrossRegionCopyConfiguration_Destination.
+    * Modified cmdlet Update-DLMLifecyclePolicy: added parameters CrossRegionCopyConfiguration_CopyInterval_Interval, CrossRegionCopyConfiguration_CopyInterval_IntervalUnit, CrossRegionCopyConfiguration_Destination, PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_Interval, PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit and PolicyDetails_CrossRegionCopyConfiguration_Destination.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Switch-EC2Volume leveraging the FailoverVolumes service API.
+    * Modified cmdlet Edit-EC2Volume: added parameters MultiAvailabilityZoneConfiguration_ConfigurationType, MultiAvailabilityZoneConfiguration_ForceDetachStandby, MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone and TrimOnAttach.
+    * Modified cmdlet New-EC2Volume: added parameters MultiAvailabilityZoneConfiguration_ConfigurationType, MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone and TrimOnAttach.
+  * AWS Amplify Gen 3. Added cmdlets to support the service. Cmdlets for the service have the noun prefix AMPG3 and can be listed using the command 'Get-AWSCmdletName -Service AMPG3'.
+  * AWS Lake Formation
+    * Added cmdlet Invoke-LKFAccessAnalysis leveraging the AnalyzeAccess service API.
+    * Modified cmdlet Write-LKFDataLakeSetting: added parameters DataLakeSettings_IdpSettings_Scope and DataLakeSettings_IdpSettings_UseIAMRoleGrant.
+
+### 5.0.348 (2026-11-30 07:14Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.14.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Bedrock AgentCore
     * Added cmdlet Approve-BACPaymentIntent leveraging the AuthorizePaymentIntent service API.

@@ -120,7 +120,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// device mapping (for example, <c>/dev/sdh</c> or <c>xvdh</c>).</para></li><li><para><c>block-device-mapping.snapshot-id</c> - The ID of the snapshot used for the Amazon
         /// EBS volume.</para></li><li><para><c>block-device-mapping.volume-size</c> - The volume size of the Amazon EBS volume,
         /// in GiB.</para></li><li><para><c>block-device-mapping.volume-type</c> - The volume type of the Amazon EBS volume
-        /// (<c>io1</c> | <c>io2</c> | <c>gp2</c> | <c>gp3</c> | <c>sc1 </c>| <c>st1</c> | <c>standard</c>).</para></li><li><para><c>block-device-mapping.encrypted</c> - A Boolean that indicates whether the Amazon
+        /// (<c>io1</c> | <c>io2</c> | <c>io2a</c> | <c>gp2</c> | <c>gp3</c> | <c>gp3a</c> | <c>sc1
+        /// </c>| <c>st1</c> | <c>standard</c>).</para></li><li><para><c>block-device-mapping.encrypted</c> - A Boolean that indicates whether the Amazon
         /// EBS volume is encrypted.</para></li><li><para><c>boot-mode</c> – The boot mode of the image (<c>legacy-bios</c> | <c>uefi</c> |
         /// <c>uefi-preferred</c>).</para></li><li><para><c>creation-date</c> - The time when the image was created, in the ISO 8601 format
         /// in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <c>2021-09-29T11:04:43.305Z</c>.

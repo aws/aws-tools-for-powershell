@@ -492,11 +492,11 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "ConvertTo-DDBItem",
                "New-DDBTable",
                "ConvertFrom-DDBItem",
-               "Add-DDBIndexSchema",
                "Add-DDBKeySchema",
+               "Add-DDBIndexSchema",
+               "ConvertTo-DDBItem",
                "New-DDBTableSchema")
 }
 

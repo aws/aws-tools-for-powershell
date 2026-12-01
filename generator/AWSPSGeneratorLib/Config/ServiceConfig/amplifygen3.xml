@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>amplifygen3</C2jFilename>
+    <AssemblyName>AmplifyGen3</AssemblyName>
+    <ServiceNounPrefix>AMPG3</ServiceNounPrefix>
+    <ServiceName>AWS Amplify Gen 3</ServiceName>
+    <ServiceId>AmplifyGen3</ServiceId>
+    <ServiceClientInterface>IAmazonAmplifyGen3</ServiceClientInterface>
+    <ServiceClient>AmazonAmplifyGen3Client</ServiceClient>
+    <ServiceModuleGuid>cbc1275b-ef6d-4d5f-a663-83f21de9a63c</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="AcceptForkPullRequestDeployment" OutputProperty="Outcome" Verb="Approve" Noun="ForkPullRequestDeployment" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelGradualRollout" Verb="Stop" Noun="GradualRollout" ShouldProcessTarget="AliasName,AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateApp" OutputProperty="AppArn" Verb="New" Noun="App" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDeployment" OutputProperty="*" Verb="New" Noun="Deployment" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDomainAssociation" OutputProperty="*" Verb="New" Noun="DomainAssociation" ShouldProcessTarget="AppName,DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateEnvironment" OutputProperty="EnvironmentArn" Verb="New" Noun="Environment" ShouldProcessTarget="EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateIntegrationConfiguration" OutputProperty="IntegrationArn" Verb="New" Noun="IntegrationConfiguration" ShouldProcessTarget="IntegrationTypeId,IntegrationName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateIntegrationConnection" OutputProperty="*" Verb="New" Noun="IntegrationConnection" ShouldProcessTarget="EnvironmentArn,IntegrationArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateNetworkConnector" OutputProperty="Status" Verb="New" Noun="NetworkConnector" ShouldProcessTarget="NetworkConnectorName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateSourceUpload" OutputProperty="*" Verb="New" Noun="SourceUpload" ShouldProcessTarget="ZipUpload_Digest" PipelineParameter="ZipUpload_Digest" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAlias" Verb="Remove" Noun="Alias" ShouldProcessTarget="AliasName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteApp" Verb="Remove" Noun="App" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteBackendFromApp" Verb="Remove" Noun="BackendFromApp" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteBranch" Verb="Remove" Noun="Branch" ShouldProcessTarget="BranchName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDeployment" Verb="Remove" Noun="Deployment" ShouldProcessTarget="DeploymentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDomainAssociation" OutputProperty="DomainStatus" Verb="Remove" Noun="DomainAssociation" ShouldProcessTarget="AppName,DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEnvironment" Verb="Remove" Noun="Environment" ShouldProcessTarget="EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEnvironmentVariables" Verb="Remove" Noun="EnvironmentVariable" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteGitConnection" Verb="Remove" Noun="GitConnection" ShouldProcessTarget="Provider" PipelineParameter="Provider" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteIdentityProviderConfig" Verb="Remove" Noun="IdentityProviderConfig" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteIntegrationConfiguration" Verb="Remove" Noun="IntegrationConfiguration" ShouldProcessTarget="IntegrationName" PipelineParameter="IntegrationName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteIntegrationConnection" Verb="Remove" Noun="IntegrationConnection" ShouldProcessTarget="ConnectionId" PipelineParameter="ConnectionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteNetworkConnector" OutputProperty="Status" Verb="Remove" Noun="NetworkConnector" ShouldProcessTarget="NetworkConnectorName" PipelineParameter="NetworkConnectorName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteSourceUpload" Verb="Remove" Noun="SourceUpload" ShouldProcessTarget="SourceUploadId" PipelineParameter="SourceUploadId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisableAccessControl" Verb="Disable" Noun="AccessControl" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="EnableAccessControl" OutputProperty="*" Verb="Enable" Noun="AccessControl" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAccessControl" OutputProperty="*" Verb="Get" Noun="AccessControl" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAlias" OutputProperty="*" Verb="Get" Noun="Alias" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetApiKey" OutputProperty="*" Verb="Get" Noun="ApiKey" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetApp" OutputProperty="*" Verb="Get" Noun="App" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBranch" OutputProperty="*" Verb="Get" Noun="Branch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetDeployment" OutputProperty="*" Verb="Get" Noun="Deployment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetDomainAssociation" OutputProperty="*" Verb="Get" Noun="DomainAssociation" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetDomainConnectUrl" OutputProperty="*" Verb="Get" Noun="DomainConnectUrl" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEnvironment" OutputProperty="*" Verb="Get" Noun="Environment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEnvironmentsForNetworkConnector" OutputProperty="ConnectorReferences" Verb="Get" Noun="EnvironmentsForNetworkConnector" PipelineParameter="NetworkConnectorName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetFile" OutputProperty="*" Verb="Get" Noun="File" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetFolder" OutputProperty="*" Verb="Get" Noun="Folder" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetIdentityProviderConfig" OutputProperty="*" Verb="Get" Noun="IdentityProviderConfig" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetIntegrationConfiguration" OutputProperty="*" Verb="Get" Noun="IntegrationConfiguration" PipelineParameter="IntegrationName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetIntegrationConnection" OutputProperty="*" Verb="Get" Noun="IntegrationConnection" PipelineParameter="ConnectionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetNetworkConnector" OutputProperty="*" Verb="Get" Noun="NetworkConnector" PipelineParameter="NetworkConnectorName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetRestoreWindow" OutputProperty="*" Verb="Get" Noun="RestoreWindow" PipelineParameter="BranchArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSourceUpload" OutputProperty="*" Verb="Get" Noun="SourceUpload" PipelineParameter="SourceUploadId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAccessControls" OutputProperty="AccessControls" Verb="Get" Noun="AccessControlList" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAliases" OutputProperty="Aliases" Verb="Get" Noun="AliasList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListApiKeys" OutputProperty="ApiKeys" Verb="Get" Noun="ApiKeyList" PipelineParameter="BranchArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListApps" OutputProperty="Apps" Verb="Get" Noun="AppList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBranches" OutputProperty="Branches" Verb="Get" Noun="BranchList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDeploymentsForApp" OutputProperty="Deployments" Verb="Get" Noun="DeploymentsForAppList" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDeploymentsForEnvironment" OutputProperty="Deployments" Verb="Get" Noun="DeploymentsForEnvironmentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDomainAssociationsForAccount" OutputProperty="DomainAssociations" Verb="Get" Noun="DomainAssociationsForAccountList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDomainAssociationsForApp" OutputProperty="DomainAssociations" Verb="Get" Noun="DomainAssociationsForAppList" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEnvironments" OutputProperty="Environments" Verb="Get" Noun="EnvironmentList" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEnvironmentVariables" OutputProperty="EnvironmentVariables" Verb="Get" Noun="EnvironmentVariableList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListGitBranches" OutputProperty="Branches" Verb="Get" Noun="GitBranchList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListGitConnections" OutputProperty="GitConnections" Verb="Get" Noun="GitConnectionList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListIntegrationConfigurations" OutputProperty="IntegrationConfigurations" Verb="Get" Noun="IntegrationConfigurationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListIntegrationConnections" OutputProperty="IntegrationConnections" Verb="Get" Noun="IntegrationConnectionList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListIntegrationTypes" OutputProperty="IntegrationTypes" Verb="Get" Noun="IntegrationTypeList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListNetworkConnectors" OutputProperty="NetworkConnectors" Verb="Get" Noun="NetworkConnectorList" PipelineParameter="StatusFilter" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPlanViolations" OutputProperty="Violations" Verb="Get" Noun="PlanViolationList" PipelineParameter="TargetPlan" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListRepositories" OutputProperty="Repositories" Verb="Get" Noun="RepositoryList" PipelineParameter="Provider" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListSourceUploads" OutputProperty="SourceUploads" Verb="Get" Noun="SourceUploadList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutEnvironmentVariables" Verb="Write" Noun="EnvironmentVariable" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutIdentityProviderConfig" OutputProperty="*" Verb="Write" Noun="IdentityProviderConfig" ShouldProcessTarget="IdentityProviderConfig_IamIdentityCenter_GroupId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ResetCache" Verb="Reset" Noun="Cache" ShouldProcessTarget="DeploymentId,AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RestoreBranch" OutputProperty="BranchArn" Verb="Restore" Noun="Branch" ShouldProcessTarget="BranchArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ResumeBackend" OutputProperty="Status" Verb="Resume" Noun="Backend" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RevokeApiKey" OutputProperty="*" Verb="Revoke" Noun="ApiKey" ShouldProcessTarget="ApiKeyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RotateIdentityProviderSecret" Verb="Invoke" Noun="IdentityProviderSecretRotation" ShouldProcessTarget="AppName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartAuthorizationFlow" OutputProperty="GitProviderAuthorizationUrl" Verb="Start" Noun="AuthorizationFlow" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartCacheRevalidation" Verb="Start" Noun="CacheRevalidation" ShouldProcessTarget="DeploymentId,AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAccessControl" OutputProperty="*" Verb="Update" Noun="AccessControl" ShouldProcessTarget="AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAliasRouting" OutputProperty="GradualRolloutState" Verb="Update" Noun="AliasRouting" ShouldProcessTarget="AliasName,AppName,EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateApp" Verb="Update" Noun="App" ShouldProcessTarget="AppName" PipelineParameter="AppName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateDomainAssociation" OutputProperty="DomainStatus" Verb="Update" Noun="DomainAssociation" ShouldProcessTarget="AppName,DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateEnvironment" Verb="Update" Noun="Environment" ShouldProcessTarget="EnvironmentName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateIntegrationConfiguration" Verb="Update" Noun="IntegrationConfiguration" ShouldProcessTarget="IntegrationName" PipelineParameter="IntegrationName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateNetworkConnector" OutputProperty="Status" Verb="Update" Noun="NetworkConnector" ShouldProcessTarget="NetworkConnectorName" PipelineParameter="NetworkConnectorName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

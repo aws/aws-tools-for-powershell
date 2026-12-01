@@ -443,6 +443,16 @@ $AAB_Completers = {
             break
         }
 
+        # Amazon.BedrockAgent.UserContextModeForRetrieval
+        {
+            ($_ -eq "New-AABKnowledgeBase/UserContextModeForRetrieval") -Or
+            ($_ -eq "Update-AABKnowledgeBase/UserContextModeForRetrieval")
+        }
+        {
+            $v = "API_INPUT_ONLY","IDENTITY_ENHANCED_SESSION","IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+            break
+        }
+
         # Amazon.BedrockAgent.VpcConfigurationStatus
         "Get-AABVpcConfigurationList/StatusFilter"
         {
@@ -530,6 +540,7 @@ $AAB_map = @{
     "Status"=@("Get-AABRetrievalInstructionList")
     "StatusFilter"=@("Get-AABVpcConfigurationList")
     "StorageConfiguration_Type"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
+    "UserContextModeForRetrieval"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
 }
 
 _awsArgumentCompleterRegistration $AAB_Completers $AAB_map

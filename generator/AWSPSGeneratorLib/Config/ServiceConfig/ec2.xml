@@ -2520,6 +2520,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="FailoverVolumes" OutputProperty="VolumeFailovers" Verb="Switch" Noun="Volume" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetActiveVpnTunnelStatus" OutputProperty="ActiveVpnTunnelStatus" Verb="Get" Noun="ActiveVpnTunnelStatus" PipelineParameter="VpnConnectionId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />

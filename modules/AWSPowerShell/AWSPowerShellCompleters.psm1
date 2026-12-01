@@ -1945,6 +1945,347 @@ $AMPB_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $AMPB_SelectCompleters $AMPB_SelectMap
+# Argument completions for service AWS Amplify Gen 3
+
+
+$AMPG3_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.AmplifyGen3.AccessControlGrantType
+        "Write-AMPG3IdentityProviderConfig/IdentityProviderConfig_Oidc_GrantType"
+        {
+            $v = "CODE","CODE_WITH_PKCE"
+            break
+        }
+
+        # Amazon.AmplifyGen3.AccessControlScope
+        {
+            ($_ -eq "Enable-AMPG3AccessControl/Scope") -Or
+            ($_ -eq "Update-AMPG3AccessControl/Scope")
+        }
+        {
+            $v = "ALL_DEPLOYMENTS","NON_ACTIVE_DEPLOYMENTS"
+            break
+        }
+
+        # Amazon.AmplifyGen3.AccessControlTokenType
+        "Write-AMPG3IdentityProviderConfig/IdentityProviderConfig_Oidc_TokenType"
+        {
+            $v = "ACCESS","ID"
+            break
+        }
+
+        # Amazon.AmplifyGen3.ApiKeyStatus
+        "Get-AMPG3ApiKeyList/Status"
+        {
+            $v = "ACTIVE","INACTIVE"
+            break
+        }
+
+        # Amazon.AmplifyGen3.CloudWatchLogsDeliveryStatus
+        "Update-AMPG3Environment/Web_AccessLogConfig_CloudWatchLogsConfig_Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.DatabaseCloudWatchLogsDeliveryStatus
+        "Update-AMPG3Environment/Backend_DatabaseLogConfig_CloudWatchLogsConfig_Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.DatabaseS3DeliveryStatus
+        "Update-AMPG3Environment/Backend_DatabaseLogConfig_S3Config_Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.DnsManagementType
+        "New-AMPG3DomainAssociation/DnsManagementType"
+        {
+            $v = "MANUAL","NS_DELEGATION","ROUTE_53"
+            break
+        }
+
+        # Amazon.AmplifyGen3.EnvironmentAliasRoutingMode
+        {
+            ($_ -eq "New-AMPG3Environment/Web_EnvironmentAliasConfig_RoutingMode") -Or
+            ($_ -eq "Update-AMPG3Environment/Web_EnvironmentAliasConfig_RoutingMode")
+        }
+        {
+            $v = "AUTO_ROUTE_TO_LATEST","MANUAL"
+            break
+        }
+
+        # Amazon.AmplifyGen3.EnvironmentRolePermissionMode
+        {
+            ($_ -eq "New-AMPG3Environment/EnvironmentRolePermissionMode") -Or
+            ($_ -eq "Update-AMPG3Environment/EnvironmentRolePermissionMode")
+        }
+        {
+            $v = "FULL","SCOPED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.GitProvider
+        {
+            ($_ -eq "Get-AMPG3File/Provider") -Or
+            ($_ -eq "Get-AMPG3Folder/Provider") -Or
+            ($_ -eq "Get-AMPG3GitBranchList/Provider") -Or
+            ($_ -eq "Get-AMPG3RepositoryList/Provider") -Or
+            ($_ -eq "Remove-AMPG3GitConnection/Provider") -Or
+            ($_ -eq "Start-AMPG3AuthorizationFlow/Provider")
+        }
+        {
+            $v = "GITHUB","GITLAB"
+            break
+        }
+
+        # Amazon.AmplifyGen3.NetworkConnectorStatus
+        "Get-AMPG3NetworkConnectorList/StatusFilter"
+        {
+            $v = "ACTIVE","CREATE_FAILED","CREATING","DELETE_FAILED","DELETING","UPDATE_FAILED","UPDATING"
+            break
+        }
+
+        # Amazon.AmplifyGen3.PlanTier
+        "Get-AMPG3PlanViolationList/TargetPlan"
+        {
+            $v = "BASIC","PRO"
+            break
+        }
+
+        # Amazon.AmplifyGen3.PublishableKeyAction
+        "New-AMPG3Deployment/PublishableKeyAction"
+        {
+            $v = "CREATE_NEW","REUSE"
+            break
+        }
+
+        # Amazon.AmplifyGen3.RedirectStatusCode
+        {
+            ($_ -eq "New-AMPG3DomainAssociation/Routing_Redirect_StatusCode") -Or
+            ($_ -eq "Update-AMPG3DomainAssociation/Routing_Redirect_StatusCode")
+        }
+        {
+            $v = "HTTP_301","HTTP_302","HTTP_307","HTTP_308"
+            break
+        }
+
+        # Amazon.AmplifyGen3.RefreshTokenStrategy
+        "Write-AMPG3IdentityProviderConfig/IdentityProviderConfig_Oidc_RefreshTokenStrategy"
+        {
+            $v = "NO_SCOPE","OFFLINE_ACCESS_SCOPE"
+            break
+        }
+
+        # Amazon.AmplifyGen3.RolloutPreset
+        {
+            ($_ -eq "New-AMPG3Environment/GradualRolloutConfig_PresetConfig_Preset") -Or
+            ($_ -eq "Update-AMPG3AliasRouting/GradualRolloutConfig_PresetConfig_Preset") -Or
+            ($_ -eq "Update-AMPG3Environment/GradualRolloutConfig_PresetConfig_Preset")
+        }
+        {
+            $v = "ALL_AT_ONCE","CANARY_10_PERCENT_15_MINUTES","CANARY_10_PERCENT_30_MINUTES","CANARY_10_PERCENT_5_MINUTES","LINEAR_10_PERCENT_EVERY_10_MINUTES","LINEAR_10_PERCENT_EVERY_1_MINUTE","LINEAR_10_PERCENT_EVERY_3_MINUTES"
+            break
+        }
+
+        # Amazon.AmplifyGen3.S3DeliveryStatus
+        "Update-AMPG3Environment/Web_AccessLogConfig_S3Config_Status"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.SkewProtectionStatus
+        {
+            ($_ -eq "New-AMPG3Environment/Web_SkewProtectionConfig_Status") -Or
+            ($_ -eq "Update-AMPG3Environment/Web_SkewProtectionConfig_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.AmplifyGen3.SourceType
+        "New-AMPG3Deployment/SourceConfig_ManualUploadSource_SourceType"
+        {
+            $v = "PREBUILT_ARTIFACT","SOURCE_CODE"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$AMPG3_map = @{
+    "Backend_DatabaseLogConfig_CloudWatchLogsConfig_Status"=@("Update-AMPG3Environment")
+    "Backend_DatabaseLogConfig_S3Config_Status"=@("Update-AMPG3Environment")
+    "DnsManagementType"=@("New-AMPG3DomainAssociation")
+    "EnvironmentRolePermissionMode"=@("New-AMPG3Environment","Update-AMPG3Environment")
+    "GradualRolloutConfig_PresetConfig_Preset"=@("New-AMPG3Environment","Update-AMPG3AliasRouting","Update-AMPG3Environment")
+    "IdentityProviderConfig_Oidc_GrantType"=@("Write-AMPG3IdentityProviderConfig")
+    "IdentityProviderConfig_Oidc_RefreshTokenStrategy"=@("Write-AMPG3IdentityProviderConfig")
+    "IdentityProviderConfig_Oidc_TokenType"=@("Write-AMPG3IdentityProviderConfig")
+    "Provider"=@("Get-AMPG3File","Get-AMPG3Folder","Get-AMPG3GitBranchList","Get-AMPG3RepositoryList","Remove-AMPG3GitConnection","Start-AMPG3AuthorizationFlow")
+    "PublishableKeyAction"=@("New-AMPG3Deployment")
+    "Routing_Redirect_StatusCode"=@("New-AMPG3DomainAssociation","Update-AMPG3DomainAssociation")
+    "Scope"=@("Enable-AMPG3AccessControl","Update-AMPG3AccessControl")
+    "SourceConfig_ManualUploadSource_SourceType"=@("New-AMPG3Deployment")
+    "Status"=@("Get-AMPG3ApiKeyList")
+    "StatusFilter"=@("Get-AMPG3NetworkConnectorList")
+    "TargetPlan"=@("Get-AMPG3PlanViolationList")
+    "Web_AccessLogConfig_CloudWatchLogsConfig_Status"=@("Update-AMPG3Environment")
+    "Web_AccessLogConfig_S3Config_Status"=@("Update-AMPG3Environment")
+    "Web_EnvironmentAliasConfig_RoutingMode"=@("New-AMPG3Environment","Update-AMPG3Environment")
+    "Web_SkewProtectionConfig_Status"=@("New-AMPG3Environment","Update-AMPG3Environment")
+}
+
+_awsArgumentCompleterRegistration $AMPG3_Completers $AMPG3_map
+
+$AMPG3_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.AMPG3.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$AMPG3_SelectMap = @{
+    "Select"=@("Approve-AMPG3ForkPullRequestDeployment",
+               "Stop-AMPG3GradualRollout",
+               "New-AMPG3App",
+               "New-AMPG3Deployment",
+               "New-AMPG3DomainAssociation",
+               "New-AMPG3Environment",
+               "New-AMPG3IntegrationConfiguration",
+               "New-AMPG3IntegrationConnection",
+               "New-AMPG3NetworkConnector",
+               "New-AMPG3SourceUpload",
+               "Remove-AMPG3Alias",
+               "Remove-AMPG3App",
+               "Remove-AMPG3BackendFromApp",
+               "Remove-AMPG3Branch",
+               "Remove-AMPG3Deployment",
+               "Remove-AMPG3DomainAssociation",
+               "Remove-AMPG3Environment",
+               "Remove-AMPG3EnvironmentVariable",
+               "Remove-AMPG3GitConnection",
+               "Remove-AMPG3IdentityProviderConfig",
+               "Remove-AMPG3IntegrationConfiguration",
+               "Remove-AMPG3IntegrationConnection",
+               "Remove-AMPG3NetworkConnector",
+               "Remove-AMPG3SourceUpload",
+               "Disable-AMPG3AccessControl",
+               "Enable-AMPG3AccessControl",
+               "Get-AMPG3AccessControl",
+               "Get-AMPG3Alias",
+               "Get-AMPG3ApiKey",
+               "Get-AMPG3App",
+               "Get-AMPG3Branch",
+               "Get-AMPG3Deployment",
+               "Get-AMPG3DomainAssociation",
+               "Get-AMPG3DomainConnectUrl",
+               "Get-AMPG3Environment",
+               "Get-AMPG3EnvironmentsForNetworkConnector",
+               "Get-AMPG3File",
+               "Get-AMPG3Folder",
+               "Get-AMPG3IdentityProviderConfig",
+               "Get-AMPG3IntegrationConfiguration",
+               "Get-AMPG3IntegrationConnection",
+               "Get-AMPG3NetworkConnector",
+               "Get-AMPG3RestoreWindow",
+               "Get-AMPG3SourceUpload",
+               "Get-AMPG3AccessControlList",
+               "Get-AMPG3AliasList",
+               "Get-AMPG3ApiKeyList",
+               "Get-AMPG3AppList",
+               "Get-AMPG3BranchList",
+               "Get-AMPG3DeploymentsForAppList",
+               "Get-AMPG3DeploymentsForEnvironmentList",
+               "Get-AMPG3DomainAssociationsForAccountList",
+               "Get-AMPG3DomainAssociationsForAppList",
+               "Get-AMPG3EnvironmentList",
+               "Get-AMPG3EnvironmentVariableList",
+               "Get-AMPG3GitBranchList",
+               "Get-AMPG3GitConnectionList",
+               "Get-AMPG3IntegrationConfigurationList",
+               "Get-AMPG3IntegrationConnectionList",
+               "Get-AMPG3IntegrationTypeList",
+               "Get-AMPG3NetworkConnectorList",
+               "Get-AMPG3PlanViolationList",
+               "Get-AMPG3RepositoryList",
+               "Get-AMPG3SourceUploadList",
+               "Get-AMPG3ResourceTag",
+               "Write-AMPG3EnvironmentVariable",
+               "Write-AMPG3IdentityProviderConfig",
+               "Reset-AMPG3Cache",
+               "Restore-AMPG3Branch",
+               "Resume-AMPG3Backend",
+               "Revoke-AMPG3ApiKey",
+               "Invoke-AMPG3IdentityProviderSecretRotation",
+               "Start-AMPG3AuthorizationFlow",
+               "Start-AMPG3CacheRevalidation",
+               "Add-AMPG3ResourceTag",
+               "Remove-AMPG3ResourceTag",
+               "Update-AMPG3AccessControl",
+               "Update-AMPG3AliasRouting",
+               "Update-AMPG3App",
+               "Update-AMPG3DomainAssociation",
+               "Update-AMPG3Environment",
+               "Update-AMPG3IntegrationConfiguration",
+               "Update-AMPG3NetworkConnector")
+}
+
+_awsArgumentCompleterRegistration $AMPG3_SelectCompleters $AMPG3_SelectMap
 # Argument completions for service AWS Amplify UI Builder
 
 
@@ -10122,6 +10463,16 @@ $AAB_Completers = {
             break
         }
 
+        # Amazon.BedrockAgent.UserContextModeForRetrieval
+        {
+            ($_ -eq "New-AABKnowledgeBase/UserContextModeForRetrieval") -Or
+            ($_ -eq "Update-AABKnowledgeBase/UserContextModeForRetrieval")
+        }
+        {
+            $v = "API_INPUT_ONLY","IDENTITY_ENHANCED_SESSION","IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+            break
+        }
+
         # Amazon.BedrockAgent.VpcConfigurationStatus
         "Get-AABVpcConfigurationList/StatusFilter"
         {
@@ -10209,6 +10560,7 @@ $AAB_map = @{
     "Status"=@("Get-AABRetrievalInstructionList")
     "StatusFilter"=@("Get-AABVpcConfigurationList")
     "StorageConfiguration_Type"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
+    "UserContextModeForRetrieval"=@("New-AABKnowledgeBase","Update-AABKnowledgeBase")
 }
 
 _awsArgumentCompleterRegistration $AAB_Completers $AAB_map
@@ -17012,8 +17364,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Wait-CFNStack",
-               "Test-CFNStack")
+               "Test-CFNStack",
+               "Wait-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -17717,8 +18069,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -31067,6 +31419,18 @@ $DLM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.DLM.CopyIntervalUnitValues
+        {
+            ($_ -eq "New-DLMLifecyclePolicy/CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "Update-DLMLifecyclePolicy/CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "New-DLMLifecyclePolicy/PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit") -Or
+            ($_ -eq "Update-DLMLifecyclePolicy/PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit")
+        }
+        {
+            $v = "DAYS","HOURS"
+            break
+        }
+
         # Amazon.DLM.DefaultPoliciesTypeValues
         "Get-DLMLifecyclePolicySummary/DefaultPolicyType"
         {
@@ -31105,6 +31469,16 @@ $DLM_Completers = {
         "Get-DLMLifecyclePolicySummary/State"
         {
             $v = "DISABLED","ENABLED","ERROR"
+            break
+        }
+
+        # Amazon.DLM.PolicyClassValues
+        {
+            ($_ -eq "Get-DLMLifecyclePolicySummary/PolicyClass") -Or
+            ($_ -eq "New-DLMLifecyclePolicy/PolicyClass")
+        }
+        {
+            $v = "MULTI_AVAILABILITY_ZONE_POLICY"
             break
         }
 
@@ -31157,10 +31531,13 @@ $DLM_Completers = {
 }
 
 $DLM_map = @{
+    "CrossRegionCopyConfiguration_CopyInterval_IntervalUnit"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "DefaultPolicy"=@("New-DLMLifecyclePolicy")
     "DefaultPolicyType"=@("Get-DLMLifecyclePolicySummary")
     "EventSource_Type"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "Parameters_EventType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
+    "PolicyClass"=@("Get-DLMLifecyclePolicySummary","New-DLMLifecyclePolicy")
+    "PolicyDetails_CrossRegionCopyConfiguration_CopyInterval_IntervalUnit"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_PolicyLanguage"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_PolicyType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
     "PolicyDetails_SimplifiedResourceType"=@("New-DLMLifecyclePolicy","Update-DLMLifecyclePolicy")
@@ -33210,11 +33587,11 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "ConvertTo-DDBItem",
                "New-DDBTable",
                "ConvertFrom-DDBItem",
-               "Add-DDBIndexSchema",
                "Add-DDBKeySchema",
+               "Add-DDBIndexSchema",
+               "ConvertTo-DDBItem",
                "New-DDBTableSchema")
 }
 
@@ -34405,6 +34782,16 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.MultiAzConfigurationType
+        {
+            ($_ -eq "Edit-EC2Volume/MultiAvailabilityZoneConfiguration_ConfigurationType") -Or
+            ($_ -eq "New-EC2Volume/MultiAvailabilityZoneConfiguration_ConfigurationType")
+        }
+        {
+            $v = "multi-az-1"
+            break
+        }
+
         # Amazon.EC2.MulticastSupportValue
         "New-EC2TransitGateway/Options_MulticastSupport"
         {
@@ -34896,6 +35283,16 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.TrimOnAttach
+        {
+            ($_ -eq "Edit-EC2Volume/TrimOnAttach") -Or
+            ($_ -eq "New-EC2Volume/TrimOnAttach")
+        }
+        {
+            $v = "disabled","enabled"
+            break
+        }
+
         # Amazon.EC2.TrustProviderType
         "New-EC2VerifiedAccessTrustProvider/TrustProviderType"
         {
@@ -34997,7 +35394,7 @@ $EC2_Completers = {
             ($_ -eq "New-EC2Volume/VolumeType")
         }
         {
-            $v = "gp2","gp3","io1","io2","sc1","st1","standard"
+            $v = "gp2","gp3","gp3a","io1","io2","io2a","sc1","st1","standard"
             break
         }
 
@@ -35227,6 +35624,7 @@ $EC2_map = @{
     "MeteredAccount"=@("Edit-EC2Ipam","New-EC2Ipam","New-EC2TransitGatewayMeteringPolicyEntry")
     "Metric"=@("Disable-EC2AwsNetworkPerformanceMetricSubscription","Enable-EC2AwsNetworkPerformanceMetricSubscription")
     "Mode"=@("Edit-EC2AccountVpcEncryptionControl","Edit-EC2VpcEncryptionControl","New-EC2LocalGatewayRouteTable")
+    "MultiAvailabilityZoneConfiguration_ConfigurationType"=@("Edit-EC2Volume","New-EC2Volume")
     "NatGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "NatGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
     "NatGatewaySupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
@@ -35314,6 +35712,7 @@ $EC2_map = @{
     "TrafficIpAddressType"=@("New-EC2ClientVpnEndpoint")
     "TrafficType"=@("New-EC2FlowLog")
     "TransportProtocol"=@("New-EC2ClientVpnEndpoint")
+    "TrimOnAttach"=@("Edit-EC2Volume","New-EC2Volume")
     "TrustProviderType"=@("New-EC2VerifiedAccessTrustProvider")
     "TunnelBandwidth"=@("Edit-EC2VpnConnectionOption")
     "Type"=@("New-EC2CustomerGateway","New-EC2Fleet","New-EC2VpnConcentrator","New-EC2VpnGateway","Request-EC2SpotInstance")
@@ -35986,6 +36385,7 @@ $EC2_SelectMap = @{
                "Export-EC2Image",
                "Export-EC2TransitGatewayRoute",
                "Export-EC2VerifiedAccessInstanceClientConfiguration",
+               "Switch-EC2Volume",
                "Get-EC2ActiveVpnTunnelStatus",
                "Get-EC2AllowedImagesSetting",
                "Get-EC2AssociatedEnclaveCertificateIamRole",
@@ -55185,6 +55585,7 @@ $LKF_Completers = {
             ($_ -eq "Get-LKFResourceLFTag/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Get-LKFRLSPolicyAttachmentList/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Grant-LKFPermission/Resource_AnyResource_ResourceType") -Or
+            ($_ -eq "Invoke-LKFAccessAnalysis/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Mount-LKFRLSPolicy/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "New-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
             ($_ -eq "Remove-LKFLakeFormationOptIn/Resource_AnyResource_ResourceType") -Or
@@ -55192,7 +55593,7 @@ $LKF_Completers = {
             ($_ -eq "Revoke-LKFPermission/Resource_AnyResource_ResourceType")
         }
         {
-            $v = "TABLE"
+            $v = "ALL","TABLE"
             break
         }
 
@@ -55254,6 +55655,7 @@ $LKF_Completers = {
             ($_ -eq "Revoke-LKFPermission/LFTagPolicy_ResourceType") -Or
             ($_ -eq "Dismount-LKFRLSPolicy/Resource_LFTagPolicy_ResourceType") -Or
             ($_ -eq "Get-LKFRLSPolicyAttachmentList/Resource_LFTagPolicy_ResourceType") -Or
+            ($_ -eq "Invoke-LKFAccessAnalysis/Resource_LFTagPolicy_ResourceType") -Or
             ($_ -eq "Mount-LKFRLSPolicy/Resource_LFTagPolicy_ResourceType")
         }
         {
@@ -55288,8 +55690,8 @@ $LKF_map = @{
     "CredentialsScope"=@("Get-LKFTemporaryDataLocationCredential")
     "ExternalFiltering_Status"=@("New-LKFLakeFormationIdentityCenterConfiguration","Update-LKFLakeFormationIdentityCenterConfiguration")
     "LFTagPolicy_ResourceType"=@("Add-LKFLFTagsToResource","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Grant-LKFPermission","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
-    "Resource_AnyResource_ResourceType"=@("Add-LKFLFTagsToResource","Dismount-LKFRLSPolicy","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Get-LKFRLSPolicyAttachmentList","Grant-LKFPermission","Mount-LKFRLSPolicy","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
-    "Resource_LFTagPolicy_ResourceType"=@("Dismount-LKFRLSPolicy","Get-LKFRLSPolicyAttachmentList","Mount-LKFRLSPolicy")
+    "Resource_AnyResource_ResourceType"=@("Add-LKFLFTagsToResource","Dismount-LKFRLSPolicy","Get-LKFLakeFormationOptInList","Get-LKFPermissionList","Get-LKFResourceLFTag","Get-LKFRLSPolicyAttachmentList","Grant-LKFPermission","Invoke-LKFAccessAnalysis","Mount-LKFRLSPolicy","New-LKFLakeFormationOptIn","Remove-LKFLakeFormationOptIn","Remove-LKFLFTagsFromResource","Revoke-LKFPermission")
+    "Resource_LFTagPolicy_ResourceType"=@("Dismount-LKFRLSPolicy","Get-LKFRLSPolicyAttachmentList","Invoke-LKFAccessAnalysis","Mount-LKFRLSPolicy")
     "ResourceShareType"=@("Get-LKFLFTagList")
     "ResourceType"=@("Get-LKFPermissionList")
     "StatusFilter"=@("Get-LKFTransactionList")
@@ -55348,6 +55750,7 @@ $LKF_SelectCompleters = {
 
 $LKF_SelectMap = @{
     "Select"=@("Add-LKFLFTagsToResource",
+               "Invoke-LKFAccessAnalysis",
                "Mount-LKFRLSPolicy",
                "Grant-LKFPermissionBatch",
                "Revoke-LKFPermissionBatch",
@@ -63375,7 +63778,7 @@ $MGN_Completers = {
             ($_ -eq "Update-MGNLaunchConfigurationDefault/SmallVolumeConfiguration_VolumeType")
         }
         {
-            $v = "gp2","gp3","io1","io2","sc1","st1","standard"
+            $v = "gp2","gp3","gp3a","io1","io2","io2a","sc1","st1","standard"
             break
         }
 
@@ -85343,18 +85746,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Mount-S3PSDrive",
-               "Test-S3Bucket",
+               "Write-S3Object",
                "Get-S3MultipartUpload",
-               "Remove-S3Bucket",
-               "Copy-S3Object",
-               "Remove-S3MultipartUpload",
-               "New-S3Bucket",
-               "Get-S3PreSignedURL",
-               "Read-S3Object",
                "Remove-S3Object",
+               "Remove-S3MultipartUpload",
+               "Copy-S3Object",
+               "Test-S3Bucket",
                "Dismount-S3PSDrive",
-               "Write-S3Object")
+               "Get-S3PreSignedURL",
+               "Remove-S3Bucket",
+               "Mount-S3PSDrive",
+               "Read-S3Object",
+               "New-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -95868,8 +96271,8 @@ $STS_SelectMap = @{
                "Get-STSScopedCredential",
                "Get-STSSessionToken",
                "Get-STSWebIdentityToken",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -99959,7 +100362,7 @@ $WAF2_Completers = {
         # Amazon.WAFV2.ResourceType
         "Get-WAF2ResourcesForWebACLList/ResourceType"
         {
-            $v = "AGENTCORE_GATEWAY","AMPLIFY","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","ELB_PROXY","VERIFIED_ACCESS_INSTANCE"
+            $v = "AGENTCORE_GATEWAY","AMPLIFY","AMPLIFY_GEN_3","API_GATEWAY","APPLICATION_LOAD_BALANCER","APPSYNC","APP_RUNNER_SERVICE","COGNITO_USER_POOL","ELB_PROXY","VERIFIED_ACCESS_INSTANCE"
             break
         }
 
@@ -102911,44 +103314,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -102988,3 +103353,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

@@ -78,9 +78,9 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The number of I/O operations per second (IOPS) to provision for the volume copy. Required
-        /// for <c>io1</c> and <c>io2</c> volumes. Optional for <c>gp3</c> volumes. Omit for all
-        /// other volume types. Full provisioned IOPS performance can be achieved only once the
-        /// volume copy is fully initialized. </para><para>Valid ranges:</para><ul><li><para>gp3: <c>3,000 </c>(<i>default</i>)<c> - 80,000</c> IOPS</para></li><li><para>io1: <c>100 - 64,000</c> IOPS</para></li><li><para>io2: <c>100 - 256,000</c> IOPS</para></li></ul><note><para><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
+        /// for <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes. Optional for <c>gp3</c> and <c>gp3a</c>
+        /// volumes. Omit for all other volume types. Full provisioned IOPS performance can be
+        /// achieved only once the volume copy is fully initialized. </para><para>Valid ranges:</para><ul><li><para>gp3: <c>3,000 </c>(<i>default</i>)<c> - 80,000</c> IOPS</para></li><li><para>gp3a: <c>1,000 - 80,000</c> IOPS. Default: <c>3,000</c></para></li><li><para>io1: <c>100 - 64,000</c> IOPS</para></li><li><para>io2: <c>100 - 256,000</c> IOPS</para></li><li><para>io2a: <c>100 - 256,000</c> IOPS</para></li></ul><note><para><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
         /// Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances
         /// can support up to 32,000 IOPS.</para></note>
         /// </para>
@@ -108,8 +108,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable
         /// Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability
-        /// Zone simultaneously. Supported with <c>io1</c> and <c>io2</c> volumes only. For more
-        /// information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
+        /// Zone simultaneously. Supported with <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes
+        /// only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
         /// Amazon EBS Multi-Attach</a>.</para>
         /// </para>
         /// </summary>
@@ -122,7 +122,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The size of the volume copy, in GiBs. The size must be equal to or greater than the
         /// size of the source volume. If not specified, the size defaults to the size of the
-        /// source volume.</para><para>Maximum supported sizes:</para><ul><li><para>gp2: <c>16,384</c> GiB</para></li><li><para>gp3: <c>65,536</c> GiB</para></li><li><para>io1: <c>16,384</c> GiB</para></li><li><para>io2: <c>65,536</c> GiB</para></li><li><para>st1 and sc1: <c>16,384</c> GiB</para></li><li><para>standard: <c>1024</c> GiB</para></li></ul>
+        /// source volume.</para><para>Maximum supported sizes:</para><ul><li><para>gp2: <c>16,384</c> GiB</para></li><li><para>gp3: <c>65,536</c> GiB</para></li><li><para>gp3a: <c>65,536</c> GiB</para></li><li><para>io1: <c>16,384</c> GiB</para></li><li><para>io2: <c>65,536</c> GiB</para></li><li><para>io2a: <c>65,536</c> GiB</para></li><li><para>st1 and sc1: <c>16,384</c> GiB</para></li><li><para>standard: <c>1024</c> GiB</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -166,8 +166,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The throughput to provision for the volume copy, in MiB/s. Supported for <c>gp3</c>
-        /// volumes only. Omit for all other volume types. Full provisioned throughput performance
-        /// can be achieved only once the volume copy is fully initialized.</para><para>Valid Range: <c>125 - 2000</c> MiB/s</para>
+        /// and <c>gp3a</c> volumes only. Omit for all other volume types. Full provisioned throughput
+        /// performance can be achieved only once the volume copy is fully initialized.</para><para>Valid Range: <c>125 - 2000</c> MiB/s</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

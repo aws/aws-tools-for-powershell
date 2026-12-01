@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter AvailabilityZone
         /// <summary>
         /// <para>
-        /// <para>The ID of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.</para><para>Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified, but
+        /// <para>The name of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.</para><para>Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified, but
         /// not both.</para>
         /// </para>
         /// </summary>
@@ -83,6 +83,18 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String AvailabilityZoneId { get; set; }
+        #endregion
+        
+        #region Parameter MultiAvailabilityZoneConfiguration_ConfigurationType
+        /// <summary>
+        /// <para>
+        /// <para>The type of Multi-Availability Zone configuration for the volume.</para><para>Valid values: <c>multi-az-1</c>. For this configuration, the volume is synchronously
+        /// replicated to a standby replica in a second Availability Zone.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.EC2.MultiAzConfigurationType")]
+        public Amazon.EC2.MultiAzConfigurationType MultiAvailabilityZoneConfiguration_ConfigurationType { get; set; }
         #endregion
         
         #region Parameter DryRun
@@ -117,8 +129,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The number of I/O operations per second (IOPS) to provision for the volume. Required
-        /// for <c>io1</c> and <c>io2</c> volumes. Optional for <c>gp3</c> volumes. Omit for all
-        /// other volume types. </para><para>Valid ranges:</para><ul><li><para>gp3: <c>3,000 </c>(<i>default</i>)<c> - 80,000</c> IOPS</para></li><li><para>io1: <c>100 - 64,000</c> IOPS</para></li><li><para>io2: <c>100 - 256,000</c> IOPS</para></li></ul><note><para><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
+        /// for <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes. Optional for <c>gp3</c> and <c>gp3a</c>
+        /// volumes. Omit for all other volume types. </para><para>Valid ranges:</para><ul><li><para>gp3: <c>3,000 </c>(<i>default</i>)<c> - 80,000</c> IOPS</para></li><li><para>gp3a: <c>1,000 - 80,000</c> IOPS. Default: <c>3,000</c></para></li><li><para>io1: <c>100 - 64,000</c> IOPS</para></li><li><para>io2: <c>100 - 256,000</c> IOPS</para></li><li><para>io2a: <c>100 - 256,000</c> IOPS</para></li></ul><note><para><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
         /// Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances
         /// can support up to 32,000 IOPS.</para></note>
         /// </para>
@@ -147,7 +159,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you
         /// can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances
         /// built on the Nitro System</a> in the same Availability Zone. This parameter is supported
-        /// with <c>io1</c> and <c>io2</c> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
+        /// with <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes only. For more information, see
+        /// <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
         /// Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</para>
         /// </para>
         /// </summary>
@@ -183,7 +196,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume
         /// size. If you specify a snapshot, the default is the snapshot size, and you can specify
-        /// a volume size that is equal to or larger than the snapshot size.</para><para>Valid sizes:</para><ul><li><para>gp2: <c>1 - 16,384</c> GiB</para></li><li><para>gp3: <c>1 - 65,536</c> GiB</para></li><li><para>io1: <c>4 - 16,384</c> GiB</para></li><li><para>io2: <c>4 - 65,536</c> GiB</para></li><li><para>st1 and sc1: <c>125 - 16,384</c> GiB</para></li><li><para>standard: <c>1 - 1024</c> GiB</para></li></ul>
+        /// a volume size that is equal to or larger than the snapshot size.</para><para>Valid sizes:</para><ul><li><para>gp2: <c>1 - 16,384</c> GiB</para></li><li><para>gp3: <c>1 - 65,536</c> GiB</para></li><li><para>gp3a: <c>1 - 65,536</c> GiB</para></li><li><para>io1: <c>4 - 16,384</c> GiB</para></li><li><para>io2: <c>4 - 65,536</c> GiB</para></li><li><para>io2a: <c>4 - 65,536</c> GiB</para></li><li><para>st1 and sc1: <c>125 - 16,384</c> GiB</para></li><li><para>standard: <c>1 - 1024</c> GiB</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 1, ValueFromPipelineByPropertyName = true)]
@@ -199,6 +212,23 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
         public System.String SnapshotId { get; set; }
+        #endregion
+        
+        #region Parameter MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone
+        /// <summary>
+        /// <para>
+        /// <para>The standby Availability Zone for the Multi-Availability Zone volume. You must specify
+        /// exactly one.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("MultiAvailabilityZoneConfiguration_StandbyAvailabilityZones")]
+        public Amazon.EC2.Model.StandbyVolumeAvailabilityZoneRequest[] MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone { get; set; }
         #endregion
         
         #region Parameter TagSpecification
@@ -220,12 +250,32 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter Throughput
         /// <summary>
         /// <para>
-        /// <para>The throughput to provision for the volume, in MiB/s. Supported for <c>gp3</c> volumes
-        /// only. Omit for all other volume types.</para><para>Valid Range: <c>125 - 2000</c> MiB/s</para>
+        /// <para>The throughput to provision for the volume, in MiB/s. Supported for <c>gp3</c> and
+        /// <c>gp3a</c> volumes only. Omit for all other volume types.</para><para>Valid Range: <c>125 - 2000</c> MiB/s</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.Int32? Throughput { get; set; }
+        #endregion
+        
+        #region Parameter TrimOnAttach
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether the volume reports TRIM support to the operating system when the
+        /// volume is attached to an EC2 instance. Amazon EBS applies this intent only when the
+        /// volume attaches to an EC2 instance, and TRIM support on the volume stays the same
+        /// for the life of the attachment. To check whether an attached volume is reporting TRIM
+        /// support, use <c>TrimState</c> in the attachments of the volume using <c>DescribeVolumes</c>.
+        /// Volumes created from a snapshot don't inherit the source volume's setting. For more
+        /// information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon
+        /// EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</para><para>If you omit this parameter, the default is <c>enabled</c> for <c>gp3a</c> and <c>io2a</c>
+        /// volumes, and <c>disabled</c> for <c>gp2</c>, <c>gp3</c>, <c>io1</c>, <c>io2</c>, <c>sc1</c>,
+        /// and <c>st1</c> volumes.</para><para>Valid values:</para><ul><li><para><c>enabled</c>: The volume reports TRIM support to the operating system.</para></li><li><para><c>disabled</c>: The volume does not report TRIM support to the operating system.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.EC2.TrimOnAttach")]
+        public Amazon.EC2.TrimOnAttach TrimOnAttach { get; set; }
         #endregion
         
         #region Parameter VolumeInitializationRate
@@ -251,7 +301,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter VolumeType
         /// <summary>
         /// <para>
-        /// <para>The volume type. This parameter can be one of the following values:</para><ul><li><para>General Purpose SSD: <c>gp2</c> | <c>gp3</c></para></li><li><para>Provisioned IOPS SSD: <c>io1</c> | <c>io2</c></para></li><li><para>Throughput Optimized HDD: <c>st1</c></para></li><li><para>Cold HDD: <c>sc1</c></para></li><li><para>Magnetic: <c>standard</c></para></li></ul><important><para>Throughput Optimized HDD (<c>st1</c>) and Cold HDD (<c>sc1</c>) volumes can't be used
+        /// <para>The volume type. This parameter can be one of the following values:</para><ul><li><para>General Purpose SSD: <c>gp2</c> | <c>gp3</c></para></li><li><para>General Purpose Adaptive SSD: <c>gp3a</c></para></li><li><para>Provisioned IOPS SSD: <c>io1</c> | <c>io2</c></para></li><li><para>Provisioned IOPS Adaptive SSD: <c>io2a</c></para></li><li><para>Throughput Optimized HDD: <c>st1</c></para></li><li><para>Cold HDD: <c>sc1</c></para></li><li><para>Magnetic: <c>standard</c></para></li></ul><important><para>Throughput Optimized HDD (<c>st1</c>) and Cold HDD (<c>sc1</c>) volumes can't be used
         /// as boot volumes.</para></important><para>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">Amazon
         /// EBS volume types</a> in the <i>Amazon EBS User Guide</i>.</para><para>Default: <c>gp2</c></para>
         /// </para>
@@ -327,6 +377,11 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             context.Iops = this.Iops;
             context.KmsKeyId = this.KmsKeyId;
             context.MultiAttachEnabled = this.MultiAttachEnabled;
+            context.MultiAvailabilityZoneConfiguration_ConfigurationType = this.MultiAvailabilityZoneConfiguration_ConfigurationType;
+            if (this.MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone != null)
+            {
+                context.MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone = new List<Amazon.EC2.Model.StandbyVolumeAvailabilityZoneRequest>(this.MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone);
+            }
             context.Operator_Principal = this.Operator_Principal;
             context.OutpostArn = this.OutpostArn;
             context.Size = this.Size;
@@ -336,6 +391,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 context.TagSpecification = new List<Amazon.EC2.Model.TagSpecification>(this.TagSpecification);
             }
             context.Throughput = this.Throughput;
+            context.TrimOnAttach = this.TrimOnAttach;
             context.VolumeInitializationRate = this.VolumeInitializationRate;
             context.VolumeType = this.VolumeType;
             
@@ -387,6 +443,35 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 request.MultiAttachEnabled = cmdletContext.MultiAttachEnabled.Value;
             }
             
+             // populate MultiAvailabilityZoneConfiguration
+            var requestMultiAvailabilityZoneConfigurationIsNull = true;
+            request.MultiAvailabilityZoneConfiguration = new Amazon.EC2.Model.MultiAvailabilityZoneVolumeConfigurationRequest();
+            Amazon.EC2.MultiAzConfigurationType requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_ConfigurationType = null;
+            if (cmdletContext.MultiAvailabilityZoneConfiguration_ConfigurationType != null)
+            {
+                requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_ConfigurationType = cmdletContext.MultiAvailabilityZoneConfiguration_ConfigurationType;
+            }
+            if (requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_ConfigurationType != null)
+            {
+                request.MultiAvailabilityZoneConfiguration.ConfigurationType = requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_ConfigurationType;
+                requestMultiAvailabilityZoneConfigurationIsNull = false;
+            }
+            List<Amazon.EC2.Model.StandbyVolumeAvailabilityZoneRequest> requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_StandbyAvailabilityZone = null;
+            if (cmdletContext.MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone != null)
+            {
+                requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_StandbyAvailabilityZone = cmdletContext.MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone;
+            }
+            if (requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_StandbyAvailabilityZone != null)
+            {
+                request.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones = requestMultiAvailabilityZoneConfiguration_multiAvailabilityZoneConfiguration_StandbyAvailabilityZone;
+                requestMultiAvailabilityZoneConfigurationIsNull = false;
+            }
+             // determine if request.MultiAvailabilityZoneConfiguration should be set to null
+            if (requestMultiAvailabilityZoneConfigurationIsNull)
+            {
+                request.MultiAvailabilityZoneConfiguration = null;
+            }
+            
              // populate Operator
             var requestOperatorIsNull = true;
             request.Operator = new Amazon.EC2.Model.OperatorRequest();
@@ -424,6 +509,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             if (cmdletContext.Throughput != null)
             {
                 request.Throughput = cmdletContext.Throughput.Value;
+            }
+            if (cmdletContext.TrimOnAttach != null)
+            {
+                request.TrimOnAttach = cmdletContext.TrimOnAttach;
             }
             if (cmdletContext.VolumeInitializationRate != null)
             {
@@ -496,12 +585,15 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             public System.Int32? Iops { get; set; }
             public System.String KmsKeyId { get; set; }
             public System.Boolean? MultiAttachEnabled { get; set; }
+            public Amazon.EC2.MultiAzConfigurationType MultiAvailabilityZoneConfiguration_ConfigurationType { get; set; }
+            public List<Amazon.EC2.Model.StandbyVolumeAvailabilityZoneRequest> MultiAvailabilityZoneConfiguration_StandbyAvailabilityZone { get; set; }
             public System.String Operator_Principal { get; set; }
             public System.String OutpostArn { get; set; }
             public System.Int32? Size { get; set; }
             public System.String SnapshotId { get; set; }
             public List<Amazon.EC2.Model.TagSpecification> TagSpecification { get; set; }
             public System.Int32? Throughput { get; set; }
+            public Amazon.EC2.TrimOnAttach TrimOnAttach { get; set; }
             public System.Int32? VolumeInitializationRate { get; set; }
             public Amazon.EC2.VolumeType VolumeType { get; set; }
             public System.Func<Amazon.EC2.Model.CreateVolumeResponse, NewEC2VolumeCmdlet, object> Select { get; set; } =

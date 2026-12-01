@@ -107,6 +107,9 @@
     <Reference Include="AWSSDK.AmplifyBackend">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AmplifyBackend.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.AmplifyGen3">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AmplifyGen3.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.AmplifyUIBuilder">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.AmplifyUIBuilder.dll</HintPath>
     </Reference>
@@ -1459,6 +1462,9 @@
     </Reference>
     <Reference Include="AWSSDK.AmplifyBackend">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AmplifyBackend.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.AmplifyGen3">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AmplifyGen3.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.AmplifyUIBuilder">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.AmplifyUIBuilder.dll</HintPath>

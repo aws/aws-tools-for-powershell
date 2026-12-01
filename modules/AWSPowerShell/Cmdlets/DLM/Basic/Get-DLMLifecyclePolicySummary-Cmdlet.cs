@@ -62,6 +62,19 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         public Amazon.DLM.DefaultPoliciesTypeValues DefaultPolicyType { get; set; }
         #endregion
         
+        #region Parameter PolicyClass
+        /// <summary>
+        /// <para>
+        /// <para>Specifies the class of policies to get. A policy's class defines its overall behavior,
+        /// including target selection, cadence, and retention. Currently, the only supported
+        /// value is:</para><ul><li><para><c>MULTI_AVAILABILITY_ZONE_POLICY</c> - To get only the MultiAvailabilityZone policy.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.DLM.PolicyClassValues")]
+        public Amazon.DLM.PolicyClassValues PolicyClass { get; set; }
+        #endregion
+        
         #region Parameter PolicyId
         /// <summary>
         /// <para>
@@ -168,6 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.DLM
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.DefaultPolicyType = this.DefaultPolicyType;
+            context.PolicyClass = this.PolicyClass;
             if (this.PolicyId != null)
             {
                 context.PolicyId = new List<System.String>(this.PolicyId);
@@ -204,6 +218,10 @@ namespace Amazon.PowerShell.Cmdlets.DLM
             if (cmdletContext.DefaultPolicyType != null)
             {
                 request.DefaultPolicyType = cmdletContext.DefaultPolicyType;
+            }
+            if (cmdletContext.PolicyClass != null)
+            {
+                request.PolicyClass = cmdletContext.PolicyClass;
             }
             if (cmdletContext.PolicyId != null)
             {
@@ -281,6 +299,7 @@ namespace Amazon.PowerShell.Cmdlets.DLM
         internal partial class CmdletContext : ExecutorContext
         {
             public Amazon.DLM.DefaultPoliciesTypeValues DefaultPolicyType { get; set; }
+            public Amazon.DLM.PolicyClassValues PolicyClass { get; set; }
             public List<System.String> PolicyId { get; set; }
             public List<System.String> ResourceType { get; set; }
             public Amazon.DLM.GettablePolicyStateValues State { get; set; }

@@ -52,6 +52,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AnalyzeAccess" OutputProperty="AccessDecision" Verb="Invoke" Noun="AccessAnalysis" ShouldProcessTarget="Groups" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AssumeDecoratedRoleWithSAML" Verb="Use" Noun="" Exclude="true" ShouldProcessTarget="" PositionalParameters="PrincipalArn;SAMLAssertion;Policy;DurationSeconds" PipelineParameter="RoleArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params>
                 <Param Name="DurationSeconds" NewName="DurationInSeconds" />

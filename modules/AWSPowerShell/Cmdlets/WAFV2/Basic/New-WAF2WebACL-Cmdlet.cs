@@ -43,8 +43,8 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
     /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
     /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
     /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-    /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-    /// Gateway. 
+    /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+    /// Access instance, and Amazon Bedrock AgentCore Gateway. 
     /// </para>
     /// </summary>
     [Cmdlet("New", "WAF2WebACL", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -411,7 +411,8 @@ namespace Amazon.PowerShell.Cmdlets.WAF2
         /// <summary>
         /// <para>
         /// <para>Specifies whether this is for a global resource type, such as a Amazon CloudFront
-        /// distribution. For an Amplify application, use <c>CLOUDFRONT</c>.</para><para>To work with CloudFront, you must also specify the Region US East (N. Virginia) as
+        /// distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use
+        /// <c>CLOUDFRONT</c>.</para><para>To work with CloudFront, you must also specify the Region US East (N. Virginia) as
         /// follows: </para><ul><li><para>CLI - Specify the Region when you use the CloudFront scope: <c>--scope=CLOUDFRONT
         /// --region=us-east-1</c>. </para></li><li><para>API and SDKs - For all calls, use the Region endpoint us-east-1. </para></li></ul>
         /// </para>

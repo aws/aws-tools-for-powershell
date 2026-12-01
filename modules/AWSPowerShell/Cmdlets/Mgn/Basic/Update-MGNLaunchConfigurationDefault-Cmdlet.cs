@@ -81,7 +81,7 @@ namespace Amazon.PowerShell.Cmdlets.MGN
         #region Parameter LargeVolumeConfiguration_Iops
         /// <summary>
         /// <para>
-        /// <para>Provisioned IOPS, for io1, io2 and gp3 volumes.</para>
+        /// <para>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -91,7 +91,7 @@ namespace Amazon.PowerShell.Cmdlets.MGN
         #region Parameter SmallVolumeConfiguration_Iops
         /// <summary>
         /// <para>
-        /// <para>Provisioned IOPS, for io1, io2 and gp3 volumes.</para>
+        /// <para>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -130,7 +130,7 @@ namespace Amazon.PowerShell.Cmdlets.MGN
         #region Parameter LargeVolumeConfiguration_Throughput
         /// <summary>
         /// <para>
-        /// <para>Throughput in MiB/s, for gp3 volumes only.</para>
+        /// <para>Throughput in MiB/s, for gp3 and gp3a volumes only.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -140,7 +140,7 @@ namespace Amazon.PowerShell.Cmdlets.MGN
         #region Parameter SmallVolumeConfiguration_Throughput
         /// <summary>
         /// <para>
-        /// <para>Throughput in MiB/s, for gp3 volumes only.</para>
+        /// <para>Throughput in MiB/s, for gp3 and gp3a volumes only.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

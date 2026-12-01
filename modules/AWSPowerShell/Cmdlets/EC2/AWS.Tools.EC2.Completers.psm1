@@ -1023,6 +1023,16 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.MultiAzConfigurationType
+        {
+            ($_ -eq "Edit-EC2Volume/MultiAvailabilityZoneConfiguration_ConfigurationType") -Or
+            ($_ -eq "New-EC2Volume/MultiAvailabilityZoneConfiguration_ConfigurationType")
+        }
+        {
+            $v = "multi-az-1"
+            break
+        }
+
         # Amazon.EC2.MulticastSupportValue
         "New-EC2TransitGateway/Options_MulticastSupport"
         {
@@ -1514,6 +1524,16 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.TrimOnAttach
+        {
+            ($_ -eq "Edit-EC2Volume/TrimOnAttach") -Or
+            ($_ -eq "New-EC2Volume/TrimOnAttach")
+        }
+        {
+            $v = "disabled","enabled"
+            break
+        }
+
         # Amazon.EC2.TrustProviderType
         "New-EC2VerifiedAccessTrustProvider/TrustProviderType"
         {
@@ -1615,7 +1635,7 @@ $EC2_Completers = {
             ($_ -eq "New-EC2Volume/VolumeType")
         }
         {
-            $v = "gp2","gp3","io1","io2","sc1","st1","standard"
+            $v = "gp2","gp3","gp3a","io1","io2","io2a","sc1","st1","standard"
             break
         }
 
@@ -1845,6 +1865,7 @@ $EC2_map = @{
     "MeteredAccount"=@("Edit-EC2Ipam","New-EC2Ipam","New-EC2TransitGatewayMeteringPolicyEntry")
     "Metric"=@("Disable-EC2AwsNetworkPerformanceMetricSubscription","Enable-EC2AwsNetworkPerformanceMetricSubscription")
     "Mode"=@("Edit-EC2AccountVpcEncryptionControl","Edit-EC2VpcEncryptionControl","New-EC2LocalGatewayRouteTable")
+    "MultiAvailabilityZoneConfiguration_ConfigurationType"=@("Edit-EC2Volume","New-EC2Volume")
     "NatGateway"=@("Edit-EC2AccountVpcEncryptionControl")
     "NatGatewayExclusion"=@("Edit-EC2VpcEncryptionControl")
     "NatGatewaySupport"=@("Edit-EC2TransitGatewayAttachmentNatConfiguration")
@@ -1932,6 +1953,7 @@ $EC2_map = @{
     "TrafficIpAddressType"=@("New-EC2ClientVpnEndpoint")
     "TrafficType"=@("New-EC2FlowLog")
     "TransportProtocol"=@("New-EC2ClientVpnEndpoint")
+    "TrimOnAttach"=@("Edit-EC2Volume","New-EC2Volume")
     "TrustProviderType"=@("New-EC2VerifiedAccessTrustProvider")
     "TunnelBandwidth"=@("Edit-EC2VpnConnectionOption")
     "Type"=@("New-EC2CustomerGateway","New-EC2Fleet","New-EC2VpnConcentrator","New-EC2VpnGateway","Request-EC2SpotInstance")
@@ -2604,6 +2626,7 @@ $EC2_SelectMap = @{
                "Export-EC2Image",
                "Export-EC2TransitGatewayRoute",
                "Export-EC2VerifiedAccessInstanceClientConfiguration",
+               "Switch-EC2Volume",
                "Get-EC2ActiveVpnTunnelStatus",
                "Get-EC2AllowedImagesSetting",
                "Get-EC2AssociatedEnclaveCertificateIamRole",

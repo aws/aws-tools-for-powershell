@@ -67,6 +67,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.AIOps.dll',
         'AWSSDK.Amplify.dll',
         'AWSSDK.AmplifyBackend.dll',
+        'AWSSDK.AmplifyGen3.dll',
         'AWSSDK.AmplifyUIBuilder.dll',
         'AWSSDK.APIGateway.dll',
         'AWSSDK.ApiGatewayManagementApi.dll',

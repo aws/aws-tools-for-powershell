@@ -223,6 +223,25 @@ namespace Amazon.PowerShell.Cmdlets.LKF
         public Amazon.LakeFormation.Model.DataLakePrincipal[] DataLakeSettings_ReadOnlyAdmin { get; set; }
         #endregion
         
+        #region Parameter DataLakeSettings_IdpSettings_Scope
+        /// <summary>
+        /// <para>
+        /// <para>Use this list to identify trusted external accounts whose IAM roles carry a propagated
+        /// identity. This trust applies when sessions use permissions that your account issues.
+        /// Omit a scope entry for IAM roles in your own account.</para><para>You can include up to 100 unique entries. Each <c>DataLakePrincipalIdentifier</c>
+        /// must contain one of the following:</para><ul><li><para>An Amazon Web Services account ID - Identifies a single account.</para></li><li><para>An organization ARN - Identifies the accounts in an organization.</para></li><li><para>An organizational unit (OU) ARN - Identifies the accounts in an OU.</para></li></ul><para>For new organization or OU entries, specify your own organization or one of its OUs.</para><para>To replace the stored scope, supply a list in <c>PutDataLakeSettings</c>. To preserve
+        /// the stored scope, omit <c>Scope</c>. To clear the scope, supply an empty list.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.LakeFormation.Model.DataLakePrincipal[] DataLakeSettings_IdpSettings_Scope { get; set; }
+        #endregion
+        
         #region Parameter DataLakeSettings_TrustedResourceOwner
         /// <summary>
         /// <para>
@@ -240,6 +259,25 @@ namespace Amazon.PowerShell.Cmdlets.LKF
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("DataLakeSettings_TrustedResourceOwners")]
         public System.String[] DataLakeSettings_TrustedResourceOwner { get; set; }
+        #endregion
+        
+        #region Parameter DataLakeSettings_IdpSettings_UseIAMRoleGrant
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether Lake Formation includes IAM role permissions when authorizing a
+        /// session with a propagated identity. This setting applies to permissions that your
+        /// account grants to the session's IAM role.</para><para>You can specify the following values:</para><ul><li><para><c>true</c> (default) - Lake Formation combines applicable permissions for the session's
+        /// IAM role with permissions applicable to the propagated identity.</para></li><li><para><c>false</c> - Lake Formation excludes the IAM role permissions and continues to
+        /// evaluate permissions applicable to the propagated identity.</para></li></ul><para>Lake Formation uses the setting of the account that issues each grant. If a producer
+        /// account grants permissions directly to a consumer account's IAM role, Lake Formation
+        /// uses the producer's setting. If the consumer account re-grants permissions to that
+        /// IAM role, Lake Formation uses the consumer's setting.</para><para>To keep the stored value, omit <c>UseIAMRoleGrants</c> from your <c>PutDataLakeSettings</c>
+        /// request. Lake Formation preserves <c>Scope</c> unless you also supply that field.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("DataLakeSettings_IdpSettings_UseIAMRoleGrants")]
+        public System.Boolean? DataLakeSettings_IdpSettings_UseIAMRoleGrant { get; set; }
         #endregion
         
         #region Parameter Select
@@ -310,6 +348,11 @@ namespace Amazon.PowerShell.Cmdlets.LKF
             {
                 context.DataLakeSettings_ExternalDataFilteringAllowList = new List<Amazon.LakeFormation.Model.DataLakePrincipal>(this.DataLakeSettings_ExternalDataFilteringAllowList);
             }
+            if (this.DataLakeSettings_IdpSettings_Scope != null)
+            {
+                context.DataLakeSettings_IdpSettings_Scope = new List<Amazon.LakeFormation.Model.DataLakePrincipal>(this.DataLakeSettings_IdpSettings_Scope);
+            }
+            context.DataLakeSettings_IdpSettings_UseIAMRoleGrant = this.DataLakeSettings_IdpSettings_UseIAMRoleGrant;
             if (this.DataLakeSettings_Parameter != null)
             {
                 context.DataLakeSettings_Parameter = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -450,6 +493,41 @@ namespace Amazon.PowerShell.Cmdlets.LKF
                 request.DataLakeSettings.TrustedResourceOwners = requestDataLakeSettings_dataLakeSettings_TrustedResourceOwner;
                 requestDataLakeSettingsIsNull = false;
             }
+            Amazon.LakeFormation.Model.IdpSettings requestDataLakeSettings_dataLakeSettings_IdpSettings = null;
+            
+             // populate IdpSettings
+            var requestDataLakeSettings_dataLakeSettings_IdpSettingsIsNull = true;
+            requestDataLakeSettings_dataLakeSettings_IdpSettings = new Amazon.LakeFormation.Model.IdpSettings();
+            List<Amazon.LakeFormation.Model.DataLakePrincipal> requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_Scope = null;
+            if (cmdletContext.DataLakeSettings_IdpSettings_Scope != null)
+            {
+                requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_Scope = cmdletContext.DataLakeSettings_IdpSettings_Scope;
+            }
+            if (requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_Scope != null)
+            {
+                requestDataLakeSettings_dataLakeSettings_IdpSettings.Scope = requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_Scope;
+                requestDataLakeSettings_dataLakeSettings_IdpSettingsIsNull = false;
+            }
+            System.Boolean? requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_UseIAMRoleGrant = null;
+            if (cmdletContext.DataLakeSettings_IdpSettings_UseIAMRoleGrant != null)
+            {
+                requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_UseIAMRoleGrant = cmdletContext.DataLakeSettings_IdpSettings_UseIAMRoleGrant.Value;
+            }
+            if (requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_UseIAMRoleGrant != null)
+            {
+                requestDataLakeSettings_dataLakeSettings_IdpSettings.UseIAMRoleGrants = requestDataLakeSettings_dataLakeSettings_IdpSettings_dataLakeSettings_IdpSettings_UseIAMRoleGrant.Value;
+                requestDataLakeSettings_dataLakeSettings_IdpSettingsIsNull = false;
+            }
+             // determine if requestDataLakeSettings_dataLakeSettings_IdpSettings should be set to null
+            if (requestDataLakeSettings_dataLakeSettings_IdpSettingsIsNull)
+            {
+                requestDataLakeSettings_dataLakeSettings_IdpSettings = null;
+            }
+            if (requestDataLakeSettings_dataLakeSettings_IdpSettings != null)
+            {
+                request.DataLakeSettings.IdpSettings = requestDataLakeSettings_dataLakeSettings_IdpSettings;
+                requestDataLakeSettingsIsNull = false;
+            }
              // determine if request.DataLakeSettings should be set to null
             if (requestDataLakeSettingsIsNull)
             {
@@ -518,6 +596,8 @@ namespace Amazon.PowerShell.Cmdlets.LKF
             public List<Amazon.LakeFormation.Model.PrincipalPermissions> DataLakeSettings_CreateTableDefaultPermission { get; set; }
             public List<Amazon.LakeFormation.Model.DataLakePrincipal> DataLakeSettings_DataLakeAdmin { get; set; }
             public List<Amazon.LakeFormation.Model.DataLakePrincipal> DataLakeSettings_ExternalDataFilteringAllowList { get; set; }
+            public List<Amazon.LakeFormation.Model.DataLakePrincipal> DataLakeSettings_IdpSettings_Scope { get; set; }
+            public System.Boolean? DataLakeSettings_IdpSettings_UseIAMRoleGrant { get; set; }
             public Dictionary<System.String, System.String> DataLakeSettings_Parameter { get; set; }
             public List<Amazon.LakeFormation.Model.DataLakePrincipal> DataLakeSettings_ReadOnlyAdmin { get; set; }
             public List<System.String> DataLakeSettings_TrustedResourceOwner { get; set; }

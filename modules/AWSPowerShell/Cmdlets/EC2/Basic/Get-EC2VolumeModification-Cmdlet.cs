@@ -68,9 +68,9 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>The filters.</para><ul><li><para><c>modification-state</c> - The current modification state (modifying | optimizing
         /// | completed | failed).</para></li><li><para><c>original-iops</c> - The original IOPS rate of the volume.</para></li><li><para><c>original-size</c> - The original size of the volume, in GiB.</para></li><li><para><c>original-volume-type</c> - The original volume type of the volume (standard |
-        /// io1 | io2 | gp2 | sc1 | st1).</para></li><li><para><c>originalMultiAttachEnabled</c> - Indicates whether Multi-Attach support was enabled
+        /// io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</para></li><li><para><c>originalMultiAttachEnabled</c> - Indicates whether Multi-Attach support was enabled
         /// (true | false).</para></li><li><para><c>start-time</c> - The modification start time.</para></li><li><para><c>target-iops</c> - The target IOPS rate of the volume.</para></li><li><para><c>target-size</c> - The target size of the volume, in GiB.</para></li><li><para><c>target-volume-type</c> - The target volume type of the volume (standard | io1
-        /// | io2 | gp2 | sc1 | st1).</para></li><li><para><c>targetMultiAttachEnabled</c> - Indicates whether Multi-Attach support is to be
+        /// | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</para></li><li><para><c>targetMultiAttachEnabled</c> - Indicates whether Multi-Attach support is to be
         /// enabled (true | false).</para></li><li><para><c>volume-id</c> - The ID of the volume.</para></li></ul><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
