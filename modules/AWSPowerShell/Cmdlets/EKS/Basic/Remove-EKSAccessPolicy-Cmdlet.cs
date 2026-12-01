@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSAccessPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DisassociateAccessPolicy API operation.", Operation = new[] {"DisassociateAccessPolicy"}, SelectReturnType = typeof(Amazon.EKS.Model.DisassociateAccessPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DisassociateAccessPolicy API operation.", Operation = new[] {"DisassociateAccessPolicy"}, SelectReturnType = typeof(Amazon.EKS.Model.DisassociateAccessPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.EKS.Model.DisassociateAccessPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.EKS.Model.DisassociateAccessPolicyResponse) be returned by specifying '-Select *'."
@@ -226,7 +226,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DisassociateAccessPolicyResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DisassociateAccessPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DisassociateAccessPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DisassociateAccessPolicy");
             try
             {
                 return client.DisassociateAccessPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

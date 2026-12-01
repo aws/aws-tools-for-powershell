@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Update", "EKSNodegroupConfig", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Update")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UpdateNodegroupConfig API operation.", Operation = new[] {"UpdateNodegroupConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateNodegroupConfigResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UpdateNodegroupConfig API operation.", Operation = new[] {"UpdateNodegroupConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateNodegroupConfigResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Update or Amazon.EKS.Model.UpdateNodegroupConfigResponse",
         "This cmdlet returns an Amazon.EKS.Model.Update object.",
         "The service call response (type Amazon.EKS.Model.UpdateNodegroupConfigResponse) can be returned by specifying '-Select *'."
@@ -815,7 +815,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UpdateNodegroupConfigResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UpdateNodegroupConfigRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UpdateNodegroupConfig");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UpdateNodegroupConfig");
             try
             {
                 return client.UpdateNodegroupConfigAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

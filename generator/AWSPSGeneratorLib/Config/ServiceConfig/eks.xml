@@ -5,7 +5,7 @@
     <C2jFilename>eks</C2jFilename>
     <AssemblyName>EKS</AssemblyName>
     <ServiceNounPrefix>EKS</ServiceNounPrefix>
-    <ServiceName>Amazon Elastic Container Service for Kubernetes</ServiceName>
+    <ServiceName>Amazon Elastic Kubernetes Service</ServiceName>
     <ServiceId>EKS</ServiceId>
     <ServiceClientInterface>IAmazonEKS</ServiceClientInterface>
     <ServiceClient>AmazonEKSClient</ServiceClient>

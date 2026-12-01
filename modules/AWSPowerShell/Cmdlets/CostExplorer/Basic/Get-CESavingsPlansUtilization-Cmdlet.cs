@@ -56,7 +56,12 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// <para>
         /// <para>Filters Savings Plans utilization coverage data for active Savings Plans dimensions.
         /// You can filter data with the following dimensions:</para><ul><li><para><c>LINKED_ACCOUNT</c></para></li><li><para><c>SAVINGS_PLAN_ARN</c></para></li><li><para><c>SAVINGS_PLANS_TYPE</c></para></li><li><para><c>REGION</c></para></li><li><para><c>PAYMENT_OPTION</c></para></li><li><para><c>INSTANCE_TYPE_FAMILY</c></para></li></ul><para><c>GetSavingsPlansUtilization</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension.</para>
+        /// object as the other operations. The filter must have one of the following shapes:</para><ul><li><para>A <c>Dimensions</c> expression.</para></li><li><para>A <c>Not</c> expression that contains one <c>Dimensions</c> expression.</para></li><li><para>An <c>And</c> expression with two or more operands, where each operand has one of
+        /// the two shapes above.</para></li></ul><para><c>Or</c>, <c>Tags</c>, and <c>CostCategories</c> expressions aren't supported. An
+        /// <c>And</c> expression can't contain another <c>And</c>, and a <c>Not</c> expression
+        /// can't contain an <c>And</c> or another <c>Not</c>.</para><para>Each dimension can appear only once in the filter, including inside <c>Not</c>. To
+        /// filter on several values of a dimension, put all of the values in one expression.
+        /// Cost Explorer combines the values in one expression with OR.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -66,8 +71,13 @@ namespace Amazon.PowerShell.Cmdlets.CE
         #region Parameter Granularity
         /// <summary>
         /// <para>
-        /// <para>The granularity of the Amazon Web Services utillization data for your Savings Plans.</para><para>The <c>GetSavingsPlansUtilization</c> operation supports only <c>DAILY</c> and <c>MONTHLY</c>
-        /// granularities.</para>
+        /// <para>The granularity of the Amazon Web Services utilization data for your Savings Plans.</para><para>The <c>GetSavingsPlansUtilization</c> operation supports only <c>DAILY</c> and <c>MONTHLY</c>
+        /// granularities.</para><para>With <c>MONTHLY</c>, each result's <c>TimePeriod</c> shows a full calendar month,
+        /// but its amounts include only the days inside the requested <c>TimePeriod</c>. If <c>TimePeriod</c>
+        /// doesn't start on the first day of a month, the first result covers only part of that
+        /// month. The same applies to the last result if <c>TimePeriod</c> doesn't end on the
+        /// first day of a month. For the current month, the result's <c>End</c> is the first
+        /// day without complete data.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

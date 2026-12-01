@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSNodegroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.Nodegroup")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteNodegroup API operation.", Operation = new[] {"DeleteNodegroup"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteNodegroupResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteNodegroup API operation.", Operation = new[] {"DeleteNodegroup"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteNodegroupResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Nodegroup or Amazon.EKS.Model.DeleteNodegroupResponse",
         "This cmdlet returns an Amazon.EKS.Model.Nodegroup object.",
         "The service call response (type Amazon.EKS.Model.DeleteNodegroupResponse) can be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteNodegroupResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteNodegroupRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteNodegroup");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteNodegroup");
             try
             {
                 return client.DeleteNodegroupAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

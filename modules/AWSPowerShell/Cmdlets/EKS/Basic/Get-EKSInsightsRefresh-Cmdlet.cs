@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSInsightsRefresh")]
     [OutputType("Amazon.EKS.Model.DescribeInsightsRefreshResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeInsightsRefresh API operation.", Operation = new[] {"DescribeInsightsRefresh"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeInsightsRefreshResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeInsightsRefresh API operation.", Operation = new[] {"DescribeInsightsRefresh"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeInsightsRefreshResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.DescribeInsightsRefreshResponse",
         "This cmdlet returns an Amazon.EKS.Model.DescribeInsightsRefreshResponse object containing multiple properties."
     )]
@@ -153,7 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeInsightsRefreshResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeInsightsRefreshRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeInsightsRefresh");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeInsightsRefresh");
             try
             {
                 return client.DescribeInsightsRefreshAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

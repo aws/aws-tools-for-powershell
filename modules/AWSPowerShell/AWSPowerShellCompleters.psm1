@@ -601,7 +601,14 @@ $PCA_Completers = {
         # Amazon.ACMPCA.CertificateAuthorityUsageMode
         "New-PCACertificateAuthority/UsageMode"
         {
-            $v = "GENERAL_PURPOSE","SHORT_LIVED_CERTIFICATE"
+            $v = "GENERAL_PURPOSE","SERVICE_AFFILIATED","SHORT_LIVED_CERTIFICATE"
+            break
+        }
+
+        # Amazon.ACMPCA.IssueCertificateReturnValue
+        "New-PCACertificate/ReturnValue"
+        {
+            $v = "ARN","CERTIFICATE"
             break
         }
 
@@ -646,6 +653,7 @@ $PCA_map = @{
     "CertificateAuthorityType"=@("New-PCACertificateAuthority")
     "KeyStorageSecurityStandard"=@("New-PCACertificateAuthority")
     "ResourceOwner"=@("Get-PCACertificateAuthorityList")
+    "ReturnValue"=@("New-PCACertificate")
     "RevocationReason"=@("Revoke-PCACertificate")
     "SigningAlgorithm"=@("New-PCACertificate")
     "Status"=@("Update-PCACertificateAuthority")
@@ -702,10 +710,14 @@ $PCA_SelectCompleters = {
 }
 
 $PCA_SelectMap = @{
-    "Select"=@("New-PCACertificateAuthority",
+    "Select"=@("New-PCACertificateAuthorityReplicaBatch",
+               "New-PCACertificateAuthority",
+               "New-PCACertificateAuthorityAssociation",
                "New-PCACertificateAuthorityAuditReport",
+               "New-PCACertificateAuthorityReplica",
                "New-PCAPermission",
                "Remove-PCACertificateAuthority",
+               "Remove-PCACertificateAuthorityAssociation",
                "Remove-PCAPermission",
                "Remove-PCAPolicy",
                "Get-PCACertificateAuthority",
@@ -717,6 +729,8 @@ $PCA_SelectMap = @{
                "Import-PCACertificateAuthorityCertificate",
                "New-PCACertificate",
                "Get-PCACertificateAuthorityList",
+               "Get-PCACertificateAuthorityAssociationList",
+               "Get-PCACertificateAuthorityReplicaList",
                "Get-PCAPermissionList",
                "Get-PCACertificateAuthorityTagList",
                "Set-PCAPolicy",
@@ -1228,7 +1242,7 @@ $AGRC_Completers = {
             ($_ -eq "New-AGRCRegistry/AutoDetectionConfiguration_Scope")
         }
         {
-            $v = "ORGANIZATION"
+            $v = "ACCOUNT","ORGANIZATION"
             break
         }
 
@@ -1365,8 +1379,10 @@ $AGRC_SelectMap = @{
                "Get-AGRCRegistryList",
                "Get-AGRCRegistryRecordList",
                "Get-AGRCResourceTag",
+               "Invoke-AGRCQuarantineRegisteredWorkload",
                "Submit-AGRCRegistryRecordForApproval",
                "Add-AGRCResourceTag",
+               "Invoke-AGRCUnquarantineRegisteredWorkload",
                "Remove-AGRCResourceTag",
                "Update-AGRCPublisherAssociationApprovalStatus",
                "Update-AGRCRegistry",
@@ -6874,6 +6890,291 @@ $ART_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ART_SelectCompleters $ART_SelectMap
+# Argument completions for service AWS Assurance
+
+
+$ASUR_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.Assurance.AggregationLevel
+        "Get-ASURAssessmentOutcomeList/AggregationLevel"
+        {
+            $v = "CONTROL","FRAMEWORK"
+            break
+        }
+
+        # Amazon.Assurance.AssessmentMode
+        "Enable-ASURFramework/AssessmentMode"
+        {
+            $v = "CONTINUOUS","SCHEDULED"
+            break
+        }
+
+        # Amazon.Assurance.AssessmentOutcomePeriod
+        "Get-ASURAssessmentOutcomeList/Period"
+        {
+            $v = "ONE_DAY","ONE_HOUR"
+            break
+        }
+
+        # Amazon.Assurance.AssessmentOutcomeStat
+        "Get-ASURAssessmentOutcomeList/Statistic"
+        {
+            $v = "AVG","LAST","MAX","MIN"
+            break
+        }
+
+        # Amazon.Assurance.EnvironmentScope
+        {
+            ($_ -eq "New-ASUREnvironment/EnvironmentScope") -Or
+            ($_ -eq "Update-ASUREnvironment/EnvironmentScope")
+        }
+        {
+            $v = "ORGANIZATION","SINGLE_ACCOUNT"
+            break
+        }
+
+        # Amazon.Assurance.EvidencePurpose
+        "Write-ASUREvidence/Purpose"
+        {
+            $v = "CONTROL_EVIDENCE","FRAMEWORK_SOURCE","SCAN_EVIDENCE"
+            break
+        }
+
+        # Amazon.Assurance.FrameworkType
+        "Get-ASURFrameworkList/Type"
+        {
+            $v = "CUSTOM","MANAGED"
+            break
+        }
+
+        # Amazon.Assurance.InvitationStatus
+        {
+            ($_ -eq "Get-ASURInboundInvitationList/Status") -Or
+            ($_ -eq "Get-ASUROutboundInvitationList/Status")
+        }
+        {
+            $v = "ACTIVE","EXPIRED","PENDING","REJECTED","REVOKED"
+            break
+        }
+
+        # Amazon.Assurance.LinkMode
+        {
+            ($_ -eq "Update-ASUREvidence/LinkMode") -Or
+            ($_ -eq "Write-ASUREvidence/LinkMode")
+        }
+        {
+            $v = "AUTO","DISABLED","MANUAL"
+            break
+        }
+
+        # Amazon.Assurance.PrincipalType
+        "Register-ASURPermissionSet/PrincipalType"
+        {
+            $v = "GROUP","USER"
+            break
+        }
+
+        # Amazon.Assurance.StatusOverrideType
+        "Write-ASURControlStatusOverride/Type"
+        {
+            $v = "NONE","NOT_APPLICABLE"
+            break
+        }
+
+        # Amazon.Assurance.TaskPriority
+        "Update-ASURTask/Priority"
+        {
+            $v = "HIGH","LOW","MEDIUM"
+            break
+        }
+
+        # Amazon.Assurance.TaskStatus
+        "Update-ASURTask/Status"
+        {
+            $v = "CANCELLED","COMPLETED","OPEN","PENDING"
+            break
+        }
+
+        # Amazon.Assurance.WorkflowType
+        {
+            ($_ -eq "New-ASURControl/WorkflowType") -Or
+            ($_ -eq "Update-ASURControl/WorkflowType")
+        }
+        {
+            $v = "automated-scan","document","hybrid"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ASUR_map = @{
+    "AggregationLevel"=@("Get-ASURAssessmentOutcomeList")
+    "AssessmentMode"=@("Enable-ASURFramework")
+    "EnvironmentScope"=@("New-ASUREnvironment","Update-ASUREnvironment")
+    "LinkMode"=@("Update-ASUREvidence","Write-ASUREvidence")
+    "Period"=@("Get-ASURAssessmentOutcomeList")
+    "PrincipalType"=@("Register-ASURPermissionSet")
+    "Priority"=@("Update-ASURTask")
+    "Purpose"=@("Write-ASUREvidence")
+    "Statistic"=@("Get-ASURAssessmentOutcomeList")
+    "Status"=@("Get-ASURInboundInvitationList","Get-ASUROutboundInvitationList","Update-ASURTask")
+    "Type"=@("Get-ASURFrameworkList","Write-ASURControlStatusOverride")
+    "WorkflowType"=@("New-ASURControl","Update-ASURControl")
+}
+
+_awsArgumentCompleterRegistration $ASUR_Completers $ASUR_map
+
+$ASUR_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.ASUR.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$ASUR_SelectMap = @{
+    "Select"=@("Approve-ASURInvitation",
+               "Register-ASURPermissionSet",
+               "Get-ASURCommentBatch",
+               "Get-ASURControlBatch",
+               "Get-ASURTaskBatch",
+               "Invoke-ASURChat",
+               "New-ASURComment",
+               "New-ASURControl",
+               "New-ASURControlGroup",
+               "New-ASUREnvironment",
+               "New-ASUREnvironmentConnection",
+               "New-ASURFramework",
+               "New-ASURInvitation",
+               "New-ASURPermissionSet",
+               "New-ASURProject",
+               "Remove-ASURComment",
+               "Remove-ASURControl",
+               "Remove-ASURControlGroup",
+               "Remove-ASUREnvironment",
+               "Remove-ASUREnvironmentConnection",
+               "Remove-ASUREvidence",
+               "Remove-ASURFramework",
+               "Remove-ASURInvitation",
+               "Remove-ASURPermissionSet",
+               "Remove-ASURProject",
+               "Unregister-ASUROrganizationDelegatedAdmin",
+               "Disable-ASURFramework",
+               "Enable-ASURFramework",
+               "Get-ASURAnnotation",
+               "Get-ASURAssessment",
+               "Get-ASURAssessmentReportContent",
+               "Get-ASURAssessmentReportExport",
+               "Get-ASURChatMessage",
+               "Get-ASURComment",
+               "Get-ASURControl",
+               "Get-ASURControlGroup",
+               "Get-ASURControlStatus",
+               "Get-ASUREnvironment",
+               "Get-ASUREvidence",
+               "Get-ASUREvidenceContent",
+               "Get-ASURFramework",
+               "Get-ASURInvitation",
+               "Get-ASURPermissionSet",
+               "Get-ASURProject",
+               "Get-ASURResourceActivitiesQueryResult",
+               "Get-ASURTask",
+               "Get-ASURAssessmentAnnotationList",
+               "Get-ASURAssessmentJournalRecordList",
+               "Get-ASURAssessmentOutcomeList",
+               "Get-ASURAssessmentList",
+               "Get-ASURChatSessionList",
+               "Get-ASURCommentList",
+               "Get-ASURConnectionItemList",
+               "Get-ASURControlGroupList",
+               "Get-ASURControlResourceList",
+               "Get-ASURControlList",
+               "Get-ASURDiscoveredResourceList",
+               "Get-ASUREnabledFrameworkList",
+               "Get-ASUREnvironmentConnectionList",
+               "Get-ASUREnvironmentList",
+               "Get-ASUREvidenceList",
+               "Get-ASUREvidenceAnnotationList",
+               "Get-ASURFrameworkList",
+               "Get-ASURInboundInvitationList",
+               "Get-ASUROutboundInvitationList",
+               "Get-ASURPermissionSetAssignmentList",
+               "Get-ASURPermissionSetList",
+               "Get-ASURProjectList",
+               "Get-ASURResourceTag",
+               "Get-ASURTaskHistoryList",
+               "Get-ASURTaskList",
+               "Publish-ASURFramework",
+               "Write-ASURControlStatusOverride",
+               "Write-ASUREvidence",
+               "Register-ASUROrganizationDelegatedAdmin",
+               "Deny-ASURInvitation",
+               "Revoke-ASURPermissionSet",
+               "Start-ASURAssessment",
+               "Start-ASURAssessmentReportExport",
+               "Start-ASURResourceActivitiesQuery",
+               "Add-ASURResourceTag",
+               "Remove-ASURResourceTag",
+               "Update-ASURComment",
+               "Update-ASURControl",
+               "Update-ASURControlGroup",
+               "Update-ASUREnvironment",
+               "Update-ASUREvidence",
+               "Update-ASURFramework",
+               "Update-ASURPermissionSet",
+               "Update-ASURProject",
+               "Update-ASURTask")
+}
+
+_awsArgumentCompleterRegistration $ASUR_SelectCompleters $ASUR_SelectMap
 # Argument completions for service Amazon Athena
 
 
@@ -7083,6 +7384,7 @@ $ATH_SelectMap = @{
                "Get-ATHPreparedStatement",
                "Get-ATHQueryExecution",
                "Get-ATHQueryResult",
+               "Get-ATHQueryResultStream",
                "Get-ATHQueryRuntimeStatistic",
                "Get-ATHResourceDashboard",
                "Get-ATHSession",
@@ -13577,7 +13879,7 @@ $BGT_Completers = {
         # Amazon.Budgets.ActionType
         "New-BGTBudgetAction/ActionType"
         {
-            $v = "APPLY_IAM_POLICY","APPLY_SCP_POLICY","RUN_SSM_DOCUMENTS"
+            $v = "APPLY_IAM_POLICY","APPLY_SCP_POLICY","BLOCK_SERVICE","RUN_SSM_DOCUMENTS"
             break
         }
 
@@ -13598,6 +13900,16 @@ $BGT_Completers = {
         }
         {
             $v = "FORECAST","HISTORICAL"
+            break
+        }
+
+        # Amazon.Budgets.BlockedService
+        {
+            ($_ -eq "New-BGTBudgetAction/Definition_BlockServiceActionDefinition_Service") -Or
+            ($_ -eq "Update-BGTBudgetAction/Definition_BlockServiceActionDefinition_Service")
+        }
+        {
+            $v = "BEDROCK"
             break
         }
 
@@ -13640,7 +13952,7 @@ $BGT_Completers = {
             ($_ -eq "Update-BGTBudget/HealthStatus_StatusReason")
         }
         {
-            $v = "BILLING_VIEW_NO_ACCESS","BILLING_VIEW_UNHEALTHY","FILTER_INVALID","MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+            $v = "BILLING_VIEW_NO_ACCESS","BILLING_VIEW_UNHEALTHY","FILTER_INVALID","IDENTITY_CENTER_PREFERENCE_CHANGED","MULTI_YEAR_HISTORICAL_DATA_DISABLED"
             break
         }
 
@@ -13688,6 +14000,13 @@ $BGT_Completers = {
             break
         }
 
+        # Amazon.Budgets.SpendPrincipalType
+        "Get-BGTBudgetSpendForPrincipalDetail/Principal_Type"
+        {
+            $v = "IAM_PRINCIPAL","IDENTITY_CENTER_USER"
+            break
+        }
+
         # Amazon.Budgets.SubscriptionType
         {
             ($_ -eq "Update-BGTSubscriber/NewSubscriber_SubscriptionType") -Or
@@ -13724,7 +14043,7 @@ $BGT_Completers = {
             ($_ -eq "Update-BGTBudget/NewBudget_TimeUnit")
         }
         {
-            $v = "ANNUALLY","CUSTOM","DAILY","MONTHLY","QUARTERLY"
+            $v = "ANNUALLY","CUSTOM","DAILY","MONTHLY","QUARTERLY","WEEKLY"
             break
         }
 
@@ -13743,6 +14062,7 @@ $BGT_map = @{
     "AutoAdjustData_AutoAdjustType"=@("New-BGTBudget","Update-BGTBudget")
     "Budget_BudgetType"=@("New-BGTBudget")
     "Budget_TimeUnit"=@("New-BGTBudget")
+    "Definition_BlockServiceActionDefinition_Service"=@("New-BGTBudgetAction","Update-BGTBudgetAction")
     "ExecutionType"=@("Invoke-BGTBudgetAction")
     "HealthStatus_Status"=@("New-BGTBudget","Update-BGTBudget")
     "HealthStatus_StatusReason"=@("New-BGTBudget","Update-BGTBudget")
@@ -13763,6 +14083,7 @@ $BGT_map = @{
     "OldNotification_NotificationType"=@("Update-BGTNotification")
     "OldNotification_ThresholdType"=@("Update-BGTNotification")
     "OldSubscriber_SubscriptionType"=@("Update-BGTSubscriber")
+    "Principal_Type"=@("Get-BGTBudgetSpendForPrincipalDetail")
     "SsmActionDefinition_ActionSubType"=@("New-BGTBudgetAction","Update-BGTBudgetAction")
     "Subscriber_SubscriptionType"=@("New-BGTSubscriber","Remove-BGTSubscriber")
 }
@@ -13833,6 +14154,8 @@ $BGT_SelectMap = @{
                "Get-BGTBudgetNotificationsForAccount",
                "Get-BGTBudgetPerformanceHistory",
                "Get-BGTBudgetList",
+               "Get-BGTBudgetSpendDetail",
+               "Get-BGTBudgetSpendForPrincipalDetail",
                "Get-BGTNotificationsForBudget",
                "Get-BGTSubscribersForNotification",
                "Invoke-BGTBudgetAction",
@@ -13940,7 +14263,7 @@ $CE_Completers = {
         # Amazon.CostExplorer.Dimension
         "Get-CEDimensionValue/Dimension"
         {
-            $v = "AGREEMENT_END_DATE_TIME_AFTER","AGREEMENT_END_DATE_TIME_BEFORE","ANOMALY_TOTAL_IMPACT_ABSOLUTE","ANOMALY_TOTAL_IMPACT_PERCENTAGE","AZ","BILLING_ENTITY","CACHE_ENGINE","DATABASE_ENGINE","DEPLOYMENT_OPTION","INSTANCE_TYPE","INSTANCE_TYPE_FAMILY","INVOICING_ENTITY","LEGAL_ENTITY_NAME","LINKED_ACCOUNT","LINKED_ACCOUNT_NAME","OPERATING_SYSTEM","OPERATION","PAYER_ACCOUNT","PAYMENT_OPTION","PLATFORM","PRODUCT_ATTRIBUTE","PURCHASE_TYPE","RECORD_TYPE","REGION","RESERVATION_ID","RESOURCE_ID","RIGHTSIZING_TYPE","SAVINGS_PLANS_TYPE","SAVINGS_PLAN_ARN","SCOPE","SERVICE","SERVICE_CODE","SUBSCRIPTION_ID","TENANCY","USAGE_TYPE","USAGE_TYPE_GROUP"
+            $v = "AGREEMENT_END_DATE_TIME_AFTER","AGREEMENT_END_DATE_TIME_BEFORE","ANOMALY_TOTAL_IMPACT_ABSOLUTE","ANOMALY_TOTAL_IMPACT_PERCENTAGE","AZ","BILLING_ENTITY","CACHE_ENGINE","DATABASE_ENGINE","DEPLOYMENT_OPTION","IAM_PRINCIPAL","IDENTITY_CENTER_GROUP","IDENTITY_CENTER_USER","INSTANCE_TYPE","INSTANCE_TYPE_FAMILY","INVOICING_ENTITY","LEGAL_ENTITY_NAME","LINKED_ACCOUNT","LINKED_ACCOUNT_NAME","OPERATING_SYSTEM","OPERATION","PAYER_ACCOUNT","PAYMENT_OPTION","PLATFORM","PRODUCT_ATTRIBUTE","PURCHASE_TYPE","RECORD_TYPE","REGION","RESERVATION_ID","RESOURCE_ID","RIGHTSIZING_TYPE","SAVINGS_PLANS_TYPE","SAVINGS_PLAN_ARN","SCOPE","SERVICE","SERVICE_CODE","SUBSCRIPTION_ID","TENANCY","USAGE_TYPE","USAGE_TYPE_GROUP"
             break
         }
 
@@ -13984,7 +14307,7 @@ $CE_Completers = {
             ($_ -eq "Get-CEUsageForecast/Metric")
         }
         {
-            $v = "AMORTIZED_COST","BILLED_COST","BLENDED_COST","CONTRACTED_COST","LIST_COST","NET_AMORTIZED_COST","NET_UNBLENDED_COST","NORMALIZED_USAGE_AMOUNT","PUBLIC_EQUIVALENT_BILLED_COST","PUBLIC_ON_DEMAND_COST","UNBLENDED_COST","USAGE_QUANTITY"
+            $v = "AMORTIZED_COST","BILLED_COST","BLENDED_COST","CONTRACTED_COST","ESTIMATED_CONTRACTED_COST","LIST_COST","NET_AMORTIZED_COST","NET_UNBLENDED_COST","NORMALIZED_USAGE_AMOUNT","PUBLIC_EQUIVALENT_BILLED_COST","PUBLIC_ON_DEMAND_COST","UNBLENDED_COST","USAGE_QUANTITY"
             break
         }
 
@@ -18069,8 +18392,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18530,9 +18853,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Write-CSDDocument",
+    "Select"=@("Get-CSDSuggestion",
                "Search-CSDDocument",
-               "Get-CSDSuggestion")
+               "Write-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -26322,6 +26645,303 @@ $CNSCH_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CNSCH_SelectCompleters $CNSCH_SelectMap
+# Argument completions for service AWS Context
+
+
+$CTX_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.Context.AccessControl
+        {
+            ($_ -eq "Get-CTXChangeSetList/AccessControl") -Or
+            ($_ -eq "Get-CTXCurationProposalList/AccessControl")
+        }
+        {
+            $v = "ACL_RESTRICTED","NO_ACL"
+            break
+        }
+
+        # Amazon.Context.Activity
+        "Get-CTXChangeSetList/GeneratedBy"
+        {
+            $v = "DATA_SOURCE_EXTRACTION","DATA_SOURCE_INGESTION","DIRECT_MODIFICATION","ENTITY_RESOLUTION","IMPORT_DATA_DICTIONARY_TASK","IMPORT_ONTOLOGY_TASK","IMPORT_VERIFIED_QUERIES_TASK","ONTOLOGY_GROUNDING","TRACE_ANALYSIS"
+            break
+        }
+
+        # Amazon.Context.ChangeSetStatus
+        "Get-CTXChangeSetList/Status"
+        {
+            $v = "AUTHORIZED","DRAFT","FAILED","PENDING","PUBLISHED","SUPPRESSED"
+            break
+        }
+
+        # Amazon.Context.ConnectionType
+        "New-CTXConnection/DataSource_Type"
+        {
+            $v = "BEDROCK_KNOWLEDGE_BASE","DATABRICKS","GLUE_DATA_CATALOG","SNOWFLAKE"
+            break
+        }
+
+        # Amazon.Context.ContextAgentTracesStatus
+        {
+            ($_ -eq "New-CTXAgentContext/TraceAnalysisConfig_IncludeContextAgentTrace") -Or
+            ($_ -eq "Update-CTXAgentContext/TraceAnalysisConfig_IncludeContextAgentTrace")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.Context.CurationPolicyStatusFilter
+        "Get-CTXCurationPolicyList/Status"
+        {
+            $v = "ACTIVE","DRAFT"
+            break
+        }
+
+        # Amazon.Context.CurationProposalStatus
+        "Get-CTXCurationProposalList/Status"
+        {
+            $v = "APPROVED","ARCHIVED","FAILED","PENDING_REVIEW","PUBLISHING","REJECTED","SUPERSEDED"
+            break
+        }
+
+        # Amazon.Context.DeletionMode
+        "Remove-CTXConnection/DeletionMode"
+        {
+            $v = "DELETE","RETAIN"
+            break
+        }
+
+        # Amazon.Context.EmitTrace
+        {
+            ($_ -eq "Get-CTXAgenticStream/AnalysisConfiguration_EmitTrace") -Or
+            ($_ -eq "Invoke-CTXAgenticRetrieve/AnalysisConfiguration_EmitTrace")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.Context.EntityResolutionStatus
+        {
+            ($_ -eq "New-CTXAgentContext/EntityResolutionConfig_Status") -Or
+            ($_ -eq "Update-CTXAgentContext/EntityResolutionConfig_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.Context.OntologySourceFormat
+        {
+            ($_ -eq "Get-CTXOntology/SourceFormat") -Or
+            ($_ -eq "New-CTXOntology/SourceFormat")
+        }
+        {
+            $v = "TURTLE"
+            break
+        }
+
+        # Amazon.Context.SearchAgentContextType
+        "Search-CTXAgentContext/SearchType"
+        {
+            $v = "AUTO","KEYWORD","SEMANTIC"
+            break
+        }
+
+        # Amazon.Context.SyncFrequency
+        {
+            ($_ -eq "New-CTXConnection/SyncSchedule_Frequency") -Or
+            ($_ -eq "Update-CTXConnection/SyncSchedule_Frequency")
+        }
+        {
+            $v = "DAILY","HOURLY","MONTHLY","WEEKLY"
+            break
+        }
+
+        # Amazon.Context.TaskStatus
+        "Get-CTXTaskList/Status"
+        {
+            $v = "CANCELLED","CANCELLING","COMPLETED","FAILED","IN_PROGRESS","PENDING"
+            break
+        }
+
+        # Amazon.Context.TaskType
+        "Get-CTXTaskList/Type"
+        {
+            $v = "IMPORT_DATA_DICTIONARY","IMPORT_ONTOLOGY","IMPORT_VERIFIED_QUERIES"
+            break
+        }
+
+        # Amazon.Context.TraceAnalysisStatus
+        {
+            ($_ -eq "New-CTXAgentContext/TraceAnalysisConfig_Status") -Or
+            ($_ -eq "Update-CTXAgentContext/TraceAnalysisConfig_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.Context.TraceFormat
+        "Write-CTXTrace/Format"
+        {
+            $v = "ANTHROPIC","BEDROCK_CONVERSE","KIRO","OTEL"
+            break
+        }
+
+        # Amazon.Context.TraversalDirection
+        "Invoke-CTXAgentContextTraversal/TraversalStrategy_Direction"
+        {
+            $v = "BOTH","INCOMING","OUTGOING"
+            break
+        }
+
+        # Amazon.Context.WorkforceSignInStatus
+        {
+            ($_ -eq "New-CTXAgentContext/WorkforceSignInConfig_Status") -Or
+            ($_ -eq "Update-CTXAgentContext/WorkforceSignInConfig_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CTX_map = @{
+    "AccessControl"=@("Get-CTXChangeSetList","Get-CTXCurationProposalList")
+    "AnalysisConfiguration_EmitTrace"=@("Get-CTXAgenticStream","Invoke-CTXAgenticRetrieve")
+    "DataSource_Type"=@("New-CTXConnection")
+    "DeletionMode"=@("Remove-CTXConnection")
+    "EntityResolutionConfig_Status"=@("New-CTXAgentContext","Update-CTXAgentContext")
+    "Format"=@("Write-CTXTrace")
+    "GeneratedBy"=@("Get-CTXChangeSetList")
+    "SearchType"=@("Search-CTXAgentContext")
+    "SourceFormat"=@("Get-CTXOntology","New-CTXOntology")
+    "Status"=@("Get-CTXChangeSetList","Get-CTXCurationPolicyList","Get-CTXCurationProposalList","Get-CTXTaskList")
+    "SyncSchedule_Frequency"=@("New-CTXConnection","Update-CTXConnection")
+    "TraceAnalysisConfig_IncludeContextAgentTrace"=@("New-CTXAgentContext","Update-CTXAgentContext")
+    "TraceAnalysisConfig_Status"=@("New-CTXAgentContext","Update-CTXAgentContext")
+    "TraversalStrategy_Direction"=@("Invoke-CTXAgentContextTraversal")
+    "Type"=@("Get-CTXTaskList")
+    "WorkforceSignInConfig_Status"=@("New-CTXAgentContext","Update-CTXAgentContext")
+}
+
+_awsArgumentCompleterRegistration $CTX_Completers $CTX_map
+
+$CTX_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.CTX.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CTX_SelectMap = @{
+    "Select"=@("Approve-CTXCurationProposal",
+               "Invoke-CTXAgenticRetrieve",
+               "Get-CTXAgenticStream",
+               "Add-CTXCurationPolicy",
+               "Stop-CTXOntologyInduction",
+               "Stop-CTXTask",
+               "New-CTXAgentContext",
+               "New-CTXChangeSet",
+               "New-CTXConnection",
+               "New-CTXCurationPolicy",
+               "New-CTXCurationPolicyVersion",
+               "New-CTXOntology",
+               "Remove-CTXAgentContext",
+               "Remove-CTXConnection",
+               "Remove-CTXCurationPolicy",
+               "Remove-CTXOntology",
+               "Remove-CTXOntologyInduction",
+               "Remove-CTXResourcePolicy",
+               "Unregister-CTXCurationPolicy",
+               "Invoke-CTXSql",
+               "Get-CTXAgentContext",
+               "Get-CTXChangeSet",
+               "Get-CTXConnection",
+               "Get-CTXCurationPolicy",
+               "Get-CTXCurationProposal",
+               "Get-CTXOntology",
+               "Get-CTXOntologyInduction",
+               "Get-CTXResourcePolicy",
+               "Get-CTXTask",
+               "Get-CTXAgentContextList",
+               "Get-CTXChangeSetOperationList",
+               "Get-CTXChangeSetList",
+               "Get-CTXConnectionList",
+               "Get-CTXCurationPolicyList",
+               "Get-CTXCurationProposalList",
+               "Get-CTXOntologyList",
+               "Get-CTXOntologyInductionList",
+               "Get-CTXResourceTag",
+               "Get-CTXTaskList",
+               "Write-CTXResourcePolicy",
+               "Write-CTXTrace",
+               "Deny-CTXCurationProposal",
+               "Search-CTXAgentContext",
+               "Start-CTXOntologyInduction",
+               "Start-CTXTask",
+               "Add-CTXResourceTag",
+               "Invoke-CTXAgentContextTraversal",
+               "Remove-CTXResourceTag",
+               "Update-CTXAgentContext",
+               "Update-CTXChangeSet",
+               "Update-CTXConnection",
+               "Update-CTXCurationPolicy")
+}
+
+_awsArgumentCompleterRegistration $CTX_SelectCompleters $CTX_SelectMap
 # Argument completions for service AWS Continuum
 
 
@@ -26334,6 +26954,16 @@ $CONT_Completers = {
         "New-CONTCollector/Type"
         {
             $v = "AWS_COLLECTOR"
+            break
+        }
+
+        # Amazon.Continuum.FocusMode
+        {
+            ($_ -eq "New-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode") -Or
+            ($_ -eq "Update-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode")
+        }
+        {
+            $v = "COMPREHENSIVE","FOCUSED"
             break
         }
 
@@ -26368,6 +26998,13 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.SupplyChainPolicyType
+        "Get-CONTSupplyChainPolicyList/PolicyType"
+        {
+            $v = "CUSTOMER_MANAGED","SERVICE_MANAGED"
+            break
+        }
+
 
     }
 
@@ -26378,7 +27015,9 @@ $CONT_Completers = {
 
 $CONT_map = @{
     "ArtifactType"=@("Get-CONTCodeIssueArtifactList")
+    "Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode"=@("New-CONTEnvironment","Update-CONTEnvironment")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy"=@("New-CONTEnvironment","Update-CONTEnvironment")
+    "PolicyType"=@("Get-CONTSupplyChainPolicyList")
     "ProviderConfiguration_Gitlab_TargetType"=@("New-CONTIntegration")
     "ProviderType"=@("Start-CONTIntegrationAuthorization")
     "Type"=@("New-CONTCollector")
@@ -26440,9 +27079,14 @@ $CONT_SelectMap = @{
                "New-CONTCollector",
                "New-CONTEnvironment",
                "New-CONTIntegration",
+               "New-CONTPackageDecision",
+               "New-CONTSupplyChainPolicy",
+               "New-CONTSupplyChainPolicyException",
                "Remove-CONTCollector",
                "Remove-CONTEnvironment",
                "Remove-CONTIntegration",
+               "Remove-CONTSupplyChainPolicy",
+               "Remove-CONTSupplyChainPolicyException",
                "Unregister-CONTCollector",
                "Get-CONTCodeFinding",
                "Get-CONTCodeIssue",
@@ -26452,7 +27096,12 @@ $CONT_SelectMap = @{
                "Get-CONTCollectorDataAccessAuthorization",
                "Get-CONTEnvironment",
                "Get-CONTIntegration",
+               "Get-CONTPackageDecision",
                "Get-CONTResourcePolicy",
+               "Get-CONTSupplyChainManagedPolicy",
+               "Get-CONTSupplyChainPolicy",
+               "Get-CONTSupplyChainPolicyException",
+               "Get-CONTVulnerability",
                "Get-CONTAssociatedCollectorList",
                "Get-CONTAssociatedEnvironmentList",
                "Get-CONTCodeFindingList",
@@ -26460,13 +27109,22 @@ $CONT_SelectMap = @{
                "Get-CONTCodeIssueList",
                "Get-CONTCodeScanList",
                "Get-CONTCollectorList",
+               "Get-CONTDecisionEvidenceList",
                "Get-CONTEnvironmentList",
                "Get-CONTIntegrationList",
+               "Get-CONTPackageDecisionList",
+               "Get-CONTSupplyChainPolicyList",
+               "Get-CONTSupplyChainPolicyExceptionList",
+               "Get-CONTResourceTag",
                "Write-CONTResourcePolicy",
                "Start-CONTIntegrationAuthorization",
+               "Add-CONTResourceTag",
+               "Remove-CONTResourceTag",
                "Update-CONTCollector",
                "Update-CONTEnvironment",
-               "Update-CONTIntegration")
+               "Update-CONTIntegration",
+               "Update-CONTSupplyChainPolicy",
+               "Update-CONTSupplyChainPolicyException")
 }
 
 _awsArgumentCompleterRegistration $CONT_SelectCompleters $CONT_SelectMap
@@ -33587,12 +34245,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTable",
-               "ConvertFrom-DDBItem",
                "Add-DDBKeySchema",
-               "Add-DDBIndexSchema",
+               "New-DDBTableSchema",
                "ConvertTo-DDBItem",
-               "New-DDBTableSchema")
+               "ConvertFrom-DDBItem",
+               "New-DDBTable",
+               "Add-DDBIndexSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37789,7 +38447,7 @@ $EKSAU_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EKSAU_SelectCompleters $EKSAU_SelectMap
-# Argument completions for service Amazon Elastic Container Service for Kubernetes
+# Argument completions for service Amazon Elastic Kubernetes Service
 
 
 $EKS_Completers = {
@@ -47682,6 +48340,43 @@ $IAM_Completers = {
             break
         }
 
+        # Amazon.IdentityManagement.WorkloadIdentityOutboundSignerTypeType
+        {
+            ($_ -eq "Disable-IAMWorkloadIdentityProviderOutboundSigner/SignerType") -Or
+            ($_ -eq "Enable-IAMWorkloadIdentityProviderOutboundSigner/SignerType")
+        }
+        {
+            $v = "JWT","X509"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityProviderSchemeType
+        "New-IAMWorkloadIdentityProvider/Scheme"
+        {
+            $v = "NONE","SPIFFE"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityProviderScopeType
+        {
+            ($_ -eq "Get-IAMWorkloadIdentityProviderList/ResourceScope") -Or
+            ($_ -eq "New-IAMWorkloadIdentityProvider/ResourceScope")
+        }
+        {
+            $v = "ACCOUNT","ORGANIZATION"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityResourceScopeType
+        {
+            ($_ -eq "Get-IAMWorkloadIdentityTemplateList/ResourceScope") -Or
+            ($_ -eq "New-IAMWorkloadIdentityTemplate/ResourceScope")
+        }
+        {
+            $v = "ACCOUNT","ORGANIZATION"
+            break
+        }
+
 
     }
 
@@ -47698,7 +48393,10 @@ $IAM_map = @{
     "GlobalEndpointTokenVersion"=@("Set-IAMSecurityTokenServicePreference")
     "Granularity"=@("Request-IAMServiceLastAccessedDetail")
     "PolicyUsageFilter"=@("Get-IAMEntitiesForPolicy","Get-IAMPolicyList")
+    "ResourceScope"=@("Get-IAMWorkloadIdentityProviderList","Get-IAMWorkloadIdentityTemplateList","New-IAMWorkloadIdentityProvider","New-IAMWorkloadIdentityTemplate")
+    "Scheme"=@("New-IAMWorkloadIdentityProvider")
     "Scope"=@("Get-IAMPolicyList")
+    "SignerType"=@("Disable-IAMWorkloadIdentityProviderOutboundSigner","Enable-IAMWorkloadIdentityProviderOutboundSigner")
     "SortKey"=@("Get-IAMOrganizationsAccessReport")
     "Status"=@("Update-IAMAccessKey","Update-IAMServiceSpecificCredential","Update-IAMSigningCertificate","Update-IAMSSHPublicKey")
 }
@@ -47778,6 +48476,9 @@ $IAM_SelectMap = @{
                "New-IAMServiceSpecificCredential",
                "New-IAMUser",
                "New-IAMVirtualMFADevice",
+               "New-IAMWorkloadIdentityProvider",
+               "New-IAMWorkloadIdentityProviderOutboundSigner",
+               "New-IAMWorkloadIdentityTemplate",
                "Disable-IAMMFADevice",
                "Remove-IAMAccessKey",
                "Remove-IAMAccountAlias",
@@ -47802,16 +48503,25 @@ $IAM_SelectMap = @{
                "Remove-IAMUserPermissionsBoundary",
                "Remove-IAMUserPolicy",
                "Remove-IAMVirtualMFADevice",
+               "Remove-IAMWorkloadIdentityProvider",
+               "Remove-IAMWorkloadIdentityProviderOutboundSigner",
+               "Remove-IAMWorkloadIdentityProviderResourcePolicy",
+               "Remove-IAMWorkloadIdentityTemplate",
+               "Remove-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Unregister-IAMGroupPolicy",
                "Unregister-IAMRolePolicy",
                "Unregister-IAMUserPolicy",
+               "Disable-IAMOrganizationLevelResource",
                "Disable-IAMOrganizationsRootCredentialsManagement",
                "Disable-IAMOrganizationsRootSession",
                "Disable-IAMOutboundWebIdentityFederation",
+               "Disable-IAMWorkloadIdentityProviderOutboundSigner",
                "Enable-IAMMFADevice",
+               "Enable-IAMOrganizationLevelResource",
                "Enable-IAMOrganizationsRootCredentialsManagement",
                "Enable-IAMOrganizationsRootSession",
                "Enable-IAMOutboundWebIdentityFederation",
+               "Enable-IAMWorkloadIdentityProviderOutboundSigner",
                "Request-IAMCredentialReport",
                "New-IAMOrganizationsAccessReport",
                "Request-IAMServiceLastAccessedDetail",
@@ -47846,6 +48556,11 @@ $IAM_SelectMap = @{
                "Get-IAMSSHPublicKey",
                "Get-IAMUser",
                "Get-IAMUserPolicy",
+               "Get-IAMWorkloadIdentityProvider",
+               "Get-IAMWorkloadIdentityProviderDeletionStatus",
+               "Get-IAMWorkloadIdentityProviderResourcePolicy",
+               "Get-IAMWorkloadIdentityTemplate",
+               "Get-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Get-IAMAccessKey",
                "Get-IAMAccountAlias",
                "Get-IAMAttachedGroupPolicyList",
@@ -47882,12 +48597,19 @@ $IAM_SelectMap = @{
                "Get-IAMUserList",
                "Get-IAMUserTagList",
                "Get-IAMVirtualMFADevice",
+               "Get-IAMWorkloadIdentityProviderOutboundSignerList",
+               "Get-IAMWorkloadIdentityProviderList",
+               "Get-IAMWorkloadIdentityProviderTagList",
+               "Get-IAMWorkloadIdentityTemplateList",
+               "Get-IAMWorkloadIdentityTemplateTagList",
                "Write-IAMAccountProperty",
                "Write-IAMGroupPolicy",
                "Set-IAMRolePermissionsBoundary",
                "Write-IAMRolePolicy",
                "Set-IAMUserPermissionsBoundary",
                "Write-IAMUserPolicy",
+               "Write-IAMWorkloadIdentityProviderResourcePolicy",
+               "Write-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Deny-IAMDelegationRequest",
                "Remove-IAMClientIDFromOpenIDConnectProvider",
                "Remove-IAMRoleFromInstanceProfile",
@@ -47907,6 +48629,8 @@ $IAM_SelectMap = @{
                "Add-IAMSAMLProviderTag",
                "Add-IAMServerCertificateTag",
                "Add-IAMUserTag",
+               "Add-IAMWorkloadIdentityProviderTag",
+               "Add-IAMWorkloadIdentityTemplateTag",
                "Remove-IAMInstanceProfileTag",
                "Remove-IAMMFADeviceTag",
                "Remove-IAMOpenIDConnectProviderTag",
@@ -47915,6 +48639,8 @@ $IAM_SelectMap = @{
                "Remove-IAMSAMLProviderTag",
                "Remove-IAMServerCertificateTag",
                "Remove-IAMUserTag",
+               "Remove-IAMWorkloadIdentityProviderTag",
+               "Remove-IAMWorkloadIdentityTemplateTag",
                "Update-IAMAccessKey",
                "Update-IAMAccountPasswordPolicy",
                "Update-IAMAssumeRolePolicy",
@@ -47931,6 +48657,7 @@ $IAM_SelectMap = @{
                "Update-IAMSigningCertificate",
                "Update-IAMSSHPublicKey",
                "Update-IAMUser",
+               "Update-IAMWorkloadIdentityProviderOutboundSigner",
                "Publish-IAMServerCertificate",
                "Publish-IAMSigningCertificate",
                "Publish-IAMSSHPublicKey")
@@ -81187,6 +81914,13 @@ $RSS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.RedshiftServerless.ExpressS3TableGranularity
+        "Update-RSSExpressConfiguration/LoggingConfiguration_S3TableGranularity"
+        {
+            $v = "account","workgroup"
+            break
+        }
+
         # Amazon.RedshiftServerless.IdentityFederationMode
         {
             ($_ -eq "New-RSSNamespace/IdentityConfiguration_IdentityFederation_Mode") -Or
@@ -81212,7 +81946,10 @@ $RSS_Completers = {
         }
 
         # Amazon.RedshiftServerless.LogDestinationType
-        "Update-RSSNamespace/LogDestinationType"
+        {
+            ($_ -eq "Update-RSSNamespace/LogDestinationType") -Or
+            ($_ -eq "Update-RSSExpressConfiguration/LoggingConfiguration_LogDestinationType")
+        }
         {
             $v = "cloudwatch","s3table"
             break
@@ -81229,7 +81966,10 @@ $RSS_Completers = {
         }
 
         # Amazon.RedshiftServerless.S3TableAction
-        "Update-RSSNamespace/S3TableAction"
+        {
+            ($_ -eq "Update-RSSExpressConfiguration/LoggingConfiguration_S3TableAction") -Or
+            ($_ -eq "Update-RSSNamespace/S3TableAction")
+        }
         {
             $v = "Disable","Enable"
             break
@@ -81283,6 +82023,9 @@ $RSS_map = @{
     "LakehouseIdcRegistration"=@("Update-RSSLakehouseConfiguration")
     "LakehouseRegistration"=@("Update-RSSLakehouseConfiguration")
     "LogDestinationType"=@("Update-RSSNamespace")
+    "LoggingConfiguration_LogDestinationType"=@("Update-RSSExpressConfiguration")
+    "LoggingConfiguration_S3TableAction"=@("Update-RSSExpressConfiguration")
+    "LoggingConfiguration_S3TableGranularity"=@("Update-RSSExpressConfiguration")
     "Period"=@("New-RSSUsageLimit")
     "PricePerformanceTarget_Status"=@("New-RSSWorkgroup","Update-RSSWorkgroup")
     "S3TableAction"=@("Update-RSSNamespace")
@@ -81345,6 +82088,7 @@ $RSS_SelectMap = @{
                "New-RSSEndpointAccess",
                "New-RSSNamespace",
                "New-RSSReservation",
+               "New-RSSRoleAssociation",
                "New-RSSScheduledAction",
                "New-RSSSnapshot",
                "New-RSSSnapshotCopyConfiguration",
@@ -81354,6 +82098,7 @@ $RSS_SelectMap = @{
                "Remove-RSSEndpointAccess",
                "Remove-RSSNamespace",
                "Remove-RSSResourcePolicy",
+               "Remove-RSSRoleAssociation",
                "Remove-RSSScheduledAction",
                "Remove-RSSSnapshot",
                "Remove-RSSSnapshotCopyConfiguration",
@@ -81362,6 +82107,7 @@ $RSS_SelectMap = @{
                "Get-RSSCredential",
                "Get-RSSCustomDomainAssociation",
                "Get-RSSEndpointAccess",
+               "Get-RSSExpressConfiguration",
                "Get-RSSIdentityCenterAuthToken",
                "Get-RSSNamespace",
                "Get-RSSRecoveryPoint",
@@ -81381,6 +82127,7 @@ $RSS_SelectMap = @{
                "Get-RSSRecoveryPointList",
                "Get-RSSReservationOfferingList",
                "Get-RSSReservationList",
+               "Get-RSSRoleAssociationList",
                "Get-RSSScheduledActionList",
                "Get-RSSSnapshotCopyConfigurationList",
                "Get-RSSSnapshotList",
@@ -81398,6 +82145,7 @@ $RSS_SelectMap = @{
                "Remove-RSSResourceTag",
                "Update-RSSCustomDomainAssociation",
                "Update-RSSEndpointAccess",
+               "Update-RSSExpressConfiguration",
                "Update-RSSLakehouseConfiguration",
                "Update-RSSNamespace",
                "Update-RSSScheduledAction",
@@ -85746,18 +86494,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Write-S3Object",
-               "Get-S3MultipartUpload",
-               "Remove-S3Object",
-               "Remove-S3MultipartUpload",
                "Copy-S3Object",
-               "Test-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Get-S3PreSignedURL",
+               "Remove-S3Object",
+               "Write-S3Object",
+               "New-S3Bucket",
+               "Get-S3MultipartUpload",
                "Remove-S3Bucket",
+               "Dismount-S3PSDrive",
                "Mount-S3PSDrive",
                "Read-S3Object",
-               "New-S3Bucket")
+               "Remove-S3MultipartUpload",
+               "Test-S3Bucket",
+               "Get-S3PreSignedURL")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -96199,6 +96947,13 @@ $STS_Completers = {
             break
         }
 
+        # Amazon.SecurityToken.WebIdentityTokenTypeType
+        "Get-STSWebIdentityToken/TokenType"
+        {
+            $v = "AWSIdentity","JWT_SVID"
+            break
+        }
+
 
     }
 
@@ -96209,6 +96964,7 @@ $STS_Completers = {
 
 $STS_map = @{
     "SubjectMode"=@("Get-STSWebIdentityToken")
+    "TokenType"=@("Get-STSWebIdentityToken")
 }
 
 _awsArgumentCompleterRegistration $STS_Completers $STS_map
@@ -96266,13 +97022,16 @@ $STS_SelectMap = @{
                "Convert-STSAuthorizationMessage",
                "Get-STSAccessKeyInfo",
                "Get-STSCallerIdentity",
+               "Get-STSCertificate",
                "Get-STSDelegatedAccessToken",
                "Get-STSFederationToken",
                "Get-STSScopedCredential",
                "Get-STSSessionToken",
+               "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "New-STSWorkloadIdentityContext",
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap

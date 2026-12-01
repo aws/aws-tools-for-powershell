@@ -30,14 +30,9 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can
-    /// be updated; GitHub integrations cannot be modified. The integration's name, provider
-    /// type, and bucket remain fixed. The caller must have iam:PassRole permission for the
-    /// supplied role, including when only the external ID changes. Continuum verifies that
-    /// the role can be assumed with the requested external ID and can access the existing
-    /// bucket before saving both credentials atomically. Omitting externalId preserves its
-    /// current value. Repeating both current credentials leaves updatedAt unchanged, but
-    /// still requires authorization and access validation.
+    /// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub
+    /// integrations cannot be modified. The integration's name, provider type, and bucket
+    /// remain fixed.
     /// </summary>
     [Cmdlet("Update", "CONTIntegration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Continuum.Model.UpdateIntegrationResponse")]
@@ -54,9 +49,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_S3_ExternalId
         /// <summary>
         /// <para>
-        /// The replacement external ID used when assuming
-        /// the supplied role. If omitted, the existing external ID is preserved. This value is
-        /// sensitive and is never included in the public integration response.
+        /// If omitted, the existing external ID is preserved.
+        /// Sensitive; never included on read.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -66,8 +60,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter IntegrationId
         /// <summary>
         /// <para>
-        /// The unique identifier of the S3 integration
-        /// to update.
+        /// <para>The unique identifier of the S3 integration to update.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -84,9 +77,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_S3_RoleArn
         /// <summary>
         /// <para>
-        /// The role to use. Supply the current role when
-        /// rotating only the external ID. The caller must be allowed to pass this exact role
-        /// to Continuum.
+        /// Role to use. Supply the current role when rotating
+        /// only the external ID.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

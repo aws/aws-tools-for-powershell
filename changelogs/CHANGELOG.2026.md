@@ -1,4 +1,117 @@
-﻿### 5.0.349 (2026-12-01 03:35Z)
+﻿### 5.0.350 (2026-12-01 16:56Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.16.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Agent Registry Control
+    * Added cmdlet Invoke-AGRCQuarantineRegisteredWorkload leveraging the QuarantineRegisteredWorkload service API.
+    * Added cmdlet Invoke-AGRCUnquarantineRegisteredWorkload leveraging the UnquarantineRegisteredWorkload service API.
+    * Modified cmdlet New-AGRCRegistry: added parameter RecordVisibilityConfiguration.
+    * Modified cmdlet Update-AGRCRegistry: added parameters RecordVisibilityConfiguration_Delete_Revision, RecordVisibilityConfiguration_Put_Document and RecordVisibilityConfiguration_Put_Revision.
+  * Amazon Athena
+    * Added cmdlet Get-ATHQueryResultStream leveraging the GetQueryResultStream service API.
+    * Modified cmdlet Start-ATHQueryExecution: added parameter EngineVersion.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCAgentRuntime: added parameter WorkloadIdentityTemplateArn.
+    * Modified cmdlet New-BACCGateway: added parameter WorkloadIdentityTemplateArn.
+    * Modified cmdlet New-BACCPolicyEngine: added parameter PolicyInformationProviderConfiguration.
+    * Modified cmdlet Update-BACCAgentRuntime: added parameter WorkloadIdentityTemplateArn.
+    * Modified cmdlet Update-BACCGateway: added parameter WorkloadIdentityTemplateArn.
+    * Modified cmdlet Update-BACCPolicyEngine: added parameter PolicyInformationProviderConfiguration.
+  * Amazon Elastic Kubernetes Service
+    * Modified cmdlet New-EKSPodIdentityAssociation: added parameters WorkloadIdentityConfig_Enabled, WorkloadIdentityConfig_ProviderArn and WorkloadIdentityConfig_TemplateArn.
+    * Modified cmdlet Update-EKSPodIdentityAssociation: added parameters WorkloadIdentityConfig_Enabled, WorkloadIdentityConfig_ProviderArn and WorkloadIdentityConfig_TemplateArn.
+  * AWS Assurance. Added cmdlets to support the service. Cmdlets for the service have the noun prefix ASUR and can be listed using the command 'Get-AWSCmdletName -Service ASUR'.
+  * AWS Budgets
+    * Added cmdlet Get-BGTBudgetSpendDetail leveraging the DescribeBudgetSpend service API.
+    * Added cmdlet Get-BGTBudgetSpendForPrincipalDetail leveraging the DescribeBudgetSpendForPrincipal service API.
+    * Modified cmdlet Get-BGTBudgetActionsForAccount: added parameter Metric.
+    * Modified cmdlet Get-BGTBudgetList: added parameter Metric.
+    * Modified cmdlet Get-BGTBudgetNotificationsForAccount: added parameter Metric.
+    * Modified cmdlet Get-BGTSubscribersForNotification: added parameter Notification_InAlarmCount.
+    * Modified cmdlet New-BGTBudget: added parameters Budget_BudgetLimitDimension, Budget_SpendAttribution, Budget_SpendSummary_LastUpdatedTime, Budget_SpendSummary_LimitsReached, Budget_SpendSummary_PrincipalsWithSpend, Budget_SpendSummary_TotalSpend_Amount and Budget_SpendSummary_TotalSpend_Unit.
+    * Modified cmdlet New-BGTBudgetAction: added parameter Definition_BlockServiceActionDefinition_Service.
+    * Modified cmdlet New-BGTNotification: added parameter Notification_InAlarmCount.
+    * Modified cmdlet New-BGTSubscriber: added parameter Notification_InAlarmCount.
+    * Modified cmdlet Remove-BGTNotification: added parameter Notification_InAlarmCount.
+    * Modified cmdlet Remove-BGTSubscriber: added parameter Notification_InAlarmCount.
+    * Modified cmdlet Update-BGTBudget: added parameters NewBudget_BudgetLimitDimension, NewBudget_SpendAttribution, NewBudget_SpendSummary_LastUpdatedTime, NewBudget_SpendSummary_LimitsReached, NewBudget_SpendSummary_PrincipalsWithSpend, NewBudget_SpendSummary_TotalSpend_Amount and NewBudget_SpendSummary_TotalSpend_Unit.
+    * Modified cmdlet Update-BGTBudgetAction: added parameter Definition_BlockServiceActionDefinition_Service.
+    * Modified cmdlet Update-BGTNotification: added parameters NewNotification_InAlarmCount and OldNotification_InAlarmCount.
+    * Modified cmdlet Update-BGTSubscriber: added parameter Notification_InAlarmCount.
+  * AWS Certificate Manager Private Certificate Authority
+    * Added cmdlet Get-PCACertificateAuthorityAssociationList leveraging the ListCertificateAuthorityAssociations service API.
+    * Added cmdlet Get-PCACertificateAuthorityReplicaList leveraging the ListCertificateAuthorityReplicas service API.
+    * Added cmdlet New-PCACertificateAuthorityAssociation leveraging the CreateCertificateAuthorityAssociation service API.
+    * Added cmdlet New-PCACertificateAuthorityReplica leveraging the CreateCertificateAuthorityReplica service API.
+    * Added cmdlet New-PCACertificateAuthorityReplicaBatch leveraging the BatchCreateCertificateAuthorityReplica service API.
+    * Added cmdlet Remove-PCACertificateAuthorityAssociation leveraging the DeleteCertificateAuthorityAssociation service API.
+    * Modified cmdlet New-PCACertificate: added parameter ReturnValue.
+    * Modified cmdlet New-PCACertificateAuthority: added parameter ServiceAffiliation_ServiceAffiliationCode.
+  * AWS Context. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CTX and can be listed using the command 'Get-AWSCmdletName -Service CTX'.
+  * AWS Continuum
+    * Added cmdlet Add-CONTResourceTag leveraging the TagResource service API.
+    * Added cmdlet Get-CONTDecisionEvidenceList leveraging the ListDecisionEvidence service API.
+    * Added cmdlet Get-CONTPackageDecision leveraging the GetPackageDecision service API.
+    * Added cmdlet Get-CONTPackageDecisionList leveraging the ListPackageDecisions service API.
+    * Added cmdlet Get-CONTResourceTag leveraging the ListTagsForResource service API.
+    * Added cmdlet Get-CONTSupplyChainManagedPolicy leveraging the GetSupplyChainManagedPolicy service API.
+    * Added cmdlet Get-CONTSupplyChainPolicy leveraging the GetSupplyChainPolicy service API.
+    * Added cmdlet Get-CONTSupplyChainPolicyException leveraging the GetSupplyChainPolicyException service API.
+    * Added cmdlet Get-CONTSupplyChainPolicyExceptionList leveraging the ListSupplyChainPolicyExceptions service API.
+    * Added cmdlet Get-CONTSupplyChainPolicyList leveraging the ListSupplyChainPolicies service API.
+    * Added cmdlet Get-CONTVulnerability leveraging the GetVulnerability service API.
+    * Added cmdlet New-CONTPackageDecision leveraging the CreatePackageDecision service API.
+    * Added cmdlet New-CONTSupplyChainPolicy leveraging the CreateSupplyChainPolicy service API.
+    * Added cmdlet New-CONTSupplyChainPolicyException leveraging the CreateSupplyChainPolicyException service API.
+    * Added cmdlet Remove-CONTResourceTag leveraging the UntagResource service API.
+    * Added cmdlet Remove-CONTSupplyChainPolicy leveraging the DeleteSupplyChainPolicy service API.
+    * Added cmdlet Remove-CONTSupplyChainPolicyException leveraging the DeleteSupplyChainPolicyException service API.
+    * Added cmdlet Update-CONTSupplyChainPolicy leveraging the UpdateSupplyChainPolicy service API.
+    * Added cmdlet Update-CONTSupplyChainPolicyException leveraging the UpdateSupplyChainPolicyException service API.
+    * Modified cmdlet New-CONTEnvironment: added parameters Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode and Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan.
+    * Modified cmdlet New-CONTIntegration: added parameters KmsKeyId and Tag.
+    * Modified cmdlet Update-CONTEnvironment: added parameters Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode and Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan.
+  * AWS Identity and Access Management
+    * Added cmdlet Add-IAMWorkloadIdentityProviderTag leveraging the TagWorkloadIdentityProvider service API.
+    * Added cmdlet Add-IAMWorkloadIdentityTemplateTag leveraging the TagWorkloadIdentityTemplate service API.
+    * Added cmdlet Disable-IAMOrganizationLevelResource leveraging the DisableOrganizationLevelResources service API.
+    * Added cmdlet Disable-IAMWorkloadIdentityProviderOutboundSigner leveraging the DisableWorkloadIdentityProviderOutboundSigner service API.
+    * Added cmdlet Enable-IAMOrganizationLevelResource leveraging the EnableOrganizationLevelResources service API.
+    * Added cmdlet Enable-IAMWorkloadIdentityProviderOutboundSigner leveraging the EnableWorkloadIdentityProviderOutboundSigner service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProvider leveraging the GetWorkloadIdentityProvider service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProviderDeletionStatus leveraging the GetWorkloadIdentityProviderDeletionStatus service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProviderList leveraging the ListWorkloadIdentityProviders service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProviderOutboundSignerList leveraging the ListWorkloadIdentityProviderOutboundSigners service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProviderResourcePolicy leveraging the GetWorkloadIdentityProviderResourcePolicy service API.
+    * Added cmdlet Get-IAMWorkloadIdentityProviderTagList leveraging the ListWorkloadIdentityProviderTags service API.
+    * Added cmdlet Get-IAMWorkloadIdentityTemplate leveraging the GetWorkloadIdentityTemplate service API.
+    * Added cmdlet Get-IAMWorkloadIdentityTemplateAttestationPolicy leveraging the GetWorkloadIdentityTemplateAttestationPolicy service API.
+    * Added cmdlet Get-IAMWorkloadIdentityTemplateList leveraging the ListWorkloadIdentityTemplates service API.
+    * Added cmdlet Get-IAMWorkloadIdentityTemplateTagList leveraging the ListWorkloadIdentityTemplateTags service API.
+    * Added cmdlet New-IAMWorkloadIdentityProvider leveraging the CreateWorkloadIdentityProvider service API.
+    * Added cmdlet New-IAMWorkloadIdentityProviderOutboundSigner leveraging the CreateWorkloadIdentityProviderOutboundSigner service API.
+    * Added cmdlet New-IAMWorkloadIdentityTemplate leveraging the CreateWorkloadIdentityTemplate service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityProvider leveraging the DeleteWorkloadIdentityProvider service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityProviderOutboundSigner leveraging the DeleteWorkloadIdentityProviderOutboundSigner service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityProviderResourcePolicy leveraging the DeleteWorkloadIdentityProviderResourcePolicy service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityProviderTag leveraging the UntagWorkloadIdentityProvider service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityTemplate leveraging the DeleteWorkloadIdentityTemplate service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityTemplateAttestationPolicy leveraging the DeleteWorkloadIdentityTemplateAttestationPolicy service API.
+    * Added cmdlet Remove-IAMWorkloadIdentityTemplateTag leveraging the UntagWorkloadIdentityTemplate service API.
+    * Added cmdlet Update-IAMWorkloadIdentityProviderOutboundSigner leveraging the UpdateWorkloadIdentityProviderOutboundSigner service API.
+    * Added cmdlet Write-IAMWorkloadIdentityProviderResourcePolicy leveraging the PutWorkloadIdentityProviderResourcePolicy service API.
+    * Added cmdlet Write-IAMWorkloadIdentityTemplateAttestationPolicy leveraging the PutWorkloadIdentityTemplateAttestationPolicy service API.
+  * AWS Security Token Service
+    * Added cmdlet Get-STSCertificate leveraging the GetCertificate service API.
+    * Added cmdlet Get-STSTrustBundle leveraging the GetTrustBundles service API.
+    * Added cmdlet New-STSWorkloadIdentityContext leveraging the IssueWorkloadIdentityContext service API.
+    * Modified cmdlet Get-STSWebIdentityToken: added parameter TokenType.
+  * Redshift Serverless
+    * Added cmdlet Get-RSSExpressConfiguration leveraging the GetExpressConfiguration service API.
+    * Added cmdlet Get-RSSRoleAssociationList leveraging the ListRoleAssociations service API.
+    * Added cmdlet New-RSSRoleAssociation leveraging the CreateRoleAssociation service API.
+    * Added cmdlet Remove-RSSRoleAssociation leveraging the DeleteRoleAssociation service API.
+    * Added cmdlet Update-RSSExpressConfiguration leveraging the UpdateExpressConfiguration service API.
+
+### 5.0.349 (2026-12-01 03:35Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.15.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Agents for Amazon Bedrock
     * Modified cmdlet New-AABKnowledgeBase: added parameters TrustedIdentitySource and UserContextModeForRetrieval.

@@ -112,6 +112,17 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.Decimal? ForecastedSpend_Amount { get; set; }
         #endregion
         
+        #region Parameter Budget_SpendSummary_TotalSpend_Amount
+        /// <summary>
+        /// <para>
+        /// <para>The cost or usage amount that's associated with a budget forecast, actual spend, or
+        /// budget threshold.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Decimal? Budget_SpendSummary_TotalSpend_Amount { get; set; }
+        #endregion
+        
         #region Parameter AutoAdjustData_AutoAdjustType
         /// <summary>
         /// <para>
@@ -150,6 +161,27 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Budget_AutoAdjustData_HistoricalOptions_BudgetAdjustmentPeriod")]
         public System.Int32? HistoricalOptions_BudgetAdjustmentPeriod { get; set; }
+        #endregion
+        
+        #region Parameter Budget_BudgetLimitDimension
+        /// <summary>
+        /// <para>
+        /// <para>The dimension that the budget limit applies to. When you set a dimension, the <c>BudgetLimit</c>
+        /// applies to each value of that dimension separately instead of to the budget as a whole.
+        /// For example, with the <c>IDENTITY_CENTER_USER</c> key, each IAM Identity Center user
+        /// gets their own limit of <c>BudgetLimit</c>.</para><para>If you don't set <c>BudgetLimitDimensions</c>, the limit applies to the total spend
+        /// of the budget. You can specify at most one dimension. The dimension key must be the
+        /// same value as the budget's <c>SpendAttributions</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Budget_BudgetLimitDimensions")]
+        public Amazon.Budgets.Model.BudgetLimitDimension[] Budget_BudgetLimitDimension { get; set; }
         #endregion
         
         #region Parameter Budget_BudgetName
@@ -345,6 +377,27 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.DateTime? Budget_LastUpdatedTime { get; set; }
         #endregion
         
+        #region Parameter Budget_SpendSummary_LastUpdatedTime
+        /// <summary>
+        /// <para>
+        /// <para>The time when Amazon Web Services Budgets last updated the spend for the current period.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.DateTime? Budget_SpendSummary_LastUpdatedTime { get; set; }
+        #endregion
+        
+        #region Parameter Budget_SpendSummary_LimitsReached
+        /// <summary>
+        /// <para>
+        /// <para>The number of budget limits that have been reached in the current period. Amazon Web
+        /// Services Budgets doesn't return this field for a budget that has no <c>BudgetLimitDimensions</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Budget_SpendSummary_LimitsReached { get; set; }
+        #endregion
+        
         #region Parameter HistoricalOptions_LookBackAvailablePeriod
         /// <summary>
         /// <para>
@@ -428,6 +481,17 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.Collections.Hashtable Budget_PlannedBudgetLimit { get; set; }
         #endregion
         
+        #region Parameter Budget_SpendSummary_PrincipalsWithSpend
+        /// <summary>
+        /// <para>
+        /// <para>The number of principals that have spend in the current period. Amazon Web Services
+        /// Budgets doesn't return this field for a budget without <c>BudgetLimitDimensions</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Budget_SpendSummary_PrincipalsWithSpend { get; set; }
+        #endregion
+        
         #region Parameter ResourceTag
         /// <summary>
         /// <para>
@@ -443,6 +507,23 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("ResourceTags")]
         public Amazon.Budgets.Model.ResourceTag[] ResourceTag { get; set; }
+        #endregion
+        
+        #region Parameter Budget_SpendAttribution
+        /// <summary>
+        /// <para>
+        /// <para>The kind of principal whose spend counts toward the budget. You can specify exactly
+        /// one value.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Budget_SpendAttributions")]
+        public System.String[] Budget_SpendAttribution { get; set; }
         #endregion
         
         #region Parameter TimePeriod_Start
@@ -480,7 +561,8 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         /// <para>The reason for the current status.</para><ul><li><para><c>BILLING_VIEW_NO_ACCESS</c>: The billing view resource does not grant <c>billing:GetBillingViewData</c>
         /// permission to this account.</para></li><li><para><c>BILLING_VIEW_UNHEALTHY</c>: The billing view associated with the budget is unhealthy.</para></li><li><para><c>FILTER_INVALID</c>: The filter contains reference to an account you do not have
         /// access to.</para></li><li><para><c>MULTI_YEAR_HISTORICAL_DATA_DISABLED</c>: The budget is not being updated. Enable
-        /// multi-year historical data in your Cost Management preferences.</para></li></ul>
+        /// multi-year historical data in your Cost Management preferences.</para></li><li><para><c>IDENTITY_CENTER_PREFERENCE_CHANGED</c>: The IAM Identity Center instance that
+        /// the budget uses no longer matches the instance in your account's Cost Management preferences.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -540,6 +622,17 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Budget_CalculatedSpend_ForecastedSpend_Unit")]
         public System.String ForecastedSpend_Unit { get; set; }
+        #endregion
+        
+        #region Parameter Budget_SpendSummary_TotalSpend_Unit
+        /// <summary>
+        /// <para>
+        /// <para>The unit of measurement that's used for the budget forecast, actual spend, or budget
+        /// threshold.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Budget_SpendSummary_TotalSpend_Unit { get; set; }
         #endregion
         
         #region Parameter CostTypes_UseAmortized
@@ -643,6 +736,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             context.Budget_BillingViewArn = this.Budget_BillingViewArn;
             context.BudgetLimit_Amount = this.BudgetLimit_Amount;
             context.BudgetLimit_Unit = this.BudgetLimit_Unit;
+            if (this.Budget_BudgetLimitDimension != null)
+            {
+                context.Budget_BudgetLimitDimension = new List<Amazon.Budgets.Model.BudgetLimitDimension>(this.Budget_BudgetLimitDimension);
+            }
             context.Budget_BudgetName = this.Budget_BudgetName;
             #if MODULAR
             if (this.Budget_BudgetName == null && ParameterWasBound(nameof(this.Budget_BudgetName)))
@@ -709,6 +806,15 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                     context.Budget_PlannedBudgetLimit.Add((String)hashKey, (Amazon.Budgets.Model.Spend)(this.Budget_PlannedBudgetLimit[hashKey]));
                 }
             }
+            if (this.Budget_SpendAttribution != null)
+            {
+                context.Budget_SpendAttribution = new List<System.String>(this.Budget_SpendAttribution);
+            }
+            context.Budget_SpendSummary_LastUpdatedTime = this.Budget_SpendSummary_LastUpdatedTime;
+            context.Budget_SpendSummary_LimitsReached = this.Budget_SpendSummary_LimitsReached;
+            context.Budget_SpendSummary_PrincipalsWithSpend = this.Budget_SpendSummary_PrincipalsWithSpend;
+            context.Budget_SpendSummary_TotalSpend_Amount = this.Budget_SpendSummary_TotalSpend_Amount;
+            context.Budget_SpendSummary_TotalSpend_Unit = this.Budget_SpendSummary_TotalSpend_Unit;
             context.TimePeriod_End = this.TimePeriod_End;
             context.TimePeriod_Start = this.TimePeriod_Start;
             context.Budget_TimeUnit = this.Budget_TimeUnit;
@@ -758,6 +864,16 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (requestBudget_budget_BillingViewArn != null)
             {
                 request.Budget.BillingViewArn = requestBudget_budget_BillingViewArn;
+                requestBudgetIsNull = false;
+            }
+            List<Amazon.Budgets.Model.BudgetLimitDimension> requestBudget_budget_BudgetLimitDimension = null;
+            if (cmdletContext.Budget_BudgetLimitDimension != null)
+            {
+                requestBudget_budget_BudgetLimitDimension = cmdletContext.Budget_BudgetLimitDimension;
+            }
+            if (requestBudget_budget_BudgetLimitDimension != null)
+            {
+                request.Budget.BudgetLimitDimensions = requestBudget_budget_BudgetLimitDimension;
                 requestBudgetIsNull = false;
             }
             System.String requestBudget_budget_BudgetName = null;
@@ -828,6 +944,16 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (requestBudget_budget_PlannedBudgetLimit != null)
             {
                 request.Budget.PlannedBudgetLimits = requestBudget_budget_PlannedBudgetLimit;
+                requestBudgetIsNull = false;
+            }
+            List<System.String> requestBudget_budget_SpendAttribution = null;
+            if (cmdletContext.Budget_SpendAttribution != null)
+            {
+                requestBudget_budget_SpendAttribution = cmdletContext.Budget_SpendAttribution;
+            }
+            if (requestBudget_budget_SpendAttribution != null)
+            {
+                request.Budget.SpendAttributions = requestBudget_budget_SpendAttribution;
                 requestBudgetIsNull = false;
             }
             Amazon.Budgets.TimeUnit requestBudget_budget_TimeUnit = null;
@@ -1110,6 +1236,86 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                 request.Budget.HealthStatus = requestBudget_budget_HealthStatus;
                 requestBudgetIsNull = false;
             }
+            Amazon.Budgets.Model.SpendSummary requestBudget_budget_SpendSummary = null;
+            
+             // populate SpendSummary
+            var requestBudget_budget_SpendSummaryIsNull = true;
+            requestBudget_budget_SpendSummary = new Amazon.Budgets.Model.SpendSummary();
+            System.DateTime? requestBudget_budget_SpendSummary_budget_SpendSummary_LastUpdatedTime = null;
+            if (cmdletContext.Budget_SpendSummary_LastUpdatedTime != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_LastUpdatedTime = cmdletContext.Budget_SpendSummary_LastUpdatedTime.Value;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_LastUpdatedTime != null)
+            {
+                requestBudget_budget_SpendSummary.LastUpdatedTime = requestBudget_budget_SpendSummary_budget_SpendSummary_LastUpdatedTime.Value;
+                requestBudget_budget_SpendSummaryIsNull = false;
+            }
+            System.Int32? requestBudget_budget_SpendSummary_budget_SpendSummary_LimitsReached = null;
+            if (cmdletContext.Budget_SpendSummary_LimitsReached != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_LimitsReached = cmdletContext.Budget_SpendSummary_LimitsReached.Value;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_LimitsReached != null)
+            {
+                requestBudget_budget_SpendSummary.LimitsReached = requestBudget_budget_SpendSummary_budget_SpendSummary_LimitsReached.Value;
+                requestBudget_budget_SpendSummaryIsNull = false;
+            }
+            System.Int32? requestBudget_budget_SpendSummary_budget_SpendSummary_PrincipalsWithSpend = null;
+            if (cmdletContext.Budget_SpendSummary_PrincipalsWithSpend != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_PrincipalsWithSpend = cmdletContext.Budget_SpendSummary_PrincipalsWithSpend.Value;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_PrincipalsWithSpend != null)
+            {
+                requestBudget_budget_SpendSummary.PrincipalsWithSpend = requestBudget_budget_SpendSummary_budget_SpendSummary_PrincipalsWithSpend.Value;
+                requestBudget_budget_SpendSummaryIsNull = false;
+            }
+            Amazon.Budgets.Model.Spend requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend = null;
+            
+             // populate TotalSpend
+            var requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpendIsNull = true;
+            requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend = new Amazon.Budgets.Model.Spend();
+            System.Decimal? requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Amount = null;
+            if (cmdletContext.Budget_SpendSummary_TotalSpend_Amount != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Amount = cmdletContext.Budget_SpendSummary_TotalSpend_Amount.Value;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Amount != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend.Amount = requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Amount.Value;
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpendIsNull = false;
+            }
+            System.String requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Unit = null;
+            if (cmdletContext.Budget_SpendSummary_TotalSpend_Unit != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Unit = cmdletContext.Budget_SpendSummary_TotalSpend_Unit;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Unit != null)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend.Unit = requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend_budget_SpendSummary_TotalSpend_Unit;
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpendIsNull = false;
+            }
+             // determine if requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend should be set to null
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpendIsNull)
+            {
+                requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend = null;
+            }
+            if (requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend != null)
+            {
+                requestBudget_budget_SpendSummary.TotalSpend = requestBudget_budget_SpendSummary_budget_SpendSummary_TotalSpend;
+                requestBudget_budget_SpendSummaryIsNull = false;
+            }
+             // determine if requestBudget_budget_SpendSummary should be set to null
+            if (requestBudget_budget_SpendSummaryIsNull)
+            {
+                requestBudget_budget_SpendSummary = null;
+            }
+            if (requestBudget_budget_SpendSummary != null)
+            {
+                request.Budget.SpendSummary = requestBudget_budget_SpendSummary;
+                requestBudgetIsNull = false;
+            }
             Amazon.Budgets.Model.CostTypes requestBudget_budget_CostTypes = null;
             
              // populate CostTypes
@@ -1311,6 +1517,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             public System.String Budget_BillingViewArn { get; set; }
             public System.Decimal? BudgetLimit_Amount { get; set; }
             public System.String BudgetLimit_Unit { get; set; }
+            public List<Amazon.Budgets.Model.BudgetLimitDimension> Budget_BudgetLimitDimension { get; set; }
             public System.String Budget_BudgetName { get; set; }
             public Amazon.Budgets.BudgetType Budget_BudgetType { get; set; }
             public System.Decimal? ActualSpend_Amount { get; set; }
@@ -1337,6 +1544,12 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             public System.DateTime? Budget_LastUpdatedTime { get; set; }
             public List<System.String> Budget_Metric { get; set; }
             public Dictionary<System.String, Amazon.Budgets.Model.Spend> Budget_PlannedBudgetLimit { get; set; }
+            public List<System.String> Budget_SpendAttribution { get; set; }
+            public System.DateTime? Budget_SpendSummary_LastUpdatedTime { get; set; }
+            public System.Int32? Budget_SpendSummary_LimitsReached { get; set; }
+            public System.Int32? Budget_SpendSummary_PrincipalsWithSpend { get; set; }
+            public System.Decimal? Budget_SpendSummary_TotalSpend_Amount { get; set; }
+            public System.String Budget_SpendSummary_TotalSpend_Unit { get; set; }
             public System.DateTime? TimePeriod_End { get; set; }
             public System.DateTime? TimePeriod_Start { get; set; }
             public Amazon.Budgets.TimeUnit Budget_TimeUnit { get; set; }

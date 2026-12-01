@@ -161,6 +161,43 @@ $IAM_Completers = {
             break
         }
 
+        # Amazon.IdentityManagement.WorkloadIdentityOutboundSignerTypeType
+        {
+            ($_ -eq "Disable-IAMWorkloadIdentityProviderOutboundSigner/SignerType") -Or
+            ($_ -eq "Enable-IAMWorkloadIdentityProviderOutboundSigner/SignerType")
+        }
+        {
+            $v = "JWT","X509"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityProviderSchemeType
+        "New-IAMWorkloadIdentityProvider/Scheme"
+        {
+            $v = "NONE","SPIFFE"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityProviderScopeType
+        {
+            ($_ -eq "Get-IAMWorkloadIdentityProviderList/ResourceScope") -Or
+            ($_ -eq "New-IAMWorkloadIdentityProvider/ResourceScope")
+        }
+        {
+            $v = "ACCOUNT","ORGANIZATION"
+            break
+        }
+
+        # Amazon.IdentityManagement.WorkloadIdentityResourceScopeType
+        {
+            ($_ -eq "Get-IAMWorkloadIdentityTemplateList/ResourceScope") -Or
+            ($_ -eq "New-IAMWorkloadIdentityTemplate/ResourceScope")
+        }
+        {
+            $v = "ACCOUNT","ORGANIZATION"
+            break
+        }
+
 
     }
 
@@ -177,7 +214,10 @@ $IAM_map = @{
     "GlobalEndpointTokenVersion"=@("Set-IAMSecurityTokenServicePreference")
     "Granularity"=@("Request-IAMServiceLastAccessedDetail")
     "PolicyUsageFilter"=@("Get-IAMEntitiesForPolicy","Get-IAMPolicyList")
+    "ResourceScope"=@("Get-IAMWorkloadIdentityProviderList","Get-IAMWorkloadIdentityTemplateList","New-IAMWorkloadIdentityProvider","New-IAMWorkloadIdentityTemplate")
+    "Scheme"=@("New-IAMWorkloadIdentityProvider")
     "Scope"=@("Get-IAMPolicyList")
+    "SignerType"=@("Disable-IAMWorkloadIdentityProviderOutboundSigner","Enable-IAMWorkloadIdentityProviderOutboundSigner")
     "SortKey"=@("Get-IAMOrganizationsAccessReport")
     "Status"=@("Update-IAMAccessKey","Update-IAMServiceSpecificCredential","Update-IAMSigningCertificate","Update-IAMSSHPublicKey")
 }
@@ -257,6 +297,9 @@ $IAM_SelectMap = @{
                "New-IAMServiceSpecificCredential",
                "New-IAMUser",
                "New-IAMVirtualMFADevice",
+               "New-IAMWorkloadIdentityProvider",
+               "New-IAMWorkloadIdentityProviderOutboundSigner",
+               "New-IAMWorkloadIdentityTemplate",
                "Disable-IAMMFADevice",
                "Remove-IAMAccessKey",
                "Remove-IAMAccountAlias",
@@ -281,16 +324,25 @@ $IAM_SelectMap = @{
                "Remove-IAMUserPermissionsBoundary",
                "Remove-IAMUserPolicy",
                "Remove-IAMVirtualMFADevice",
+               "Remove-IAMWorkloadIdentityProvider",
+               "Remove-IAMWorkloadIdentityProviderOutboundSigner",
+               "Remove-IAMWorkloadIdentityProviderResourcePolicy",
+               "Remove-IAMWorkloadIdentityTemplate",
+               "Remove-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Unregister-IAMGroupPolicy",
                "Unregister-IAMRolePolicy",
                "Unregister-IAMUserPolicy",
+               "Disable-IAMOrganizationLevelResource",
                "Disable-IAMOrganizationsRootCredentialsManagement",
                "Disable-IAMOrganizationsRootSession",
                "Disable-IAMOutboundWebIdentityFederation",
+               "Disable-IAMWorkloadIdentityProviderOutboundSigner",
                "Enable-IAMMFADevice",
+               "Enable-IAMOrganizationLevelResource",
                "Enable-IAMOrganizationsRootCredentialsManagement",
                "Enable-IAMOrganizationsRootSession",
                "Enable-IAMOutboundWebIdentityFederation",
+               "Enable-IAMWorkloadIdentityProviderOutboundSigner",
                "Request-IAMCredentialReport",
                "New-IAMOrganizationsAccessReport",
                "Request-IAMServiceLastAccessedDetail",
@@ -325,6 +377,11 @@ $IAM_SelectMap = @{
                "Get-IAMSSHPublicKey",
                "Get-IAMUser",
                "Get-IAMUserPolicy",
+               "Get-IAMWorkloadIdentityProvider",
+               "Get-IAMWorkloadIdentityProviderDeletionStatus",
+               "Get-IAMWorkloadIdentityProviderResourcePolicy",
+               "Get-IAMWorkloadIdentityTemplate",
+               "Get-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Get-IAMAccessKey",
                "Get-IAMAccountAlias",
                "Get-IAMAttachedGroupPolicyList",
@@ -361,12 +418,19 @@ $IAM_SelectMap = @{
                "Get-IAMUserList",
                "Get-IAMUserTagList",
                "Get-IAMVirtualMFADevice",
+               "Get-IAMWorkloadIdentityProviderOutboundSignerList",
+               "Get-IAMWorkloadIdentityProviderList",
+               "Get-IAMWorkloadIdentityProviderTagList",
+               "Get-IAMWorkloadIdentityTemplateList",
+               "Get-IAMWorkloadIdentityTemplateTagList",
                "Write-IAMAccountProperty",
                "Write-IAMGroupPolicy",
                "Set-IAMRolePermissionsBoundary",
                "Write-IAMRolePolicy",
                "Set-IAMUserPermissionsBoundary",
                "Write-IAMUserPolicy",
+               "Write-IAMWorkloadIdentityProviderResourcePolicy",
+               "Write-IAMWorkloadIdentityTemplateAttestationPolicy",
                "Deny-IAMDelegationRequest",
                "Remove-IAMClientIDFromOpenIDConnectProvider",
                "Remove-IAMRoleFromInstanceProfile",
@@ -386,6 +450,8 @@ $IAM_SelectMap = @{
                "Add-IAMSAMLProviderTag",
                "Add-IAMServerCertificateTag",
                "Add-IAMUserTag",
+               "Add-IAMWorkloadIdentityProviderTag",
+               "Add-IAMWorkloadIdentityTemplateTag",
                "Remove-IAMInstanceProfileTag",
                "Remove-IAMMFADeviceTag",
                "Remove-IAMOpenIDConnectProviderTag",
@@ -394,6 +460,8 @@ $IAM_SelectMap = @{
                "Remove-IAMSAMLProviderTag",
                "Remove-IAMServerCertificateTag",
                "Remove-IAMUserTag",
+               "Remove-IAMWorkloadIdentityProviderTag",
+               "Remove-IAMWorkloadIdentityTemplateTag",
                "Update-IAMAccessKey",
                "Update-IAMAccountPasswordPolicy",
                "Update-IAMAssumeRolePolicy",
@@ -410,6 +478,7 @@ $IAM_SelectMap = @{
                "Update-IAMSigningCertificate",
                "Update-IAMSSHPublicKey",
                "Update-IAMUser",
+               "Update-IAMWorkloadIdentityProviderOutboundSigner",
                "Publish-IAMServerCertificate",
                "Publish-IAMSigningCertificate",
                "Publish-IAMSSHPublicKey")

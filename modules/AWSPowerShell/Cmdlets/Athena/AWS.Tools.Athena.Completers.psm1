@@ -281,6 +281,7 @@ $ATH_SelectMap = @{
                "Get-ATHPreparedStatement",
                "Get-ATHQueryExecution",
                "Get-ATHQueryResult",
+               "Get-ATHQueryResultStream",
                "Get-ATHQueryRuntimeStatistic",
                "Get-ATHResourceDashboard",
                "Get-ATHSession",

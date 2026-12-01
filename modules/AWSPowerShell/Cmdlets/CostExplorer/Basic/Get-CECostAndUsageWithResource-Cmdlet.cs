@@ -82,7 +82,8 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// that account's usage of that service. You can nest <c>Expression</c> objects to define
         /// any combination of dimension filters. For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>.
         /// </para><para>The <c>GetCostAndUsageWithResources</c> operation requires that you either group by
-        /// or filter by a <c>ResourceId</c>. It requires the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a><c>"SERVICE = Amazon Elastic Compute Cloud - Compute"</c> in the filter.</para><para>Valid values for <c>MatchOptions</c> for <c>Dimensions</c> are <c>EQUALS</c> and <c>CASE_SENSITIVE</c>.</para><para>Valid values for <c>MatchOptions</c> for <c>CostCategories</c>, <c>Tags</c>, and <c>ProductAttributes</c>
+        /// or filter by a <c>ResourceId</c>. Resource-level data is available for the services
+        /// that you opt in to in Cost Management Console preferences.</para><para>Valid values for <c>MatchOptions</c> for <c>Dimensions</c> are <c>EQUALS</c> and <c>CASE_SENSITIVE</c>.</para><para>Valid values for <c>MatchOptions</c> for <c>CostCategories</c>, <c>Tags</c>, and <c>ProductAttributes</c>
         /// are <c>EQUALS</c>, <c>ABSENT</c>, and <c>CASE_SENSITIVE</c>. Default values are <c>EQUALS</c>
         /// and <c>CASE_SENSITIVE</c>.</para><para>If you filter or group by product attributes, the <c>SERVICE</c> filter rules are
         /// the same as for <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html">GetCostAndUsage</a>.</para>

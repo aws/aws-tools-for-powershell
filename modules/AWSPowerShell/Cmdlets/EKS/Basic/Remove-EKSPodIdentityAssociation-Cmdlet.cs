@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSPodIdentityAssociation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.PodIdentityAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeletePodIdentityAssociation API operation.", Operation = new[] {"DeletePodIdentityAssociation"}, SelectReturnType = typeof(Amazon.EKS.Model.DeletePodIdentityAssociationResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeletePodIdentityAssociation API operation.", Operation = new[] {"DeletePodIdentityAssociation"}, SelectReturnType = typeof(Amazon.EKS.Model.DeletePodIdentityAssociationResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.PodIdentityAssociation or Amazon.EKS.Model.DeletePodIdentityAssociationResponse",
         "This cmdlet returns an Amazon.EKS.Model.PodIdentityAssociation object.",
         "The service call response (type Amazon.EKS.Model.DeletePodIdentityAssociationResponse) can be returned by specifying '-Select *'."
@@ -205,7 +205,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeletePodIdentityAssociationResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeletePodIdentityAssociationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeletePodIdentityAssociation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeletePodIdentityAssociation");
             try
             {
                 return client.DeletePodIdentityAssociationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

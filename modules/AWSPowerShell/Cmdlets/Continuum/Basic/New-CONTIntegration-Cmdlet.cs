@@ -30,21 +30,8 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Creates a new integration with an external source provider. Repeating an identical
-    /// request with the same clientToken returns the original integrationId, integrationArn,
-    /// and createdAt. Token records are retained for eight hours after success or terminal
-    /// failure, including after the integration is deleted; replaying a deleted integration's
-    /// token does not recreate it. An identical request with a retained terminal failure
-    /// returns the recorded error. Reusing a token with different parameters returns ValidationException.
-    /// A fresh token starts a new create attempt; if the name is already owned by another
-    /// integration, ConflictException includes that integration's identifier. An attempt
-    /// still in progress may return ThrottlingException with retryAfterSeconds set to 1;
-    /// retry with the same token and identical parameters. GitHub authorization codes are
-    /// single use. Retry an unresolved attempt with its original token and unchanged parameters
-    /// first. If the service reports a terminal failure, an expired attempt, or a successful
-    /// token exchange whose integration could not be saved, restart GitHub authorization
-    /// with a fresh token and authorization code. The service does not checkpoint provider
-    /// results for recovery by another request.
+    /// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards
+    /// the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
     /// </summary>
     [Cmdlet("New", "CONTIntegration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Continuum.Model.CreateIntegrationResponse")]
@@ -61,9 +48,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Gitlab_AccessToken
         /// <summary>
         /// <para>
-        /// The GitLab access token (personal, group or
-        /// project). Write-only; not stored or returned after creation. If the token carries
-        /// the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+        /// GitLab access token. Write-only; not stored
+        /// or returned after creation.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -73,8 +59,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Github_Authorization_AuthorizationCode
         /// <summary>
         /// <para>
-        /// The OAuth authorization code returned
-        /// by GitHub after the user authorizes the application.
+        /// OAuth authorization code returned by
+        /// GitHub after the user authorizes the application.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -95,7 +81,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         /// <summary>
         /// <para>
         /// Caller-provided external ID required by the
-        /// role trust policy.
+        /// role's trust policy. Sensitive; never returned on read operations.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -105,18 +91,31 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Gitlab_InstanceUrl
         /// <summary>
         /// <para>
-        /// The HTTPS base URL of the GitLab instance
-        /// (gitlab.com or self-managed).
+        /// HTTPS base URL of the GitLab instance (gitlab.com
+        /// or self-managed).
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String ProviderConfiguration_Gitlab_InstanceUrl { get; set; }
         #endregion
         
+        #region Parameter KmsKeyId
+        /// <summary>
+        /// <para>
+        /// Optional customer managed KMS key ID. If present,
+        /// Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets
+        /// to it.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String KmsKeyId { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
-        /// The name for the integration.
+        /// Caller-provided name for the new integration. Unique
+        /// per account.
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -133,8 +132,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Github_OrganizationName
         /// <summary>
         /// <para>
-        /// The name of the GitHub organization to
-        /// associate with the integration. If not specified, the integration is associated with
+        /// Optional name of the GitHub organization
+        /// to associate with the integration. If omitted, the integration is associated with
         /// the authenticated user's personal account.
         /// </para>
         /// </summary>
@@ -145,9 +144,9 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Github_Authorization_RedirectUrl
         /// <summary>
         /// <para>
-        /// The redirect URL used to obtain the authorization
+        /// Optional redirect URL used to obtain the authorization
         /// code. Must match one of the redirect URLs registered on the GitHub App. If omitted,
-        /// the App's default redirect URL is used. Not stored or returned after creation.
+        /// the App's default redirect URL is used. Not stored or returned.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -157,7 +156,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_S3_RoleArn
         /// <summary>
         /// <para>
-        /// Role Continuum will assume to read from the source
+        /// IAM role Continuum assumes to read from the source
         /// bucket.
         /// </para>
         /// </summary>
@@ -168,22 +167,37 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderConfiguration_Github_Authorization_State
         /// <summary>
         /// <para>
-        /// The `state` returned by GitHub in the OAuth callback.
-        /// It must be the state that StartIntegrationAuthorization returned to the same AWS account,
-        /// and the authorization request must have sent that call's codeChallenge. The state
-        /// can be redeemed once. A stage that enforces authorization sessions rejects a missing,
-        /// expired, already used, or other-account state with ValidationException; restart the
-        /// authorization with StartIntegrationAuthorization.
+        /// Opaque `state` echoed back by GitHub in its OAuth
+        /// callback. Must match the state that StartIntegrationAuthorization returned to the
+        /// same AWS account; the authorization request must have sent that call's codeChallenge.
+        /// The state can be redeemed once.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String ProviderConfiguration_Github_Authorization_State { get; set; }
         #endregion
         
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// Tags to add to the integration when it's created.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public System.Collections.Hashtable Tag { get; set; }
+        #endregion
+        
         #region Parameter ProviderConfiguration_Gitlab_TargetPath
         /// <summary>
         /// <para>
-        /// The group or project path the integration targets.
+        /// Group or project path the integration targets.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -205,14 +219,9 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// An optional token identifying one create attempt
-        /// within the caller's account, Region, and operation. SDKs generate a token when omitted.
-        /// If a request reaches the service without a token, the service generates one for that
-        /// request. Each request without a token starts a new attempt. To replay an attempt,
-        /// supply the same token and identical input. Authorized users and roles in the same
-        /// account can retry an attempt this way. Token records are retained for eight hours
-        /// after success or terminal failure, including after deletion of a successfully created
-        /// integration. Different input with the same token returns ValidationException.
+        /// Optional idempotency token identifying one
+        /// create attempt within the caller's account, Region, and operation. The service treats
+        /// requests with the same token and identical input as replays of the first attempt.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -266,6 +275,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.ClientToken = this.ClientToken;
+            context.KmsKeyId = this.KmsKeyId;
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -284,6 +294,14 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             context.ProviderConfiguration_S3_Bucket = this.ProviderConfiguration_S3_Bucket;
             context.ProviderConfiguration_S3_ExternalId = this.ProviderConfiguration_S3_ExternalId;
             context.ProviderConfiguration_S3_RoleArn = this.ProviderConfiguration_S3_RoleArn;
+            if (this.Tag != null)
+            {
+                context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Tag.Keys)
+                {
+                    context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
+                }
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -303,6 +321,10 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             if (cmdletContext.ClientToken != null)
             {
                 request.ClientToken = cmdletContext.ClientToken;
+            }
+            if (cmdletContext.KmsKeyId != null)
+            {
+                request.KmsKeyId = cmdletContext.KmsKeyId;
             }
             if (cmdletContext.Name != null)
             {
@@ -487,6 +509,10 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             {
                 request.ProviderConfiguration = null;
             }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
+            }
             
             CmdletOutput output;
             
@@ -543,6 +569,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String ClientToken { get; set; }
+            public System.String KmsKeyId { get; set; }
             public System.String Name { get; set; }
             public System.String ProviderConfiguration_Github_Authorization_AuthorizationCode { get; set; }
             public System.String ProviderConfiguration_Github_Authorization_RedirectUrl { get; set; }
@@ -555,6 +582,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             public System.String ProviderConfiguration_S3_Bucket { get; set; }
             public System.String ProviderConfiguration_S3_ExternalId { get; set; }
             public System.String ProviderConfiguration_S3_RoleArn { get; set; }
+            public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.Continuum.Model.CreateIntegrationResponse, NewCONTIntegrationCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

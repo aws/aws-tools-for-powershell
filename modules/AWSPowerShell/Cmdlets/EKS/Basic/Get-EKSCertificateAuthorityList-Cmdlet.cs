@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSCertificateAuthorityList")]
     [OutputType("Amazon.EKS.Model.CertificateAuthoritySummary")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ListCertificateAuthorities API operation.", Operation = new[] {"ListCertificateAuthorities"}, SelectReturnType = typeof(Amazon.EKS.Model.ListCertificateAuthoritiesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ListCertificateAuthorities API operation.", Operation = new[] {"ListCertificateAuthorities"}, SelectReturnType = typeof(Amazon.EKS.Model.ListCertificateAuthoritiesResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.CertificateAuthoritySummary or Amazon.EKS.Model.ListCertificateAuthoritiesResponse",
         "This cmdlet returns a collection of Amazon.EKS.Model.CertificateAuthoritySummary objects.",
         "The service call response (type Amazon.EKS.Model.ListCertificateAuthoritiesResponse) can be returned by specifying '-Select *'."
@@ -243,7 +243,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ListCertificateAuthoritiesResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ListCertificateAuthoritiesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ListCertificateAuthorities");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ListCertificateAuthorities");
             try
             {
                 return client.ListCertificateAuthoritiesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

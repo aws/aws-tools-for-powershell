@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Amazon Elastic Container Service for Kubernetes
+# Argument completions for service Amazon Elastic Kubernetes Service
 
 
 $EKS_Completers = {

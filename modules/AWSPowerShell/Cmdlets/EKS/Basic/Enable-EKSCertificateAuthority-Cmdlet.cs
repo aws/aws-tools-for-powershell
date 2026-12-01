@@ -53,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Enable", "EKSCertificateAuthority", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.ActivateCertificateAuthorityResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ActivateCertificateAuthority API operation.", Operation = new[] {"ActivateCertificateAuthority"}, SelectReturnType = typeof(Amazon.EKS.Model.ActivateCertificateAuthorityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ActivateCertificateAuthority API operation.", Operation = new[] {"ActivateCertificateAuthority"}, SelectReturnType = typeof(Amazon.EKS.Model.ActivateCertificateAuthorityResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.ActivateCertificateAuthorityResponse",
         "This cmdlet returns an Amazon.EKS.Model.ActivateCertificateAuthorityResponse object containing multiple properties."
     )]
@@ -234,7 +234,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ActivateCertificateAuthorityResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ActivateCertificateAuthorityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ActivateCertificateAuthority");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ActivateCertificateAuthority");
             try
             {
                 return client.ActivateCertificateAuthorityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

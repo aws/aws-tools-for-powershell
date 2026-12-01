@@ -93,6 +93,26 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String Name { get; set; }
         #endregion
         
+        #region Parameter PolicyInformationProviderConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The third-party guardrail providers to register on the policy engine, keyed by provider
+        /// ID. After you register a provider, the policies in the policy engine can call its
+        /// checks in a guardrails condition block (<c>when guardrails</c> or <c>unless guardrails</c>).
+        /// Valid provider IDs:</para><dl><dt>CheckPoint</dt><dd><para>Check Point AI Guardrails</para></dd><dt>Netskope</dt><dd><para>Netskope AI Guardrails</para></dd><dt>PromptSecurity</dt><dd><para>Prompt Security</para></dd><dt>Rubrik</dt><dd><para>Rubrik Agent Cloud</para></dd><dt>Zscaler</dt><dd><para>Zscaler AI Guard</para></dd></dl><para>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported
+        /// providers</a>. Amazon Bedrock Guardrails (<c>BedrockGuardrails</c>) is a built-in
+        /// provider on every policy engine. You can't include it in this map.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable PolicyInformationProviderConfiguration { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -178,6 +198,14 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.PolicyInformationProviderConfiguration != null)
+            {
+                context.PolicyInformationProviderConfiguration = new Dictionary<System.String, Amazon.BedrockAgentCoreControl.Model.CreatePolicyInformationProviderConfiguration>(StringComparer.Ordinal);
+                foreach (var hashKey in this.PolicyInformationProviderConfiguration.Keys)
+                {
+                    context.PolicyInformationProviderConfiguration.Add((String)hashKey, (Amazon.BedrockAgentCoreControl.Model.CreatePolicyInformationProviderConfiguration)(this.PolicyInformationProviderConfiguration[hashKey]));
+                }
+            }
             if (this.Tag != null)
             {
                 context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -217,6 +245,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (cmdletContext.Name != null)
             {
                 request.Name = cmdletContext.Name;
+            }
+            if (cmdletContext.PolicyInformationProviderConfiguration != null)
+            {
+                request.PolicyInformationProviderConfiguration = cmdletContext.PolicyInformationProviderConfiguration;
             }
             if (cmdletContext.Tag != null)
             {
@@ -281,6 +313,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.String Description { get; set; }
             public System.String EncryptionKeyArn { get; set; }
             public System.String Name { get; set; }
+            public Dictionary<System.String, Amazon.BedrockAgentCoreControl.Model.CreatePolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.CreatePolicyEngineResponse, NewBACCPolicyEngineCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

@@ -605,6 +605,18 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String[] AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity { get; set; }
         #endregion
         
+        #region Parameter WorkloadIdentityTemplateArn
+        /// <summary>
+        /// <para>
+        /// <para>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the
+        /// gateway. The template defines the workload identity format of the gateway and grants
+        /// permission for the gateway to render the workload identity.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String WorkloadIdentityTemplateArn { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is '*'.
@@ -766,6 +778,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             }
             #endif
             context.WafConfiguration_FailureMode = this.WafConfiguration_FailureMode;
+            context.WorkloadIdentityTemplateArn = this.WorkloadIdentityTemplateArn;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -1297,6 +1310,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 request.WafConfiguration = null;
             }
+            if (cmdletContext.WorkloadIdentityTemplateArn != null)
+            {
+                request.WorkloadIdentityTemplateArn = cmdletContext.WorkloadIdentityTemplateArn;
+            }
             
             CmdletOutput output;
             
@@ -1390,6 +1407,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public Amazon.BedrockAgentCoreControl.GatewayProtocolType ProtocolType { get; set; }
             public System.String RoleArn { get; set; }
             public Amazon.BedrockAgentCoreControl.WafFailureMode WafConfiguration_FailureMode { get; set; }
+            public System.String WorkloadIdentityTemplateArn { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.UpdateGatewayResponse, UpdateBACCGatewayCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

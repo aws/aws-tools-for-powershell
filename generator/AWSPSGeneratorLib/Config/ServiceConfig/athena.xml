@@ -179,6 +179,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetQueryResultStream" OutputProperty="*" Verb="Get" Noun="QueryResultStream" PipelineParameter="QueryExecutionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetQueryRuntimeStatistics" OutputProperty="*" Verb="Get" Noun="QueryRuntimeStatistic" PipelineParameter="QueryExecutionId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />

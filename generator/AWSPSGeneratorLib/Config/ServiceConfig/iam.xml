@@ -137,6 +137,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateWorkloadIdentityProvider" OutputProperty="*" Verb="New" Noun="WorkloadIdentityProvider" ShouldProcessTarget="ProviderName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateWorkloadIdentityProviderOutboundSigner" Verb="New" Noun="WorkloadIdentityProviderOutboundSigner" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateWorkloadIdentityTemplate" OutputProperty="*" Verb="New" Noun="WorkloadIdentityTemplate" ShouldProcessTarget="Name,WorkloadIdentityProviderArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeactivateMFADevice" Verb="Disable" Noun="MFADevice" ShouldProcessTarget="UserName" PositionalParameters="SerialNumber" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -233,6 +245,26 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWorkloadIdentityProvider" OutputProperty="DeletionTaskId" Verb="Remove" Noun="WorkloadIdentityProvider" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWorkloadIdentityProviderOutboundSigner" OutputProperty="*" Verb="Remove" Noun="WorkloadIdentityProviderOutboundSigner" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWorkloadIdentityProviderResourcePolicy" Verb="Remove" Noun="WorkloadIdentityProviderResourcePolicy" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWorkloadIdentityTemplate" OutputProperty="*" Verb="Remove" Noun="WorkloadIdentityTemplate" ShouldProcessTarget="WorkloadIdentityTemplateArn" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWorkloadIdentityTemplateAttestationPolicy" Verb="Remove" Noun="WorkloadIdentityTemplateAttestationPolicy" ShouldProcessTarget="WorkloadIdentityTemplateArn" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DetachGroupPolicy" Verb="Unregister" Noun="GroupPolicy" ShouldProcessTarget="GroupName" PositionalParameters="PolicyArn" PipelineParameter="GroupName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -242,6 +274,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DetachUserPolicy" Verb="Unregister" Noun="UserPolicy" ShouldProcessTarget="UserName" PositionalParameters="PolicyArn" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisableOrganizationLevelResources" OutputProperty="*" Verb="Disable" Noun="OrganizationLevelResource" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -257,7 +293,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisableWorkloadIdentityProviderOutboundSigner" Verb="Disable" Noun="WorkloadIdentityProviderOutboundSigner" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="EnableMFADevice" Verb="Enable" Noun="MFADevice" ShouldProcessTarget="UserName" PositionalParameters="SerialNumber;AuthenticationCode1;AuthenticationCode2" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="EnableOrganizationLevelResources" OutputProperty="*" Verb="Enable" Noun="OrganizationLevelResource" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -270,6 +314,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="EnableOutboundWebIdentityFederation" OutputProperty="IssuerIdentifier" Verb="Enable" Noun="OutboundWebIdentityFederation" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="EnableWorkloadIdentityProviderOutboundSigner" Verb="Enable" Noun="WorkloadIdentityProviderOutboundSigner" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -406,6 +454,26 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetUserPolicy" OutputProperty="*" Verb="Get" Noun="UserPolicy" PositionalParameters="PolicyName" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetWorkloadIdentityProvider" OutputProperty="*" Verb="Get" Noun="WorkloadIdentityProvider" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetWorkloadIdentityProviderDeletionStatus" OutputProperty="*" Verb="Get" Noun="WorkloadIdentityProviderDeletionStatus" PipelineParameter="DeletionTaskId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetWorkloadIdentityProviderResourcePolicy" OutputProperty="*" Verb="Get" Noun="WorkloadIdentityProviderResourcePolicy" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetWorkloadIdentityTemplate" OutputProperty="*" Verb="Get" Noun="WorkloadIdentityTemplate" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetWorkloadIdentityTemplateAttestationPolicy" OutputProperty="*" Verb="Get" Noun="WorkloadIdentityTemplateAttestationPolicy" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -553,6 +621,26 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListWorkloadIdentityProviderOutboundSigners" OutputProperty="OutboundSigners" Verb="Get" Noun="WorkloadIdentityProviderOutboundSignerList" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListWorkloadIdentityProviders" OutputProperty="WorkloadIdentityProviders" Verb="Get" Noun="WorkloadIdentityProviderList" PipelineParameter="ResourceScope" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListWorkloadIdentityProviderTags" OutputProperty="Tags" Verb="Get" Noun="WorkloadIdentityProviderTagList" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListWorkloadIdentityTemplates" OutputProperty="WorkloadIdentityTemplates" Verb="Get" Noun="WorkloadIdentityTemplateList" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListWorkloadIdentityTemplateTags" OutputProperty="Tags" Verb="Get" Noun="WorkloadIdentityTemplateTagList" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PutAccountProperties" Verb="Write" Noun="AccountProperty" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -574,6 +662,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="PutUserPolicy" Verb="Write" Noun="UserPolicy" ShouldProcessTarget="UserName" PositionalParameters="PolicyName;PolicyDocument" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutWorkloadIdentityProviderResourcePolicy" Verb="Write" Noun="WorkloadIdentityProviderResourcePolicy" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutWorkloadIdentityTemplateAttestationPolicy" Verb="Write" Noun="WorkloadIdentityTemplateAttestationPolicy" ShouldProcessTarget="WorkloadIdentityTemplateArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -653,6 +749,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="TagWorkloadIdentityProvider" Verb="Add" Noun="WorkloadIdentityProviderTag" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagWorkloadIdentityTemplate" Verb="Add" Noun="WorkloadIdentityTemplateTag" ShouldProcessTarget="WorkloadIdentityTemplateArn" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UntagInstanceProfile" Verb="Remove" Noun="InstanceProfileTag" ShouldProcessTarget="InstanceProfileName" PipelineParameter="InstanceProfileName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -682,6 +786,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UntagUser" Verb="Remove" Noun="UserTag" ShouldProcessTarget="UserName" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagWorkloadIdentityProvider" Verb="Remove" Noun="WorkloadIdentityProviderTag" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagWorkloadIdentityTemplate" Verb="Remove" Noun="WorkloadIdentityTemplateTag" ShouldProcessTarget="WorkloadIdentityTemplateArn" PipelineParameter="WorkloadIdentityTemplateArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -746,6 +858,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateUser" Verb="Update" Noun="User" ShouldProcessTarget="UserName" PositionalParameters="NewPath;NewUserName" PipelineParameter="UserName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateWorkloadIdentityProviderOutboundSigner" Verb="Update" Noun="WorkloadIdentityProviderOutboundSigner" ShouldProcessTarget="WorkloadIdentityProviderArn" PipelineParameter="WorkloadIdentityProviderArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

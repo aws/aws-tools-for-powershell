@@ -93,7 +93,7 @@ $BGT_Completers = {
         # Amazon.Budgets.ActionType
         "New-BGTBudgetAction/ActionType"
         {
-            $v = "APPLY_IAM_POLICY","APPLY_SCP_POLICY","RUN_SSM_DOCUMENTS"
+            $v = "APPLY_IAM_POLICY","APPLY_SCP_POLICY","BLOCK_SERVICE","RUN_SSM_DOCUMENTS"
             break
         }
 
@@ -114,6 +114,16 @@ $BGT_Completers = {
         }
         {
             $v = "FORECAST","HISTORICAL"
+            break
+        }
+
+        # Amazon.Budgets.BlockedService
+        {
+            ($_ -eq "New-BGTBudgetAction/Definition_BlockServiceActionDefinition_Service") -Or
+            ($_ -eq "Update-BGTBudgetAction/Definition_BlockServiceActionDefinition_Service")
+        }
+        {
+            $v = "BEDROCK"
             break
         }
 
@@ -156,7 +166,7 @@ $BGT_Completers = {
             ($_ -eq "Update-BGTBudget/HealthStatus_StatusReason")
         }
         {
-            $v = "BILLING_VIEW_NO_ACCESS","BILLING_VIEW_UNHEALTHY","FILTER_INVALID","MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+            $v = "BILLING_VIEW_NO_ACCESS","BILLING_VIEW_UNHEALTHY","FILTER_INVALID","IDENTITY_CENTER_PREFERENCE_CHANGED","MULTI_YEAR_HISTORICAL_DATA_DISABLED"
             break
         }
 
@@ -204,6 +214,13 @@ $BGT_Completers = {
             break
         }
 
+        # Amazon.Budgets.SpendPrincipalType
+        "Get-BGTBudgetSpendForPrincipalDetail/Principal_Type"
+        {
+            $v = "IAM_PRINCIPAL","IDENTITY_CENTER_USER"
+            break
+        }
+
         # Amazon.Budgets.SubscriptionType
         {
             ($_ -eq "Update-BGTSubscriber/NewSubscriber_SubscriptionType") -Or
@@ -240,7 +257,7 @@ $BGT_Completers = {
             ($_ -eq "Update-BGTBudget/NewBudget_TimeUnit")
         }
         {
-            $v = "ANNUALLY","CUSTOM","DAILY","MONTHLY","QUARTERLY"
+            $v = "ANNUALLY","CUSTOM","DAILY","MONTHLY","QUARTERLY","WEEKLY"
             break
         }
 
@@ -259,6 +276,7 @@ $BGT_map = @{
     "AutoAdjustData_AutoAdjustType"=@("New-BGTBudget","Update-BGTBudget")
     "Budget_BudgetType"=@("New-BGTBudget")
     "Budget_TimeUnit"=@("New-BGTBudget")
+    "Definition_BlockServiceActionDefinition_Service"=@("New-BGTBudgetAction","Update-BGTBudgetAction")
     "ExecutionType"=@("Invoke-BGTBudgetAction")
     "HealthStatus_Status"=@("New-BGTBudget","Update-BGTBudget")
     "HealthStatus_StatusReason"=@("New-BGTBudget","Update-BGTBudget")
@@ -279,6 +297,7 @@ $BGT_map = @{
     "OldNotification_NotificationType"=@("Update-BGTNotification")
     "OldNotification_ThresholdType"=@("Update-BGTNotification")
     "OldSubscriber_SubscriptionType"=@("Update-BGTSubscriber")
+    "Principal_Type"=@("Get-BGTBudgetSpendForPrincipalDetail")
     "SsmActionDefinition_ActionSubType"=@("New-BGTBudgetAction","Update-BGTBudgetAction")
     "Subscriber_SubscriptionType"=@("New-BGTSubscriber","Remove-BGTSubscriber")
 }
@@ -349,6 +368,8 @@ $BGT_SelectMap = @{
                "Get-BGTBudgetNotificationsForAccount",
                "Get-BGTBudgetPerformanceHistory",
                "Get-BGTBudgetList",
+               "Get-BGTBudgetSpendDetail",
+               "Get-BGTBudgetSpendForPrincipalDetail",
                "Get-BGTNotificationsForBudget",
                "Get-BGTSubscribersForNotification",
                "Invoke-BGTBudgetAction",

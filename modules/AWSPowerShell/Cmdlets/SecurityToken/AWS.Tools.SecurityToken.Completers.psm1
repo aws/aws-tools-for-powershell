@@ -87,6 +87,13 @@ $STS_Completers = {
             break
         }
 
+        # Amazon.SecurityToken.WebIdentityTokenTypeType
+        "Get-STSWebIdentityToken/TokenType"
+        {
+            $v = "AWSIdentity","JWT_SVID"
+            break
+        }
+
 
     }
 
@@ -97,6 +104,7 @@ $STS_Completers = {
 
 $STS_map = @{
     "SubjectMode"=@("Get-STSWebIdentityToken")
+    "TokenType"=@("Get-STSWebIdentityToken")
 }
 
 _awsArgumentCompleterRegistration $STS_Completers $STS_map
@@ -154,13 +162,16 @@ $STS_SelectMap = @{
                "Convert-STSAuthorizationMessage",
                "Get-STSAccessKeyInfo",
                "Get-STSCallerIdentity",
+               "Get-STSCertificate",
                "Get-STSDelegatedAccessToken",
                "Get-STSFederationToken",
                "Get-STSScopedCredential",
                "Get-STSSessionToken",
+               "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "New-STSWorkloadIdentityContext",
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap

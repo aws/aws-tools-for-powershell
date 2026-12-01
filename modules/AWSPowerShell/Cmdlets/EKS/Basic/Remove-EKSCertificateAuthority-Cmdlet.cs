@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSCertificateAuthority", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.DeleteCertificateAuthorityResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteCertificateAuthority API operation.", Operation = new[] {"DeleteCertificateAuthority"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteCertificateAuthorityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteCertificateAuthority API operation.", Operation = new[] {"DeleteCertificateAuthority"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteCertificateAuthorityResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.DeleteCertificateAuthorityResponse",
         "This cmdlet returns an Amazon.EKS.Model.DeleteCertificateAuthorityResponse object containing multiple properties."
     )]
@@ -225,7 +225,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteCertificateAuthorityResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteCertificateAuthorityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteCertificateAuthority");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteCertificateAuthority");
             try
             {
                 return client.DeleteCertificateAuthorityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

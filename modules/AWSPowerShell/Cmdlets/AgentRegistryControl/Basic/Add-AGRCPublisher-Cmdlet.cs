@@ -30,16 +30,36 @@ using Amazon.AgentRegistryControl.Model;
 namespace Amazon.PowerShell.Cmdlets.AGRC
 {
     /// <summary>
-    /// Associate a registry record with a publisher and assign the record a public identifier
-    /// under the publisher's domain. The registry record must be APPROVED and the publisher
-    /// must be ACTIVE. A registry record can have only one publisher association. The new
-    /// association starts in PENDING_APPROVAL until a curator approves or rejects it. A ConflictException
-    /// (HTTP 409) means the publisher is not ACTIVE yet, the registry record already has
-    /// an association, or another registry record already holds the public identifier. To
-    /// retry safely, repeat the request with the same clientToken; a retry returns the original
-    /// association. If the publisher has reached its association quota, the request fails
-    /// with ServiceQuotaExceededException (HTTP 402). Remove an unused association or request
-    /// a quota increase.
+    /// Associates a registry record in Amazon Web Services Agent Registry with a publisher
+    /// and assigns the record a public identifier under the publisher's verified domain.
+    /// The registry record must be <c>APPROVED</c>, and the publisher must be <c>ACTIVE</c>.
+    /// A registry record supports only one publisher association. The new association starts
+    /// in <c>PENDING_APPROVAL</c>. A curator approves or rejects it by calling <c>UpdatePublisherAssociationApprovalStatus</c>.
+    /// 
+    ///  
+    /// <para>
+    /// The request fails with <c>ConflictException</c> in these cases:
+    /// </para><ul><li><para>
+    /// The publisher isn't <c>ACTIVE</c>. Call <c>GetPublisher</c> to check its status.
+    /// </para></li><li><para>
+    /// The registry record already has an association. To change it, call <c>DisassociatePublisher</c>
+    /// first.
+    /// </para></li><li><para>
+    /// Another registry record already uses the same public identifier. Specify a different
+    /// <c>subdomain</c> or different <c>categories</c>.
+    /// </para></li></ul><para>
+    /// To retry safely, repeat the request with the same <c>clientToken</c>. A retry returns
+    /// the original association instead of failing.
+    /// </para><para>
+    /// If the publisher has reached its association quota, the request fails with <c>ServiceQuotaExceededException</c>.
+    /// You can remove an unused association or request a quota increase.
+    /// </para><para>
+    /// If your account doesn't own the registry record, the request fails with <c>AccessDeniedException</c>.
+    /// Call the operation from the account that owns the registry record.
+    /// </para><para>
+    /// If a service that the request depends on is temporarily unavailable, the request fails
+    /// with <c>DependencyException</c>. Retry the request.
+    /// </para>
     /// </summary>
     [Cmdlet("Add", "AGRCPublisher", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.AgentRegistryControl.Model.AssociatePublisherResponse")]
@@ -56,9 +76,10 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter Category
         /// <summary>
         /// <para>
-        /// Optional categorization/hierarchy applied to
-        /// the public identifier.
-        /// <para />
+        /// <para>An optional ordered list of categories to include in the public identifier, after
+        /// the domain. You can specify up to 8 categories. Each category can be up to 64 characters
+        /// long and can contain lowercase letters, digits, periods (.), underscores (_), and
+        /// hyphens (-).</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -74,7 +95,8 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter PublisherArn
         /// <summary>
         /// <para>
-        /// The Publisher to associate the Record with.
+        /// <para>The Amazon Resource Name (ARN) of the publisher to associate the registry record with.
+        /// The publisher must be <c>ACTIVE</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -91,7 +113,8 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter RecordArn
         /// <summary>
         /// <para>
-        /// The Record being associated.
+        /// <para>The Amazon Resource Name (ARN) of the registry record to associate with the publisher.
+        /// The registry record must be <c>APPROVED</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -108,9 +131,11 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter Subdomain
         /// <summary>
         /// <para>
-        /// Optional single DNS label placed in front of
-        /// the publisher domain (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits
-        /// directly on the publisher domain.
+        /// <para>An optional Domain Name System (DNS) label to place in front of the publisher's domain
+        /// in the public identifier. For example, <c>agents</c> with the domain <c>example.com</c>
+        /// produces the authority <c>agents.example.com</c>. If you omit it, the public identifier
+        /// uses the publisher's domain. The label can contain letters, digits, and hyphens, can't
+        /// start or end with a hyphen, and can be up to 63 characters long.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -120,9 +145,9 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Optional client-provided idempotency token.
-        /// Retries carrying the same token return the originally-created association instead
-        /// of creating a duplicate.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure that the operation
+        /// completes no more than one time. If you retry a request with the same client token,
+        /// the service returns the original association instead of creating a new one.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

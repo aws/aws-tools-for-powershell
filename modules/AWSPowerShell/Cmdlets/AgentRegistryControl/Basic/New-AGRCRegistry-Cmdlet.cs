@@ -260,6 +260,18 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         public Amazon.AgentRegistryControl.Model.RecordTypeSchemaOverride[] CustomMetadataSchemaConfiguration_RecordTypeSchemaOverride { get; set; }
         #endregion
         
+        #region Parameter RecordVisibilityConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>The registry's record visibility configuration, as a stringified JSON object. It controls
+        /// which records each caller can discover. To use this field, you must also have the
+        /// <c>agent-registry:PutRecordVisibilityConfiguration</c> permission on <c>registry/*</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RecordVisibilityConfiguration { get; set; }
+        #endregion
+        
         #region Parameter DiscoveryConfiguration_AuthorizerConfiguration_CustomJWTAuthorizer_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier
         /// <summary>
         /// <para>
@@ -284,8 +296,9 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter AutoDetectionConfiguration_Scope
         /// <summary>
         /// <para>
-        /// <para>The source from which resources are detected. For example, <c>ORGANIZATION</c> sources
-        /// resources from all member accounts of an Amazon Web Services organization.</para>
+        /// <para>The registry detects resources from this source. Valid values are:</para><ul><li><para><c>ORGANIZATION</c> – Sources resources from the management account and all member
+        /// accounts of an Amazon Web Services organization.</para></li><li><para><c>ACCOUNT</c> – Sources resources from only the Amazon Web Services account that
+        /// owns the registry, and doesn't require an organization.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -490,6 +503,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.RecordVisibilityConfiguration = this.RecordVisibilityConfiguration;
             if (this.Tag != null)
             {
                 context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -846,6 +860,10 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
             {
                 request.Name = cmdletContext.Name;
             }
+            if (cmdletContext.RecordVisibilityConfiguration != null)
+            {
+                request.RecordVisibilityConfiguration = cmdletContext.RecordVisibilityConfiguration;
+            }
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
@@ -928,6 +946,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
             public Amazon.AgentRegistryControl.RegistryAuthorizerType DiscoveryConfiguration_AuthorizerType { get; set; }
             public System.String EncryptionConfiguration_KmsKeyArn { get; set; }
             public System.String Name { get; set; }
+            public System.String RecordVisibilityConfiguration { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.AgentRegistryControl.Model.CreateRegistryResponse, NewAGRCRegistryCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.RegistryArn;

@@ -104,7 +104,14 @@ $PCA_Completers = {
         # Amazon.ACMPCA.CertificateAuthorityUsageMode
         "New-PCACertificateAuthority/UsageMode"
         {
-            $v = "GENERAL_PURPOSE","SHORT_LIVED_CERTIFICATE"
+            $v = "GENERAL_PURPOSE","SERVICE_AFFILIATED","SHORT_LIVED_CERTIFICATE"
+            break
+        }
+
+        # Amazon.ACMPCA.IssueCertificateReturnValue
+        "New-PCACertificate/ReturnValue"
+        {
+            $v = "ARN","CERTIFICATE"
             break
         }
 
@@ -149,6 +156,7 @@ $PCA_map = @{
     "CertificateAuthorityType"=@("New-PCACertificateAuthority")
     "KeyStorageSecurityStandard"=@("New-PCACertificateAuthority")
     "ResourceOwner"=@("Get-PCACertificateAuthorityList")
+    "ReturnValue"=@("New-PCACertificate")
     "RevocationReason"=@("Revoke-PCACertificate")
     "SigningAlgorithm"=@("New-PCACertificate")
     "Status"=@("Update-PCACertificateAuthority")
@@ -205,10 +213,14 @@ $PCA_SelectCompleters = {
 }
 
 $PCA_SelectMap = @{
-    "Select"=@("New-PCACertificateAuthority",
+    "Select"=@("New-PCACertificateAuthorityReplicaBatch",
+               "New-PCACertificateAuthority",
+               "New-PCACertificateAuthorityAssociation",
                "New-PCACertificateAuthorityAuditReport",
+               "New-PCACertificateAuthorityReplica",
                "New-PCAPermission",
                "Remove-PCACertificateAuthority",
+               "Remove-PCACertificateAuthorityAssociation",
                "Remove-PCAPermission",
                "Remove-PCAPolicy",
                "Get-PCACertificateAuthority",
@@ -220,6 +232,8 @@ $PCA_SelectMap = @{
                "Import-PCACertificateAuthorityCertificate",
                "New-PCACertificate",
                "Get-PCACertificateAuthorityList",
+               "Get-PCACertificateAuthorityAssociationList",
+               "Get-PCACertificateAuthorityReplicaList",
                "Get-PCAPermissionList",
                "Get-PCACertificateAuthorityTagList",
                "Set-PCAPolicy",

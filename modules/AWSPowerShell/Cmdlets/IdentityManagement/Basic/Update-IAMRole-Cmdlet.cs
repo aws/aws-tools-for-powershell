@@ -81,10 +81,14 @@ namespace Amazon.PowerShell.Cmdlets.IAM
         #region Parameter MaxSigninSessionDuration
         /// <summary>
         /// <para>
-        /// <para>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users
-        /// who sign in with the specified role. This setting can have a value from 1 hour (3600
-        /// seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently
-        /// configured for the role. This setting is independent of <c>MaxSessionDuration</c>.</para><para>If you omit both this parameter and <c>ResetMaxSigninSessionDuration</c>, the current
+        /// <para>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate
+        /// with the specified role through OAuth-based flows (<c>signin:CreateOAuth2Token</c>),
+        /// such as the AWS CLI (<c>aws login</c>), Amazon Web Services SDKs, and MCP clients.
+        /// This setting does not affect Amazon Web Services Management Console browser sessions
+        /// or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds)
+        /// to 90 days (7776000 seconds), inclusive, and overrides any value currently configured
+        /// for the role. This setting is independent of <c>MaxSessionDuration</c>. If this parameter
+        /// is not set, the default session duration equals the role's <c>MaxSessionDuration</c>.</para><para>If you omit both this parameter and <c>ResetMaxSigninSessionDuration</c>, the current
         /// setting is unchanged. You cannot specify this parameter and set <c>ResetMaxSigninSessionDuration</c>
         /// to <c>true</c> in the same request.</para><para>Changes to this setting apply to new sign-in sessions. Sessions that are already established
         /// are not affected.</para><note><para>You cannot set this value on a service-linked role.</para></note>
@@ -99,8 +103,7 @@ namespace Amazon.PowerShell.Cmdlets.IAM
         /// <para>
         /// <para>Specifies whether to clear the role's maximum sign-in session duration. Set this value
         /// to <c>true</c> to return the setting to its unset state, so that the existing sign-in
-        /// session behavior applies. When the setting is unset, the role's <c>MaxSigninSessionDuration</c>
-        /// is omitted from responses.</para><para>If you set this value to <c>false</c> or omit it, the current setting is not cleared.
+        /// session behavior applies.</para><para>If you set this value to <c>false</c> or omit it, the current setting is not cleared.
         /// You cannot set this value to <c>true</c> and specify <c>MaxSigninSessionDuration</c>
         /// in the same request. Clearing a setting that is already unset has no effect.</para><note><para>You cannot reset this value on a service-linked role.</para></note>
         /// </para>

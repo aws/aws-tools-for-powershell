@@ -121,6 +121,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeBudgetSpend" OutputProperty="*" Verb="Get" Noun="BudgetSpendDetail" PipelineParameter="BudgetName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeBudgetSpendForPrincipal" OutputProperty="SpendByBudget" Verb="Get" Noun="BudgetSpendForPrincipalDetail" PipelineParameter="AccountId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeNotificationsForBudget" OutputProperty="Notifications" Verb="Get" Noun="NotificationsForBudget" PipelineParameter="BudgetName" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />

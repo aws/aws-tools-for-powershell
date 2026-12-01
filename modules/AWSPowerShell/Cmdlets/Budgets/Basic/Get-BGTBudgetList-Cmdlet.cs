@@ -68,6 +68,23 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.String AccountId { get; set; }
         #endregion
         
+        #region Parameter Metric
+        /// <summary>
+        /// <para>
+        /// <para>The metrics to filter by. If you specify this parameter, the response includes only
+        /// budgets that use one of the specified metrics.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Metrics")]
+        public System.String[] Metric { get; set; }
+        #endregion
+        
         #region Parameter ShowFilterExpression
         /// <summary>
         /// <para>
@@ -169,6 +186,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                     " to the service to specify how many items should be returned by each service call.");
             }
             #endif
+            if (this.Metric != null)
+            {
+                context.Metric = new List<System.String>(this.Metric);
+            }
             context.NextToken = this.NextToken;
             context.ShowFilterExpression = this.ShowFilterExpression;
             
@@ -197,6 +218,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (cmdletContext.MaxResult != null)
             {
                 request.MaxResults = AutoIterationHelpers.ConvertEmitLimitToServiceTypeInt32(cmdletContext.MaxResult.Value);
+            }
+            if (cmdletContext.Metric != null)
+            {
+                request.Metrics = cmdletContext.Metric;
             }
             if (cmdletContext.ShowFilterExpression != null)
             {
@@ -260,6 +285,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (cmdletContext.AccountId != null)
             {
                 request.AccountId = cmdletContext.AccountId;
+            }
+            if (cmdletContext.Metric != null)
+            {
+                request.Metrics = cmdletContext.Metric;
             }
             if (cmdletContext.ShowFilterExpression != null)
             {
@@ -380,6 +409,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         {
             public System.String AccountId { get; set; }
             public int? MaxResult { get; set; }
+            public List<System.String> Metric { get; set; }
             public System.String NextToken { get; set; }
             public System.Boolean? ShowFilterExpression { get; set; }
             public System.Func<Amazon.Budgets.Model.DescribeBudgetsResponse, GetBGTBudgetListCmdlet, object> Select { get; set; } =

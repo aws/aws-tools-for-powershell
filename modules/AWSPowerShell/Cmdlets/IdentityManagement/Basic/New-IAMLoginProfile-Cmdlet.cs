@@ -60,10 +60,13 @@ namespace Amazon.PowerShell.Cmdlets.IAM
         #region Parameter MaxSigninSessionDuration
         /// <summary>
         /// <para>
-        /// <para>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for this
-        /// IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000
-        /// seconds), inclusive. If you do not specify a value, the setting remains unset and
-        /// the existing sign-in session behavior applies.</para><note><para>This setting is not supported for the root user.</para></note>
+        /// <para>The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses
+        /// this login profile, which is the IAM user's user name and password. This setting can
+        /// have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If
+        /// you do not specify a value, the setting remains unset and the existing sign-in session
+        /// behavior applies.</para><para>This setting applies only to sessions created through OAuth-based flows (<c>signin:CreateOAuth2Token</c>).
+        /// It does not affect Amazon Web Services Management Console browser sessions or traditional
+        /// STS sessions.</para><note><para>This setting is not supported for the root user.</para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

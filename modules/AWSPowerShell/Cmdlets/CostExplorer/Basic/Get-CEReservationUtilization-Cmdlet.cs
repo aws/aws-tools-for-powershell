@@ -53,10 +53,15 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// <para>Filters utilization data by dimensions. You can filter by the following dimensions:</para><ul><li><para>AZ</para></li><li><para>INSTANCE_TYPE</para></li><li><para>INSTANCE_TYPE_FAMILY</para></li><li><para>LINKED_ACCOUNT</para></li><li><para>PLATFORM</para></li><li><para>REGION</para></li><li><para>SERVICE</para><note><para>If not specified, the <c>SERVICE</c> filter defaults to Amazon Elastic Compute Cloud
         /// - Compute. Supported values for <c>SERVICE</c> are Amazon Elastic Compute Cloud -
         /// Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon MemoryDB,
-        /// Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch Service.</para></note></li><li><para>SCOPE</para></li><li><para>SUBSCRIPTION_ID</para><note><para>Values for <c>SUBSCRIPTION_ID</c> must contain only digits.</para></note></li><li><para>TENANCY</para></li></ul><para><c>GetReservationUtilization</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension,
-        /// and nesting is supported up to only one level deep. If there are multiple values for
-        /// a dimension, they are OR'd together.</para>
+        /// Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch Service.</para></note></li><li><para>SCOPE</para><para>The valid values for <c>SCOPE</c> are the following. Use them exactly as shown, including
+        /// capitalization.</para><ul><li><para><c>Region</c> - Matches reservations that aren't tied to an Availability Zone.</para></li><li><para><c>Availability Zone</c> - Matches reservations for a specific Availability Zone.</para></li></ul></li><li><para>SUBSCRIPTION_ID</para><note><para>Values for <c>SUBSCRIPTION_ID</c> must contain only digits.</para></note></li><li><para>TENANCY</para></li></ul><para><c>GetReservationUtilization</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
+        /// object as the other operations, with the following limits. <c>Filter</c> accepts one
+        /// <c>Dimensions</c> expression, a <c>Not</c> of one <c>Dimensions</c> expression, or
+        /// one <c>And</c> of two or more of these. The operation doesn't support <c>Or</c>, an
+        /// <c>And</c> inside an <c>And</c>, a <c>Not</c> around any other expression, <c>Tags</c>,
+        /// or <c>CostCategories</c>.</para><para>Each dimension can appear only once in a filter, including inside a <c>Not</c>. To
+        /// filter on several values of a dimension, put them in one expression. The operation
+        /// ORs multiple values for a dimension together.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -30,10 +30,9 @@ using Amazon.AgentRegistryControl.Model;
 namespace Amazon.PowerShell.Cmdlets.AGRC
 {
     /// <summary>
-    /// Remove a registry record's publisher association and release its public identifier.
-    /// A successful call returns an empty response. Disassociating a registry record that
-    /// has no association succeeds. If another account created the association, the request
-    /// fails with AccessDeniedException.
+    /// Removes the publisher association from a registry record and releases the record's
+    /// public identifier. Disassociating a registry record that has no association succeeds.
+    /// If another account created the association, the request fails with <c>AccessDeniedException</c>.
     /// </summary>
     [Cmdlet("Unregister", "AGRCPublisher", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -51,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter RecordArn
         /// <summary>
         /// <para>
-        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// <para>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

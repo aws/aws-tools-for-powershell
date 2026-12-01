@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSAddonVersion")]
     [OutputType("Amazon.EKS.Model.AddonInfo")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeAddonVersions API operation.", Operation = new[] {"DescribeAddonVersions"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeAddonVersionsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeAddonVersions API operation.", Operation = new[] {"DescribeAddonVersions"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeAddonVersionsResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.AddonInfo or Amazon.EKS.Model.DescribeAddonVersionsResponse",
         "This cmdlet returns a collection of Amazon.EKS.Model.AddonInfo objects.",
         "The service call response (type Amazon.EKS.Model.DescribeAddonVersionsResponse) can be returned by specifying '-Select *'."
@@ -310,7 +310,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeAddonVersionsResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeAddonVersionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeAddonVersions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeAddonVersions");
             try
             {
                 return client.DescribeAddonVersionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

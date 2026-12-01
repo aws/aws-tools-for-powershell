@@ -87,6 +87,16 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.FocusMode
+        {
+            ($_ -eq "New-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode") -Or
+            ($_ -eq "Update-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode")
+        }
+        {
+            $v = "COMPREHENSIVE","FOCUSED"
+            break
+        }
+
         # Amazon.Continuum.GitLabTargetType
         "New-CONTIntegration/ProviderConfiguration_Gitlab_TargetType"
         {
@@ -118,6 +128,13 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.SupplyChainPolicyType
+        "Get-CONTSupplyChainPolicyList/PolicyType"
+        {
+            $v = "CUSTOMER_MANAGED","SERVICE_MANAGED"
+            break
+        }
+
 
     }
 
@@ -128,7 +145,9 @@ $CONT_Completers = {
 
 $CONT_map = @{
     "ArtifactType"=@("Get-CONTCodeIssueArtifactList")
+    "Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode"=@("New-CONTEnvironment","Update-CONTEnvironment")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy"=@("New-CONTEnvironment","Update-CONTEnvironment")
+    "PolicyType"=@("Get-CONTSupplyChainPolicyList")
     "ProviderConfiguration_Gitlab_TargetType"=@("New-CONTIntegration")
     "ProviderType"=@("Start-CONTIntegrationAuthorization")
     "Type"=@("New-CONTCollector")
@@ -190,9 +209,14 @@ $CONT_SelectMap = @{
                "New-CONTCollector",
                "New-CONTEnvironment",
                "New-CONTIntegration",
+               "New-CONTPackageDecision",
+               "New-CONTSupplyChainPolicy",
+               "New-CONTSupplyChainPolicyException",
                "Remove-CONTCollector",
                "Remove-CONTEnvironment",
                "Remove-CONTIntegration",
+               "Remove-CONTSupplyChainPolicy",
+               "Remove-CONTSupplyChainPolicyException",
                "Unregister-CONTCollector",
                "Get-CONTCodeFinding",
                "Get-CONTCodeIssue",
@@ -202,7 +226,12 @@ $CONT_SelectMap = @{
                "Get-CONTCollectorDataAccessAuthorization",
                "Get-CONTEnvironment",
                "Get-CONTIntegration",
+               "Get-CONTPackageDecision",
                "Get-CONTResourcePolicy",
+               "Get-CONTSupplyChainManagedPolicy",
+               "Get-CONTSupplyChainPolicy",
+               "Get-CONTSupplyChainPolicyException",
+               "Get-CONTVulnerability",
                "Get-CONTAssociatedCollectorList",
                "Get-CONTAssociatedEnvironmentList",
                "Get-CONTCodeFindingList",
@@ -210,13 +239,22 @@ $CONT_SelectMap = @{
                "Get-CONTCodeIssueList",
                "Get-CONTCodeScanList",
                "Get-CONTCollectorList",
+               "Get-CONTDecisionEvidenceList",
                "Get-CONTEnvironmentList",
                "Get-CONTIntegrationList",
+               "Get-CONTPackageDecisionList",
+               "Get-CONTSupplyChainPolicyList",
+               "Get-CONTSupplyChainPolicyExceptionList",
+               "Get-CONTResourceTag",
                "Write-CONTResourcePolicy",
                "Start-CONTIntegrationAuthorization",
+               "Add-CONTResourceTag",
+               "Remove-CONTResourceTag",
                "Update-CONTCollector",
                "Update-CONTEnvironment",
-               "Update-CONTIntegration")
+               "Update-CONTIntegration",
+               "Update-CONTSupplyChainPolicy",
+               "Update-CONTSupplyChainPolicyException")
 }
 
 _awsArgumentCompleterRegistration $CONT_SelectCompleters $CONT_SelectMap

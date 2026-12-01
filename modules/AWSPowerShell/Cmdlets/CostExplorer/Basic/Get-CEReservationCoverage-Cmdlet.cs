@@ -33,10 +33,10 @@ namespace Amazon.PowerShell.Cmdlets.CE
     /// Retrieves the reservation coverage for your account, which you can use to see how
     /// much of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon
     /// ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon
-    /// OpenSearch Service usage is covered by a reservation. An organization's management
-    /// account can see the coverage of the associated member accounts. This supports dimensions,
-    /// cost categories, and nested expressions. For any time period, you can filter data
-    /// about reservation usage by the following dimensions:
+    /// OpenSearch Service usage a reservation covers. An organization's management account
+    /// can see the coverage of the associated member accounts. The filter supports dimensions,
+    /// tags, and cost categories, combined with one level of <c>And</c> or <c>Not</c>. For
+    /// any time period, you can filter data about reservation usage by the following dimensions:
     /// 
     ///  <ul><li><para>
     /// AZ
@@ -66,8 +66,11 @@ namespace Amazon.PowerShell.Cmdlets.CE
     /// The dimensions that you can use depend on the service in the <c>SERVICE</c> filter.
     /// For details, see <c>Filter</c>.
     /// </para><para>
-    /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation.
-    /// 
+    /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation
+    /// with <c>Context</c> set to <c>COST_AND_USAGE</c>. Coverage filters apply to cost and
+    /// usage data, so <c>RESERVATIONS</c> values such as <c>Windows</c> or <c>Aurora</c>
+    /// don't match any coverage data. Use the <c>COST_AND_USAGE</c> spelling, such as <c>Windows
+    /// (Amazon VPC)</c> or <c>Aurora MySQL</c>.
     /// </para><br/><br/>In the AWS.Tools.CostExplorer module, this cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CEReservationCoverage")]
@@ -93,9 +96,14 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// and <c>DEPLOYMENT_OPTION</c> apply only to Amazon Relational Database Service. <c>INSTANCE_TYPE_FAMILY</c>,
         /// <c>PLATFORM</c>, and <c>TENANCY</c> apply only to Amazon Elastic Compute Cloud - Compute.
         /// If you specify two <c>SERVICE</c> values, use only dimensions that both services support.</para><para><c>GetReservationCoverage</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension.
-        /// You can nest only one level deep. If there are multiple values for a dimension, they
-        /// are OR'd together.</para><para>If you don't provide a <c>SERVICE</c> filter, Cost Explorer defaults to EC2.</para><para>Cost category is also supported.</para>
+        /// object as the other operations, with the following limits. <c>Filter</c> accepts one
+        /// <c>Dimensions</c>, <c>Tags</c>, or <c>CostCategories</c> expression, a <c>Not</c>
+        /// of one of these expressions, or one <c>And</c> of two or more of these. The operation
+        /// doesn't support <c>Or</c>, an <c>And</c> inside an <c>And</c>, or a <c>Not</c> around
+        /// any other expression.</para><para>Each dimension can appear only once in a filter, including inside a <c>Not</c>. <c>Tags</c>
+        /// is the only exception: you can filter on more than one tag key. You can use only one
+        /// <c>CostCategories</c> expression. To filter on several values of a dimension, put
+        /// them in one expression. The operation ORs multiple values for a dimension together.</para><para>If you don't provide a <c>SERVICE</c> filter, Cost Explorer defaults to EC2.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

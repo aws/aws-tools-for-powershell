@@ -402,6 +402,21 @@ namespace Amazon.PowerShell.Cmdlets.PCA
         public System.String Subject_Pseudonym { get; set; }
         #endregion
         
+        #region Parameter ReturnValue
+        /// <summary>
+        /// <para>
+        /// <para>Specifies what the response contains. With <c>ARN</c>, the default, the response contains
+        /// only the ARN of the issued certificate. With <c>CERTIFICATE</c>, the response also
+        /// contains the issued certificate and its certificate chain. To use <c>CERTIFICATE</c>,
+        /// you must have the <c>acm-pca:GetCertificate</c> permission on the private CA.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ReturnValues")]
+        [AWSConstantClassSource("Amazon.ACMPCA.IssueCertificateReturnValue")]
+        public Amazon.ACMPCA.IssueCertificateReturnValue ReturnValue { get; set; }
+        #endregion
+        
         #region Parameter Subject_SerialNumber
         /// <summary>
         /// <para>
@@ -649,6 +664,7 @@ namespace Amazon.PowerShell.Cmdlets.PCA
             }
             #endif
             context.IdempotencyToken = this.IdempotencyToken;
+            context.ReturnValue = this.ReturnValue;
             context.SigningAlgorithm = this.SigningAlgorithm;
             #if MODULAR
             if (this.SigningAlgorithm == null && ParameterWasBound(nameof(this.SigningAlgorithm)))
@@ -1032,6 +1048,10 @@ namespace Amazon.PowerShell.Cmdlets.PCA
                 {
                     request.IdempotencyToken = cmdletContext.IdempotencyToken;
                 }
+                if (cmdletContext.ReturnValue != null)
+                {
+                    request.ReturnValues = cmdletContext.ReturnValue;
+                }
                 if (cmdletContext.SigningAlgorithm != null)
                 {
                     request.SigningAlgorithm = cmdletContext.SigningAlgorithm;
@@ -1142,6 +1162,7 @@ namespace Amazon.PowerShell.Cmdlets.PCA
             public System.String CertificateAuthorityArn { get; set; }
             public byte[] Csr { get; set; }
             public System.String IdempotencyToken { get; set; }
+            public Amazon.ACMPCA.IssueCertificateReturnValue ReturnValue { get; set; }
             public Amazon.ACMPCA.SigningAlgorithm SigningAlgorithm { get; set; }
             public System.String TemplateArn { get; set; }
             public Amazon.ACMPCA.Model.Validity Validity { get; set; }

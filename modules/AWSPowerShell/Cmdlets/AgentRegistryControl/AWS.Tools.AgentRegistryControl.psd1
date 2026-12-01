@@ -97,6 +97,8 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-AGRCRegistryRecord', 
         'Get-AGRCRegistryRecordList', 
         'Get-AGRCResourceTag', 
+        'Invoke-AGRCQuarantineRegisteredWorkload', 
+        'Invoke-AGRCUnquarantineRegisteredWorkload', 
         'New-AGRCPublisher', 
         'New-AGRCRegistry', 
         'New-AGRCRegistryRecord', 

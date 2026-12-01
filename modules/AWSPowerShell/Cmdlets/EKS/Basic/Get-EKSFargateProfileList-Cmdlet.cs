@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSFargateProfileList")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ListFargateProfiles API operation.", Operation = new[] {"ListFargateProfiles"}, SelectReturnType = typeof(Amazon.EKS.Model.ListFargateProfilesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ListFargateProfiles API operation.", Operation = new[] {"ListFargateProfiles"}, SelectReturnType = typeof(Amazon.EKS.Model.ListFargateProfilesResponse))]
     [AWSCmdletOutput("System.String or Amazon.EKS.Model.ListFargateProfilesResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.EKS.Model.ListFargateProfilesResponse) can be returned by specifying '-Select *'."
@@ -350,7 +350,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ListFargateProfilesResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ListFargateProfilesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ListFargateProfiles");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ListFargateProfiles");
             try
             {
                 return client.ListFargateProfilesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

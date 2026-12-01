@@ -20,11 +20,23 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="BatchCreateCertificateAuthorityReplica" OutputProperty="*" Verb="New" Noun="CertificateAuthorityReplicaBatch" ShouldProcessTarget="CertificateAuthorityArn" PipelineParameter="CertificateAuthorityArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateCertificateAuthority" OutputProperty="CertificateAuthorityArn" Verb="New" Noun="CertificateAuthority" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateCertificateAuthorityAssociation" Verb="New" Noun="CertificateAuthorityAssociation" ShouldProcessTarget="AssociatedResourceArn,CertificateAuthorityArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateCertificateAuthorityAuditReport" OutputProperty="*" Verb="New" Noun="CertificateAuthorityAuditReport" ShouldProcessTarget="CertificateAuthorityArn" PipelineParameter="CertificateAuthorityArn" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateCertificateAuthorityReplica" OutputProperty="Replica" Verb="New" Noun="CertificateAuthorityReplica" ShouldProcessTarget="CertificateAuthorityArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -33,6 +45,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteCertificateAuthority" Verb="Remove" Noun="CertificateAuthority" ShouldProcessTarget="CertificateAuthorityArn" PipelineParameter="CertificateAuthorityArn" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteCertificateAuthorityAssociation" Verb="Remove" Noun="CertificateAuthorityAssociation" ShouldProcessTarget="AssociatedResourceArn,CertificateAuthorityArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -106,6 +122,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListCertificateAuthorities" OutputProperty="CertificateAuthorities" Verb="Get" Noun="CertificateAuthorityList" PipelineParameter="ResourceOwner" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCertificateAuthorityAssociations" OutputProperty="*" Verb="Get" Noun="CertificateAuthorityAssociationList" PipelineParameter="CertificateAuthorityArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCertificateAuthorityReplicas" OutputProperty="Replicas" Verb="Get" Noun="CertificateAuthorityReplicaList" PipelineParameter="CertificateAuthorityArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

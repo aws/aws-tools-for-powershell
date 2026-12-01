@@ -723,6 +723,21 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String[] AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity { get; set; }
         #endregion
         
+        #region Parameter WorkloadIdentityTemplateArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's
+        /// current template. You can change the template only on a runtime that was created with
+        /// one; a runtime created without a template can't have one added. Omit this field to
+        /// keep the runtime's current template. The new template must be in your own account
+        /// or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String WorkloadIdentityTemplateArn { get; set; }
+        #endregion
+        
         #region Parameter ClientToken
         /// <summary>
         /// <para>
@@ -914,6 +929,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 WriteWarning("You are passing $null as a value for parameter RoleArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.WorkloadIdentityTemplateArn = this.WorkloadIdentityTemplateArn;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -1671,6 +1687,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 request.RoleArn = cmdletContext.RoleArn;
             }
+            if (cmdletContext.WorkloadIdentityTemplateArn != null)
+            {
+                request.WorkloadIdentityTemplateArn = cmdletContext.WorkloadIdentityTemplateArn;
+            }
             
             CmdletOutput output;
             
@@ -1774,6 +1794,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public List<System.String> RequestHeaderConfiguration_RequestHeaderAllowlist { get; set; }
             public List<Amazon.BedrockAgentCoreControl.Model.ResourceConfiguration> ResourceConfiguration { get; set; }
             public System.String RoleArn { get; set; }
+            public System.String WorkloadIdentityTemplateArn { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.UpdateAgentRuntimeResponse, UpdateBACCAgentRuntimeCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

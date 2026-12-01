@@ -658,18 +658,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Write-S3Object",
-               "Get-S3MultipartUpload",
-               "Remove-S3Object",
-               "Remove-S3MultipartUpload",
                "Copy-S3Object",
-               "Test-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Get-S3PreSignedURL",
+               "Remove-S3Object",
+               "Write-S3Object",
+               "New-S3Bucket",
+               "Get-S3MultipartUpload",
                "Remove-S3Bucket",
+               "Dismount-S3PSDrive",
                "Mount-S3PSDrive",
                "Read-S3Object",
-               "New-S3Bucket")
+               "Remove-S3MultipartUpload",
+               "Test-S3Bucket",
+               "Get-S3PreSignedURL")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap

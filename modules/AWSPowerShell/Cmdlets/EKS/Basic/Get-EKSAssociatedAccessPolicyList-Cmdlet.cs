@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSAssociatedAccessPolicyList")]
     [OutputType("Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ListAssociatedAccessPolicies API operation.", Operation = new[] {"ListAssociatedAccessPolicies"}, SelectReturnType = typeof(Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ListAssociatedAccessPolicies API operation.", Operation = new[] {"ListAssociatedAccessPolicies"}, SelectReturnType = typeof(Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse",
         "This cmdlet returns an Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse object containing multiple properties."
     )]
@@ -256,7 +256,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ListAssociatedAccessPoliciesResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ListAssociatedAccessPoliciesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ListAssociatedAccessPolicies");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ListAssociatedAccessPolicies");
             try
             {
                 return client.ListAssociatedAccessPoliciesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

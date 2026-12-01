@@ -30,10 +30,11 @@ using Amazon.AgentRegistryControl.Model;
 namespace Amazon.PowerShell.Cmdlets.AGRC
 {
     /// <summary>
-    /// List the registry record associations your account created. Pass publisherArn to list
-    /// only the associations for that publisher; omit it to list associations across all
-    /// publishers. Results are eventually consistent, so an association you just created
-    /// or removed can take a few seconds to appear in or disappear from the list.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists the registry record associations that your account created. Specify <c>publisherArn</c>
+    /// to list only the associations for that publisher, or omit it to list associations
+    /// across all of your publishers. Results are eventually consistent, so an association
+    /// that you just created or removed can take a few seconds to appear in or disappear
+    /// from the list.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "AGRCPublisherAssociationList")]
     [OutputType("Amazon.AgentRegistryControl.Model.PublisherAssociation")]
@@ -51,7 +52,8 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter PublisherArn
         /// <summary>
         /// <para>
-        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// <para>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations
+        /// for this publisher are returned.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
@@ -61,7 +63,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// <para>The maximum number of results to return in a single call.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -77,7 +79,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter NextToken
         /// <summary>
         /// <para>
-        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// <para>The token for the next page of results. Use the value returned in the previous response.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> This parameter is only used if you are manually controlling output pagination of the service API call.

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSPodIdentityAssociationList")]
     [OutputType("Amazon.EKS.Model.PodIdentityAssociationSummary")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ListPodIdentityAssociations API operation.", Operation = new[] {"ListPodIdentityAssociations"}, SelectReturnType = typeof(Amazon.EKS.Model.ListPodIdentityAssociationsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ListPodIdentityAssociations API operation.", Operation = new[] {"ListPodIdentityAssociations"}, SelectReturnType = typeof(Amazon.EKS.Model.ListPodIdentityAssociationsResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.PodIdentityAssociationSummary or Amazon.EKS.Model.ListPodIdentityAssociationsResponse",
         "This cmdlet returns a collection of Amazon.EKS.Model.PodIdentityAssociationSummary objects.",
         "The service call response (type Amazon.EKS.Model.ListPodIdentityAssociationsResponse) can be returned by specifying '-Select *'."
@@ -263,7 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ListPodIdentityAssociationsResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ListPodIdentityAssociationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ListPodIdentityAssociations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ListPodIdentityAssociations");
             try
             {
                 return client.ListPodIdentityAssociationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -72,8 +72,13 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// <summary>
         /// <para>
         /// <para>Filters Savings Plans utilization coverage data for active Savings Plans dimensions.
-        /// You can filter data with the following dimensions:</para><ul><li><para><c>LINKED_ACCOUNT</c></para></li><li><para><c>SAVINGS_PLAN_ARN</c></para></li><li><para><c>REGION</c></para></li><li><para><c>PAYMENT_OPTION</c></para></li><li><para><c>INSTANCE_TYPE_FAMILY</c></para></li></ul><para><c>GetSavingsPlansUtilizationDetails</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension.</para>
+        /// You can filter data with the following dimensions:</para><ul><li><para><c>LINKED_ACCOUNT</c></para></li><li><para><c>SAVINGS_PLAN_ARN</c></para></li><li><para><c>SAVINGS_PLANS_TYPE</c></para></li><li><para><c>REGION</c></para></li><li><para><c>PAYMENT_OPTION</c></para></li><li><para><c>INSTANCE_TYPE_FAMILY</c></para></li></ul><para><c>GetSavingsPlansUtilizationDetails</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
+        /// object as the other operations. The filter must have one of the following shapes:</para><ul><li><para>A <c>Dimensions</c> expression.</para></li><li><para>A <c>Not</c> expression that contains one <c>Dimensions</c> expression.</para></li><li><para>An <c>And</c> expression with two or more operands, where each operand has one of
+        /// the two shapes above.</para></li></ul><para><c>Or</c>, <c>Tags</c>, and <c>CostCategories</c> expressions aren't supported. An
+        /// <c>And</c> expression can't contain another <c>And</c>, and a <c>Not</c> expression
+        /// can't contain an <c>And</c> or another <c>Not</c>.</para><para>Each dimension can appear only once in the filter, including inside <c>Not</c>. To
+        /// filter on several values of a dimension, put all of the values in one expression.
+        /// Cost Explorer combines the values in one expression with OR.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -105,8 +110,10 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// <summary>
         /// <para>
         /// <para>The time period that you want the usage and costs for. The <c>Start</c> date must
-        /// be within 13 months. The <c>End</c> date must be after the <c>Start</c> date, and
-        /// before the current date. Future dates can't be used as an <c>End</c> date.</para>
+        /// be within 13 months. The <c>End</c> date must be after the <c>Start</c> date.</para><para>The <c>End</c> date is exclusive. If utilization data isn't complete for the whole
+        /// period, Cost Explorer moves <c>End</c> earlier to the first day without complete data,
+        /// unless <c>DataType</c> is only <c>ATTRIBUTES</c>. The response <c>TimePeriod</c> shows
+        /// the period used.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

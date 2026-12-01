@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSUpdate")]
     [OutputType("Amazon.EKS.Model.Update")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeUpdate API operation.", Operation = new[] {"DescribeUpdate"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeUpdateResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeUpdate API operation.", Operation = new[] {"DescribeUpdate"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeUpdateResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Update or Amazon.EKS.Model.DescribeUpdateResponse",
         "This cmdlet returns an Amazon.EKS.Model.Update object.",
         "The service call response (type Amazon.EKS.Model.DescribeUpdateResponse) can be returned by specifying '-Select *'."
@@ -235,7 +235,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeUpdateResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeUpdateRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeUpdate");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeUpdate");
             try
             {
                 return client.DescribeUpdateAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

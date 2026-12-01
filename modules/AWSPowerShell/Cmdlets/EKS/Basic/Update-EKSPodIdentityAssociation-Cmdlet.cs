@@ -31,10 +31,11 @@ namespace Amazon.PowerShell.Cmdlets.EKS
 {
     /// <summary>
     /// Updates a EKS Pod Identity association. In an update, you can change the IAM role,
-    /// the target IAM role, or <c>disableSessionTags</c>. You must change at least one of
-    /// these in an update. An association can't be moved between clusters, namespaces, or
-    /// service accounts. If you need to edit the namespace or service account, you need to
-    /// delete the association and then create a new association with your desired settings.
+    /// the target IAM role, <c>disableSessionTags</c>, or <c>workloadIdentityConfig</c>.
+    /// You must change at least one of these in an update. An association can't be moved
+    /// between clusters, namespaces, or service accounts. If you need to edit the namespace
+    /// or service account, you need to delete the association and then create a new association
+    /// with your desired settings.
     /// 
     ///  
     /// <para>
@@ -55,7 +56,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Update", "EKSPodIdentityAssociation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.PodIdentityAssociation")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UpdatePodIdentityAssociation API operation.", Operation = new[] {"UpdatePodIdentityAssociation"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdatePodIdentityAssociationResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UpdatePodIdentityAssociation API operation.", Operation = new[] {"UpdatePodIdentityAssociation"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdatePodIdentityAssociationResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.PodIdentityAssociation or Amazon.EKS.Model.UpdatePodIdentityAssociationResponse",
         "This cmdlet returns an Amazon.EKS.Model.PodIdentityAssociation object.",
         "The service call response (type Amazon.EKS.Model.UpdatePodIdentityAssociationResponse) can be returned by specifying '-Select *'."
@@ -130,6 +131,18 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         public System.Boolean? DisableSessionTag { get; set; }
         #endregion
         
+        #region Parameter WorkloadIdentityConfig_Enabled
+        /// <summary>
+        /// <para>
+        /// <para>Whether workload identity is enabled for the association. This value is required when
+        /// you include <c>workloadIdentityConfig</c> in a create request. When you update an
+        /// association, omit this value to keep the current value.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? WorkloadIdentityConfig_Enabled { get; set; }
+        #endregion
+        
         #region Parameter Policy
         /// <summary>
         /// <para>
@@ -146,6 +159,19 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Policy { get; set; }
+        #endregion
+        
+        #region Parameter WorkloadIdentityConfig_ProviderArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for the
+        /// association. The provider is the authority that issues the workload's identity context.
+        /// It can be in the same Amazon Web Services account as the cluster, or it can be an
+        /// organization-level provider. Provide <c>providerArn</c> and <c>templateArn</c> together.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String WorkloadIdentityConfig_ProviderArn { get; set; }
         #endregion
         
         #region Parameter RoleArn
@@ -178,6 +204,21 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String TargetRoleArn { get; set; }
+        #endregion
+        
+        #region Parameter WorkloadIdentityConfig_TemplateArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the IAM workload identity template to use for the
+        /// association. The template defines how attested facts about the workload, such as its
+        /// Kubernetes namespace, service account, and Pod, are rendered into the workload's SPIFFE
+        /// ID. The template's policy defines the attestation that a Pod must satisfy to receive
+        /// a workload identity.</para><para>The template must be in the same Amazon Web Services account as the cluster. Provide
+        /// <c>templateArn</c> and <c>providerArn</c> together.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String WorkloadIdentityConfig_TemplateArn { get; set; }
         #endregion
         
         #region Parameter Select
@@ -245,6 +286,9 @@ namespace Amazon.PowerShell.Cmdlets.EKS
             context.Policy = this.Policy;
             context.RoleArn = this.RoleArn;
             context.TargetRoleArn = this.TargetRoleArn;
+            context.WorkloadIdentityConfig_Enabled = this.WorkloadIdentityConfig_Enabled;
+            context.WorkloadIdentityConfig_ProviderArn = this.WorkloadIdentityConfig_ProviderArn;
+            context.WorkloadIdentityConfig_TemplateArn = this.WorkloadIdentityConfig_TemplateArn;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -290,6 +334,45 @@ namespace Amazon.PowerShell.Cmdlets.EKS
                 request.TargetRoleArn = cmdletContext.TargetRoleArn;
             }
             
+             // populate WorkloadIdentityConfig
+            var requestWorkloadIdentityConfigIsNull = true;
+            request.WorkloadIdentityConfig = new Amazon.EKS.Model.WorkloadIdentityConfigRequest();
+            System.Boolean? requestWorkloadIdentityConfig_workloadIdentityConfig_Enabled = null;
+            if (cmdletContext.WorkloadIdentityConfig_Enabled != null)
+            {
+                requestWorkloadIdentityConfig_workloadIdentityConfig_Enabled = cmdletContext.WorkloadIdentityConfig_Enabled.Value;
+            }
+            if (requestWorkloadIdentityConfig_workloadIdentityConfig_Enabled != null)
+            {
+                request.WorkloadIdentityConfig.Enabled = requestWorkloadIdentityConfig_workloadIdentityConfig_Enabled.Value;
+                requestWorkloadIdentityConfigIsNull = false;
+            }
+            System.String requestWorkloadIdentityConfig_workloadIdentityConfig_ProviderArn = null;
+            if (cmdletContext.WorkloadIdentityConfig_ProviderArn != null)
+            {
+                requestWorkloadIdentityConfig_workloadIdentityConfig_ProviderArn = cmdletContext.WorkloadIdentityConfig_ProviderArn;
+            }
+            if (requestWorkloadIdentityConfig_workloadIdentityConfig_ProviderArn != null)
+            {
+                request.WorkloadIdentityConfig.ProviderArn = requestWorkloadIdentityConfig_workloadIdentityConfig_ProviderArn;
+                requestWorkloadIdentityConfigIsNull = false;
+            }
+            System.String requestWorkloadIdentityConfig_workloadIdentityConfig_TemplateArn = null;
+            if (cmdletContext.WorkloadIdentityConfig_TemplateArn != null)
+            {
+                requestWorkloadIdentityConfig_workloadIdentityConfig_TemplateArn = cmdletContext.WorkloadIdentityConfig_TemplateArn;
+            }
+            if (requestWorkloadIdentityConfig_workloadIdentityConfig_TemplateArn != null)
+            {
+                request.WorkloadIdentityConfig.TemplateArn = requestWorkloadIdentityConfig_workloadIdentityConfig_TemplateArn;
+                requestWorkloadIdentityConfigIsNull = false;
+            }
+             // determine if request.WorkloadIdentityConfig should be set to null
+            if (requestWorkloadIdentityConfigIsNull)
+            {
+                request.WorkloadIdentityConfig = null;
+            }
+            
             CmdletOutput output;
             
             // issue call
@@ -324,7 +407,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UpdatePodIdentityAssociationResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UpdatePodIdentityAssociationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UpdatePodIdentityAssociation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UpdatePodIdentityAssociation");
             try
             {
                 return client.UpdatePodIdentityAssociationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -351,6 +434,9 @@ namespace Amazon.PowerShell.Cmdlets.EKS
             public System.String Policy { get; set; }
             public System.String RoleArn { get; set; }
             public System.String TargetRoleArn { get; set; }
+            public System.Boolean? WorkloadIdentityConfig_Enabled { get; set; }
+            public System.String WorkloadIdentityConfig_ProviderArn { get; set; }
+            public System.String WorkloadIdentityConfig_TemplateArn { get; set; }
             public System.Func<Amazon.EKS.Model.UpdatePodIdentityAssociationResponse, UpdateEKSPodIdentityAssociationCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Association;
         }

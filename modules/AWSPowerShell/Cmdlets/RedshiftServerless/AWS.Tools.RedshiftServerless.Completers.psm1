@@ -80,6 +80,13 @@ $RSS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.RedshiftServerless.ExpressS3TableGranularity
+        "Update-RSSExpressConfiguration/LoggingConfiguration_S3TableGranularity"
+        {
+            $v = "account","workgroup"
+            break
+        }
+
         # Amazon.RedshiftServerless.IdentityFederationMode
         {
             ($_ -eq "New-RSSNamespace/IdentityConfiguration_IdentityFederation_Mode") -Or
@@ -105,7 +112,10 @@ $RSS_Completers = {
         }
 
         # Amazon.RedshiftServerless.LogDestinationType
-        "Update-RSSNamespace/LogDestinationType"
+        {
+            ($_ -eq "Update-RSSNamespace/LogDestinationType") -Or
+            ($_ -eq "Update-RSSExpressConfiguration/LoggingConfiguration_LogDestinationType")
+        }
         {
             $v = "cloudwatch","s3table"
             break
@@ -122,7 +132,10 @@ $RSS_Completers = {
         }
 
         # Amazon.RedshiftServerless.S3TableAction
-        "Update-RSSNamespace/S3TableAction"
+        {
+            ($_ -eq "Update-RSSExpressConfiguration/LoggingConfiguration_S3TableAction") -Or
+            ($_ -eq "Update-RSSNamespace/S3TableAction")
+        }
         {
             $v = "Disable","Enable"
             break
@@ -176,6 +189,9 @@ $RSS_map = @{
     "LakehouseIdcRegistration"=@("Update-RSSLakehouseConfiguration")
     "LakehouseRegistration"=@("Update-RSSLakehouseConfiguration")
     "LogDestinationType"=@("Update-RSSNamespace")
+    "LoggingConfiguration_LogDestinationType"=@("Update-RSSExpressConfiguration")
+    "LoggingConfiguration_S3TableAction"=@("Update-RSSExpressConfiguration")
+    "LoggingConfiguration_S3TableGranularity"=@("Update-RSSExpressConfiguration")
     "Period"=@("New-RSSUsageLimit")
     "PricePerformanceTarget_Status"=@("New-RSSWorkgroup","Update-RSSWorkgroup")
     "S3TableAction"=@("Update-RSSNamespace")
@@ -238,6 +254,7 @@ $RSS_SelectMap = @{
                "New-RSSEndpointAccess",
                "New-RSSNamespace",
                "New-RSSReservation",
+               "New-RSSRoleAssociation",
                "New-RSSScheduledAction",
                "New-RSSSnapshot",
                "New-RSSSnapshotCopyConfiguration",
@@ -247,6 +264,7 @@ $RSS_SelectMap = @{
                "Remove-RSSEndpointAccess",
                "Remove-RSSNamespace",
                "Remove-RSSResourcePolicy",
+               "Remove-RSSRoleAssociation",
                "Remove-RSSScheduledAction",
                "Remove-RSSSnapshot",
                "Remove-RSSSnapshotCopyConfiguration",
@@ -255,6 +273,7 @@ $RSS_SelectMap = @{
                "Get-RSSCredential",
                "Get-RSSCustomDomainAssociation",
                "Get-RSSEndpointAccess",
+               "Get-RSSExpressConfiguration",
                "Get-RSSIdentityCenterAuthToken",
                "Get-RSSNamespace",
                "Get-RSSRecoveryPoint",
@@ -274,6 +293,7 @@ $RSS_SelectMap = @{
                "Get-RSSRecoveryPointList",
                "Get-RSSReservationOfferingList",
                "Get-RSSReservationList",
+               "Get-RSSRoleAssociationList",
                "Get-RSSScheduledActionList",
                "Get-RSSSnapshotCopyConfigurationList",
                "Get-RSSSnapshotList",
@@ -291,6 +311,7 @@ $RSS_SelectMap = @{
                "Remove-RSSResourceTag",
                "Update-RSSCustomDomainAssociation",
                "Update-RSSEndpointAccess",
+               "Update-RSSExpressConfiguration",
                "Update-RSSLakehouseConfiguration",
                "Update-RSSNamespace",
                "Update-RSSScheduledAction",

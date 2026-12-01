@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSAddon", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.Addon")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteAddon API operation.", Operation = new[] {"DeleteAddon"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteAddonResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteAddon API operation.", Operation = new[] {"DeleteAddon"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteAddonResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Addon or Amazon.EKS.Model.DeleteAddonResponse",
         "This cmdlet returns an Amazon.EKS.Model.Addon object.",
         "The service call response (type Amazon.EKS.Model.DeleteAddonResponse) can be returned by specifying '-Select *'."
@@ -221,7 +221,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteAddonResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteAddonRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteAddon");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteAddon");
             try
             {
                 return client.DeleteAddonAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

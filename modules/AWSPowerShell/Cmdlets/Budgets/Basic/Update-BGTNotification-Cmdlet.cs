@@ -114,6 +114,32 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public Amazon.Budgets.ComparisonOperator OldNotification_ComparisonOperator { get; set; }
         #endregion
         
+        #region Parameter NewNotification_InAlarmCount
+        /// <summary>
+        /// <para>
+        /// <para>The number of budget limits that are at or above the notification threshold in the
+        /// current period. Amazon Web Services Budgets returns this field only for a budget that
+        /// has <c>BudgetLimitDimensions</c> set and uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric. Amazon Web Services Budgets ignores this field in a request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? NewNotification_InAlarmCount { get; set; }
+        #endregion
+        
+        #region Parameter OldNotification_InAlarmCount
+        /// <summary>
+        /// <para>
+        /// <para>The number of budget limits that are at or above the notification threshold in the
+        /// current period. Amazon Web Services Budgets returns this field only for a budget that
+        /// has <c>BudgetLimitDimensions</c> set and uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric. Amazon Web Services Budgets ignores this field in a request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? OldNotification_InAlarmCount { get; set; }
+        #endregion
+        
         #region Parameter NewNotification_NotificationState
         /// <summary>
         /// <para>
@@ -308,6 +334,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                 WriteWarning("You are passing $null as a value for parameter NewNotification_ComparisonOperator which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.NewNotification_InAlarmCount = this.NewNotification_InAlarmCount;
             context.NewNotification_NotificationState = this.NewNotification_NotificationState;
             context.NewNotification_NotificationType = this.NewNotification_NotificationType;
             #if MODULAR
@@ -331,6 +358,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                 WriteWarning("You are passing $null as a value for parameter OldNotification_ComparisonOperator which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.OldNotification_InAlarmCount = this.OldNotification_InAlarmCount;
             context.OldNotification_NotificationState = this.OldNotification_NotificationState;
             context.OldNotification_NotificationType = this.OldNotification_NotificationType;
             #if MODULAR
@@ -383,6 +411,16 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (requestNewNotification_newNotification_ComparisonOperator != null)
             {
                 request.NewNotification.ComparisonOperator = requestNewNotification_newNotification_ComparisonOperator;
+                requestNewNotificationIsNull = false;
+            }
+            System.Int32? requestNewNotification_newNotification_InAlarmCount = null;
+            if (cmdletContext.NewNotification_InAlarmCount != null)
+            {
+                requestNewNotification_newNotification_InAlarmCount = cmdletContext.NewNotification_InAlarmCount.Value;
+            }
+            if (requestNewNotification_newNotification_InAlarmCount != null)
+            {
+                request.NewNotification.InAlarmCount = requestNewNotification_newNotification_InAlarmCount.Value;
                 requestNewNotificationIsNull = false;
             }
             Amazon.Budgets.NotificationState requestNewNotification_newNotification_NotificationState = null;
@@ -442,6 +480,16 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (requestOldNotification_oldNotification_ComparisonOperator != null)
             {
                 request.OldNotification.ComparisonOperator = requestOldNotification_oldNotification_ComparisonOperator;
+                requestOldNotificationIsNull = false;
+            }
+            System.Int32? requestOldNotification_oldNotification_InAlarmCount = null;
+            if (cmdletContext.OldNotification_InAlarmCount != null)
+            {
+                requestOldNotification_oldNotification_InAlarmCount = cmdletContext.OldNotification_InAlarmCount.Value;
+            }
+            if (requestOldNotification_oldNotification_InAlarmCount != null)
+            {
+                request.OldNotification.InAlarmCount = requestOldNotification_oldNotification_InAlarmCount.Value;
                 requestOldNotificationIsNull = false;
             }
             Amazon.Budgets.NotificationState requestOldNotification_oldNotification_NotificationState = null;
@@ -547,11 +595,13 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             public System.String AccountId { get; set; }
             public System.String BudgetName { get; set; }
             public Amazon.Budgets.ComparisonOperator NewNotification_ComparisonOperator { get; set; }
+            public System.Int32? NewNotification_InAlarmCount { get; set; }
             public Amazon.Budgets.NotificationState NewNotification_NotificationState { get; set; }
             public Amazon.Budgets.NotificationType NewNotification_NotificationType { get; set; }
             public System.Double? NewNotification_Threshold { get; set; }
             public Amazon.Budgets.ThresholdType NewNotification_ThresholdType { get; set; }
             public Amazon.Budgets.ComparisonOperator OldNotification_ComparisonOperator { get; set; }
+            public System.Int32? OldNotification_InAlarmCount { get; set; }
             public Amazon.Budgets.NotificationState OldNotification_NotificationState { get; set; }
             public Amazon.Budgets.NotificationType OldNotification_NotificationType { get; set; }
             public System.Double? OldNotification_Threshold { get; set; }

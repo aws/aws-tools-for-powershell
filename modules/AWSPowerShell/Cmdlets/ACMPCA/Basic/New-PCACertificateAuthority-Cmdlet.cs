@@ -155,6 +155,17 @@ namespace Amazon.PowerShell.Cmdlets.PCA
         public Amazon.ACMPCA.Model.RevocationConfiguration RevocationConfiguration { get; set; }
         #endregion
         
+        #region Parameter ServiceAffiliation_ServiceAffiliationCode
+        /// <summary>
+        /// <para>
+        /// <para>A code identifying the Amazon Web Services service that the private CA is affiliated
+        /// with.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ServiceAffiliation_ServiceAffiliationCode { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -178,9 +189,10 @@ namespace Amazon.PowerShell.Cmdlets.PCA
         /// <summary>
         /// <para>
         /// <para>Specifies whether the CA issues general-purpose certificates that typically require
-        /// a revocation mechanism, or short-lived certificates that may optionally omit revocation
-        /// because they expire quickly. Short-lived certificate validity is limited to seven
-        /// days.</para><para>The default value is GENERAL_PURPOSE.</para>
+        /// a revocation mechanism, short-lived certificates that might omit revocation because
+        /// they expire quickly, or certificates that only an affiliated Amazon Web Services service
+        /// can issue. Short-lived certificate validity is limited to seven days. For <c>SERVICE_AFFILIATED</c>,
+        /// you must also specify <c>ServiceAffiliation</c>.</para><para>You can't change the usage mode after you create the CA.</para><para>The default value is GENERAL_PURPOSE.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -251,6 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.PCA
             context.IdempotencyToken = this.IdempotencyToken;
             context.KeyStorageSecurityStandard = this.KeyStorageSecurityStandard;
             context.RevocationConfiguration = this.RevocationConfiguration;
+            context.ServiceAffiliation_ServiceAffiliationCode = this.ServiceAffiliation_ServiceAffiliationCode;
             if (this.Tag != null)
             {
                 context.Tag = new List<Amazon.ACMPCA.Model.Tag>(this.Tag);
@@ -291,6 +304,25 @@ namespace Amazon.PowerShell.Cmdlets.PCA
             if (cmdletContext.RevocationConfiguration != null)
             {
                 request.RevocationConfiguration = cmdletContext.RevocationConfiguration;
+            }
+            
+             // populate ServiceAffiliation
+            var requestServiceAffiliationIsNull = true;
+            request.ServiceAffiliation = new Amazon.ACMPCA.Model.ServiceAffiliation();
+            System.String requestServiceAffiliation_serviceAffiliation_ServiceAffiliationCode = null;
+            if (cmdletContext.ServiceAffiliation_ServiceAffiliationCode != null)
+            {
+                requestServiceAffiliation_serviceAffiliation_ServiceAffiliationCode = cmdletContext.ServiceAffiliation_ServiceAffiliationCode;
+            }
+            if (requestServiceAffiliation_serviceAffiliation_ServiceAffiliationCode != null)
+            {
+                request.ServiceAffiliation.ServiceAffiliationCode = requestServiceAffiliation_serviceAffiliation_ServiceAffiliationCode;
+                requestServiceAffiliationIsNull = false;
+            }
+             // determine if request.ServiceAffiliation should be set to null
+            if (requestServiceAffiliationIsNull)
+            {
+                request.ServiceAffiliation = null;
             }
             if (cmdletContext.Tag != null)
             {
@@ -360,6 +392,7 @@ namespace Amazon.PowerShell.Cmdlets.PCA
             public System.String IdempotencyToken { get; set; }
             public Amazon.ACMPCA.KeyStorageSecurityStandard KeyStorageSecurityStandard { get; set; }
             public Amazon.ACMPCA.Model.RevocationConfiguration RevocationConfiguration { get; set; }
+            public System.String ServiceAffiliation_ServiceAffiliationCode { get; set; }
             public List<Amazon.ACMPCA.Model.Tag> Tag { get; set; }
             public Amazon.ACMPCA.CertificateAuthorityUsageMode UsageMode { get; set; }
             public System.Func<Amazon.ACMPCA.Model.CreateCertificateAuthorityResponse, NewPCACertificateAuthorityCmdlet, object> Select { get; set; } =

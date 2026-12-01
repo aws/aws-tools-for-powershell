@@ -152,6 +152,16 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         public System.String DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_DiscoveryUrl { get; set; }
         #endregion
         
+        #region Parameter RecordVisibilityConfiguration_Put_Document
+        /// <summary>
+        /// <para>
+        /// <para>The configuration document, as a stringified JSON object.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RecordVisibilityConfiguration_Put_Document { get; set; }
+        #endregion
+        
         #region Parameter AutoDetectionConfiguration_OptionalValue_Enabled
         /// <summary>
         /// <para>
@@ -257,6 +267,32 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         public System.String DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier { get; set; }
         #endregion
         
+        #region Parameter RecordVisibilityConfiguration_Delete_Revision
+        /// <summary>
+        /// <para>
+        /// <para>The <c>recordVisibilityConfigurationState.current.revision</c> value from your last
+        /// read of the registry. If it doesn't match the configuration in force, the request
+        /// fails with a <c>ConflictException</c>. <c>NO_CONFIG</c> on a delete fails with a <c>ValidationException</c>.
+        /// Omit the revision to remove the configuration unconditionally.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RecordVisibilityConfiguration_Delete_Revision { get; set; }
+        #endregion
+        
+        #region Parameter RecordVisibilityConfiguration_Put_Revision
+        /// <summary>
+        /// <para>
+        /// <para>The <c>recordVisibilityConfigurationState.current.revision</c> value from your last
+        /// read of the registry, or <c>NO_CONFIG</c> to put the configuration only if the registry
+        /// has none. If the precondition isn't met, the request fails with a <c>ConflictException</c>.
+        /// Omit the revision to put the configuration unconditionally.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RecordVisibilityConfiguration_Put_Revision { get; set; }
+        #endregion
+        
         #region Parameter DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpoint_ManagedVpcResource_RoutingDomain
         /// <summary>
         /// <para>
@@ -270,8 +306,9 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter AutoDetectionConfiguration_OptionalValue_Scope
         /// <summary>
         /// <para>
-        /// <para>The source from which resources are detected. For example, <c>ORGANIZATION</c> sources
-        /// resources from all member accounts of an Amazon Web Services organization.</para>
+        /// <para>The registry detects resources from this source. Valid values are:</para><ul><li><para><c>ORGANIZATION</c> – Sources resources from the management account and all member
+        /// accounts of an Amazon Web Services organization.</para></li><li><para><c>ACCOUNT</c> – Sources resources from only the Amazon Web Services account that
+        /// owns the registry, and doesn't require an organization.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -439,6 +476,9 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
                 context.DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpointOverride = new List<Amazon.AgentRegistryControl.Model.PrivateEndpointOverride>(this.DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpointOverride);
             }
             context.Name = this.Name;
+            context.RecordVisibilityConfiguration_Delete_Revision = this.RecordVisibilityConfiguration_Delete_Revision;
+            context.RecordVisibilityConfiguration_Put_Document = this.RecordVisibilityConfiguration_Put_Document;
+            context.RecordVisibilityConfiguration_Put_Revision = this.RecordVisibilityConfiguration_Put_Revision;
             context.RegistryId = this.RegistryId;
             #if MODULAR
             if (this.RegistryId == null && ParameterWasBound(nameof(this.RegistryId)))
@@ -836,6 +876,75 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
             {
                 request.Name = cmdletContext.Name;
             }
+            
+             // populate RecordVisibilityConfiguration
+            var requestRecordVisibilityConfigurationIsNull = true;
+            request.RecordVisibilityConfiguration = new Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationUpdate();
+            Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationDelete requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete = null;
+            
+             // populate Delete
+            var requestRecordVisibilityConfiguration_recordVisibilityConfiguration_DeleteIsNull = true;
+            requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete = new Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationDelete();
+            System.String requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete_recordVisibilityConfiguration_Delete_Revision = null;
+            if (cmdletContext.RecordVisibilityConfiguration_Delete_Revision != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete_recordVisibilityConfiguration_Delete_Revision = cmdletContext.RecordVisibilityConfiguration_Delete_Revision;
+            }
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete_recordVisibilityConfiguration_Delete_Revision != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete.Revision = requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete_recordVisibilityConfiguration_Delete_Revision;
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_DeleteIsNull = false;
+            }
+             // determine if requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete should be set to null
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_DeleteIsNull)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete = null;
+            }
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete != null)
+            {
+                request.RecordVisibilityConfiguration.Delete = requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Delete;
+                requestRecordVisibilityConfigurationIsNull = false;
+            }
+            Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationPut requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put = null;
+            
+             // populate Put
+            var requestRecordVisibilityConfiguration_recordVisibilityConfiguration_PutIsNull = true;
+            requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put = new Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationPut();
+            System.String requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Document = null;
+            if (cmdletContext.RecordVisibilityConfiguration_Put_Document != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Document = cmdletContext.RecordVisibilityConfiguration_Put_Document;
+            }
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Document != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put.Document = requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Document;
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_PutIsNull = false;
+            }
+            System.String requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Revision = null;
+            if (cmdletContext.RecordVisibilityConfiguration_Put_Revision != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Revision = cmdletContext.RecordVisibilityConfiguration_Put_Revision;
+            }
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Revision != null)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put.Revision = requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put_recordVisibilityConfiguration_Put_Revision;
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_PutIsNull = false;
+            }
+             // determine if requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put should be set to null
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_PutIsNull)
+            {
+                requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put = null;
+            }
+            if (requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put != null)
+            {
+                request.RecordVisibilityConfiguration.Put = requestRecordVisibilityConfiguration_recordVisibilityConfiguration_Put;
+                requestRecordVisibilityConfigurationIsNull = false;
+            }
+             // determine if request.RecordVisibilityConfiguration should be set to null
+            if (requestRecordVisibilityConfigurationIsNull)
+            {
+                request.RecordVisibilityConfiguration = null;
+            }
             if (cmdletContext.RegistryId != null)
             {
                 request.RegistryId = cmdletContext.RegistryId;
@@ -915,6 +1024,9 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
             public System.String DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier { get; set; }
             public List<Amazon.AgentRegistryControl.Model.PrivateEndpointOverride> DiscoveryConfiguration_AuthorizerConfiguration_OptionalValue_CustomJWTAuthorizer_PrivateEndpointOverride { get; set; }
             public System.String Name { get; set; }
+            public System.String RecordVisibilityConfiguration_Delete_Revision { get; set; }
+            public System.String RecordVisibilityConfiguration_Put_Document { get; set; }
+            public System.String RecordVisibilityConfiguration_Put_Revision { get; set; }
             public System.String RegistryId { get; set; }
             public System.Func<Amazon.AgentRegistryControl.Model.UpdateRegistryResponse, UpdateAGRCRegistryCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

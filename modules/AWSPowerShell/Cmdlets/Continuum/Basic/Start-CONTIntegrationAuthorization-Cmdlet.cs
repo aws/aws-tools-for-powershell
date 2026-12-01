@@ -30,10 +30,10 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Starts an OAuth authorization for a new integration and returns the values the caller
-    /// sends to the provider's authorization endpoint. The authorization belongs to the calling
-    /// AWS account, can be redeemed once by CreateIntegration from that same account, and
-    /// expires after ten minutes.
+    /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
+    /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
+    /// retains. The caller sends the state and code challenge to the provider's authorize
+    /// endpoint; CreateIntegration redeems the authorization code with the matching state.
     /// </summary>
     [Cmdlet("Start", "CONTIntegrationAuthorization", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Continuum.Model.StartIntegrationAuthorizationResponse")]
@@ -50,11 +50,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Name
         /// <summary>
         /// <para>
-        /// The name the integration will be created with. When
-        /// specified, the request fails with ConflictException if an integration with this name
-        /// already exists in the account, before the caller leaves for the provider. The name
-        /// is only checked: it is not reserved, stored, or authorized. CreateIntegration requires
-        /// its own name, checks it again, and may use a different one.
+        /// Optional name the resulting integration will be created
+        /// with. When set, the service pre-reserves the name against the forwarded customer account.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -64,8 +61,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderType
         /// <summary>
         /// <para>
-        /// The provider to authorize. Only GITHUB is
-        /// supported.
+        /// Provider to authorize.
         /// </para>
         /// </summary>
         #if !MODULAR

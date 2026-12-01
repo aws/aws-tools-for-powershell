@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSEksAnywhereSubscription")]
     [OutputType("Amazon.EKS.Model.EksAnywhereSubscription")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeEksAnywhereSubscription API operation.", Operation = new[] {"DescribeEksAnywhereSubscription"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeEksAnywhereSubscriptionResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeEksAnywhereSubscription API operation.", Operation = new[] {"DescribeEksAnywhereSubscription"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeEksAnywhereSubscriptionResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.EksAnywhereSubscription or Amazon.EKS.Model.DescribeEksAnywhereSubscriptionResponse",
         "This cmdlet returns an Amazon.EKS.Model.EksAnywhereSubscription object.",
         "The service call response (type Amazon.EKS.Model.DescribeEksAnywhereSubscriptionResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeEksAnywhereSubscriptionResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeEksAnywhereSubscriptionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeEksAnywhereSubscription");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeEksAnywhereSubscription");
             try
             {
                 return client.DescribeEksAnywhereSubscriptionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

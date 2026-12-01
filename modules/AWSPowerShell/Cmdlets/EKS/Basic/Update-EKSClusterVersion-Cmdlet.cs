@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Update", "EKSClusterVersion", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Update")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UpdateClusterVersion API operation.", Operation = new[] {"UpdateClusterVersion"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateClusterVersionResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UpdateClusterVersion API operation.", Operation = new[] {"UpdateClusterVersion"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateClusterVersionResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Update or Amazon.EKS.Model.UpdateClusterVersionResponse",
         "This cmdlet returns an Amazon.EKS.Model.Update object.",
         "The service call response (type Amazon.EKS.Model.UpdateClusterVersionResponse) can be returned by specifying '-Select *'."
@@ -278,7 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UpdateClusterVersionResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UpdateClusterVersionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UpdateClusterVersion");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UpdateClusterVersion");
             try
             {
                 return client.UpdateClusterVersionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSCapability", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.Capability")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteCapability API operation.", Operation = new[] {"DeleteCapability"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteCapabilityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteCapability API operation.", Operation = new[] {"DeleteCapability"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteCapabilityResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Capability or Amazon.EKS.Model.DeleteCapabilityResponse",
         "This cmdlet returns an Amazon.EKS.Model.Capability object.",
         "The service call response (type Amazon.EKS.Model.DeleteCapabilityResponse) can be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteCapabilityResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteCapabilityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteCapability");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteCapability");
             try
             {
                 return client.DeleteCapabilityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -60,6 +60,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetCertificate" OutputProperty="*" Verb="Get" Noun="Certificate" PipelineParameter="CertificateSigningRequest" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetDelegatedAccessToken" OutputProperty="*" Verb="Get" Noun="DelegatedAccessToken" PipelineParameter="TradeInToken" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -80,7 +84,15 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetTrustBundles" OutputProperty="TrustBundles" Verb="Get" Noun="TrustBundle" PipelineParameter="ProviderArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetWebIdentityToken" OutputProperty="*" Verb="Get" Noun="WebIdentityToken" PipelineParameter="SigningAlgorithm" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="IssueWorkloadIdentityContext" OutputProperty="*" Verb="New" Noun="WorkloadIdentityContext" ShouldProcessTarget="AttestationDocument" PipelineParameter="AttestationDocument" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -58,10 +58,11 @@ namespace Amazon.PowerShell.Cmdlets.IAM
         #region Parameter MaxSigninSessionDuration
         /// <summary>
         /// <para>
-        /// <para>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the
-        /// specified IAM user. This setting can have a value from 1 hour (3600 seconds) to 90
-        /// days (7776000 seconds), inclusive, and replaces any value currently configured for
-        /// the user.</para><para>If you omit both this parameter and <c>ResetMaxSigninSessionDuration</c>, the current
+        /// <para>The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses
+        /// the specified IAM user's login profile (user name and password). This setting can
+        /// have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive.</para><para>This setting applies only to sessions created through OAuth-based flows (<c>signin:CreateOAuth2Token</c>).
+        /// It does not affect Amazon Web Services Management Console browser sessions or traditional
+        /// STS sessions.</para><para>If you omit both this parameter and <c>ResetMaxSigninSessionDuration</c>, the current
         /// setting is unchanged. You cannot specify this parameter and set <c>ResetMaxSigninSessionDuration</c>
         /// to <c>true</c> in the same request. If you update only the sign-in session duration,
         /// the user's password and <c>PasswordResetRequired</c> setting do not change.</para><para>Changes to this setting apply to new sign-in sessions. Sessions that are already established
@@ -101,10 +102,9 @@ namespace Amazon.PowerShell.Cmdlets.IAM
         #region Parameter ResetMaxSigninSessionDuration
         /// <summary>
         /// <para>
-        /// <para>Specifies whether to clear the maximum sign-in session duration for the specified
-        /// IAM user. Set this value to <c>true</c> to return the setting to its unset state,
-        /// so that the existing sign-in session behavior applies. When the setting is unset,
-        /// the user's <c>MaxSigninSessionDuration</c> is omitted from responses.</para><para>If you set this value to <c>false</c> or omit it, the current setting is not cleared.
+        /// <para>Specifies whether to clear the maximum sign-in session duration on the specified IAM
+        /// user's login profile. Set this value to <c>true</c> to return the setting to its unset
+        /// state, so that the existing sign-in session behavior applies.</para><para>If you set this value to <c>false</c> or omit it, the current setting is not cleared.
         /// You cannot set this value to <c>true</c> and specify <c>MaxSigninSessionDuration</c>
         /// in the same request. Clearing a setting that is already unset has no effect.</para>
         /// </para>

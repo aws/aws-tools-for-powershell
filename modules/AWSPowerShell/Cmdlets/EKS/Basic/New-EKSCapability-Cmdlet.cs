@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("New", "EKSCapability", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Capability")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes CreateCapability API operation.", Operation = new[] {"CreateCapability"}, SelectReturnType = typeof(Amazon.EKS.Model.CreateCapabilityResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service CreateCapability API operation.", Operation = new[] {"CreateCapability"}, SelectReturnType = typeof(Amazon.EKS.Model.CreateCapabilityResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Capability or Amazon.EKS.Model.CreateCapabilityResponse",
         "This cmdlet returns an Amazon.EKS.Model.Capability object.",
         "The service call response (type Amazon.EKS.Model.CreateCapabilityResponse) can be returned by specifying '-Select *'."
@@ -645,7 +645,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.CreateCapabilityResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.CreateCapabilityRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "CreateCapability");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "CreateCapability");
             try
             {
                 return client.CreateCapabilityAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

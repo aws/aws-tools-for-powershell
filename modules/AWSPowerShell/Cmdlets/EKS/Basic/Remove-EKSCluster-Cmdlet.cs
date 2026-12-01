@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSCluster", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.Cluster")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteCluster API operation.", Operation = new[] {"DeleteCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteClusterResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteCluster API operation.", Operation = new[] {"DeleteCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteClusterResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Cluster or Amazon.EKS.Model.DeleteClusterResponse",
         "This cmdlet returns an Amazon.EKS.Model.Cluster object.",
         "The service call response (type Amazon.EKS.Model.DeleteClusterResponse) can be returned by specifying '-Select *'."
@@ -183,7 +183,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteClusterResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteCluster");
             try
             {
                 return client.DeleteClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Register", "EKSCluster", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Cluster")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes RegisterCluster API operation.", Operation = new[] {"RegisterCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.RegisterClusterResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service RegisterCluster API operation.", Operation = new[] {"RegisterCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.RegisterClusterResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Cluster or Amazon.EKS.Model.RegisterClusterResponse",
         "This cmdlet returns an Amazon.EKS.Model.Cluster object.",
         "The service call response (type Amazon.EKS.Model.RegisterClusterResponse) can be returned by specifying '-Select *'."
@@ -310,7 +310,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.RegisterClusterResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.RegisterClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "RegisterCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "RegisterCluster");
             try
             {
                 return client.RegisterClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

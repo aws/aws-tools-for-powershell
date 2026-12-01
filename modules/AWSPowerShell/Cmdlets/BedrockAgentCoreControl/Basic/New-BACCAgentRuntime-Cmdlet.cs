@@ -731,6 +731,20 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String[] AuthorizerConfiguration_CustomJWTAuthorizer_AllowedWorkloadConfiguration_WorkloadIdentity { get; set; }
         #endregion
         
+        #region Parameter WorkloadIdentityTemplateArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore
+        /// Runtime an identity, so that the agent's AWS calls carry that identity. The template
+        /// must be in your own account or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it. Supported only on a runtime that uses platform version V2 or
+        /// the Instances compute type. Agent and workload identity is in preview.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String WorkloadIdentityTemplateArn { get; set; }
+        #endregion
+        
         #region Parameter ClientToken
         /// <summary>
         /// <para>
@@ -929,6 +943,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                     context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
                 }
             }
+            context.WorkloadIdentityTemplateArn = this.WorkloadIdentityTemplateArn;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -1671,6 +1686,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             {
                 request.Tags = cmdletContext.Tag;
             }
+            if (cmdletContext.WorkloadIdentityTemplateArn != null)
+            {
+                request.WorkloadIdentityTemplateArn = cmdletContext.WorkloadIdentityTemplateArn;
+            }
             
             CmdletOutput output;
             
@@ -1774,6 +1793,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public List<Amazon.BedrockAgentCoreControl.Model.ResourceConfiguration> ResourceConfiguration { get; set; }
             public System.String RoleArn { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
+            public System.String WorkloadIdentityTemplateArn { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse, NewBACCAgentRuntimeCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

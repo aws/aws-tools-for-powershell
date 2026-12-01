@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSCluster")]
     [OutputType("Amazon.EKS.Model.Cluster")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeCluster API operation.", Operation = new[] {"DescribeCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeClusterResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeCluster API operation.", Operation = new[] {"DescribeCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeClusterResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Cluster or Amazon.EKS.Model.DescribeClusterResponse",
         "This cmdlet returns an Amazon.EKS.Model.Cluster object.",
         "The service call response (type Amazon.EKS.Model.DescribeClusterResponse) can be returned by specifying '-Select *'."
@@ -165,7 +165,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeClusterResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeCluster");
             try
             {
                 return client.DescribeClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

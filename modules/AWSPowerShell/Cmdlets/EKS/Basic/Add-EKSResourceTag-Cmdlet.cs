@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Add", "EKSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.EKS.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.EKS.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.EKS.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.EKS.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -218,7 +218,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.TagResourceResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

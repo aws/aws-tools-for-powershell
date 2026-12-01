@@ -64,6 +64,29 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         public System.String[] Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain { get; set; }
         #endregion
         
+        #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode
+        /// <summary>
+        /// <para>
+        /// Which findings Continuum pursues, by the severity
+        /// reported when the finding is created. Defaults to COMPREHENSIVE.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Continuum.FocusMode")]
+        public Amazon.Continuum.FocusMode Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan
+        /// <summary>
+        /// <para>
+        /// Maximum new issues per scan, 1 to 1000.
+        /// 0 removes the cap.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -186,6 +209,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
                 context.Select = CreateSelectDelegate<Amazon.Continuum.Model.CreateEnvironmentResponse, NewCONTEnvironmentCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode = this.Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode;
+            context.Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan = this.Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan;
             if (this.Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain != null)
             {
                 context.Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain = new List<System.String>(this.Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain);
@@ -272,6 +297,16 @@ namespace Amazon.PowerShell.Cmdlets.CONT
              // populate EnvironmentConfiguration
             var requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfigurationIsNull = true;
             requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration = new Amazon.Continuum.Model.EnvironmentConfiguration();
+            Amazon.Continuum.FocusMode requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode = null;
+            if (cmdletContext.Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode != null)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode = cmdletContext.Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode;
+            }
+            if (requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode != null)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration.FocusMode = requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode;
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfigurationIsNull = false;
+            }
             Amazon.Continuum.PatchCreationPolicy requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy = null;
             if (cmdletContext.Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy != null)
             {
@@ -290,6 +325,31 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             if (requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency != null)
             {
                 requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration.ScanFrequency = requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency;
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfigurationIsNull = false;
+            }
+            Amazon.Continuum.Model.IssueBudget requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget = null;
+            
+             // populate IssueBudget
+            var requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudgetIsNull = true;
+            requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget = new Amazon.Continuum.Model.IssueBudget();
+            System.Int32? requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan = null;
+            if (cmdletContext.Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan != null)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan = cmdletContext.Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan.Value;
+            }
+            if (requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan != null)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget.MaxIssuesPerScan = requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan.Value;
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudgetIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget should be set to null
+            if (requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudgetIsNull)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget = null;
+            }
+            if (requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget != null)
+            {
+                requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration.IssueBudget = requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget;
                 requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfigurationIsNull = false;
             }
             Amazon.Continuum.Model.EnvironmentNetworkConfiguration requestConfiguration_configuration_CodeConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_configuration_CodeConfiguration_EnvironmentConfiguration_Network = null;
@@ -401,6 +461,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Amazon.Continuum.FocusMode Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode { get; set; }
+            public System.Int32? Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan { get; set; }
             public List<System.String> Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain { get; set; }
             public Amazon.Continuum.PatchCreationPolicy Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy { get; set; }
             public System.String Configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency { get; set; }

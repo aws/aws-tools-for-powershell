@@ -28,7 +28,7 @@ using Amazon.EKS.Model;
 
 namespace Amazon.PowerShell.Cmdlets.EKS
 {
-    [AWSClientCmdlet("Amazon Elastic Container Service for Kubernetes", "EKS", "2017-11-01", "EKS")]
+    [AWSClientCmdlet("Amazon Elastic Kubernetes Service", "EKS", "2017-11-01", "EKS")]
     public abstract partial class AmazonEKSClientCmdlet : ServiceCmdlet
     {
         protected IAmazonEKS Client { get; private set; }

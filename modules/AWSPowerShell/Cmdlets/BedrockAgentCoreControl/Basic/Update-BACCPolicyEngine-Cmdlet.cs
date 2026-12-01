@@ -75,6 +75,27 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String PolicyEngineId { get; set; }
         #endregion
         
+        #region Parameter PolicyInformationProviderConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>Specifies the changes to make to the third-party guardrail providers registered on
+        /// the policy engine, keyed by provider ID. Only the providers and fields that you include
+        /// change. For each provider ID, do one of the following:</para><ul><li><para>To register the provider or change its configuration, set the <c>providerConfiguration</c>
+        /// field of the entry.</para></li><li><para>To remove the provider from the policy engine, send an empty object as the entry.
+        /// You can't remove a provider while a policy in the policy engine depends on it.</para></li></ul><para>Valid provider IDs are <c>CheckPoint</c>, <c>Netskope</c>, <c>PromptSecurity</c>,
+        /// <c>Rubrik</c>, and <c>Zscaler</c>. You can't include the built-in <c>BedrockGuardrails</c>
+        /// provider in this map.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable PolicyInformationProviderConfiguration { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is '*'.
@@ -129,6 +150,14 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 WriteWarning("You are passing $null as a value for parameter PolicyEngineId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.PolicyInformationProviderConfiguration != null)
+            {
+                context.PolicyInformationProviderConfiguration = new Dictionary<System.String, Amazon.BedrockAgentCoreControl.Model.UpdatedPolicyInformationProviderConfiguration>(StringComparer.Ordinal);
+                foreach (var hashKey in this.PolicyInformationProviderConfiguration.Keys)
+                {
+                    context.PolicyInformationProviderConfiguration.Add((String)hashKey, (Amazon.BedrockAgentCoreControl.Model.UpdatedPolicyInformationProviderConfiguration)(this.PolicyInformationProviderConfiguration[hashKey]));
+                }
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -167,6 +196,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (cmdletContext.PolicyEngineId != null)
             {
                 request.PolicyEngineId = cmdletContext.PolicyEngineId;
+            }
+            if (cmdletContext.PolicyInformationProviderConfiguration != null)
+            {
+                request.PolicyInformationProviderConfiguration = cmdletContext.PolicyInformationProviderConfiguration;
             }
             
             CmdletOutput output;
@@ -225,6 +258,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         {
             public System.String Description_OptionalValue { get; set; }
             public System.String PolicyEngineId { get; set; }
+            public Dictionary<System.String, Amazon.BedrockAgentCoreControl.Model.UpdatedPolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; }
             public System.Func<Amazon.BedrockAgentCoreControl.Model.UpdatePolicyEngineResponse, UpdateBACCPolicyEngineCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

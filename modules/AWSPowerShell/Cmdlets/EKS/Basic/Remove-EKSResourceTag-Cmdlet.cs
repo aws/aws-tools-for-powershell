@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.EKS.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.EKS.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.EKS.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.EKS.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

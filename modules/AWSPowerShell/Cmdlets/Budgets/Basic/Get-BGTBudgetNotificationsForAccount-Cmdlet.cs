@@ -62,6 +62,23 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.String AccountId { get; set; }
         #endregion
         
+        #region Parameter Metric
+        /// <summary>
+        /// <para>
+        /// <para>The metrics to filter by. If you specify this parameter, the response includes only
+        /// the notifications for budgets that use one of the specified metrics.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Metrics")]
+        public System.String[] Metric { get; set; }
+        #endregion
+        
         #region Parameter MaxResult
         /// <summary>
         /// <para>
@@ -136,6 +153,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             }
             #endif
             context.MaxResult = this.MaxResult;
+            if (this.Metric != null)
+            {
+                context.Metric = new List<System.String>(this.Metric);
+            }
             context.NextToken = this.NextToken;
             
             // allow further manipulation of loaded context prior to processing
@@ -162,6 +183,10 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (cmdletContext.MaxResult != null)
             {
                 request.MaxResults = cmdletContext.MaxResult.Value;
+            }
+            if (cmdletContext.Metric != null)
+            {
+                request.Metrics = cmdletContext.Metric;
             }
             
             // Initialize loop variant and commence piping
@@ -244,6 +269,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         {
             public System.String AccountId { get; set; }
             public System.Int32? MaxResult { get; set; }
+            public List<System.String> Metric { get; set; }
             public System.String NextToken { get; set; }
             public System.Func<Amazon.Budgets.Model.DescribeBudgetNotificationsForAccountResponse, GetBGTBudgetNotificationsForAccountCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.BudgetNotificationsForAccount;

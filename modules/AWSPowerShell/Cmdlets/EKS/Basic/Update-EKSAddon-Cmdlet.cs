@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Update", "EKSAddon", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Update")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UpdateAddon API operation.", Operation = new[] {"UpdateAddon"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateAddonResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UpdateAddon API operation.", Operation = new[] {"UpdateAddon"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateAddonResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Update or Amazon.EKS.Model.UpdateAddonResponse",
         "This cmdlet returns an Amazon.EKS.Model.Update object.",
         "The service call response (type Amazon.EKS.Model.UpdateAddonResponse) can be returned by specifying '-Select *'."
@@ -318,7 +318,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UpdateAddonResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UpdateAddonRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UpdateAddon");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UpdateAddon");
             try
             {
                 return client.UpdateAddonAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

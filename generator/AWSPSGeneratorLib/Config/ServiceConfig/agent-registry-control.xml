@@ -83,11 +83,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="QuarantineRegisteredWorkload" OutputProperty="*" Verb="Invoke" Noun="QuarantineRegisteredWorkload" ShouldProcessTarget="RecordId,RegistryId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="SubmitRegistryRecordForApproval" OutputProperty="*" Verb="Submit" Noun="RegistryRecordForApproval" ShouldProcessTarget="RecordId,RegistryId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UnquarantineRegisteredWorkload" OutputProperty="*" Verb="Invoke" Noun="UnquarantineRegisteredWorkload" ShouldProcessTarget="RecordId,RegistryId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -103,7 +103,7 @@ $AGRC_Completers = {
             ($_ -eq "New-AGRCRegistry/AutoDetectionConfiguration_Scope")
         }
         {
-            $v = "ORGANIZATION"
+            $v = "ACCOUNT","ORGANIZATION"
             break
         }
 
@@ -240,8 +240,10 @@ $AGRC_SelectMap = @{
                "Get-AGRCRegistryList",
                "Get-AGRCRegistryRecordList",
                "Get-AGRCResourceTag",
+               "Invoke-AGRCQuarantineRegisteredWorkload",
                "Submit-AGRCRegistryRecordForApproval",
                "Add-AGRCResourceTag",
+               "Invoke-AGRCUnquarantineRegisteredWorkload",
                "Remove-AGRCResourceTag",
                "Update-AGRCPublisherAssociationApprovalStatus",
                "Update-AGRCRegistry",

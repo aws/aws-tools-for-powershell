@@ -102,6 +102,19 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public Amazon.Budgets.ComparisonOperator Notification_ComparisonOperator { get; set; }
         #endregion
         
+        #region Parameter Notification_InAlarmCount
+        /// <summary>
+        /// <para>
+        /// <para>The number of budget limits that are at or above the notification threshold in the
+        /// current period. Amazon Web Services Budgets returns this field only for a budget that
+        /// has <c>BudgetLimitDimensions</c> set and uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric. Amazon Web Services Budgets ignores this field in a request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Notification_InAlarmCount { get; set; }
+        #endregion
+        
         #region Parameter Notification_NotificationState
         /// <summary>
         /// <para>
@@ -232,6 +245,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                 WriteWarning("You are passing $null as a value for parameter Notification_ComparisonOperator which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.Notification_InAlarmCount = this.Notification_InAlarmCount;
             context.Notification_NotificationState = this.Notification_NotificationState;
             context.Notification_NotificationType = this.Notification_NotificationType;
             #if MODULAR
@@ -284,6 +298,16 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             if (requestNotification_notification_ComparisonOperator != null)
             {
                 request.Notification.ComparisonOperator = requestNotification_notification_ComparisonOperator;
+                requestNotificationIsNull = false;
+            }
+            System.Int32? requestNotification_notification_InAlarmCount = null;
+            if (cmdletContext.Notification_InAlarmCount != null)
+            {
+                requestNotification_notification_InAlarmCount = cmdletContext.Notification_InAlarmCount.Value;
+            }
+            if (requestNotification_notification_InAlarmCount != null)
+            {
+                request.Notification.InAlarmCount = requestNotification_notification_InAlarmCount.Value;
                 requestNotificationIsNull = false;
             }
             Amazon.Budgets.NotificationState requestNotification_notification_NotificationState = null;
@@ -389,6 +413,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             public System.String AccountId { get; set; }
             public System.String BudgetName { get; set; }
             public Amazon.Budgets.ComparisonOperator Notification_ComparisonOperator { get; set; }
+            public System.Int32? Notification_InAlarmCount { get; set; }
             public Amazon.Budgets.NotificationState Notification_NotificationState { get; set; }
             public Amazon.Budgets.NotificationType Notification_NotificationType { get; set; }
             public System.Double? Notification_Threshold { get; set; }

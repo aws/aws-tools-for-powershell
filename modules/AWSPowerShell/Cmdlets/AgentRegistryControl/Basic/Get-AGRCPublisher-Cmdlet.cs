@@ -30,9 +30,9 @@ using Amazon.AgentRegistryControl.Model;
 namespace Amazon.PowerShell.Cmdlets.AGRC
 {
     /// <summary>
-    /// Get a publisher, including its verification status and the DNS challenge for its domain.
-    /// If the publisher ARN names your account and the publisher doesn't exist, the request
-    /// fails with ResourceNotFoundException.
+    /// Gets a publisher, including its domain verification status and the Domain Name System
+    /// (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher
+    /// doesn't exist, the request fails with <c>ResourceNotFoundException</c>.
     /// </summary>
     [Cmdlet("Get", "AGRCPublisher")]
     [OutputType("Amazon.AgentRegistryControl.Model.GetPublisherResponse")]
@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter PublisherArn
         /// <summary>
         /// <para>
-        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// <para>The Amazon Resource Name (ARN) of the publisher to get.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

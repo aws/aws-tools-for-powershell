@@ -242,6 +242,17 @@ namespace Amazon.PowerShell.Cmdlets.BGT
         public System.String[] IamActionDefinition_Role { get; set; }
         #endregion
         
+        #region Parameter Definition_BlockServiceActionDefinition_Service
+        /// <summary>
+        /// <para>
+        /// <para>The service to block.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Budgets.BlockedService")]
+        public Amazon.Budgets.BlockedService Definition_BlockServiceActionDefinition_Service { get; set; }
+        #endregion
+        
         #region Parameter Subscriber
         /// <summary>
         /// <para>
@@ -360,6 +371,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
                 WriteWarning("You are passing $null as a value for parameter BudgetName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.Definition_BlockServiceActionDefinition_Service = this.Definition_BlockServiceActionDefinition_Service;
             if (this.IamActionDefinition_Group != null)
             {
                 context.IamActionDefinition_Group = new List<System.String>(this.IamActionDefinition_Group);
@@ -455,6 +467,31 @@ namespace Amazon.PowerShell.Cmdlets.BGT
              // populate Definition
             var requestDefinitionIsNull = true;
             request.Definition = new Amazon.Budgets.Model.Definition();
+            Amazon.Budgets.Model.BlockServiceActionDefinition requestDefinition_definition_BlockServiceActionDefinition = null;
+            
+             // populate BlockServiceActionDefinition
+            var requestDefinition_definition_BlockServiceActionDefinitionIsNull = true;
+            requestDefinition_definition_BlockServiceActionDefinition = new Amazon.Budgets.Model.BlockServiceActionDefinition();
+            Amazon.Budgets.BlockedService requestDefinition_definition_BlockServiceActionDefinition_definition_BlockServiceActionDefinition_Service = null;
+            if (cmdletContext.Definition_BlockServiceActionDefinition_Service != null)
+            {
+                requestDefinition_definition_BlockServiceActionDefinition_definition_BlockServiceActionDefinition_Service = cmdletContext.Definition_BlockServiceActionDefinition_Service;
+            }
+            if (requestDefinition_definition_BlockServiceActionDefinition_definition_BlockServiceActionDefinition_Service != null)
+            {
+                requestDefinition_definition_BlockServiceActionDefinition.Service = requestDefinition_definition_BlockServiceActionDefinition_definition_BlockServiceActionDefinition_Service;
+                requestDefinition_definition_BlockServiceActionDefinitionIsNull = false;
+            }
+             // determine if requestDefinition_definition_BlockServiceActionDefinition should be set to null
+            if (requestDefinition_definition_BlockServiceActionDefinitionIsNull)
+            {
+                requestDefinition_definition_BlockServiceActionDefinition = null;
+            }
+            if (requestDefinition_definition_BlockServiceActionDefinition != null)
+            {
+                request.Definition.BlockServiceActionDefinition = requestDefinition_definition_BlockServiceActionDefinition;
+                requestDefinitionIsNull = false;
+            }
             Amazon.Budgets.Model.ScpActionDefinition requestDefinition_definition_ScpActionDefinition = null;
             
              // populate ScpActionDefinition
@@ -668,6 +705,7 @@ namespace Amazon.PowerShell.Cmdlets.BGT
             public System.Double? ActionThreshold_ActionThresholdValue { get; set; }
             public Amazon.Budgets.ApprovalModel ApprovalModel { get; set; }
             public System.String BudgetName { get; set; }
+            public Amazon.Budgets.BlockedService Definition_BlockServiceActionDefinition_Service { get; set; }
             public List<System.String> IamActionDefinition_Group { get; set; }
             public System.String IamActionDefinition_PolicyArn { get; set; }
             public List<System.String> IamActionDefinition_Role { get; set; }

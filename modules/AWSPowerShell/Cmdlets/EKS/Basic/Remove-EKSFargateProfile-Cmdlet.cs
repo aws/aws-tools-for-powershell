@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSFargateProfile", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.FargateProfile")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeleteFargateProfile API operation.", Operation = new[] {"DeleteFargateProfile"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteFargateProfileResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeleteFargateProfile API operation.", Operation = new[] {"DeleteFargateProfile"}, SelectReturnType = typeof(Amazon.EKS.Model.DeleteFargateProfileResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.FargateProfile or Amazon.EKS.Model.DeleteFargateProfileResponse",
         "This cmdlet returns an Amazon.EKS.Model.FargateProfile object.",
         "The service call response (type Amazon.EKS.Model.DeleteFargateProfileResponse) can be returned by specifying '-Select *'."
@@ -210,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeleteFargateProfileResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeleteFargateProfileRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeleteFargateProfile");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeleteFargateProfile");
             try
             {
                 return client.DeleteFargateProfileAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Remove", "EKSIdentityProviderConfig", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.EKS.Model.Update")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DisassociateIdentityProviderConfig API operation.", Operation = new[] {"DisassociateIdentityProviderConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.DisassociateIdentityProviderConfigResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DisassociateIdentityProviderConfig API operation.", Operation = new[] {"DisassociateIdentityProviderConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.DisassociateIdentityProviderConfigResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Update or Amazon.EKS.Model.DisassociateIdentityProviderConfigResponse",
         "This cmdlet returns an Amazon.EKS.Model.Update object.",
         "The service call response (type Amazon.EKS.Model.DisassociateIdentityProviderConfigResponse) can be returned by specifying '-Select *'."
@@ -270,7 +270,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DisassociateIdentityProviderConfigResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DisassociateIdentityProviderConfigRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DisassociateIdentityProviderConfig");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DisassociateIdentityProviderConfig");
             try
             {
                 return client.DisassociateIdentityProviderConfigAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

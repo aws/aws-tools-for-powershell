@@ -62,8 +62,8 @@ namespace Amazon.PowerShell.Cmdlets.ATH
         #region Parameter KmsKeyArn
         /// <summary>
         /// <para>
-        /// <para>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to
-        /// use for encrypting the system table data.</para>
+        /// <para>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for
+        /// encrypting the system table data.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

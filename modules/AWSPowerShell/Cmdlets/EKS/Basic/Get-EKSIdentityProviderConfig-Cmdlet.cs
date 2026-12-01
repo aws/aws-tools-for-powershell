@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSIdentityProviderConfig")]
     [OutputType("Amazon.EKS.Model.IdentityProviderConfigResponse")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DescribeIdentityProviderConfig API operation.", Operation = new[] {"DescribeIdentityProviderConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeIdentityProviderConfigResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DescribeIdentityProviderConfig API operation.", Operation = new[] {"DescribeIdentityProviderConfig"}, SelectReturnType = typeof(Amazon.EKS.Model.DescribeIdentityProviderConfigResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.IdentityProviderConfigResponse or Amazon.EKS.Model.DescribeIdentityProviderConfigResponse",
         "This cmdlet returns an Amazon.EKS.Model.IdentityProviderConfigResponse object.",
         "The service call response (type Amazon.EKS.Model.DescribeIdentityProviderConfigResponse) can be returned by specifying '-Select *'."
@@ -231,7 +231,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DescribeIdentityProviderConfigResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DescribeIdentityProviderConfigRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DescribeIdentityProviderConfig");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DescribeIdentityProviderConfig");
             try
             {
                 return client.DescribeIdentityProviderConfigAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

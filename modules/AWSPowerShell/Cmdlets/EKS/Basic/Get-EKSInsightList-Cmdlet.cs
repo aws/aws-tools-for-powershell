@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Get", "EKSInsightList")]
     [OutputType("Amazon.EKS.Model.InsightSummary")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes ListInsights API operation.", Operation = new[] {"ListInsights"}, SelectReturnType = typeof(Amazon.EKS.Model.ListInsightsResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service ListInsights API operation.", Operation = new[] {"ListInsights"}, SelectReturnType = typeof(Amazon.EKS.Model.ListInsightsResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.InsightSummary or Amazon.EKS.Model.ListInsightsResponse",
         "This cmdlet returns a collection of Amazon.EKS.Model.InsightSummary objects.",
         "The service call response (type Amazon.EKS.Model.ListInsightsResponse) can be returned by specifying '-Select *'."
@@ -344,7 +344,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.ListInsightsResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.ListInsightsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "ListInsights");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "ListInsights");
             try
             {
                 return client.ListInsightsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

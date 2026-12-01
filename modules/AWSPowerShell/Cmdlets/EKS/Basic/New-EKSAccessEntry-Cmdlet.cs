@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("New", "EKSAccessEntry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.AccessEntry")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes CreateAccessEntry API operation.", Operation = new[] {"CreateAccessEntry"}, SelectReturnType = typeof(Amazon.EKS.Model.CreateAccessEntryResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service CreateAccessEntry API operation.", Operation = new[] {"CreateAccessEntry"}, SelectReturnType = typeof(Amazon.EKS.Model.CreateAccessEntryResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.AccessEntry or Amazon.EKS.Model.CreateAccessEntryResponse",
         "This cmdlet returns an Amazon.EKS.Model.AccessEntry object.",
         "The service call response (type Amazon.EKS.Model.CreateAccessEntryResponse) can be returned by specifying '-Select *'."
@@ -125,8 +125,8 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         /// each access entry. You can't specify the same ARN in more than one access entry. This
         /// value can't be changed after access entry creation.</para><para>The valid principals differ depending on the type of the access entry in the <c>type</c>
         /// field. For <c>STANDARD</c> access entries, you can use every IAM principal type. For
-        /// nodes (<c>EC2</c> (for EKS Auto Mode), <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>FARGATE_LINUX</c>,
-        /// and <c>HYBRID_LINUX</c>), the only valid ARN is IAM roles. You can't use the STS session
+        /// nodes (<c>EC2</c>, <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>FARGATE_LINUX</c>, and
+        /// <c>HYBRID_LINUX</c>), the only valid ARN is IAM roles. You can't use the STS session
         /// principal type with access entries because this is a temporary principal for each
         /// session and not a permanent identity that can be assigned permissions.</para><para><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp">IAM
         /// best practices</a> recommend using IAM roles with temporary credentials, rather than
@@ -166,8 +166,8 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         /// <summary>
         /// <para>
         /// <para>The type of the new access entry. Valid values are <c>STANDARD</c>, <c>FARGATE_LINUX</c>,
-        /// <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>EC2</c> (for EKS Auto Mode), <c>HYBRID_LINUX</c>,
-        /// and <c>HYPERPOD_LINUX</c>. </para><para>If the <c>principalArn</c> is for an IAM role that's used for self-managed Amazon
+        /// <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>EC2</c>, <c>HYBRID_LINUX</c>, and <c>HYPERPOD_LINUX</c>.
+        /// </para><para>If the <c>principalArn</c> is for an IAM role that's used for self-managed Amazon
         /// EC2 nodes, specify <c>EC2_LINUX</c> or <c>EC2_WINDOWS</c>. Amazon EKS grants the necessary
         /// permissions to the node for you. If the <c>principalArn</c> is for any other purpose,
         /// specify <c>STANDARD</c>. If you don't specify a value, Amazon EKS sets the value to
@@ -350,7 +350,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.CreateAccessEntryResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.CreateAccessEntryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "CreateAccessEntry");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "CreateAccessEntry");
             try
             {
                 return client.CreateAccessEntryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

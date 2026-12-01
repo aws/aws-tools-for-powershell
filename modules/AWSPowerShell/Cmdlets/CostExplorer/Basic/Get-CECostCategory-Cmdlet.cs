@@ -131,9 +131,11 @@ namespace Amazon.PowerShell.Cmdlets.CE
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// <para>This field is only used when the <c>SortBy</c> value is provided in the request.</para><para>The maximum number of objects that are returned for this request. If <c>MaxResults</c>
+        /// <para>The maximum number of objects that are returned for this request. If <c>MaxResults</c>
         /// isn't specified with the <c>SortBy</c> value, the request returns 1000 results as
-        /// the default value for this parameter.</para><para>For <c>GetCostCategories</c>, MaxResults has an upper quota of 1000.</para>
+        /// the default value for this parameter.</para><para>You can use this field only when you specify the <c>SortBy</c> value in the request.
+        /// If you specify a nonzero <c>MaxResults</c> without <c>SortBy</c>, the request fails
+        /// with a <c>ValidationException</c>.</para><para>For <c>GetCostCategories</c>, MaxResults has an upper quota of 1000.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

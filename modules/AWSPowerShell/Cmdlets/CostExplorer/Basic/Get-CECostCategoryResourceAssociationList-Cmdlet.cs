@@ -30,10 +30,7 @@ using Amazon.CostExplorer.Model;
 namespace Amazon.PowerShell.Cmdlets.CE
 {
     /// <summary>
-    /// Returns resource associations of all cost categories defined in the account. You have
-    /// the option to use <c>CostCategoryArn</c> to get the association for a specific cost
-    /// category. <c>ListCostCategoryResourceAssociations</c> supports pagination. The request
-    /// can have a <c>MaxResults</c> range up to 100.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Amazon.CostExplorer.IAmazonCostExplorer.ListCostCategoryResourceAssociations<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CECostCategoryResourceAssociationList")]
     [OutputType("Amazon.CostExplorer.Model.CostCategoryResourceAssociation")]

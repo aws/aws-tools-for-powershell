@@ -166,6 +166,19 @@ namespace Amazon.PowerShell.Cmdlets.ATH
         public Amazon.Athena.EncryptionOption EncryptionConfiguration_EncryptionOption { get; set; }
         #endregion
         
+        #region Parameter EngineVersion
+        /// <summary>
+        /// <para>
+        /// <para>The engine version to run this query on, overriding the engine version of the workgroup
+        /// for this query only. Possible values are determined by the output of <c>ListEngineVersions</c>.
+        /// <c>AUTO</c> is not supported. If not specified, the query runs on the engine version
+        /// of the workgroup.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EngineVersion { get; set; }
+        #endregion
+        
         #region Parameter ExecutionParameter
         /// <summary>
         /// <para>
@@ -383,6 +396,7 @@ namespace Amazon.PowerShell.Cmdlets.ATH
                     context.EngineConfiguration_SparkProperty.Add((String)hashKey, (System.String)(this.EngineConfiguration_SparkProperty[hashKey]));
                 }
             }
+            context.EngineVersion = this.EngineVersion;
             if (this.ExecutionParameter != null)
             {
                 context.ExecutionParameter = new List<System.String>(this.ExecutionParameter);
@@ -492,6 +506,10 @@ namespace Amazon.PowerShell.Cmdlets.ATH
             if (requestEngineConfigurationIsNull)
             {
                 request.EngineConfiguration = null;
+            }
+            if (cmdletContext.EngineVersion != null)
+            {
+                request.EngineVersion = cmdletContext.EngineVersion;
             }
             if (cmdletContext.ExecutionParameter != null)
             {
@@ -729,6 +747,7 @@ namespace Amazon.PowerShell.Cmdlets.ATH
             public System.Int32? EngineConfiguration_DefaultExecutorDpuSize { get; set; }
             public System.Int32? EngineConfiguration_MaxConcurrentDpus { get; set; }
             public Dictionary<System.String, System.String> EngineConfiguration_SparkProperty { get; set; }
+            public System.String EngineVersion { get; set; }
             public List<System.String> ExecutionParameter { get; set; }
             public System.String QueryExecutionContext_Catalog { get; set; }
             public System.String QueryExecutionContext_Database { get; set; }

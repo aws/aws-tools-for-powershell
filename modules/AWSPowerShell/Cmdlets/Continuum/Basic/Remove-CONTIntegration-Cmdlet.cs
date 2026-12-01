@@ -30,11 +30,7 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Deletes an integration and releases its name and account quota. Its retained CreateIntegration
-    /// token receipt can still replay the original result without recreating the integration.
-    /// Shared provider registrations are retained: deleting one integration does not remove
-    /// provider access used by another integration. A fresh GitHub CreateIntegration attempt
-    /// requires a fresh OAuth authorization code and a new clientToken.
+    /// Deletes a Continuum integration owned by the forwarded customer account.
     /// </summary>
     [Cmdlet("Remove", "CONTIntegration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
@@ -52,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter IntegrationId
         /// <summary>
         /// <para>
-        /// The unique identifier of the integration
-        /// to delete.
+        /// <para>The unique identifier of the integration to delete.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

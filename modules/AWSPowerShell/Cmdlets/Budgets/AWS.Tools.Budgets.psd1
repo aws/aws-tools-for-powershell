@@ -96,6 +96,8 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-BGTBudgetList', 
         'Get-BGTBudgetNotificationsForAccount', 
         'Get-BGTBudgetPerformanceHistory', 
+        'Get-BGTBudgetSpendDetail', 
+        'Get-BGTBudgetSpendForPrincipalDetail', 
         'Get-BGTNotificationsForBudget', 
         'Get-BGTResourceTag', 
         'Get-BGTSubscribersForNotification', 

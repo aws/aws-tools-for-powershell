@@ -116,7 +116,9 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// <para>You can group Amazon Web Services costs using up to two different groups, either dimensions,
         /// tag keys, cost categories, product attributes, or any two group by types.</para><para>Valid values for the <c>DIMENSION</c> type are <c>AZ</c>, <c>INSTANCE_TYPE</c>, <c>LEGAL_ENTITY_NAME</c>,
         /// <c>INVOICING_ENTITY</c>, <c>LINKED_ACCOUNT</c>, <c>OPERATION</c>, <c>PLATFORM</c>,
-        /// <c>PURCHASE_TYPE</c>, <c>SERVICE</c>, <c>TENANCY</c>, <c>RECORD_TYPE</c>, and <c>USAGE_TYPE</c>.</para><para>When you group by the <c>TAG</c> type and include a valid tag key, you get all tag
+        /// <c>PURCHASE_TYPE</c>, <c>SERVICE</c>, <c>TENANCY</c>, <c>RECORD_TYPE</c>, and <c>USAGE_TYPE</c>.</para><para>In requests that filter on an AI usage type group, the <c>DIMENSION</c> type also
+        /// accepts the following values:</para><ul><li><para>IAM_PRINCIPAL – The IAM principal that made your AI requests.</para></li><li><para>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</para></li><li><para>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</para></li></ul><para>These requests support only one group. For more information about these values, see
+        /// <c>Context</c> in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html">GetDimensionValues</a>.</para><para>When you group by the <c>TAG</c> type and include a valid tag key, you get all tag
         /// values, including empty strings.</para><para>To group by the <c>PRODUCT_ATTRIBUTE</c> type, set <c>Key</c> to a product attribute
         /// key, such as <c>model</c>. For the keys of each supported service, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">ProductAttributeValues</a>.
         /// The results include only the costs of supported services, and if you have no such
@@ -145,9 +147,12 @@ namespace Amazon.PowerShell.Cmdlets.CE
         /// does the "blended" annotation appear on some line items in my bill?</a>. </para><para>Valid values are <c>AmortizedCost</c>, <c>BlendedCost</c>, <c>NetAmortizedCost</c>,
         /// <c>NetUnblendedCost</c>, <c>NormalizedUsageAmount</c>, <c>UnblendedCost</c>, <c>UsageQuantity</c>,
         /// <c>BilledCost</c>, <c>ContractedCost</c>, <c>ListCost</c>, <c>PublicEquivalentBilledCost</c>,
-        /// and <c>PublicOnDemandCost</c>. </para><para><c>BilledCost</c>, <c>ContractedCost</c>, <c>ListCost</c>, <c>PublicEquivalentBilledCost</c>,
+        /// <c>PublicOnDemandCost</c>, and <c>EstimatedContractedCost</c>. </para><para><c>BilledCost</c>, <c>ContractedCost</c>, <c>ListCost</c>, <c>PublicEquivalentBilledCost</c>,
         /// and <c>PublicOnDemandCost</c> are cost analytics metrics. They use the same definitions
-        /// as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</para><note><para>If you return the <c>UsageQuantity</c> metric, the service aggregates all usage numbers
+        /// as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</para><para><c>EstimatedContractedCost</c> is supported only in requests that filter on an artificial
+        /// intelligence (AI) usage type group with the <c>USAGE_TYPE_GROUP</c> dimension, such
+        /// as <c>Bedrock: Inference Model (Token)</c>. These requests can use only the <c>PublicOnDemandCost</c>,
+        /// <c>EstimatedContractedCost</c>, and <c>UsageQuantity</c> metrics.</para><note><para>If you return the <c>UsageQuantity</c> metric, the service aggregates all usage numbers
         /// without taking into account the units. For example, if you aggregate <c>usageQuantity</c>
         /// across all of Amazon EC2, the results aren't meaningful because Amazon EC2 compute
         /// hours and data transfer are measured in different units (for example, hours and GB).

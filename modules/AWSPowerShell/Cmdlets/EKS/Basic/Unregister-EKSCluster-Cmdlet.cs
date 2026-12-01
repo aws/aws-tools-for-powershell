@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Unregister", "EKSCluster", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.Cluster")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes DeregisterCluster API operation.", Operation = new[] {"DeregisterCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DeregisterClusterResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service DeregisterCluster API operation.", Operation = new[] {"DeregisterCluster"}, SelectReturnType = typeof(Amazon.EKS.Model.DeregisterClusterResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.Cluster or Amazon.EKS.Model.DeregisterClusterResponse",
         "This cmdlet returns an Amazon.EKS.Model.Cluster object.",
         "The service call response (type Amazon.EKS.Model.DeregisterClusterResponse) can be returned by specifying '-Select *'."
@@ -177,7 +177,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.DeregisterClusterResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.DeregisterClusterRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "DeregisterCluster");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "DeregisterCluster");
             try
             {
                 return client.DeregisterClusterAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

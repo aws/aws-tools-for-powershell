@@ -95,9 +95,10 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// to grant more permissions than the calling session already has.</para><para>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy
         /// characters can be any ASCII character from the space character to the end of the valid
         /// character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed
-        /// (\u000A), and carriage return (\u000D) characters.</para><note><para>An internal conversion compresses the inline scope down policy into a packed binary
-        /// format that has a separate limit. If the packed policy exceeds this limit, the request
-        /// fails with <c>PackedPolicyTooLarge</c>.</para><para>If the document is not valid IAM policy JSON, the request fails with <c>MalformedPolicyDocument</c>.</para></note>
+        /// (\u000A), and carriage return (\u000D) characters.</para><note><para>If the session token exceeds the maximum allowed size, <c>GetScopedCredentials</c>
+        /// returns a <c>PackedPolicyTooLarge</c> error. Reduce the size of the scope down policy
+        /// and try again.</para><para>If the document is not valid IAM policy JSON, <c>GetScopedCredentials</c> returns
+        /// a <c>MalformedPolicyDocument</c> error. Correct the policy document and try again.</para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

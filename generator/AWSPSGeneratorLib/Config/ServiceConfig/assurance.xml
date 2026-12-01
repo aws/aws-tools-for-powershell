@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>assurance</C2jFilename>
+    <AssemblyName>Assurance</AssemblyName>
+    <ServiceNounPrefix>ASUR</ServiceNounPrefix>
+    <ServiceName>AWS Assurance</ServiceName>
+    <ServiceId>Assurance</ServiceId>
+    <ServiceClientInterface>IAmazonAssurance</ServiceClientInterface>
+    <ServiceClient>AmazonAssuranceClient</ServiceClient>
+    <ServiceModuleGuid>4368c4cd-f27d-4fe0-a406-a765dba7c5d9</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="AcceptInvitation" OutputProperty="Status" Verb="Approve" Noun="Invitation" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssignPermissionSet" OutputProperty="AssignmentIds" Verb="Register" Noun="PermissionSet" ShouldProcessTarget="PermissionSetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetComment" OutputProperty="*" Verb="Get" Noun="CommentBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetControl" OutputProperty="*" Verb="Get" Noun="ControlBatch" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetTask" OutputProperty="*" Verb="Get" Noun="TaskBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="Chat" OutputProperty="*" Verb="Invoke" Noun="Chat" ShouldProcessTarget="EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateComment" OutputProperty="CommentId" Verb="New" Noun="Comment" ShouldProcessTarget="ControlId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateControl" Verb="New" Noun="Control" ShouldProcessTarget="ControlId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateControlGroup" Verb="New" Noun="ControlGroup" ShouldProcessTarget="ControlId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateEnvironment" OutputProperty="EnvironmentArn" Verb="New" Noun="Environment" ShouldProcessTarget="EnvironmentName" PipelineParameter="EnvironmentName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateEnvironmentConnection" OutputProperty="*" Verb="New" Noun="EnvironmentConnection" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateFramework" OutputProperty="Framework" Verb="New" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateInvitation" OutputProperty="*" Verb="New" Noun="Invitation" ShouldProcessTarget="InviteeAccountId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreatePermissionSet" OutputProperty="PermissionSetId" Verb="New" Noun="PermissionSet" ShouldProcessTarget="Name,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateProject" OutputProperty="*" Verb="New" Noun="Project" ShouldProcessTarget="Project" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteComment" Verb="Remove" Noun="Comment" ShouldProcessTarget="CommentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteControl" Verb="Remove" Noun="Control" ShouldProcessTarget="ControlId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteControlGroup" Verb="Remove" Noun="ControlGroup" ShouldProcessTarget="ControlId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEnvironment" Verb="Remove" Noun="Environment" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEnvironmentConnection" Verb="Remove" Noun="EnvironmentConnection" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteEvidence" Verb="Remove" Noun="Evidence" ShouldProcessTarget="EvidenceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteFramework" Verb="Remove" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteInvitation" Verb="Remove" Noun="Invitation" ShouldProcessTarget="InviteeAccountId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeletePermissionSet" Verb="Remove" Noun="PermissionSet" ShouldProcessTarget="PermissionSetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteProject" OutputProperty="Message" Verb="Remove" Noun="Project" ShouldProcessTarget="Project" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeregisterOrganizationDelegatedAdmin" OutputProperty="*" Verb="Unregister" Noun="OrganizationDelegatedAdmin" ShouldProcessTarget="AccountId" PipelineParameter="AccountId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisableFramework" OutputProperty="*" Verb="Disable" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="EnableFramework" OutputProperty="*" Verb="Enable" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAnnotation" OutputProperty="*" Verb="Get" Noun="Annotation" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAssessment" OutputProperty="*" Verb="Get" Noun="Assessment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAssessmentReportContent" OutputProperty="*" Verb="Get" Noun="AssessmentReportContent" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAssessmentReportExport" OutputProperty="*" Verb="Get" Noun="AssessmentReportExport" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetChatMessages" OutputProperty="Messages" Verb="Get" Noun="ChatMessage" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetComment" OutputProperty="Comment" Verb="Get" Noun="Comment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetControl" OutputProperty="Control" Verb="Get" Noun="Control" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetControlGroup" OutputProperty="ControlGroup" Verb="Get" Noun="ControlGroup" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetControlStatus" OutputProperty="*" Verb="Get" Noun="ControlStatus" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEnvironment" OutputProperty="Environment" Verb="Get" Noun="Environment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEvidence" OutputProperty="*" Verb="Get" Noun="Evidence" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetEvidenceContent" OutputProperty="*" Verb="Get" Noun="EvidenceContent" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetFramework" OutputProperty="Framework" Verb="Get" Noun="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetInvitation" OutputProperty="*" Verb="Get" Noun="Invitation" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPermissionSet" OutputProperty="PermissionSet" Verb="Get" Noun="PermissionSet" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetProject" OutputProperty="*" Verb="Get" Noun="Project" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetResourceActivitiesQueryResults" OutputProperty="*" Verb="Get" Noun="ResourceActivitiesQueryResult" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetTask" OutputProperty="Task" Verb="Get" Noun="Task" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAssessmentAnnotations" OutputProperty="Annotations" Verb="Get" Noun="AssessmentAnnotationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAssessmentJournalRecords" OutputProperty="Records" Verb="Get" Noun="AssessmentJournalRecordList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAssessmentOutcomes" OutputProperty="AssessmentOutcomes" Verb="Get" Noun="AssessmentOutcomeList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAssessments" OutputProperty="Assessments" Verb="Get" Noun="AssessmentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListChatSessions" OutputProperty="Sessions" Verb="Get" Noun="ChatSessionList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListComments" OutputProperty="Comments" Verb="Get" Noun="CommentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListConnectionItems" OutputProperty="Items" Verb="Get" Noun="ConnectionItemList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListControlGroups" OutputProperty="ControlGroups" Verb="Get" Noun="ControlGroupList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListControlResources" OutputProperty="Resources" Verb="Get" Noun="ControlResourceList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListControls" OutputProperty="Controls" Verb="Get" Noun="ControlList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDiscoveredResources" OutputProperty="*" Verb="Get" Noun="DiscoveredResourceList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEnabledFrameworks" OutputProperty="EnabledFrameworks" Verb="Get" Noun="EnabledFrameworkList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEnvironmentConnections" OutputProperty="Items" Verb="Get" Noun="EnvironmentConnectionList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEnvironments" OutputProperty="Environments" Verb="Get" Noun="EnvironmentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEvidence" OutputProperty="Evidence" Verb="Get" Noun="EvidenceList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListEvidenceAnnotations" OutputProperty="Annotations" Verb="Get" Noun="EvidenceAnnotationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListFrameworks" OutputProperty="Frameworks" Verb="Get" Noun="FrameworkList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListInboundInvitations" OutputProperty="InvitationSummaries" Verb="Get" Noun="InboundInvitationList" PipelineParameter="Status" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListOutboundInvitations" OutputProperty="InvitationSummaries" Verb="Get" Noun="OutboundInvitationList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPermissionSetAssignments" OutputProperty="Assignments" Verb="Get" Noun="PermissionSetAssignmentList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPermissionSets" OutputProperty="PermissionSets" Verb="Get" Noun="PermissionSetList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListProjects" OutputProperty="Projects" Verb="Get" Noun="ProjectList" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTaskHistory" OutputProperty="History" Verb="Get" Noun="TaskHistoryList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTasks" OutputProperty="Tasks" Verb="Get" Noun="TaskList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PublishFramework" OutputProperty="Framework" Verb="Publish" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutControlStatusOverride" OutputProperty="StatusOverride" Verb="Write" Noun="ControlStatusOverride" ShouldProcessTarget="ControlId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutEvidence" OutputProperty="*" Verb="Write" Noun="Evidence" ShouldProcessTarget="EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RegisterOrganizationDelegatedAdmin" OutputProperty="*" Verb="Register" Noun="OrganizationDelegatedAdmin" ShouldProcessTarget="AccountId" PipelineParameter="AccountId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RejectInvitation" Verb="Deny" Noun="Invitation" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RevokePermissionSet" Verb="Revoke" Noun="PermissionSet" ShouldProcessTarget="AssignmentId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartAssessment" OutputProperty="AssessmentId" Verb="Start" Noun="Assessment" ShouldProcessTarget="EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartAssessmentReportExport" OutputProperty="ExportId" Verb="Start" Noun="AssessmentReportExport" ShouldProcessTarget="EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartResourceActivitiesQuery" OutputProperty="QueryId" Verb="Start" Noun="ResourceActivitiesQuery" ShouldProcessTarget="ActorArn,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateComment" Verb="Update" Noun="Comment" ShouldProcessTarget="CommentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateControl" Verb="Update" Noun="Control" ShouldProcessTarget="ControlId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateControlGroup" Verb="Update" Noun="ControlGroup" ShouldProcessTarget="ControlId,EnvironmentArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateEnvironment" Verb="Update" Noun="Environment" ShouldProcessTarget="EnvironmentArn" PipelineParameter="EnvironmentArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateEvidence" Verb="Update" Noun="Evidence" ShouldProcessTarget="EvidenceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateFramework" OutputProperty="Framework" Verb="Update" Noun="Framework" ShouldProcessTarget="Framework" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdatePermissionSet" Verb="Update" Noun="PermissionSet" ShouldProcessTarget="PermissionSetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateProject" OutputProperty="*" Verb="Update" Noun="Project" ShouldProcessTarget="Project" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateTask" OutputProperty="Task" Verb="Update" Noun="Task" ShouldProcessTarget="TaskId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

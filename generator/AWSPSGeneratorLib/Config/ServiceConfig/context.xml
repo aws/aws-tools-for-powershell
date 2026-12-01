@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>context</C2jFilename>
+    <AssemblyName>Context</AssemblyName>
+    <ServiceNounPrefix>CTX</ServiceNounPrefix>
+    <ServiceName>AWS Context</ServiceName>
+    <ServiceId>Context</ServiceId>
+    <ServiceClientInterface>IAmazonContext</ServiceClientInterface>
+    <ServiceClient>AmazonContextClient</ServiceClient>
+    <ServiceModuleGuid>39390450-c5a6-47a1-996e-d09b4e2faa54</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="AcceptCurationProposal" OutputProperty="*" Verb="Approve" Noun="CurationProposal" ShouldProcessTarget="CurationProposalId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AgenticRetrieve" OutputProperty="*" Verb="Invoke" Noun="AgenticRetrieve" ShouldProcessTarget="AgentContextId" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AgenticRetrieveStream" OutputProperty="Stream" Verb="Get" Noun="AgenticStream" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssociateCurationPolicy" OutputProperty="*" Verb="Add" Noun="CurationPolicy" ShouldProcessTarget="CurationPolicyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelOntologyInduction" OutputProperty="*" Verb="Stop" Noun="OntologyInduction" ShouldProcessTarget="OntologyInductionId" PipelineParameter="OntologyInductionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelTask" OutputProperty="*" Verb="Stop" Noun="Task" ShouldProcessTarget="TaskId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAgentContext" OutputProperty="*" Verb="New" Noun="AgentContext" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateChangeSet" OutputProperty="*" Verb="New" Noun="ChangeSet" ShouldProcessTarget="AgentContextId" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateConnection" OutputProperty="*" Verb="New" Noun="Connection" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateCurationPolicy" OutputProperty="*" Verb="New" Noun="CurationPolicy" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateCurationPolicyVersion" OutputProperty="*" Verb="New" Noun="CurationPolicyVersion" ShouldProcessTarget="CurationPolicyId,RevisionId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateOntology" OutputProperty="*" Verb="New" Noun="Ontology" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAgentContext" Verb="Remove" Noun="AgentContext" ShouldProcessTarget="AgentContextId" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteConnection" Verb="Remove" Noun="Connection" ShouldProcessTarget="ConnectionId" PipelineParameter="ConnectionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteCurationPolicy" Verb="Remove" Noun="CurationPolicy" ShouldProcessTarget="CurationPolicyId" PipelineParameter="CurationPolicyId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteOntology" Verb="Remove" Noun="Ontology" ShouldProcessTarget="OntologyId" PipelineParameter="OntologyId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteOntologyInduction" Verb="Remove" Noun="OntologyInduction" ShouldProcessTarget="OntologyInductionId" PipelineParameter="OntologyInductionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteResourcePolicy" Verb="Remove" Noun="ResourcePolicy" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateCurationPolicy" Verb="Unregister" Noun="CurationPolicy" ShouldProcessTarget="CurationPolicyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ExecuteSql" OutputProperty="*" Verb="Invoke" Noun="Sql" ShouldProcessTarget="AgentContextId,ConnectionId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAgentContext" OutputProperty="*" Verb="Get" Noun="AgentContext" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetChangeSet" OutputProperty="*" Verb="Get" Noun="ChangeSet" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetConnection" OutputProperty="*" Verb="Get" Noun="Connection" PipelineParameter="ConnectionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetCurationPolicy" OutputProperty="*" Verb="Get" Noun="CurationPolicy" PipelineParameter="CurationPolicyId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetCurationProposal" OutputProperty="*" Verb="Get" Noun="CurationProposal" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetOntology" OutputProperty="*" Verb="Get" Noun="Ontology" PipelineParameter="OntologyId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetOntologyInduction" OutputProperty="*" Verb="Get" Noun="OntologyInduction" PipelineParameter="OntologyInductionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetResourcePolicy" OutputProperty="*" Verb="Get" Noun="ResourcePolicy" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetTask" OutputProperty="*" Verb="Get" Noun="Task" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAgentContexts" OutputProperty="Items" Verb="Get" Noun="AgentContextList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListChangeSetOperations" OutputProperty="Items" Verb="Get" Noun="ChangeSetOperationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListChangeSets" OutputProperty="Items" Verb="Get" Noun="ChangeSetList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListConnections" OutputProperty="Items" Verb="Get" Noun="ConnectionList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCurationPolicies" OutputProperty="Items" Verb="Get" Noun="CurationPolicyList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCurationProposals" OutputProperty="Items" Verb="Get" Noun="CurationProposalList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListOntologies" OutputProperty="Items" Verb="Get" Noun="OntologyList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListOntologyInductions" OutputProperty="Items" Verb="Get" Noun="OntologyInductionList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTasks" OutputProperty="Items" Verb="Get" Noun="TaskList" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutResourcePolicy" OutputProperty="*" Verb="Write" Noun="ResourcePolicy" ShouldProcessTarget="ResourceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutTrace" OutputProperty="SessionId" Verb="Write" Noun="Trace" ShouldProcessTarget="AgentContextArns" PipelineParameter="Format" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RejectCurationProposal" OutputProperty="*" Verb="Deny" Noun="CurationProposal" ShouldProcessTarget="CurationProposalId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SearchAgentContext" OutputProperty="*" Verb="Search" Noun="AgentContext" ShouldProcessTarget="AgentContextId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartOntologyInduction" OutputProperty="*" Verb="Start" Noun="OntologyInduction" ShouldProcessTarget="OntologyName" PipelineParameter="OntologyName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartTask" OutputProperty="*" Verb="Start" Noun="Task" ShouldProcessTarget="AgentContextId" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TraverseAgentContext" OutputProperty="*" Verb="Invoke" Noun="AgentContextTraversal" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAgentContext" OutputProperty="*" Verb="Update" Noun="AgentContext" ShouldProcessTarget="AgentContextId" PipelineParameter="AgentContextId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateChangeSet" OutputProperty="*" Verb="Update" Noun="ChangeSet" ShouldProcessTarget="ChangeSetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateConnection" OutputProperty="*" Verb="Update" Noun="Connection" ShouldProcessTarget="ConnectionId" PipelineParameter="ConnectionId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateCurationPolicy" OutputProperty="*" Verb="Update" Noun="CurationPolicy" ShouldProcessTarget="CurationPolicyId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

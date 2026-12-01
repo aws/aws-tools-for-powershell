@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </summary>
     [Cmdlet("Update", "EKSAccessEntry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.EKS.Model.AccessEntry")]
-    [AWSCmdlet("Calls the Amazon Elastic Container Service for Kubernetes UpdateAccessEntry API operation.", Operation = new[] {"UpdateAccessEntry"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateAccessEntryResponse))]
+    [AWSCmdlet("Calls the Amazon Elastic Kubernetes Service UpdateAccessEntry API operation.", Operation = new[] {"UpdateAccessEntry"}, SelectReturnType = typeof(Amazon.EKS.Model.UpdateAccessEntryResponse))]
     [AWSCmdletOutput("Amazon.EKS.Model.AccessEntry or Amazon.EKS.Model.UpdateAccessEntryResponse",
         "This cmdlet returns an Amazon.EKS.Model.AccessEntry object.",
         "The service call response (type Amazon.EKS.Model.UpdateAccessEntryResponse) can be returned by specifying '-Select *'."
@@ -269,7 +269,7 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         
         private Amazon.EKS.Model.UpdateAccessEntryResponse CallAWSServiceOperation(IAmazonEKS client, Amazon.EKS.Model.UpdateAccessEntryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Container Service for Kubernetes", "UpdateAccessEntry");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Elastic Kubernetes Service", "UpdateAccessEntry");
             try
             {
                 return client.UpdateAccessEntryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

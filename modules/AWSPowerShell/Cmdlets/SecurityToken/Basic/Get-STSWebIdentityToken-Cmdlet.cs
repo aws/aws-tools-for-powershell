@@ -39,10 +39,32 @@ namespace Amazon.PowerShell.Cmdlets.STS
     /// 
     ///  
     /// <para>
-    /// The <c>sub</c> (subject) claim contains the identity that <c>SubjectMode</c> selects.
-    /// Whichever subject mode you use, the <c>principal_id</c> claim under the <c>https://sts.amazonaws.com/</c>
-    /// namespace contains the ARN of the principal that requested the token, when that principal
-    /// has an ARN. For a role session, this is the ARN of the role.
+    /// For a token of type <c>AWSIdentity</c> (the default), the <c>sub</c> (subject) claim
+    /// contains the identity that <c>SubjectMode</c> selects. Whichever subject mode you
+    /// use, the <c>principal_id</c> claim under the <c>https://sts.amazonaws.com/</c> namespace
+    /// contains the ARN of the principal that requested the token, when that principal has
+    /// an ARN. For a role session, this is the ARN of the role.
+    /// </para><para>
+    /// If you set <c>TokenType</c> to <c>JWT_SVID</c>, Amazon Web Services STS instead returns
+    /// a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of
+    /// the calling session. You can request a JWT-SVID only with temporary credentials for
+    /// a role session that has a workload identity, and the workload identity provider must
+    /// use the SPIFFE naming scheme. Amazon Web Services STS sets the <c>sub</c> claim to
+    /// the SPIFFE ID of the workload and the <c>iss</c> claim from the workload identity
+    /// provider, and signs the token with the JWT signer of the provider.
+    /// </para><para>
+    /// A JWT-SVID contains only the <c>sub</c>, <c>aud</c>, <c>iss</c>, <c>iat</c>, <c>exp</c>,
+    /// and <c>jti</c> claims. You must specify exactly one audience for a JWT-SVID, and you
+    /// can't specify <c>Tags</c>.
+    /// </para><para>
+    /// The <c>iss</c> claim of a JWT-SVID identifies a public issuer endpoint that publishes
+    /// OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider.
+    /// Services that verify the token (relying parties) can verify a JWT-SVID through standard
+    /// OIDC discovery from the <c>iss</c> value, in the same way as a token of type <c>AWSIdentity</c>.
+    /// They can also verify it with the trust bundle that <a>GetTrustBundles</a> returns.
+    /// </para><para><c>TokenType</c> is mutually exclusive with <c>SubjectMode</c> and <c>Scope</c>.
+    /// If you specify <c>TokenType</c>, with either value, you can't also specify <c>SubjectMode</c>
+    /// or <c>Scope</c>.
     /// </para><note><para>
     /// The <c>GetWebIdentityToken</c> API is not available on the STS Global endpoint.
     /// </para></note>
@@ -65,7 +87,7 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// <para>The intended recipient of the web identity token. This value populates the <c>aud</c>
         /// claim in the JWT and should identify the service or application that will validate
         /// and use the token. The external service should verify this claim to ensure the token
-        /// was intended for their use.</para><para />
+        /// was intended for their use.</para><para>If you set <c>TokenType</c> to <c>JWT_SVID</c>, you must specify exactly one audience.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -91,7 +113,11 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified,
         /// the default duration is 300 seconds (5 minutes). The token is designed to be short-lived
         /// and should be used for proof of identity, then exchanged for credentials or short-lived
-        /// tokens in the external service.</para>
+        /// tokens in the external service.</para><para>The token can't remain valid after the calling session expires. If the requested duration
+        /// ends after the calling session expires, Amazon Web Services STS rejects the request
+        /// with <c>SessionDurationEscalationException</c>. This applies to both token types.
+        /// A certificate from <a>GetCertificate</a>, in contrast, can remain valid after the
+        /// session that requested it expires.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -109,7 +135,9 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// 6749, section 3.3</a> on the IETF website. Don't begin or end <c>Scope</c> with a
         /// space. Each scope value can contain printable ASCII characters except spaces, double
         /// quotation marks (<c>"</c>), commas (<c>,</c>), and backslashes (<c>\</c>).</para><para>You can't repeat a scope value. Scope values are case sensitive. This means that <c>read</c>
-        /// and <c>READ</c> are separate values.</para><para>You can specify <c>Scope</c> only when <c>SubjectMode</c> is <c>OriginIdentity</c>
+        /// and <c>READ</c> are separate values.</para><para><c>Scope</c> and <c>TokenType</c> are mutually exclusive. If you specify both, Amazon
+        /// Web Services STS rejects the request with a validation error, whichever value of <c>TokenType</c>
+        /// you specify.</para><para>You can specify <c>Scope</c> only when <c>SubjectMode</c> is <c>OriginIdentity</c>
         /// and you request exactly one audience. To specify <c>Scope</c>, the calling principal
         /// must have permission for the <c>sts:SetWebIdentityTokenScope</c> action in addition
         /// to <c>sts:GetWebIdentityToken</c>. You can use the multivalued <c>sts:IdentityTokenScope</c>
@@ -124,7 +152,8 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// <summary>
         /// <para>
         /// <para>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values
-        /// are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). </para>
+        /// are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You
+        /// can use either algorithm with both token types, <c>AWSIdentity</c> and <c>JWT_SVID</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -143,7 +172,9 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// <para>
         /// <para>Specifies which identity STS puts in the <c>sub</c> (subject) claim of the JSON Web
         /// Token (JWT). Valid values are <c>AWSIdentity</c> and <c>OriginIdentity</c>. If you
-        /// don't specify a value, Amazon Web Services STS uses <c>AWSIdentity</c>.</para><ul><li><para><c>AWSIdentity</c> – The <c>sub</c> claim contains the ARN of the calling Amazon
+        /// don't specify a value, Amazon Web Services STS uses <c>AWSIdentity</c>.</para><para><c>SubjectMode</c> and <c>TokenType</c> are mutually exclusive. If you specify both,
+        /// Amazon Web Services STS rejects the request with a validation error, whichever value
+        /// of <c>TokenType</c> you specify.</para><ul><li><para><c>AWSIdentity</c> – The <c>sub</c> claim contains the ARN of the calling Amazon
         /// Web Services principal.</para></li><li><para><c>OriginIdentity</c> – The <c>sub</c> claim contains the value of the <c>aws:OriginIdentity/Subject</c>
         /// key in the trusted identity propagation context of the calling session. For example,
         /// this can identify the human user or workload on whose behalf the calling session acts.
@@ -168,7 +199,7 @@ namespace Amazon.PowerShell.Cmdlets.STS
         /// <para>
         /// <para>An optional list of tags to include in the JSON Web Token (JWT). These tags are added
         /// as custom claims to the JWT and can be used by the downstream service for authorization
-        /// decisions. </para><para />
+        /// decisions. </para><para>You can't specify <c>Tags</c> if you set <c>TokenType</c> to <c>JWT_SVID</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -179,6 +210,31 @@ namespace Amazon.PowerShell.Cmdlets.STS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Tags")]
         public Amazon.SecurityToken.Model.Tag[] Tag { get; set; }
+        #endregion
+        
+        #region Parameter TokenType
+        /// <summary>
+        /// <para>
+        /// <para>The type of token to return. Valid values are <c>AWSIdentity</c> and <c>JWT_SVID</c>.
+        /// If you don't specify a value, Amazon Web Services STS uses <c>AWSIdentity</c>. Each
+        /// value returns the following type of token:</para><dl><dt>AWSIdentity</dt><dd><para>A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You
+        /// can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.</para></dd><dt>JWT_SVID</dt><dd><para>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of
+        /// the calling session. You can request a JWT-SVID only with temporary credentials for
+        /// a role session that has a workload identity, and the workload identity provider must
+        /// use the SPIFFE naming scheme. Amazon Web Services STS sets the <c>sub</c> claim to
+        /// the SPIFFE ID of the workload and the <c>iss</c> claim from the workload identity
+        /// provider. You can't set either value in the request. You can verify a JWT-SVID through
+        /// OIDC discovery from its <c>iss</c> claim, or with the trust bundle that <c>GetTrustBundles</c>
+        /// returns.</para><para>With <c>JWT_SVID</c>, you must specify exactly one audience, and you can't specify
+        /// <c>Tags</c>.</para></dd></dl><para><c>TokenType</c> is mutually exclusive with <c>SubjectMode</c> and <c>Scope</c>.
+        /// If you specify <c>TokenType</c>, with either value, and also specify <c>SubjectMode</c>
+        /// or <c>Scope</c>, Amazon Web Services STS rejects the request with a validation error.</para><para>You can use the <c>sts:TokenType</c> condition key in a policy to control which token
+        /// types a principal can request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SecurityToken.WebIdentityTokenTypeType")]
+        public Amazon.SecurityToken.WebIdentityTokenTypeType TokenType { get; set; }
         #endregion
         
         #region Parameter Select
@@ -235,6 +291,7 @@ namespace Amazon.PowerShell.Cmdlets.STS
             {
                 context.Tag = new List<Amazon.SecurityToken.Model.Tag>(this.Tag);
             }
+            context.TokenType = this.TokenType;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -274,6 +331,10 @@ namespace Amazon.PowerShell.Cmdlets.STS
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
+            }
+            if (cmdletContext.TokenType != null)
+            {
+                request.TokenType = cmdletContext.TokenType;
             }
             
             CmdletOutput output;
@@ -336,6 +397,7 @@ namespace Amazon.PowerShell.Cmdlets.STS
             public System.String SigningAlgorithm { get; set; }
             public Amazon.SecurityToken.WebIdentityTokenSubjectModeType SubjectMode { get; set; }
             public List<Amazon.SecurityToken.Model.Tag> Tag { get; set; }
+            public Amazon.SecurityToken.WebIdentityTokenTypeType TokenType { get; set; }
             public System.Func<Amazon.SecurityToken.Model.GetWebIdentityTokenResponse, GetSTSWebIdentityTokenCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }
