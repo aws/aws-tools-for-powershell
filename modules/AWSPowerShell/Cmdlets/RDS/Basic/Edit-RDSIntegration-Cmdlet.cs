@@ -56,6 +56,18 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public System.String DataFilter { get; set; }
         #endregion
         
+        #region Parameter DataRule
+        /// <summary>
+        /// <para>
+        /// <para>New data rules for the integration, provided as a JSON string. Data rules define how
+        /// data is processed for the integration.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("DataRules")]
+        public System.String DataRule { get; set; }
+        #endregion
+        
         #region Parameter Description
         /// <summary>
         /// <para>
@@ -140,6 +152,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.DataFilter = this.DataFilter;
+            context.DataRule = this.DataRule;
             context.Description = this.Description;
             context.IntegrationIdentifier = this.IntegrationIdentifier;
             #if MODULAR
@@ -168,6 +181,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.DataFilter != null)
             {
                 request.DataFilter = cmdletContext.DataFilter;
+            }
+            if (cmdletContext.DataRule != null)
+            {
+                request.DataRules = cmdletContext.DataRule;
             }
             if (cmdletContext.Description != null)
             {
@@ -237,6 +254,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String DataFilter { get; set; }
+            public System.String DataRule { get; set; }
             public System.String Description { get; set; }
             public System.String IntegrationIdentifier { get; set; }
             public System.String IntegrationName { get; set; }

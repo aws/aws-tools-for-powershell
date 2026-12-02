@@ -171,6 +171,24 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public System.String DatabaseName { get; set; }
         #endregion
         
+        #region Parameter DataGroupRestoreConfiguration
+        /// <summary>
+        /// <para>
+        /// <para>A list of the data groups to restore, with optional encryption settings for each one.</para><para>If you don't specify this parameter, Amazon RDS restores all of the data groups. If
+        /// you specify it, Amazon RDS restores only the data groups in the list. Restored data
+        /// groups get new identifiers.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("DataGroupRestoreConfigurations")]
+        public Amazon.RDS.Model.DataGroupRestoreConfiguration[] DataGroupRestoreConfiguration { get; set; }
+        #endregion
+        
         #region Parameter DBClusterIdentifier
         /// <summary>
         /// <para>
@@ -824,6 +842,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             context.DBClusterInstanceClass = this.DBClusterInstanceClass;
             context.DBClusterParameterGroupName = this.DBClusterParameterGroupName;
             context.DBSubnetGroupName = this.DBSubnetGroupName;
+            if (this.DataGroupRestoreConfiguration != null)
+            {
+                context.DataGroupRestoreConfiguration = new List<Amazon.RDS.Model.DataGroupRestoreConfiguration>(this.DataGroupRestoreConfiguration);
+            }
             context.DatabaseName = this.DatabaseName;
             context.DeletionProtection = this.DeletionProtection;
             context.Domain = this.Domain;
@@ -940,6 +962,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.DBSubnetGroupName != null)
             {
                 request.DBSubnetGroupName = cmdletContext.DBSubnetGroupName;
+            }
+            if (cmdletContext.DataGroupRestoreConfiguration != null)
+            {
+                request.DataGroupRestoreConfigurations = cmdletContext.DataGroupRestoreConfiguration;
             }
             if (cmdletContext.DatabaseName != null)
             {
@@ -1268,6 +1294,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             public System.String DBClusterInstanceClass { get; set; }
             public System.String DBClusterParameterGroupName { get; set; }
             public System.String DBSubnetGroupName { get; set; }
+            public List<Amazon.RDS.Model.DataGroupRestoreConfiguration> DataGroupRestoreConfiguration { get; set; }
             public System.String DatabaseName { get; set; }
             public System.Boolean? DeletionProtection { get; set; }
             public System.String Domain { get; set; }

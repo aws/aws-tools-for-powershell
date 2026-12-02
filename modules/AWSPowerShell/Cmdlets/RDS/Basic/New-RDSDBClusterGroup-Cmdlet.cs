@@ -1,0 +1,559 @@
+/*******************************************************************************
+ *  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ *  Licensed under the Apache License, Version 2.0 (the "License"). You may not use
+ *  this file except in compliance with the License. A copy of the License is located at
+ *
+ *  http://aws.amazon.com/apache2.0
+ *
+ *  or in the "license" file accompanying this file.
+ *  This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+ *  CONDITIONS OF ANY KIND, either express or implied. See the License for the
+ *  specific language governing permissions and limitations under the License.
+ * *****************************************************************************
+ *
+ *  AWS Tools for Windows (TM) PowerShell (TM)
+ *
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Management.Automation;
+using System.Text;
+using Amazon.PowerShell.Common;
+using Amazon.Runtime;
+using System.Threading;
+using Amazon.RDS;
+using Amazon.RDS.Model;
+
+#pragma warning disable CS0618, CS0612
+namespace Amazon.PowerShell.Cmdlets.RDS
+{
+    /// <summary>
+    /// Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that
+    /// Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster
+    /// group, use <c>AddDBClusterToDBClusterGroup</c> to add DB clusters to it.
+    /// </summary>
+    [Cmdlet("New", "RDSDBClusterGroup", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
+    [OutputType("Amazon.RDS.Model.DBClusterGroup")]
+    [AWSCmdlet("Calls the Amazon Relational Database Service CreateDBClusterGroup API operation.", Operation = new[] {"CreateDBClusterGroup"}, SelectReturnType = typeof(Amazon.RDS.Model.CreateDBClusterGroupResponse))]
+    [AWSCmdletOutput("Amazon.RDS.Model.DBClusterGroup or Amazon.RDS.Model.CreateDBClusterGroupResponse",
+        "This cmdlet returns an Amazon.RDS.Model.DBClusterGroup object.",
+        "The service call response (type Amazon.RDS.Model.CreateDBClusterGroupResponse) can be returned by specifying '-Select *'."
+    )]
+    public partial class NewRDSDBClusterGroupCmdlet : AmazonRDSClientCmdlet, IExecutor
+    {
+        
+        protected override bool IsGeneratedCmdlet { get; set; } = true;
+        private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter AdminUsername
+        /// <summary>
+        /// <para>
+        /// <para>The name of the admin user that the routing endpoint uses to connect to the member
+        /// DB clusters.</para><para>If you specify <c>AdminUsername</c>, you must also specify <c>AdminUserPassword</c>.</para><para>Default: None. An admin user is required when you enable routing.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String AdminUsername { get; set; }
+        #endregion
+        
+        #region Parameter AdminUserPassword
+        /// <summary>
+        /// <para>
+        /// <para>The password for the admin user that the routing endpoint uses to connect to the member
+        /// DB clusters.</para><para>If you specify <c>AdminUserPassword</c>, you must also specify <c>AdminUsername</c>.</para><para>Default: None. An admin user is required when you enable routing.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String AdminUserPassword { get; set; }
+        #endregion
+        
+        #region Parameter BackupRetentionPeriod
+        /// <summary>
+        /// <para>
+        /// <para>The number of days for which automated backups of the DB cluster group are retained.</para><para>Default: 1</para><para>Constraints: Must be a value from 1 to 35.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? BackupRetentionPeriod { get; set; }
+        #endregion
+        
+        #region Parameter CopyTagsToSnapshot
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB
+        /// cluster group. The default is not to copy them.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? CopyTagsToSnapshot { get; set; }
+        #endregion
+        
+        #region Parameter DBClusterGroupIdentifier
+        /// <summary>
+        /// <para>
+        /// <para>The identifier for the new DB cluster group. This parameter is stored as a lowercase
+        /// string.</para><para>Constraints:</para><ul><li><para>Must contain from 1 to 63 letters, numbers, or hyphens.</para></li><li><para>First character must be a letter.</para></li><li><para>Can't end with a hyphen or contain two consecutive hyphens.</para></li><li><para>Must be unique for all DB cluster groups owned by your Amazon Web Services account
+        /// in the current Amazon Web Services Region.</para></li></ul>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String DBClusterGroupIdentifier { get; set; }
+        #endregion
+        
+        #region Parameter DeletionProtection
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether the DB cluster group has deletion protection enabled. You can't
+        /// delete the DB cluster group when deletion protection is enabled. By default, deletion
+        /// protection isn't enabled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? DeletionProtection { get; set; }
+        #endregion
+        
+        #region Parameter EnableRouting
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to enable routing for the DB cluster group. When routing is enabled,
+        /// Amazon RDS creates a routing endpoint that applications connect to instead of connecting
+        /// to each member DB cluster.</para><para>When you enable routing, you must specify <c>VpcSubnetIds</c> in <c>RoutingEndpointConfiguration</c>,
+        /// and you must specify <c>AdminUsername</c> and <c>AdminUserPassword</c>.</para><para>Default: <c>false</c></para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? EnableRouting { get; set; }
+        #endregion
+        
+        #region Parameter Engine
+        /// <summary>
+        /// <para>
+        /// <para>The database engine to use for the DB cluster group. All member DB clusters must use
+        /// this engine.</para><para>Valid Values:</para><ul><li><para><c>aurora-mysql</c> - Aurora MySQL-Compatible Edition</para></li><li><para><c>aurora-postgresql</c> - Aurora PostgreSQL-Compatible Edition</para></li></ul>
+        /// </para>
+        /// </summary>
+        #if !MODULAR
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        #else
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
+        [System.Management.Automation.AllowEmptyString]
+        [System.Management.Automation.AllowNull]
+        #endif
+        [Amazon.PowerShell.Common.AWSRequiredParameter]
+        public System.String Engine { get; set; }
+        #endregion
+        
+        #region Parameter RoutingEndpointConfiguration_NetworkType
+        /// <summary>
+        /// <para>
+        /// <para>The network type of the routing endpoint.</para><para>Default: <c>IPV4</c></para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.RDS.EndpointNetworkType")]
+        public Amazon.RDS.EndpointNetworkType RoutingEndpointConfiguration_NetworkType { get; set; }
+        #endregion
+        
+        #region Parameter RoutingEndpointConfiguration_Parameter
+        /// <summary>
+        /// <para>
+        /// <para>The routing parameters to set, as name-value pairs. The valid names depend on the
+        /// database engine of the DB cluster group. For any parameter that you don't specify,
+        /// Amazon RDS uses the default value for the engine.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RoutingEndpointConfiguration_Parameters")]
+        public System.Collections.Hashtable RoutingEndpointConfiguration_Parameter { get; set; }
+        #endregion
+        
+        #region Parameter PreferredBackupWindow
+        /// <summary>
+        /// <para>
+        /// <para>The daily time range during which automated backups are created for the DB cluster
+        /// group, in Universal Coordinated Time (UTC).</para><para>Format: <c>hh24:mi-hh24:mi</c></para><para>Default: A 30-minute window selected at random from an 8-hour block of time for each
+        /// Amazon Web Services Region, which doesn't overlap the preferred maintenance window.</para><para>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance
+        /// window of the DB cluster group.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String PreferredBackupWindow { get; set; }
+        #endregion
+        
+        #region Parameter PreferredMaintenanceWindow
+        /// <summary>
+        /// <para>
+        /// <para>The weekly time range during which system maintenance can occur for the DB cluster
+        /// group, in Universal Coordinated Time (UTC).</para><para>Format: <c>ddd:hh24:mi-ddd:hh24:mi</c></para><para>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</para><para>Default: A 30-minute window selected at random from an 8-hour block of time for each
+        /// Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap
+        /// the preferred backup window.</para><para>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</para><para>The maintenance window of the DB cluster group can overlap the maintenance windows
+        /// of its member DB clusters.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String PreferredMaintenanceWindow { get; set; }
+        #endregion
+        
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// <para>Tags to assign to the DB cluster group.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public Amazon.RDS.Model.Tag[] Tag { get; set; }
+        #endregion
+        
+        #region Parameter TagSpecification
+        /// <summary>
+        /// <para>
+        /// <para>Tags to assign to resources associated with the DB cluster group.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("TagSpecifications")]
+        public Amazon.RDS.Model.TagSpecification[] TagSpecification { get; set; }
+        #endregion
+        
+        #region Parameter RoutingEndpointConfiguration_VpcSecurityGroupId
+        /// <summary>
+        /// <para>
+        /// <para>The IDs of the VPC security groups to associate with the routing endpoint. The default
+        /// is the default security group for the VPC.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RoutingEndpointConfiguration_VpcSecurityGroupIds")]
+        public System.String[] RoutingEndpointConfiguration_VpcSecurityGroupId { get; set; }
+        #endregion
+        
+        #region Parameter RoutingEndpointConfiguration_VpcSubnetId
+        /// <summary>
+        /// <para>
+        /// <para>The IDs of the subnets in which to create the routing endpoint. Specify subnets in
+        /// at least two Availability Zones of the same VPC.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RoutingEndpointConfiguration_VpcSubnetIds")]
+        public System.String[] RoutingEndpointConfiguration_VpcSubnetId { get; set; }
+        #endregion
+        
+        #region Parameter Select
+        /// <summary>
+        /// Use the -Select parameter to control the cmdlet output. The default value is 'DBClusterGroup'.
+        /// Specifying -Select '*' will result in the cmdlet returning the whole service response (Amazon.RDS.Model.CreateDBClusterGroupResponse).
+        /// Specifying the name of a property of type Amazon.RDS.Model.CreateDBClusterGroupResponse will result in that property being returned.
+        /// Specifying -Select '^ParameterName' will result in the cmdlet returning the selected cmdlet parameter value.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public string Select { get; set; } = "DBClusterGroup";
+        #endregion
+        
+        #region Parameter Force
+        /// <summary>
+        /// This parameter overrides confirmation prompts to force 
+        /// the cmdlet to continue its operation. This parameter should always
+        /// be used with caution.
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter Force { get; set; }
+        #endregion
+        
+        protected override void StopProcessing()
+        {
+            base.StopProcessing();
+            _cancellationTokenSource.Cancel();
+        }
+        protected override void ProcessRecord()
+        {
+            base.ProcessRecord();
+            
+            var resourceIdentifiersText = FormatParameterValuesForConfirmationMsg(nameof(this.DBClusterGroupIdentifier), MyInvocation.BoundParameters);
+            if (!ConfirmShouldProceed(this.Force.IsPresent, resourceIdentifiersText, "New-RDSDBClusterGroup (CreateDBClusterGroup)"))
+            {
+                return;
+            }
+            
+            var context = new CmdletContext();
+            
+            // allow for manipulation of parameters prior to loading into context
+            PreExecutionContextLoad(context);
+            
+            if (ParameterWasBound(nameof(this.Select)))
+            {
+                context.Select = CreateSelectDelegate<Amazon.RDS.Model.CreateDBClusterGroupResponse, NewRDSDBClusterGroupCmdlet>(Select) ??
+                    throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
+            }
+            context.AdminUserPassword = this.AdminUserPassword;
+            context.AdminUsername = this.AdminUsername;
+            context.BackupRetentionPeriod = this.BackupRetentionPeriod;
+            context.CopyTagsToSnapshot = this.CopyTagsToSnapshot;
+            context.DBClusterGroupIdentifier = this.DBClusterGroupIdentifier;
+            #if MODULAR
+            if (this.DBClusterGroupIdentifier == null && ParameterWasBound(nameof(this.DBClusterGroupIdentifier)))
+            {
+                WriteWarning("You are passing $null as a value for parameter DBClusterGroupIdentifier which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            context.DeletionProtection = this.DeletionProtection;
+            context.EnableRouting = this.EnableRouting;
+            context.Engine = this.Engine;
+            #if MODULAR
+            if (this.Engine == null && ParameterWasBound(nameof(this.Engine)))
+            {
+                WriteWarning("You are passing $null as a value for parameter Engine which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+            }
+            #endif
+            context.PreferredBackupWindow = this.PreferredBackupWindow;
+            context.PreferredMaintenanceWindow = this.PreferredMaintenanceWindow;
+            context.RoutingEndpointConfiguration_NetworkType = this.RoutingEndpointConfiguration_NetworkType;
+            if (this.RoutingEndpointConfiguration_Parameter != null)
+            {
+                context.RoutingEndpointConfiguration_Parameter = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.RoutingEndpointConfiguration_Parameter.Keys)
+                {
+                    context.RoutingEndpointConfiguration_Parameter.Add((String)hashKey, (System.String)(this.RoutingEndpointConfiguration_Parameter[hashKey]));
+                }
+            }
+            if (this.RoutingEndpointConfiguration_VpcSecurityGroupId != null)
+            {
+                context.RoutingEndpointConfiguration_VpcSecurityGroupId = new List<System.String>(this.RoutingEndpointConfiguration_VpcSecurityGroupId);
+            }
+            if (this.RoutingEndpointConfiguration_VpcSubnetId != null)
+            {
+                context.RoutingEndpointConfiguration_VpcSubnetId = new List<System.String>(this.RoutingEndpointConfiguration_VpcSubnetId);
+            }
+            if (this.TagSpecification != null)
+            {
+                context.TagSpecification = new List<Amazon.RDS.Model.TagSpecification>(this.TagSpecification);
+            }
+            if (this.Tag != null)
+            {
+                context.Tag = new List<Amazon.RDS.Model.Tag>(this.Tag);
+            }
+            
+            // allow further manipulation of loaded context prior to processing
+            PostExecutionContextLoad(context);
+            
+            var output = Execute(context) as CmdletOutput;
+            ProcessOutput(output);
+        }
+        
+        #region IExecutor Members
+        
+        public object Execute(ExecutorContext context)
+        {
+            var cmdletContext = context as CmdletContext;
+            // create request
+            var request = new Amazon.RDS.Model.CreateDBClusterGroupRequest();
+            
+            if (cmdletContext.AdminUserPassword != null)
+            {
+                request.AdminUserPassword = cmdletContext.AdminUserPassword;
+            }
+            if (cmdletContext.AdminUsername != null)
+            {
+                request.AdminUsername = cmdletContext.AdminUsername;
+            }
+            if (cmdletContext.BackupRetentionPeriod != null)
+            {
+                request.BackupRetentionPeriod = cmdletContext.BackupRetentionPeriod.Value;
+            }
+            if (cmdletContext.CopyTagsToSnapshot != null)
+            {
+                request.CopyTagsToSnapshot = cmdletContext.CopyTagsToSnapshot.Value;
+            }
+            if (cmdletContext.DBClusterGroupIdentifier != null)
+            {
+                request.DBClusterGroupIdentifier = cmdletContext.DBClusterGroupIdentifier;
+            }
+            if (cmdletContext.DeletionProtection != null)
+            {
+                request.DeletionProtection = cmdletContext.DeletionProtection.Value;
+            }
+            if (cmdletContext.EnableRouting != null)
+            {
+                request.EnableRouting = cmdletContext.EnableRouting.Value;
+            }
+            if (cmdletContext.Engine != null)
+            {
+                request.Engine = cmdletContext.Engine;
+            }
+            if (cmdletContext.PreferredBackupWindow != null)
+            {
+                request.PreferredBackupWindow = cmdletContext.PreferredBackupWindow;
+            }
+            if (cmdletContext.PreferredMaintenanceWindow != null)
+            {
+                request.PreferredMaintenanceWindow = cmdletContext.PreferredMaintenanceWindow;
+            }
+            
+             // populate RoutingEndpointConfiguration
+            var requestRoutingEndpointConfigurationIsNull = true;
+            request.RoutingEndpointConfiguration = new Amazon.RDS.Model.RoutingEndpointConfiguration();
+            Amazon.RDS.EndpointNetworkType requestRoutingEndpointConfiguration_routingEndpointConfiguration_NetworkType = null;
+            if (cmdletContext.RoutingEndpointConfiguration_NetworkType != null)
+            {
+                requestRoutingEndpointConfiguration_routingEndpointConfiguration_NetworkType = cmdletContext.RoutingEndpointConfiguration_NetworkType;
+            }
+            if (requestRoutingEndpointConfiguration_routingEndpointConfiguration_NetworkType != null)
+            {
+                request.RoutingEndpointConfiguration.NetworkType = requestRoutingEndpointConfiguration_routingEndpointConfiguration_NetworkType;
+                requestRoutingEndpointConfigurationIsNull = false;
+            }
+            Dictionary<System.String, System.String> requestRoutingEndpointConfiguration_routingEndpointConfiguration_Parameter = null;
+            if (cmdletContext.RoutingEndpointConfiguration_Parameter != null)
+            {
+                requestRoutingEndpointConfiguration_routingEndpointConfiguration_Parameter = cmdletContext.RoutingEndpointConfiguration_Parameter;
+            }
+            if (requestRoutingEndpointConfiguration_routingEndpointConfiguration_Parameter != null)
+            {
+                request.RoutingEndpointConfiguration.Parameters = requestRoutingEndpointConfiguration_routingEndpointConfiguration_Parameter;
+                requestRoutingEndpointConfigurationIsNull = false;
+            }
+            List<System.String> requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSecurityGroupId = null;
+            if (cmdletContext.RoutingEndpointConfiguration_VpcSecurityGroupId != null)
+            {
+                requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSecurityGroupId = cmdletContext.RoutingEndpointConfiguration_VpcSecurityGroupId;
+            }
+            if (requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSecurityGroupId != null)
+            {
+                request.RoutingEndpointConfiguration.VpcSecurityGroupIds = requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSecurityGroupId;
+                requestRoutingEndpointConfigurationIsNull = false;
+            }
+            List<System.String> requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSubnetId = null;
+            if (cmdletContext.RoutingEndpointConfiguration_VpcSubnetId != null)
+            {
+                requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSubnetId = cmdletContext.RoutingEndpointConfiguration_VpcSubnetId;
+            }
+            if (requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSubnetId != null)
+            {
+                request.RoutingEndpointConfiguration.VpcSubnetIds = requestRoutingEndpointConfiguration_routingEndpointConfiguration_VpcSubnetId;
+                requestRoutingEndpointConfigurationIsNull = false;
+            }
+             // determine if request.RoutingEndpointConfiguration should be set to null
+            if (requestRoutingEndpointConfigurationIsNull)
+            {
+                request.RoutingEndpointConfiguration = null;
+            }
+            if (cmdletContext.TagSpecification != null)
+            {
+                request.TagSpecifications = cmdletContext.TagSpecification;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
+            }
+            
+            CmdletOutput output;
+            
+            // issue call
+            var client = Client ?? CreateClient(_CurrentCredentials, _RegionEndpoint);
+            try
+            {
+                var response = CallAWSServiceOperation(client, request);
+                object pipelineOutput = null;
+                pipelineOutput = cmdletContext.Select(response, this);
+                output = new CmdletOutput
+                {
+                    PipelineOutput = pipelineOutput,
+                    ServiceResponse = response
+                };
+            }
+            catch (Exception e)
+            {
+                output = new CmdletOutput { ErrorResponse = e };
+            }
+            
+            return output;
+        }
+        
+        public ExecutorContext CreateContext()
+        {
+            return new CmdletContext();
+        }
+        
+        #endregion
+        
+        #region AWS Service Operation Call
+        
+        private Amazon.RDS.Model.CreateDBClusterGroupResponse CallAWSServiceOperation(IAmazonRDS client, Amazon.RDS.Model.CreateDBClusterGroupRequest request)
+        {
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Relational Database Service", "CreateDBClusterGroup");
+            try
+            {
+                return client.CreateDBClusterGroupAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
+            }
+            catch (AmazonServiceException exc)
+            {
+                var webException = exc.InnerException as System.Net.WebException;
+                if (webException != null)
+                {
+                    throw new Exception(Utils.Common.FormatNameResolutionFailureMessage(client.Config, webException.Message), webException);
+                }
+                throw;
+            }
+        }
+        
+        #endregion
+        
+        internal partial class CmdletContext : ExecutorContext
+        {
+            public System.String AdminUserPassword { get; set; }
+            public System.String AdminUsername { get; set; }
+            public System.Int32? BackupRetentionPeriod { get; set; }
+            public System.Boolean? CopyTagsToSnapshot { get; set; }
+            public System.String DBClusterGroupIdentifier { get; set; }
+            public System.Boolean? DeletionProtection { get; set; }
+            public System.Boolean? EnableRouting { get; set; }
+            public System.String Engine { get; set; }
+            public System.String PreferredBackupWindow { get; set; }
+            public System.String PreferredMaintenanceWindow { get; set; }
+            public Amazon.RDS.EndpointNetworkType RoutingEndpointConfiguration_NetworkType { get; set; }
+            public Dictionary<System.String, System.String> RoutingEndpointConfiguration_Parameter { get; set; }
+            public List<System.String> RoutingEndpointConfiguration_VpcSecurityGroupId { get; set; }
+            public List<System.String> RoutingEndpointConfiguration_VpcSubnetId { get; set; }
+            public List<Amazon.RDS.Model.TagSpecification> TagSpecification { get; set; }
+            public List<Amazon.RDS.Model.Tag> Tag { get; set; }
+            public System.Func<Amazon.RDS.Model.CreateDBClusterGroupResponse, NewRDSDBClusterGroupCmdlet, object> Select { get; set; } =
+                (response, cmdlet) => response.DBClusterGroup;
+        }
+        
+    }
+}

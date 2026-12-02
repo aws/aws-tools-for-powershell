@@ -114,6 +114,13 @@ $NMGR_Completers = {
             break
         }
 
+        # Amazon.NetworkManager.NetworkScopeAccessMode
+        "New-NMGRNetworkScope/AccessMode"
+        {
+            $v = "ACCOUNTS","ORGANIZATIONS"
+            break
+        }
+
         # Amazon.NetworkManager.PeeringState
         "Get-NMGRPeeringList/State"
         {
@@ -151,6 +158,7 @@ $NMGR_Completers = {
 }
 
 $NMGR_map = @{
+    "AccessMode"=@("New-NMGRNetworkScope")
     "Alias"=@("Get-NMGRCoreNetworkPolicy")
     "AttachmentType"=@("Get-NMGRAttachmentList")
     "NatGatewaySupport"=@("New-NMGRConnectAttachment","New-NMGRDirectConnectGatewayAttachment","New-NMGRSiteToSiteVpnAttachment","New-NMGRVpcAttachment","Update-NMGRAttachmentNatConfiguration")
@@ -215,6 +223,7 @@ $NMGR_SelectMap = @{
                "Add-NMGRContextStore",
                "Register-NMGRCustomerGateway",
                "Register-NMGRLink",
+               "Add-NMGRNetworkScopePrincipal",
                "Register-NMGRTransitGatewayConnectPeer",
                "New-NMGRConnectAttachment",
                "New-NMGRConnection",
@@ -226,6 +235,7 @@ $NMGR_SelectMap = @{
                "New-NMGRDirectConnectGatewayAttachment",
                "New-NMGRGlobalNetwork",
                "New-NMGRLink",
+               "New-NMGRNetworkScope",
                "New-NMGRSite",
                "New-NMGRSiteToSiteVpnAttachment",
                "New-NMGRSseConnect",
@@ -244,6 +254,7 @@ $NMGR_SelectMap = @{
                "Remove-NMGRDevice",
                "Remove-NMGRGlobalNetwork",
                "Remove-NMGRLink",
+               "Remove-NMGRNetworkScope",
                "Remove-NMGRPeering",
                "Remove-NMGRResourcePolicy",
                "Remove-NMGRSite",
@@ -255,6 +266,7 @@ $NMGR_SelectMap = @{
                "Unregister-NMGRContextStore",
                "Unregister-NMGRCustomerGateway",
                "Unregister-NMGRLink",
+               "Remove-NMGRNetworkScopePrincipal",
                "Unregister-NMGRTransitGatewayConnectPeer",
                "Enable-NMGRCoreNetworkChangeSet",
                "Get-NMGRConnectAttachment",
@@ -277,6 +289,7 @@ $NMGR_SelectMap = @{
                "Get-NMGRNetworkResourceRelationship",
                "Get-NMGRNetworkResource",
                "Get-NMGRNetworkRoute",
+               "Get-NMGRNetworkScope",
                "Get-NMGRNetworkTelemetry",
                "Get-NMGRResourcePolicy",
                "Get-NMGRRouteAnalysis",
@@ -299,10 +312,13 @@ $NMGR_SelectMap = @{
                "Get-NMGRContextList",
                "Get-NMGRContextStoreAssociationList",
                "Get-NMGRContextStoreList",
+               "Get-NMGRCoreNetworkDryRunRouteList",
                "Get-NMGRCoreNetworkPolicyVersionList",
                "Get-NMGRCoreNetworkPrefixListAssociationList",
                "Get-NMGRCoreNetworkRoutingInformationList",
                "Get-NMGRCoreNetworkList",
+               "Get-NMGRNetworkScopePrincipalList",
+               "Get-NMGRNetworkScopeList",
                "Get-NMGROrganizationServiceAccessStatusList",
                "Get-NMGRPeeringList",
                "Get-NMGRSseConnectList",
@@ -316,6 +332,7 @@ $NMGR_SelectMap = @{
                "Deny-NMGRAttachment",
                "Remove-NMGRAttachmentRoutingPolicyLabel",
                "Restore-NMGRCoreNetworkPolicyVersion",
+               "Start-NMGRCoreNetworkPolicyDryRun",
                "Start-NMGROrganizationServiceAccessUpdate",
                "Start-NMGRRouteAnalysis",
                "Add-NMGRResourceTag",
@@ -329,6 +346,7 @@ $NMGR_SelectMap = @{
                "Update-NMGRGlobalNetwork",
                "Update-NMGRLink",
                "Update-NMGRNetworkResourceMetadata",
+               "Update-NMGRNetworkScope",
                "Update-NMGRSite",
                "Update-NMGRSseConnect",
                "Update-NMGRVpcAttachment")

@@ -73,6 +73,18 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public System.String DataFilter { get; set; }
         #endregion
         
+        #region Parameter DataRule
+        /// <summary>
+        /// <para>
+        /// <para>Data rules for the integration, provided as a JSON string. Data rules define how data
+        /// is processed for the integration.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("DataRules")]
+        public System.String DataRule { get; set; }
+        #endregion
+        
         #region Parameter Description
         /// <summary>
         /// <para>
@@ -217,6 +229,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
                 }
             }
             context.DataFilter = this.DataFilter;
+            context.DataRule = this.DataRule;
             context.Description = this.Description;
             context.IntegrationName = this.IntegrationName;
             #if MODULAR
@@ -267,6 +280,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.DataFilter != null)
             {
                 request.DataFilter = cmdletContext.DataFilter;
+            }
+            if (cmdletContext.DataRule != null)
+            {
+                request.DataRules = cmdletContext.DataRule;
             }
             if (cmdletContext.Description != null)
             {
@@ -349,6 +366,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         {
             public Dictionary<System.String, System.String> AdditionalEncryptionContext { get; set; }
             public System.String DataFilter { get; set; }
+            public System.String DataRule { get; set; }
             public System.String Description { get; set; }
             public System.String IntegrationName { get; set; }
             public System.String KMSKeyId { get; set; }

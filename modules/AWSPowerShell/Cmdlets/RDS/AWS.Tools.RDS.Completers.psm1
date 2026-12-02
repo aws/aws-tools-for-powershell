@@ -129,6 +129,13 @@ $RDS_Completers = {
             break
         }
 
+        # Amazon.RDS.DBClusterGroupSnapshotType
+        "Get-RDSDBClusterGroupSnapshotDetail/SnapshotType"
+        {
+            $v = "automated","awsbackup","manual"
+            break
+        }
+
         # Amazon.RDS.DBProxyEndpointTargetRole
         "New-RDSDBProxyEndpoint/TargetRole"
         {
@@ -156,7 +163,11 @@ $RDS_Completers = {
         # Amazon.RDS.EndpointNetworkType
         {
             ($_ -eq "New-RDSDBProxy/EndpointNetworkType") -Or
-            ($_ -eq "New-RDSDBProxyEndpoint/EndpointNetworkType")
+            ($_ -eq "New-RDSDBProxyEndpoint/EndpointNetworkType") -Or
+            ($_ -eq "Edit-RDSDBClusterGroup/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "New-RDSDBClusterGroup/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "Restore-RDSDBClusterGroupFromSnapshot/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "Restore-RDSDBClusterGroupToPointInTime/RoutingEndpointConfiguration_NetworkType")
         }
         {
             $v = "DUAL","IPV4","IPV6"
@@ -189,6 +200,13 @@ $RDS_Completers = {
             break
         }
 
+        # Amazon.RDS.MoveDataGroupOperation
+        "Move-RDSDataGroup/MoveOperation"
+        {
+            $v = "cancel-move","execute-move","prepare-move"
+            break
+        }
+
         # Amazon.RDS.ReplicaMode
         {
             ($_ -eq "New-RDSDBCluster/RdsCustomClusterConfiguration_ReplicaMode") -Or
@@ -205,7 +223,7 @@ $RDS_Completers = {
         # Amazon.RDS.SourceType
         "Get-RDSEvent/SourceType"
         {
-            $v = "blue-green-deployment","custom-engine-version","db-cluster","db-cluster-snapshot","db-instance","db-parameter-group","db-proxy","db-security-group","db-shard-group","db-snapshot","zero-etl"
+            $v = "blue-green-deployment","custom-engine-version","data-group","db-cluster","db-cluster-group","db-cluster-group-snapshot","db-cluster-snapshot","db-instance","db-parameter-group","db-proxy","db-security-group","db-shard-group","db-snapshot","integration-s3tables","zero-etl"
             break
         }
 
@@ -235,8 +253,11 @@ $RDS_map = @{
     "EngineFamily"=@("New-RDSDBProxy")
     "MasterUserAuthenticationType"=@("Edit-RDSDBCluster","Edit-RDSDBInstance","New-RDSDBCluster","New-RDSDBInstance")
     "Mode"=@("Start-RDSActivityStream")
+    "MoveOperation"=@("Move-RDSDataGroup")
     "RdsCustomClusterConfiguration_ReplicaMode"=@("New-RDSDBCluster","Restore-RDSDBClusterFromSnapshot","Restore-RDSDBClusterToPointInTime")
     "ReplicaMode"=@("Edit-RDSDBInstance","New-RDSDBInstanceReadReplica")
+    "RoutingEndpointConfiguration_NetworkType"=@("Edit-RDSDBClusterGroup","New-RDSDBClusterGroup","Restore-RDSDBClusterGroupFromSnapshot","Restore-RDSDBClusterGroupToPointInTime")
+    "SnapshotType"=@("Get-RDSDBClusterGroupSnapshotDetail")
     "SourceType"=@("Get-RDSEvent","Get-RDSExportTask")
     "Status"=@("Edit-RDSCustomDBEngineVersion")
     "TargetConnectionNetworkType"=@("New-RDSDBProxy")
@@ -293,7 +314,8 @@ $RDS_SelectCompleters = {
 }
 
 $RDS_SelectMap = @{
-    "Select"=@("Add-RDSRoleToDBCluster",
+    "Select"=@("Add-RDSDBClusterToDBClusterGroup",
+               "Add-RDSRoleToDBCluster",
                "Add-RDSRoleToDBInstance",
                "Add-RDSSourceIdentifierToSubscription",
                "Add-RDSTagsToResource",
@@ -308,10 +330,14 @@ $RDS_SelectMap = @{
                "Copy-RDSDBSnapshot",
                "Copy-RDSOptionGroup",
                "New-RDSBlueGreenDeployment",
+               "New-RDSBranch",
                "New-RDSCustomDBEngineVersion",
+               "New-RDSDataGroup",
                "New-RDSDBCapacityReservation",
                "New-RDSDBCluster",
                "New-RDSDBClusterEndpoint",
+               "New-RDSDBClusterGroup",
+               "New-RDSDBClusterGroupSnapshot",
                "New-RDSDBClusterParameterGroup",
                "New-RDSDBClusterSnapshot",
                "New-RDSDBInstance",
@@ -329,10 +355,15 @@ $RDS_SelectMap = @{
                "New-RDSOptionGroup",
                "New-RDSTenantDatabase",
                "Remove-RDSBlueGreenDeployment",
+               "Remove-RDSBranch",
                "Remove-RDSCustomDBEngineVersion",
+               "Remove-RDSDataGroup",
                "Remove-RDSDBCluster",
                "Remove-RDSDBClusterAutomatedBackup",
                "Remove-RDSDBClusterEndpoint",
+               "Remove-RDSDBClusterGroup",
+               "Remove-RDSDBClusterGroupAutomatedBackup",
+               "Remove-RDSDBClusterGroupSnapshot",
                "Remove-RDSDBClusterParameterGroup",
                "Remove-RDSDBClusterSnapshot",
                "Remove-RDSDBInstance",
@@ -352,15 +383,23 @@ $RDS_SelectMap = @{
                "Unregister-RDSDBProxyTarget",
                "Get-RDSAccountAttribute",
                "Get-RDSBlueGreenDeployment",
+               "Get-RDSBranchDetail",
                "Get-RDSCertificate",
+               "Get-RDSDataGroupRestoreWindowDetail",
+               "Get-RDSDataGroupDetail",
                "Get-RDSDBCapacityReservationDetail",
                "Get-RDSDBClusterAutomatedBackup",
                "Get-RDSDBClusterBacktrackList",
                "Get-RDSDBClusterEndpoint",
+               "Get-RDSDBClusterGroupAutomatedBackupMemberDetail",
+               "Get-RDSDBClusterGroupAutomatedBackupDetail",
+               "Get-RDSDBClusterGroupDetail",
+               "Get-RDSDBClusterGroupSnapshotDetail",
                "Get-RDSDBClusterParameterGroup",
                "Get-RDSDBClusterParameter",
                "Get-RDSDBCluster",
                "Get-RDSDBClusterSnapshotAttribute",
+               "Get-RDSDBClusterSnapshotDataGroupDetail",
                "Get-RDSDBClusterSnapshot",
                "Get-RDSDBEngineVersion",
                "Get-RDSDBInstanceAutomatedBackup",
@@ -408,9 +447,11 @@ $RDS_SelectMap = @{
                "Edit-RDSCertificate",
                "Edit-RDSCurrentDBClusterCapacity",
                "Edit-RDSCustomDBEngineVersion",
+               "Edit-RDSDataGroup",
                "Edit-RDSDBCapacityReservation",
                "Edit-RDSDBCluster",
                "Edit-RDSDBClusterEndpoint",
+               "Edit-RDSDBClusterGroup",
                "Edit-RDSDBClusterParameterGroup",
                "Edit-RDSDBClusterSnapshotAttribute",
                "Edit-RDSDBInstance",
@@ -428,6 +469,7 @@ $RDS_SelectMap = @{
                "Edit-RDSIntegration",
                "Edit-RDSOptionGroup",
                "Edit-RDSTenantDatabase",
+               "Move-RDSDataGroup",
                "Convert-RDSReadReplicaToStandalone",
                "Convert-RDSReadReplicaDBCluster",
                "New-RDSReservedDBInstancesOfferingPurchase",
@@ -435,6 +477,7 @@ $RDS_SelectMap = @{
                "Restart-RDSDBInstance",
                "Restart-RDSDBShardGroup",
                "Register-RDSDBProxyTarget",
+               "Remove-RDSDBClusterFromDBClusterGroup",
                "Remove-RDSFromGlobalCluster",
                "Remove-RDSRoleFromDBCluster",
                "Remove-RDSRoleFromDBInstance",
@@ -444,10 +487,13 @@ $RDS_SelectMap = @{
                "Reset-RDSDBParameterGroup",
                "Restore-RDSDBClusterFromS3",
                "Restore-RDSDBClusterFromSnapshot",
+               "Restore-RDSDBClusterGroupFromSnapshot",
+               "Restore-RDSDBClusterGroupToPointInTime",
                "Restore-RDSDBClusterToPointInTime",
                "Restore-RDSDBInstanceFromDBSnapshot",
                "Restore-RDSDBInstanceFromS3",
                "Restore-RDSDBInstanceToPointInTime",
+               "Sync-RDSIntegration",
                "Revoke-RDSDBSecurityGroupIngress",
                "Start-RDSActivityStream",
                "Start-RDSDBCluster",

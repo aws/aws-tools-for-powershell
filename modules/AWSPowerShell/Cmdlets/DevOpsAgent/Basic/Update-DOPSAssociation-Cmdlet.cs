@@ -659,6 +659,18 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         public System.String Configuration_Gitlab_ProjectPath { get; set; }
         #endregion
         
+        #region Parameter Configuration_Agentspace_RelationshipType
+        /// <summary>
+        /// <para>
+        /// The type of relationship to establish
+        /// with the target AgentSpace.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.DevOpsAgent.AgentSpaceRelationshipType")]
+        public Amazon.DevOpsAgent.AgentSpaceRelationshipType Configuration_Agentspace_RelationshipType { get; set; }
+        #endregion
+        
         #region Parameter Configuration_Github_ReleaseManagementAssociationId
         /// <summary>
         /// <para>
@@ -805,6 +817,39 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Configuration_Azure_SubscriptionId { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Agentspace_TargetAgentSpaceArn
+        /// <summary>
+        /// <para>
+        /// The Amazon Resource Name (ARN) of
+        /// the target AgentSpace resource to associate.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_Agentspace_TargetAgentSpaceArn { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Agentspace_TargetAgentSpaceDescription
+        /// <summary>
+        /// <para>
+        /// The description of the target
+        /// AgentSpace resource.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_Agentspace_TargetAgentSpaceDescription { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_Agentspace_TargetAgentSpaceName
+        /// <summary>
+        /// <para>
+        /// The name of the target AgentSpace
+        /// resource.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Configuration_Agentspace_TargetAgentSpaceName { get; set; }
         #endregion
         
         #region Parameter Configuration_Msteams_TeamId
@@ -1023,6 +1068,10 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
                     context.Capability.Add((String)hashKey, (Amazon.DevOpsAgent.Model.CapabilityConfiguration)(this.Capability[hashKey]));
                 }
             }
+            context.Configuration_Agentspace_RelationshipType = this.Configuration_Agentspace_RelationshipType;
+            context.Configuration_Agentspace_TargetAgentSpaceArn = this.Configuration_Agentspace_TargetAgentSpaceArn;
+            context.Configuration_Agentspace_TargetAgentSpaceDescription = this.Configuration_Agentspace_TargetAgentSpaceDescription;
+            context.Configuration_Agentspace_TargetAgentSpaceName = this.Configuration_Agentspace_TargetAgentSpaceName;
             context.Configuration_Aws_AccountId = this.Configuration_Aws_AccountId;
             context.Configuration_Aws_AccountType = this.Configuration_Aws_AccountType;
             context.Configuration_Aws_AgentElevatedRoleArn = this.Configuration_Aws_AgentElevatedRoleArn;
@@ -1688,6 +1737,61 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
             if (requestConfiguration_configuration_SourceAwsOrg != null)
             {
                 request.Configuration.SourceAwsOrg = requestConfiguration_configuration_SourceAwsOrg;
+                requestConfigurationIsNull = false;
+            }
+            Amazon.DevOpsAgent.Model.AgentSpaceConfiguration requestConfiguration_configuration_Agentspace = null;
+            
+             // populate Agentspace
+            var requestConfiguration_configuration_AgentspaceIsNull = true;
+            requestConfiguration_configuration_Agentspace = new Amazon.DevOpsAgent.Model.AgentSpaceConfiguration();
+            Amazon.DevOpsAgent.AgentSpaceRelationshipType requestConfiguration_configuration_Agentspace_configuration_Agentspace_RelationshipType = null;
+            if (cmdletContext.Configuration_Agentspace_RelationshipType != null)
+            {
+                requestConfiguration_configuration_Agentspace_configuration_Agentspace_RelationshipType = cmdletContext.Configuration_Agentspace_RelationshipType;
+            }
+            if (requestConfiguration_configuration_Agentspace_configuration_Agentspace_RelationshipType != null)
+            {
+                requestConfiguration_configuration_Agentspace.RelationshipType = requestConfiguration_configuration_Agentspace_configuration_Agentspace_RelationshipType;
+                requestConfiguration_configuration_AgentspaceIsNull = false;
+            }
+            System.String requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceArn = null;
+            if (cmdletContext.Configuration_Agentspace_TargetAgentSpaceArn != null)
+            {
+                requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceArn = cmdletContext.Configuration_Agentspace_TargetAgentSpaceArn;
+            }
+            if (requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceArn != null)
+            {
+                requestConfiguration_configuration_Agentspace.TargetAgentSpaceArn = requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceArn;
+                requestConfiguration_configuration_AgentspaceIsNull = false;
+            }
+            System.String requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceDescription = null;
+            if (cmdletContext.Configuration_Agentspace_TargetAgentSpaceDescription != null)
+            {
+                requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceDescription = cmdletContext.Configuration_Agentspace_TargetAgentSpaceDescription;
+            }
+            if (requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceDescription != null)
+            {
+                requestConfiguration_configuration_Agentspace.TargetAgentSpaceDescription = requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceDescription;
+                requestConfiguration_configuration_AgentspaceIsNull = false;
+            }
+            System.String requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceName = null;
+            if (cmdletContext.Configuration_Agentspace_TargetAgentSpaceName != null)
+            {
+                requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceName = cmdletContext.Configuration_Agentspace_TargetAgentSpaceName;
+            }
+            if (requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceName != null)
+            {
+                requestConfiguration_configuration_Agentspace.TargetAgentSpaceName = requestConfiguration_configuration_Agentspace_configuration_Agentspace_TargetAgentSpaceName;
+                requestConfiguration_configuration_AgentspaceIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_Agentspace should be set to null
+            if (requestConfiguration_configuration_AgentspaceIsNull)
+            {
+                requestConfiguration_configuration_Agentspace = null;
+            }
+            if (requestConfiguration_configuration_Agentspace != null)
+            {
+                request.Configuration.Agentspace = requestConfiguration_configuration_Agentspace;
                 requestConfigurationIsNull = false;
             }
             Amazon.DevOpsAgent.Model.MCPServerGrafanaConfiguration requestConfiguration_configuration_Mcpservergrafana = null;
@@ -2418,6 +2522,10 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
             public System.String AgentSpaceId { get; set; }
             public System.String AssociationId { get; set; }
             public Dictionary<System.String, Amazon.DevOpsAgent.Model.CapabilityConfiguration> Capability { get; set; }
+            public Amazon.DevOpsAgent.AgentSpaceRelationshipType Configuration_Agentspace_RelationshipType { get; set; }
+            public System.String Configuration_Agentspace_TargetAgentSpaceArn { get; set; }
+            public System.String Configuration_Agentspace_TargetAgentSpaceDescription { get; set; }
+            public System.String Configuration_Agentspace_TargetAgentSpaceName { get; set; }
             public System.String Configuration_Aws_AccountId { get; set; }
             public Amazon.DevOpsAgent.MonitorAccountType Configuration_Aws_AccountType { get; set; }
             public System.String Configuration_Aws_AgentElevatedRoleArn { get; set; }

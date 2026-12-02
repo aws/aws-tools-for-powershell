@@ -40,6 +40,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AssociateNetworkScopePrincipal" OutputProperty="*" Verb="Add" Noun="NetworkScopePrincipal" ShouldProcessTarget="NetworkScopeId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AssociateTransitGatewayConnectPeer" OutputProperty="TransitGatewayConnectPeerAssociation" Verb="Register" Noun="TransitGatewayConnectPeer" ShouldProcessTarget="TransitGatewayConnectPeerArn" PipelineParameter="TransitGatewayConnectPeerArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -81,6 +85,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateLink" OutputProperty="Link" Verb="New" Noun="Link" ShouldProcessTarget="SiteId" PipelineParameter="SiteId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateNetworkScope" OutputProperty="NetworkScope" Verb="New" Noun="NetworkScope" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -156,6 +164,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteNetworkScope" OutputProperty="NetworkScope" Verb="Remove" Noun="NetworkScope" ShouldProcessTarget="NetworkScopeId" PipelineParameter="NetworkScopeId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeletePeering" OutputProperty="Peering" Verb="Remove" Noun="Peering" ShouldProcessTarget="PeeringId" PipelineParameter="PeeringId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -197,6 +209,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DisassociateLink" OutputProperty="LinkAssociation" Verb="Unregister" Noun="Link" ShouldProcessTarget="LinkId" PipelineParameter="LinkId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateNetworkScopePrincipal" OutputProperty="*" Verb="Remove" Noun="NetworkScopePrincipal" ShouldProcessTarget="NetworkScopeId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -295,6 +311,10 @@
             </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetNetworkScope" OutputProperty="NetworkScope" Verb="Get" Noun="NetworkScope" PipelineParameter="NetworkScopeId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetNetworkTelemetry" OutputProperty="NetworkTelemetry" Verb="Get" Noun="NetworkTelemetry" PipelineParameter="GlobalNetworkId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -383,6 +403,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListCoreNetworkDryRunRoutes" OutputProperty="NetworkRoutes" Verb="Get" Noun="CoreNetworkDryRunRouteList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListCoreNetworkPolicyVersions" OutputProperty="CoreNetworkPolicyVersions" Verb="Get" Noun="CoreNetworkPolicyVersionList" PipelineParameter="CoreNetworkId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -396,6 +420,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListCoreNetworks" OutputProperty="CoreNetworks" Verb="Get" Noun="CoreNetworkList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListNetworkScopePrincipals" OutputProperty="NetworkScopePrincipals" Verb="Get" Noun="NetworkScopePrincipalList" PipelineParameter="NetworkScopeId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListNetworkScopes" OutputProperty="NetworkScopes" Verb="Get" Noun="NetworkScopeList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -451,6 +483,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="StartCoreNetworkPolicyDryRun" OutputProperty="*" Verb="Start" Noun="CoreNetworkPolicyDryRun" ShouldProcessTarget="CoreNetworkId,PolicyVersionId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="StartOrganizationServiceAccessUpdate" OutputProperty="OrganizationStatus" Verb="Start" Noun="OrganizationServiceAccessUpdate" ShouldProcessTarget="Action" PipelineParameter="Action" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -500,6 +536,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateNetworkResourceMetadata" OutputProperty="*" Verb="Update" Noun="NetworkResourceMetadata" ShouldProcessTarget="GlobalNetworkId" PipelineParameter="GlobalNetworkId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateNetworkScope" OutputProperty="NetworkScope" Verb="Update" Noun="NetworkScope" ShouldProcessTarget="NetworkScopeId" PipelineParameter="NetworkScopeId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

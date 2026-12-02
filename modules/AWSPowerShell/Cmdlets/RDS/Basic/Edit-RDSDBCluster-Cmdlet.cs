@@ -203,6 +203,18 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public Amazon.RDS.DatabaseInsightsMode DatabaseInsightsMode { get; set; }
         #endregion
         
+        #region Parameter DBClusterGroupUpgradeWave
+        /// <summary>
+        /// <para>
+        /// <para>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group
+        /// is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order
+        /// of wave number.</para><para>You can set this only for a DB cluster that belongs to a DB cluster group.</para><para>Constraints: Must be a value from 1 to 10.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? DBClusterGroupUpgradeWave { get; set; }
+        #endregion
+        
         #region Parameter DBClusterIdentifier
         /// <summary>
         /// <para>
@@ -938,6 +950,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
                 context.CloudwatchLogsExportConfiguration_EnableLogType = new List<System.String>(this.CloudwatchLogsExportConfiguration_EnableLogType);
             }
             context.CopyTagsToSnapshot = this.CopyTagsToSnapshot;
+            context.DBClusterGroupUpgradeWave = this.DBClusterGroupUpgradeWave;
             context.DBClusterIdentifier = this.DBClusterIdentifier;
             #if MODULAR
             if (this.DBClusterIdentifier == null && ParameterWasBound(nameof(this.DBClusterIdentifier)))
@@ -1078,6 +1091,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.CopyTagsToSnapshot != null)
             {
                 request.CopyTagsToSnapshot = cmdletContext.CopyTagsToSnapshot.Value;
+            }
+            if (cmdletContext.DBClusterGroupUpgradeWave != null)
+            {
+                request.DBClusterGroupUpgradeWave = cmdletContext.DBClusterGroupUpgradeWave.Value;
             }
             if (cmdletContext.DBClusterIdentifier != null)
             {
@@ -1406,6 +1423,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             public List<System.String> CloudwatchLogsExportConfiguration_DisableLogType { get; set; }
             public List<System.String> CloudwatchLogsExportConfiguration_EnableLogType { get; set; }
             public System.Boolean? CopyTagsToSnapshot { get; set; }
+            public System.Int32? DBClusterGroupUpgradeWave { get; set; }
             public System.String DBClusterIdentifier { get; set; }
             public System.String DBClusterInstanceClass { get; set; }
             public System.String DBClusterParameterGroupName { get; set; }

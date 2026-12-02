@@ -1,4 +1,53 @@
-﻿### 5.0.350 (2026-12-01 16:56Z)
+﻿### 5.0.351 (2026-12-02 17:17Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.17.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Relational Database Service
+    * Added cmdlet Add-RDSDBClusterToDBClusterGroup leveraging the AddDBClusterToDBClusterGroup service API.
+    * Added cmdlet Edit-RDSDataGroup leveraging the ModifyDataGroup service API.
+    * Added cmdlet Edit-RDSDBClusterGroup leveraging the ModifyDBClusterGroup service API.
+    * Added cmdlet Get-RDSBranchDetail leveraging the DescribeBranches service API.
+    * Added cmdlet Get-RDSDataGroupDetail leveraging the DescribeDataGroups service API.
+    * Added cmdlet Get-RDSDataGroupRestoreWindowDetail leveraging the DescribeDataGroupRestoreWindows service API.
+    * Added cmdlet Get-RDSDBClusterGroupAutomatedBackupDetail leveraging the DescribeDBClusterGroupAutomatedBackups service API.
+    * Added cmdlet Get-RDSDBClusterGroupAutomatedBackupMemberDetail leveraging the DescribeDBClusterGroupAutomatedBackupMembers service API.
+    * Added cmdlet Get-RDSDBClusterGroupDetail leveraging the DescribeDBClusterGroups service API.
+    * Added cmdlet Get-RDSDBClusterGroupSnapshotDetail leveraging the DescribeDBClusterGroupSnapshots service API.
+    * Added cmdlet Get-RDSDBClusterSnapshotDataGroupDetail leveraging the DescribeDBClusterSnapshotDataGroups service API.
+    * Added cmdlet Move-RDSDataGroup leveraging the MoveDataGroup service API.
+    * Added cmdlet New-RDSBranch leveraging the CreateBranch service API.
+    * Added cmdlet New-RDSDataGroup leveraging the CreateDataGroup service API.
+    * Added cmdlet New-RDSDBClusterGroup leveraging the CreateDBClusterGroup service API.
+    * Added cmdlet New-RDSDBClusterGroupSnapshot leveraging the CreateDBClusterGroupSnapshot service API.
+    * Added cmdlet Remove-RDSBranch leveraging the DeleteBranch service API.
+    * Added cmdlet Remove-RDSDataGroup leveraging the DeleteDataGroup service API.
+    * Added cmdlet Remove-RDSDBClusterFromDBClusterGroup leveraging the RemoveDBClusterFromDBClusterGroup service API.
+    * Added cmdlet Remove-RDSDBClusterGroup leveraging the DeleteDBClusterGroup service API.
+    * Added cmdlet Remove-RDSDBClusterGroupAutomatedBackup leveraging the DeleteDBClusterGroupAutomatedBackup service API.
+    * Added cmdlet Remove-RDSDBClusterGroupSnapshot leveraging the DeleteDBClusterGroupSnapshot service API.
+    * Added cmdlet Restore-RDSDBClusterGroupFromSnapshot leveraging the RestoreDBClusterGroupFromSnapshot service API.
+    * Added cmdlet Restore-RDSDBClusterGroupToPointInTime leveraging the RestoreDBClusterGroupToPointInTime service API.
+    * Added cmdlet Sync-RDSIntegration leveraging the ResyncIntegration service API.
+    * Modified cmdlet Edit-RDSDBCluster: added parameter DBClusterGroupUpgradeWave.
+    * Modified cmdlet Edit-RDSIntegration: added parameter DataRule.
+    * Modified cmdlet New-RDSIntegration: added parameter DataRule.
+    * Modified cmdlet Restore-RDSDBClusterFromSnapshot: added parameter DataGroupRestoreConfiguration.
+    * Modified cmdlet Restore-RDSDBClusterToPointInTime: added parameter DataGroupRestoreConfiguration.
+  * AWS DevOps Agent Service
+    * Modified cmdlet Add-DOPSService: added parameters Configuration_Agentspace_RelationshipType, Configuration_Agentspace_TargetAgentSpaceArn, Configuration_Agentspace_TargetAgentSpaceDescription and Configuration_Agentspace_TargetAgentSpaceName.
+    * Modified cmdlet Register-DOPSService: added parameter ServiceDetails_Agentspace_AssumableRoleArn.
+    * Modified cmdlet Update-DOPSAssociation: added parameters Configuration_Agentspace_RelationshipType, Configuration_Agentspace_TargetAgentSpaceArn, Configuration_Agentspace_TargetAgentSpaceDescription and Configuration_Agentspace_TargetAgentSpaceName.
+  * AWS Network Manager
+    * Added cmdlet Add-NMGRNetworkScopePrincipal leveraging the AssociateNetworkScopePrincipal service API.
+    * Added cmdlet Get-NMGRCoreNetworkDryRunRouteList leveraging the ListCoreNetworkDryRunRoutes service API.
+    * Added cmdlet Get-NMGRNetworkScope leveraging the GetNetworkScope service API.
+    * Added cmdlet Get-NMGRNetworkScopeList leveraging the ListNetworkScopes service API.
+    * Added cmdlet Get-NMGRNetworkScopePrincipalList leveraging the ListNetworkScopePrincipals service API.
+    * Added cmdlet New-NMGRNetworkScope leveraging the CreateNetworkScope service API.
+    * Added cmdlet Remove-NMGRNetworkScope leveraging the DeleteNetworkScope service API.
+    * Added cmdlet Remove-NMGRNetworkScopePrincipal leveraging the DisassociateNetworkScopePrincipal service API.
+    * Added cmdlet Start-NMGRCoreNetworkPolicyDryRun leveraging the StartCoreNetworkPolicyDryRun service API.
+    * Added cmdlet Update-NMGRNetworkScope leveraging the UpdateNetworkScope service API.
+
+### 5.0.350 (2026-12-01 16:56Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.16.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Agent Registry Control
     * Added cmdlet Invoke-AGRCQuarantineRegisteredWorkload leveraging the QuarantineRegisteredWorkload service API.

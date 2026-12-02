@@ -96,20 +96,8 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
-        'Remove-AWSCredentialProfile', 
-        'Invoke-AWSLogin', 
-        'Invoke-AWSLogout', 
-        'New-AWSCredential', 
-        'Set-AWSCredential', 
-        'Clear-AWSCredential', 
-        'Get-AWSCredential', 
-        'Set-AWSSamlEndpoint', 
-        'Set-AWSSamlRoleProfile', 
-        'Get-AWSPublicIpAddressRange', 
         'Get-AWSService', 
         'Get-AWSCmdletName', 
-        'Set-AWSProxy', 
-        'Clear-AWSProxy', 
         'Initialize-AWSDefaultConfiguration', 
         'Clear-AWSDefaultConfiguration', 
         'Get-AWSPowerShellVersion', 
@@ -117,6 +105,22 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Get-AWSSensitiveDataConfiguration', 
         'Set-AWSAutoIterationMode', 
         'Get-AWSAutoIterationMode', 
+        'New-AWSCredential', 
+        'Set-AWSCredential', 
+        'Clear-AWSCredential', 
+        'Get-AWSCredential', 
+        'Set-AWSSamlEndpoint', 
+        'Set-AWSSamlRoleProfile', 
+        'Remove-AWSCredentialProfile', 
+        'Invoke-AWSSSOLogin', 
+        'Initialize-AWSSSOConfiguration', 
+        'Set-AWSSSOSessionConfiguration', 
+        'Invoke-AWSSSOLogout', 
+        'Get-AWSPublicIpAddressRange', 
+        'Set-AWSProxy', 
+        'Clear-AWSProxy', 
+        'Invoke-AWSLogin', 
+        'Invoke-AWSLogout', 
         'Set-DefaultAWSRegion', 
         'Clear-DefaultAWSRegion', 
         'Get-DefaultAWSRegion', 
@@ -128,11 +132,7 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Disable-AWSMetricsLogging', 
         'Get-AWSSigV4Signature', 
         'Get-AWSSigV4SignedRequest', 
-        'Get-AWSSigV4PreSignedURL', 
-        'Invoke-AWSSSOLogin', 
-        'Initialize-AWSSSOConfiguration', 
-        'Set-AWSSSOSessionConfiguration', 
-        'Invoke-AWSSSOLogout')
+        'Get-AWSSigV4PreSignedURL')
 
     # Variables to export from this module
     VariablesToExport = '*'

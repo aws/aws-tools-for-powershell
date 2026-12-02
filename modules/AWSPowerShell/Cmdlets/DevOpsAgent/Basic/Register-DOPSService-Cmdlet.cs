@@ -226,6 +226,17 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         public System.String[] ServiceDetails_Mcpservernewrelic_AuthorizationConfig_ApiKey_ApplicationId { get; set; }
         #endregion
         
+        #region Parameter ServiceDetails_Agentspace_AssumableRoleArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this
+        /// AgentSpace's identity when it calls linked AgentSpaces.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ServiceDetails_Agentspace_AssumableRoleArn { get; set; }
+        #endregion
+        
         #region Parameter ServiceDetails_Mcpserver_AuthorizationConfig_BearerToken_AuthorizationHeader
         /// <summary>
         /// <para>
@@ -1769,6 +1780,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
                 WriteWarning("You are passing $null as a value for parameter Service which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ServiceDetails_Agentspace_AssumableRoleArn = this.ServiceDetails_Agentspace_AssumableRoleArn;
             context.ServiceDetails_Azureidentity_ClientId = this.ServiceDetails_Azureidentity_ClientId;
             context.ServiceDetails_Azureidentity_TenantId = this.ServiceDetails_Azureidentity_TenantId;
             context.ServiceDetails_Azureidentity_WebIdentityRoleArn = this.ServiceDetails_Azureidentity_WebIdentityRoleArn;
@@ -2093,6 +2105,31 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
              // populate ServiceDetails
             var requestServiceDetailsIsNull = true;
             request.ServiceDetails = new Amazon.DevOpsAgent.Model.ServiceDetails();
+            Amazon.DevOpsAgent.Model.AgentSpaceServiceDetails requestServiceDetails_serviceDetails_Agentspace = null;
+            
+             // populate Agentspace
+            var requestServiceDetails_serviceDetails_AgentspaceIsNull = true;
+            requestServiceDetails_serviceDetails_Agentspace = new Amazon.DevOpsAgent.Model.AgentSpaceServiceDetails();
+            System.String requestServiceDetails_serviceDetails_Agentspace_serviceDetails_Agentspace_AssumableRoleArn = null;
+            if (cmdletContext.ServiceDetails_Agentspace_AssumableRoleArn != null)
+            {
+                requestServiceDetails_serviceDetails_Agentspace_serviceDetails_Agentspace_AssumableRoleArn = cmdletContext.ServiceDetails_Agentspace_AssumableRoleArn;
+            }
+            if (requestServiceDetails_serviceDetails_Agentspace_serviceDetails_Agentspace_AssumableRoleArn != null)
+            {
+                requestServiceDetails_serviceDetails_Agentspace.AssumableRoleArn = requestServiceDetails_serviceDetails_Agentspace_serviceDetails_Agentspace_AssumableRoleArn;
+                requestServiceDetails_serviceDetails_AgentspaceIsNull = false;
+            }
+             // determine if requestServiceDetails_serviceDetails_Agentspace should be set to null
+            if (requestServiceDetails_serviceDetails_AgentspaceIsNull)
+            {
+                requestServiceDetails_serviceDetails_Agentspace = null;
+            }
+            if (requestServiceDetails_serviceDetails_Agentspace != null)
+            {
+                request.ServiceDetails.Agentspace = requestServiceDetails_serviceDetails_Agentspace;
+                requestServiceDetailsIsNull = false;
+            }
             Amazon.DevOpsAgent.Model.EventChannelDetails requestServiceDetails_serviceDetails_EventChannel = null;
             
              // populate EventChannel
@@ -4341,6 +4378,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
             public System.String Name { get; set; }
             public System.String PrivateConnectionName { get; set; }
             public Amazon.DevOpsAgent.PostRegisterServiceSupportedService Service { get; set; }
+            public System.String ServiceDetails_Agentspace_AssumableRoleArn { get; set; }
             public System.String ServiceDetails_Azureidentity_ClientId { get; set; }
             public System.String ServiceDetails_Azureidentity_TenantId { get; set; }
             public System.String ServiceDetails_Azureidentity_WebIdentityRoleArn { get; set; }

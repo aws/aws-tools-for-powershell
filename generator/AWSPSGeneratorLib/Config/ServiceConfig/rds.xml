@@ -45,6 +45,10 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="AddDBClusterToDBClusterGroup" Verb="Add" Noun="DBClusterToDBClusterGroup" ShouldProcessTarget="DBClusterGroupIdentifier,DBClusterIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AddRoleToDBCluster" Verb="Add" Noun="RoleToDBCluster" ShouldProcessTarget="DBClusterIdentifier" PositionalParameters="RoleArn" PipelineParameter="DBClusterIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -107,7 +111,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateBranch" OutputProperty="Branch" Verb="New" Noun="Branch" ShouldProcessTarget="BranchName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateCustomDBEngineVersion" OutputProperty="*" Verb="New" Noun="CustomDBEngineVersion" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDataGroup" OutputProperty="DataGroup" Verb="New" Noun="DataGroup" ShouldProcessTarget="DataGroupName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -120,6 +132,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateDBClusterEndpoint" OutputProperty="*" Verb="New" Noun="DBClusterEndpoint" ShouldProcessTarget="DBClusterEndpointIdentifier" PipelineParameter="DBClusterEndpointIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDBClusterGroup" OutputProperty="DBClusterGroup" Verb="New" Noun="DBClusterGroup" ShouldProcessTarget="DBClusterGroupIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDBClusterGroupSnapshot" OutputProperty="DBClusterGroupSnapshot" Verb="New" Noun="DBClusterGroupSnapshot" ShouldProcessTarget="DBClusterGroupSnapshotIdentifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -191,7 +211,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteBranch" OutputProperty="Branch" Verb="Remove" Noun="Branch" ShouldProcessTarget="BranchName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteCustomDBEngineVersion" OutputProperty="*" Verb="Remove" Noun="CustomDBEngineVersion" ShouldProcessTarget="EngineVersion" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDataGroup" OutputProperty="DataGroup" Verb="Remove" Noun="DataGroup" ShouldProcessTarget="DataGroupIdentifier" PipelineParameter="DataGroupIdentifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -204,6 +232,18 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteDBClusterEndpoint" OutputProperty="*" Verb="Remove" Noun="DBClusterEndpoint" ShouldProcessTarget="DBClusterEndpointIdentifier" PipelineParameter="DBClusterEndpointIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDBClusterGroup" OutputProperty="DBClusterGroup" Verb="Remove" Noun="DBClusterGroup" ShouldProcessTarget="DBClusterGroupIdentifier" PipelineParameter="DBClusterGroupIdentifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDBClusterGroupAutomatedBackup" OutputProperty="DBClusterGroupAutomatedBackup" Verb="Remove" Noun="DBClusterGroupAutomatedBackup" ShouldProcessTarget="DBClusterGroupResourceId" PipelineParameter="DBClusterGroupResourceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDBClusterGroupSnapshot" OutputProperty="DBClusterGroupSnapshot" Verb="Remove" Noun="DBClusterGroupSnapshot" ShouldProcessTarget="DBClusterGroupSnapshotIdentifier" PipelineParameter="DBClusterGroupSnapshotIdentifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -283,7 +323,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeBranches" OutputProperty="Branches" Verb="Get" Noun="BranchDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeCertificates" OutputProperty="Certificates" Verb="Get" Noun="Certificate" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-RDSCertificates">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDataGroupRestoreWindows" OutputProperty="DataGroupRestoreWindows" Verb="Get" Noun="DataGroupRestoreWindowDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDataGroups" OutputProperty="DataGroups" Verb="Get" Noun="DataGroupDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -303,6 +355,22 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDBClusterGroupAutomatedBackupMembers" OutputProperty="DBClusterGroupAutomatedBackupMembers" Verb="Get" Noun="DBClusterGroupAutomatedBackupMemberDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDBClusterGroupAutomatedBackups" OutputProperty="DBClusterGroupAutomatedBackups" Verb="Get" Noun="DBClusterGroupAutomatedBackupDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDBClusterGroups" OutputProperty="DBClusterGroups" Verb="Get" Noun="DBClusterGroupDetail" PipelineParameter="DBClusterGroupIdentifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDBClusterGroupSnapshots" OutputProperty="DBClusterGroupSnapshots" Verb="Get" Noun="DBClusterGroupSnapshotDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DescribeDBClusterParameterGroups" OutputProperty="DBClusterParameterGroups" Verb="Get" Noun="DBClusterParameterGroup" PipelineParameter="DBClusterParameterGroupName" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />
@@ -316,6 +384,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeDBClusterSnapshotAttributes" OutputProperty="DBClusterSnapshotAttributesResult" Verb="Get" Noun="DBClusterSnapshotAttribute" PipelineParameter="DBClusterSnapshotIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeDBClusterSnapshotDataGroups" OutputProperty="DBClusterSnapshotDataGroups" Verb="Get" Noun="DBClusterSnapshotDataGroupDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -511,6 +583,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ModifyDataGroup" OutputProperty="DataGroup" Verb="Edit" Noun="DataGroup" ShouldProcessTarget="DataGroupIdentifier" PipelineParameter="DataGroupIdentifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ModifyDBCapacityReservation" OutputProperty="DBCapacityReservation" Verb="Edit" Noun="DBCapacityReservation" ShouldProcessTarget="DBCapacityReservationIdentifier" PipelineParameter="DBCapacityReservationIdentifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -520,6 +596,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ModifyDBClusterEndpoint" OutputProperty="*" Verb="Edit" Noun="DBClusterEndpoint" ShouldProcessTarget="DBClusterEndpointIdentifier" PipelineParameter="DBClusterEndpointIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ModifyDBClusterGroup" OutputProperty="DBClusterGroup" Verb="Edit" Noun="DBClusterGroup" ShouldProcessTarget="DBClusterGroupIdentifier" PipelineParameter="DBClusterGroupIdentifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -591,6 +671,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="MoveDataGroup" OutputProperty="DataGroup" Verb="Move" Noun="DataGroup" ShouldProcessTarget="DataGroupIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PromoteReadReplica" OutputProperty="DBInstance" Verb="Convert" Noun="ReadReplicaToStandalone" ShouldProcessTarget="DBInstanceIdentifier" PipelineParameter="DBInstanceIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -616,6 +700,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RegisterDBProxyTargets" OutputProperty="DBProxyTargets" Verb="Register" Noun="DBProxyTarget" ShouldProcessTarget="DBProxyName" PipelineParameter="DBProxyName" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RemoveDBClusterFromDBClusterGroup" Verb="Remove" Noun="DBClusterFromDBClusterGroup" ShouldProcessTarget="DBClusterGroupIdentifier,DBClusterIdentifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -655,6 +743,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="RestoreDBClusterGroupFromSnapshot" OutputProperty="DBClusterGroup" Verb="Restore" Noun="DBClusterGroupFromSnapshot" ShouldProcessTarget="DBClusterGroupIdentifier,DBClusterGroupSnapshotIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RestoreDBClusterGroupToPointInTime" OutputProperty="DBClusterGroup" Verb="Restore" Noun="DBClusterGroupToPointInTime" ShouldProcessTarget="DBClusterGroupIdentifier" PipelineParameter="DBClusterGroupIdentifier" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="RestoreDBClusterToPointInTime" OutputProperty="DBCluster" Verb="Restore" Noun="DBClusterToPointInTime" ShouldProcessTarget="DBClusterIdentifier" PipelineParameter="DBClusterIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -668,6 +764,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="RestoreDBInstanceToPointInTime" OutputProperty="DBInstance" Verb="Restore" Noun="DBInstanceToPointInTime" ShouldProcessTarget="SourceDBInstanceIdentifier" PositionalParameters="TargetDBInstanceIdentifier" PipelineParameter="SourceDBInstanceIdentifier" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ResyncIntegration" OutputProperty="*" Verb="Sync" Noun="Integration" ShouldProcessTarget="IntegrationIdentifier" PipelineParameter="IntegrationIdentifier" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

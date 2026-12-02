@@ -80,6 +80,16 @@ $DOPS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.DevOpsAgent.AgentSpaceRelationshipType
+        {
+            ($_ -eq "Add-DOPSService/Configuration_Agentspace_RelationshipType") -Or
+            ($_ -eq "Update-DOPSAssociation/Configuration_Agentspace_RelationshipType")
+        }
+        {
+            $v = "consumer","dependency","lead","member"
+            break
+        }
+
         # Amazon.DevOpsAgent.ApprovalActionType
         {
             ($_ -eq "Update-DOPSApprovalAction/Action") -Or
@@ -209,7 +219,7 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.PostRegisterServiceSupportedService
         "Register-DOPSService/Service"
         {
-            $v = "azureidentity","dynatrace","eventChannel","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","pagerduty","remoteagent","remoteagentsigv4","servicenow"
+            $v = "agentspace","azureidentity","dynatrace","eventChannel","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","pagerduty","remoteagent","remoteagentsigv4","servicenow"
             break
         }
 
@@ -254,7 +264,7 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.Service
         "Get-DOPSServiceList/FilterServiceType"
         {
-            $v = "azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","msteams","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
+            $v = "agentspace","azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","msteams","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
             break
         }
 
@@ -331,6 +341,7 @@ $DOPS_map = @{
     "AuthFlow"=@("Disable-DOPSOperatorApp","Enable-DOPSOperatorApp")
     "AwsSourceMode"=@("New-DOPSAgentSpace","Update-DOPSAgentSpace")
     "Condition_Schedule_Spec_TimeRange_Recurrence_Weekly_DayOfWeek"=@("New-DOPSTrigger")
+    "Configuration_Agentspace_RelationshipType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Aws_AccountType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Aws_AgentElevatedRoleArnStatus"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Github_OwnerType"=@("Add-DOPSService","Update-DOPSAssociation")

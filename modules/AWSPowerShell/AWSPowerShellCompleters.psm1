@@ -18392,8 +18392,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18854,8 +18854,8 @@ $CSD_SelectCompleters = {
 
 $CSD_SelectMap = @{
     "Select"=@("Get-CSDSuggestion",
-               "Search-CSDDocument",
-               "Write-CSDDocument")
+               "Write-CSDDocument",
+               "Search-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -30989,6 +30989,16 @@ $DOPS_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.DevOpsAgent.AgentSpaceRelationshipType
+        {
+            ($_ -eq "Add-DOPSService/Configuration_Agentspace_RelationshipType") -Or
+            ($_ -eq "Update-DOPSAssociation/Configuration_Agentspace_RelationshipType")
+        }
+        {
+            $v = "consumer","dependency","lead","member"
+            break
+        }
+
         # Amazon.DevOpsAgent.ApprovalActionType
         {
             ($_ -eq "Update-DOPSApprovalAction/Action") -Or
@@ -31118,7 +31128,7 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.PostRegisterServiceSupportedService
         "Register-DOPSService/Service"
         {
-            $v = "azureidentity","dynatrace","eventChannel","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","pagerduty","remoteagent","remoteagentsigv4","servicenow"
+            $v = "agentspace","azureidentity","dynatrace","eventChannel","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","pagerduty","remoteagent","remoteagentsigv4","servicenow"
             break
         }
 
@@ -31163,7 +31173,7 @@ $DOPS_Completers = {
         # Amazon.DevOpsAgent.Service
         "Get-DOPSServiceList/FilterServiceType"
         {
-            $v = "azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","msteams","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
+            $v = "agentspace","azure","azuredevops","azureidentity","dynatrace","eventChannel","github","gitlab","mcpserver","mcpserverdatadog","mcpservergrafana","mcpservernewrelic","mcpserversigv4","mcpserversplunk","msteams","pagerduty","remoteagent","remoteagentsigv4","servicenow","slack"
             break
         }
 
@@ -31240,6 +31250,7 @@ $DOPS_map = @{
     "AuthFlow"=@("Disable-DOPSOperatorApp","Enable-DOPSOperatorApp")
     "AwsSourceMode"=@("New-DOPSAgentSpace","Update-DOPSAgentSpace")
     "Condition_Schedule_Spec_TimeRange_Recurrence_Weekly_DayOfWeek"=@("New-DOPSTrigger")
+    "Configuration_Agentspace_RelationshipType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Aws_AccountType"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Aws_AgentElevatedRoleArnStatus"=@("Add-DOPSService","Update-DOPSAssociation")
     "Configuration_Github_OwnerType"=@("Add-DOPSService","Update-DOPSAssociation")
@@ -34246,11 +34257,11 @@ $DDB_SelectMap = @{
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
                "Add-DDBKeySchema",
-               "New-DDBTableSchema",
                "ConvertTo-DDBItem",
-               "ConvertFrom-DDBItem",
                "New-DDBTable",
-               "Add-DDBIndexSchema")
+               "Add-DDBIndexSchema",
+               "New-DDBTableSchema",
+               "ConvertFrom-DDBItem")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -68342,6 +68353,13 @@ $NMGR_Completers = {
             break
         }
 
+        # Amazon.NetworkManager.NetworkScopeAccessMode
+        "New-NMGRNetworkScope/AccessMode"
+        {
+            $v = "ACCOUNTS","ORGANIZATIONS"
+            break
+        }
+
         # Amazon.NetworkManager.PeeringState
         "Get-NMGRPeeringList/State"
         {
@@ -68379,6 +68397,7 @@ $NMGR_Completers = {
 }
 
 $NMGR_map = @{
+    "AccessMode"=@("New-NMGRNetworkScope")
     "Alias"=@("Get-NMGRCoreNetworkPolicy")
     "AttachmentType"=@("Get-NMGRAttachmentList")
     "NatGatewaySupport"=@("New-NMGRConnectAttachment","New-NMGRDirectConnectGatewayAttachment","New-NMGRSiteToSiteVpnAttachment","New-NMGRVpcAttachment","Update-NMGRAttachmentNatConfiguration")
@@ -68443,6 +68462,7 @@ $NMGR_SelectMap = @{
                "Add-NMGRContextStore",
                "Register-NMGRCustomerGateway",
                "Register-NMGRLink",
+               "Add-NMGRNetworkScopePrincipal",
                "Register-NMGRTransitGatewayConnectPeer",
                "New-NMGRConnectAttachment",
                "New-NMGRConnection",
@@ -68454,6 +68474,7 @@ $NMGR_SelectMap = @{
                "New-NMGRDirectConnectGatewayAttachment",
                "New-NMGRGlobalNetwork",
                "New-NMGRLink",
+               "New-NMGRNetworkScope",
                "New-NMGRSite",
                "New-NMGRSiteToSiteVpnAttachment",
                "New-NMGRSseConnect",
@@ -68472,6 +68493,7 @@ $NMGR_SelectMap = @{
                "Remove-NMGRDevice",
                "Remove-NMGRGlobalNetwork",
                "Remove-NMGRLink",
+               "Remove-NMGRNetworkScope",
                "Remove-NMGRPeering",
                "Remove-NMGRResourcePolicy",
                "Remove-NMGRSite",
@@ -68483,6 +68505,7 @@ $NMGR_SelectMap = @{
                "Unregister-NMGRContextStore",
                "Unregister-NMGRCustomerGateway",
                "Unregister-NMGRLink",
+               "Remove-NMGRNetworkScopePrincipal",
                "Unregister-NMGRTransitGatewayConnectPeer",
                "Enable-NMGRCoreNetworkChangeSet",
                "Get-NMGRConnectAttachment",
@@ -68505,6 +68528,7 @@ $NMGR_SelectMap = @{
                "Get-NMGRNetworkResourceRelationship",
                "Get-NMGRNetworkResource",
                "Get-NMGRNetworkRoute",
+               "Get-NMGRNetworkScope",
                "Get-NMGRNetworkTelemetry",
                "Get-NMGRResourcePolicy",
                "Get-NMGRRouteAnalysis",
@@ -68527,10 +68551,13 @@ $NMGR_SelectMap = @{
                "Get-NMGRContextList",
                "Get-NMGRContextStoreAssociationList",
                "Get-NMGRContextStoreList",
+               "Get-NMGRCoreNetworkDryRunRouteList",
                "Get-NMGRCoreNetworkPolicyVersionList",
                "Get-NMGRCoreNetworkPrefixListAssociationList",
                "Get-NMGRCoreNetworkRoutingInformationList",
                "Get-NMGRCoreNetworkList",
+               "Get-NMGRNetworkScopePrincipalList",
+               "Get-NMGRNetworkScopeList",
                "Get-NMGROrganizationServiceAccessStatusList",
                "Get-NMGRPeeringList",
                "Get-NMGRSseConnectList",
@@ -68544,6 +68571,7 @@ $NMGR_SelectMap = @{
                "Deny-NMGRAttachment",
                "Remove-NMGRAttachmentRoutingPolicyLabel",
                "Restore-NMGRCoreNetworkPolicyVersion",
+               "Start-NMGRCoreNetworkPolicyDryRun",
                "Start-NMGROrganizationServiceAccessUpdate",
                "Start-NMGRRouteAnalysis",
                "Add-NMGRResourceTag",
@@ -68557,6 +68585,7 @@ $NMGR_SelectMap = @{
                "Update-NMGRGlobalNetwork",
                "Update-NMGRLink",
                "Update-NMGRNetworkResourceMetadata",
+               "Update-NMGRNetworkScope",
                "Update-NMGRSite",
                "Update-NMGRSseConnect",
                "Update-NMGRVpcAttachment")
@@ -81571,6 +81600,13 @@ $RDS_Completers = {
             break
         }
 
+        # Amazon.RDS.DBClusterGroupSnapshotType
+        "Get-RDSDBClusterGroupSnapshotDetail/SnapshotType"
+        {
+            $v = "automated","awsbackup","manual"
+            break
+        }
+
         # Amazon.RDS.DBProxyEndpointTargetRole
         "New-RDSDBProxyEndpoint/TargetRole"
         {
@@ -81598,7 +81634,11 @@ $RDS_Completers = {
         # Amazon.RDS.EndpointNetworkType
         {
             ($_ -eq "New-RDSDBProxy/EndpointNetworkType") -Or
-            ($_ -eq "New-RDSDBProxyEndpoint/EndpointNetworkType")
+            ($_ -eq "New-RDSDBProxyEndpoint/EndpointNetworkType") -Or
+            ($_ -eq "Edit-RDSDBClusterGroup/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "New-RDSDBClusterGroup/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "Restore-RDSDBClusterGroupFromSnapshot/RoutingEndpointConfiguration_NetworkType") -Or
+            ($_ -eq "Restore-RDSDBClusterGroupToPointInTime/RoutingEndpointConfiguration_NetworkType")
         }
         {
             $v = "DUAL","IPV4","IPV6"
@@ -81631,6 +81671,13 @@ $RDS_Completers = {
             break
         }
 
+        # Amazon.RDS.MoveDataGroupOperation
+        "Move-RDSDataGroup/MoveOperation"
+        {
+            $v = "cancel-move","execute-move","prepare-move"
+            break
+        }
+
         # Amazon.RDS.ReplicaMode
         {
             ($_ -eq "New-RDSDBCluster/RdsCustomClusterConfiguration_ReplicaMode") -Or
@@ -81647,7 +81694,7 @@ $RDS_Completers = {
         # Amazon.RDS.SourceType
         "Get-RDSEvent/SourceType"
         {
-            $v = "blue-green-deployment","custom-engine-version","db-cluster","db-cluster-snapshot","db-instance","db-parameter-group","db-proxy","db-security-group","db-shard-group","db-snapshot","zero-etl"
+            $v = "blue-green-deployment","custom-engine-version","data-group","db-cluster","db-cluster-group","db-cluster-group-snapshot","db-cluster-snapshot","db-instance","db-parameter-group","db-proxy","db-security-group","db-shard-group","db-snapshot","integration-s3tables","zero-etl"
             break
         }
 
@@ -81677,8 +81724,11 @@ $RDS_map = @{
     "EngineFamily"=@("New-RDSDBProxy")
     "MasterUserAuthenticationType"=@("Edit-RDSDBCluster","Edit-RDSDBInstance","New-RDSDBCluster","New-RDSDBInstance")
     "Mode"=@("Start-RDSActivityStream")
+    "MoveOperation"=@("Move-RDSDataGroup")
     "RdsCustomClusterConfiguration_ReplicaMode"=@("New-RDSDBCluster","Restore-RDSDBClusterFromSnapshot","Restore-RDSDBClusterToPointInTime")
     "ReplicaMode"=@("Edit-RDSDBInstance","New-RDSDBInstanceReadReplica")
+    "RoutingEndpointConfiguration_NetworkType"=@("Edit-RDSDBClusterGroup","New-RDSDBClusterGroup","Restore-RDSDBClusterGroupFromSnapshot","Restore-RDSDBClusterGroupToPointInTime")
+    "SnapshotType"=@("Get-RDSDBClusterGroupSnapshotDetail")
     "SourceType"=@("Get-RDSEvent","Get-RDSExportTask")
     "Status"=@("Edit-RDSCustomDBEngineVersion")
     "TargetConnectionNetworkType"=@("New-RDSDBProxy")
@@ -81735,7 +81785,8 @@ $RDS_SelectCompleters = {
 }
 
 $RDS_SelectMap = @{
-    "Select"=@("Add-RDSRoleToDBCluster",
+    "Select"=@("Add-RDSDBClusterToDBClusterGroup",
+               "Add-RDSRoleToDBCluster",
                "Add-RDSRoleToDBInstance",
                "Add-RDSSourceIdentifierToSubscription",
                "Add-RDSTagsToResource",
@@ -81750,10 +81801,14 @@ $RDS_SelectMap = @{
                "Copy-RDSDBSnapshot",
                "Copy-RDSOptionGroup",
                "New-RDSBlueGreenDeployment",
+               "New-RDSBranch",
                "New-RDSCustomDBEngineVersion",
+               "New-RDSDataGroup",
                "New-RDSDBCapacityReservation",
                "New-RDSDBCluster",
                "New-RDSDBClusterEndpoint",
+               "New-RDSDBClusterGroup",
+               "New-RDSDBClusterGroupSnapshot",
                "New-RDSDBClusterParameterGroup",
                "New-RDSDBClusterSnapshot",
                "New-RDSDBInstance",
@@ -81771,10 +81826,15 @@ $RDS_SelectMap = @{
                "New-RDSOptionGroup",
                "New-RDSTenantDatabase",
                "Remove-RDSBlueGreenDeployment",
+               "Remove-RDSBranch",
                "Remove-RDSCustomDBEngineVersion",
+               "Remove-RDSDataGroup",
                "Remove-RDSDBCluster",
                "Remove-RDSDBClusterAutomatedBackup",
                "Remove-RDSDBClusterEndpoint",
+               "Remove-RDSDBClusterGroup",
+               "Remove-RDSDBClusterGroupAutomatedBackup",
+               "Remove-RDSDBClusterGroupSnapshot",
                "Remove-RDSDBClusterParameterGroup",
                "Remove-RDSDBClusterSnapshot",
                "Remove-RDSDBInstance",
@@ -81794,15 +81854,23 @@ $RDS_SelectMap = @{
                "Unregister-RDSDBProxyTarget",
                "Get-RDSAccountAttribute",
                "Get-RDSBlueGreenDeployment",
+               "Get-RDSBranchDetail",
                "Get-RDSCertificate",
+               "Get-RDSDataGroupRestoreWindowDetail",
+               "Get-RDSDataGroupDetail",
                "Get-RDSDBCapacityReservationDetail",
                "Get-RDSDBClusterAutomatedBackup",
                "Get-RDSDBClusterBacktrackList",
                "Get-RDSDBClusterEndpoint",
+               "Get-RDSDBClusterGroupAutomatedBackupMemberDetail",
+               "Get-RDSDBClusterGroupAutomatedBackupDetail",
+               "Get-RDSDBClusterGroupDetail",
+               "Get-RDSDBClusterGroupSnapshotDetail",
                "Get-RDSDBClusterParameterGroup",
                "Get-RDSDBClusterParameter",
                "Get-RDSDBCluster",
                "Get-RDSDBClusterSnapshotAttribute",
+               "Get-RDSDBClusterSnapshotDataGroupDetail",
                "Get-RDSDBClusterSnapshot",
                "Get-RDSDBEngineVersion",
                "Get-RDSDBInstanceAutomatedBackup",
@@ -81850,9 +81918,11 @@ $RDS_SelectMap = @{
                "Edit-RDSCertificate",
                "Edit-RDSCurrentDBClusterCapacity",
                "Edit-RDSCustomDBEngineVersion",
+               "Edit-RDSDataGroup",
                "Edit-RDSDBCapacityReservation",
                "Edit-RDSDBCluster",
                "Edit-RDSDBClusterEndpoint",
+               "Edit-RDSDBClusterGroup",
                "Edit-RDSDBClusterParameterGroup",
                "Edit-RDSDBClusterSnapshotAttribute",
                "Edit-RDSDBInstance",
@@ -81870,6 +81940,7 @@ $RDS_SelectMap = @{
                "Edit-RDSIntegration",
                "Edit-RDSOptionGroup",
                "Edit-RDSTenantDatabase",
+               "Move-RDSDataGroup",
                "Convert-RDSReadReplicaToStandalone",
                "Convert-RDSReadReplicaDBCluster",
                "New-RDSReservedDBInstancesOfferingPurchase",
@@ -81877,6 +81948,7 @@ $RDS_SelectMap = @{
                "Restart-RDSDBInstance",
                "Restart-RDSDBShardGroup",
                "Register-RDSDBProxyTarget",
+               "Remove-RDSDBClusterFromDBClusterGroup",
                "Remove-RDSFromGlobalCluster",
                "Remove-RDSRoleFromDBCluster",
                "Remove-RDSRoleFromDBInstance",
@@ -81886,10 +81958,13 @@ $RDS_SelectMap = @{
                "Reset-RDSDBParameterGroup",
                "Restore-RDSDBClusterFromS3",
                "Restore-RDSDBClusterFromSnapshot",
+               "Restore-RDSDBClusterGroupFromSnapshot",
+               "Restore-RDSDBClusterGroupToPointInTime",
                "Restore-RDSDBClusterToPointInTime",
                "Restore-RDSDBInstanceFromDBSnapshot",
                "Restore-RDSDBInstanceFromS3",
                "Restore-RDSDBInstanceToPointInTime",
+               "Sync-RDSIntegration",
                "Revoke-RDSDBSecurityGroupIngress",
                "Start-RDSActivityStream",
                "Start-RDSDBCluster",
@@ -86494,18 +86569,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Copy-S3Object",
-               "Remove-S3Object",
-               "Write-S3Object",
-               "New-S3Bucket",
-               "Get-S3MultipartUpload",
-               "Remove-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Mount-S3PSDrive",
-               "Read-S3Object",
+               "Get-S3PreSignedURL",
                "Remove-S3MultipartUpload",
                "Test-S3Bucket",
-               "Get-S3PreSignedURL")
+               "Dismount-S3PSDrive",
+               "Remove-S3Object",
+               "Mount-S3PSDrive",
+               "Copy-S3Object",
+               "Write-S3Object",
+               "Remove-S3Bucket",
+               "Read-S3Object",
+               "Get-S3MultipartUpload",
+               "New-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
