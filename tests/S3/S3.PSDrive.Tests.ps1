@@ -996,11 +996,12 @@ Describe -Tag "Smoke" "S3 PowerShell drive provider" {
             Dismount-S3PSDrive -Name PSTestGoodSC
         }
         # Mounting an SSO profile whose token is expired/absent must surface the SAME guided message the
-        # S3 cmdlets give ("...run Invoke-AWSSSOLogin") rather than the raw SDK "No valid SSO Token could
-        # be found." / a generic NewDriveFailed. The provider calls the public
-        # SettingsStore.ThrowIfSsoLoginRequired up front (mirrors ServiceCmdlet.ValidateSSOToken).
+        # S3 cmdlets give ("...run Invoke-AWSSSOLogin") rather than a generic NewDriveFailed. The mount
+        # lets the SDK report the expired sign-in, and adds the cmdlet that signs in again
+        # (SettingsStore.GetCredentialRemediationHint) to the error record's ErrorDetails, which is the
+        # message PowerShell displays.
         # Reproduces without a real SSO account via a throwaway AWS_CONFIG_FILE with an uncached SSO
-        # profile - IsSsoLoginRequiredAsync returns true when the token cache is empty.
+        # profile - the SDK raises a non-recoverable credentials error when the token cache is empty.
         #
         # Runs in a CHILD pwsh with AWS_CONFIG_FILE preset: the SDK caches the config-file location
         # process-wide at first resolution, and this suite already resolved credentials (the shared
@@ -1038,7 +1039,11 @@ Import-Module $ModulePath -WarningAction SilentlyContinue
 $ev = $null
 Mount-S3PSDrive -Name PSTestSso -ProfileName probe-sso -Region us-east-1 -ErrorVariable ev -ErrorAction SilentlyContinue
 if (Get-PSDrive -Name PSTestSso -ErrorAction SilentlyContinue) { "MOUNT_SUCCEEDED" }
-elseif ($ev -and $ev.Count -gt 0) { "MOUNT_ERROR: " + $ev[0].Exception.Message }
+elseif ($ev -and $ev.Count -gt 0) {
+    # ErrorDetails carries the message PowerShell displays, with the sign-in cmdlet added.
+    $message = if ($ev[0].ErrorDetails) { $ev[0].ErrorDetails.Message } else { $ev[0].Exception.Message }
+    "MOUNT_ERROR: " + $message
+}
 else { "NO_ERROR_NO_DRIVE" }
 '@
             $childFile = Join-Path $cfgDir 'child.ps1'

@@ -861,7 +861,6 @@ namespace Amazon.PowerShell.Common
                         // Setting SupportsGettingNewToken to false ensures that the sso login flow is not initiated when
                         // sso token has expired.
                         ssoAWSCredentials.Options.SupportsGettingNewToken = false;
-                        ValidateSSOToken(ssoAWSCredentials);
                     }
                 }
                 else
@@ -912,24 +911,6 @@ namespace Amazon.PowerShell.Common
             if (_ExecuteWithAnonymousCredentials)
                 return null;
             return SettingsStore.GetCredentialRemediationHint(_CurrentCredentials, _CurrentCredentialsProfileName, error);
-        }
-
-        private void ValidateSSOToken(SSOAWSCredentials ssoAWSCredentials)
-        {
-            if (SettingsStore.HasValidCachedCredentials(ssoAWSCredentials))
-                return;
-
-            var ssoTokenManagerGetTokenOptions = SSOUtils.BuildSSOTokenManagerGetTokenOptions(ssoAWSCredentials, supportsGettingNewToken: false, ssoVerificationCallback: null);
-
-            bool isLoginRequired = SSOUtils.IsSsoLoginRequiredAsync(ssoTokenManagerGetTokenOptions).GetAwaiter().GetResult();
-            if (isLoginRequired)
-            {
-                string message = $"SSO Token has expired. Please login by running Invoke-AWSSSOLogin.";
-                this.ThrowTerminatingError(new ErrorRecord(new UnauthorizedAccessException(message),
-                                                            "UnauthorizedAccessException",
-                                                            ErrorCategory.PermissionDenied,
-                                                            this));
-            }
         }
     }
 

@@ -60,11 +60,11 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 creds = ResolveCredentials(dp, out sourceProfileName,
                     out var sourceProfileLocation);   // may be null -> SDK default chain
 
-                // For an SSO profile with an expired token, surface the guided
-                // "run Invoke-AWSSSOLogin" error up front (as the S3 cmdlets do) instead of letting
-                // ValidateRoot's ListBuckets fail with a raw SDK message that NewDrive's catch would
-                // then flatten into a generic "NewDriveFailed". No-op for non-SSO credentials.
-                Amazon.PowerShell.Common.SettingsStore.ThrowIfSsoLoginRequired(creds);
+                // As in the S3 cmdlets, mounting never starts the interactive sign-in flow. An SSO
+                // session that has expired surfaces from the SDK when the mount's first call needs
+                // credentials, and the catch below adds the cmdlet that signs in again.
+                if (creds is SSOAWSCredentials ssoCredentials)
+                    ssoCredentials.Options.SupportsGettingNewToken = false;
 
                 var client = creds != null
                     ? new AmazonS3Client(creds, region)

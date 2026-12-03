@@ -121,6 +121,12 @@ source_profile = base
 
 [login]
 login_session = arn:aws:iam::123456789012:user/pcc-$([guid]::NewGuid().ToString("N"))
+
+[sso]
+sso_start_url = https://pcc-$([guid]::NewGuid().ToString("N")).awsapps.com/start
+sso_region = us-east-1
+sso_account_id = 123456789012
+sso_role_name = ReadOnly
 "@
     }
 
@@ -231,6 +237,27 @@ Describe -Tag "Smoke" "CredentialRemediationHint" {
         $errorRecord | Should -Not -BeNullOrEmpty
         $errorRecord.Exception.InnerException | Should -BeOfType ([Amazon.Runtime.AmazonNonRecoverableCredentialsException])
         $errorRecord.FullyQualifiedErrorId | Should -BeLike "Amazon.Runtime.AmazonNonRecoverableCredentialsException*"
+    }
+
+    It "tells the user to run Invoke-AWSSSOLogin when an IAM Identity Center profile has no cached sign-in" {
+        { Get-STSCallerIdentity -ProfileName sso -ProfileLocation $profileLocation -Region us-east-1 } |
+            Should -Throw "*Run Invoke-AWSSSOLogin -ProfileName sso to sign in again.*"
+    }
+
+    It "reports the sign-in error from the SDK instead of checking the token before the request" {
+        # The cmdlet no longer reads the token cache itself: the error comes from the SDK, which keeps
+        # using valid cached credentials and raises this only when it has to refresh them.
+        $errorRecord = $null
+        try {
+            Get-STSCallerIdentity -ProfileName sso -ProfileLocation $profileLocation -Region us-east-1
+        }
+        catch {
+            $errorRecord = $_
+        }
+
+        $errorRecord | Should -Not -BeNullOrEmpty
+        $errorRecord.Exception.InnerException | Should -BeOfType ([Amazon.Runtime.AmazonNonRecoverableCredentialsException])
+        $errorRecord.Exception.Message | Should -Not -BeLike "*Please login by running*"
     }
 
     It "adds no hint to errors from static keys" {

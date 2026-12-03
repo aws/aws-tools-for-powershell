@@ -860,47 +860,6 @@ namespace Amazon.PowerShell.Common
             return new CredentialProfileStoreChain(profileLocation).TryGetProfile(name, out profile);
         }
 
-        /// <summary>
-        /// If <paramref name="credentials"/> are SSO credentials whose cached token has expired and
-        /// cannot be refreshed without an interactive login, throws an
-        /// <see cref="UnauthorizedAccessException"/> carrying the same guided message the service
-        /// cmdlets use ("SSO Token has expired. Please login by running Invoke-AWSSSOLogin."). A no-op
-        /// for any other credential type, and while the provider holds credentials that are still valid.
-        /// SupportsGettingNewToken is forced off first so this only validates the cached token and never
-        /// starts an interactive login flow.
-        ///
-        /// Mirrors ServiceCmdlet.ValidateSSOToken so callers outside the cmdlet base classes - notably
-        /// the S3 PSDrive provider, which lives in a separate assembly (AWS.Tools.S3) and cannot reach
-        /// the internal SSOUtils - surface the same actionable error instead of a raw SDK failure.
-        /// </summary>
-        public static void ThrowIfSsoLoginRequired(AWSCredentials credentials)
-        {
-            if (!(credentials is SSOAWSCredentials ssoCredentials))
-                return;
-
-            // Never initiate the interactive login flow from here; only validate the cached token.
-            ssoCredentials.Options.SupportsGettingNewToken = false;
-
-            if (HasValidCachedCredentials(ssoCredentials))
-                return;
-
-            var options = Internal.SSOUtils.BuildSSOTokenManagerGetTokenOptions(
-                ssoCredentials, supportsGettingNewToken: false, ssoVerificationCallback: null);
-            if (Internal.SSOUtils.IsSsoLoginRequiredAsync(options).GetAwaiter().GetResult())
-                throw new UnauthorizedAccessException(
-                    "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.");
-        }
-
-        /// <summary>
-        /// True if the provider already holds credentials that are still valid. The SDK uses them until they
-        /// need a refresh, and raises a non-recoverable error then if the sign-in can't be refreshed, so the
-        /// SSO token check is skipped while they're valid.
-        /// </summary>
-        public static bool HasValidCachedCredentials(RefreshingAWSCredentials credentials)
-        {
-            return credentials?.Expiration is DateTime expiration && expiration > AWSSDKUtils.CorrectedUtcNow;
-        }
-
         // Bounds the walks over inner exceptions and assume-role source credentials.
         private const int MaxRemediationSearchDepth = 8;
 
@@ -931,6 +890,10 @@ namespace Amazon.PowerShell.Common
                     command = "Invoke-AWSSSOLogin";
                 else if (root is LoginAWSCredentials)
                     command = "Invoke-AWSLogin";
+                else
+                    // the credentials themselves don't sign in, but the profile may: a bearer token for an
+                    // SSO profile expires the same way, and the error then comes from the token provider
+                    command = GetSignInCommandForProfile(profileName);
             }
             else
             {
