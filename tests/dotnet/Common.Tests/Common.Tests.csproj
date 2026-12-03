@@ -26,4 +26,22 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SSOOIDC">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SSOOIDC.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SSO">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SSO.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Signin">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.Signin.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SecurityToken">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SecurityToken.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>

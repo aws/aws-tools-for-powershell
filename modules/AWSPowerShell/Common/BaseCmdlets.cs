@@ -72,7 +72,27 @@ namespace Amazon.PowerShell.Common
             if (e is ArgumentException)
                 ThrowArgumentError(e.Message, this, e);
             else
-                ThrowExecutionError(e.Message, this, e);
+                ThrowExecutionError(AppendCredentialRemediationHint(e), this, e);
+        }
+
+        /// <summary>
+        /// Returns text that tells the user how to fix a credential error, or null.
+        /// </summary>
+        /// <param name="error">The exception that was caught</param>
+        protected virtual string GetCredentialRemediationHint(Exception error) => null;
+
+        private string AppendCredentialRemediationHint(Exception error)
+        {
+            string hint = null;
+            try
+            {
+                hint = GetCredentialRemediationHint(error);
+            }
+            catch
+            {
+                // the hint is best-effort; never hide the original error
+            }
+            return string.IsNullOrEmpty(hint) ? error.Message : $"{error.Message} {hint}";
         }
 
         /// <summary>
@@ -490,7 +510,7 @@ namespace Amazon.PowerShell.Common
 
             if (cmdletOutput.ErrorResponse != null)
             {
-                ThrowExecutionError(cmdletOutput.ErrorResponse.Message, this, cmdletOutput.ErrorResponse);
+                ThrowExecutionError(AppendCredentialRemediationHint(cmdletOutput.ErrorResponse), this, cmdletOutput.ErrorResponse);
             }
             else if (cmdletOutput.PipelineOutput != null)
             {
@@ -779,6 +799,7 @@ namespace Amazon.PowerShell.Common
     public abstract class ServiceCmdlet : AWSCommonArgumentsCmdlet
     {
         protected AWSCredentials _CurrentCredentials { get; private set; }
+        private string _CurrentCredentialsProfileName;
         public RegionEndpoint _RegionEndpoint { get; private set; }
         protected bool _ExecuteWithAnonymousCredentials { get; set; }
         protected ClientConfig _ClientConfig { get; set; }
@@ -830,9 +851,10 @@ namespace Amazon.PowerShell.Common
             else
             {
                 AWSPSCredentials awsPSCredentials;
-                if (this.TryGetCredentials(Host, out awsPSCredentials, SessionState))
+                if (this.TryGetCredentials(Host, out awsPSCredentials, SessionState, useProfileCredentialsCache: true))
                 {
                     _CurrentCredentials = awsPSCredentials.Credentials;
+                    awsPSCredentials.TryGetSourceProfile(out _CurrentCredentialsProfileName, out _);
                     WriteCredentialSourceDiagnostic(awsPSCredentials);
                     if (_CurrentCredentials is SSOAWSCredentials ssoAWSCredentials)
                     {
@@ -885,8 +907,18 @@ namespace Amazon.PowerShell.Common
             }
         }
 
+        protected override string GetCredentialRemediationHint(Exception error)
+        {
+            if (_ExecuteWithAnonymousCredentials)
+                return null;
+            return SettingsStore.GetCredentialRemediationHint(_CurrentCredentials, _CurrentCredentialsProfileName, error);
+        }
+
         private void ValidateSSOToken(SSOAWSCredentials ssoAWSCredentials)
         {
+            if (SettingsStore.HasValidCachedCredentials(ssoAWSCredentials))
+                return;
+
             var ssoTokenManagerGetTokenOptions = SSOUtils.BuildSSOTokenManagerGetTokenOptions(ssoAWSCredentials, supportsGettingNewToken: false, ssoVerificationCallback: null);
 
             bool isLoginRequired = SSOUtils.IsSsoLoginRequiredAsync(ssoTokenManagerGetTokenOptions).GetAwaiter().GetResult();

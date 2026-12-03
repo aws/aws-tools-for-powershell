@@ -18,6 +18,7 @@
 using System;
 using System.Management.Automation;
 using System.Management.Automation.Provider;
+using Amazon.Runtime;
 using Amazon.S3;
 using Amazon.S3.Model;
 
@@ -50,11 +51,13 @@ namespace Amazon.PowerShell.Cmdlets.S3
             // (`S3:\ -Recurse` works); a broken write path is not an acceptable trade, so Root stays empty.
 
             var dp = DynamicParameters as S3DriveParameters;
+            AWSCredentials creds = null;
+            string sourceProfileName = null;
 
             try
             {
                 var region = ResolveRegion(dp);
-                var creds = ResolveCredentials(dp, out var sourceProfileName,
+                creds = ResolveCredentials(dp, out sourceProfileName,
                     out var sourceProfileLocation);   // may be null -> SDK default chain
 
                 // For an SSO profile with an expired token, surface the guided
@@ -89,7 +92,12 @@ namespace Amazon.PowerShell.Cmdlets.S3
             }
             catch (Exception ex)
             {
-                WriteError(new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive));
+                // For an expired SSO or Login sign-in, say which cmdlet signs in again.
+                var hint = Amazon.PowerShell.Common.SettingsStore.GetCredentialRemediationHint(creds, sourceProfileName, ex);
+                var errorRecord = new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive);
+                if (hint != null)
+                    errorRecord.ErrorDetails = new System.Management.Automation.ErrorDetails($"{ex.Message} {hint}");
+                WriteError(errorRecord);
                 return null;
             }
         }

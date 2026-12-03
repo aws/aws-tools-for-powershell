@@ -426,6 +426,7 @@ namespace Amazon.PowerShell.Common
 
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             if (!SkipProfileStore.IsPresent)
             {
                 WriteWarning("Please use the Remove-AWSCredentialProfile cmdlet to delete the default profile.  This functionality will be removed from this cmdlet in a future release.");
