@@ -162,5 +162,45 @@ namespace Common.Tests
         {
             Assert.IsNull(SettingsStore.GetCredentialRemediationHint(CreateSSOCredentials(), null, null));
         }
+
+        [TestMethod]
+        public void SSOCredentials_RemediationIsMarkedSso()
+        {
+            // the cmdlets keep raising the message they used to for an expired SSO sign-in, which this flags
+            var remediation = SettingsStore.GetCredentialRemediation(CreateSSOCredentials(), "my-sso", NonRecoverable());
+
+            Assert.IsNotNull(remediation);
+            Assert.IsTrue(remediation!.IsSso);
+            Assert.AreEqual("Invoke-AWSSSOLogin", remediation.Command);
+        }
+
+        [TestMethod]
+        public void LoginCredentials_RemediationIsNotMarkedSso()
+        {
+            var remediation = SettingsStore.GetCredentialRemediation(CreateLoginCredentials(), "login-profile", NonRecoverable());
+
+            Assert.IsNotNull(remediation);
+            Assert.IsFalse(remediation!.IsSso);
+            Assert.AreEqual("Invoke-AWSLogin", remediation.Command);
+        }
+
+        [TestMethod]
+        public void AssumeRoleOverSSO_RemediationIsMarkedSso()
+        {
+            var credentials = CreateAssumeRoleCredentials(CreateSSOCredentials());
+
+            var remediation = SettingsStore.GetCredentialRemediation(credentials, null, NonRecoverable());
+
+            Assert.IsNotNull(remediation);
+            Assert.IsTrue(remediation!.IsSso);
+        }
+
+        [TestMethod]
+        public void SsoTokenExpiredMessage_IsTheMessageTheCmdletsUsedBefore()
+        {
+            // pinned: scripts match on this text, so it must not drift
+            Assert.AreEqual("SSO Token has expired. Please login by running Invoke-AWSSSOLogin.",
+                SettingsStore.SsoTokenExpiredMessage);
+        }
     }
 }

@@ -63,9 +63,9 @@ namespace Amazon.PowerShell.Common
         private AWSCredentials _resolvedCredentials;
         private string _resolvedProfileName;
 
-        protected override string GetCredentialRemediationHint(Exception error)
+        private protected override SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error)
         {
-            return SettingsStore.GetCredentialRemediationHint(_resolvedCredentials, _resolvedProfileName, error);
+            return SettingsStore.GetCredentialRemediation(_resolvedCredentials, _resolvedProfileName, error);
         }
 
         protected AWSSigV4Parameters BuildSigningParameters()

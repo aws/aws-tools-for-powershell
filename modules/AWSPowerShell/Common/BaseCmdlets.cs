@@ -72,27 +72,52 @@ namespace Amazon.PowerShell.Common
             if (e is ArgumentException)
                 ThrowArgumentError(e.Message, this, e);
             else
-                ThrowExecutionError(AppendCredentialRemediationHint(e), this, e);
+                ThrowCredentialOrExecutionError(e);
         }
 
         /// <summary>
-        /// Returns text that tells the user how to fix a credential error, or null.
+        /// Returns how the user signs in again when the error is a credential error that needs it, or null.
         /// </summary>
         /// <param name="error">The exception that was caught</param>
-        protected virtual string GetCredentialRemediationHint(Exception error) => null;
+        private protected virtual SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error) => null;
 
-        private string AppendCredentialRemediationHint(Exception error)
+        /// <summary>
+        /// Throws the error for a failed call, adding the cmdlet that signs in again when an SSO or Login
+        /// session has expired. An expired SSO session keeps the error the cmdlets raised from their own
+        /// token check before the SDK took over reporting it, so that scripts matching on that error still
+        /// work; the SDK's exception is the inner exception.
+        /// </summary>
+        private void ThrowCredentialOrExecutionError(Exception error)
         {
-            string hint = null;
+            SettingsStore.CredentialRemediation remediation = null;
             try
             {
-                hint = GetCredentialRemediationHint(error);
+                remediation = GetCredentialRemediation(error);
             }
             catch
             {
-                // the hint is best-effort; never hide the original error
+                // the remediation is best-effort; never hide the original error
             }
-            return string.IsNullOrEmpty(hint) ? error.Message : $"{error.Message} {hint}";
+
+            if (remediation == null)
+            {
+                ThrowExecutionError(error.Message, this, error);
+            }
+            else if (remediation.IsSso)
+            {
+                TraceSpan?.RecordException(error);
+                TraceSpan?.Dispose();
+                TraceSpan = null;
+                this.ThrowTerminatingError(new ErrorRecord(
+                    new UnauthorizedAccessException(SettingsStore.SsoTokenExpiredMessage, error),
+                    "UnauthorizedAccessException",
+                    ErrorCategory.PermissionDenied,
+                    this));
+            }
+            else
+            {
+                ThrowExecutionError($"{error.Message} {remediation.Hint}", this, error);
+            }
         }
 
         /// <summary>
@@ -510,7 +535,7 @@ namespace Amazon.PowerShell.Common
 
             if (cmdletOutput.ErrorResponse != null)
             {
-                ThrowExecutionError(AppendCredentialRemediationHint(cmdletOutput.ErrorResponse), this, cmdletOutput.ErrorResponse);
+                ThrowCredentialOrExecutionError(cmdletOutput.ErrorResponse);
             }
             else if (cmdletOutput.PipelineOutput != null)
             {
@@ -906,11 +931,11 @@ namespace Amazon.PowerShell.Common
             }
         }
 
-        protected override string GetCredentialRemediationHint(Exception error)
+        private protected override SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error)
         {
             if (_ExecuteWithAnonymousCredentials)
                 return null;
-            return SettingsStore.GetCredentialRemediationHint(_CurrentCredentials, _CurrentCredentialsProfileName, error);
+            return SettingsStore.GetCredentialRemediation(_CurrentCredentials, _CurrentCredentialsProfileName, error);
         }
     }
 

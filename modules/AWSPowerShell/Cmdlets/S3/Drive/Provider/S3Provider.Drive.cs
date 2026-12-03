@@ -92,11 +92,17 @@ namespace Amazon.PowerShell.Cmdlets.S3
             }
             catch (Exception ex)
             {
-                // For an expired SSO or Login sign-in, say which cmdlet signs in again.
-                var hint = Amazon.PowerShell.Common.SettingsStore.GetCredentialRemediationHint(creds, sourceProfileName, ex);
-                var errorRecord = new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive);
-                if (hint != null)
-                    errorRecord.ErrorDetails = new System.Management.Automation.ErrorDetails($"{ex.Message} {hint}");
+                // For an expired SSO or Login sign-in, say which cmdlet signs in again. An expired SSO
+                // session keeps the error the mount raised from its own token check before the SDK took
+                // over reporting it, so that scripts matching on that error still work.
+                var remediation = Amazon.PowerShell.Common.SettingsStore.GetCredentialRemediation(creds, sourceProfileName, ex);
+                var errorRecord = remediation != null && remediation.IsSso
+                    ? new ErrorRecord(
+                        new UnauthorizedAccessException(Amazon.PowerShell.Common.SettingsStore.SsoTokenExpiredMessage, ex),
+                        "NewDriveFailed", ErrorCategory.OpenError, drive)
+                    : new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive);
+                if (remediation != null && !remediation.IsSso)
+                    errorRecord.ErrorDetails = new System.Management.Automation.ErrorDetails($"{ex.Message} {remediation.Hint}");
                 WriteError(errorRecord);
                 return null;
             }

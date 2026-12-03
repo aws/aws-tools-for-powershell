@@ -1,4 +1,4 @@
-/*******************************************************************************
+﻿/*******************************************************************************
  *  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *  Licensed under the Apache License, Version 2.0 (the "License"). You may not use
  *  this file except in compliance with the License. A copy of the License is located at
@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Common
     /// An entry is replaced when any file backing the profile chain has changed since it was cached, so
     /// edits to the credentials or config file take effect on the next cmdlet.
     /// </summary>
-    public class ProfileCredentialsCache
+    internal class ProfileCredentialsCache
     {
         internal const string SessionVariableName = "AWSPowerShell_ProfileCredentialsCache";
 
@@ -81,7 +81,7 @@ namespace Amazon.PowerShell.Common
         /// credential_process and SAML credentials keep resolving once per cmdlet: a process may return
         /// credentials that never expire, and SAML credentials keep per-host callback state.
         /// </summary>
-        public static bool IsCacheable(AWSCredentials credentials)
+        internal static bool IsCacheable(AWSCredentials credentials)
         {
             return credentials is AssumeRoleAWSCredentials
                 || credentials is AssumeRoleWithWebIdentityCredentials
@@ -93,7 +93,7 @@ namespace Amazon.PowerShell.Common
         /// Returns the cached credentials for the profile if the files backing it haven't changed since
         /// they were cached.
         /// </summary>
-        public bool TryGet(string profileName, string profileLocation, out AWSCredentials credentials)
+        internal bool TryGet(string profileName, string profileLocation, out AWSCredentials credentials)
         {
             credentials = null;
             if (string.IsNullOrEmpty(profileName))
@@ -121,7 +121,7 @@ namespace Amazon.PowerShell.Common
         /// <summary>
         /// Caches the credentials resolved for the profile if they're cacheable.
         /// </summary>
-        public void Add(string profileName, string profileLocation, AWSCredentials credentials)
+        internal void Add(string profileName, string profileLocation, AWSCredentials credentials)
         {
             if (string.IsNullOrEmpty(profileName) || !IsCacheable(credentials))
                 return;
@@ -140,7 +140,7 @@ namespace Amazon.PowerShell.Common
         /// <summary>
         /// Removes all entries.
         /// </summary>
-        public void Clear()
+        internal void Clear()
         {
             lock (_lock)
             {
@@ -151,7 +151,7 @@ namespace Amazon.PowerShell.Common
         /// <summary>
         /// The number of cached entries.
         /// </summary>
-        public int Count
+        internal int Count
         {
             get
             {

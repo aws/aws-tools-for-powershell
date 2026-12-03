@@ -860,21 +860,88 @@ namespace Amazon.PowerShell.Common
             return new CredentialProfileStoreChain(profileLocation).TryGetProfile(name, out profile);
         }
 
+        /// <summary>
+        /// If <paramref name="credentials"/> are SSO credentials whose cached token has expired and
+        /// cannot be refreshed without an interactive login, throws an
+        /// <see cref="UnauthorizedAccessException"/> carrying the guided message
+        /// "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.". A no-op for any other
+        /// credential type. SupportsGettingNewToken is forced off first so this only validates the cached
+        /// token and never starts an interactive login flow.
+        /// </summary>
+        [Obsolete("The cmdlets no longer check the SSO token before a call: the AWS SDK for .NET reports an expired sign-in when it has to refresh the credentials, and the cmdlets add the sign-in cmdlet to that error. This method is no longer used and will be removed in a future major version.")]
+        public static void ThrowIfSsoLoginRequired(AWSCredentials credentials)
+        {
+            if (!(credentials is SSOAWSCredentials ssoCredentials))
+                return;
+
+            // Never initiate the interactive login flow from here; only validate the cached token.
+            ssoCredentials.Options.SupportsGettingNewToken = false;
+
+            var options = Internal.SSOUtils.BuildSSOTokenManagerGetTokenOptions(
+                ssoCredentials, supportsGettingNewToken: false, ssoVerificationCallback: null);
+            if (Internal.SSOUtils.IsSsoLoginRequiredAsync(options).GetAwaiter().GetResult())
+                throw new UnauthorizedAccessException(
+                    "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.");
+        }
+
         // Bounds the walks over inner exceptions and assume-role source credentials.
         private const int MaxRemediationSearchDepth = 8;
 
         /// <summary>
+        /// Describes how a customer signs in again after a sign-in has expired: the cmdlet to run and the
+        /// sentence to add to the error.
+        /// </summary>
+        internal sealed class CredentialRemediation
+        {
+            internal CredentialRemediation(string command, string hint)
+            {
+                Command = command;
+                Hint = hint;
+            }
+
+            /// <summary>The cmdlet that signs in again, for example Invoke-AWSSSOLogin.</summary>
+            internal string Command { get; }
+
+            /// <summary>The sentence added to the error message.</summary>
+            internal string Hint { get; }
+
+            /// <summary>True when the credentials come from IAM Identity Center.</summary>
+            internal bool IsSso => string.Equals(Command, SsoSignInCommand, StringComparison.Ordinal);
+        }
+
+        internal const string SsoSignInCommand = "Invoke-AWSSSOLogin";
+        internal const string LoginSignInCommand = "Invoke-AWSLogin";
+
+        /// <summary>
+        /// The message the cmdlets reported from their own SSO token check before the SDK took over
+        /// reporting an expired sign-in. Kept so that the error a customer sees, and matches on, is
+        /// unchanged.
+        /// </summary>
+        internal const string SsoTokenExpiredMessage = "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.";
+
+        /// <summary>
         /// Returns text telling the user which cmdlet to run to sign in again when <paramref name="error"/>
         /// is a non-recoverable credential error raised because an SSO or Login sign-in has expired, or null.
+        /// </summary>
+        internal static string GetCredentialRemediationHint(AWSCredentials credentials, string profileName, Exception error)
+        {
+            return GetCredentialRemediation(credentials, profileName, error)?.Hint;
+        }
+
+        /// <summary>
+        /// Returns how to sign in again when <paramref name="error"/> is a non-recoverable credential error
+        /// raised because an SSO or Login sign-in has expired, or null.
         /// <paramref name="credentials"/> are the credentials the failed call used (null when the SDK's default
         /// chain resolved them) and <paramref name="profileName"/> the profile they came from, if known.
-        /// Assume-role credentials are followed to their source credentials. Errors that a sign-in can't fix,
-        /// such as STS rejecting the AssumeRole call, get no hint.
+        /// Assume-role credentials are followed to their source credentials, and credentials that don't sign
+        /// in themselves fall back to what the profile signs in with, which is how an expired bearer token for
+        /// an SSO profile is recognized. Errors that a sign-in can't fix, such as STS rejecting the AssumeRole
+        /// call, return null.
         ///
         /// Shared with the S3 PSDrive provider, which lives in a separate assembly and cannot reach the
         /// cmdlet base classes.
         /// </summary>
-        public static string GetCredentialRemediationHint(AWSCredentials credentials, string profileName, Exception error)
+        internal static CredentialRemediation GetCredentialRemediation(AWSCredentials credentials, string profileName, Exception error)
         {
             if (!IsReauthenticationError(error))
                 return null;
@@ -887,9 +954,9 @@ namespace Amazon.PowerShell.Common
                     root = assumeRole.SourceCredentials;
 
                 if (root is SSOAWSCredentials)
-                    command = "Invoke-AWSSSOLogin";
+                    command = SsoSignInCommand;
                 else if (root is LoginAWSCredentials)
-                    command = "Invoke-AWSLogin";
+                    command = LoginSignInCommand;
                 else
                     // the credentials themselves don't sign in, but the profile may: a bearer token for an
                     // SSO profile expires the same way, and the error then comes from the token provider
@@ -905,9 +972,10 @@ namespace Amazon.PowerShell.Common
             if (command == null)
                 return null;
 
-            return string.IsNullOrEmpty(profileName)
+            var hint = string.IsNullOrEmpty(profileName)
                 ? $"Run {command} to sign in again."
                 : $"Run {command} -ProfileName {QuoteArgumentIfNeeded(profileName)} to sign in again.";
+            return new CredentialRemediation(command, hint);
         }
 
         // True if the exception chain holds a non-recoverable credential error that isn't an STS rejection.
@@ -936,9 +1004,9 @@ namespace Amazon.PowerShell.Common
 
                 var options = profile.Options;
                 if (!string.IsNullOrEmpty(options.SsoSession) || !string.IsNullOrEmpty(options.SsoStartUrl))
-                    return "Invoke-AWSSSOLogin";
+                    return SsoSignInCommand;
                 if (!string.IsNullOrEmpty(options.LoginSession))
-                    return "Invoke-AWSLogin";
+                    return LoginSignInCommand;
 
                 profileName = options.SourceProfile;
             }

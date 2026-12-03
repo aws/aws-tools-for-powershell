@@ -239,14 +239,9 @@ Describe -Tag "Smoke" "CredentialRemediationHint" {
         $errorRecord.FullyQualifiedErrorId | Should -BeLike "Amazon.Runtime.AmazonNonRecoverableCredentialsException*"
     }
 
-    It "tells the user to run Invoke-AWSSSOLogin when an IAM Identity Center profile has no cached sign-in" {
-        { Get-STSCallerIdentity -ProfileName sso -ProfileLocation $profileLocation -Region us-east-1 } |
-            Should -Throw "*Run Invoke-AWSSSOLogin -ProfileName sso to sign in again.*"
-    }
-
-    It "reports the sign-in error from the SDK instead of checking the token before the request" {
-        # The cmdlet no longer reads the token cache itself: the error comes from the SDK, which keeps
-        # using valid cached credentials and raises this only when it has to refresh them.
+    It "keeps the guided IAM Identity Center error for a profile with no cached sign-in" {
+        # The cmdlet no longer reads the token cache itself, but the error it raises is the one it raised
+        # before: same exception type, message and error id, so scripts that match on it still work.
         $errorRecord = $null
         try {
             Get-STSCallerIdentity -ProfileName sso -ProfileLocation $profileLocation -Region us-east-1
@@ -256,8 +251,27 @@ Describe -Tag "Smoke" "CredentialRemediationHint" {
         }
 
         $errorRecord | Should -Not -BeNullOrEmpty
-        $errorRecord.Exception.InnerException | Should -BeOfType ([Amazon.Runtime.AmazonNonRecoverableCredentialsException])
-        $errorRecord.Exception.Message | Should -Not -BeLike "*Please login by running*"
+        $errorRecord.Exception | Should -BeOfType ([System.UnauthorizedAccessException])
+        $errorRecord.Exception.Message | Should -Be "SSO Token has expired. Please login by running Invoke-AWSSSOLogin."
+        $errorRecord.FullyQualifiedErrorId | Should -BeLike "UnauthorizedAccessException*"
+    }
+
+    It "keeps the SDK's sign-in error as the inner exception of the IAM Identity Center error" {
+        # The detail the SDK reports isn't lost: it's the inner exception of the guided error.
+        $errorRecord = $null
+        try {
+            Get-STSCallerIdentity -ProfileName sso -ProfileLocation $profileLocation -Region us-east-1
+        }
+        catch {
+            $errorRecord = $_
+        }
+
+        $errorRecord | Should -Not -BeNullOrEmpty
+        $inner = $errorRecord.Exception.InnerException
+        while ($inner -and -not ($inner -is [Amazon.Runtime.AmazonNonRecoverableCredentialsException])) {
+            $inner = $inner.InnerException
+        }
+        $inner | Should -Not -BeNullOrEmpty
     }
 
     It "adds no hint to errors from static keys" {
