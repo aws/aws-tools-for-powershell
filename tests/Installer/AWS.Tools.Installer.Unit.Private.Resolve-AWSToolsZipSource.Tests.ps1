@@ -26,28 +26,32 @@ InModuleScope AWS.Tools.Installer {
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.zip"
                 $testHashPath = Join-Path $TestDrive "AWS.Tools.zip.sha512"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { $true }
                 
                 # Act
                 $result = Resolve-AWSToolsZipSource -SourceZipPath $testZipPath -SourceHashPath $testHashPath -TempDir $TestDrive
                 
                 # Assert
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.zip")
                 Should -Invoke Test-Path -ParameterFilter { $Path -eq $testZipPath } -Times 1
-                Should -Invoke Test-FileIntegrity -Times 1
+                Should -Invoke Copy-Item -ParameterFilter { $LiteralPath -eq $testZipPath -and $Destination -eq $result } -Times 1
+                Should -Invoke Test-FileIntegrity -ParameterFilter { $FilePath -eq $result } -Times 1
             }
             
             It "Should skip SHA512 validation when SkipIntegrityCheck is specified" {
                 # Arrange
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.zip"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { }
                 
                 # Act
                 $result = Resolve-AWSToolsZipSource -SourceZipPath $testZipPath -TempDir $TestDrive -SkipIntegrityCheck
                 
                 # Assert
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.zip")
+                Should -Invoke Copy-Item -Times 1
                 Should -Not -Invoke Test-FileIntegrity
             }
             
@@ -55,10 +59,12 @@ InModuleScope AWS.Tools.Installer {
                 # Arrange
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.zip"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 
                 # Act & Assert
                 { Resolve-AWSToolsZipSource -SourceZipPath $testZipPath -TempDir $TestDrive } | 
                     Should -Throw "*SHA512 validation requires -SourceHashPath parameter when using -SourceZipPath*"
+                Should -Not -Invoke Copy-Item
             }
             
             It "Should throw when SHA512 validation fails" {
@@ -66,6 +72,7 @@ InModuleScope AWS.Tools.Installer {
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.zip"
                 $testHashPath = Join-Path $TestDrive "AWS.Tools.zip.sha512"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { throw "Hash mismatch" }
                 
                 # Act & Assert
@@ -78,14 +85,15 @@ InModuleScope AWS.Tools.Installer {
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.Installer.zip"
                 $testHashPath = Join-Path $TestDrive "AWS.Tools.Installer.zip.sha512"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { $true }
                 
                 # Act
                 $result = Resolve-AWSToolsZipSource -Name 'AWS.Tools.Installer' -SourceZipPath $testZipPath -SourceHashPath $testHashPath -TempDir $TestDrive
                 
                 # Assert
-                $result | Should -Be $testZipPath
-                Should -Invoke Test-FileIntegrity -Times 1
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.Installer.zip")
+                Should -Invoke Test-FileIntegrity -ParameterFilter { $FilePath -eq $result } -Times 1
             }
             
             It "Should throw when SourceZipPath does not exist" {
@@ -115,6 +123,79 @@ InModuleScope AWS.Tools.Installer {
                 # Act & Assert
                 { Resolve-AWSToolsZipSource -SourceZipPath $testPath -TempDir $TestDrive } | 
                     Should -Throw "*must be a .zip file*"
+            }
+        }
+        
+        Context "Local Source File Private Copy" {
+            BeforeAll {
+                Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+                
+                function New-TestModuleZip {
+                    param([string]$Path, [string]$Content)
+                    $zip = [System.IO.Compression.ZipFile]::Open($Path, 'Create')
+                    try {
+                        $entry = $zip.CreateEntry('AWS.Tools.Common/5.0.0/AWS.Tools.Common.psm1')
+                        $writer = [System.IO.StreamWriter]::new($entry.Open())
+                        $writer.Write($Content)
+                        $writer.Dispose()
+                        $entry = $zip.CreateEntry('AWS.Tools.Common/5.0.0/AWS.Tools.Common.psd1')
+                        $writer = [System.IO.StreamWriter]::new($entry.Open())
+                        $writer.Write("@{ ModuleVersion = '5.0.0'; RootModule = 'AWS.Tools.Common.psm1' }")
+                        $writer.Dispose()
+                    }
+                    finally {
+                        $zip.Dispose()
+                    }
+                }
+            }
+            
+            BeforeEach {
+                $sourceDir = Join-Path $TestDrive ("src-" + [System.IO.Path]::GetRandomFileName())
+                $tempDir = Join-Path $TestDrive ("tmp-" + [System.IO.Path]::GetRandomFileName())
+                $null = New-Item -ItemType Directory -Path $sourceDir, $tempDir
+                $sourceZipPath = Join-Path $sourceDir 'AWS.Tools.zip'
+                $sourceHashPath = Join-Path $sourceDir 'AWS.Tools.zip.sha512'
+                $expectedLocalPath = Join-Path $tempDir 'local-AWS.Tools.zip'
+            }
+            
+            It "Should install the verified archive when the source is replaced after verification" {
+                # Arrange
+                New-TestModuleZip -Path $sourceZipPath -Content '# genuine'
+                (Get-FileHash -Path $sourceZipPath -Algorithm SHA512).Hash | Set-Content -Path $sourceHashPath
+                $targetPath = Join-Path $TestDrive ("modules-" + [System.IO.Path]::GetRandomFileName())
+                
+                # Act
+                $result = Resolve-AWSToolsZipSource -SourceZipPath $sourceZipPath -SourceHashPath $sourceHashPath -TempDir $tempDir
+                $swapPath = "$sourceZipPath.new"
+                New-TestModuleZip -Path $swapPath -Content '# replaced'
+                Move-Item -Path $swapPath -Destination $sourceZipPath -Force
+                $null = Install-AWSToolsModuleFromZip -ZipPath $result -TargetPath $targetPath
+                
+                # Assert
+                $installed = Get-Content -Raw -Path (Join-Path $targetPath 'AWS.Tools.Common/5.0.0/AWS.Tools.Common.psm1')
+                $installed | Should -Be '# genuine'
+                $result | Should -Be $expectedLocalPath
+            }
+            
+            It "Should throw and remove the copy when the real SHA512 hash does not match" {
+                # Arrange
+                New-TestModuleZip -Path $sourceZipPath -Content '# genuine'
+                ('0' * 128) | Set-Content -Path $sourceHashPath
+                
+                # Act & Assert
+                { Resolve-AWSToolsZipSource -SourceZipPath $sourceZipPath -SourceHashPath $sourceHashPath -TempDir $tempDir } |
+                    Should -Throw "*SHA512 integrity validation failed*"
+                Test-Path -LiteralPath $expectedLocalPath | Should -BeFalse
+            }
+            
+            It "Should throw SourceZipCopyFailed when the copy fails" {
+                # Arrange
+                New-TestModuleZip -Path $sourceZipPath -Content '# genuine'
+                Mock Copy-Item { throw [System.IO.IOException]'denied' }
+                
+                # Act & Assert
+                { Resolve-AWSToolsZipSource -SourceZipPath $sourceZipPath -TempDir $tempDir -SkipIntegrityCheck } |
+                    Should -Throw -ErrorId 'SourceZipCopyFailed*'
             }
         }
         
@@ -273,6 +354,7 @@ InModuleScope AWS.Tools.Installer {
                 # Arrange
                 $testZipPath = Join-Path $TestDrive "WrongName.zip"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Write-Warning { }
                 
                 # Act
@@ -282,13 +364,14 @@ InModuleScope AWS.Tools.Installer {
                 Should -Invoke Write-Warning -ParameterFilter { 
                     $Message -like "*WrongName.zip*does not match expected*AWS.Tools.zip*" 
                 } -Times 1
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.zip")
             }
             
             It "Should validate zip file name for AWS.Tools.Installer" {
                 # Arrange
                 $testZipPath = Join-Path $TestDrive "WrongName.zip"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Write-Warning { }
                 
                 # Act
@@ -298,7 +381,7 @@ InModuleScope AWS.Tools.Installer {
                 Should -Invoke Write-Warning -ParameterFilter { 
                     $Message -like "*WrongName.zip*does not match expected*AWS.Tools.Installer.zip*" 
                 } -Times 1
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.Installer.zip")
             }
             
             It "Should not warn when zip file name matches expected name for AWS.Tools" {
@@ -306,6 +389,7 @@ InModuleScope AWS.Tools.Installer {
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.zip"
                 $testHashPath = Join-Path $TestDrive "AWS.Tools.zip.sha512"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { $true }
                 Mock Write-Warning { }
                 
@@ -314,7 +398,7 @@ InModuleScope AWS.Tools.Installer {
                 
                 # Assert
                 Should -Not -Invoke Write-Warning
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.zip")
             }
             
             It "Should not warn when zip file name matches expected name for AWS.Tools.Installer" {
@@ -322,6 +406,7 @@ InModuleScope AWS.Tools.Installer {
                 $testZipPath = Join-Path $TestDrive "AWS.Tools.Installer.zip"
                 $testHashPath = Join-Path $TestDrive "AWS.Tools.Installer.zip.sha512"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 Mock Test-FileIntegrity { $true }
                 Mock Write-Warning { }
                 
@@ -330,7 +415,7 @@ InModuleScope AWS.Tools.Installer {
                 
                 # Assert
                 Should -Not -Invoke Write-Warning
-                $result | Should -Be $testZipPath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.Installer.zip")
             }
         }
         
@@ -359,6 +444,7 @@ InModuleScope AWS.Tools.Installer {
                 # Arrange
                 $unixStylePath = "/tmp/AWS.Tools.zip"
                 Mock Test-Path { $true }
+                Mock Copy-Item { }
                 # No need to mock [System.IO.Path]::IsPathRooted anymore
                 # Our implementation now handles Unix paths directly
                 
@@ -366,7 +452,8 @@ InModuleScope AWS.Tools.Installer {
                 $result = Resolve-AWSToolsZipSource -SourceZipPath $unixStylePath -TempDir $TestDrive -SkipIntegrityCheck
                 
                 # Assert
-                $result | Should -Be $unixStylePath
+                $result | Should -Be (Join-Path $TestDrive "local-AWS.Tools.zip")
+                Should -Invoke Copy-Item -ParameterFilter { $LiteralPath -eq $unixStylePath } -Times 1
             }
             
             It "Should handle different path separators correctly" {

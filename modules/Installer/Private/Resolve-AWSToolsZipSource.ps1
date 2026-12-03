@@ -5,6 +5,8 @@
 .Description
     Either uses a local zip file path or downloads the zip file from CloudFront
     to a temporary location. Supports both AWS.Tools and AWS.Tools.Installer.
+    A local zip file is copied into TempDir and the copy is validated and returned,
+    so later changes to the source file do not affect what is installed.
 
 .Parameter Name
     Specifies which zip file to resolve. Valid values are 'AWS.Tools' or 'AWS.Tools.Installer'.
@@ -14,10 +16,11 @@
     Specific version to download. If not specified, downloads latest.
 
 .Parameter SourceZipPath
-    Path to local zip file. If specified, validates and returns this path.
+    Path to local zip file. If specified, the file is copied into TempDir, the copy is
+    validated, and the path of the copy is returned.
 
 .Parameter TempDir
-    Temporary directory for downloading zip file.
+    Temporary directory for downloading zip file, or for the copy of the local zip file.
 
 .Parameter Timeout
     Network operation timeout in seconds.
@@ -99,25 +102,53 @@ function Resolve-AWSToolsZipSource {
                 Write-Warning "Local zip file name '$actualFileName' does not match expected '$expectedFileName' for module type '$Name'"
             }
             
+            # SourceHashPath is required for local file validation unless SkipIntegrityCheck is specified
+            if (-not $SkipIntegrityCheck -and -not $SourceHashPath) {
+                $PSCmdlet.ThrowTerminatingError(
+                    [System.Management.Automation.ErrorRecord]::new(
+                        ([System.ArgumentException]"SHA512 validation requires -SourceHashPath parameter when using -SourceZipPath. To skip validation, use -SkipIntegrityCheck switch."),
+                        'SourceHashPathRequired',
+                        [System.Management.Automation.ErrorCategory]::InvalidArgument,
+                        $SourceZipPath
+                    )
+                )
+            }
+            
+            # Copy the source into the private temp directory so that the file that is validated
+            # and extracted cannot be changed through the source location afterwards.
+            $localZipPath = Join-Path $TempDir ('local-' + $moduleConfig.ZipFileName)
+            Write-Verbose "[$($MyInvocation.MyCommand)] Copying local zip file to temporary location: $localZipPath"
+            
+            $copyError = $null
+            try {
+                Copy-Item -LiteralPath $SourceZipPath -Destination $localZipPath -Force -ErrorAction Stop
+                
+                if (-not (Test-Path -LiteralPath $localZipPath -PathType Leaf)) {
+                    $copyError = "Copied item is not a file: $localZipPath"
+                }
+            }
+            catch {
+                $copyError = $_.Exception.Message
+            }
+            
+            if ($copyError) {
+                $PSCmdlet.ThrowTerminatingError(
+                    [System.Management.Automation.ErrorRecord]::new(
+                        ([System.IO.IOException]"Failed to copy SourceZipPath '$SourceZipPath' to temporary directory: $copyError"),
+                        'SourceZipCopyFailed',
+                        [System.Management.Automation.ErrorCategory]::ReadError,
+                        $SourceZipPath
+                    )
+                )
+            }
+            
             # Perform SHA512 integrity validation if not skipped
             if (-not $SkipIntegrityCheck) {
                 Write-Verbose "[$($MyInvocation.MyCommand)] Performing SHA512 integrity validation for local zip file"
                 
-                # SourceHashPath is required for local file validation unless SkipIntegrityCheck is specified
-                if (-not $SourceHashPath) {
-                    $PSCmdlet.ThrowTerminatingError(
-                        [System.Management.Automation.ErrorRecord]::new(
-                            ([System.ArgumentException]"SHA512 validation requires -SourceHashPath parameter when using -SourceZipPath. To skip validation, use -SkipIntegrityCheck switch."),
-                            'SourceHashPathRequired',
-                            [System.Management.Automation.ErrorCategory]::InvalidArgument,
-                            $SourceZipPath
-                        )
-                    )
-                }
-                
                 try {
                     $testIntegrityParams = @{
-                        FilePath = $SourceZipPath
+                        FilePath = $localZipPath
                         SourceHashPath = $SourceHashPath
                     }
 
@@ -127,6 +158,9 @@ function Resolve-AWSToolsZipSource {
                     Write-Verbose "[$($MyInvocation.MyCommand)] SHA512 integrity validation successful for local zip file"
                 }
                 catch {
+                    # Remove the copy that failed validation
+                    Remove-Item -LiteralPath $localZipPath -Force -ErrorAction SilentlyContinue
+                    
                     # Rethrow with context
                     $PSCmdlet.ThrowTerminatingError(
                         [System.Management.Automation.ErrorRecord]::new(
@@ -142,7 +176,7 @@ function Resolve-AWSToolsZipSource {
                 Write-Verbose "[$($MyInvocation.MyCommand)] Skipping SHA512 integrity validation for local zip file as requested"
             }
             
-            return $SourceZipPath
+            return $localZipPath
         }
         
         $zipPath = Join-Path $TempDir $moduleConfig.ZipFileName
