@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Get", "MISDICOMImportJob")]
     [OutputType("Amazon.MedicalImaging.Model.DICOMImportJobProperties")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service GetDICOMImportJob API operation.", Operation = new[] {"GetDICOMImportJob"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.GetDICOMImportJobResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging GetDICOMImportJob API operation.", Operation = new[] {"GetDICOMImportJob"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.GetDICOMImportJobResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.DICOMImportJobProperties or Amazon.MedicalImaging.Model.GetDICOMImportJobResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.DICOMImportJobProperties object.",
         "The service call response (type Amazon.MedicalImaging.Model.GetDICOMImportJobResponse) can be returned by specifying '-Select *'."
@@ -190,7 +190,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.GetDICOMImportJobResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.GetDICOMImportJobRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "GetDICOMImportJob");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "GetDICOMImportJob");
             try
             {
                 return client.GetDICOMImportJobAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

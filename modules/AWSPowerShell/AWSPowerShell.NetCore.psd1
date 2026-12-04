@@ -371,6 +371,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.OSIS.dll',
         'AWSSDK.Outposts.dll',
         'AWSSDK.PartnerCentralAccount.dll',
+        'AWSSDK.PartnerCentralAnalytics.dll',
         'AWSSDK.PartnerCentralBenefits.dll',
         'AWSSDK.PartnerCentralChannel.dll',
         'AWSSDK.PartnerCentralMarketing.dll',

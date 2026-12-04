@@ -28,7 +28,7 @@ using Amazon.AppFabric.Model;
 
 namespace Amazon.PowerShell.Cmdlets.AFAB
 {
-    [AWSClientCmdlet("Amazon Web Services AppFabric", "AFAB", "2023-05-19", "AppFabric")]
+    [AWSClientCmdlet("AppFabric", "AFAB", "2023-05-19", "AppFabric")]
     public abstract partial class AmazonAppFabricClientCmdlet : ServiceCmdlet
     {
         protected IAmazonAppFabric Client { get; private set; }

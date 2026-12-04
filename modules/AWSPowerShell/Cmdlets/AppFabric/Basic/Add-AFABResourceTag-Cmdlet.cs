@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Add", "AFABResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the AppFabric TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.AppFabric.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.AppFabric.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.TagResourceResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

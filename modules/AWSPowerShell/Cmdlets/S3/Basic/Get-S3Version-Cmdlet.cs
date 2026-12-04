@@ -109,9 +109,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
         /// <para>
         /// <para>Specifies the optional fields that you want returned in the response. Fields that
         /// you do not specify are not returned.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -177,7 +178,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
         /// <para>Sets the maximum number of keys returned in the response. By default, the action returns
         /// up to 1,000 key names. The response might contain fewer keys but will never contain
         /// more. If additional keys satisfy the search criteria, but were not returned because
-        /// <c>max-keys</c> was exceeded, the response contains <c>&lt;isTruncated&gt;true&lt;/isTruncated&gt;</c>.
+        /// <c>max-keys</c> was exceeded, the response contains <c><isTruncated>true</isTruncated></c>.
         /// To return the additional keys, see <c>key-marker</c> and <c>version-id-marker</c>.</para>
         /// </para>
         /// <para>

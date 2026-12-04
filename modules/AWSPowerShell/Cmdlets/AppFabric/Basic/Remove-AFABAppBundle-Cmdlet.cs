@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Remove", "AFABAppBundle", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric DeleteAppBundle API operation.", Operation = new[] {"DeleteAppBundle"}, SelectReturnType = typeof(Amazon.AppFabric.Model.DeleteAppBundleResponse))]
+    [AWSCmdlet("Calls the AppFabric DeleteAppBundle API operation.", Operation = new[] {"DeleteAppBundle"}, SelectReturnType = typeof(Amazon.AppFabric.Model.DeleteAppBundleResponse))]
     [AWSCmdletOutput("None or Amazon.AppFabric.Model.DeleteAppBundleResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.AppFabric.Model.DeleteAppBundleResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.DeleteAppBundleResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.DeleteAppBundleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "DeleteAppBundle");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "DeleteAppBundle");
             try
             {
                 return client.DeleteAppBundleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

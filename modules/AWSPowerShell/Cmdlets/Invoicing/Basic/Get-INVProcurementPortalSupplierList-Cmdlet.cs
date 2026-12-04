@@ -30,8 +30,9 @@ using Amazon.Invoicing.Model;
 namespace Amazon.PowerShell.Cmdlets.INV
 {
     /// <summary>
-    /// Returns the suppliers configured for a specified procurement portal, including supplier
-    /// identifiers and associated metadata. For faster, more reliable responses, use pagination.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Returns the allowlisted suppliers for a specified procurement portal, including supplier
+    /// identifiers and associated metadata. Use this operation to select a supplier identifier
+    /// for every portal except Coupa. For faster, more reliable responses, use pagination.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "INVProcurementPortalSupplierList")]
     [OutputType("Amazon.Invoicing.Model.ProcurementPortalSupplier")]

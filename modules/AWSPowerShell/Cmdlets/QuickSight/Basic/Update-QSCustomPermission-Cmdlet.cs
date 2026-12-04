@@ -56,6 +56,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_AccessAppsNativeDataStore { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ACPAgent
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use coding agents.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Capabilities_ACPAgents")]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ACPAgent { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_Action
         /// <summary>
         /// <para>
@@ -145,6 +157,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_AmazonBedrockKRSAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_AmazonSellingPartnerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Amazon Selling Partner connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_AmazonSellingPartnerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_AmazonSThreeAction
         /// <summary>
         /// <para>
@@ -154,6 +177,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_AmazonSThreeAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_AmplitudeAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Amplitude connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_AmplitudeAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_Analysis
@@ -253,6 +287,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public System.String AwsAccountId { get; set; }
         #endregion
         
+        #region Parameter Capabilities_AWSEventsCentralAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using AWS Events Central connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_AWSEventsCentralAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_BambooHRAction
         /// <summary>
         /// <para>
@@ -308,6 +353,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_BoxKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_Briefing
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use briefings.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_Briefing { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_BrowserAutomation
+        /// <summary>
+        /// <para>
+        /// <para>The ability to automate browser actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_BrowserAutomation { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_BuildCalculatedFieldWithQ
         /// <summary>
         /// <para>
@@ -341,6 +408,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ChatAgent { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ChatNotification
+        /// <summary>
+        /// <para>
+        /// <para>The ability to receive chat notifications.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Capabilities_ChatNotifications")]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ChatNotification { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CiscoWebexMeetingsAction
         /// <summary>
         /// <para>
@@ -361,6 +440,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CiscoWebexVidcastAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ClioAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Clio connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ClioAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CodeExecution
+        /// <summary>
+        /// <para>
+        /// <para>The ability to execute code locally.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CodeExecution { get; set; }
         #endregion
         
         #region Parameter Capabilities_ComprehendAction
@@ -473,6 +574,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonBedrockKRSAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateAmazonSellingPartnerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Amazon Selling Partner actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonSellingPartnerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateAmazonSThreeAction
         /// <summary>
         /// <para>
@@ -482,6 +594,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonSThreeAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateAmplitudeAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Amplitude actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmplitudeAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateApp
@@ -505,6 +628,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAsanaAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateAWSEventsCentralAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update AWS Events Central actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAWSEventsCentralAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateBambooHRAction
@@ -562,6 +696,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBoxKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateBrandKit
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update brand kits.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBrandKit { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateCanvaAgentAction
         /// <summary>
         /// <para>
@@ -593,6 +738,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateCiscoWebexVidcastAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateClioAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Clio actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateClioAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateComprehendAction
@@ -675,6 +831,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateDocusignAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Docusign actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDocusignAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateDropboxAction
         /// <summary>
         /// <para>
@@ -695,6 +862,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDunAndBradstreetAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateEpiqAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Epiq AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateEpiqAIAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateFactSetAction
@@ -862,6 +1040,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateGoogleSlidesAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateHarveyLegalAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Harvey Legal AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateHarveyLegalAIAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateHGInsightsAction
         /// <summary>
         /// <para>
@@ -906,6 +1095,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateIDCKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Informatica Catalog Discovery actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateInformaticaDataExplorerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Informatica Data Exploration Agent actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateInformaticaDataExplorerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateIntercomAction
         /// <summary>
         /// <para>
@@ -937,6 +1148,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateKnowledgeBases { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateLegoraAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Legora actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateLegoraAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateLinearAction
@@ -972,6 +1194,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMCPAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateMetaAdsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Meta Ads actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMetaAdsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateMondayAction
@@ -1016,6 +1249,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMSTeamsAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateNetDocumentsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update NetDocuments actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateNetDocumentsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateNewRelicAction
@@ -1304,6 +1548,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateSnowFlakeAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_CreateAndUpdateTableauAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Tableau actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateTableauAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_CreateAndUpdateTextractAction
         /// <summary>
         /// <para>
@@ -1337,6 +1592,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [Alias("Capabilities_CreateAndUpdateThresholdAlerts")]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateThresholdAlert { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_CreateAndUpdateVeriskAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and update Verisk Underwriting Intelligence actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateVeriskAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_CreateAndUpdateVisierAgentAction
@@ -2046,6 +2312,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_DocumentDbDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_DocusignAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Docusign connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_DocusignAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_DremioDataSource
         /// <summary>
         /// <para>
@@ -2099,6 +2376,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_EditVisualWithQ { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_EngramBuilder
+        /// <summary>
+        /// <para>
+        /// <para>The ability to build and manage engrams.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_EngramBuilder { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_EpiqAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Epiq AI connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_EpiqAIAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ExasolDataSource
@@ -2434,6 +2733,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_GoogleSlidesAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_HarveyLegalAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Harvey Legal AI connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_HarveyLegalAIAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_HGInsightsAction
         /// <summary>
         /// <para>
@@ -2478,6 +2788,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_IDCKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ImageGeneration
+        /// <summary>
+        /// <para>
+        /// <para>The ability to generate images.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ImageGeneration { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ImpalaDataSource
         /// <summary>
         /// <para>
@@ -2510,6 +2831,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_IncludeContentInScheduledReportsEmail { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_InformaticaCatalogDiscoveryAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Informatica Catalog Discovery connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_InformaticaCatalogDiscoveryAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_InformaticaDataExplorerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Informatica Data Exploration Agent connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_InformaticaDataExplorerAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_IntercomAction
@@ -2567,6 +2910,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_KnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_KnowledgeMemory
+        /// <summary>
+        /// <para>
+        /// <para>The ability to create and access knowledge memory.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_KnowledgeMemory { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_LegoraAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Legora connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_LegoraAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_LinearAction
         /// <summary>
         /// <para>
@@ -2605,6 +2970,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ManageSharedFolder { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ManageTrigger
+        /// <summary>
+        /// <para>
+        /// <para>The ability to manage triggers.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Capabilities_ManageTriggers")]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ManageTrigger { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_MariaDbDataSource
         /// <summary>
         /// <para>
@@ -2625,6 +3002,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_MCPAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_MetaAdsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Meta Ads connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_MetaAdsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_MondayAction
@@ -2702,6 +3090,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_MySqlDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_NetDocumentsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using NetDocuments connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_NetDocumentsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_NewRelicAction
@@ -2836,6 +3235,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_PerformFlowUiTask { get; set; }
         #endregion
         
+        #region Parameter Capabilities_Plugin
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use plugins.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_Plugin { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_PostgreSqlDataSource
         /// <summary>
         /// <para>
@@ -2903,6 +3313,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_QuickBooksAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_QuickDesktop
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use desktop features.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_QuickDesktop { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_QuickEventTrigger
         /// <summary>
         /// <para>
@@ -2958,6 +3379,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_RedshiftManualDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_RemoteManagedBrowserAutomation
+        /// <summary>
+        /// <para>
+        /// <para>The ability to automate remote managed browser actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_RemoteManagedBrowserAutomation { get; set; }
         #endregion
         
         #region Parameter Capabilities_RenameSharedFolder
@@ -3193,6 +3625,39 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ServiceNowDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_SetChatAgentDefaultInstall
+        /// <summary>
+        /// <para>
+        /// <para>The ability to publish chat agents that are installed by default for other users.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_SetChatAgentDefaultInstall { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_SetSkillDefaultInstall
+        /// <summary>
+        /// <para>
+        /// <para>The ability to publish skills that are installed by default for other users.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_SetSkillDefaultInstall { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_SetSkillDefaultInstallForNamespace
+        /// <summary>
+        /// <para>
+        /// <para>The ability to publish skills that are installed by default for all users in the namespace.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_SetSkillDefaultInstallForNamespace { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareAdobeAction
         /// <summary>
         /// <para>
@@ -3259,6 +3724,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonBedrockKRSAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareAmazonSellingPartnerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Amazon Selling Partner actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonSellingPartnerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareAmazonSThreeAction
         /// <summary>
         /// <para>
@@ -3268,6 +3744,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonSThreeAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareAmplitudeAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Amplitude actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareAmplitudeAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareAnalyses
@@ -3324,6 +3811,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareAuroraDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareAWSEventsCentralAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share AWS Events Central actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareAWSEventsCentralAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareBambooHRAction
@@ -3424,6 +3922,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareCiscoWebexVidcastAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareClioAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Clio actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareClioAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareComprehendAction
@@ -3550,6 +4059,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareDocumentDbDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareDocusignAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Docusign actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareDocusignAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareDremioDataSource
         /// <summary>
         /// <para>
@@ -3594,6 +4114,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareDynamoDbDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareEpiqAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Epiq AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareEpiqAIAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareExasolDataSource
         /// <summary>
         /// <para>
@@ -3636,6 +4167,29 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareFileDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareFlow
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share flows.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Capabilities_ShareFlows")]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareFlow { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareFlowsWithNamespace
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share flows with all users in the namespace.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareFlowsWithNamespace { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareGenericHTTPAction
@@ -3825,6 +4379,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareGoogleSlidesAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareHarveyLegalAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Harvey Legal AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareHarveyLegalAIAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareHGInsightsAction
         /// <summary>
         /// <para>
@@ -3880,6 +4445,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareImpalaDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareInformaticaCatalogDiscoveryAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Informatica Catalog Discovery actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareInformaticaCatalogDiscoveryAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareInformaticaDataExplorerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Informatica Data Exploration Agent actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareInformaticaDataExplorerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareIntercomAction
         /// <summary>
         /// <para>
@@ -3924,6 +4511,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareKnowledgeBases { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareLegoraAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Legora actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareLegoraAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareLinearAction
         /// <summary>
         /// <para>
@@ -3955,6 +4553,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareMCPAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareMetaAdsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Meta Ads actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareMetaAdsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareMondayAction
@@ -4032,6 +4641,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareMySqlDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareNetDocumentsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share NetDocuments actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareNetDocumentsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareNewRelicAction
@@ -4153,6 +4773,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_SharePayPalDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_SharePlugin
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share plugins.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_SharePlugin { get; set; }
         #endregion
         
         #region Parameter Capabilities_SharePointAction
@@ -4474,6 +5105,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareShopifyAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareSkill
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share skills.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareSkill { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareSkillWithNamespace
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share skills with all users in the namespace.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareSkillWithNamespace { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareSlackAction
         /// <summary>
         /// <para>
@@ -4574,6 +5227,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_ShareStarburstDataSource { get; set; }
         #endregion
         
+        #region Parameter Capabilities_ShareTableauAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Tableau actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareTableauAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_ShareTeradataDataSource
         /// <summary>
         /// <para>
@@ -4627,6 +5291,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShareTwitterDataSource { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_ShareVeriskAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to share Verisk Underwriting Intelligence actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_ShareVeriskAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ShareVisierAgentAction
@@ -4715,6 +5390,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_ShopifyAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_Skill
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use skills.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_Skill { get; set; }
         #endregion
         
         #region Parameter Capabilities_SlackAction
@@ -4837,6 +5523,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [Alias("Capabilities_SubscribeDashboardEmailReports")]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_SubscribeDashboardEmailReport { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_TableauAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Tableau connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_TableauAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_TaskManagement
+        /// <summary>
+        /// <para>
+        /// <para>The ability to manage tasks.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_TaskManagement { get; set; }
         #endregion
         
         #region Parameter Capabilities_TeradataDataSource
@@ -5478,6 +6186,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonBedrockKRSAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseAmazonSellingPartnerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Amazon Selling Partner actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonSellingPartnerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseAmazonSThreeAction
         /// <summary>
         /// <para>
@@ -5489,6 +6208,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonSThreeAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseAmplitudeAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Amplitude actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseAmplitudeAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseAsanaAction
         /// <summary>
         /// <para>
@@ -5498,6 +6228,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseAsanaAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseAWSEventsCentralAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use AWS Events Central actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseAWSEventsCentralAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseBambooHRAction
@@ -5612,6 +6353,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseCiscoWebexVidcastAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseClioAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Clio actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseClioAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseComprehendAction
         /// <summary>
         /// <para>
@@ -5656,6 +6408,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseConfluenceKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseDocusignAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Docusign actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseDocusignAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseDropboxAction
         /// <summary>
         /// <para>
@@ -5676,6 +6439,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseDunAndBradstreetAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseEpiqAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Epiq AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseEpiqAIAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseExcelAddInExtension
@@ -5854,6 +6628,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseGoogleSlidesAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseHarveyLegalAIAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Harvey Legal AI actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseHarveyLegalAIAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseHGInsightsAction
         /// <summary>
         /// <para>
@@ -5898,6 +6683,28 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseIDCKnowledgeBase { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseInformaticaCatalogDiscoveryAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Informatica Catalog Discovery actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseInformaticaCatalogDiscoveryAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseInformaticaDataExplorerAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Informatica Data Exploration Agent actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseInformaticaDataExplorerAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseIntercomAction
         /// <summary>
         /// <para>
@@ -5918,6 +6725,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseJiraAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseLegoraAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Legora actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseLegoraAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseLinearAction
@@ -5952,6 +6770,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseMCPAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseMetaAdsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Meta Ads actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseMetaAdsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseMondayAction
@@ -5996,6 +6825,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseMSTeamsAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseNetDocumentsAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use NetDocuments actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseNetDocumentsAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseNewRelicAction
@@ -6284,6 +7124,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseSlackAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseSmartApproval
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use smart approvals.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Capabilities_UseSmartApprovals")]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseSmartApproval { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseSmartsheetAction
         /// <summary>
         /// <para>
@@ -6306,6 +7158,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseSnowFlakeAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseTableauAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Tableau actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseTableauAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseTextractAction
         /// <summary>
         /// <para>
@@ -6317,6 +7180,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         public Amazon.QuickSight.CapabilityState Capabilities_UseTextractAction { get; set; }
         #endregion
         
+        #region Parameter Capabilities_UseVeriskAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use Verisk Underwriting Intelligence actions.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseVeriskAction { get; set; }
+        #endregion
+        
         #region Parameter Capabilities_UseVisierAgentAction
         /// <summary>
         /// <para>
@@ -6326,6 +7200,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseVisierAgentAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_UseVoiceMode
+        /// <summary>
+        /// <para>
+        /// <para>The ability to use voice mode.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_UseVoiceMode { get; set; }
         #endregion
         
         #region Parameter Capabilities_UseWebCrawlerKnowledgeBase
@@ -6403,6 +7288,17 @@ namespace Amazon.PowerShell.Cmdlets.QS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
         public Amazon.QuickSight.CapabilityState Capabilities_UseZoomInfoAction { get; set; }
+        #endregion
+        
+        #region Parameter Capabilities_VeriskAction
+        /// <summary>
+        /// <para>
+        /// <para>The ability to perform actions using Verisk Underwriting Intelligence connectors.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.QuickSight.CapabilityState")]
+        public Amazon.QuickSight.CapabilityState Capabilities_VeriskAction { get; set; }
         #endregion
         
         #region Parameter Capabilities_ViewAccountSPICECapacity
@@ -6546,6 +7442,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 WriteWarning("You are passing $null as a value for parameter AwsAccountId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.Capabilities_ACPAgent = this.Capabilities_ACPAgent;
+            context.Capabilities_AWSEventsCentralAction = this.Capabilities_AWSEventsCentralAction;
             context.Capabilities_AccessAppsNativeDataStore = this.Capabilities_AccessAppsNativeDataStore;
             context.Capabilities_Action = this.Capabilities_Action;
             context.Capabilities_AddOrRunAnomalyDetectionForAnalyses = this.Capabilities_AddOrRunAnomalyDetectionForAnalyses;
@@ -6556,6 +7454,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_AmazonBedrockFSAction = this.Capabilities_AmazonBedrockFSAction;
             context.Capabilities_AmazonBedrockKRSAction = this.Capabilities_AmazonBedrockKRSAction;
             context.Capabilities_AmazonSThreeAction = this.Capabilities_AmazonSThreeAction;
+            context.Capabilities_AmazonSellingPartnerAction = this.Capabilities_AmazonSellingPartnerAction;
+            context.Capabilities_AmplitudeAction = this.Capabilities_AmplitudeAction;
             context.Capabilities_Analysis = this.Capabilities_Analysis;
             context.Capabilities_ApproveFlowShareRequest = this.Capabilities_ApproveFlowShareRequest;
             context.Capabilities_App = this.Capabilities_App;
@@ -6568,22 +7468,30 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_BeeAction = this.Capabilities_BeeAction;
             context.Capabilities_BoxAgentAction = this.Capabilities_BoxAgentAction;
             context.Capabilities_BoxKnowledgeBase = this.Capabilities_BoxKnowledgeBase;
+            context.Capabilities_Briefing = this.Capabilities_Briefing;
+            context.Capabilities_BrowserAutomation = this.Capabilities_BrowserAutomation;
             context.Capabilities_BuildCalculatedFieldWithQ = this.Capabilities_BuildCalculatedFieldWithQ;
             context.Capabilities_CanvaAgentAction = this.Capabilities_CanvaAgentAction;
             context.Capabilities_ChatAgent = this.Capabilities_ChatAgent;
+            context.Capabilities_ChatNotification = this.Capabilities_ChatNotification;
             context.Capabilities_CiscoWebexMeetingsAction = this.Capabilities_CiscoWebexMeetingsAction;
             context.Capabilities_CiscoWebexVidcastAction = this.Capabilities_CiscoWebexVidcastAction;
+            context.Capabilities_ClioAction = this.Capabilities_ClioAction;
+            context.Capabilities_CodeExecution = this.Capabilities_CodeExecution;
             context.Capabilities_ComprehendAction = this.Capabilities_ComprehendAction;
             context.Capabilities_ComprehendMedicalAction = this.Capabilities_ComprehendMedicalAction;
             context.Capabilities_ConfluenceAction = this.Capabilities_ConfluenceAction;
             context.Capabilities_ConfluenceKnowledgeBase = this.Capabilities_ConfluenceKnowledgeBase;
             context.Capabilities_CreateAdobeAnalyticsDataSource = this.Capabilities_CreateAdobeAnalyticsDataSource;
+            context.Capabilities_CreateAndUpdateAWSEventsCentralAction = this.Capabilities_CreateAndUpdateAWSEventsCentralAction;
             context.Capabilities_CreateAndUpdateAdobeAction = this.Capabilities_CreateAndUpdateAdobeAction;
             context.Capabilities_CreateAndUpdateAirtableAction = this.Capabilities_CreateAndUpdateAirtableAction;
             context.Capabilities_CreateAndUpdateAmazonBedrockARSAction = this.Capabilities_CreateAndUpdateAmazonBedrockARSAction;
             context.Capabilities_CreateAndUpdateAmazonBedrockFSAction = this.Capabilities_CreateAndUpdateAmazonBedrockFSAction;
             context.Capabilities_CreateAndUpdateAmazonBedrockKRSAction = this.Capabilities_CreateAndUpdateAmazonBedrockKRSAction;
             context.Capabilities_CreateAndUpdateAmazonSThreeAction = this.Capabilities_CreateAndUpdateAmazonSThreeAction;
+            context.Capabilities_CreateAndUpdateAmazonSellingPartnerAction = this.Capabilities_CreateAndUpdateAmazonSellingPartnerAction;
+            context.Capabilities_CreateAndUpdateAmplitudeAction = this.Capabilities_CreateAndUpdateAmplitudeAction;
             context.Capabilities_CreateAndUpdateApp = this.Capabilities_CreateAndUpdateApp;
             context.Capabilities_CreateAndUpdateAsanaAction = this.Capabilities_CreateAndUpdateAsanaAction;
             context.Capabilities_CreateAndUpdateBambooHRAction = this.Capabilities_CreateAndUpdateBambooHRAction;
@@ -6591,9 +7499,11 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_CreateAndUpdateBeeAction = this.Capabilities_CreateAndUpdateBeeAction;
             context.Capabilities_CreateAndUpdateBoxAgentAction = this.Capabilities_CreateAndUpdateBoxAgentAction;
             context.Capabilities_CreateAndUpdateBoxKnowledgeBase = this.Capabilities_CreateAndUpdateBoxKnowledgeBase;
+            context.Capabilities_CreateAndUpdateBrandKit = this.Capabilities_CreateAndUpdateBrandKit;
             context.Capabilities_CreateAndUpdateCanvaAgentAction = this.Capabilities_CreateAndUpdateCanvaAgentAction;
             context.Capabilities_CreateAndUpdateCiscoWebexMeetingsAction = this.Capabilities_CreateAndUpdateCiscoWebexMeetingsAction;
             context.Capabilities_CreateAndUpdateCiscoWebexVidcastAction = this.Capabilities_CreateAndUpdateCiscoWebexVidcastAction;
+            context.Capabilities_CreateAndUpdateClioAction = this.Capabilities_CreateAndUpdateClioAction;
             context.Capabilities_CreateAndUpdateComprehendAction = this.Capabilities_CreateAndUpdateComprehendAction;
             context.Capabilities_CreateAndUpdateComprehendMedicalAction = this.Capabilities_CreateAndUpdateComprehendMedicalAction;
             context.Capabilities_CreateAndUpdateConfluenceAction = this.Capabilities_CreateAndUpdateConfluenceAction;
@@ -6601,8 +7511,10 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_CreateAndUpdateDashboardEmailReport = this.Capabilities_CreateAndUpdateDashboardEmailReport;
             context.Capabilities_CreateAndUpdateDataSource = this.Capabilities_CreateAndUpdateDataSource;
             context.Capabilities_CreateAndUpdateDataset = this.Capabilities_CreateAndUpdateDataset;
+            context.Capabilities_CreateAndUpdateDocusignAction = this.Capabilities_CreateAndUpdateDocusignAction;
             context.Capabilities_CreateAndUpdateDropboxAction = this.Capabilities_CreateAndUpdateDropboxAction;
             context.Capabilities_CreateAndUpdateDunAndBradstreetAction = this.Capabilities_CreateAndUpdateDunAndBradstreetAction;
+            context.Capabilities_CreateAndUpdateEpiqAIAction = this.Capabilities_CreateAndUpdateEpiqAIAction;
             context.Capabilities_CreateAndUpdateFactSetAction = this.Capabilities_CreateAndUpdateFactSetAction;
             context.Capabilities_CreateAndUpdateFigmaAction = this.Capabilities_CreateAndUpdateFigmaAction;
             context.Capabilities_CreateAndUpdateGenericHTTPAction = this.Capabilities_CreateAndUpdateGenericHTTPAction;
@@ -6619,19 +7531,25 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_CreateAndUpdateGoogleSheetsAction = this.Capabilities_CreateAndUpdateGoogleSheetsAction;
             context.Capabilities_CreateAndUpdateGoogleSlidesAction = this.Capabilities_CreateAndUpdateGoogleSlidesAction;
             context.Capabilities_CreateAndUpdateHGInsightsAction = this.Capabilities_CreateAndUpdateHGInsightsAction;
+            context.Capabilities_CreateAndUpdateHarveyLegalAIAction = this.Capabilities_CreateAndUpdateHarveyLegalAIAction;
             context.Capabilities_CreateAndUpdateHubspotAction = this.Capabilities_CreateAndUpdateHubspotAction;
             context.Capabilities_CreateAndUpdateHuggingFaceAction = this.Capabilities_CreateAndUpdateHuggingFaceAction;
             context.Capabilities_CreateAndUpdateIDCKnowledgeBase = this.Capabilities_CreateAndUpdateIDCKnowledgeBase;
+            context.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction = this.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction;
+            context.Capabilities_CreateAndUpdateInformaticaDataExplorerAction = this.Capabilities_CreateAndUpdateInformaticaDataExplorerAction;
             context.Capabilities_CreateAndUpdateIntercomAction = this.Capabilities_CreateAndUpdateIntercomAction;
             context.Capabilities_CreateAndUpdateJiraAction = this.Capabilities_CreateAndUpdateJiraAction;
             context.Capabilities_CreateAndUpdateKnowledgeBases = this.Capabilities_CreateAndUpdateKnowledgeBases;
+            context.Capabilities_CreateAndUpdateLegoraAction = this.Capabilities_CreateAndUpdateLegoraAction;
             context.Capabilities_CreateAndUpdateLinearAction = this.Capabilities_CreateAndUpdateLinearAction;
             context.Capabilities_CreateAndUpdateLocalMCPAction = this.Capabilities_CreateAndUpdateLocalMCPAction;
             context.Capabilities_CreateAndUpdateMCPAction = this.Capabilities_CreateAndUpdateMCPAction;
             context.Capabilities_CreateAndUpdateMSExchangeAction = this.Capabilities_CreateAndUpdateMSExchangeAction;
             context.Capabilities_CreateAndUpdateMSTeamsAction = this.Capabilities_CreateAndUpdateMSTeamsAction;
+            context.Capabilities_CreateAndUpdateMetaAdsAction = this.Capabilities_CreateAndUpdateMetaAdsAction;
             context.Capabilities_CreateAndUpdateMondayAction = this.Capabilities_CreateAndUpdateMondayAction;
             context.Capabilities_CreateAndUpdateMoodysAction = this.Capabilities_CreateAndUpdateMoodysAction;
+            context.Capabilities_CreateAndUpdateNetDocumentsAction = this.Capabilities_CreateAndUpdateNetDocumentsAction;
             context.Capabilities_CreateAndUpdateNewRelicAction = this.Capabilities_CreateAndUpdateNewRelicAction;
             context.Capabilities_CreateAndUpdateNotionAction = this.Capabilities_CreateAndUpdateNotionAction;
             context.Capabilities_CreateAndUpdateOneDriveAction = this.Capabilities_CreateAndUpdateOneDriveAction;
@@ -6658,9 +7576,11 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_CreateAndUpdateSlackAction = this.Capabilities_CreateAndUpdateSlackAction;
             context.Capabilities_CreateAndUpdateSmartsheetAction = this.Capabilities_CreateAndUpdateSmartsheetAction;
             context.Capabilities_CreateAndUpdateSnowFlakeAction = this.Capabilities_CreateAndUpdateSnowFlakeAction;
+            context.Capabilities_CreateAndUpdateTableauAction = this.Capabilities_CreateAndUpdateTableauAction;
             context.Capabilities_CreateAndUpdateTextractAction = this.Capabilities_CreateAndUpdateTextractAction;
             context.Capabilities_CreateAndUpdateTheme = this.Capabilities_CreateAndUpdateTheme;
             context.Capabilities_CreateAndUpdateThresholdAlert = this.Capabilities_CreateAndUpdateThresholdAlert;
+            context.Capabilities_CreateAndUpdateVeriskAction = this.Capabilities_CreateAndUpdateVeriskAction;
             context.Capabilities_CreateAndUpdateVisierAgentAction = this.Capabilities_CreateAndUpdateVisierAgentAction;
             context.Capabilities_CreateAndUpdateWebCrawlerKnowledgeBase = this.Capabilities_CreateAndUpdateWebCrawlerKnowledgeBase;
             context.Capabilities_CreateAndUpdateWhatsAppAction = this.Capabilities_CreateAndUpdateWhatsAppAction;
@@ -6722,11 +7642,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_Db2DataSource = this.Capabilities_Db2DataSource;
             context.Capabilities_DenodoDataSource = this.Capabilities_DenodoDataSource;
             context.Capabilities_DocumentDbDataSource = this.Capabilities_DocumentDbDataSource;
+            context.Capabilities_DocusignAction = this.Capabilities_DocusignAction;
             context.Capabilities_DremioDataSource = this.Capabilities_DremioDataSource;
             context.Capabilities_DropboxAction = this.Capabilities_DropboxAction;
             context.Capabilities_DunAndBradstreetAction = this.Capabilities_DunAndBradstreetAction;
             context.Capabilities_DynamoDbDataSource = this.Capabilities_DynamoDbDataSource;
             context.Capabilities_EditVisualWithQ = this.Capabilities_EditVisualWithQ;
+            context.Capabilities_EngramBuilder = this.Capabilities_EngramBuilder;
+            context.Capabilities_EpiqAIAction = this.Capabilities_EpiqAIAction;
             context.Capabilities_ExasolDataSource = this.Capabilities_ExasolDataSource;
             context.Capabilities_ExportToCsv = this.Capabilities_ExportToCsv;
             context.Capabilities_ExportToCsvInScheduledReport = this.Capabilities_ExportToCsvInScheduledReport;
@@ -6758,29 +7681,38 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_GoogleSheetsDataSource = this.Capabilities_GoogleSheetsDataSource;
             context.Capabilities_GoogleSlidesAction = this.Capabilities_GoogleSlidesAction;
             context.Capabilities_HGInsightsAction = this.Capabilities_HGInsightsAction;
+            context.Capabilities_HarveyLegalAIAction = this.Capabilities_HarveyLegalAIAction;
             context.Capabilities_HubspotAction = this.Capabilities_HubspotAction;
             context.Capabilities_HuggingFaceAction = this.Capabilities_HuggingFaceAction;
             context.Capabilities_IDCKnowledgeBase = this.Capabilities_IDCKnowledgeBase;
+            context.Capabilities_ImageGeneration = this.Capabilities_ImageGeneration;
             context.Capabilities_ImpalaDataSource = this.Capabilities_ImpalaDataSource;
             context.Capabilities_InboundEmailTrigger = this.Capabilities_InboundEmailTrigger;
             context.Capabilities_IncludeContentInScheduledReportsEmail = this.Capabilities_IncludeContentInScheduledReportsEmail;
+            context.Capabilities_InformaticaCatalogDiscoveryAction = this.Capabilities_InformaticaCatalogDiscoveryAction;
+            context.Capabilities_InformaticaDataExplorerAction = this.Capabilities_InformaticaDataExplorerAction;
             context.Capabilities_IntercomAction = this.Capabilities_IntercomAction;
             context.Capabilities_InvokeAppsAIInference = this.Capabilities_InvokeAppsAIInference;
             context.Capabilities_JiraAction = this.Capabilities_JiraAction;
             context.Capabilities_JiraDataSource = this.Capabilities_JiraDataSource;
             context.Capabilities_KnowledgeBase = this.Capabilities_KnowledgeBase;
+            context.Capabilities_KnowledgeMemory = this.Capabilities_KnowledgeMemory;
+            context.Capabilities_LegoraAction = this.Capabilities_LegoraAction;
             context.Capabilities_LinearAction = this.Capabilities_LinearAction;
             context.Capabilities_LocalMCPAction = this.Capabilities_LocalMCPAction;
             context.Capabilities_MCPAction = this.Capabilities_MCPAction;
             context.Capabilities_MSExchangeAction = this.Capabilities_MSExchangeAction;
             context.Capabilities_MSTeamsAction = this.Capabilities_MSTeamsAction;
             context.Capabilities_ManageSharedFolder = this.Capabilities_ManageSharedFolder;
+            context.Capabilities_ManageTrigger = this.Capabilities_ManageTrigger;
             context.Capabilities_MariaDbDataSource = this.Capabilities_MariaDbDataSource;
+            context.Capabilities_MetaAdsAction = this.Capabilities_MetaAdsAction;
             context.Capabilities_MondayAction = this.Capabilities_MondayAction;
             context.Capabilities_MongoAtlasDataSource = this.Capabilities_MongoAtlasDataSource;
             context.Capabilities_MongoDbDataSource = this.Capabilities_MongoDbDataSource;
             context.Capabilities_MoodysAction = this.Capabilities_MoodysAction;
             context.Capabilities_MySqlDataSource = this.Capabilities_MySqlDataSource;
+            context.Capabilities_NetDocumentsAction = this.Capabilities_NetDocumentsAction;
             context.Capabilities_NewRelicAction = this.Capabilities_NewRelicAction;
             context.Capabilities_NotionAction = this.Capabilities_NotionAction;
             context.Capabilities_OneDriveAction = this.Capabilities_OneDriveAction;
@@ -6793,17 +7725,20 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_PagerDutyAgentAction = this.Capabilities_PagerDutyAgentAction;
             context.Capabilities_PayPalDataSource = this.Capabilities_PayPalDataSource;
             context.Capabilities_PerformFlowUiTask = this.Capabilities_PerformFlowUiTask;
+            context.Capabilities_Plugin = this.Capabilities_Plugin;
             context.Capabilities_PostgreSqlDataSource = this.Capabilities_PostgreSqlDataSource;
             context.Capabilities_PrestoDataSource = this.Capabilities_PrestoDataSource;
             context.Capabilities_PrintReport = this.Capabilities_PrintReport;
             context.Capabilities_PublishWithoutApproval = this.Capabilities_PublishWithoutApproval;
             context.Capabilities_QBusinessKnowledgeBase = this.Capabilities_QBusinessKnowledgeBase;
             context.Capabilities_QuickBooksAction = this.Capabilities_QuickBooksAction;
+            context.Capabilities_QuickDesktop = this.Capabilities_QuickDesktop;
             context.Capabilities_QuickEventTrigger = this.Capabilities_QuickEventTrigger;
             context.Capabilities_RadiantDataSource = this.Capabilities_RadiantDataSource;
             context.Capabilities_RdsDataSource = this.Capabilities_RdsDataSource;
             context.Capabilities_RedshiftAutoDiscoveredDataSource = this.Capabilities_RedshiftAutoDiscoveredDataSource;
             context.Capabilities_RedshiftManualDataSource = this.Capabilities_RedshiftManualDataSource;
+            context.Capabilities_RemoteManagedBrowserAutomation = this.Capabilities_RemoteManagedBrowserAutomation;
             context.Capabilities_RenameSharedFolder = this.Capabilities_RenameSharedFolder;
             context.Capabilities_Research = this.Capabilities_Research;
             context.Capabilities_S3AnalyticsDataSource = this.Capabilities_S3AnalyticsDataSource;
@@ -6825,6 +7760,10 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_SelfUpgradeUserRole = this.Capabilities_SelfUpgradeUserRole;
             context.Capabilities_ServiceNowAction = this.Capabilities_ServiceNowAction;
             context.Capabilities_ServiceNowDataSource = this.Capabilities_ServiceNowDataSource;
+            context.Capabilities_SetChatAgentDefaultInstall = this.Capabilities_SetChatAgentDefaultInstall;
+            context.Capabilities_SetSkillDefaultInstall = this.Capabilities_SetSkillDefaultInstall;
+            context.Capabilities_SetSkillDefaultInstallForNamespace = this.Capabilities_SetSkillDefaultInstallForNamespace;
+            context.Capabilities_ShareAWSEventsCentralAction = this.Capabilities_ShareAWSEventsCentralAction;
             context.Capabilities_ShareAdobeAction = this.Capabilities_ShareAdobeAction;
             context.Capabilities_ShareAdobeAnalyticsDataSource = this.Capabilities_ShareAdobeAnalyticsDataSource;
             context.Capabilities_ShareAirtableAction = this.Capabilities_ShareAirtableAction;
@@ -6832,6 +7771,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareAmazonBedrockFSAction = this.Capabilities_ShareAmazonBedrockFSAction;
             context.Capabilities_ShareAmazonBedrockKRSAction = this.Capabilities_ShareAmazonBedrockKRSAction;
             context.Capabilities_ShareAmazonSThreeAction = this.Capabilities_ShareAmazonSThreeAction;
+            context.Capabilities_ShareAmazonSellingPartnerAction = this.Capabilities_ShareAmazonSellingPartnerAction;
+            context.Capabilities_ShareAmplitudeAction = this.Capabilities_ShareAmplitudeAction;
             context.Capabilities_ShareAnalyses = this.Capabilities_ShareAnalyses;
             context.Capabilities_ShareApp = this.Capabilities_ShareApp;
             context.Capabilities_ShareAsanaAction = this.Capabilities_ShareAsanaAction;
@@ -6846,6 +7787,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareChatAgent = this.Capabilities_ShareChatAgent;
             context.Capabilities_ShareCiscoWebexMeetingsAction = this.Capabilities_ShareCiscoWebexMeetingsAction;
             context.Capabilities_ShareCiscoWebexVidcastAction = this.Capabilities_ShareCiscoWebexVidcastAction;
+            context.Capabilities_ShareClioAction = this.Capabilities_ShareClioAction;
             context.Capabilities_ShareComprehendAction = this.Capabilities_ShareComprehendAction;
             context.Capabilities_ShareComprehendMedicalAction = this.Capabilities_ShareComprehendMedicalAction;
             context.Capabilities_ShareConfluenceAction = this.Capabilities_ShareConfluenceAction;
@@ -6857,14 +7799,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareDb2DataSource = this.Capabilities_ShareDb2DataSource;
             context.Capabilities_ShareDenodoDataSource = this.Capabilities_ShareDenodoDataSource;
             context.Capabilities_ShareDocumentDbDataSource = this.Capabilities_ShareDocumentDbDataSource;
+            context.Capabilities_ShareDocusignAction = this.Capabilities_ShareDocusignAction;
             context.Capabilities_ShareDremioDataSource = this.Capabilities_ShareDremioDataSource;
             context.Capabilities_ShareDropboxAction = this.Capabilities_ShareDropboxAction;
             context.Capabilities_ShareDunAndBradstreetAction = this.Capabilities_ShareDunAndBradstreetAction;
             context.Capabilities_ShareDynamoDbDataSource = this.Capabilities_ShareDynamoDbDataSource;
+            context.Capabilities_ShareEpiqAIAction = this.Capabilities_ShareEpiqAIAction;
             context.Capabilities_ShareExasolDataSource = this.Capabilities_ShareExasolDataSource;
             context.Capabilities_ShareFactSetAction = this.Capabilities_ShareFactSetAction;
             context.Capabilities_ShareFigmaAction = this.Capabilities_ShareFigmaAction;
             context.Capabilities_ShareFileDataSource = this.Capabilities_ShareFileDataSource;
+            context.Capabilities_ShareFlow = this.Capabilities_ShareFlow;
+            context.Capabilities_ShareFlowsWithNamespace = this.Capabilities_ShareFlowsWithNamespace;
             context.Capabilities_ShareGenericHTTPAction = this.Capabilities_ShareGenericHTTPAction;
             context.Capabilities_ShareGitHubDataSource = this.Capabilities_ShareGitHubDataSource;
             context.Capabilities_ShareGithubAction = this.Capabilities_ShareGithubAction;
@@ -6883,24 +7829,30 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareGoogleSheetsDataSource = this.Capabilities_ShareGoogleSheetsDataSource;
             context.Capabilities_ShareGoogleSlidesAction = this.Capabilities_ShareGoogleSlidesAction;
             context.Capabilities_ShareHGInsightsAction = this.Capabilities_ShareHGInsightsAction;
+            context.Capabilities_ShareHarveyLegalAIAction = this.Capabilities_ShareHarveyLegalAIAction;
             context.Capabilities_ShareHubspotAction = this.Capabilities_ShareHubspotAction;
             context.Capabilities_ShareHuggingFaceAction = this.Capabilities_ShareHuggingFaceAction;
             context.Capabilities_ShareIDCKnowledgeBase = this.Capabilities_ShareIDCKnowledgeBase;
             context.Capabilities_ShareImpalaDataSource = this.Capabilities_ShareImpalaDataSource;
+            context.Capabilities_ShareInformaticaCatalogDiscoveryAction = this.Capabilities_ShareInformaticaCatalogDiscoveryAction;
+            context.Capabilities_ShareInformaticaDataExplorerAction = this.Capabilities_ShareInformaticaDataExplorerAction;
             context.Capabilities_ShareIntercomAction = this.Capabilities_ShareIntercomAction;
             context.Capabilities_ShareJiraAction = this.Capabilities_ShareJiraAction;
             context.Capabilities_ShareJiraDataSource = this.Capabilities_ShareJiraDataSource;
             context.Capabilities_ShareKnowledgeBases = this.Capabilities_ShareKnowledgeBases;
+            context.Capabilities_ShareLegoraAction = this.Capabilities_ShareLegoraAction;
             context.Capabilities_ShareLinearAction = this.Capabilities_ShareLinearAction;
             context.Capabilities_ShareMCPAction = this.Capabilities_ShareMCPAction;
             context.Capabilities_ShareMSExchangeAction = this.Capabilities_ShareMSExchangeAction;
             context.Capabilities_ShareMSTeamsAction = this.Capabilities_ShareMSTeamsAction;
             context.Capabilities_ShareMariaDbDataSource = this.Capabilities_ShareMariaDbDataSource;
+            context.Capabilities_ShareMetaAdsAction = this.Capabilities_ShareMetaAdsAction;
             context.Capabilities_ShareMondayAction = this.Capabilities_ShareMondayAction;
             context.Capabilities_ShareMongoAtlasDataSource = this.Capabilities_ShareMongoAtlasDataSource;
             context.Capabilities_ShareMongoDbDataSource = this.Capabilities_ShareMongoDbDataSource;
             context.Capabilities_ShareMoodysAction = this.Capabilities_ShareMoodysAction;
             context.Capabilities_ShareMySqlDataSource = this.Capabilities_ShareMySqlDataSource;
+            context.Capabilities_ShareNetDocumentsAction = this.Capabilities_ShareNetDocumentsAction;
             context.Capabilities_ShareNewRelicAction = this.Capabilities_ShareNewRelicAction;
             context.Capabilities_ShareNotionAction = this.Capabilities_ShareNotionAction;
             context.Capabilities_ShareOneDriveAction = this.Capabilities_ShareOneDriveAction;
@@ -6912,6 +7864,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_SharePagerDutyAction = this.Capabilities_SharePagerDutyAction;
             context.Capabilities_SharePagerDutyAgentAction = this.Capabilities_SharePagerDutyAgentAction;
             context.Capabilities_SharePayPalDataSource = this.Capabilities_SharePayPalDataSource;
+            context.Capabilities_SharePlugin = this.Capabilities_SharePlugin;
             context.Capabilities_SharePointAction = this.Capabilities_SharePointAction;
             context.Capabilities_SharePointKnowledgeBase = this.Capabilities_SharePointKnowledgeBase;
             context.Capabilities_SharePostgreSqlDataSource = this.Capabilities_SharePostgreSqlDataSource;
@@ -6941,6 +7894,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareSharePointAction = this.Capabilities_ShareSharePointAction;
             context.Capabilities_ShareSharePointKnowledgeBase = this.Capabilities_ShareSharePointKnowledgeBase;
             context.Capabilities_ShareShopifyAction = this.Capabilities_ShareShopifyAction;
+            context.Capabilities_ShareSkill = this.Capabilities_ShareSkill;
+            context.Capabilities_ShareSkillWithNamespace = this.Capabilities_ShareSkillWithNamespace;
             context.Capabilities_ShareSlackAction = this.Capabilities_ShareSlackAction;
             context.Capabilities_ShareSmartsheetAction = this.Capabilities_ShareSmartsheetAction;
             context.Capabilities_ShareSnowFlakeAction = this.Capabilities_ShareSnowFlakeAction;
@@ -6950,11 +7905,13 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareSqlServerDataSource = this.Capabilities_ShareSqlServerDataSource;
             context.Capabilities_ShareSquareDataSource = this.Capabilities_ShareSquareDataSource;
             context.Capabilities_ShareStarburstDataSource = this.Capabilities_ShareStarburstDataSource;
+            context.Capabilities_ShareTableauAction = this.Capabilities_ShareTableauAction;
             context.Capabilities_ShareTeradataDataSource = this.Capabilities_ShareTeradataDataSource;
             context.Capabilities_ShareTextractAction = this.Capabilities_ShareTextractAction;
             context.Capabilities_ShareTimestreamDataSource = this.Capabilities_ShareTimestreamDataSource;
             context.Capabilities_ShareTrinoDataSource = this.Capabilities_ShareTrinoDataSource;
             context.Capabilities_ShareTwitterDataSource = this.Capabilities_ShareTwitterDataSource;
+            context.Capabilities_ShareVeriskAction = this.Capabilities_ShareVeriskAction;
             context.Capabilities_ShareVisierAgentAction = this.Capabilities_ShareVisierAgentAction;
             context.Capabilities_ShareWebCrawlerKnowledgeBase = this.Capabilities_ShareWebCrawlerKnowledgeBase;
             context.Capabilities_ShareWhatsAppAction = this.Capabilities_ShareWhatsAppAction;
@@ -6963,6 +7920,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_ShareZoomAction = this.Capabilities_ShareZoomAction;
             context.Capabilities_ShareZoomInfoAction = this.Capabilities_ShareZoomInfoAction;
             context.Capabilities_ShopifyAction = this.Capabilities_ShopifyAction;
+            context.Capabilities_Skill = this.Capabilities_Skill;
             context.Capabilities_SlackAction = this.Capabilities_SlackAction;
             context.Capabilities_SmartsheetAction = this.Capabilities_SmartsheetAction;
             context.Capabilities_SnowFlakeAction = this.Capabilities_SnowFlakeAction;
@@ -6974,6 +7932,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_StarburstDataSource = this.Capabilities_StarburstDataSource;
             context.Capabilities_Story = this.Capabilities_Story;
             context.Capabilities_SubscribeDashboardEmailReport = this.Capabilities_SubscribeDashboardEmailReport;
+            context.Capabilities_TableauAction = this.Capabilities_TableauAction;
+            context.Capabilities_TaskManagement = this.Capabilities_TaskManagement;
             context.Capabilities_TeradataDataSource = this.Capabilities_TeradataDataSource;
             context.Capabilities_TextractAction = this.Capabilities_TextractAction;
             context.Capabilities_TimestreamDataSource = this.Capabilities_TimestreamDataSource;
@@ -7026,6 +7986,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UpdateTimestreamDataSource = this.Capabilities_UpdateTimestreamDataSource;
             context.Capabilities_UpdateTrinoDataSource = this.Capabilities_UpdateTrinoDataSource;
             context.Capabilities_UpdateTwitterDataSource = this.Capabilities_UpdateTwitterDataSource;
+            context.Capabilities_UseAWSEventsCentralAction = this.Capabilities_UseAWSEventsCentralAction;
             context.Capabilities_UseAdobeAction = this.Capabilities_UseAdobeAction;
             context.Capabilities_UseAgentWebSearch = this.Capabilities_UseAgentWebSearch;
             context.Capabilities_UseAirtableAction = this.Capabilities_UseAirtableAction;
@@ -7033,6 +7994,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UseAmazonBedrockFSAction = this.Capabilities_UseAmazonBedrockFSAction;
             context.Capabilities_UseAmazonBedrockKRSAction = this.Capabilities_UseAmazonBedrockKRSAction;
             context.Capabilities_UseAmazonSThreeAction = this.Capabilities_UseAmazonSThreeAction;
+            context.Capabilities_UseAmazonSellingPartnerAction = this.Capabilities_UseAmazonSellingPartnerAction;
+            context.Capabilities_UseAmplitudeAction = this.Capabilities_UseAmplitudeAction;
             context.Capabilities_UseAsanaAction = this.Capabilities_UseAsanaAction;
             context.Capabilities_UseBambooHRAction = this.Capabilities_UseBambooHRAction;
             context.Capabilities_UseBedrockManagedKnowledgeBase = this.Capabilities_UseBedrockManagedKnowledgeBase;
@@ -7044,12 +8007,15 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UseCanvaAgentAction = this.Capabilities_UseCanvaAgentAction;
             context.Capabilities_UseCiscoWebexMeetingsAction = this.Capabilities_UseCiscoWebexMeetingsAction;
             context.Capabilities_UseCiscoWebexVidcastAction = this.Capabilities_UseCiscoWebexVidcastAction;
+            context.Capabilities_UseClioAction = this.Capabilities_UseClioAction;
             context.Capabilities_UseComprehendAction = this.Capabilities_UseComprehendAction;
             context.Capabilities_UseComprehendMedicalAction = this.Capabilities_UseComprehendMedicalAction;
             context.Capabilities_UseConfluenceAction = this.Capabilities_UseConfluenceAction;
             context.Capabilities_UseConfluenceKnowledgeBase = this.Capabilities_UseConfluenceKnowledgeBase;
+            context.Capabilities_UseDocusignAction = this.Capabilities_UseDocusignAction;
             context.Capabilities_UseDropboxAction = this.Capabilities_UseDropboxAction;
             context.Capabilities_UseDunAndBradstreetAction = this.Capabilities_UseDunAndBradstreetAction;
+            context.Capabilities_UseEpiqAIAction = this.Capabilities_UseEpiqAIAction;
             context.Capabilities_UseExcelAddInExtension = this.Capabilities_UseExcelAddInExtension;
             context.Capabilities_UseFactSetAction = this.Capabilities_UseFactSetAction;
             context.Capabilities_UseFigmaAction = this.Capabilities_UseFigmaAction;
@@ -7067,18 +8033,24 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UseGoogleSheetsAction = this.Capabilities_UseGoogleSheetsAction;
             context.Capabilities_UseGoogleSlidesAction = this.Capabilities_UseGoogleSlidesAction;
             context.Capabilities_UseHGInsightsAction = this.Capabilities_UseHGInsightsAction;
+            context.Capabilities_UseHarveyLegalAIAction = this.Capabilities_UseHarveyLegalAIAction;
             context.Capabilities_UseHubspotAction = this.Capabilities_UseHubspotAction;
             context.Capabilities_UseHuggingFaceAction = this.Capabilities_UseHuggingFaceAction;
             context.Capabilities_UseIDCKnowledgeBase = this.Capabilities_UseIDCKnowledgeBase;
+            context.Capabilities_UseInformaticaCatalogDiscoveryAction = this.Capabilities_UseInformaticaCatalogDiscoveryAction;
+            context.Capabilities_UseInformaticaDataExplorerAction = this.Capabilities_UseInformaticaDataExplorerAction;
             context.Capabilities_UseIntercomAction = this.Capabilities_UseIntercomAction;
             context.Capabilities_UseJiraAction = this.Capabilities_UseJiraAction;
+            context.Capabilities_UseLegoraAction = this.Capabilities_UseLegoraAction;
             context.Capabilities_UseLinearAction = this.Capabilities_UseLinearAction;
             context.Capabilities_UseLocalMCPAction = this.Capabilities_UseLocalMCPAction;
             context.Capabilities_UseMCPAction = this.Capabilities_UseMCPAction;
             context.Capabilities_UseMSExchangeAction = this.Capabilities_UseMSExchangeAction;
             context.Capabilities_UseMSTeamsAction = this.Capabilities_UseMSTeamsAction;
+            context.Capabilities_UseMetaAdsAction = this.Capabilities_UseMetaAdsAction;
             context.Capabilities_UseMondayAction = this.Capabilities_UseMondayAction;
             context.Capabilities_UseMoodysAction = this.Capabilities_UseMoodysAction;
+            context.Capabilities_UseNetDocumentsAction = this.Capabilities_UseNetDocumentsAction;
             context.Capabilities_UseNewRelicAction = this.Capabilities_UseNewRelicAction;
             context.Capabilities_UseNotionAction = this.Capabilities_UseNotionAction;
             context.Capabilities_UseOneDriveAction = this.Capabilities_UseOneDriveAction;
@@ -7105,10 +8077,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UseSharePointKnowledgeBase = this.Capabilities_UseSharePointKnowledgeBase;
             context.Capabilities_UseShopifyAction = this.Capabilities_UseShopifyAction;
             context.Capabilities_UseSlackAction = this.Capabilities_UseSlackAction;
+            context.Capabilities_UseSmartApproval = this.Capabilities_UseSmartApproval;
             context.Capabilities_UseSmartsheetAction = this.Capabilities_UseSmartsheetAction;
             context.Capabilities_UseSnowFlakeAction = this.Capabilities_UseSnowFlakeAction;
+            context.Capabilities_UseTableauAction = this.Capabilities_UseTableauAction;
             context.Capabilities_UseTextractAction = this.Capabilities_UseTextractAction;
+            context.Capabilities_UseVeriskAction = this.Capabilities_UseVeriskAction;
             context.Capabilities_UseVisierAgentAction = this.Capabilities_UseVisierAgentAction;
+            context.Capabilities_UseVoiceMode = this.Capabilities_UseVoiceMode;
             context.Capabilities_UseWebCrawlerKnowledgeBase = this.Capabilities_UseWebCrawlerKnowledgeBase;
             context.Capabilities_UseWhatsAppAction = this.Capabilities_UseWhatsAppAction;
             context.Capabilities_UseWordAddInExtension = this.Capabilities_UseWordAddInExtension;
@@ -7116,6 +8092,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             context.Capabilities_UseZendeskAction = this.Capabilities_UseZendeskAction;
             context.Capabilities_UseZoomAction = this.Capabilities_UseZoomAction;
             context.Capabilities_UseZoomInfoAction = this.Capabilities_UseZoomInfoAction;
+            context.Capabilities_VeriskAction = this.Capabilities_VeriskAction;
             context.Capabilities_ViewAccountSPICECapacity = this.Capabilities_ViewAccountSPICECapacity;
             context.Capabilities_VisierAgentAction = this.Capabilities_VisierAgentAction;
             context.Capabilities_WebCrawlerKnowledgeBase = this.Capabilities_WebCrawlerKnowledgeBase;
@@ -7163,6 +8140,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
              // populate Capabilities
             var requestCapabilitiesIsNull = true;
             request.Capabilities = new Amazon.QuickSight.Model.Capabilities();
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ACPAgent = null;
+            if (cmdletContext.Capabilities_ACPAgent != null)
+            {
+                requestCapabilities_capabilities_ACPAgent = cmdletContext.Capabilities_ACPAgent;
+            }
+            if (requestCapabilities_capabilities_ACPAgent != null)
+            {
+                request.Capabilities.ACPAgents = requestCapabilities_capabilities_ACPAgent;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_AWSEventsCentralAction = null;
+            if (cmdletContext.Capabilities_AWSEventsCentralAction != null)
+            {
+                requestCapabilities_capabilities_AWSEventsCentralAction = cmdletContext.Capabilities_AWSEventsCentralAction;
+            }
+            if (requestCapabilities_capabilities_AWSEventsCentralAction != null)
+            {
+                request.Capabilities.AWSEventsCentralAction = requestCapabilities_capabilities_AWSEventsCentralAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_AccessAppsNativeDataStore = null;
             if (cmdletContext.Capabilities_AccessAppsNativeDataStore != null)
             {
@@ -7261,6 +8258,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_AmazonSThreeAction != null)
             {
                 request.Capabilities.AmazonSThreeAction = requestCapabilities_capabilities_AmazonSThreeAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_AmazonSellingPartnerAction = null;
+            if (cmdletContext.Capabilities_AmazonSellingPartnerAction != null)
+            {
+                requestCapabilities_capabilities_AmazonSellingPartnerAction = cmdletContext.Capabilities_AmazonSellingPartnerAction;
+            }
+            if (requestCapabilities_capabilities_AmazonSellingPartnerAction != null)
+            {
+                request.Capabilities.AmazonSellingPartnerAction = requestCapabilities_capabilities_AmazonSellingPartnerAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_AmplitudeAction = null;
+            if (cmdletContext.Capabilities_AmplitudeAction != null)
+            {
+                requestCapabilities_capabilities_AmplitudeAction = cmdletContext.Capabilities_AmplitudeAction;
+            }
+            if (requestCapabilities_capabilities_AmplitudeAction != null)
+            {
+                request.Capabilities.AmplitudeAction = requestCapabilities_capabilities_AmplitudeAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_Analysis = null;
@@ -7383,6 +8400,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.BoxKnowledgeBase = requestCapabilities_capabilities_BoxKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_Briefing = null;
+            if (cmdletContext.Capabilities_Briefing != null)
+            {
+                requestCapabilities_capabilities_Briefing = cmdletContext.Capabilities_Briefing;
+            }
+            if (requestCapabilities_capabilities_Briefing != null)
+            {
+                request.Capabilities.Briefing = requestCapabilities_capabilities_Briefing;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_BrowserAutomation = null;
+            if (cmdletContext.Capabilities_BrowserAutomation != null)
+            {
+                requestCapabilities_capabilities_BrowserAutomation = cmdletContext.Capabilities_BrowserAutomation;
+            }
+            if (requestCapabilities_capabilities_BrowserAutomation != null)
+            {
+                request.Capabilities.BrowserAutomation = requestCapabilities_capabilities_BrowserAutomation;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_BuildCalculatedFieldWithQ = null;
             if (cmdletContext.Capabilities_BuildCalculatedFieldWithQ != null)
             {
@@ -7413,6 +8450,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ChatAgent = requestCapabilities_capabilities_ChatAgent;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ChatNotification = null;
+            if (cmdletContext.Capabilities_ChatNotification != null)
+            {
+                requestCapabilities_capabilities_ChatNotification = cmdletContext.Capabilities_ChatNotification;
+            }
+            if (requestCapabilities_capabilities_ChatNotification != null)
+            {
+                request.Capabilities.ChatNotifications = requestCapabilities_capabilities_ChatNotification;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CiscoWebexMeetingsAction = null;
             if (cmdletContext.Capabilities_CiscoWebexMeetingsAction != null)
             {
@@ -7431,6 +8478,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CiscoWebexVidcastAction != null)
             {
                 request.Capabilities.CiscoWebexVidcastAction = requestCapabilities_capabilities_CiscoWebexVidcastAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ClioAction = null;
+            if (cmdletContext.Capabilities_ClioAction != null)
+            {
+                requestCapabilities_capabilities_ClioAction = cmdletContext.Capabilities_ClioAction;
+            }
+            if (requestCapabilities_capabilities_ClioAction != null)
+            {
+                request.Capabilities.ClioAction = requestCapabilities_capabilities_ClioAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CodeExecution = null;
+            if (cmdletContext.Capabilities_CodeExecution != null)
+            {
+                requestCapabilities_capabilities_CodeExecution = cmdletContext.Capabilities_CodeExecution;
+            }
+            if (requestCapabilities_capabilities_CodeExecution != null)
+            {
+                request.Capabilities.CodeExecution = requestCapabilities_capabilities_CodeExecution;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ComprehendAction = null;
@@ -7481,6 +8548,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAdobeAnalyticsDataSource != null)
             {
                 request.Capabilities.CreateAdobeAnalyticsDataSource = requestCapabilities_capabilities_CreateAdobeAnalyticsDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateAWSEventsCentralAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateAWSEventsCentralAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateAWSEventsCentralAction = cmdletContext.Capabilities_CreateAndUpdateAWSEventsCentralAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateAWSEventsCentralAction != null)
+            {
+                request.Capabilities.CreateAndUpdateAWSEventsCentralAction = requestCapabilities_capabilities_CreateAndUpdateAWSEventsCentralAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateAdobeAction = null;
@@ -7541,6 +8618,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateAmazonSThreeAction != null)
             {
                 request.Capabilities.CreateAndUpdateAmazonSThreeAction = requestCapabilities_capabilities_CreateAndUpdateAmazonSThreeAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateAmazonSellingPartnerAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateAmazonSellingPartnerAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateAmazonSellingPartnerAction = cmdletContext.Capabilities_CreateAndUpdateAmazonSellingPartnerAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateAmazonSellingPartnerAction != null)
+            {
+                request.Capabilities.CreateAndUpdateAmazonSellingPartnerAction = requestCapabilities_capabilities_CreateAndUpdateAmazonSellingPartnerAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateAmplitudeAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateAmplitudeAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateAmplitudeAction = cmdletContext.Capabilities_CreateAndUpdateAmplitudeAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateAmplitudeAction != null)
+            {
+                request.Capabilities.CreateAndUpdateAmplitudeAction = requestCapabilities_capabilities_CreateAndUpdateAmplitudeAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateApp = null;
@@ -7613,6 +8710,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateBoxKnowledgeBase = requestCapabilities_capabilities_CreateAndUpdateBoxKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateBrandKit = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateBrandKit != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateBrandKit = cmdletContext.Capabilities_CreateAndUpdateBrandKit;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateBrandKit != null)
+            {
+                request.Capabilities.CreateAndUpdateBrandKit = requestCapabilities_capabilities_CreateAndUpdateBrandKit;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateCanvaAgentAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateCanvaAgentAction != null)
             {
@@ -7641,6 +8748,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateCiscoWebexVidcastAction != null)
             {
                 request.Capabilities.CreateAndUpdateCiscoWebexVidcastAction = requestCapabilities_capabilities_CreateAndUpdateCiscoWebexVidcastAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateClioAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateClioAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateClioAction = cmdletContext.Capabilities_CreateAndUpdateClioAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateClioAction != null)
+            {
+                request.Capabilities.CreateAndUpdateClioAction = requestCapabilities_capabilities_CreateAndUpdateClioAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateComprehendAction = null;
@@ -7713,6 +8830,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateDatasets = requestCapabilities_capabilities_CreateAndUpdateDataset;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateDocusignAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateDocusignAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateDocusignAction = cmdletContext.Capabilities_CreateAndUpdateDocusignAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateDocusignAction != null)
+            {
+                request.Capabilities.CreateAndUpdateDocusignAction = requestCapabilities_capabilities_CreateAndUpdateDocusignAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateDropboxAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateDropboxAction != null)
             {
@@ -7731,6 +8858,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateDunAndBradstreetAction != null)
             {
                 request.Capabilities.CreateAndUpdateDunAndBradstreetAction = requestCapabilities_capabilities_CreateAndUpdateDunAndBradstreetAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateEpiqAIAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateEpiqAIAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateEpiqAIAction = cmdletContext.Capabilities_CreateAndUpdateEpiqAIAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateEpiqAIAction != null)
+            {
+                request.Capabilities.CreateAndUpdateEpiqAIAction = requestCapabilities_capabilities_CreateAndUpdateEpiqAIAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateFactSetAction = null;
@@ -7893,6 +9030,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateHGInsightsAction = requestCapabilities_capabilities_CreateAndUpdateHGInsightsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateHarveyLegalAIAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateHarveyLegalAIAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateHarveyLegalAIAction = cmdletContext.Capabilities_CreateAndUpdateHarveyLegalAIAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateHarveyLegalAIAction != null)
+            {
+                request.Capabilities.CreateAndUpdateHarveyLegalAIAction = requestCapabilities_capabilities_CreateAndUpdateHarveyLegalAIAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateHubspotAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateHubspotAction != null)
             {
@@ -7923,6 +9070,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateIDCKnowledgeBase = requestCapabilities_capabilities_CreateAndUpdateIDCKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction = cmdletContext.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction != null)
+            {
+                request.Capabilities.CreateAndUpdateInformaticaCatalogDiscoveryAction = requestCapabilities_capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateInformaticaDataExplorerAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateInformaticaDataExplorerAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateInformaticaDataExplorerAction = cmdletContext.Capabilities_CreateAndUpdateInformaticaDataExplorerAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateInformaticaDataExplorerAction != null)
+            {
+                request.Capabilities.CreateAndUpdateInformaticaDataExplorerAction = requestCapabilities_capabilities_CreateAndUpdateInformaticaDataExplorerAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateIntercomAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateIntercomAction != null)
             {
@@ -7951,6 +9118,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateKnowledgeBases != null)
             {
                 request.Capabilities.CreateAndUpdateKnowledgeBases = requestCapabilities_capabilities_CreateAndUpdateKnowledgeBases;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateLegoraAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateLegoraAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateLegoraAction = cmdletContext.Capabilities_CreateAndUpdateLegoraAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateLegoraAction != null)
+            {
+                request.Capabilities.CreateAndUpdateLegoraAction = requestCapabilities_capabilities_CreateAndUpdateLegoraAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateLinearAction = null;
@@ -8003,6 +9180,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateMSTeamsAction = requestCapabilities_capabilities_CreateAndUpdateMSTeamsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateMetaAdsAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateMetaAdsAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateMetaAdsAction = cmdletContext.Capabilities_CreateAndUpdateMetaAdsAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateMetaAdsAction != null)
+            {
+                request.Capabilities.CreateAndUpdateMetaAdsAction = requestCapabilities_capabilities_CreateAndUpdateMetaAdsAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateMondayAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateMondayAction != null)
             {
@@ -8021,6 +9208,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateMoodysAction != null)
             {
                 request.Capabilities.CreateAndUpdateMoodysAction = requestCapabilities_capabilities_CreateAndUpdateMoodysAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateNetDocumentsAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateNetDocumentsAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateNetDocumentsAction = cmdletContext.Capabilities_CreateAndUpdateNetDocumentsAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateNetDocumentsAction != null)
+            {
+                request.Capabilities.CreateAndUpdateNetDocumentsAction = requestCapabilities_capabilities_CreateAndUpdateNetDocumentsAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateNewRelicAction = null;
@@ -8283,6 +9480,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.CreateAndUpdateSnowFlakeAction = requestCapabilities_capabilities_CreateAndUpdateSnowFlakeAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateTableauAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateTableauAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateTableauAction = cmdletContext.Capabilities_CreateAndUpdateTableauAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateTableauAction != null)
+            {
+                request.Capabilities.CreateAndUpdateTableauAction = requestCapabilities_capabilities_CreateAndUpdateTableauAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateTextractAction = null;
             if (cmdletContext.Capabilities_CreateAndUpdateTextractAction != null)
             {
@@ -8311,6 +9518,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_CreateAndUpdateThresholdAlert != null)
             {
                 request.Capabilities.CreateAndUpdateThresholdAlerts = requestCapabilities_capabilities_CreateAndUpdateThresholdAlert;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateVeriskAction = null;
+            if (cmdletContext.Capabilities_CreateAndUpdateVeriskAction != null)
+            {
+                requestCapabilities_capabilities_CreateAndUpdateVeriskAction = cmdletContext.Capabilities_CreateAndUpdateVeriskAction;
+            }
+            if (requestCapabilities_capabilities_CreateAndUpdateVeriskAction != null)
+            {
+                request.Capabilities.CreateAndUpdateVeriskAction = requestCapabilities_capabilities_CreateAndUpdateVeriskAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_CreateAndUpdateVisierAgentAction = null;
@@ -8923,6 +10140,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.DocumentDbDataSource = requestCapabilities_capabilities_DocumentDbDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_DocusignAction = null;
+            if (cmdletContext.Capabilities_DocusignAction != null)
+            {
+                requestCapabilities_capabilities_DocusignAction = cmdletContext.Capabilities_DocusignAction;
+            }
+            if (requestCapabilities_capabilities_DocusignAction != null)
+            {
+                request.Capabilities.DocusignAction = requestCapabilities_capabilities_DocusignAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_DremioDataSource = null;
             if (cmdletContext.Capabilities_DremioDataSource != null)
             {
@@ -8971,6 +10198,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_EditVisualWithQ != null)
             {
                 request.Capabilities.EditVisualWithQ = requestCapabilities_capabilities_EditVisualWithQ;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_EngramBuilder = null;
+            if (cmdletContext.Capabilities_EngramBuilder != null)
+            {
+                requestCapabilities_capabilities_EngramBuilder = cmdletContext.Capabilities_EngramBuilder;
+            }
+            if (requestCapabilities_capabilities_EngramBuilder != null)
+            {
+                request.Capabilities.EngramBuilder = requestCapabilities_capabilities_EngramBuilder;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_EpiqAIAction = null;
+            if (cmdletContext.Capabilities_EpiqAIAction != null)
+            {
+                requestCapabilities_capabilities_EpiqAIAction = cmdletContext.Capabilities_EpiqAIAction;
+            }
+            if (requestCapabilities_capabilities_EpiqAIAction != null)
+            {
+                request.Capabilities.EpiqAIAction = requestCapabilities_capabilities_EpiqAIAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ExasolDataSource = null;
@@ -9283,6 +10530,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.HGInsightsAction = requestCapabilities_capabilities_HGInsightsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_HarveyLegalAIAction = null;
+            if (cmdletContext.Capabilities_HarveyLegalAIAction != null)
+            {
+                requestCapabilities_capabilities_HarveyLegalAIAction = cmdletContext.Capabilities_HarveyLegalAIAction;
+            }
+            if (requestCapabilities_capabilities_HarveyLegalAIAction != null)
+            {
+                request.Capabilities.HarveyLegalAIAction = requestCapabilities_capabilities_HarveyLegalAIAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_HubspotAction = null;
             if (cmdletContext.Capabilities_HubspotAction != null)
             {
@@ -9313,6 +10570,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.IDCKnowledgeBase = requestCapabilities_capabilities_IDCKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ImageGeneration = null;
+            if (cmdletContext.Capabilities_ImageGeneration != null)
+            {
+                requestCapabilities_capabilities_ImageGeneration = cmdletContext.Capabilities_ImageGeneration;
+            }
+            if (requestCapabilities_capabilities_ImageGeneration != null)
+            {
+                request.Capabilities.ImageGeneration = requestCapabilities_capabilities_ImageGeneration;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ImpalaDataSource = null;
             if (cmdletContext.Capabilities_ImpalaDataSource != null)
             {
@@ -9341,6 +10608,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_IncludeContentInScheduledReportsEmail != null)
             {
                 request.Capabilities.IncludeContentInScheduledReportsEmail = requestCapabilities_capabilities_IncludeContentInScheduledReportsEmail;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_InformaticaCatalogDiscoveryAction = null;
+            if (cmdletContext.Capabilities_InformaticaCatalogDiscoveryAction != null)
+            {
+                requestCapabilities_capabilities_InformaticaCatalogDiscoveryAction = cmdletContext.Capabilities_InformaticaCatalogDiscoveryAction;
+            }
+            if (requestCapabilities_capabilities_InformaticaCatalogDiscoveryAction != null)
+            {
+                request.Capabilities.InformaticaCatalogDiscoveryAction = requestCapabilities_capabilities_InformaticaCatalogDiscoveryAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_InformaticaDataExplorerAction = null;
+            if (cmdletContext.Capabilities_InformaticaDataExplorerAction != null)
+            {
+                requestCapabilities_capabilities_InformaticaDataExplorerAction = cmdletContext.Capabilities_InformaticaDataExplorerAction;
+            }
+            if (requestCapabilities_capabilities_InformaticaDataExplorerAction != null)
+            {
+                request.Capabilities.InformaticaDataExplorerAction = requestCapabilities_capabilities_InformaticaDataExplorerAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_IntercomAction = null;
@@ -9391,6 +10678,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_KnowledgeBase != null)
             {
                 request.Capabilities.KnowledgeBase = requestCapabilities_capabilities_KnowledgeBase;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_KnowledgeMemory = null;
+            if (cmdletContext.Capabilities_KnowledgeMemory != null)
+            {
+                requestCapabilities_capabilities_KnowledgeMemory = cmdletContext.Capabilities_KnowledgeMemory;
+            }
+            if (requestCapabilities_capabilities_KnowledgeMemory != null)
+            {
+                request.Capabilities.KnowledgeMemory = requestCapabilities_capabilities_KnowledgeMemory;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_LegoraAction = null;
+            if (cmdletContext.Capabilities_LegoraAction != null)
+            {
+                requestCapabilities_capabilities_LegoraAction = cmdletContext.Capabilities_LegoraAction;
+            }
+            if (requestCapabilities_capabilities_LegoraAction != null)
+            {
+                request.Capabilities.LegoraAction = requestCapabilities_capabilities_LegoraAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_LinearAction = null;
@@ -9453,6 +10760,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ManageSharedFolders = requestCapabilities_capabilities_ManageSharedFolder;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ManageTrigger = null;
+            if (cmdletContext.Capabilities_ManageTrigger != null)
+            {
+                requestCapabilities_capabilities_ManageTrigger = cmdletContext.Capabilities_ManageTrigger;
+            }
+            if (requestCapabilities_capabilities_ManageTrigger != null)
+            {
+                request.Capabilities.ManageTriggers = requestCapabilities_capabilities_ManageTrigger;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_MariaDbDataSource = null;
             if (cmdletContext.Capabilities_MariaDbDataSource != null)
             {
@@ -9461,6 +10778,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_MariaDbDataSource != null)
             {
                 request.Capabilities.MariaDbDataSource = requestCapabilities_capabilities_MariaDbDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_MetaAdsAction = null;
+            if (cmdletContext.Capabilities_MetaAdsAction != null)
+            {
+                requestCapabilities_capabilities_MetaAdsAction = cmdletContext.Capabilities_MetaAdsAction;
+            }
+            if (requestCapabilities_capabilities_MetaAdsAction != null)
+            {
+                request.Capabilities.MetaAdsAction = requestCapabilities_capabilities_MetaAdsAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_MondayAction = null;
@@ -9511,6 +10838,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_MySqlDataSource != null)
             {
                 request.Capabilities.MySqlDataSource = requestCapabilities_capabilities_MySqlDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_NetDocumentsAction = null;
+            if (cmdletContext.Capabilities_NetDocumentsAction != null)
+            {
+                requestCapabilities_capabilities_NetDocumentsAction = cmdletContext.Capabilities_NetDocumentsAction;
+            }
+            if (requestCapabilities_capabilities_NetDocumentsAction != null)
+            {
+                request.Capabilities.NetDocumentsAction = requestCapabilities_capabilities_NetDocumentsAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_NewRelicAction = null;
@@ -9633,6 +10970,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.PerformFlowUiTask = requestCapabilities_capabilities_PerformFlowUiTask;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_Plugin = null;
+            if (cmdletContext.Capabilities_Plugin != null)
+            {
+                requestCapabilities_capabilities_Plugin = cmdletContext.Capabilities_Plugin;
+            }
+            if (requestCapabilities_capabilities_Plugin != null)
+            {
+                request.Capabilities.Plugin = requestCapabilities_capabilities_Plugin;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_PostgreSqlDataSource = null;
             if (cmdletContext.Capabilities_PostgreSqlDataSource != null)
             {
@@ -9693,6 +11040,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.QuickBooksAction = requestCapabilities_capabilities_QuickBooksAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_QuickDesktop = null;
+            if (cmdletContext.Capabilities_QuickDesktop != null)
+            {
+                requestCapabilities_capabilities_QuickDesktop = cmdletContext.Capabilities_QuickDesktop;
+            }
+            if (requestCapabilities_capabilities_QuickDesktop != null)
+            {
+                request.Capabilities.QuickDesktop = requestCapabilities_capabilities_QuickDesktop;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_QuickEventTrigger = null;
             if (cmdletContext.Capabilities_QuickEventTrigger != null)
             {
@@ -9741,6 +11098,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_RedshiftManualDataSource != null)
             {
                 request.Capabilities.RedshiftManualDataSource = requestCapabilities_capabilities_RedshiftManualDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_RemoteManagedBrowserAutomation = null;
+            if (cmdletContext.Capabilities_RemoteManagedBrowserAutomation != null)
+            {
+                requestCapabilities_capabilities_RemoteManagedBrowserAutomation = cmdletContext.Capabilities_RemoteManagedBrowserAutomation;
+            }
+            if (requestCapabilities_capabilities_RemoteManagedBrowserAutomation != null)
+            {
+                request.Capabilities.RemoteManagedBrowserAutomation = requestCapabilities_capabilities_RemoteManagedBrowserAutomation;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_RenameSharedFolder = null;
@@ -9953,6 +11320,46 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ServiceNowDataSource = requestCapabilities_capabilities_ServiceNowDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SetChatAgentDefaultInstall = null;
+            if (cmdletContext.Capabilities_SetChatAgentDefaultInstall != null)
+            {
+                requestCapabilities_capabilities_SetChatAgentDefaultInstall = cmdletContext.Capabilities_SetChatAgentDefaultInstall;
+            }
+            if (requestCapabilities_capabilities_SetChatAgentDefaultInstall != null)
+            {
+                request.Capabilities.SetChatAgentDefaultInstall = requestCapabilities_capabilities_SetChatAgentDefaultInstall;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SetSkillDefaultInstall = null;
+            if (cmdletContext.Capabilities_SetSkillDefaultInstall != null)
+            {
+                requestCapabilities_capabilities_SetSkillDefaultInstall = cmdletContext.Capabilities_SetSkillDefaultInstall;
+            }
+            if (requestCapabilities_capabilities_SetSkillDefaultInstall != null)
+            {
+                request.Capabilities.SetSkillDefaultInstall = requestCapabilities_capabilities_SetSkillDefaultInstall;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SetSkillDefaultInstallForNamespace = null;
+            if (cmdletContext.Capabilities_SetSkillDefaultInstallForNamespace != null)
+            {
+                requestCapabilities_capabilities_SetSkillDefaultInstallForNamespace = cmdletContext.Capabilities_SetSkillDefaultInstallForNamespace;
+            }
+            if (requestCapabilities_capabilities_SetSkillDefaultInstallForNamespace != null)
+            {
+                request.Capabilities.SetSkillDefaultInstallForNamespace = requestCapabilities_capabilities_SetSkillDefaultInstallForNamespace;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareAWSEventsCentralAction = null;
+            if (cmdletContext.Capabilities_ShareAWSEventsCentralAction != null)
+            {
+                requestCapabilities_capabilities_ShareAWSEventsCentralAction = cmdletContext.Capabilities_ShareAWSEventsCentralAction;
+            }
+            if (requestCapabilities_capabilities_ShareAWSEventsCentralAction != null)
+            {
+                request.Capabilities.ShareAWSEventsCentralAction = requestCapabilities_capabilities_ShareAWSEventsCentralAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareAdobeAction = null;
             if (cmdletContext.Capabilities_ShareAdobeAction != null)
             {
@@ -10021,6 +11428,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShareAmazonSThreeAction != null)
             {
                 request.Capabilities.ShareAmazonSThreeAction = requestCapabilities_capabilities_ShareAmazonSThreeAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareAmazonSellingPartnerAction = null;
+            if (cmdletContext.Capabilities_ShareAmazonSellingPartnerAction != null)
+            {
+                requestCapabilities_capabilities_ShareAmazonSellingPartnerAction = cmdletContext.Capabilities_ShareAmazonSellingPartnerAction;
+            }
+            if (requestCapabilities_capabilities_ShareAmazonSellingPartnerAction != null)
+            {
+                request.Capabilities.ShareAmazonSellingPartnerAction = requestCapabilities_capabilities_ShareAmazonSellingPartnerAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareAmplitudeAction = null;
+            if (cmdletContext.Capabilities_ShareAmplitudeAction != null)
+            {
+                requestCapabilities_capabilities_ShareAmplitudeAction = cmdletContext.Capabilities_ShareAmplitudeAction;
+            }
+            if (requestCapabilities_capabilities_ShareAmplitudeAction != null)
+            {
+                request.Capabilities.ShareAmplitudeAction = requestCapabilities_capabilities_ShareAmplitudeAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareAnalyses = null;
@@ -10163,6 +11590,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareCiscoWebexVidcastAction = requestCapabilities_capabilities_ShareCiscoWebexVidcastAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareClioAction = null;
+            if (cmdletContext.Capabilities_ShareClioAction != null)
+            {
+                requestCapabilities_capabilities_ShareClioAction = cmdletContext.Capabilities_ShareClioAction;
+            }
+            if (requestCapabilities_capabilities_ShareClioAction != null)
+            {
+                request.Capabilities.ShareClioAction = requestCapabilities_capabilities_ShareClioAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareComprehendAction = null;
             if (cmdletContext.Capabilities_ShareComprehendAction != null)
             {
@@ -10273,6 +11710,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareDocumentDbDataSource = requestCapabilities_capabilities_ShareDocumentDbDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareDocusignAction = null;
+            if (cmdletContext.Capabilities_ShareDocusignAction != null)
+            {
+                requestCapabilities_capabilities_ShareDocusignAction = cmdletContext.Capabilities_ShareDocusignAction;
+            }
+            if (requestCapabilities_capabilities_ShareDocusignAction != null)
+            {
+                request.Capabilities.ShareDocusignAction = requestCapabilities_capabilities_ShareDocusignAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareDremioDataSource = null;
             if (cmdletContext.Capabilities_ShareDremioDataSource != null)
             {
@@ -10313,6 +11760,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareDynamoDbDataSource = requestCapabilities_capabilities_ShareDynamoDbDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareEpiqAIAction = null;
+            if (cmdletContext.Capabilities_ShareEpiqAIAction != null)
+            {
+                requestCapabilities_capabilities_ShareEpiqAIAction = cmdletContext.Capabilities_ShareEpiqAIAction;
+            }
+            if (requestCapabilities_capabilities_ShareEpiqAIAction != null)
+            {
+                request.Capabilities.ShareEpiqAIAction = requestCapabilities_capabilities_ShareEpiqAIAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareExasolDataSource = null;
             if (cmdletContext.Capabilities_ShareExasolDataSource != null)
             {
@@ -10351,6 +11808,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShareFileDataSource != null)
             {
                 request.Capabilities.ShareFileDataSource = requestCapabilities_capabilities_ShareFileDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareFlow = null;
+            if (cmdletContext.Capabilities_ShareFlow != null)
+            {
+                requestCapabilities_capabilities_ShareFlow = cmdletContext.Capabilities_ShareFlow;
+            }
+            if (requestCapabilities_capabilities_ShareFlow != null)
+            {
+                request.Capabilities.ShareFlows = requestCapabilities_capabilities_ShareFlow;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareFlowsWithNamespace = null;
+            if (cmdletContext.Capabilities_ShareFlowsWithNamespace != null)
+            {
+                requestCapabilities_capabilities_ShareFlowsWithNamespace = cmdletContext.Capabilities_ShareFlowsWithNamespace;
+            }
+            if (requestCapabilities_capabilities_ShareFlowsWithNamespace != null)
+            {
+                request.Capabilities.ShareFlowsWithNamespace = requestCapabilities_capabilities_ShareFlowsWithNamespace;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareGenericHTTPAction = null;
@@ -10533,6 +12010,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareHGInsightsAction = requestCapabilities_capabilities_ShareHGInsightsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareHarveyLegalAIAction = null;
+            if (cmdletContext.Capabilities_ShareHarveyLegalAIAction != null)
+            {
+                requestCapabilities_capabilities_ShareHarveyLegalAIAction = cmdletContext.Capabilities_ShareHarveyLegalAIAction;
+            }
+            if (requestCapabilities_capabilities_ShareHarveyLegalAIAction != null)
+            {
+                request.Capabilities.ShareHarveyLegalAIAction = requestCapabilities_capabilities_ShareHarveyLegalAIAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareHubspotAction = null;
             if (cmdletContext.Capabilities_ShareHubspotAction != null)
             {
@@ -10573,6 +12060,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareImpalaDataSource = requestCapabilities_capabilities_ShareImpalaDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareInformaticaCatalogDiscoveryAction = null;
+            if (cmdletContext.Capabilities_ShareInformaticaCatalogDiscoveryAction != null)
+            {
+                requestCapabilities_capabilities_ShareInformaticaCatalogDiscoveryAction = cmdletContext.Capabilities_ShareInformaticaCatalogDiscoveryAction;
+            }
+            if (requestCapabilities_capabilities_ShareInformaticaCatalogDiscoveryAction != null)
+            {
+                request.Capabilities.ShareInformaticaCatalogDiscoveryAction = requestCapabilities_capabilities_ShareInformaticaCatalogDiscoveryAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareInformaticaDataExplorerAction = null;
+            if (cmdletContext.Capabilities_ShareInformaticaDataExplorerAction != null)
+            {
+                requestCapabilities_capabilities_ShareInformaticaDataExplorerAction = cmdletContext.Capabilities_ShareInformaticaDataExplorerAction;
+            }
+            if (requestCapabilities_capabilities_ShareInformaticaDataExplorerAction != null)
+            {
+                request.Capabilities.ShareInformaticaDataExplorerAction = requestCapabilities_capabilities_ShareInformaticaDataExplorerAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareIntercomAction = null;
             if (cmdletContext.Capabilities_ShareIntercomAction != null)
             {
@@ -10611,6 +12118,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShareKnowledgeBases != null)
             {
                 request.Capabilities.ShareKnowledgeBases = requestCapabilities_capabilities_ShareKnowledgeBases;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareLegoraAction = null;
+            if (cmdletContext.Capabilities_ShareLegoraAction != null)
+            {
+                requestCapabilities_capabilities_ShareLegoraAction = cmdletContext.Capabilities_ShareLegoraAction;
+            }
+            if (requestCapabilities_capabilities_ShareLegoraAction != null)
+            {
+                request.Capabilities.ShareLegoraAction = requestCapabilities_capabilities_ShareLegoraAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareLinearAction = null;
@@ -10663,6 +12180,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareMariaDbDataSource = requestCapabilities_capabilities_ShareMariaDbDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareMetaAdsAction = null;
+            if (cmdletContext.Capabilities_ShareMetaAdsAction != null)
+            {
+                requestCapabilities_capabilities_ShareMetaAdsAction = cmdletContext.Capabilities_ShareMetaAdsAction;
+            }
+            if (requestCapabilities_capabilities_ShareMetaAdsAction != null)
+            {
+                request.Capabilities.ShareMetaAdsAction = requestCapabilities_capabilities_ShareMetaAdsAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareMondayAction = null;
             if (cmdletContext.Capabilities_ShareMondayAction != null)
             {
@@ -10711,6 +12238,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShareMySqlDataSource != null)
             {
                 request.Capabilities.ShareMySqlDataSource = requestCapabilities_capabilities_ShareMySqlDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareNetDocumentsAction = null;
+            if (cmdletContext.Capabilities_ShareNetDocumentsAction != null)
+            {
+                requestCapabilities_capabilities_ShareNetDocumentsAction = cmdletContext.Capabilities_ShareNetDocumentsAction;
+            }
+            if (requestCapabilities_capabilities_ShareNetDocumentsAction != null)
+            {
+                request.Capabilities.ShareNetDocumentsAction = requestCapabilities_capabilities_ShareNetDocumentsAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareNewRelicAction = null;
@@ -10821,6 +12358,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_SharePayPalDataSource != null)
             {
                 request.Capabilities.SharePayPalDataSource = requestCapabilities_capabilities_SharePayPalDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SharePlugin = null;
+            if (cmdletContext.Capabilities_SharePlugin != null)
+            {
+                requestCapabilities_capabilities_SharePlugin = cmdletContext.Capabilities_SharePlugin;
+            }
+            if (requestCapabilities_capabilities_SharePlugin != null)
+            {
+                request.Capabilities.SharePlugin = requestCapabilities_capabilities_SharePlugin;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SharePointAction = null;
@@ -11113,6 +12660,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareShopifyAction = requestCapabilities_capabilities_ShareShopifyAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareSkill = null;
+            if (cmdletContext.Capabilities_ShareSkill != null)
+            {
+                requestCapabilities_capabilities_ShareSkill = cmdletContext.Capabilities_ShareSkill;
+            }
+            if (requestCapabilities_capabilities_ShareSkill != null)
+            {
+                request.Capabilities.ShareSkill = requestCapabilities_capabilities_ShareSkill;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareSkillWithNamespace = null;
+            if (cmdletContext.Capabilities_ShareSkillWithNamespace != null)
+            {
+                requestCapabilities_capabilities_ShareSkillWithNamespace = cmdletContext.Capabilities_ShareSkillWithNamespace;
+            }
+            if (requestCapabilities_capabilities_ShareSkillWithNamespace != null)
+            {
+                request.Capabilities.ShareSkillWithNamespace = requestCapabilities_capabilities_ShareSkillWithNamespace;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareSlackAction = null;
             if (cmdletContext.Capabilities_ShareSlackAction != null)
             {
@@ -11203,6 +12770,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.ShareStarburstDataSource = requestCapabilities_capabilities_ShareStarburstDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareTableauAction = null;
+            if (cmdletContext.Capabilities_ShareTableauAction != null)
+            {
+                requestCapabilities_capabilities_ShareTableauAction = cmdletContext.Capabilities_ShareTableauAction;
+            }
+            if (requestCapabilities_capabilities_ShareTableauAction != null)
+            {
+                request.Capabilities.ShareTableauAction = requestCapabilities_capabilities_ShareTableauAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareTeradataDataSource = null;
             if (cmdletContext.Capabilities_ShareTeradataDataSource != null)
             {
@@ -11251,6 +12828,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShareTwitterDataSource != null)
             {
                 request.Capabilities.ShareTwitterDataSource = requestCapabilities_capabilities_ShareTwitterDataSource;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareVeriskAction = null;
+            if (cmdletContext.Capabilities_ShareVeriskAction != null)
+            {
+                requestCapabilities_capabilities_ShareVeriskAction = cmdletContext.Capabilities_ShareVeriskAction;
+            }
+            if (requestCapabilities_capabilities_ShareVeriskAction != null)
+            {
+                request.Capabilities.ShareVeriskAction = requestCapabilities_capabilities_ShareVeriskAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ShareVisierAgentAction = null;
@@ -11331,6 +12918,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_ShopifyAction != null)
             {
                 request.Capabilities.ShopifyAction = requestCapabilities_capabilities_ShopifyAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_Skill = null;
+            if (cmdletContext.Capabilities_Skill != null)
+            {
+                requestCapabilities_capabilities_Skill = cmdletContext.Capabilities_Skill;
+            }
+            if (requestCapabilities_capabilities_Skill != null)
+            {
+                request.Capabilities.Skill = requestCapabilities_capabilities_Skill;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_SlackAction = null;
@@ -11441,6 +13038,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_SubscribeDashboardEmailReport != null)
             {
                 request.Capabilities.SubscribeDashboardEmailReports = requestCapabilities_capabilities_SubscribeDashboardEmailReport;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_TableauAction = null;
+            if (cmdletContext.Capabilities_TableauAction != null)
+            {
+                requestCapabilities_capabilities_TableauAction = cmdletContext.Capabilities_TableauAction;
+            }
+            if (requestCapabilities_capabilities_TableauAction != null)
+            {
+                request.Capabilities.TableauAction = requestCapabilities_capabilities_TableauAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_TaskManagement = null;
+            if (cmdletContext.Capabilities_TaskManagement != null)
+            {
+                requestCapabilities_capabilities_TaskManagement = cmdletContext.Capabilities_TaskManagement;
+            }
+            if (requestCapabilities_capabilities_TaskManagement != null)
+            {
+                request.Capabilities.TaskManagement = requestCapabilities_capabilities_TaskManagement;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_TeradataDataSource = null;
@@ -11963,6 +13580,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UpdateTwitterDataSource = requestCapabilities_capabilities_UpdateTwitterDataSource;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseAWSEventsCentralAction = null;
+            if (cmdletContext.Capabilities_UseAWSEventsCentralAction != null)
+            {
+                requestCapabilities_capabilities_UseAWSEventsCentralAction = cmdletContext.Capabilities_UseAWSEventsCentralAction;
+            }
+            if (requestCapabilities_capabilities_UseAWSEventsCentralAction != null)
+            {
+                request.Capabilities.UseAWSEventsCentralAction = requestCapabilities_capabilities_UseAWSEventsCentralAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseAdobeAction = null;
             if (cmdletContext.Capabilities_UseAdobeAction != null)
             {
@@ -12031,6 +13658,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseAmazonSThreeAction != null)
             {
                 request.Capabilities.UseAmazonSThreeAction = requestCapabilities_capabilities_UseAmazonSThreeAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseAmazonSellingPartnerAction = null;
+            if (cmdletContext.Capabilities_UseAmazonSellingPartnerAction != null)
+            {
+                requestCapabilities_capabilities_UseAmazonSellingPartnerAction = cmdletContext.Capabilities_UseAmazonSellingPartnerAction;
+            }
+            if (requestCapabilities_capabilities_UseAmazonSellingPartnerAction != null)
+            {
+                request.Capabilities.UseAmazonSellingPartnerAction = requestCapabilities_capabilities_UseAmazonSellingPartnerAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseAmplitudeAction = null;
+            if (cmdletContext.Capabilities_UseAmplitudeAction != null)
+            {
+                requestCapabilities_capabilities_UseAmplitudeAction = cmdletContext.Capabilities_UseAmplitudeAction;
+            }
+            if (requestCapabilities_capabilities_UseAmplitudeAction != null)
+            {
+                request.Capabilities.UseAmplitudeAction = requestCapabilities_capabilities_UseAmplitudeAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseAsanaAction = null;
@@ -12143,6 +13790,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseCiscoWebexVidcastAction = requestCapabilities_capabilities_UseCiscoWebexVidcastAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseClioAction = null;
+            if (cmdletContext.Capabilities_UseClioAction != null)
+            {
+                requestCapabilities_capabilities_UseClioAction = cmdletContext.Capabilities_UseClioAction;
+            }
+            if (requestCapabilities_capabilities_UseClioAction != null)
+            {
+                request.Capabilities.UseClioAction = requestCapabilities_capabilities_UseClioAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseComprehendAction = null;
             if (cmdletContext.Capabilities_UseComprehendAction != null)
             {
@@ -12183,6 +13840,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseConfluenceKnowledgeBase = requestCapabilities_capabilities_UseConfluenceKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseDocusignAction = null;
+            if (cmdletContext.Capabilities_UseDocusignAction != null)
+            {
+                requestCapabilities_capabilities_UseDocusignAction = cmdletContext.Capabilities_UseDocusignAction;
+            }
+            if (requestCapabilities_capabilities_UseDocusignAction != null)
+            {
+                request.Capabilities.UseDocusignAction = requestCapabilities_capabilities_UseDocusignAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseDropboxAction = null;
             if (cmdletContext.Capabilities_UseDropboxAction != null)
             {
@@ -12201,6 +13868,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseDunAndBradstreetAction != null)
             {
                 request.Capabilities.UseDunAndBradstreetAction = requestCapabilities_capabilities_UseDunAndBradstreetAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseEpiqAIAction = null;
+            if (cmdletContext.Capabilities_UseEpiqAIAction != null)
+            {
+                requestCapabilities_capabilities_UseEpiqAIAction = cmdletContext.Capabilities_UseEpiqAIAction;
+            }
+            if (requestCapabilities_capabilities_UseEpiqAIAction != null)
+            {
+                request.Capabilities.UseEpiqAIAction = requestCapabilities_capabilities_UseEpiqAIAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseExcelAddInExtension = null;
@@ -12373,6 +14050,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseHGInsightsAction = requestCapabilities_capabilities_UseHGInsightsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseHarveyLegalAIAction = null;
+            if (cmdletContext.Capabilities_UseHarveyLegalAIAction != null)
+            {
+                requestCapabilities_capabilities_UseHarveyLegalAIAction = cmdletContext.Capabilities_UseHarveyLegalAIAction;
+            }
+            if (requestCapabilities_capabilities_UseHarveyLegalAIAction != null)
+            {
+                request.Capabilities.UseHarveyLegalAIAction = requestCapabilities_capabilities_UseHarveyLegalAIAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseHubspotAction = null;
             if (cmdletContext.Capabilities_UseHubspotAction != null)
             {
@@ -12403,6 +14090,26 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseIDCKnowledgeBase = requestCapabilities_capabilities_UseIDCKnowledgeBase;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseInformaticaCatalogDiscoveryAction = null;
+            if (cmdletContext.Capabilities_UseInformaticaCatalogDiscoveryAction != null)
+            {
+                requestCapabilities_capabilities_UseInformaticaCatalogDiscoveryAction = cmdletContext.Capabilities_UseInformaticaCatalogDiscoveryAction;
+            }
+            if (requestCapabilities_capabilities_UseInformaticaCatalogDiscoveryAction != null)
+            {
+                request.Capabilities.UseInformaticaCatalogDiscoveryAction = requestCapabilities_capabilities_UseInformaticaCatalogDiscoveryAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseInformaticaDataExplorerAction = null;
+            if (cmdletContext.Capabilities_UseInformaticaDataExplorerAction != null)
+            {
+                requestCapabilities_capabilities_UseInformaticaDataExplorerAction = cmdletContext.Capabilities_UseInformaticaDataExplorerAction;
+            }
+            if (requestCapabilities_capabilities_UseInformaticaDataExplorerAction != null)
+            {
+                request.Capabilities.UseInformaticaDataExplorerAction = requestCapabilities_capabilities_UseInformaticaDataExplorerAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseIntercomAction = null;
             if (cmdletContext.Capabilities_UseIntercomAction != null)
             {
@@ -12421,6 +14128,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseJiraAction != null)
             {
                 request.Capabilities.UseJiraAction = requestCapabilities_capabilities_UseJiraAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseLegoraAction = null;
+            if (cmdletContext.Capabilities_UseLegoraAction != null)
+            {
+                requestCapabilities_capabilities_UseLegoraAction = cmdletContext.Capabilities_UseLegoraAction;
+            }
+            if (requestCapabilities_capabilities_UseLegoraAction != null)
+            {
+                request.Capabilities.UseLegoraAction = requestCapabilities_capabilities_UseLegoraAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseLinearAction = null;
@@ -12473,6 +14190,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseMSTeamsAction = requestCapabilities_capabilities_UseMSTeamsAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseMetaAdsAction = null;
+            if (cmdletContext.Capabilities_UseMetaAdsAction != null)
+            {
+                requestCapabilities_capabilities_UseMetaAdsAction = cmdletContext.Capabilities_UseMetaAdsAction;
+            }
+            if (requestCapabilities_capabilities_UseMetaAdsAction != null)
+            {
+                request.Capabilities.UseMetaAdsAction = requestCapabilities_capabilities_UseMetaAdsAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseMondayAction = null;
             if (cmdletContext.Capabilities_UseMondayAction != null)
             {
@@ -12491,6 +14218,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseMoodysAction != null)
             {
                 request.Capabilities.UseMoodysAction = requestCapabilities_capabilities_UseMoodysAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseNetDocumentsAction = null;
+            if (cmdletContext.Capabilities_UseNetDocumentsAction != null)
+            {
+                requestCapabilities_capabilities_UseNetDocumentsAction = cmdletContext.Capabilities_UseNetDocumentsAction;
+            }
+            if (requestCapabilities_capabilities_UseNetDocumentsAction != null)
+            {
+                request.Capabilities.UseNetDocumentsAction = requestCapabilities_capabilities_UseNetDocumentsAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseNewRelicAction = null;
@@ -12753,6 +14490,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseSlackAction = requestCapabilities_capabilities_UseSlackAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseSmartApproval = null;
+            if (cmdletContext.Capabilities_UseSmartApproval != null)
+            {
+                requestCapabilities_capabilities_UseSmartApproval = cmdletContext.Capabilities_UseSmartApproval;
+            }
+            if (requestCapabilities_capabilities_UseSmartApproval != null)
+            {
+                request.Capabilities.UseSmartApprovals = requestCapabilities_capabilities_UseSmartApproval;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseSmartsheetAction = null;
             if (cmdletContext.Capabilities_UseSmartsheetAction != null)
             {
@@ -12773,6 +14520,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseSnowFlakeAction = requestCapabilities_capabilities_UseSnowFlakeAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseTableauAction = null;
+            if (cmdletContext.Capabilities_UseTableauAction != null)
+            {
+                requestCapabilities_capabilities_UseTableauAction = cmdletContext.Capabilities_UseTableauAction;
+            }
+            if (requestCapabilities_capabilities_UseTableauAction != null)
+            {
+                request.Capabilities.UseTableauAction = requestCapabilities_capabilities_UseTableauAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseTextractAction = null;
             if (cmdletContext.Capabilities_UseTextractAction != null)
             {
@@ -12783,6 +14540,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
                 request.Capabilities.UseTextractAction = requestCapabilities_capabilities_UseTextractAction;
                 requestCapabilitiesIsNull = false;
             }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseVeriskAction = null;
+            if (cmdletContext.Capabilities_UseVeriskAction != null)
+            {
+                requestCapabilities_capabilities_UseVeriskAction = cmdletContext.Capabilities_UseVeriskAction;
+            }
+            if (requestCapabilities_capabilities_UseVeriskAction != null)
+            {
+                request.Capabilities.UseVeriskAction = requestCapabilities_capabilities_UseVeriskAction;
+                requestCapabilitiesIsNull = false;
+            }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseVisierAgentAction = null;
             if (cmdletContext.Capabilities_UseVisierAgentAction != null)
             {
@@ -12791,6 +14558,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseVisierAgentAction != null)
             {
                 request.Capabilities.UseVisierAgentAction = requestCapabilities_capabilities_UseVisierAgentAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseVoiceMode = null;
+            if (cmdletContext.Capabilities_UseVoiceMode != null)
+            {
+                requestCapabilities_capabilities_UseVoiceMode = cmdletContext.Capabilities_UseVoiceMode;
+            }
+            if (requestCapabilities_capabilities_UseVoiceMode != null)
+            {
+                request.Capabilities.UseVoiceMode = requestCapabilities_capabilities_UseVoiceMode;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_UseWebCrawlerKnowledgeBase = null;
@@ -12861,6 +14638,16 @@ namespace Amazon.PowerShell.Cmdlets.QS
             if (requestCapabilities_capabilities_UseZoomInfoAction != null)
             {
                 request.Capabilities.UseZoomInfoAction = requestCapabilities_capabilities_UseZoomInfoAction;
+                requestCapabilitiesIsNull = false;
+            }
+            Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_VeriskAction = null;
+            if (cmdletContext.Capabilities_VeriskAction != null)
+            {
+                requestCapabilities_capabilities_VeriskAction = cmdletContext.Capabilities_VeriskAction;
+            }
+            if (requestCapabilities_capabilities_VeriskAction != null)
+            {
+                request.Capabilities.VeriskAction = requestCapabilities_capabilities_VeriskAction;
                 requestCapabilitiesIsNull = false;
             }
             Amazon.QuickSight.CapabilityState requestCapabilities_capabilities_ViewAccountSPICECapacity = null;
@@ -13027,6 +14814,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String AwsAccountId { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ACPAgent { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_AWSEventsCentralAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_AccessAppsNativeDataStore { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_Action { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_AddOrRunAnomalyDetectionForAnalyses { get; set; }
@@ -13037,6 +14826,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_AmazonBedrockFSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_AmazonBedrockKRSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_AmazonSThreeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_AmazonSellingPartnerAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_AmplitudeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_Analysis { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ApproveFlowShareRequest { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_App { get; set; }
@@ -13049,22 +14840,30 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_BeeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_BoxAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_BoxKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_Briefing { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_BrowserAutomation { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_BuildCalculatedFieldWithQ { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CanvaAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ChatAgent { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ChatNotification { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CiscoWebexMeetingsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CiscoWebexVidcastAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ClioAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CodeExecution { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ComprehendAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ComprehendMedicalAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ConfluenceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ConfluenceKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAdobeAnalyticsDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAWSEventsCentralAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAdobeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAirtableAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonBedrockARSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonBedrockFSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonBedrockKRSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonSThreeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmazonSellingPartnerAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAmplitudeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateApp { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateAsanaAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBambooHRAction { get; set; }
@@ -13072,9 +14871,11 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBeeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBoxAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBoxKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateBrandKit { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateCanvaAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateCiscoWebexMeetingsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateCiscoWebexVidcastAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateClioAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateComprehendAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateComprehendMedicalAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateConfluenceAction { get; set; }
@@ -13082,8 +14883,10 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDashboardEmailReport { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDataset { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDocusignAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDropboxAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateDunAndBradstreetAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateEpiqAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateFactSetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateFigmaAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateGenericHTTPAction { get; set; }
@@ -13100,19 +14903,25 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateGoogleSheetsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateGoogleSlidesAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateHGInsightsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateHarveyLegalAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateHubspotAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateHuggingFaceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateIDCKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateInformaticaDataExplorerAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateIntercomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateJiraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateKnowledgeBases { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateLegoraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateLinearAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateLocalMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMSExchangeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMSTeamsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMetaAdsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMondayAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateMoodysAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateNetDocumentsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateNewRelicAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateNotionAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateOneDriveAction { get; set; }
@@ -13139,9 +14948,11 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateSlackAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateSmartsheetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateSnowFlakeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateTableauAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateTextractAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateTheme { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateThresholdAlert { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateVeriskAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateVisierAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateWebCrawlerKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_CreateAndUpdateWhatsAppAction { get; set; }
@@ -13203,11 +15014,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_Db2DataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DenodoDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DocumentDbDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_DocusignAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DremioDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DropboxAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DunAndBradstreetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_DynamoDbDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_EditVisualWithQ { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_EngramBuilder { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_EpiqAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ExasolDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ExportToCsv { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ExportToCsvInScheduledReport { get; set; }
@@ -13239,29 +15053,38 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_GoogleSheetsDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_GoogleSlidesAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_HGInsightsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_HarveyLegalAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_HubspotAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_HuggingFaceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_IDCKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ImageGeneration { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ImpalaDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_InboundEmailTrigger { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_IncludeContentInScheduledReportsEmail { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_InformaticaCatalogDiscoveryAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_InformaticaDataExplorerAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_IntercomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_InvokeAppsAIInference { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_JiraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_JiraDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_KnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_KnowledgeMemory { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_LegoraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_LinearAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_LocalMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MSExchangeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MSTeamsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ManageSharedFolder { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ManageTrigger { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MariaDbDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_MetaAdsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MondayAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MongoAtlasDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MongoDbDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MoodysAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_MySqlDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_NetDocumentsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_NewRelicAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_NotionAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_OneDriveAction { get; set; }
@@ -13274,17 +15097,20 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_PagerDutyAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PayPalDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PerformFlowUiTask { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_Plugin { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PostgreSqlDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PrestoDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PrintReport { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_PublishWithoutApproval { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_QBusinessKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_QuickBooksAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_QuickDesktop { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_QuickEventTrigger { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_RadiantDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_RdsDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_RedshiftAutoDiscoveredDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_RedshiftManualDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_RemoteManagedBrowserAutomation { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_RenameSharedFolder { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_Research { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_S3AnalyticsDataSource { get; set; }
@@ -13306,6 +15132,10 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_SelfUpgradeUserRole { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ServiceNowAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ServiceNowDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_SetChatAgentDefaultInstall { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_SetSkillDefaultInstall { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_SetSkillDefaultInstallForNamespace { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareAWSEventsCentralAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAdobeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAdobeAnalyticsDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAirtableAction { get; set; }
@@ -13313,6 +15143,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonBedrockFSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonBedrockKRSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonSThreeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareAmazonSellingPartnerAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareAmplitudeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAnalyses { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareApp { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareAsanaAction { get; set; }
@@ -13327,6 +15159,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareChatAgent { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareCiscoWebexMeetingsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareCiscoWebexVidcastAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareClioAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareComprehendAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareComprehendMedicalAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareConfluenceAction { get; set; }
@@ -13338,14 +15171,18 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDb2DataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDenodoDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDocumentDbDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareDocusignAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDremioDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDropboxAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDunAndBradstreetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareDynamoDbDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareEpiqAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareExasolDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareFactSetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareFigmaAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareFileDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareFlow { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareFlowsWithNamespace { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareGenericHTTPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareGitHubDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareGithubAction { get; set; }
@@ -13364,24 +15201,30 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareGoogleSheetsDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareGoogleSlidesAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareHGInsightsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareHarveyLegalAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareHubspotAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareHuggingFaceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareIDCKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareImpalaDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareInformaticaCatalogDiscoveryAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareInformaticaDataExplorerAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareIntercomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareJiraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareJiraDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareKnowledgeBases { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareLegoraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareLinearAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMSExchangeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMSTeamsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMariaDbDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareMetaAdsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMondayAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMongoAtlasDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMongoDbDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMoodysAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareMySqlDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareNetDocumentsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareNewRelicAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareNotionAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareOneDriveAction { get; set; }
@@ -13393,6 +15236,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_SharePagerDutyAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SharePagerDutyAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SharePayPalDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_SharePlugin { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SharePointAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SharePointKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SharePostgreSqlDataSource { get; set; }
@@ -13422,6 +15266,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSharePointAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSharePointKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareShopifyAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareSkill { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareSkillWithNamespace { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSlackAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSmartsheetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSnowFlakeAction { get; set; }
@@ -13431,11 +15277,13 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSqlServerDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareSquareDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareStarburstDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareTableauAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareTeradataDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareTextractAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareTimestreamDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareTrinoDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareTwitterDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_ShareVeriskAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareVisierAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareWebCrawlerKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareWhatsAppAction { get; set; }
@@ -13444,6 +15292,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_ShareZoomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShareZoomInfoAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ShopifyAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_Skill { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SlackAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SmartsheetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SnowFlakeAction { get; set; }
@@ -13455,6 +15304,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_StarburstDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_Story { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_SubscribeDashboardEmailReport { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_TableauAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_TaskManagement { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_TeradataDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_TextractAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_TimestreamDataSource { get; set; }
@@ -13507,6 +15358,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UpdateTimestreamDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UpdateTrinoDataSource { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UpdateTwitterDataSource { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseAWSEventsCentralAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAdobeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAgentWebSearch { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAirtableAction { get; set; }
@@ -13514,6 +15366,8 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonBedrockFSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonBedrockKRSAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonSThreeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseAmazonSellingPartnerAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseAmplitudeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseAsanaAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseBambooHRAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseBedrockManagedKnowledgeBase { get; set; }
@@ -13525,12 +15379,15 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UseCanvaAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseCiscoWebexMeetingsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseCiscoWebexVidcastAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseClioAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseComprehendAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseComprehendMedicalAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseConfluenceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseConfluenceKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseDocusignAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseDropboxAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseDunAndBradstreetAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseEpiqAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseExcelAddInExtension { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseFactSetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseFigmaAction { get; set; }
@@ -13548,18 +15405,24 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UseGoogleSheetsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseGoogleSlidesAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseHGInsightsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseHarveyLegalAIAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseHubspotAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseHuggingFaceAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseIDCKnowledgeBase { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseInformaticaCatalogDiscoveryAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseInformaticaDataExplorerAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseIntercomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseJiraAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseLegoraAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseLinearAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseLocalMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseMCPAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseMSExchangeAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseMSTeamsAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseMetaAdsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseMondayAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseMoodysAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseNetDocumentsAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseNewRelicAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseNotionAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseOneDriveAction { get; set; }
@@ -13586,10 +15449,14 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UseSharePointKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseShopifyAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseSlackAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseSmartApproval { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseSmartsheetAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseSnowFlakeAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseTableauAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseTextractAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseVeriskAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseVisierAgentAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_UseVoiceMode { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseWebCrawlerKnowledgeBase { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseWhatsAppAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseWordAddInExtension { get; set; }
@@ -13597,6 +15464,7 @@ namespace Amazon.PowerShell.Cmdlets.QS
             public Amazon.QuickSight.CapabilityState Capabilities_UseZendeskAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseZoomAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_UseZoomInfoAction { get; set; }
+            public Amazon.QuickSight.CapabilityState Capabilities_VeriskAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_ViewAccountSPICECapacity { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_VisierAgentAction { get; set; }
             public Amazon.QuickSight.CapabilityState Capabilities_WebCrawlerKnowledgeBase { get; set; }

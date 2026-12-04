@@ -330,10 +330,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 WriteWarning("You are passing $null as a value for parameter BucketName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            context.ServerSideEncryption = this.ServerSideEncryption;
-            context.SessionMode = this.SessionMode;
             context.SSEKMSEncryptionContext = this.SSEKMSEncryptionContext;
             context.SSEKMSKeyId = this.SSEKMSKeyId;
+            context.ServerSideEncryption = this.ServerSideEncryption;
+            context.SessionMode = this.SessionMode;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -358,14 +358,6 @@ namespace Amazon.PowerShell.Cmdlets.S3
             {
                 request.BucketName = cmdletContext.BucketName;
             }
-            if (cmdletContext.ServerSideEncryption != null)
-            {
-                request.ServerSideEncryption = cmdletContext.ServerSideEncryption;
-            }
-            if (cmdletContext.SessionMode != null)
-            {
-                request.SessionMode = cmdletContext.SessionMode;
-            }
             if (cmdletContext.SSEKMSEncryptionContext != null)
             {
                 request.SSEKMSEncryptionContext = cmdletContext.SSEKMSEncryptionContext;
@@ -373,6 +365,14 @@ namespace Amazon.PowerShell.Cmdlets.S3
             if (cmdletContext.SSEKMSKeyId != null)
             {
                 request.SSEKMSKeyId = cmdletContext.SSEKMSKeyId;
+            }
+            if (cmdletContext.ServerSideEncryption != null)
+            {
+                request.ServerSideEncryption = cmdletContext.ServerSideEncryption;
+            }
+            if (cmdletContext.SessionMode != null)
+            {
+                request.SessionMode = cmdletContext.SessionMode;
             }
             
             CmdletOutput output;
@@ -431,10 +431,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
         {
             public System.Boolean? BucketKeyEnabled { get; set; }
             public System.String BucketName { get; set; }
-            public Amazon.S3.ServerSideEncryptionMethod ServerSideEncryption { get; set; }
-            public Amazon.S3.SessionMode SessionMode { get; set; }
             public System.String SSEKMSEncryptionContext { get; set; }
             public System.String SSEKMSKeyId { get; set; }
+            public Amazon.S3.ServerSideEncryptionMethod ServerSideEncryption { get; set; }
+            public Amazon.S3.SessionMode SessionMode { get; set; }
             public System.Func<Amazon.S3.Model.CreateSessionResponse, NewS3SessionCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Credentials;
         }

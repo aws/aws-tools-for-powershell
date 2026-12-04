@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Get", "MISResourceTag")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("System.String or Amazon.MedicalImaging.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.MedicalImaging.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

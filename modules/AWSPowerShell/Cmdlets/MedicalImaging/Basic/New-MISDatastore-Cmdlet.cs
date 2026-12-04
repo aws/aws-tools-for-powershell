@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("New", "MISDatastore", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MedicalImaging.Model.CreateDatastoreResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service CreateDatastore API operation.", Operation = new[] {"CreateDatastore"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.CreateDatastoreResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging CreateDatastore API operation.", Operation = new[] {"CreateDatastore"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.CreateDatastoreResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.CreateDatastoreResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.CreateDatastoreResponse object containing multiple properties."
     )]
@@ -246,7 +246,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.CreateDatastoreResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.CreateDatastoreRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "CreateDatastore");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "CreateDatastore");
             try
             {
                 return client.CreateDatastoreAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

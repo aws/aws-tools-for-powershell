@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("New", "AFABAppBundle", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.AppFabric.Model.AppBundle")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric CreateAppBundle API operation.", Operation = new[] {"CreateAppBundle"}, SelectReturnType = typeof(Amazon.AppFabric.Model.CreateAppBundleResponse))]
+    [AWSCmdlet("Calls the AppFabric CreateAppBundle API operation.", Operation = new[] {"CreateAppBundle"}, SelectReturnType = typeof(Amazon.AppFabric.Model.CreateAppBundleResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.AppBundle or Amazon.AppFabric.Model.CreateAppBundleResponse",
         "This cmdlet returns an Amazon.AppFabric.Model.AppBundle object.",
         "The service call response (type Amazon.AppFabric.Model.CreateAppBundleResponse) can be returned by specifying '-Select *'."
@@ -205,7 +205,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.CreateAppBundleResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.CreateAppBundleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "CreateAppBundle");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "CreateAppBundle");
             try
             {
                 return client.CreateAppBundleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

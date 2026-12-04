@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Start", "MISDICOMImportJob", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MedicalImaging.Model.StartDICOMImportJobResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service StartDICOMImportJob API operation.", Operation = new[] {"StartDICOMImportJob"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.StartDICOMImportJobResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging StartDICOMImportJob API operation.", Operation = new[] {"StartDICOMImportJob"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.StartDICOMImportJobResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.StartDICOMImportJobResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.StartDICOMImportJobResponse object containing multiple properties."
     )]
@@ -357,7 +357,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.StartDICOMImportJobResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.StartDICOMImportJobRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "StartDICOMImportJob");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "StartDICOMImportJob");
             try
             {
                 return client.StartDICOMImportJobAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

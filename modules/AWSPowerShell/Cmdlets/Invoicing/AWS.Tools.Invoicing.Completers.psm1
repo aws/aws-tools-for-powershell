@@ -111,7 +111,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","SAP_BUSINESS_NETWORK"
+            $v = "COUPA","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 
@@ -131,7 +131,7 @@ $INV_Completers = {
             ($_ -eq "Write-INVProcurementPortalPreference/EinvoiceDeliveryPreference_Protocol")
         }
         {
-            $v = "CXML"
+            $v = "CXML","UBL"
             break
         }
 

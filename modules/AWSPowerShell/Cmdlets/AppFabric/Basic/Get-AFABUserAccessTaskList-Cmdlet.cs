@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Get", "AFABUserAccessTaskList")]
     [OutputType("Amazon.AppFabric.Model.UserAccessResultItem")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric BatchGetUserAccessTasks API operation.", Operation = new[] {"BatchGetUserAccessTasks"}, SelectReturnType = typeof(Amazon.AppFabric.Model.BatchGetUserAccessTasksResponse))]
+    [AWSCmdlet("Calls the AppFabric BatchGetUserAccessTasks API operation.", Operation = new[] {"BatchGetUserAccessTasks"}, SelectReturnType = typeof(Amazon.AppFabric.Model.BatchGetUserAccessTasksResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.UserAccessResultItem or Amazon.AppFabric.Model.BatchGetUserAccessTasksResponse",
         "This cmdlet returns a collection of Amazon.AppFabric.Model.UserAccessResultItem objects.",
         "The service call response (type Amazon.AppFabric.Model.BatchGetUserAccessTasksResponse) can be returned by specifying '-Select *'."
@@ -197,7 +197,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.BatchGetUserAccessTasksResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.BatchGetUserAccessTasksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "BatchGetUserAccessTasks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "BatchGetUserAccessTasks");
             try
             {
                 return client.BatchGetUserAccessTasksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

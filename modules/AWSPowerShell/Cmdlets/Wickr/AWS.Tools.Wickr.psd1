@@ -87,6 +87,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
+        'Add-WICResourceTag', 
         'Find-WICUserUnameBatch', 
         'Get-WICBlockedGuestUserList', 
         'Get-WICBot', 
@@ -101,9 +102,11 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-WICNetworkSetting', 
         'Get-WICOidcInfo', 
         'Get-WICOpentdfConfig', 
+        'Get-WICResourceTag', 
         'Get-WICSecurityGroup', 
         'Get-WICSecurityGroupList', 
         'Get-WICSecurityGroupUserList', 
+        'Get-WICServerlessDataRetentionResource', 
         'Get-WICUser', 
         'Get-WICUserList', 
         'Get-WICUsersCount', 
@@ -116,13 +119,17 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Register-WICOidcConfig', 
         'Register-WICOidcConfigTest', 
         'Register-WICOpentdfConfig', 
+        'Register-WICServerlessDataRetentionPortfolio', 
         'Remove-WICBot', 
         'Remove-WICDataRetentionBot', 
         'Remove-WICNetwork', 
+        'Remove-WICResourceTag', 
         'Remove-WICSecurityGroup', 
         'Remove-WICUserBatch', 
         'Reset-WICDevicesForUserBatch', 
         'Send-WICUserReinvitationBatch', 
+        'Start-WICServerlessDataRetentionBotDevice', 
+        'Stop-WICDataRetentionBotDevice', 
         'Switch-WICUserSuspendStatusBatch', 
         'Update-WICBot', 
         'Update-WICDataRetention', 
@@ -130,7 +137,8 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-WICNetwork', 
         'Update-WICNetworkSetting', 
         'Update-WICSecurityGroup', 
-        'Update-WICUser')
+        'Update-WICUser', 
+        'Write-WICServerlessDataRetentionResource')
 
     # Variables to export from this module
     VariablesToExport = '*'

@@ -712,9 +712,9 @@ namespace Amazon.PowerShell.Cmdlets.S3
             context.ContentRange = this.ContentRange;
             context.ContentType = this.ContentType;
             context.DeleteMarker = this.DeleteMarker;
+            context.ETag = this.ETag;
             context.ErrorCode = this.ErrorCode;
             context.ErrorMessage = this.ErrorMessage;
-            context.ETag = this.ETag;
             context.Expiration = this.Expiration;
             context.Expire = this.Expire;
             context.LastModified = this.LastModified;
@@ -740,10 +740,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
             }
             #endif
             context.Restore = this.Restore;
-            context.ServerSideEncryptionMethod = this.ServerSideEncryptionMethod;
             context.SSECustomerAlgorithm = this.SSECustomerAlgorithm;
             context.SSECustomerKeyMD5 = this.SSECustomerKeyMD5;
             context.SSEKMSKeyId = this.SSEKMSKeyId;
+            context.ServerSideEncryptionMethod = this.ServerSideEncryptionMethod;
             context.StatusCode = this.StatusCode;
             context.StorageClass = this.StorageClass;
             context.TagCount = this.TagCount;
@@ -853,6 +853,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 {
                     request.DeleteMarker = cmdletContext.DeleteMarker.Value;
                 }
+                if (cmdletContext.ETag != null)
+                {
+                    request.ETag = cmdletContext.ETag;
+                }
                 if (cmdletContext.ErrorCode != null)
                 {
                     request.ErrorCode = cmdletContext.ErrorCode;
@@ -860,10 +864,6 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 if (cmdletContext.ErrorMessage != null)
                 {
                     request.ErrorMessage = cmdletContext.ErrorMessage;
-                }
-                if (cmdletContext.ETag != null)
-                {
-                    request.ETag = cmdletContext.ETag;
                 }
                 if (cmdletContext.Expiration != null)
                 {
@@ -917,10 +917,6 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 {
                     request.Restore = cmdletContext.Restore;
                 }
-                if (cmdletContext.ServerSideEncryptionMethod != null)
-                {
-                    request.ServerSideEncryptionMethod = cmdletContext.ServerSideEncryptionMethod;
-                }
                 if (cmdletContext.SSECustomerAlgorithm != null)
                 {
                     request.SSECustomerAlgorithm = cmdletContext.SSECustomerAlgorithm;
@@ -932,6 +928,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 if (cmdletContext.SSEKMSKeyId != null)
                 {
                     request.SSEKMSKeyId = cmdletContext.SSEKMSKeyId;
+                }
+                if (cmdletContext.ServerSideEncryptionMethod != null)
+                {
+                    request.ServerSideEncryptionMethod = cmdletContext.ServerSideEncryptionMethod;
                 }
                 if (cmdletContext.StatusCode != null)
                 {
@@ -1033,9 +1033,9 @@ namespace Amazon.PowerShell.Cmdlets.S3
             public System.String ContentRange { get; set; }
             public System.String ContentType { get; set; }
             public System.Boolean? DeleteMarker { get; set; }
+            public System.String ETag { get; set; }
             public System.String ErrorCode { get; set; }
             public System.String ErrorMessage { get; set; }
-            public System.String ETag { get; set; }
             public System.String Expiration { get; set; }
             public System.DateTime? Expire { get; set; }
             public System.DateTime? LastModified { get; set; }
@@ -1049,10 +1049,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
             public System.String RequestRoute { get; set; }
             public System.String RequestToken { get; set; }
             public System.String Restore { get; set; }
-            public Amazon.S3.ServerSideEncryptionMethod ServerSideEncryptionMethod { get; set; }
             public Amazon.S3.ServerSideEncryptionCustomerMethod SSECustomerAlgorithm { get; set; }
             public System.String SSECustomerKeyMD5 { get; set; }
             public System.String SSEKMSKeyId { get; set; }
+            public Amazon.S3.ServerSideEncryptionMethod ServerSideEncryptionMethod { get; set; }
             public System.Int32? StatusCode { get; set; }
             public Amazon.S3.S3StorageClass StorageClass { get; set; }
             public System.Int32? TagCount { get; set; }

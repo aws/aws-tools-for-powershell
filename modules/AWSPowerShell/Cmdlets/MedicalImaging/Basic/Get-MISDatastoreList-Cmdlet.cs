@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Get", "MISDatastoreList")]
     [OutputType("Amazon.MedicalImaging.Model.DatastoreSummary")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service ListDatastores API operation.", Operation = new[] {"ListDatastores"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListDatastoresResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging ListDatastores API operation.", Operation = new[] {"ListDatastores"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListDatastoresResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.DatastoreSummary or Amazon.MedicalImaging.Model.ListDatastoresResponse",
         "This cmdlet returns a collection of Amazon.MedicalImaging.Model.DatastoreSummary objects.",
         "The service call response (type Amazon.MedicalImaging.Model.ListDatastoresResponse) can be returned by specifying '-Select *'."
@@ -225,7 +225,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.ListDatastoresResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.ListDatastoresRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "ListDatastores");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "ListDatastores");
             try
             {
                 return client.ListDatastoresAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

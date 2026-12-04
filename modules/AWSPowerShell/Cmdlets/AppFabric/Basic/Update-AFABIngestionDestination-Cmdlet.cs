@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Update", "AFABIngestionDestination", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.AppFabric.Model.IngestionDestination")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric UpdateIngestionDestination API operation.", Operation = new[] {"UpdateIngestionDestination"}, SelectReturnType = typeof(Amazon.AppFabric.Model.UpdateIngestionDestinationResponse))]
+    [AWSCmdlet("Calls the AppFabric UpdateIngestionDestination API operation.", Operation = new[] {"UpdateIngestionDestination"}, SelectReturnType = typeof(Amazon.AppFabric.Model.UpdateIngestionDestinationResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.IngestionDestination or Amazon.AppFabric.Model.UpdateIngestionDestinationResponse",
         "This cmdlet returns an Amazon.AppFabric.Model.IngestionDestination object.",
         "The service call response (type Amazon.AppFabric.Model.UpdateIngestionDestinationResponse) can be returned by specifying '-Select *'."
@@ -125,7 +125,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         #region Parameter FirehoseStream_StreamName
         /// <summary>
         /// <para>
-        /// <para>The name of the Amazon Kinesis Data Firehose delivery stream.</para>
+        /// <para>The name of the Amazon Data Firehose delivery stream.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -365,7 +365,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.UpdateIngestionDestinationResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.UpdateIngestionDestinationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "UpdateIngestionDestination");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "UpdateIngestionDestination");
             try
             {
                 return client.UpdateIngestionDestinationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

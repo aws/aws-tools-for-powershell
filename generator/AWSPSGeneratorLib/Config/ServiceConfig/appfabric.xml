@@ -5,7 +5,7 @@
     <C2jFilename>appfabric</C2jFilename>
     <AssemblyName>AppFabric</AssemblyName>
     <ServiceNounPrefix>AFAB</ServiceNounPrefix>
-    <ServiceName>Amazon Web Services AppFabric</ServiceName>
+    <ServiceName>AppFabric</ServiceName>
     <ServiceId>AppFabric</ServiceId>
     <ServiceClientInterface>IAmazonAppFabric</ServiceClientInterface>
     <ServiceClient>AmazonAppFabricClient</ServiceClient>

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Remove", "AFABResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the AppFabric UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.AppFabric.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.AppFabric.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -207,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

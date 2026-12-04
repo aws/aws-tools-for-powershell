@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Get", "AFABIngestionDestinationList")]
     [OutputType("Amazon.AppFabric.Model.IngestionDestinationSummary")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric ListIngestionDestinations API operation.", Operation = new[] {"ListIngestionDestinations"}, SelectReturnType = typeof(Amazon.AppFabric.Model.ListIngestionDestinationsResponse))]
+    [AWSCmdlet("Calls the AppFabric ListIngestionDestinations API operation.", Operation = new[] {"ListIngestionDestinations"}, SelectReturnType = typeof(Amazon.AppFabric.Model.ListIngestionDestinationsResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.IngestionDestinationSummary or Amazon.AppFabric.Model.ListIngestionDestinationsResponse",
         "This cmdlet returns a collection of Amazon.AppFabric.Model.IngestionDestinationSummary objects.",
         "The service call response (type Amazon.AppFabric.Model.ListIngestionDestinationsResponse) can be returned by specifying '-Select *'."
@@ -273,7 +273,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.ListIngestionDestinationsResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.ListIngestionDestinationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "ListIngestionDestinations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "ListIngestionDestinations");
             try
             {
                 return client.ListIngestionDestinationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

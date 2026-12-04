@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Start", "AFABUserAccessTask")]
     [OutputType("Amazon.AppFabric.Model.UserAccessTaskItem")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric StartUserAccessTasks API operation.", Operation = new[] {"StartUserAccessTasks"}, SelectReturnType = typeof(Amazon.AppFabric.Model.StartUserAccessTasksResponse))]
+    [AWSCmdlet("Calls the AppFabric StartUserAccessTasks API operation.", Operation = new[] {"StartUserAccessTasks"}, SelectReturnType = typeof(Amazon.AppFabric.Model.StartUserAccessTasksResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.UserAccessTaskItem or Amazon.AppFabric.Model.StartUserAccessTasksResponse",
         "This cmdlet returns a collection of Amazon.AppFabric.Model.UserAccessTaskItem objects.",
         "The service call response (type Amazon.AppFabric.Model.StartUserAccessTasksResponse) can be returned by specifying '-Select *'."
@@ -189,7 +189,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.StartUserAccessTasksResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.StartUserAccessTasksRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "StartUserAccessTasks");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "StartUserAccessTasks");
             try
             {
                 return client.StartUserAccessTasksAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

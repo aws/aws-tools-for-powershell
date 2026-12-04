@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Add", "MISResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.MedicalImaging.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MedicalImaging.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -211,7 +211,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.TagResourceResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

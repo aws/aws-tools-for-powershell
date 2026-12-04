@@ -53,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
     /// security credentials through the <c>CreateSession</c> API operation.
     /// </para><para>
     /// Amazon Web Services CLI or SDKs handles authentication and authorization on your behalf.
-    /// </para></dd><dt>Permissions</dt><dd><ul><li><para><b>General purpose bucket permissions</b> - To use this operation, you must have
+    /// </para></dd><dt>Permissions</dt><dd><para></para><ul><li><para><b>General purpose bucket permissions</b> - To use this operation, you must have
     /// permissions to perform the <c>s3:ListBucket</c> action. The bucket owner has this
     /// permission by default and can grant this permission to others. For more information
     /// about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html">Managing

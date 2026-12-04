@@ -149,11 +149,11 @@ namespace Amazon.PowerShell.Cmdlets.EFS
         #region Parameter Encrypted
         /// <summary>
         /// <para>
-        /// <para>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS
-        /// encrypts all new file systems. The file system is encrypted even if you set this value
-        /// to <c>false</c>. When creating a file system, you can specify an existing Key Management
-        /// Service key (KMS key). If you don't specify a KMS key, then the default KMS key for
-        /// Amazon EFS, <c>/aws/elasticfilesystem</c>, protects the file system. </para>
+        /// <para>Specifies whether the file system is encrypted. Starting in December 2026, Amazon
+        /// EFS encrypts all new file systems. The file system is encrypted even if you set this
+        /// value to <c>false</c>. When creating a file system, you can specify an existing Key
+        /// Management Service key (KMS key). If you don't specify a KMS key, then the default
+        /// KMS key for Amazon EFS, <c>/aws/elasticfilesystem</c>, protects the file system. </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

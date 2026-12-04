@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.WIC
 {
     /// <summary>
     /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO
-    /// settings and optional token information if access token parameters are provided.
+    /// settings.
     /// </summary>
     [Cmdlet("Get", "WICOidcInfo")]
     [OutputType("Amazon.Wickr.Model.GetOidcInfoResponse")]
@@ -44,66 +44,6 @@ namespace Amazon.PowerShell.Cmdlets.WIC
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
-        
-        #region Parameter Certificate
-        /// <summary>
-        /// <para>
-        /// <para>The CA certificate for secure communication with the OIDC provider (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String Certificate { get; set; }
-        #endregion
-        
-        #region Parameter ClientId
-        /// <summary>
-        /// <para>
-        /// <para>The OAuth client ID for retrieving access tokens (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String ClientId { get; set; }
-        #endregion
-        
-        #region Parameter ClientSecret
-        /// <summary>
-        /// <para>
-        /// <para>The OAuth client secret for retrieving access tokens (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String ClientSecret { get; set; }
-        #endregion
-        
-        #region Parameter Code
-        /// <summary>
-        /// <para>
-        /// <para>The authorization code for retrieving access tokens (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String Code { get; set; }
-        #endregion
-        
-        #region Parameter CodeVerifier
-        /// <summary>
-        /// <para>
-        /// <para>The PKCE code verifier for enhanced security in the OAuth flow (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String CodeVerifier { get; set; }
-        #endregion
-        
-        #region Parameter GrantType
-        /// <summary>
-        /// <para>
-        /// <para>The OAuth grant type for retrieving access tokens (optional).</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String GrantType { get; set; }
-        #endregion
         
         #region Parameter NetworkId
         /// <summary>
@@ -122,23 +62,115 @@ namespace Amazon.PowerShell.Cmdlets.WIC
         public System.String NetworkId { get; set; }
         #endregion
         
+        #region Parameter Certificate
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The CA certificate
+        /// for secure communication with the OIDC provider (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String Certificate { get; set; }
+        #endregion
+        
+        #region Parameter ClientId
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth client
+        /// ID for retrieving access tokens (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String ClientId { get; set; }
+        #endregion
+        
+        #region Parameter ClientSecret
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth client
+        /// secret for retrieving access tokens (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String ClientSecret { get; set; }
+        #endregion
+        
+        #region Parameter Code
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The authorization
+        /// code for retrieving access tokens (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String Code { get; set; }
+        #endregion
+        
+        #region Parameter CodeVerifier
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The PKCE code verifier
+        /// for enhanced security in the OAuth flow (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String CodeVerifier { get; set; }
+        #endregion
+        
+        #region Parameter GrantType
+        /// <summary>
+        /// <para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth grant type
+        /// for retrieving access tokens (optional).</para>
+        /// </para>
+        /// <para>This parameter is deprecated.</para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
+        public System.String GrantType { get; set; }
+        #endregion
+        
         #region Parameter RedirectUri
         /// <summary>
         /// <para>
-        /// <para>The redirect URI for the OAuth flow (optional).</para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The redirect URI
+        /// for the OAuth flow (optional).</para>
         /// </para>
+        /// <para>This parameter is deprecated.</para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public System.String RedirectUri { get; set; }
         #endregion
         
         #region Parameter Url
         /// <summary>
         /// <para>
-        /// <para>The URL for the OIDC provider (optional).</para>
+        /// <para>Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The URL for the OIDC
+        /// provider (optional).</para>
         /// </para>
+        /// <para>This parameter is deprecated.</para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public System.String Url { get; set; }
         #endregion
         
@@ -294,14 +326,22 @@ namespace Amazon.PowerShell.Cmdlets.WIC
         
         internal partial class CmdletContext : ExecutorContext
         {
+            [System.ObsoleteAttribute]
             public System.String Certificate { get; set; }
+            [System.ObsoleteAttribute]
             public System.String ClientId { get; set; }
+            [System.ObsoleteAttribute]
             public System.String ClientSecret { get; set; }
+            [System.ObsoleteAttribute]
             public System.String Code { get; set; }
+            [System.ObsoleteAttribute]
             public System.String CodeVerifier { get; set; }
+            [System.ObsoleteAttribute]
             public System.String GrantType { get; set; }
             public System.String NetworkId { get; set; }
+            [System.ObsoleteAttribute]
             public System.String RedirectUri { get; set; }
+            [System.ObsoleteAttribute]
             public System.String Url { get; set; }
             public System.Func<Amazon.Wickr.Model.GetOidcInfoResponse, GetWICOidcInfoCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

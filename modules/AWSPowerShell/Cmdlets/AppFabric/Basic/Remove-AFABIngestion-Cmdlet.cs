@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Remove", "AFABIngestion", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric DeleteIngestion API operation.", Operation = new[] {"DeleteIngestion"}, SelectReturnType = typeof(Amazon.AppFabric.Model.DeleteIngestionResponse))]
+    [AWSCmdlet("Calls the AppFabric DeleteIngestion API operation.", Operation = new[] {"DeleteIngestion"}, SelectReturnType = typeof(Amazon.AppFabric.Model.DeleteIngestionResponse))]
     [AWSCmdletOutput("None or Amazon.AppFabric.Model.DeleteIngestionResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.AppFabric.Model.DeleteIngestionResponse) be returned by specifying '-Select *'."
@@ -200,7 +200,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.DeleteIngestionResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.DeleteIngestionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "DeleteIngestion");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "DeleteIngestion");
             try
             {
                 return client.DeleteIngestionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

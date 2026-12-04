@@ -28,7 +28,7 @@ using Amazon.MedicalImaging.Model;
 
 namespace Amazon.PowerShell.Cmdlets.MIS
 {
-    [AWSClientCmdlet("Amazon Medical Imaging Service", "MIS", "2023-07-19", "MedicalImaging")]
+    [AWSClientCmdlet("AWS Health Imaging", "MIS", "2023-07-19", "MedicalImaging")]
     public abstract partial class AmazonMedicalImagingClientCmdlet : ServiceCmdlet
     {
         protected IAmazonMedicalImaging Client { get; private set; }

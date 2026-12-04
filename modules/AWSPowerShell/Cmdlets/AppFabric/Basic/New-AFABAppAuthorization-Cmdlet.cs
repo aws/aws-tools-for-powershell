@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("New", "AFABAppAuthorization", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.AppFabric.Model.AppAuthorization")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric CreateAppAuthorization API operation.", Operation = new[] {"CreateAppAuthorization"}, SelectReturnType = typeof(Amazon.AppFabric.Model.CreateAppAuthorizationResponse))]
+    [AWSCmdlet("Calls the AppFabric CreateAppAuthorization API operation.", Operation = new[] {"CreateAppAuthorization"}, SelectReturnType = typeof(Amazon.AppFabric.Model.CreateAppAuthorizationResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.AppAuthorization or Amazon.AppFabric.Model.CreateAppAuthorizationResponse",
         "This cmdlet returns an Amazon.AppFabric.Model.AppAuthorization object.",
         "The service call response (type Amazon.AppFabric.Model.CreateAppAuthorizationResponse) can be returned by specifying '-Select *'."
@@ -456,7 +456,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.CreateAppAuthorizationResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.CreateAppAuthorizationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "CreateAppAuthorization");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "CreateAppAuthorization");
             try
             {
                 return client.CreateAppAuthorizationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

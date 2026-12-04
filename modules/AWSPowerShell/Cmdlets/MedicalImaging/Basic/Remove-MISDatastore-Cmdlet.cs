@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Remove", "MISDatastore", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.MedicalImaging.Model.DeleteDatastoreResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service DeleteDatastore API operation.", Operation = new[] {"DeleteDatastore"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.DeleteDatastoreResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging DeleteDatastore API operation.", Operation = new[] {"DeleteDatastore"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.DeleteDatastoreResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.DeleteDatastoreResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.DeleteDatastoreResponse object containing multiple properties."
     )]
@@ -173,7 +173,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.DeleteDatastoreResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.DeleteDatastoreRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "DeleteDatastore");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "DeleteDatastore");
             try
             {
                 return client.DeleteDatastoreAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

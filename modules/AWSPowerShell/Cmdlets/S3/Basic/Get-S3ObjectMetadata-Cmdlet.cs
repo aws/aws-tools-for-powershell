@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
     /// </para></note><para>
     /// Request headers are limited to 8 KB in size. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonRequestHeaders.html">Common
     /// Request Headers</a>.
-    /// </para><dl><dt>Permissions</dt><dd><ul><li><para><b>General purpose bucket permissions</b> - To use <c>HEAD</c>, you must have the
+    /// </para><dl><dt>Permissions</dt><dd><para></para><ul><li><para><b>General purpose bucket permissions</b> - To use <c>HEAD</c>, you must have the
     /// <c>s3:GetObject</c> permission. You need the relevant read object (or version) permission
     /// for this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/list_amazons3.html">Actions,
     /// resources, and condition keys for Amazon S3</a> in the <i>Amazon S3 User Guide</i>.

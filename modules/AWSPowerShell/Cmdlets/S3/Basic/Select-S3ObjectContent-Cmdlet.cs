@@ -45,8 +45,8 @@ namespace Amazon.PowerShell.Cmdlets.S3
     /// For more information about Amazon S3 Select, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/selecting-content-from-objects.html">Selecting
     /// Content from Objects</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-glacier-select-sql-reference-select.html">SELECT
     /// Command</a> in the <i>Amazon S3 User Guide</i>.
-    /// </para><dl><dt>Permissions</dt><dd><para>
-    /// You must have the <c>s3:GetObject</c> permission for this operation. Amazon S3 Select
+    /// </para><para></para><dl><dt>Permissions</dt><dd><para>
+    /// You must have the <c>s3:GetObject</c> permission for this operation. Amazon S3 Select
     /// does not support anonymous access. For more information about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html">Specifying
     /// Permissions in a Policy</a> in the <i>Amazon S3 User Guide</i>.
     /// </para></dd><dt>Object Data Formats</dt><dd><para>

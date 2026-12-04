@@ -87,7 +87,14 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
-        'Get-MRBuyerDashboard')
+        'Add-MRResourceTag', 
+        'Get-MRBuyerDashboard', 
+        'Get-MRDataSubscription', 
+        'Get-MRDataSubscriptionList', 
+        'Get-MRResourceTag', 
+        'New-MRDataSubscription', 
+        'Remove-MRDataSubscription', 
+        'Remove-MRResourceTag')
 
     # Variables to export from this module
     VariablesToExport = '*'

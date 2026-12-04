@@ -304,9 +304,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
         /// <summary>
         /// <para>
         /// <para>A list of grants.</para><para />
-        /// Starting with version 4 of the SDK this property will default to null. If no data for this property is returned
-        /// from the service the property will also be null. This was changed to improve performance and allow the SDK and caller
-        /// to distinguish between a property not set or a property being empty to clear out a value. To retain the previous
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
@@ -431,13 +432,13 @@ namespace Amazon.PowerShell.Cmdlets.S3
                 context.Select = CreateSelectDelegate<Amazon.S3.Model.PutObjectAclResponse, SetS3ObjectACLCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.ACL = this.ACL;
             if (this.AccessControlPolicy_Grant != null)
             {
                 context.AccessControlPolicy_Grant = new List<Amazon.S3.Model.S3Grant>(this.AccessControlPolicy_Grant);
             }
             context.Owner_DisplayName = this.Owner_DisplayName;
             context.Owner_Id = this.Owner_Id;
-            context.ACL = this.ACL;
             context.BucketName = this.BucketName;
             #if MODULAR
             if (this.BucketName == null && ParameterWasBound(nameof(this.BucketName)))
@@ -478,6 +479,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
             // create request
             var request = new Amazon.S3.Model.PutObjectAclRequest();
             
+            if (cmdletContext.ACL != null)
+            {
+                request.ACL = cmdletContext.ACL;
+            }
             
              // populate AccessControlPolicy
             var requestAccessControlPolicyIsNull = true;
@@ -531,10 +536,6 @@ namespace Amazon.PowerShell.Cmdlets.S3
             if (requestAccessControlPolicyIsNull)
             {
                 request.AccessControlPolicy = null;
-            }
-            if (cmdletContext.ACL != null)
-            {
-                request.ACL = cmdletContext.ACL;
             }
             if (cmdletContext.BucketName != null)
             {
@@ -639,10 +640,10 @@ namespace Amazon.PowerShell.Cmdlets.S3
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Amazon.S3.S3CannedACL ACL { get; set; }
             public List<Amazon.S3.Model.S3Grant> AccessControlPolicy_Grant { get; set; }
             public System.String Owner_DisplayName { get; set; }
             public System.String Owner_Id { get; set; }
-            public Amazon.S3.S3CannedACL ACL { get; set; }
             public System.String BucketName { get; set; }
             public Amazon.S3.ChecksumAlgorithm ChecksumAlgorithm { get; set; }
             public System.String ContentMD5 { get; set; }

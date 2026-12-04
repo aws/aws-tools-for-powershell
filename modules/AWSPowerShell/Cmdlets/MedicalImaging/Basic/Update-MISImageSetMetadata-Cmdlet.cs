@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Update", "MISImageSetMetadata", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service UpdateImageSetMetadata API operation.", Operation = new[] {"UpdateImageSetMetadata"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging UpdateImageSetMetadata API operation.", Operation = new[] {"UpdateImageSetMetadata"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse object containing multiple properties."
     )]
@@ -373,7 +373,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.UpdateImageSetMetadataResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.UpdateImageSetMetadataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "UpdateImageSetMetadata");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "UpdateImageSetMetadata");
             try
             {
                 return client.UpdateImageSetMetadataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

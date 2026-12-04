@@ -5,7 +5,7 @@
     <C2jFilename>medical-imaging</C2jFilename>
     <AssemblyName>MedicalImaging</AssemblyName>
     <ServiceNounPrefix>MIS</ServiceNounPrefix>
-    <ServiceName>Amazon Medical Imaging Service</ServiceName>
+    <ServiceName>AWS Health Imaging</ServiceName>
     <ServiceId>Medical Imaging</ServiceId>
     <ServiceClientInterface>IAmazonMedicalImaging</ServiceClientInterface>
     <ServiceClient>AmazonMedicalImagingClient</ServiceClient>

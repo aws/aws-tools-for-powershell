@@ -159,6 +159,16 @@ namespace Amazon.PowerShell.Cmdlets.INV
         public System.String[] EinvoiceDeliveryPreference_EinvoiceDeliveryDocumentType { get; set; }
         #endregion
         
+        #region Parameter TestEnvPreference_EinvoiceDeliveryEmail
+        /// <summary>
+        /// <para>
+        /// <para>The test environment email address that receives customer invoices for Zip.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestEnvPreference_EinvoiceDeliveryEmail { get; set; }
+        #endregion
+        
         #region Parameter EinvoiceDeliveryEnabled
         /// <summary>
         /// <para>
@@ -196,8 +206,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter MarketplacePunchOutEnabled
         /// <summary>
         /// <para>
-        /// Whether Marketplace PunchOut
-        /// is enabled for this connection. Defaults to false if not provided.
+        /// <para>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection.
+        /// The default value is false.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -267,7 +277,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter EinvoiceDeliveryPreference_Protocol
         /// <summary>
         /// <para>
-        /// <para>The communication protocol to use for e-invoice delivery.</para>
+        /// <para>The communication protocol to use for e-invoice delivery. The value depends on the
+        /// portal:</para><ul><li><para>For Zip, use Universal Business Language (<c>UBL</c>).</para></li><li><para>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -338,7 +349,9 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter TestEnvPreference_SupplierIdentifier
         /// <summary>
         /// <para>
-        /// <para>The unique identifier to use for the supplier in the test environment.</para>
+        /// <para>Specifies the supplier identifier in the test environment. The value depends on the
+        /// portal:</para><ul><li><para>For Coupa, specify a free-form value.</para></li><li><para>For all other portals, use the exact <c>SupplierIdentifier</c> that <c>ListProcurementPortalSuppliers</c>
+        /// returns for the test environment.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -463,6 +476,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
             }
             context.TestEnvPreference_BuyerDomain = this.TestEnvPreference_BuyerDomain;
             context.TestEnvPreference_BuyerIdentifier = this.TestEnvPreference_BuyerIdentifier;
+            context.TestEnvPreference_EinvoiceDeliveryEmail = this.TestEnvPreference_EinvoiceDeliveryEmail;
             context.TestEnvPreference_ProcurementPortalInstanceEndpoint = this.TestEnvPreference_ProcurementPortalInstanceEndpoint;
             context.TestEnvPreference_ProcurementPortalSharedSecret = this.TestEnvPreference_ProcurementPortalSharedSecret;
             context.TestEnvPreference_SupplierDomain = this.TestEnvPreference_SupplierDomain;
@@ -656,6 +670,16 @@ namespace Amazon.PowerShell.Cmdlets.INV
                 request.TestEnvPreference.BuyerIdentifier = requestTestEnvPreference_testEnvPreference_BuyerIdentifier;
                 requestTestEnvPreferenceIsNull = false;
             }
+            System.String requestTestEnvPreference_testEnvPreference_EinvoiceDeliveryEmail = null;
+            if (cmdletContext.TestEnvPreference_EinvoiceDeliveryEmail != null)
+            {
+                requestTestEnvPreference_testEnvPreference_EinvoiceDeliveryEmail = cmdletContext.TestEnvPreference_EinvoiceDeliveryEmail;
+            }
+            if (requestTestEnvPreference_testEnvPreference_EinvoiceDeliveryEmail != null)
+            {
+                request.TestEnvPreference.EinvoiceDeliveryEmail = requestTestEnvPreference_testEnvPreference_EinvoiceDeliveryEmail;
+                requestTestEnvPreferenceIsNull = false;
+            }
             System.String requestTestEnvPreference_testEnvPreference_ProcurementPortalInstanceEndpoint = null;
             if (cmdletContext.TestEnvPreference_ProcurementPortalInstanceEndpoint != null)
             {
@@ -775,6 +799,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
             public List<System.String> Selector_SellerOfRecord { get; set; }
             public Amazon.Invoicing.BuyerDomain TestEnvPreference_BuyerDomain { get; set; }
             public System.String TestEnvPreference_BuyerIdentifier { get; set; }
+            public System.String TestEnvPreference_EinvoiceDeliveryEmail { get; set; }
             public System.String TestEnvPreference_ProcurementPortalInstanceEndpoint { get; set; }
             public System.String TestEnvPreference_ProcurementPortalSharedSecret { get; set; }
             public Amazon.Invoicing.SupplierDomain TestEnvPreference_SupplierDomain { get; set; }

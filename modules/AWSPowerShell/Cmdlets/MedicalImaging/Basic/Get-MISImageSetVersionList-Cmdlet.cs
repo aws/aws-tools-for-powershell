@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Get", "MISImageSetVersionList")]
     [OutputType("Amazon.MedicalImaging.Model.ImageSetProperties")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service ListImageSetVersions API operation.", Operation = new[] {"ListImageSetVersions"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListImageSetVersionsResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging ListImageSetVersions API operation.", Operation = new[] {"ListImageSetVersions"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.ListImageSetVersionsResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.ImageSetProperties or Amazon.MedicalImaging.Model.ListImageSetVersionsResponse",
         "This cmdlet returns a collection of Amazon.MedicalImaging.Model.ImageSetProperties objects.",
         "The service call response (type Amazon.MedicalImaging.Model.ListImageSetVersionsResponse) can be returned by specifying '-Select *'."
@@ -265,7 +265,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.ListImageSetVersionsResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.ListImageSetVersionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "ListImageSetVersions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "ListImageSetVersions");
             try
             {
                 return client.ListImageSetVersionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

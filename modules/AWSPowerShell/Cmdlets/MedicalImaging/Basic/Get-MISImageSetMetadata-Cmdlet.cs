@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Get", "MISImageSetMetadata")]
     [OutputType("Amazon.MedicalImaging.Model.GetImageSetMetadataResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service GetImageSetMetadata API operation.", Operation = new[] {"GetImageSetMetadata"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.GetImageSetMetadataResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging GetImageSetMetadata API operation.", Operation = new[] {"GetImageSetMetadata"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.GetImageSetMetadataResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.GetImageSetMetadataResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.GetImageSetMetadataResponse object containing multiple properties."
     )]
@@ -196,7 +196,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.GetImageSetMetadataResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.GetImageSetMetadataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "GetImageSetMetadata");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "GetImageSetMetadata");
             try
             {
                 return client.GetImageSetMetadataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

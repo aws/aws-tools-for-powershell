@@ -86,6 +86,12 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateDomainReplicaDefinition" OutputProperty="DomainReplicaDefinition" Verb="New" Noun="DomainReplicaDefinition" ShouldProcessTarget="DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params>
+                <Param Name="Region" NewName="DomainReplicaDefinitionRegion" AutoApplyAlias="false" />
+            </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateEventStream" OutputProperty="EventStreamArn" Verb="New" Noun="EventStream" ShouldProcessTarget="DomainName" PipelineParameter="Uri" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -261,6 +267,12 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetDomainReplicaDefinition" OutputProperty="DomainReplicaDefinition" Verb="Get" Noun="DomainReplicaDefinition" PipelineParameter="" NoPipelineParameter="true">
+            <Params>
+                <Param Name="Region" NewName="DomainReplicaDefinitionRegion" AutoApplyAlias="false" />
+            </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetEventStream" OutputProperty="*" Verb="Get" Noun="EventStream" PipelineParameter="EventStreamName" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -378,6 +390,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListDomainObjectTypes" OutputProperty="Items" Verb="Get" Noun="DomainObjectTypeList" PipelineParameter="DomainName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDomainReplicaDefinitions" OutputProperty="DomainReplicaDefinitions" Verb="Get" Noun="DomainReplicaDefinitionList" PipelineParameter="DomainName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -591,6 +607,12 @@
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateDomainLayout" OutputProperty="*" Verb="Update" Noun="DomainLayout" ShouldProcessTarget="LayoutDefinitionName" PipelineParameter="LayoutDefinitionName" NoPipelineParameter="false">
             <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateDomainReplicaDefinition" OutputProperty="DomainReplicaDefinition" Verb="Update" Noun="DomainReplicaDefinition" ShouldProcessTarget="DomainName" PipelineParameter="" NoPipelineParameter="true">
+            <Params>
+                <Param Name="Region" NewName="DomainReplicaDefinitionRegion" AutoApplyAlias="false" />
+            </Params>
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateEventTrigger" OutputProperty="*" Verb="Update" Noun="EventTrigger" ShouldProcessTarget="EventTriggerName" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">

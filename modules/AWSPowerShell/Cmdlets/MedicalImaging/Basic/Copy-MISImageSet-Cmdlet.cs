@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
     /// </summary>
     [Cmdlet("Copy", "MISImageSet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MedicalImaging.Model.CopyImageSetResponse")]
-    [AWSCmdlet("Calls the Amazon Medical Imaging Service CopyImageSet API operation.", Operation = new[] {"CopyImageSet"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.CopyImageSetResponse))]
+    [AWSCmdlet("Calls the AWS Health Imaging CopyImageSet API operation.", Operation = new[] {"CopyImageSet"}, SelectReturnType = typeof(Amazon.MedicalImaging.Model.CopyImageSetResponse))]
     [AWSCmdletOutput("Amazon.MedicalImaging.Model.CopyImageSetResponse",
         "This cmdlet returns an Amazon.MedicalImaging.Model.CopyImageSetResponse object containing multiple properties."
     )]
@@ -387,7 +387,7 @@ namespace Amazon.PowerShell.Cmdlets.MIS
         
         private Amazon.MedicalImaging.Model.CopyImageSetResponse CallAWSServiceOperation(IAmazonMedicalImaging client, Amazon.MedicalImaging.Model.CopyImageSetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Medical Imaging Service", "CopyImageSet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Health Imaging", "CopyImageSet");
             try
             {
                 return client.CopyImageSetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

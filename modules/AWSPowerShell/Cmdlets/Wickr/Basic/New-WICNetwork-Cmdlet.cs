@@ -103,6 +103,36 @@ namespace Amazon.PowerShell.Cmdlets.WIC
         public System.String NetworkName { get; set; }
         #endregion
         
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// <para>The tag key-value pairs to apply to the network when it is created. If you don't specify
+        /// tags, the network is created without any.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public System.Collections.Hashtable Tag { get; set; }
+        #endregion
+        
+        #region Parameter ClientToken
+        /// <summary>
+        /// <para>
+        /// A unique token used to make CreateNetwork
+        /// idempotent. Requests using the same token and identical parameters return the original
+        /// result for eight hours; reusing the token with different parameters returns a validation
+        /// error.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ClientToken { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is '*'.
@@ -156,6 +186,7 @@ namespace Amazon.PowerShell.Cmdlets.WIC
                 WriteWarning("You are passing $null as a value for parameter AccessLevel which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ClientToken = this.ClientToken;
             context.EnablePremiumFreeTrial = this.EnablePremiumFreeTrial;
             context.EncryptionKeyArn = this.EncryptionKeyArn;
             context.NetworkName = this.NetworkName;
@@ -165,6 +196,14 @@ namespace Amazon.PowerShell.Cmdlets.WIC
                 WriteWarning("You are passing $null as a value for parameter NetworkName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.Tag != null)
+            {
+                context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Tag.Keys)
+                {
+                    context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
+                }
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -185,6 +224,10 @@ namespace Amazon.PowerShell.Cmdlets.WIC
             {
                 request.AccessLevel = cmdletContext.AccessLevel;
             }
+            if (cmdletContext.ClientToken != null)
+            {
+                request.ClientToken = cmdletContext.ClientToken;
+            }
             if (cmdletContext.EnablePremiumFreeTrial != null)
             {
                 request.EnablePremiumFreeTrial = cmdletContext.EnablePremiumFreeTrial.Value;
@@ -196,6 +239,10 @@ namespace Amazon.PowerShell.Cmdlets.WIC
             if (cmdletContext.NetworkName != null)
             {
                 request.NetworkName = cmdletContext.NetworkName;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
             }
             
             CmdletOutput output;
@@ -253,9 +300,11 @@ namespace Amazon.PowerShell.Cmdlets.WIC
         internal partial class CmdletContext : ExecutorContext
         {
             public Amazon.Wickr.AccessLevel AccessLevel { get; set; }
+            public System.String ClientToken { get; set; }
             public System.Boolean? EnablePremiumFreeTrial { get; set; }
             public System.String EncryptionKeyArn { get; set; }
             public System.String NetworkName { get; set; }
+            public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.Wickr.Model.CreateNetworkResponse, NewWICNetworkCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

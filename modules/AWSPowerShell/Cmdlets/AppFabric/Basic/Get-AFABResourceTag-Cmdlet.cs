@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
     /// </summary>
     [Cmdlet("Get", "AFABResourceTag")]
     [OutputType("Amazon.AppFabric.Model.Tag")]
-    [AWSCmdlet("Calls the Amazon Web Services AppFabric ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the AppFabric ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.AppFabric.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("Amazon.AppFabric.Model.Tag or Amazon.AppFabric.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of Amazon.AppFabric.Model.Tag objects.",
         "The service call response (type Amazon.AppFabric.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.AFAB
         
         private Amazon.AppFabric.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonAppFabric client, Amazon.AppFabric.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Web Services AppFabric", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AppFabric", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

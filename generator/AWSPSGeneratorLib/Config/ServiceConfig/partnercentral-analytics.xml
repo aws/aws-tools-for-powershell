@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>partnercentral-analytics</C2jFilename>
+    <AssemblyName>PartnerCentralAnalytics</AssemblyName>
+    <ServiceNounPrefix>PCAN</ServiceNounPrefix>
+    <ServiceName>Partner Central Analytics API</ServiceName>
+    <ServiceId>PartnerCentral Analytics</ServiceId>
+    <ServiceClientInterface>IAmazonPartnerCentralAnalytics</ServiceClientInterface>
+    <ServiceClient>AmazonPartnerCentralAnalyticsClient</ServiceClient>
+    <ServiceModuleGuid>6b1357cb-d254-4179-8f96-2b0a375719a9</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="CreateDataSubscription" OutputProperty="DataSubscriptionIdentifier" Verb="New" Noun="DataSubscription" ShouldProcessTarget="DatasetName,KmsKeyArn,S3Arn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteDataSubscription" Verb="Remove" Noun="DataSubscription" ShouldProcessTarget="DataSubscriptionIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetDataSubscription" OutputProperty="*" Verb="Get" Noun="DataSubscription" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDataSubscriptions" OutputProperty="DataSubscriptions" Verb="Get" Noun="DataSubscriptionList" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

@@ -75,6 +75,32 @@ function _awsArgumentCompleterRegistration()
 # Argument completions for service AWS Marketplace Reporting Service
 
 
+$MR_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.MarketplaceReporting.DeliveryMethod
+        "New-MRDataSubscription/DeliveryMethod"
+        {
+            $v = "S3"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$MR_map = @{
+    "DeliveryMethod"=@("New-MRDataSubscription")
+}
+
+_awsArgumentCompleterRegistration $MR_Completers $MR_map
+
 $MR_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -123,7 +149,14 @@ $MR_SelectCompleters = {
 }
 
 $MR_SelectMap = @{
-    "Select"=@("Get-MRBuyerDashboard")
+    "Select"=@("New-MRDataSubscription",
+               "Remove-MRDataSubscription",
+               "Get-MRBuyerDashboard",
+               "Get-MRDataSubscription",
+               "Get-MRDataSubscriptionList",
+               "Get-MRResourceTag",
+               "Add-MRResourceTag",
+               "Remove-MRResourceTag")
 }
 
 _awsArgumentCompleterRegistration $MR_SelectCompleters $MR_SelectMap

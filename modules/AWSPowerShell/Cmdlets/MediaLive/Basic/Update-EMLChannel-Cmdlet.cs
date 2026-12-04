@@ -133,7 +133,7 @@ namespace Amazon.PowerShell.Cmdlets.EML
         #region Parameter JpegXsInputSpecification_Codec
         /// <summary>
         /// <para>
-        /// Input codec. Must be JPEGXS.
+        /// The input codec. The only valid value is JPEGXS.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -308,7 +308,8 @@ namespace Amazon.PowerShell.Cmdlets.EML
         #region Parameter JpegXsInputSpecification_MaximumBitrate
         /// <summary>
         /// <para>
-        /// Maximum JPEG XS input bitrate
+        /// The maximum input bitrate. The only valid
+        /// value is MAX_500_MBPS.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -361,7 +362,8 @@ namespace Amazon.PowerShell.Cmdlets.EML
         #region Parameter JpegXsInputSpecification_Resolution
         /// <summary>
         /// <para>
-        /// Maximum JPEG XS input resolution
+        /// The maximum input resolution. The only valid
+        /// value is HD.
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

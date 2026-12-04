@@ -1019,6 +1019,9 @@
     <Reference Include="AWSSDK.PartnerCentralAccount">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralAccount.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.PartnerCentralAnalytics">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralAnalytics.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.PartnerCentralBenefits">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PartnerCentralBenefits.dll</HintPath>
     </Reference>
@@ -2380,6 +2383,9 @@
     </Reference>
     <Reference Include="AWSSDK.PartnerCentralAccount">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.PartnerCentralAnalytics">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralAnalytics.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.PartnerCentralBenefits">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PartnerCentralBenefits.dll</HintPath>

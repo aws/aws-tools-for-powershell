@@ -3723,7 +3723,7 @@ $ACD_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $ACD_SelectCompleters $ACD_SelectMap
-# Argument completions for service Amazon Web Services AppFabric
+# Argument completions for service AppFabric
 
 
 $AFAB_Completers = {
@@ -18853,9 +18853,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
+    "Select"=@("Search-CSDDocument",
                "Write-CSDDocument",
-               "Search-CSDDocument")
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -28148,6 +28148,7 @@ $CPF_SelectMap = @{
                "New-CPFCalculatedAttributeDefinition",
                "New-CPFDomain",
                "New-CPFDomainLayout",
+               "New-CPFDomainReplicaDefinition",
                "New-CPFEventStream",
                "New-CPFEventTrigger",
                "New-CPFIntegrationWorkflow",
@@ -28185,6 +28186,7 @@ $CPF_SelectMap = @{
                "Get-CPFDomain",
                "Get-CPFDomainLayout",
                "Get-CPFDomainObjectType",
+               "Get-CPFDomainReplicaDefinition",
                "Get-CPFEventStream",
                "Get-CPFEventTrigger",
                "Get-CPFIdentityResolutionJob",
@@ -28215,6 +28217,7 @@ $CPF_SelectMap = @{
                "Get-CPFCalculatedAttributesForProfileList",
                "Get-CPFDomainLayoutList",
                "Get-CPFDomainObjectTypeList",
+               "Get-CPFDomainReplicaDefinitionList",
                "Get-CPFDomainList",
                "Get-CPFEventStreamList",
                "Get-CPFEventTriggerList",
@@ -28256,6 +28259,7 @@ $CPF_SelectMap = @{
                "Update-CPFCalculatedAttributeDefinition",
                "Update-CPFDomain",
                "Update-CPFDomainLayout",
+               "Update-CPFDomainReplicaDefinition",
                "Update-CPFEventTrigger",
                "Update-CPFProfile",
                "Update-CPFRecommender")
@@ -34256,12 +34260,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
+               "New-DDBTableSchema",
                "Add-DDBKeySchema",
-               "ConvertTo-DDBItem",
+               "ConvertFrom-DDBItem",
                "New-DDBTable",
                "Add-DDBIndexSchema",
-               "New-DDBTableSchema",
-               "ConvertFrom-DDBItem")
+               "ConvertTo-DDBItem")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -45437,8 +45441,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Write-GLCArchive",
-               "Read-GLCJobOutput")
+               "Read-GLCJobOutput",
+               "Write-GLCArchive")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -50255,7 +50259,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","SAP_BUSINESS_NETWORK"
+            $v = "COUPA","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 
@@ -50275,7 +50279,7 @@ $INV_Completers = {
             ($_ -eq "Write-INVProcurementPortalPreference/EinvoiceDeliveryPreference_Protocol")
         }
         {
-            $v = "CXML"
+            $v = "CXML","UBL"
             break
         }
 
@@ -61415,6 +61419,32 @@ _awsArgumentCompleterRegistration $MKTD_SelectCompleters $MKTD_SelectMap
 # Argument completions for service AWS Marketplace Reporting Service
 
 
+$MR_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.MarketplaceReporting.DeliveryMethod
+        "New-MRDataSubscription/DeliveryMethod"
+        {
+            $v = "S3"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$MR_map = @{
+    "DeliveryMethod"=@("New-MRDataSubscription")
+}
+
+_awsArgumentCompleterRegistration $MR_Completers $MR_map
+
 $MR_SelectCompleters = {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -61463,7 +61493,14 @@ $MR_SelectCompleters = {
 }
 
 $MR_SelectMap = @{
-    "Select"=@("Get-MRBuyerDashboard")
+    "Select"=@("New-MRDataSubscription",
+               "Remove-MRDataSubscription",
+               "Get-MRBuyerDashboard",
+               "Get-MRDataSubscription",
+               "Get-MRDataSubscriptionList",
+               "Get-MRResourceTag",
+               "Add-MRResourceTag",
+               "Remove-MRResourceTag")
 }
 
 _awsArgumentCompleterRegistration $MR_SelectCompleters $MR_SelectMap
@@ -63959,7 +63996,7 @@ $EMT_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EMT_SelectCompleters $EMT_SelectMap
-# Argument completions for service Amazon Medical Imaging Service
+# Argument completions for service AWS Health Imaging
 
 
 $MIS_Completers = {
@@ -72114,6 +72151,93 @@ $PCAA_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $PCAA_SelectCompleters $PCAA_SelectMap
+# Argument completions for service Partner Central Analytics API
+
+
+$PCAN_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.PartnerCentralAnalytics.DeliveryMethod
+        "New-PCANDataSubscription/DeliveryMethod"
+        {
+            $v = "S3"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PCAN_map = @{
+    "DeliveryMethod"=@("New-PCANDataSubscription")
+}
+
+_awsArgumentCompleterRegistration $PCAN_Completers $PCAN_map
+
+$PCAN_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.PCAN.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$PCAN_SelectMap = @{
+    "Select"=@("New-PCANDataSubscription",
+               "Remove-PCANDataSubscription",
+               "Get-PCANDataSubscription",
+               "Get-PCANDataSubscriptionList",
+               "Get-PCANResourceTag",
+               "Add-PCANResourceTag",
+               "Remove-PCANResourceTag")
+}
+
+_awsArgumentCompleterRegistration $PCAN_SelectCompleters $PCAN_SelectMap
 # Argument completions for service Amazon PartnerCentral Benefits Service
 
 
@@ -78002,6 +78126,8 @@ $QS_Completers = {
         {
             ($_ -eq "New-QSCustomPermission/Capabilities_AccessAppsNativeDataStore") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_AccessAppsNativeDataStore") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ACPAgent") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ACPAgent") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_Action") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_Action") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_AddOrRunAnomalyDetectionForAnalyses") -Or
@@ -78018,8 +78144,12 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_AmazonBedrockFSAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_AmazonBedrockKRSAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_AmazonBedrockKRSAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_AmazonSellingPartnerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_AmazonSellingPartnerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_AmazonSThreeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_AmazonSThreeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_AmplitudeAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_AmplitudeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_Analysis") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_Analysis") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_App") -Or
@@ -78034,6 +78164,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_AuroraDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_Automate") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_Automate") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_AWSEventsCentralAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_AWSEventsCentralAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_BambooHRAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_BambooHRAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_BedrockManagedKnowledgeBase") -Or
@@ -78044,16 +78176,26 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_BoxAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_BoxKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_BoxKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_Briefing") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_Briefing") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_BrowserAutomation") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_BrowserAutomation") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_BuildCalculatedFieldWithQ") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_BuildCalculatedFieldWithQ") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CanvaAgentAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CanvaAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ChatAgent") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ChatAgent") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ChatNotification") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ChatNotification") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CiscoWebexMeetingsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CiscoWebexMeetingsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CiscoWebexVidcastAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CiscoWebexVidcastAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ClioAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ClioAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CodeExecution") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CodeExecution") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ComprehendAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ComprehendAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ComprehendMedicalAction") -Or
@@ -78074,12 +78216,18 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAmazonBedrockFSAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAmazonBedrockKRSAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAmazonBedrockKRSAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAmazonSellingPartnerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAmazonSellingPartnerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAmazonSThreeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAmazonSThreeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAmplitudeAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAmplitudeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateApp") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateApp") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAsanaAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAsanaAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateAWSEventsCentralAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateAWSEventsCentralAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateBambooHRAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateBambooHRAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateBedrockManagedKnowledgeBase") -Or
@@ -78090,12 +78238,16 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateBoxAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateBoxKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateBoxKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateBrandKit") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateBrandKit") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateCanvaAgentAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateCanvaAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateCiscoWebexMeetingsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateCiscoWebexMeetingsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateCiscoWebexVidcastAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateCiscoWebexVidcastAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateClioAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateClioAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateComprehendAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateComprehendAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateComprehendMedicalAction") -Or
@@ -78110,10 +78262,14 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateDataset") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateDocusignAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateDocusignAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateDropboxAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateDropboxAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateDunAndBradstreetAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateDunAndBradstreetAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateEpiqAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateEpiqAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateFactSetAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateFactSetAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateFigmaAction") -Or
@@ -78144,6 +78300,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateGoogleSheetsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateGoogleSlidesAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateGoogleSlidesAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateHarveyLegalAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateHarveyLegalAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateHGInsightsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateHGInsightsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateHubspotAction") -Or
@@ -78152,18 +78310,26 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateHuggingFaceAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateIDCKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateIDCKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateInformaticaDataExplorerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateInformaticaDataExplorerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateIntercomAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateIntercomAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateJiraAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateJiraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateKnowledgeBases") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateKnowledgeBases") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateLegoraAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateLegoraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateLinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateLinearAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateLocalMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateLocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMCPAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMetaAdsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMetaAdsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMondayAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMondayAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMoodysAction") -Or
@@ -78172,6 +78338,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMSExchangeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateMSTeamsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateMSTeamsAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateNetDocumentsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateNetDocumentsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateNewRelicAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateNewRelicAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateNotionAction") -Or
@@ -78224,12 +78392,16 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateSmartsheetAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateSnowFlakeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateSnowFlakeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateTableauAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateTableauAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateTextractAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateTextractAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateTheme") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateTheme") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateThresholdAlert") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateThresholdAlert") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateVeriskAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateVeriskAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateVisierAgentAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_CreateAndUpdateVisierAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_CreateAndUpdateWebCrawlerKnowledgeBase") -Or
@@ -78352,6 +78524,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_DenodoDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_DocumentDbDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_DocumentDbDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_DocusignAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_DocusignAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_DremioDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_DremioDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_DropboxAction") -Or
@@ -78362,6 +78536,10 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_DynamoDbDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_EditVisualWithQ") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_EditVisualWithQ") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_EngramBuilder") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_EngramBuilder") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_EpiqAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_EpiqAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ExasolDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ExasolDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ExportToCsv") -Or
@@ -78422,6 +78600,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_GoogleSheetsDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_GoogleSlidesAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_GoogleSlidesAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_HarveyLegalAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_HarveyLegalAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_HGInsightsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_HGInsightsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_HubspotAction") -Or
@@ -78430,12 +78610,18 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_HuggingFaceAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_IDCKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_IDCKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ImageGeneration") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ImageGeneration") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ImpalaDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ImpalaDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_InboundEmailTrigger") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_InboundEmailTrigger") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_IncludeContentInScheduledReportsEmail") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_IncludeContentInScheduledReportsEmail") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_InformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_InformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_InformaticaDataExplorerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_InformaticaDataExplorerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_IntercomAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_IntercomAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_InvokeAppsAIInference") -Or
@@ -78446,16 +78632,24 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_JiraDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_KnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_KnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_KnowledgeMemory") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_KnowledgeMemory") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_LegoraAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_LegoraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_LinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_LinearAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_LocalMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_LocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ManageSharedFolder") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ManageSharedFolder") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ManageTrigger") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ManageTrigger") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MariaDbDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_MariaDbDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_MCPAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_MetaAdsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_MetaAdsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MondayAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_MondayAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MongoAtlasDataSource") -Or
@@ -78470,6 +78664,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_MSTeamsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_MySqlDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_MySqlDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_NetDocumentsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_NetDocumentsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_NewRelicAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_NewRelicAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_NotionAction") -Or
@@ -78494,6 +78690,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_PayPalDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_PerformFlowUiTask") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_PerformFlowUiTask") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_Plugin") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_Plugin") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_PostgreSqlDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_PostgreSqlDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_PrestoDataSource") -Or
@@ -78506,6 +78704,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_QBusinessKnowledgeBase") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_QuickBooksAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_QuickBooksAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_QuickDesktop") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_QuickDesktop") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_QuickEventTrigger") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_QuickEventTrigger") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_RadiantDataSource") -Or
@@ -78516,6 +78716,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_RedshiftAutoDiscoveredDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_RedshiftManualDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_RedshiftManualDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_RemoteManagedBrowserAutomation") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_RemoteManagedBrowserAutomation") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_RenameSharedFolder") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_RenameSharedFolder") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_Research") -Or
@@ -78558,6 +78760,12 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ServiceNowAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ServiceNowDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ServiceNowDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_SetChatAgentDefaultInstall") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_SetChatAgentDefaultInstall") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_SetSkillDefaultInstall") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_SetSkillDefaultInstall") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_SetSkillDefaultInstallForNamespace") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_SetSkillDefaultInstallForNamespace") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAdobeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAdobeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAdobeAnalyticsDataSource") -Or
@@ -78570,8 +78778,12 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAmazonBedrockFSAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAmazonBedrockKRSAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAmazonBedrockKRSAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareAmazonSellingPartnerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAmazonSellingPartnerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAmazonSThreeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAmazonSThreeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareAmplitudeAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAmplitudeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAnalyses") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAnalyses") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareApp") -Or
@@ -78582,6 +78794,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAthenaDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareAuroraDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAuroraDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareAWSEventsCentralAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareAWSEventsCentralAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareBambooHRAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareBambooHRAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareBedrockManagedKnowledgeBase") -Or
@@ -78600,6 +78814,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareCiscoWebexMeetingsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareCiscoWebexVidcastAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareCiscoWebexVidcastAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareClioAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareClioAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareComprehendAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareComprehendAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareComprehendMedicalAction") -Or
@@ -78622,6 +78838,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDenodoDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareDocumentDbDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDocumentDbDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareDocusignAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDocusignAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareDremioDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDremioDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareDropboxAction") -Or
@@ -78630,6 +78848,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDunAndBradstreetAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareDynamoDbDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareDynamoDbDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareEpiqAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareEpiqAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareExasolDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareExasolDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareFactSetAction") -Or
@@ -78638,6 +78858,10 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareFigmaAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareFileDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareFileDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareFlow") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareFlow") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareFlowsWithNamespace") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareFlowsWithNamespace") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareGenericHTTPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareGenericHTTPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareGithubAction") -Or
@@ -78672,6 +78896,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareGoogleSheetsDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareGoogleSlidesAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareGoogleSlidesAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareHarveyLegalAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareHarveyLegalAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareHGInsightsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareHGInsightsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareHubspotAction") -Or
@@ -78682,6 +78908,10 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareIDCKnowledgeBase") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareImpalaDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareImpalaDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareInformaticaDataExplorerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareInformaticaDataExplorerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareIntercomAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareIntercomAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareJiraAction") -Or
@@ -78690,12 +78920,16 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareJiraDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareKnowledgeBases") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareKnowledgeBases") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareLegoraAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareLegoraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareLinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareLinearAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareMariaDbDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMariaDbDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMCPAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareMetaAdsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMetaAdsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareMondayAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMondayAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareMongoAtlasDataSource") -Or
@@ -78710,6 +78944,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMSTeamsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareMySqlDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareMySqlDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareNetDocumentsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareNetDocumentsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareNewRelicAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareNewRelicAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareNotionAction") -Or
@@ -78732,6 +78968,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_SharePagerDutyAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SharePayPalDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_SharePayPalDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_SharePlugin") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_SharePlugin") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SharePointAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_SharePointAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SharePointKnowledgeBase") -Or
@@ -78790,6 +79028,10 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareSharePointKnowledgeBase") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareShopifyAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareShopifyAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareSkill") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareSkill") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareSkillWithNamespace") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareSkillWithNamespace") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareSlackAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareSlackAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareSmartsheetAction") -Or
@@ -78808,6 +79050,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareSquareDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareStarburstDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareStarburstDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareTableauAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareTableauAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareTeradataDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareTeradataDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareTextractAction") -Or
@@ -78818,6 +79062,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareTrinoDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareTwitterDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareTwitterDataSource") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_ShareVeriskAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_ShareVeriskAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareVisierAgentAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareVisierAgentAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShareWebCrawlerKnowledgeBase") -Or
@@ -78834,6 +79080,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShareZoomInfoAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ShopifyAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ShopifyAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_Skill") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_Skill") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SlackAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_SlackAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SmartsheetAction") -Or
@@ -78856,6 +79104,10 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_Story") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_SubscribeDashboardEmailReport") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_SubscribeDashboardEmailReport") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_TableauAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_TableauAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_TaskManagement") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_TaskManagement") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_TeradataDataSource") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_TeradataDataSource") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_TextractAction") -Or
@@ -78972,10 +79224,16 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseAmazonBedrockFSAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseAmazonBedrockKRSAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseAmazonBedrockKRSAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseAmazonSellingPartnerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseAmazonSellingPartnerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseAmazonSThreeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseAmazonSThreeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseAmplitudeAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseAmplitudeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseAsanaAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseAsanaAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseAWSEventsCentralAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseAWSEventsCentralAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseBambooHRAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseBambooHRAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseBedrockManagedKnowledgeBase") -Or
@@ -78996,6 +79254,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseCiscoWebexMeetingsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseCiscoWebexVidcastAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseCiscoWebexVidcastAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseClioAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseClioAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseComprehendAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseComprehendAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseComprehendMedicalAction") -Or
@@ -79004,10 +79264,14 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseConfluenceAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseConfluenceKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseConfluenceKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseDocusignAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseDocusignAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseDropboxAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseDropboxAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseDunAndBradstreetAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseDunAndBradstreetAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseEpiqAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseEpiqAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseExcelAddInExtension") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseExcelAddInExtension") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseFactSetAction") -Or
@@ -79040,6 +79304,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseGoogleSheetsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseGoogleSlidesAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseGoogleSlidesAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseHarveyLegalAIAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseHarveyLegalAIAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseHGInsightsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseHGInsightsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseHubspotAction") -Or
@@ -79048,16 +79314,24 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseHuggingFaceAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseIDCKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseIDCKnowledgeBase") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseInformaticaCatalogDiscoveryAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseInformaticaDataExplorerAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseInformaticaDataExplorerAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseIntercomAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseIntercomAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseJiraAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseJiraAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseLegoraAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseLegoraAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseLinearAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseLinearAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseLocalMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseLocalMCPAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMCPAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseMCPAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseMetaAdsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseMetaAdsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMondayAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseMondayAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMoodysAction") -Or
@@ -79066,6 +79340,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseMSExchangeAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseMSTeamsAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseMSTeamsAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseNetDocumentsAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseNetDocumentsAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseNewRelicAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseNewRelicAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseNotionAction") -Or
@@ -79118,14 +79394,22 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseShopifyAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseSlackAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseSlackAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseSmartApproval") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseSmartApproval") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseSmartsheetAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseSmartsheetAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseSnowFlakeAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseSnowFlakeAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseTableauAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseTableauAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseTextractAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseTextractAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseVeriskAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseVeriskAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseVisierAgentAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseVisierAgentAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_UseVoiceMode") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_UseVoiceMode") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseWebCrawlerKnowledgeBase") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseWebCrawlerKnowledgeBase") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseWhatsAppAction") -Or
@@ -79140,6 +79424,8 @@ $QS_Completers = {
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseZoomAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_UseZoomInfoAction") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_UseZoomInfoAction") -Or
+            ($_ -eq "New-QSCustomPermission/Capabilities_VeriskAction") -Or
+            ($_ -eq "Update-QSCustomPermission/Capabilities_VeriskAction") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_ViewAccountSPICECapacity") -Or
             ($_ -eq "Update-QSCustomPermission/Capabilities_ViewAccountSPICECapacity") -Or
             ($_ -eq "New-QSCustomPermission/Capabilities_VisierAgentAction") -Or
@@ -80027,6 +80313,7 @@ $QS_map = @{
     "AxisTitleFontConfiguration_FontDecoration"=@("New-QSTheme","Update-QSTheme")
     "AxisTitleFontConfiguration_FontStyle"=@("New-QSTheme","Update-QSTheme")
     "Capabilities_AccessAppsNativeDataStore"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ACPAgent"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_Action"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AddOrRunAnomalyDetectionForAnalyses"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AdobeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80035,7 +80322,9 @@ $QS_map = @{
     "Capabilities_AmazonBedrockARSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AmazonBedrockFSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AmazonBedrockKRSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_AmazonSellingPartnerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AmazonSThreeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_AmplitudeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_Analysis"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_App"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ApproveFlowShareRequest"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80043,16 +80332,22 @@ $QS_map = @{
     "Capabilities_AthenaDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_AuroraDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_Automate"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_AWSEventsCentralAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BambooHRAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BedrockManagedKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BeeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BoxAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BoxKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_Briefing"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_BrowserAutomation"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_BuildCalculatedFieldWithQ"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CanvaAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ChatAgent"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ChatNotification"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CiscoWebexMeetingsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CiscoWebexVidcastAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ClioAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CodeExecution"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ComprehendAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ComprehendMedicalAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ConfluenceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80063,17 +80358,22 @@ $QS_map = @{
     "Capabilities_CreateAndUpdateAmazonBedrockARSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateAmazonBedrockFSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateAmazonBedrockKRSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateAmazonSellingPartnerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateAmazonSThreeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateAmplitudeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateApp"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateAsanaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateAWSEventsCentralAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateBambooHRAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateBedrockManagedKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateBeeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateBoxAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateBoxKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateBrandKit"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateCanvaAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateCiscoWebexMeetingsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateCiscoWebexVidcastAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateClioAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateComprehendAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateComprehendMedicalAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateConfluenceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80081,8 +80381,10 @@ $QS_map = @{
     "Capabilities_CreateAndUpdateDashboardEmailReport"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateDataset"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateDocusignAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateDropboxAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateDunAndBradstreetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateEpiqAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateFactSetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateFigmaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateGenericHTTPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80098,20 +80400,26 @@ $QS_map = @{
     "Capabilities_CreateAndUpdateGoogleMeetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateGoogleSheetsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateGoogleSlidesAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateHarveyLegalAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateHGInsightsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateHubspotAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateHuggingFaceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateIDCKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateInformaticaDataExplorerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateIntercomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateJiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateKnowledgeBases"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateLegoraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateLinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateLocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateMetaAdsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMoodysAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMSExchangeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateMSTeamsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateNetDocumentsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateNewRelicAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateNotionAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateOneDriveAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80138,9 +80446,11 @@ $QS_map = @{
     "Capabilities_CreateAndUpdateSlackAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateSmartsheetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateSnowFlakeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateTableauAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateTextractAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateTheme"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateThresholdAlert"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_CreateAndUpdateVeriskAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateVisierAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateWebCrawlerKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_CreateAndUpdateWhatsAppAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80202,11 +80512,14 @@ $QS_map = @{
     "Capabilities_Db2DataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DenodoDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DocumentDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_DocusignAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DremioDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DropboxAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DunAndBradstreetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_DynamoDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_EditVisualWithQ"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_EngramBuilder"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_EpiqAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ExasolDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ExportToCsv"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ExportToCsvInScheduledReport"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80237,23 +80550,31 @@ $QS_map = @{
     "Capabilities_GoogleSheetsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_GoogleSheetsDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_GoogleSlidesAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_HarveyLegalAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_HGInsightsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_HubspotAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_HuggingFaceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_IDCKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ImageGeneration"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ImpalaDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_InboundEmailTrigger"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_IncludeContentInScheduledReportsEmail"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_InformaticaCatalogDiscoveryAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_InformaticaDataExplorerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_IntercomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_InvokeAppsAIInference"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_JiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_JiraDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_KnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_KnowledgeMemory"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_LegoraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_LinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_LocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ManageSharedFolder"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ManageTrigger"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MariaDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_MetaAdsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MongoAtlasDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MongoDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80261,6 +80582,7 @@ $QS_map = @{
     "Capabilities_MSExchangeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MSTeamsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_MySqlDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_NetDocumentsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_NewRelicAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_NotionAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_OneDriveAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80273,17 +80595,20 @@ $QS_map = @{
     "Capabilities_PagerDutyAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PayPalDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PerformFlowUiTask"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_Plugin"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PostgreSqlDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PrestoDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PrintReport"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_PublishWithoutApproval"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_QBusinessKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_QuickBooksAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_QuickDesktop"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_QuickEventTrigger"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_RadiantDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_RdsDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_RedshiftAutoDiscoveredDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_RedshiftManualDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_RemoteManagedBrowserAutomation"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_RenameSharedFolder"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_Research"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_S3AnalyticsDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80305,18 +80630,24 @@ $QS_map = @{
     "Capabilities_SelfUpgradeUserRole"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ServiceNowAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ServiceNowDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_SetChatAgentDefaultInstall"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_SetSkillDefaultInstall"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_SetSkillDefaultInstallForNamespace"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAdobeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAdobeAnalyticsDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAirtableAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAmazonBedrockARSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAmazonBedrockFSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAmazonBedrockKRSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareAmazonSellingPartnerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAmazonSThreeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareAmplitudeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAnalyses"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareApp"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAsanaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAthenaDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareAuroraDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareAWSEventsCentralAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareBambooHRAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareBedrockManagedKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareBeeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80326,6 +80657,7 @@ $QS_map = @{
     "Capabilities_ShareChatAgent"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareCiscoWebexMeetingsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareCiscoWebexVidcastAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareClioAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareComprehendAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareComprehendMedicalAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareConfluenceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80337,14 +80669,18 @@ $QS_map = @{
     "Capabilities_ShareDb2DataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDenodoDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDocumentDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareDocusignAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDremioDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDropboxAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDunAndBradstreetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareDynamoDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareEpiqAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareExasolDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareFactSetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareFigmaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareFileDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareFlow"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareFlowsWithNamespace"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareGenericHTTPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareGithubAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareGitHubDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80362,18 +80698,23 @@ $QS_map = @{
     "Capabilities_ShareGoogleSheetsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareGoogleSheetsDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareGoogleSlidesAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareHarveyLegalAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareHGInsightsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareHubspotAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareHuggingFaceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareIDCKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareImpalaDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareInformaticaCatalogDiscoveryAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareInformaticaDataExplorerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareIntercomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareJiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareJiraDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareKnowledgeBases"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareLegoraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareLinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMariaDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareMetaAdsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMongoAtlasDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMongoDbDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80381,6 +80722,7 @@ $QS_map = @{
     "Capabilities_ShareMSExchangeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMSTeamsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareMySqlDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareNetDocumentsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareNewRelicAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareNotionAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareOneDriveAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80392,6 +80734,7 @@ $QS_map = @{
     "Capabilities_SharePagerDutyAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SharePagerDutyAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SharePayPalDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_SharePlugin"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SharePointAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SharePointKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SharePostgreSqlDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80421,6 +80764,8 @@ $QS_map = @{
     "Capabilities_ShareSharePointAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareSharePointKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareShopifyAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareSkill"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareSkillWithNamespace"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareSlackAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareSmartsheetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareSnowFlakeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80430,11 +80775,13 @@ $QS_map = @{
     "Capabilities_ShareSqlServerDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareSquareDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareStarburstDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareTableauAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareTeradataDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareTextractAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareTimestreamDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareTrinoDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareTwitterDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_ShareVeriskAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareVisierAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareWebCrawlerKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareWhatsAppAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80443,6 +80790,7 @@ $QS_map = @{
     "Capabilities_ShareZoomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShareZoomInfoAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ShopifyAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_Skill"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SlackAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SmartsheetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SnowFlakeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80454,6 +80802,8 @@ $QS_map = @{
     "Capabilities_StarburstDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_Story"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_SubscribeDashboardEmailReport"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_TableauAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_TaskManagement"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_TeradataDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_TextractAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_TimestreamDataSource"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80512,8 +80862,11 @@ $QS_map = @{
     "Capabilities_UseAmazonBedrockARSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseAmazonBedrockFSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseAmazonBedrockKRSAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseAmazonSellingPartnerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseAmazonSThreeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseAmplitudeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseAsanaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseAWSEventsCentralAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseBambooHRAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseBedrockManagedKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseBedrockModel"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80524,12 +80877,15 @@ $QS_map = @{
     "Capabilities_UseCanvaAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseCiscoWebexMeetingsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseCiscoWebexVidcastAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseClioAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseComprehendAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseComprehendMedicalAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseConfluenceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseConfluenceKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseDocusignAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseDropboxAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseDunAndBradstreetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseEpiqAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseExcelAddInExtension"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseFactSetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseFigmaAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80546,19 +80902,25 @@ $QS_map = @{
     "Capabilities_UseGoogleMeetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseGoogleSheetsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseGoogleSlidesAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseHarveyLegalAIAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseHGInsightsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseHubspotAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseHuggingFaceAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseIDCKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseInformaticaCatalogDiscoveryAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseInformaticaDataExplorerAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseIntercomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseJiraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseLegoraAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseLinearAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseLocalMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMCPAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseMetaAdsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMondayAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMoodysAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMSExchangeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseMSTeamsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseNetDocumentsAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseNewRelicAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseNotionAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseOneDriveAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80585,10 +80947,14 @@ $QS_map = @{
     "Capabilities_UseSharePointKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseShopifyAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseSlackAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseSmartApproval"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseSmartsheetAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseSnowFlakeAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseTableauAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseTextractAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseVeriskAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseVisierAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_UseVoiceMode"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseWebCrawlerKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseWhatsAppAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseWordAddInExtension"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -80596,6 +80962,7 @@ $QS_map = @{
     "Capabilities_UseZendeskAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseZoomAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_UseZoomInfoAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
+    "Capabilities_VeriskAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_ViewAccountSPICECapacity"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_VisierAgentAction"=@("New-QSCustomPermission","Update-QSCustomPermission")
     "Capabilities_WebCrawlerKnowledgeBase"=@("New-QSCustomPermission","Update-QSCustomPermission")
@@ -86569,18 +86936,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Get-S3PreSignedURL",
-               "Remove-S3MultipartUpload",
                "Test-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Remove-S3Object",
-               "Mount-S3PSDrive",
-               "Copy-S3Object",
                "Write-S3Object",
-               "Remove-S3Bucket",
-               "Read-S3Object",
                "Get-S3MultipartUpload",
-               "New-S3Bucket")
+               "Dismount-S3PSDrive",
+               "Copy-S3Object",
+               "New-S3Bucket",
+               "Remove-S3Bucket",
+               "Mount-S3PSDrive",
+               "Read-S3Object",
+               "Remove-S3Object",
+               "Remove-S3MultipartUpload",
+               "Get-S3PreSignedURL")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -102043,6 +102410,7 @@ $WIC_SelectMap = @{
                "Get-WICOidcInfo",
                "Get-WICOpentdfConfig",
                "Get-WICSecurityGroup",
+               "Get-WICServerlessDataRetentionResource",
                "Get-WICUser",
                "Get-WICUsersCount",
                "Get-WICBlockedGuestUserList",
@@ -102052,10 +102420,17 @@ $WIC_SelectMap = @{
                "Get-WICNetworkList",
                "Get-WICSecurityGroupList",
                "Get-WICSecurityGroupUserList",
+               "Get-WICResourceTag",
                "Get-WICUserList",
+               "Write-WICServerlessDataRetentionResource",
                "Register-WICOidcConfig",
                "Register-WICOidcConfigTest",
                "Register-WICOpentdfConfig",
+               "Register-WICServerlessDataRetentionPortfolio",
+               "Start-WICServerlessDataRetentionBotDevice",
+               "Stop-WICDataRetentionBotDevice",
+               "Add-WICResourceTag",
+               "Remove-WICResourceTag",
                "Update-WICBot",
                "Update-WICDataRetention",
                "Update-WICGuestUser",
