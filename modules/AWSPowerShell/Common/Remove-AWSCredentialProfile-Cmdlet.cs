@@ -74,6 +74,7 @@ namespace Amazon.PowerShell.Common
 
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             if (SettingsStore.ProfileExists(ProfileName, ProfileLocation))
             {
                 if (!ConfirmShouldProceed(Force.IsPresent, ProfileName, "Remove-AWSCredentialProfile"))

@@ -6,6 +6,10 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <!-- Signed with the module's key so that AWS.Tools.Common, which is strong-named, can make its
+         internal plumbing visible to these tests instead of exposing it on its public surface. -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\..\modules\AWSPowerShell\aws-powershell.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +27,24 @@
     </Reference>
     <Reference Include="AWSSDK.Signin">
       <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.Signin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SSOOIDC">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SSOOIDC.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SSO">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SSO.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Signin">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.Signin.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SecurityToken">
+      <HintPath>..\..\..\Include\sdk\assemblies\netstandard2.0\AWSSDK.SecurityToken.dll</HintPath>
     </Reference>
   </ItemGroup>
 

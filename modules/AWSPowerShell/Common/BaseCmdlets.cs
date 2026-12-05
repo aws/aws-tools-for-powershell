@@ -72,7 +72,52 @@ namespace Amazon.PowerShell.Common
             if (e is ArgumentException)
                 ThrowArgumentError(e.Message, this, e);
             else
-                ThrowExecutionError(e.Message, this, e);
+                ThrowCredentialOrExecutionError(e);
+        }
+
+        /// <summary>
+        /// Returns how the user signs in again when the error is a credential error that needs it, or null.
+        /// </summary>
+        /// <param name="error">The exception that was caught</param>
+        private protected virtual SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error) => null;
+
+        /// <summary>
+        /// Throws the error for a failed call, adding the cmdlet that signs in again when an SSO or Login
+        /// session has expired. An expired SSO session keeps the error the cmdlets raised from their own
+        /// token check before the SDK took over reporting it, so that scripts matching on that error still
+        /// work; the SDK's exception is the inner exception.
+        /// </summary>
+        private void ThrowCredentialOrExecutionError(Exception error)
+        {
+            SettingsStore.CredentialRemediation remediation = null;
+            try
+            {
+                remediation = GetCredentialRemediation(error);
+            }
+            catch
+            {
+                // the remediation is best-effort; never hide the original error
+            }
+
+            if (remediation == null)
+            {
+                ThrowExecutionError(error.Message, this, error);
+            }
+            else if (remediation.IsSso)
+            {
+                TraceSpan?.RecordException(error);
+                TraceSpan?.Dispose();
+                TraceSpan = null;
+                this.ThrowTerminatingError(new ErrorRecord(
+                    new UnauthorizedAccessException(SettingsStore.SsoTokenExpiredMessage, error),
+                    "UnauthorizedAccessException",
+                    ErrorCategory.PermissionDenied,
+                    this));
+            }
+            else
+            {
+                ThrowExecutionError($"{error.Message} {remediation.Hint}", this, error);
+            }
         }
 
         /// <summary>
@@ -490,7 +535,7 @@ namespace Amazon.PowerShell.Common
 
             if (cmdletOutput.ErrorResponse != null)
             {
-                ThrowExecutionError(cmdletOutput.ErrorResponse.Message, this, cmdletOutput.ErrorResponse);
+                ThrowCredentialOrExecutionError(cmdletOutput.ErrorResponse);
             }
             else if (cmdletOutput.PipelineOutput != null)
             {
@@ -779,6 +824,7 @@ namespace Amazon.PowerShell.Common
     public abstract class ServiceCmdlet : AWSCommonArgumentsCmdlet
     {
         protected AWSCredentials _CurrentCredentials { get; private set; }
+        private string _CurrentCredentialsProfileName;
         public RegionEndpoint _RegionEndpoint { get; private set; }
         protected bool _ExecuteWithAnonymousCredentials { get; set; }
         protected ClientConfig _ClientConfig { get; set; }
@@ -830,16 +876,16 @@ namespace Amazon.PowerShell.Common
             else
             {
                 AWSPSCredentials awsPSCredentials;
-                if (this.TryGetCredentials(Host, out awsPSCredentials, SessionState))
+                if (this.TryGetCredentials(Host, out awsPSCredentials, SessionState, useProfileCredentialsCache: true))
                 {
                     _CurrentCredentials = awsPSCredentials.Credentials;
+                    awsPSCredentials.TryGetSourceProfile(out _CurrentCredentialsProfileName, out _);
                     WriteCredentialSourceDiagnostic(awsPSCredentials);
                     if (_CurrentCredentials is SSOAWSCredentials ssoAWSCredentials)
                     {
                         // Setting SupportsGettingNewToken to false ensures that the sso login flow is not initiated when
                         // sso token has expired.
                         ssoAWSCredentials.Options.SupportsGettingNewToken = false;
-                        ValidateSSOToken(ssoAWSCredentials);
                     }
                 }
                 else
@@ -885,19 +931,11 @@ namespace Amazon.PowerShell.Common
             }
         }
 
-        private void ValidateSSOToken(SSOAWSCredentials ssoAWSCredentials)
+        private protected override SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error)
         {
-            var ssoTokenManagerGetTokenOptions = SSOUtils.BuildSSOTokenManagerGetTokenOptions(ssoAWSCredentials, supportsGettingNewToken: false, ssoVerificationCallback: null);
-
-            bool isLoginRequired = SSOUtils.IsSsoLoginRequiredAsync(ssoTokenManagerGetTokenOptions).GetAwaiter().GetResult();
-            if (isLoginRequired)
-            {
-                string message = $"SSO Token has expired. Please login by running Invoke-AWSSSOLogin.";
-                this.ThrowTerminatingError(new ErrorRecord(new UnauthorizedAccessException(message),
-                                                            "UnauthorizedAccessException",
-                                                            ErrorCategory.PermissionDenied,
-                                                            this));
-            }
+            if (_ExecuteWithAnonymousCredentials)
+                return null;
+            return SettingsStore.GetCredentialRemediation(_CurrentCredentials, _CurrentCredentialsProfileName, error);
         }
     }
 
