@@ -98,6 +98,23 @@ namespace Amazon.PowerShell.Cmdlets.WKS
         public System.String[] AgenticContextId { get; set; }
         #endregion
         
+        #region Parameter AgenticManagementMode
+        /// <summary>
+        /// <para>
+        /// <para>The management mode of WorkSpaces that you create with this persona configuration.
+        /// The management mode specifies who manages the agent. Valid values:</para><ul><li><para><c>AMAZON_MANAGED</c> – WorkSpaces applies the configuration's models, connectors,
+        /// contexts, and policies to the WorkSpace, and routes the agent's model requests through
+        /// the WorkSpaces gateway.</para></li><li><para><c>SELF_MANAGED</c> – You manage how the agent is configured and used, and users
+        /// sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't
+        /// apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this
+        /// configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</para></li></ul><para>If you don't specify a management mode, the persona configuration is <c>AMAZON_MANAGED</c>.</para><para>You can't change the management mode after you create the configuration.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.WorkSpaces.AgenticManagementMode")]
+        public Amazon.WorkSpaces.AgenticManagementMode AgenticManagementMode { get; set; }
+        #endregion
+        
         #region Parameter Description
         /// <summary>
         /// <para>
@@ -246,6 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.WKS
             {
                 context.AgenticContextId = new List<System.String>(this.AgenticContextId);
             }
+            context.AgenticManagementMode = this.AgenticManagementMode;
             context.ClientToken = this.ClientToken;
             context.Description = this.Description;
             if (this.ModelId != null)
@@ -297,6 +315,10 @@ namespace Amazon.PowerShell.Cmdlets.WKS
             if (cmdletContext.AgenticContextId != null)
             {
                 request.AgenticContextIds = cmdletContext.AgenticContextId;
+            }
+            if (cmdletContext.AgenticManagementMode != null)
+            {
+                request.AgenticManagementMode = cmdletContext.AgenticManagementMode;
             }
             if (cmdletContext.ClientToken != null)
             {
@@ -380,6 +402,7 @@ namespace Amazon.PowerShell.Cmdlets.WKS
             public System.String AgentEnforcedPolicyId { get; set; }
             public List<System.String> AgenticConnectorId { get; set; }
             public List<System.String> AgenticContextId { get; set; }
+            public Amazon.WorkSpaces.AgenticManagementMode AgenticManagementMode { get; set; }
             public System.String ClientToken { get; set; }
             public System.String Description { get; set; }
             public List<System.String> ModelId { get; set; }

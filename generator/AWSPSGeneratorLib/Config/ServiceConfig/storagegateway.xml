@@ -109,7 +109,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="CreateTapes" OutputProperty="TapeARNs" Verb="New" Noun="Tape" ShouldProcessTarget="GatewayARN" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyAlias="New-SGTapes" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="CreateTapes" OutputProperty="TapeARNs" Verb="New" Noun="Tape" ShouldProcessTarget="GatewayARN" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="New-SGTapes">
             <Params>
                 <Param Name="TapeSizeInBytes" AutoRename="false" />
             </Params>
@@ -131,7 +131,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DeleteChapCredentials" OutputProperty="*" Verb="Remove" Noun="ChapCredential" ShouldProcessTarget="InitiatorName" PositionalParameters="InitiatorName" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyAlias="Remove-SGChapCredentials" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DeleteChapCredentials" OutputProperty="*" Verb="Remove" Noun="ChapCredential" ShouldProcessTarget="InitiatorName" PositionalParameters="InitiatorName" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Remove-SGChapCredentials">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -187,7 +187,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DescribeChapCredentials" OutputProperty="ChapCredentials" Verb="Get" Noun="ChapCredential" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyAlias="Get-SGChapCredentials" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DescribeChapCredentials" OutputProperty="ChapCredentials" Verb="Get" Noun="ChapCredential" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Get-SGChapCredentials">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -223,15 +223,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DescribeTapeArchives" OutputProperty="TapeArchives" Verb="Get" Noun="TapeArchiveList" PipelineParameter="TapeARNs" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapeArchives" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DescribeTapeArchives" OutputProperty="TapeArchives" Verb="Get" Noun="TapeArchiveList" PipelineParameter="TapeARNs" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapeArchives">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DescribeTapeRecoveryPoints" OutputProperty="TapeRecoveryPointInfos" Verb="Get" Noun="TapeRecoveryPointList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapeRecoveryPoints" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DescribeTapeRecoveryPoints" OutputProperty="TapeRecoveryPointInfos" Verb="Get" Noun="TapeRecoveryPointList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapeRecoveryPoints">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DescribeTapes" OutputProperty="Tapes" Verb="Get" Noun="TapeList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapes" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DescribeTapes" OutputProperty="Tapes" Verb="Get" Noun="TapeList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGTapes">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -239,7 +239,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="DescribeVTLDevices" OutputProperty="VTLDevices" Verb="Get" Noun="VTLDevice" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGVTLDevices" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="DescribeVTLDevices" OutputProperty="VTLDevices" Verb="Get" Noun="VTLDevice" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGVTLDevices">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -275,7 +275,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListFileShares" OutputProperty="FileShareInfoList" Verb="Get" Noun="FileShareList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListFileShares" OutputProperty="FileShareInfoList" Verb="Get" Noun="FileShareList" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <AutoIterate Start="Marker" Next="NextMarker" EmitLimit="Limit" />
             <TypesNotToFlatten />
@@ -284,7 +284,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListGateways" OutputProperty="Gateways" Verb="Get" Noun="Gateway" PipelineParameter="" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListGateways" OutputProperty="Gateways" Verb="Get" Noun="Gateway" PipelineParameter="" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -292,7 +292,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGResourceTags" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit" LegacyAlias="Get-SGResourceTags">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -300,11 +300,11 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListTapes" OutputProperty="TapeInfos" Verb="Get" Noun="Tape" PipelineParameter="" NoPipelineParameter="true" LegacyPagination="UseEmitLimit" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListTapes" OutputProperty="TapeInfos" Verb="Get" Noun="Tape" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListVolumeInitiators" OutputProperty="Initiators" Verb="Get" Noun="VolumeInitiatorList" PipelineParameter="VolumeARN" NoPipelineParameter="false" LegacyAlias="Get-SGVolumeInitiators" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListVolumeInitiators" OutputProperty="Initiators" Verb="Get" Noun="VolumeInitiatorList" PipelineParameter="VolumeARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Get-SGVolumeInitiators">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -312,7 +312,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="ListVolumes" OutputProperty="VolumeInfos" Verb="Get" Noun="Volume" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyPagination="UseEmitLimit" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="ListVolumes" OutputProperty="VolumeInfos" Verb="Get" Noun="Volume" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyPagination="UseEmitLimit">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -376,7 +376,7 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
-        <ServiceOperation MethodName="UpdateChapCredentials" OutputProperty="*" Verb="Update" Noun="ChapCredential" ShouldProcessTarget="InitiatorName" PositionalParameters="SecretToAuthenticateInitiator;InitiatorName;SecretToAuthenticateTarget" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyAlias="Update-SGChapCredentials" LegacyV4Pagination="true">
+        <ServiceOperation MethodName="UpdateChapCredentials" OutputProperty="*" Verb="Update" Noun="ChapCredential" ShouldProcessTarget="InitiatorName" PositionalParameters="SecretToAuthenticateInitiator;InitiatorName;SecretToAuthenticateTarget" PipelineParameter="TargetARN" NoPipelineParameter="false" LegacyV4Pagination="true" LegacyAlias="Update-SGChapCredentials">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -405,6 +405,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateSMBFileShareVisibility" OutputProperty="GatewayARN" Verb="Update" Noun="SMBFileShareVisibility" ShouldProcessTarget="GatewayARN" PipelineParameter="GatewayARN" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateSMBLdapsSettings" OutputProperty="GatewayARN" Verb="Update" Noun="SMBLdapsSetting" ShouldProcessTarget="GatewayARN" PipelineParameter="GatewayARN" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -96,8 +96,6 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
-        'Set-AWSProxy', 
-        'Clear-AWSProxy', 
         'Invoke-AWSSSOLogin', 
         'Initialize-AWSSSOConfiguration', 
         'Set-AWSSSOSessionConfiguration', 
@@ -109,30 +107,32 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Get-AWSSensitiveDataConfiguration', 
         'Set-AWSAutoIterationMode', 
         'Get-AWSAutoIterationMode', 
+        'Get-AWSPublicIpAddressRange', 
         'Invoke-AWSLogin', 
         'Invoke-AWSLogout', 
-        'Get-AWSService', 
-        'Get-AWSCmdletName', 
-        'Get-AWSPublicIpAddressRange', 
-        'Add-AWSLoggingListener', 
-        'Remove-AWSLoggingListener', 
-        'Set-AWSResponseLogging', 
-        'Enable-AWSMetricsLogging', 
-        'Disable-AWSMetricsLogging', 
+        'Remove-AWSCredentialProfile', 
         'Set-DefaultAWSRegion', 
         'Clear-DefaultAWSRegion', 
         'Get-DefaultAWSRegion', 
         'Get-AWSRegion', 
-        'Get-AWSSigV4Signature', 
-        'Get-AWSSigV4SignedRequest', 
-        'Get-AWSSigV4PreSignedURL', 
         'New-AWSCredential', 
         'Set-AWSCredential', 
         'Clear-AWSCredential', 
         'Get-AWSCredential', 
         'Set-AWSSamlEndpoint', 
         'Set-AWSSamlRoleProfile', 
-        'Remove-AWSCredentialProfile')
+        'Set-AWSProxy', 
+        'Clear-AWSProxy', 
+        'Get-AWSService', 
+        'Get-AWSCmdletName', 
+        'Get-AWSSigV4Signature', 
+        'Get-AWSSigV4SignedRequest', 
+        'Get-AWSSigV4PreSignedURL', 
+        'Add-AWSLoggingListener', 
+        'Remove-AWSLoggingListener', 
+        'Set-AWSResponseLogging', 
+        'Enable-AWSMetricsLogging', 
+        'Disable-AWSMetricsLogging')
 
     # Variables to export from this module
     VariablesToExport = '*'

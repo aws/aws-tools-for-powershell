@@ -66,8 +66,8 @@ namespace Amazon.PowerShell.Cmdlets.GS
         #region Parameter ContactPrePassDurationSecond
         /// <summary>
         /// <para>
-        /// <para>Amount of time after a contact ends that you'd like to receive a Ground Station Contact
-        /// State Change event indicating the pass has finished.</para>
+        /// <para>Amount of time prior to contact start you'd like to receive a Ground Station Contact
+        /// State Change event indicating an upcoming pass.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

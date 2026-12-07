@@ -108,9 +108,9 @@ namespace Amazon.PowerShell.Cmdlets.SG
         #region Parameter KMSKey
         /// <summary>
         /// <para>
-        /// <para>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon
-        /// S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
-        /// value can only be set when <c>KMSEncrypted</c> is <c>true</c>. Optional.</para>
+        /// <para>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side
+        /// encryption. Storage Gateway does not support asymmetric KMS keys. This value can only
+        /// be set when <c>KMSEncrypted</c> is <c>true</c>. Optional.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -121,11 +121,11 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// <summary>
         /// <para>
         /// <para>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker
-        /// Endpoints, Studio apps) to search for in the offerings.</para><para>Training plans are specific to their target resource.</para><ul><li><para>A training plan designed for SageMaker training jobs can only be used to schedule
-        /// and run training jobs.</para></li><li><para>A training plan for HyperPod clusters can be used exclusively to provide compute resources
-        /// to a cluster's instance group.</para></li><li><para>A training plan for SageMaker endpoints can be used exclusively to provide compute
-        /// resources to SageMaker endpoints for model deployment.</para></li><li><para>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps
-        /// on reserved training plan capacity.</para></li></ul><para />
+        /// Endpoints, Studio apps) to search for in the offerings.</para><para>You buy a training plan for one target resource. After you buy it, you can associate
+        /// the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</para><ul><li><para>SageMaker training jobs use the capacity to schedule and run training jobs.</para></li><li><para>HyperPod clusters use the capacity to provide compute resources to a cluster's instance
+        /// group.</para></li><li><para>SageMaker endpoints use the capacity to provide compute resources for model deployment.</para></li><li><para>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</para></li></ul><para>SageMaker searches for offerings for the first target resource in the list. Each offering's
+        /// <c>EligibleResources</c> lists the target resources that you can associate with a
+        /// plan bought from that offering.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

@@ -53,6 +53,13 @@ namespace Amazon.PowerShell.Cmdlets.ORG
     /// to invitations</a> and <a href="https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite">Enabling
     /// all features</a> in the <i>Organizations User Guide</i>.
     /// </para><para>
+    /// Some invitation handshakes require a one-time passcode to join an organization. For
+    /// these invitations, the handshake's <c>Resources</c> includes a <c>VERIFICATION_METHOD</c>
+    /// entry with the value <c>ONE_TIME_PASSCODE</c>, and we send a one-time passcode to
+    /// the primary email address of the invited account. To accept the invitation, specify
+    /// the passcode in the <c>OneTimePasscode</c> parameter. A passcode is valid for 15 minutes.
+    /// To get a new passcode, call <a>ResendOneTimePasscode</a>.
+    /// </para><para>
     /// When a handshake is accepted, Organizations logs membership events in CloudTrail,
     /// available only in the management account's event history. If the account was standalone
     /// and joined a new organization, an <c>AccountJoinedOrganization</c> event is logged
@@ -98,6 +105,21 @@ namespace Amazon.PowerShell.Cmdlets.ORG
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String HandshakeId { get; set; }
+        #endregion
+        
+        #region Parameter OneTimePasscode
+        /// <summary>
+        /// <para>
+        /// <para>The one-time passcode that we sent to the primary email address of the invited account.
+        /// Required only when the handshake's <c>Resources</c> includes a <c>VERIFICATION_METHOD</c>
+        /// entry with the value <c>ONE_TIME_PASSCODE</c>. If you requested a new passcode, specify
+        /// the most recent one. If you specify this parameter for a handshake that doesn't require
+        /// a passcode, the operation fails with <c>ConstraintViolationException</c> and the reason
+        /// <c>ONE_TIME_PASSCODE_NOT_APPLICABLE</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String OneTimePasscode { get; set; }
         #endregion
         
         #region Parameter Select
@@ -153,6 +175,7 @@ namespace Amazon.PowerShell.Cmdlets.ORG
                 WriteWarning("You are passing $null as a value for parameter HandshakeId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.OneTimePasscode = this.OneTimePasscode;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -172,6 +195,10 @@ namespace Amazon.PowerShell.Cmdlets.ORG
             if (cmdletContext.HandshakeId != null)
             {
                 request.HandshakeId = cmdletContext.HandshakeId;
+            }
+            if (cmdletContext.OneTimePasscode != null)
+            {
+                request.OneTimePasscode = cmdletContext.OneTimePasscode;
             }
             
             CmdletOutput output;
@@ -229,6 +256,7 @@ namespace Amazon.PowerShell.Cmdlets.ORG
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String HandshakeId { get; set; }
+            public System.String OneTimePasscode { get; set; }
             public System.Func<Amazon.Organizations.Model.AcceptHandshakeResponse, ConfirmORGHandshakeCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Handshake;
         }

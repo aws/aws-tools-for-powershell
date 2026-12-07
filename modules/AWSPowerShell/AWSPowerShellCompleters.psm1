@@ -18392,8 +18392,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18853,9 +18853,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Search-CSDDocument",
-               "Write-CSDDocument",
-               "Get-CSDSuggestion")
+    "Select"=@("Get-CSDSuggestion",
+               "Search-CSDDocument",
+               "Write-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -34260,12 +34260,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
+               "New-DDBTable",
+               "ConvertFrom-DDBItem",
                "New-DDBTableSchema",
                "Add-DDBKeySchema",
-               "ConvertFrom-DDBItem",
-               "New-DDBTable",
-               "Add-DDBIndexSchema",
-               "ConvertTo-DDBItem")
+               "ConvertTo-DDBItem",
+               "Add-DDBIndexSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37321,8 +37321,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2PasswordData",
-               "Get-EC2InstanceMetadata")
+               "Get-EC2InstanceMetadata",
+               "Get-EC2PasswordData")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -71585,6 +71585,7 @@ $ORG_SelectMap = @{
                "Write-ORGResourcePolicy",
                "Register-ORGDelegatedAdministrator",
                "Remove-ORGAccountFromOrganization",
+               "Send-ORGOneTimePasscode",
                "Add-ORGResourceTag",
                "Stop-ORGResponsibilityTransfer",
                "Remove-ORGResourceTag",
@@ -71996,6 +71997,74 @@ $PCAA_Completers = {
             break
         }
 
+        # Amazon.PartnerCentralAccount.AwsEngagement
+        "Write-PCAABusinessPlanSetting/AllowAwsEngagement"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanHistoryScope
+        "Get-PCAABusinessPlanHistoryList/Scope"
+        {
+            $v = "ITEM","PLAN"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanItemStage
+        {
+            ($_ -eq "New-PCAABusinessPlanItem/Stage") -Or
+            ($_ -eq "Update-PCAABusinessPlanItem/Stage")
+        }
+        {
+            $v = "BUILD","MARKET","ONBOARD","SELL"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanItemStatus
+        {
+            ($_ -eq "Get-PCAABusinessPlanItemList/Status") -Or
+            ($_ -eq "New-PCAABusinessPlanItem/Status") -Or
+            ($_ -eq "Update-PCAABusinessPlanItem/Status")
+        }
+        {
+            $v = "AT_RISK","COMPLETED","DROPPED","MISSED","NOT_COMPLETE","NOT_STARTED","ON_TRACK"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanItemType
+        {
+            ($_ -eq "Get-PCAABusinessPlanHistoryList/Type") -Or
+            ($_ -eq "Get-PCAABusinessPlanItemList/Type") -Or
+            ($_ -eq "New-PCAABusinessPlanItem/Type") -Or
+            ($_ -eq "Update-PCAABusinessPlanItem/Type")
+        }
+        {
+            $v = "ACTIVITY","GOAL","INITIATIVE","KPI","PARTNERSHIP_GOAL","STRATEGIC_GOAL"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanLocation
+        {
+            ($_ -eq "Get-PCAABusinessPlanItemList/Location") -Or
+            ($_ -eq "Get-PCAABusinessPlanList/Location") -Or
+            ($_ -eq "New-PCAABusinessPlan/Location") -Or
+            ($_ -eq "New-PCAABusinessPlanItem/Location") -Or
+            ($_ -eq "Update-PCAABusinessPlan/Location") -Or
+            ($_ -eq "Update-PCAABusinessPlanItem/Location")
+        }
+        {
+            $v = "AD","AE","AF","AG","AI","AL","AM","AO","AQ","AR","AS","ASIA_PACIFIC_AND_JAPAN","AT","AU","AUSTRALIA_AND_NEW_ZEALAND","AW","AX","AZ","BA","BB","BD","BE","BF","BG","BH","BI","BJ","BL","BM","BN","BO","BQ","BR","BRAZIL_SUB_REGION","BS","BT","BV","BW","BY","BZ","CA","CANADA_SUB_REGION","CD","CF","CG","CH","CHINA_MAINLAND_AND_HONG_KONG","CI","CL","CM","CN","CO","CR","CU","CV","CW","CY","CZ","DE","DJ","DK","DM","DO","DZ","EC","EE","EG","EH","ER","ES","ET","EUROPE_CENTRAL","EUROPE_MIDDLE_EAST_AND_AFRICA","EUROPE_NORTH","EUROPE_SOUTH","FI","FJ","FK","FM","FO","FR","FRANCE_SUB_REGION","GA","GB","GD","GE","GERMANY_SUB_REGION","GF","GG","GH","GI","GL","GLOBAL","GM","GN","GP","GQ","GR","GREATER_CHINA","GS","GT","GU","GW","GY","HK","HN","HR","HT","HU","ID","IE","IL","IM","IN","INDIA_SUB_REGION","IO","IQ","IR","IS","ISRAEL_SUB_REGION","IT","JAPAN_SUB_REGION","JE","JM","JO","JP","KE","KG","KH","KI","KM","KN","KOREA_SUB_REGION","KR","KW","KY","KZ","LA","LATIN_AMERICA","LB","LC","LI","LK","LR","LS","LT","LU","LV","LY","MA","MC","MD","ME","MEXICO_SUB_REGION","MF","MG","MH","MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY","MK","ML","MM","MN","MO","MP","MQ","MR","MS","MT","MU","MV","MW","MX","MY","MZ","NA","NC","NE","NF","NG","NI","NL","NO","NORTHERN_LATIN_AMERICA","NORTH_AMERICA","NP","NR","NU","NZ","OM","PA","PE","PF","PG","PH","PK","PL","PM","PN","PR","PS","PT","PW","PY","QA","RE","RO","RS","RU","RW","SA","SB","SC","SD","SE","SG","SH","SI","SK","SL","SM","SN","SO","SOUTHEAST_ASIA","SOUTHERN_LATIN_AMERICA","SR","SS","ST","SUB_SAHARAN_AFRICA","SV","SX","SY","SZ","TAIWAN_SUB_REGION","TC","TD","TF","TG","TH","TJ","TK","TL","TM","TN","TO","TR","TT","TV","TW","TZ","UA","UG","UM","UNITED_KINGDOM_AND_IRELAND","UNITED_STATES_SUB_REGION","US","UY","UZ","VA","VC","VE","VG","VI","VN","VU","WF","XK","YE","YT","ZA","ZM","ZW"
+            break
+        }
+
+        # Amazon.PartnerCentralAccount.BusinessPlanStatus
+        "Get-PCAABusinessPlanList/Status"
+        {
+            $v = "ACTIVE","CANCELED","COMPLETED","DRAFT","IN_REVIEW"
+            break
+        }
+
         # Amazon.PartnerCentralAccount.ConnectionType
         {
             ($_ -eq "Get-PCAAConnectionInvitationList/ConnectionType") -Or
@@ -72055,11 +72124,16 @@ $PCAA_Completers = {
 
 $PCAA_map = @{
     "AccessType"=@("Update-PCAAConnectionPreference")
+    "AllowAwsEngagement"=@("Write-PCAABusinessPlanSetting")
     "ConnectionType"=@("Get-PCAAConnectionInvitationList","New-PCAAConnectionInvitation","Stop-PCAAConnection")
+    "Location"=@("Get-PCAABusinessPlanItemList","Get-PCAABusinessPlanList","New-PCAABusinessPlan","New-PCAABusinessPlanItem","Update-PCAABusinessPlan","Update-PCAABusinessPlanItem")
     "ParticipantType"=@("Get-PCAAConnectionInvitationList")
     "PrimarySolutionType"=@("New-PCAAPartner")
-    "Status"=@("Get-PCAAConnectionInvitationList")
+    "Scope"=@("Get-PCAABusinessPlanHistoryList")
+    "Stage"=@("New-PCAABusinessPlanItem","Update-PCAABusinessPlanItem")
+    "Status"=@("Get-PCAABusinessPlanItemList","Get-PCAABusinessPlanList","Get-PCAAConnectionInvitationList","New-PCAABusinessPlanItem","Update-PCAABusinessPlanItem")
     "TaskDetails_PrimarySolutionType"=@("Start-PCAAProfileUpdateTask")
+    "Type"=@("Get-PCAABusinessPlanHistoryList","Get-PCAABusinessPlanItemList","New-PCAABusinessPlanItem","Update-PCAABusinessPlanItem")
     "VerificationType"=@("Get-PCAAVerification")
     "Visibility"=@("Write-PCAAProfileVisibility")
 }
@@ -72116,13 +72190,28 @@ $PCAA_SelectCompleters = {
 $PCAA_SelectMap = @{
     "Select"=@("Approve-PCAAConnectionInvitation",
                "Add-PCAAAwsTrainingCertificationEmailDomain",
+               "Add-PCAABusinessPlan",
+               "Stop-PCAABusinessPlan",
+               "Stop-PCAABusinessPlanSubmissionTask",
                "Stop-PCAAConnection",
                "Stop-PCAAConnectionInvitation",
                "Stop-PCAAProfileUpdateTask",
+               "New-PCAABusinessPlan",
+               "New-PCAABusinessPlanItem",
                "New-PCAAConnectionInvitation",
                "New-PCAAPartner",
+               "Remove-PCAABusinessPlanAttachment",
+               "Remove-PCAABusinessPlanItem",
                "Remove-PCAAAwsTrainingCertificationEmailDomain",
+               "Remove-PCAABusinessPlan",
                "Get-PCAAAllianceLeadContact",
+               "Get-PCAABusinessPlan",
+               "Get-PCAABusinessPlanAttachment",
+               "Get-PCAABusinessPlanAttachmentImportTask",
+               "Get-PCAABusinessPlanItem",
+               "Get-PCAABusinessPlanItemSchema",
+               "Get-PCAABusinessPlanSetting",
+               "Get-PCAABusinessPlanSubmissionTask",
                "Get-PCAAConnection",
                "Get-PCAAConnectionInvitation",
                "Get-PCAAConnectionPreference",
@@ -72133,20 +72222,32 @@ $PCAA_SelectMap = @{
                "Get-PCAAQualificationsAssociationTask",
                "Get-PCAAQualificationsDisassociationTask",
                "Get-PCAAVerification",
+               "Get-PCAABusinessPlanAssociationList",
+               "Get-PCAABusinessPlanAttachmentImportTaskList",
+               "Get-PCAABusinessPlanAttachmentList",
+               "Get-PCAABusinessPlanHistoryList",
+               "Get-PCAABusinessPlanItemList",
+               "Get-PCAABusinessPlanList",
+               "Get-PCAABusinessPlanSubmissionTaskList",
                "Get-PCAAConnectionInvitationList",
                "Get-PCAAConnectionList",
                "Get-PCAAPartnerList",
                "Get-PCAAResourceTag",
                "Write-PCAAAllianceLeadContact",
+               "Write-PCAABusinessPlanSetting",
                "Write-PCAAProfileVisibility",
                "Deny-PCAAConnectionInvitation",
                "Send-PCAAEmailVerificationCode",
+               "Start-PCAABusinessPlanAttachmentImportTask",
+               "Start-PCAABusinessPlanSubmissionTask",
                "Start-PCAAProfileUpdateTask",
                "Start-PCAAQualificationsAssociationTask",
                "Start-PCAAQualificationsDisassociationTask",
                "Start-PCAAVerification",
                "Add-PCAAResourceTag",
                "Remove-PCAAResourceTag",
+               "Update-PCAABusinessPlan",
+               "Update-PCAABusinessPlanItem",
                "Update-PCAAConnectionPreference")
 }
 
@@ -86936,18 +87037,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Test-S3Bucket",
                "Write-S3Object",
+               "Get-S3PreSignedURL",
+               "Remove-S3Bucket",
+               "New-S3Bucket",
                "Get-S3MultipartUpload",
                "Dismount-S3PSDrive",
-               "Copy-S3Object",
-               "New-S3Bucket",
-               "Remove-S3Bucket",
-               "Mount-S3PSDrive",
                "Read-S3Object",
+               "Mount-S3PSDrive",
                "Remove-S3Object",
-               "Remove-S3MultipartUpload",
-               "Get-S3PreSignedURL")
+               "Test-S3Bucket",
+               "Copy-S3Object",
+               "Remove-S3MultipartUpload")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -91385,6 +91486,7 @@ $SM_SelectMap = @{
                "Update-SMProject",
                "Update-SMSpace",
                "Update-SMTrainingJob",
+               "Update-SMTrainingPlan",
                "Update-SMTrial",
                "Update-SMTrialComponent",
                "Update-SMUserProfile",
@@ -97173,6 +97275,13 @@ $SG_Completers = {
             break
         }
 
+        # Amazon.StorageGateway.LdapTransport
+        "Update-SGSMBLdapsSetting/Transport"
+        {
+            $v = "LDAP","LDAPS"
+            break
+        }
+
         # Amazon.StorageGateway.ObjectACL
         {
             ($_ -eq "New-SGNFSFileShare/ObjectACL") -Or
@@ -97223,6 +97332,7 @@ $SG_map = @{
     "SMBSecurityStrategy"=@("Update-SGSMBSecurityStrategy")
     "SoftwareUpdatePreferences_AutomaticUpdatePolicy"=@("Update-SGMaintenanceStartTime")
     "StorageClass"=@("New-SGTapePool")
+    "Transport"=@("Update-SGSMBLdapsSetting")
 }
 
 _awsArgumentCompleterRegistration $SG_Completers $SG_map
@@ -97367,6 +97477,7 @@ $SG_SelectMap = @{
                "Update-SGNFSFileShare",
                "Update-SGSMBFileShare",
                "Update-SGSMBFileShareVisibility",
+               "Update-SGSMBLdapsSetting",
                "Update-SGSGSMBLocalGroup",
                "Update-SGSMBSecurityStrategy",
                "Update-SGSnapshotSchedule",
@@ -97472,8 +97583,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -103921,6 +104032,13 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.AgenticManagementMode
+        "New-WKSAgenticPersonaConfiguration/AgenticManagementMode"
+        {
+            $v = "AMAZON_MANAGED","SELF_MANAGED"
+            break
+        }
+
         # Amazon.WorkSpaces.ApplicationSettingsStatusEnum
         {
             ($_ -eq "New-WKSWorkspacesPool/ApplicationSettings_Status") -Or
@@ -104141,6 +104259,7 @@ $WKS_Completers = {
 
 $WKS_map = @{
     "ActivationStatus"=@("Get-WKSAgenticConnectorList","Update-WKSAgenticConnectorActivationStatus")
+    "AgenticManagementMode"=@("New-WKSAgenticPersonaConfiguration")
     "ApplicationSettings_Status"=@("New-WKSWorkspacesPool","Update-WKSWorkspacesPool")
     "CertificateBasedAuthProperties_Status"=@("Edit-WKSCertificateBasedAuthProperty")
     "ClientProperties_LogUploadEnabled"=@("Edit-WKSClientProperty")

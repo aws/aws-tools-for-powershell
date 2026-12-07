@@ -116,6 +116,13 @@ $SG_Completers = {
             break
         }
 
+        # Amazon.StorageGateway.LdapTransport
+        "Update-SGSMBLdapsSetting/Transport"
+        {
+            $v = "LDAP","LDAPS"
+            break
+        }
+
         # Amazon.StorageGateway.ObjectACL
         {
             ($_ -eq "New-SGNFSFileShare/ObjectACL") -Or
@@ -166,6 +173,7 @@ $SG_map = @{
     "SMBSecurityStrategy"=@("Update-SGSMBSecurityStrategy")
     "SoftwareUpdatePreferences_AutomaticUpdatePolicy"=@("Update-SGMaintenanceStartTime")
     "StorageClass"=@("New-SGTapePool")
+    "Transport"=@("Update-SGSMBLdapsSetting")
 }
 
 _awsArgumentCompleterRegistration $SG_Completers $SG_map
@@ -310,6 +318,7 @@ $SG_SelectMap = @{
                "Update-SGNFSFileShare",
                "Update-SGSMBFileShare",
                "Update-SGSMBFileShareVisibility",
+               "Update-SGSMBLdapsSetting",
                "Update-SGSGSMBLocalGroup",
                "Update-SGSMBSecurityStrategy",
                "Update-SGSnapshotSchedule",

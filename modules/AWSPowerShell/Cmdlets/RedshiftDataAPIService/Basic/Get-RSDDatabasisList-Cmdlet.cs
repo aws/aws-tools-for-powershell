@@ -59,7 +59,13 @@ namespace Amazon.PowerShell.Cmdlets.RSD
     /// When connecting to a cluster as a database user, specify the cluster identifier, the
     /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
     /// operation is required.
-    /// </para></li></ul></li></ul><para>
+    /// </para></li></ul></li><li><para>
+    /// Express configuration - to list the databases in Amazon Redshift Serverless with express
+    /// configuration, omit <c>ClusterIdentifier</c>, <c>WorkgroupName</c>, and <c>Database</c>,
+    /// or set only <c>WorkgroupName</c> to <c>express-default</c>. The Data API uses your
+    /// IAM identity, and <c>SecretArn</c> isn't supported. Also, permission to call the <c>redshift-serverless:GetCredentials</c>
+    /// operation is required.
+    /// </para></li></ul><para>
     /// For more information about the Amazon Redshift Data API and CLI usage examples, see
     /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
     /// Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>. 
@@ -93,7 +99,8 @@ namespace Amazon.PowerShell.Cmdlets.RSD
         /// <summary>
         /// <para>
         /// <para>The name of the database. This parameter is required when authenticating using either
-        /// Secrets Manager or temporary credentials. </para>
+        /// Secrets Manager or temporary credentials. This parameter isn't supported when connecting
+        /// to Amazon Redshift Serverless with express configuration.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

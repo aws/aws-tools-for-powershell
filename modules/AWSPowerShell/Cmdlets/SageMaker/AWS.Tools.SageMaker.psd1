@@ -533,6 +533,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-SMProject', 
         'Update-SMSpace', 
         'Update-SMTrainingJob', 
+        'Update-SMTrainingPlan', 
         'Update-SMTrial', 
         'Update-SMTrialComponent', 
         'Update-SMUserProfile', 

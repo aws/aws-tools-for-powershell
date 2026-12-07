@@ -285,6 +285,7 @@ $ORG_SelectMap = @{
                "Write-ORGResourcePolicy",
                "Register-ORGDelegatedAdministrator",
                "Remove-ORGAccountFromOrganization",
+               "Send-ORGOneTimePasscode",
                "Add-ORGResourceTag",
                "Stop-ORGResponsibilityTransfer",
                "Remove-ORGResourceTag",

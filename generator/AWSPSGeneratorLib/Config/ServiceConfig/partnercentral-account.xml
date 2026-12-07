@@ -27,6 +27,18 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AssociateBusinessPlan" Verb="Add" Noun="BusinessPlan" ShouldProcessTarget="PlanItemId,AssociationResourceIdentifier,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelBusinessPlan" OutputProperty="*" Verb="Stop" Noun="BusinessPlan" ShouldProcessTarget="Identifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelBusinessPlanSubmissionTask" OutputProperty="*" Verb="Stop" Noun="BusinessPlanSubmissionTask" ShouldProcessTarget="TaskId,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CancelConnection" OutputProperty="*" Verb="Stop" Noun="Connection" ShouldProcessTarget="Identifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -39,6 +51,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateBusinessPlan" OutputProperty="*" Verb="New" Noun="BusinessPlan" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateBusinessPlanItem" OutputProperty="*" Verb="New" Noun="BusinessPlanItem" ShouldProcessTarget="Name,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateConnectionInvitation" OutputProperty="*" Verb="New" Noun="ConnectionInvitation" ShouldProcessTarget="Name,ReceiverIdentifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -47,11 +67,51 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteBusinessPlanAttachment" OutputProperty="*" Verb="Remove" Noun="BusinessPlanAttachment" ShouldProcessTarget="FileName,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteBusinessPlanItem" Verb="Remove" Noun="BusinessPlanItem" ShouldProcessTarget="PlanItemId,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DisassociateAwsTrainingCertificationEmailDomain" Verb="Remove" Noun="AwsTrainingCertificationEmailDomain" ShouldProcessTarget="DomainName,Identifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateBusinessPlan" Verb="Remove" Noun="BusinessPlan" ShouldProcessTarget="PlanItemId,AssociationResourceIdentifier,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetAllianceLeadContact" OutputProperty="*" Verb="Get" Noun="AllianceLeadContact" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlan" OutputProperty="*" Verb="Get" Noun="BusinessPlan" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanAttachment" OutputProperty="*" Verb="Get" Noun="BusinessPlanAttachment" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanAttachmentImportTask" OutputProperty="*" Verb="Get" Noun="BusinessPlanAttachmentImportTask" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanItem" OutputProperty="*" Verb="Get" Noun="BusinessPlanItem" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanItemSchema" OutputProperty="*" Verb="Get" Noun="BusinessPlanItemSchema" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanSettings" OutputProperty="*" Verb="Get" Noun="BusinessPlanSetting" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetBusinessPlanSubmissionTask" OutputProperty="*" Verb="Get" Noun="BusinessPlanSubmissionTask" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -95,6 +155,34 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanAssociations" OutputProperty="Associations" Verb="Get" Noun="BusinessPlanAssociationList" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanAttachmentImportTasks" OutputProperty="Tasks" Verb="Get" Noun="BusinessPlanAttachmentImportTaskList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanAttachments" OutputProperty="AttachmentSummaryList" Verb="Get" Noun="BusinessPlanAttachmentList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanHistory" OutputProperty="Entries" Verb="Get" Noun="BusinessPlanHistoryList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanItems" OutputProperty="BusinessPlanItemSummaryList" Verb="Get" Noun="BusinessPlanItemList" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlans" OutputProperty="BusinessPlanSummaryList" Verb="Get" Noun="BusinessPlanList" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListBusinessPlanSubmissionTasks" OutputProperty="Tasks" Verb="Get" Noun="BusinessPlanSubmissionTaskList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListConnectionInvitations" OutputProperty="ConnectionInvitationSummaries" Verb="Get" Noun="ConnectionInvitationList" PipelineParameter="Catalog" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -115,6 +203,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="PutBusinessPlanSettings" OutputProperty="*" Verb="Write" Noun="BusinessPlanSetting" ShouldProcessTarget="Catalog" PipelineParameter="Catalog" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PutProfileVisibility" OutputProperty="*" Verb="Write" Noun="ProfileVisibility" ShouldProcessTarget="Identifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -124,6 +216,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="SendEmailVerificationCode" Verb="Send" Noun="EmailVerificationCode" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartBusinessPlanAttachmentImportTask" OutputProperty="*" Verb="Start" Noun="BusinessPlanAttachmentImportTask" ShouldProcessTarget="PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartBusinessPlanSubmissionTask" OutputProperty="*" Verb="Start" Noun="BusinessPlanSubmissionTask" ShouldProcessTarget="PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -153,6 +253,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateBusinessPlan" OutputProperty="*" Verb="Update" Noun="BusinessPlan" ShouldProcessTarget="Identifier" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateBusinessPlanItem" OutputProperty="*" Verb="Update" Noun="BusinessPlanItem" ShouldProcessTarget="PlanItemId,Name,PlanIdentifier" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -180,6 +180,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-SGSGSMBLocalGroup', 
         'Update-SGSMBFileShare', 
         'Update-SGSMBFileShareVisibility', 
+        'Update-SGSMBLdapsSetting', 
         'Update-SGSMBSecurityStrategy', 
         'Update-SGSnapshotSchedule', 
         'Update-SGVTLDeviceType')

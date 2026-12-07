@@ -143,6 +143,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Remove-ORGPolicy', 
         'Remove-ORGResourcePolicy', 
         'Remove-ORGResourceTag', 
+        'Send-ORGOneTimePasscode', 
         'Stop-ORGHandshake', 
         'Stop-ORGResponsibilityTransfer', 
         'Unregister-ORGDelegatedAdministrator', 

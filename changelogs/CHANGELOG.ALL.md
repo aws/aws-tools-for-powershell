@@ -1,4 +1,45 @@
-﻿### 5.0.352 (2026-12-04 20:07Z)
+﻿### 5.0.353 (2026-12-07 20:00Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.19.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon SageMaker Service
+    * Added cmdlet Update-SMTrainingPlan leveraging the UpdateTrainingPlan service API.
+  * Amazon WorkSpaces
+    * Modified cmdlet New-WKSAgenticPersonaConfiguration: added parameter AgenticManagementMode.
+  * AWS Organizations
+    * Added cmdlet Send-ORGOneTimePasscode leveraging the ResendOneTimePasscode service API.
+    * Modified cmdlet Confirm-ORGHandshake: added parameter OneTimePasscode.
+  * AWS Storage Gateway
+    * Added cmdlet Update-SGSMBLdapsSetting leveraging the UpdateSMBLdapsSettings service API.
+    * Modified cmdlet Update-SGGatewaySoftwareNow: added parameter TargetSoftwareVersion.
+  * Partner Central Account API
+    * Added cmdlet Add-PCAABusinessPlan leveraging the AssociateBusinessPlan service API.
+    * Added cmdlet Get-PCAABusinessPlan leveraging the GetBusinessPlan service API.
+    * Added cmdlet Get-PCAABusinessPlanAssociationList leveraging the ListBusinessPlanAssociations service API.
+    * Added cmdlet Get-PCAABusinessPlanAttachment leveraging the GetBusinessPlanAttachment service API.
+    * Added cmdlet Get-PCAABusinessPlanAttachmentImportTask leveraging the GetBusinessPlanAttachmentImportTask service API.
+    * Added cmdlet Get-PCAABusinessPlanAttachmentImportTaskList leveraging the ListBusinessPlanAttachmentImportTasks service API.
+    * Added cmdlet Get-PCAABusinessPlanAttachmentList leveraging the ListBusinessPlanAttachments service API.
+    * Added cmdlet Get-PCAABusinessPlanHistoryList leveraging the ListBusinessPlanHistory service API.
+    * Added cmdlet Get-PCAABusinessPlanItem leveraging the GetBusinessPlanItem service API.
+    * Added cmdlet Get-PCAABusinessPlanItemList leveraging the ListBusinessPlanItems service API.
+    * Added cmdlet Get-PCAABusinessPlanItemSchema leveraging the GetBusinessPlanItemSchema service API.
+    * Added cmdlet Get-PCAABusinessPlanList leveraging the ListBusinessPlans service API.
+    * Added cmdlet Get-PCAABusinessPlanSetting leveraging the GetBusinessPlanSettings service API.
+    * Added cmdlet Get-PCAABusinessPlanSubmissionTask leveraging the GetBusinessPlanSubmissionTask service API.
+    * Added cmdlet Get-PCAABusinessPlanSubmissionTaskList leveraging the ListBusinessPlanSubmissionTasks service API.
+    * Added cmdlet New-PCAABusinessPlan leveraging the CreateBusinessPlan service API.
+    * Added cmdlet New-PCAABusinessPlanItem leveraging the CreateBusinessPlanItem service API.
+    * Added cmdlet Remove-PCAABusinessPlan leveraging the DisassociateBusinessPlan service API.
+    * Added cmdlet Remove-PCAABusinessPlanAttachment leveraging the DeleteBusinessPlanAttachment service API.
+    * Added cmdlet Remove-PCAABusinessPlanItem leveraging the DeleteBusinessPlanItem service API.
+    * Added cmdlet Start-PCAABusinessPlanAttachmentImportTask leveraging the StartBusinessPlanAttachmentImportTask service API.
+    * Added cmdlet Start-PCAABusinessPlanSubmissionTask leveraging the StartBusinessPlanSubmissionTask service API.
+    * Added cmdlet Stop-PCAABusinessPlan leveraging the CancelBusinessPlan service API.
+    * Added cmdlet Stop-PCAABusinessPlanSubmissionTask leveraging the CancelBusinessPlanSubmissionTask service API.
+    * Added cmdlet Update-PCAABusinessPlan leveraging the UpdateBusinessPlan service API.
+    * Added cmdlet Update-PCAABusinessPlanItem leveraging the UpdateBusinessPlanItem service API.
+    * Added cmdlet Write-PCAABusinessPlanSetting leveraging the PutBusinessPlanSettings service API.
+
+### 5.0.352 (2026-12-04 20:07Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.18.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Connect Customer Profiles
     * Added cmdlet Get-CPFDomainReplicaDefinition leveraging the GetDomainReplicaDefinition service API.

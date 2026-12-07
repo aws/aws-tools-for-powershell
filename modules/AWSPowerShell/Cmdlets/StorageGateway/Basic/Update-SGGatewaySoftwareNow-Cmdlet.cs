@@ -31,9 +31,19 @@ namespace Amazon.PowerShell.Cmdlets.SG
 {
     /// <summary>
     /// Updates the gateway virtual machine (VM) software. The request immediately triggers
-    /// the software update.
+    /// the software update. By default, the gateway updates to the latest software version
+    /// that is available to it. To update the gateway to a specific software version that
+    /// was already made available to it instead, specify <c>TargetSoftwareVersion</c>. You
+    /// can't specify <c>TargetSoftwareVersion</c> for Amazon FSx File Gateway.
     /// 
-    ///  <note><para>
+    ///  
+    /// <para>
+    /// For information about the software versions for each gateway type, see the release
+    /// notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon
+    /// S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume
+    /// Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape
+    /// Gateway User Guide</a>.
+    /// </para><note><para>
     /// When you make this request, you get a <c>200 OK</c> success response immediately.
     /// However, it might take some time for the update to complete. You can call <a>DescribeGatewayInformation</a>
     /// to verify the gateway is in the <c>STATE_RUNNING</c> state.
@@ -74,6 +84,16 @@ namespace Amazon.PowerShell.Cmdlets.SG
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String GatewayARN { get; set; }
+        #endregion
+        
+        #region Parameter TargetSoftwareVersion
+        /// <summary>
+        /// <para>
+        /// <para>The available software version that you want to update the gateway to.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TargetSoftwareVersion { get; set; }
         #endregion
         
         #region Parameter Select
@@ -129,6 +149,7 @@ namespace Amazon.PowerShell.Cmdlets.SG
                 WriteWarning("You are passing $null as a value for parameter GatewayARN which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.TargetSoftwareVersion = this.TargetSoftwareVersion;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -148,6 +169,10 @@ namespace Amazon.PowerShell.Cmdlets.SG
             if (cmdletContext.GatewayARN != null)
             {
                 request.GatewayARN = cmdletContext.GatewayARN;
+            }
+            if (cmdletContext.TargetSoftwareVersion != null)
+            {
+                request.TargetSoftwareVersion = cmdletContext.TargetSoftwareVersion;
             }
             
             CmdletOutput output;
@@ -205,6 +230,7 @@ namespace Amazon.PowerShell.Cmdlets.SG
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String GatewayARN { get; set; }
+            public System.String TargetSoftwareVersion { get; set; }
             public System.Func<Amazon.StorageGateway.Model.UpdateGatewaySoftwareNowResponse, UpdateSGGatewaySoftwareNowCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.GatewayARN;
         }

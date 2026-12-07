@@ -42,6 +42,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker
     /// HyperPod clusters, automatically provisioning resources, setting up infrastructure,
     /// executing workloads, and handling infrastructure failures.
+    /// </para><para>
+    /// After you create a plan, you can associate it with more target resources by using
+    /// <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>,
+    /// so that several types of workloads can use one plan's capacity.
     /// </para><para><b>Plan creation workflow</b></para><ul><li><para>
     /// Users search for available plan offerings based on their requirements (e.g., instance
     /// type, count, start time, duration) using the <c><a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a></c> API operation.

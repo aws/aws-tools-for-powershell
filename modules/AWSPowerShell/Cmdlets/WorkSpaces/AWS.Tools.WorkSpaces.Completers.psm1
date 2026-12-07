@@ -149,6 +149,13 @@ $WKS_Completers = {
             break
         }
 
+        # Amazon.WorkSpaces.AgenticManagementMode
+        "New-WKSAgenticPersonaConfiguration/AgenticManagementMode"
+        {
+            $v = "AMAZON_MANAGED","SELF_MANAGED"
+            break
+        }
+
         # Amazon.WorkSpaces.ApplicationSettingsStatusEnum
         {
             ($_ -eq "New-WKSWorkspacesPool/ApplicationSettings_Status") -Or
@@ -369,6 +376,7 @@ $WKS_Completers = {
 
 $WKS_map = @{
     "ActivationStatus"=@("Get-WKSAgenticConnectorList","Update-WKSAgenticConnectorActivationStatus")
+    "AgenticManagementMode"=@("New-WKSAgenticPersonaConfiguration")
     "ApplicationSettings_Status"=@("New-WKSWorkspacesPool","Update-WKSWorkspacesPool")
     "CertificateBasedAuthProperties_Status"=@("Edit-WKSCertificateBasedAuthProperty")
     "ClientProperties_LogUploadEnabled"=@("Edit-WKSClientProperty")

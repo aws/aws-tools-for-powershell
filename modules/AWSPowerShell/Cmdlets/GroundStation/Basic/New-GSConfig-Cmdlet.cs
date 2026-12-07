@@ -34,6 +34,9 @@ namespace Amazon.PowerShell.Cmdlets.GS
     /// 
     ///  
     /// <para>
+    /// If you omit <c>bandwidth</c> from an <c>antennaUplinkConfig</c>, AWS Ground Station
+    /// uses an effective bandwidth of 15 MHz for provisioning.
+    /// </para><para>
     /// Only one type of <c>configData</c> can be specified.
     /// </para>
     /// </summary>

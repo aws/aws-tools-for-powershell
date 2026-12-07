@@ -2783,6 +2783,7 @@ $SM_SelectMap = @{
                "Update-SMProject",
                "Update-SMSpace",
                "Update-SMTrainingJob",
+               "Update-SMTrainingPlan",
                "Update-SMTrial",
                "Update-SMTrialComponent",
                "Update-SMUserProfile",
