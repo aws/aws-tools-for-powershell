@@ -1325,6 +1325,9 @@
     <Reference Include="AWSSDK.SSOOIDC">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.SSOOIDC.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.Startups">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Startups.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.StepFunctions">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.StepFunctions.dll</HintPath>
     </Reference>
@@ -2689,6 +2692,9 @@
     </Reference>
     <Reference Include="AWSSDK.SSOOIDC">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.SSOOIDC.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Startups">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Startups.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.StepFunctions">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.StepFunctions.dll</HintPath>

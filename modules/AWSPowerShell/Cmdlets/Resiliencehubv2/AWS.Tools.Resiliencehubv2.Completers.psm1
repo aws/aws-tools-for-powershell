@@ -118,6 +118,25 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.EnablementStatus
+        {
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeFindingSeverity_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeFindingSeverity_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_PolicyAchievability_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_PolicyAchievability_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_ResilienceTesting_TestRunSuccessRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_ResilienceTesting_TestRunSuccessRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Resiliencehubv2.FailureCategory
         "Get-RH2FailureModeFindingList/FailureCategory"
         {
@@ -188,6 +207,13 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.ScoringConfigurationScope
+        "Write-RH2ScoringConfiguration/Scope"
+        {
+            $v = "ACCOUNT","ORG_STANDARD"
+            break
+        }
+
         # Amazon.Resiliencehubv2.ServiceFunctionCriticality
         {
             ($_ -eq "New-RH2ServiceFunction/Criticality") -Or
@@ -238,11 +264,17 @@ $RH2_map = @{
     "MultiRegionDisasterRecoveryApproach"=@("Import-RH2Policy")
     "QueryRangeGranularity"=@("Get-RH2DependencyList")
     "ReportType"=@("Get-RH2ReportList","New-RH2Report")
+    "Scope"=@("Write-RH2ScoringConfiguration")
     "Severity"=@("Get-RH2FailureModeFindingList")
+    "Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_FailureModeFindingSeverity_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_PolicyAchievability_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_ResilienceTesting_TestRunSuccessRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
     "SortBy"=@("Get-RH2FailureModeAssessmentList")
     "SortOrder"=@("Get-RH2FailureModeAssessmentList")
     "Source"=@("Get-RH2AssertionList")
-    "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding")
+    "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding","Write-RH2ScoringConfiguration")
     "Type"=@("Get-RH2InputSourceList","Get-RH2TestRunSourceList","Get-RH2TestSourceList")
 }
 
@@ -319,6 +351,8 @@ $RH2_SelectMap = @{
                "Get-RH2DependencyInsight",
                "Get-RH2FailureModeFinding",
                "Get-RH2Policy",
+               "Get-RH2ResilienceScore",
+               "Get-RH2ScoringConfiguration",
                "Get-RH2Service",
                "Get-RH2System",
                "Get-RH2Test",
@@ -340,6 +374,7 @@ $RH2_SelectMap = @{
                "Get-RH2ServiceEventList",
                "Get-RH2ServiceFunctionList",
                "Get-RH2ServiceList",
+               "Get-RH2ServiceScoreEventList",
                "Get-RH2ServiceTopologyEdgeList",
                "Get-RH2SystemEventList",
                "Get-RH2SystemList",
@@ -353,6 +388,7 @@ $RH2_SelectMap = @{
                "Get-RH2TestSourceList",
                "Get-RH2TestTemplateList",
                "Get-RH2UserJourneyList",
+               "Write-RH2ScoringConfiguration",
                "Write-RH2TestSource",
                "Start-RH2DependencyInsight",
                "Start-RH2FailureModeAssessment",

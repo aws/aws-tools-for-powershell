@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
     /// The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the
     /// request fails with a <c>BadRequestException</c> error.
     /// </para></li><li><para>
-    /// The maximum number of rows in a payload is 500,000. If the payload contains more rows,
+    /// The maximum number of rows in a payload is 100,000. If the payload contains more rows,
     /// the request fails with a <c>BadRequestException</c> error.
     /// </para></li><li><para>
     /// Only the <c>default</c> channel is supported. If you specify any other <c>channelId</c>,
@@ -102,7 +102,7 @@ namespace Amazon.PowerShell.Cmdlets.S3T
         /// <para>
         /// <para>The rows to write, encoded in the format that you specify in <c>payloadFormat</c>.
         /// The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows
-        /// is 500,000.</para>
+        /// is 100,000.</para>
         /// </para>
         /// <para>The cmdlet will automatically convert the supplied parameter of type string, string[], System.IO.FileInfo or System.IO.Stream to byte[] before supplying it to the service.</para>
         /// </summary>

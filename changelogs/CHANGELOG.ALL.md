@@ -1,4 +1,15 @@
-﻿### 5.0.353 (2026-12-07 20:00Z)
+﻿### 5.0.354 (2026-12-08 20:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.20.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * AWS Invoicing
+    * Added cmdlet Get-INVEinvoiceDocument leveraging the GetEinvoiceDocument service API.
+  * AWS Resilience Hub V2
+    * Added cmdlet Get-RH2ResilienceScore leveraging the GetResilienceScore service API.
+    * Added cmdlet Get-RH2ScoringConfiguration leveraging the GetScoringConfiguration service API.
+    * Added cmdlet Get-RH2ServiceScoreEventList leveraging the ListServiceScoreEvents service API.
+    * Added cmdlet Write-RH2ScoringConfiguration leveraging the PutScoringConfiguration service API.
+  * Startups. Added cmdlets to support the service. Cmdlets for the service have the noun prefix STUP and can be listed using the command 'Get-AWSCmdletName -Service STUP'.
+
+### 5.0.353 (2026-12-07 20:00Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.19.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon SageMaker Service
     * Added cmdlet Update-SMTrainingPlan leveraging the UpdateTrainingPlan service API.

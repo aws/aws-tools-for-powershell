@@ -101,6 +101,13 @@ $INV_Completers = {
             break
         }
 
+        # Amazon.Invoicing.DocumentFormat
+        "Get-INVEinvoiceDocument/DocumentFormat"
+        {
+            $v = "CXML_1_2","UBL_2_1"
+            break
+        }
+
         # Amazon.Invoicing.ListInvoiceSummariesResourceType
         "Get-INVInvoiceSummaryList/Selector_ResourceType"
         {
@@ -111,7 +118,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","SAP_BUSINESS_NETWORK","ZIP"
+            $v = "COUPA","CUSTOM","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 
@@ -163,6 +170,7 @@ $INV_Completers = {
 
 $INV_map = @{
     "BuyerDomain"=@("New-INVProcurementPortalPreference")
+    "DocumentFormat"=@("Get-INVEinvoiceDocument")
     "EinvoiceDeliveryPreference_ConnectionTestingMethod"=@("New-INVProcurementPortalPreference","Write-INVProcurementPortalPreference")
     "EinvoiceDeliveryPreference_Protocol"=@("New-INVProcurementPortalPreference","Write-INVProcurementPortalPreference")
     "EinvoiceDeliveryPreferenceStatus"=@("Update-INVProcurementPortalPreferenceStatus")
@@ -230,6 +238,7 @@ $INV_SelectMap = @{
                "New-INVProcurementPortalPreference",
                "Remove-INVInvoiceUnit",
                "Remove-INVProcurementPortalPreference",
+               "Get-INVEinvoiceDocument",
                "Get-INVInvoicePDF",
                "Get-INVInvoiceUnit",
                "Get-INVProcurementPortalPreference",

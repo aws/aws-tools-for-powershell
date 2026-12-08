@@ -473,6 +473,7 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.SSO.dll',
         'AWSSDK.SSOAdmin.dll',
         'AWSSDK.SSOOIDC.dll',
+        'AWSSDK.Startups.dll',
         'AWSSDK.StepFunctions.dll',
         'AWSSDK.StorageGateway.dll',
         'AWSSDK.SupplyChain.dll',

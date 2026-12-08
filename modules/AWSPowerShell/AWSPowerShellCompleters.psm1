@@ -17687,8 +17687,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Test-CFNStack",
-               "Wait-CFNStack")
+               "Wait-CFNStack",
+               "Test-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18392,8 +18392,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18853,8 +18853,8 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
-               "Search-CSDDocument",
+    "Select"=@("Search-CSDDocument",
+               "Get-CSDSuggestion",
                "Write-CSDDocument")
 }
 
@@ -34260,12 +34260,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTable",
                "ConvertFrom-DDBItem",
-               "New-DDBTableSchema",
+               "New-DDBTable",
                "Add-DDBKeySchema",
+               "Add-DDBIndexSchema",
                "ConvertTo-DDBItem",
-               "Add-DDBIndexSchema")
+               "New-DDBTableSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37321,8 +37321,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2InstanceMetadata",
-               "Get-EC2PasswordData")
+               "Get-EC2PasswordData",
+               "Get-EC2InstanceMetadata")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -42277,7 +42277,7 @@ $EVS_Completers = {
         # Amazon.Evs.InstanceType
         "New-EVSEnvironmentHost/Host_InstanceType"
         {
-            $v = "i4i.metal","i7i.metal-24xl","i7i.metal-48xl","r7i.metal-24xl","r7i.metal-48xl"
+            $v = "i4i.metal","i7i.metal-24xl","i7i.metal-48xl","i7ie.metal-24xl","r7i.metal-24xl","r7i.metal-48xl"
             break
         }
 
@@ -45441,8 +45441,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Read-GLCJobOutput",
-               "Write-GLCArchive")
+               "Write-GLCArchive",
+               "Read-GLCJobOutput")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -50249,6 +50249,13 @@ $INV_Completers = {
             break
         }
 
+        # Amazon.Invoicing.DocumentFormat
+        "Get-INVEinvoiceDocument/DocumentFormat"
+        {
+            $v = "CXML_1_2","UBL_2_1"
+            break
+        }
+
         # Amazon.Invoicing.ListInvoiceSummariesResourceType
         "Get-INVInvoiceSummaryList/Selector_ResourceType"
         {
@@ -50259,7 +50266,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","SAP_BUSINESS_NETWORK","ZIP"
+            $v = "COUPA","CUSTOM","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 
@@ -50311,6 +50318,7 @@ $INV_Completers = {
 
 $INV_map = @{
     "BuyerDomain"=@("New-INVProcurementPortalPreference")
+    "DocumentFormat"=@("Get-INVEinvoiceDocument")
     "EinvoiceDeliveryPreference_ConnectionTestingMethod"=@("New-INVProcurementPortalPreference","Write-INVProcurementPortalPreference")
     "EinvoiceDeliveryPreference_Protocol"=@("New-INVProcurementPortalPreference","Write-INVProcurementPortalPreference")
     "EinvoiceDeliveryPreferenceStatus"=@("Update-INVProcurementPortalPreferenceStatus")
@@ -50378,6 +50386,7 @@ $INV_SelectMap = @{
                "New-INVProcurementPortalPreference",
                "Remove-INVInvoiceUnit",
                "Remove-INVProcurementPortalPreference",
+               "Get-INVEinvoiceDocument",
                "Get-INVInvoicePDF",
                "Get-INVInvoiceUnit",
                "Get-INVProcurementPortalPreference",
@@ -83821,6 +83830,25 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.EnablementStatus
+        {
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_FailureModeFindingSeverity_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_FailureModeFindingSeverity_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_FailureModeAssessment_PolicyAchievability_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_FailureModeAssessment_PolicyAchievability_Status") -Or
+            ($_ -eq "Get-RH2ResilienceScore/Signals_ResilienceTesting_TestRunSuccessRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Signals_ResilienceTesting_TestRunSuccessRate_Status") -Or
+            ($_ -eq "Write-RH2ScoringConfiguration/Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Resiliencehubv2.FailureCategory
         "Get-RH2FailureModeFindingList/FailureCategory"
         {
@@ -83891,6 +83919,13 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.ScoringConfigurationScope
+        "Write-RH2ScoringConfiguration/Scope"
+        {
+            $v = "ACCOUNT","ORG_STANDARD"
+            break
+        }
+
         # Amazon.Resiliencehubv2.ServiceFunctionCriticality
         {
             ($_ -eq "New-RH2ServiceFunction/Criticality") -Or
@@ -83941,11 +83976,17 @@ $RH2_map = @{
     "MultiRegionDisasterRecoveryApproach"=@("Import-RH2Policy")
     "QueryRangeGranularity"=@("Get-RH2DependencyList")
     "ReportType"=@("Get-RH2ReportList","New-RH2Report")
+    "Scope"=@("Write-RH2ScoringConfiguration")
     "Severity"=@("Get-RH2FailureModeFindingList")
+    "Signals_FailureModeAssessment_FailureModeAssessmentRecency_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_FailureModeFindingResolutionRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_FailureModeFindingSeverity_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_FailureModeAssessment_PolicyAchievability_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
+    "Signals_ResilienceTesting_TestRunSuccessRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
     "SortBy"=@("Get-RH2FailureModeAssessmentList")
     "SortOrder"=@("Get-RH2FailureModeAssessmentList")
     "Source"=@("Get-RH2AssertionList")
-    "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding")
+    "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding","Write-RH2ScoringConfiguration")
     "Type"=@("Get-RH2InputSourceList","Get-RH2TestRunSourceList","Get-RH2TestSourceList")
 }
 
@@ -84022,6 +84063,8 @@ $RH2_SelectMap = @{
                "Get-RH2DependencyInsight",
                "Get-RH2FailureModeFinding",
                "Get-RH2Policy",
+               "Get-RH2ResilienceScore",
+               "Get-RH2ScoringConfiguration",
                "Get-RH2Service",
                "Get-RH2System",
                "Get-RH2Test",
@@ -84043,6 +84086,7 @@ $RH2_SelectMap = @{
                "Get-RH2ServiceEventList",
                "Get-RH2ServiceFunctionList",
                "Get-RH2ServiceList",
+               "Get-RH2ServiceScoreEventList",
                "Get-RH2ServiceTopologyEdgeList",
                "Get-RH2SystemEventList",
                "Get-RH2SystemList",
@@ -84056,6 +84100,7 @@ $RH2_SelectMap = @{
                "Get-RH2TestSourceList",
                "Get-RH2TestTemplateList",
                "Get-RH2UserJourneyList",
+               "Write-RH2ScoringConfiguration",
                "Write-RH2TestSource",
                "Start-RH2DependencyInsight",
                "Start-RH2FailureModeAssessment",
@@ -87037,18 +87082,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Write-S3Object",
+               "Copy-S3Object",
                "Get-S3PreSignedURL",
                "Remove-S3Bucket",
+               "Remove-S3MultipartUpload",
+               "Write-S3Object",
+               "Remove-S3Object",
+               "Mount-S3PSDrive",
+               "Dismount-S3PSDrive",
                "New-S3Bucket",
                "Get-S3MultipartUpload",
-               "Dismount-S3PSDrive",
                "Read-S3Object",
-               "Mount-S3PSDrive",
-               "Remove-S3Object",
-               "Test-S3Bucket",
-               "Copy-S3Object",
-               "Remove-S3MultipartUpload")
+               "Test-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -97035,6 +97080,61 @@ $SSO_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $SSO_SelectCompleters $SSO_SelectMap
+# Argument completions for service Startups
+
+
+$STUP_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.STUP.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$STUP_SelectMap = @{
+    "Select"=@("Get-STUPSpendSummary")
+}
+
+_awsArgumentCompleterRegistration $STUP_SelectCompleters $STUP_SelectMap
 # Argument completions for service AWS Step Functions
 
 
@@ -104642,6 +104742,44 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -104681,41 +104819,3 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

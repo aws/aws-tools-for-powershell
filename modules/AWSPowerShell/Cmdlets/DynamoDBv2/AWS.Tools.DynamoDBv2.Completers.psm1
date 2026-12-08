@@ -492,12 +492,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTable",
                "ConvertFrom-DDBItem",
-               "New-DDBTableSchema",
+               "New-DDBTable",
                "Add-DDBKeySchema",
+               "Add-DDBIndexSchema",
                "ConvertTo-DDBItem",
-               "Add-DDBIndexSchema")
+               "New-DDBTableSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap

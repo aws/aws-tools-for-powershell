@@ -36,6 +36,15 @@ namespace Amazon.PowerShell.Cmdlets.INV
     /// Creates a procurement portal preference configuration for e-invoice delivery and purchase
     /// order retrieval. This preference defines how invoices are delivered to a procurement
     /// portal and how purchase orders are retrieved.
+    /// </para><para>
+    /// A <c>CUSTOM</c> preference doesn't connect to a procurement portal. When Amazon Web
+    /// Services issues an e-invoice that matches the preference, Amazon Web Services sends
+    /// an <c>Einvoice Issued</c> event to the default Amazon EventBridge event bus in your
+    /// account in the US East (N. Virginia) Region. A <c>CUSTOM</c> preference supports e-invoice
+    /// delivery only. Some required members don't apply to <c>CUSTOM</c> and take placeholder
+    /// values, as described for each member. A <c>CUSTOM</c> preference doesn't support Marketplace
+    /// PunchOut. If you set <c>MarketplacePunchOutEnabled</c> to <c>true</c> or specify <c>MarketplacePunchOutPreference</c>,
+    /// the request fails with a <c>ValidationException</c>.
     /// </para>
     /// </summary>
     [Cmdlet("New", "INVProcurementPortalPreference", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -66,7 +75,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter BuyerDomain
         /// <summary>
         /// <para>
-        /// <para>The domain identifier for the buyer in the procurement portal.</para>
+        /// <para>The domain identifier for the buyer in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>NetworkID</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -94,7 +104,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter BuyerIdentifier
         /// <summary>
         /// <para>
-        /// <para>The unique identifier for the buyer in the procurement portal. </para>
+        /// <para>The unique identifier for the buyer in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, specify a label of your choice, without spaces.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -121,7 +132,10 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter EinvoiceDeliveryPreference_ConnectionTestingMethod
         /// <summary>
         /// <para>
-        /// <para>The method to use for testing the connection to the procurement portal.</para>
+        /// <para>The method to use for testing the connection to the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>PROD_ENV_DOLLAR_TEST</c>; <c>TEST_ENV_REPLAY_TEST</c>
+        /// isn't supported. Amazon Web Services sends one test event with the e-invoice ID <c>TEST-EINVOICE</c>
+        /// instead.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -133,7 +147,9 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>List of contact information for portal administrators and technical contacts responsible
-        /// for the e-invoice integration.</para><para />
+        /// for the e-invoice integration. Specify exactly one contact when <c>EinvoiceDeliveryEnabled</c>
+        /// or <c>PurchaseOrderRetrievalEnabled</c> is <c>true</c>, for every procurement portal
+        /// except <c>CUSTOM</c>. For a <c>CUSTOM</c> preference, omit this member.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -141,14 +157,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyCollection]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         [Alias("Contacts")]
         public Amazon.Invoicing.Model.Contact[] Contact { get; set; }
         #endregion
@@ -166,7 +175,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter EinvoiceDeliveryPreference_EinvoiceDeliveryAttachmentType
         /// <summary>
         /// <para>
-        /// <para>The types of attachments to include with the e-invoice delivery.</para><para />
+        /// <para>The types of attachments to include with the e-invoice delivery. Not supported for
+        /// a <c>CUSTOM</c> preference.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -182,7 +192,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter EinvoiceDeliveryPreference_EinvoiceDeliveryDocumentType
         /// <summary>
         /// <para>
-        /// <para>The types of e-invoice documents to be delivered.</para><para />
+        /// <para>The types of e-invoice documents to be delivered. A <c>CUSTOM</c> preference doesn't
+        /// support <c>AWS_REQUEST_FOR_PAYMENT</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -219,7 +230,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>Indicates whether e-invoice delivery is enabled for this procurement portal preference.
-        /// Set to true to enable e-invoice delivery, false to disable.</para>
+        /// Set to true to enable e-invoice delivery, false to disable. A <c>CUSTOM</c> preference
+        /// sends events only when this is <c>true</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -264,7 +276,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>The endpoint URL where e-invoices will be delivered to the procurement portal. Must
-        /// be a valid HTTPS URL.</para>
+        /// be a valid HTTPS URL. Not supported for a <c>CUSTOM</c> preference.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -284,7 +296,9 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter ProcurementPortalName
         /// <summary>
         /// <para>
-        /// <para>The name of the procurement portal.</para>
+        /// <para>The name of the procurement portal. Valid values:</para><ul><li><para><c>SAP_BUSINESS_NETWORK</c>: Deliver e-invoices to SAP Business Network.</para></li><li><para><c>COUPA</c>: Deliver e-invoices to Coupa.</para></li><li><para><c>CUSTOM</c>: Receive an Amazon EventBridge event for each matching e-invoice instead
+        /// of delivering e-invoices to a procurement portal. After you create the preference,
+        /// Amazon Web Services sends one test event with the e-invoice ID <c>TEST-EINVOICE</c>.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -302,7 +316,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>The shared secret or authentication credential used to establish secure communication
-        /// with the procurement portal. This value must be encrypted at rest.</para>
+        /// with the procurement portal. This value must be encrypted at rest. Not supported for
+        /// a <c>CUSTOM</c> preference.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -324,7 +339,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>The communication protocol to use for e-invoice delivery. The value depends on the
-        /// portal:</para><ul><li><para>For Zip, use Universal Business Language (<c>UBL</c>).</para></li><li><para>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</para></li></ul>
+        /// portal:</para><ul><li><para>For Zip, use Universal Business Language (<c>UBL</c>).</para></li><li><para>For <c>CUSTOM</c>, this is a placeholder. Set it to <c>CXML</c>.</para></li><li><para>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -335,7 +350,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter EinvoiceDeliveryPreference_PurchaseOrderDataSource
         /// <summary>
         /// <para>
-        /// <para>The sources of purchase order data to use for e-invoice generation and delivery.</para><para />
+        /// <para>The sources of purchase order data to use for e-invoice generation and delivery. A
+        /// <c>CUSTOM</c> preference doesn't support an entry for <c>AWS_REQUEST_FOR_PAYMENT</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -352,7 +368,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>Indicates whether purchase order retrieval is enabled for this procurement portal
-        /// preference. Set to true to enable PO retrieval, false to disable.</para>
+        /// preference. Set to true to enable PO retrieval, false to disable. Must be <c>false</c>
+        /// for a <c>CUSTOM</c> preference.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -401,7 +418,8 @@ namespace Amazon.PowerShell.Cmdlets.INV
         #region Parameter SupplierDomain
         /// <summary>
         /// <para>
-        /// <para>The domain identifier for the supplier in the procurement portal.</para>
+        /// <para>The domain identifier for the supplier in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>NetworkID</c>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -430,7 +448,7 @@ namespace Amazon.PowerShell.Cmdlets.INV
         /// <summary>
         /// <para>
         /// <para>Specifies the supplier identifier in the procurement portal. The value depends on
-        /// the portal:</para><ul><li><para>For Coupa, specify a free-form value.</para></li><li><para>For all other portals, call <c>ListProcurementPortals</c> to get the portal identifier,
+        /// the portal:</para><ul><li><para>For Coupa, specify a free-form value.</para></li><li><para>For <c>CUSTOM</c>, this is a placeholder. Set it to <c>AWS</c>.</para></li><li><para>For all other portals, call <c>ListProcurementPortals</c> to get the portal identifier,
         /// and then call <c>ListProcurementPortalSuppliers</c>. Use the exact <c>SupplierIdentifier</c>
         /// that the operation returns for the appropriate environment.</para></li></ul>
         /// </para>
@@ -540,12 +558,6 @@ namespace Amazon.PowerShell.Cmdlets.INV
             {
                 context.Contact = new List<Amazon.Invoicing.Model.Contact>(this.Contact);
             }
-            #if MODULAR
-            if (this.Contact == null && ParameterWasBound(nameof(this.Contact)))
-            {
-                WriteWarning("You are passing $null as a value for parameter Contact which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
             context.EinvoiceDeliveryEmail = this.EinvoiceDeliveryEmail;
             context.EinvoiceDeliveryEnabled = this.EinvoiceDeliveryEnabled;
             #if MODULAR

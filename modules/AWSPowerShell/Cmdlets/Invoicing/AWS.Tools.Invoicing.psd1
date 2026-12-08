@@ -90,6 +90,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Add-INVResourceTag', 
         'Confirm-INVProcurementPortalValidation', 
         'Get-INVBatchInvoiceProfile', 
+        'Get-INVEinvoiceDocument', 
         'Get-INVInvoicePDF', 
         'Get-INVInvoiceSummaryList', 
         'Get-INVInvoiceUnit', 

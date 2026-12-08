@@ -40,6 +40,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetEinvoiceDocument" OutputProperty="*" Verb="Get" Noun="EinvoiceDocument" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetInvoicePDF" OutputProperty="InvoicePDF" Verb="Get" Noun="InvoicePDF" PipelineParameter="InvoiceId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />

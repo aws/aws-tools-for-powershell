@@ -99,13 +99,16 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-RH2PolicyEventList', 
         'Get-RH2PolicyList', 
         'Get-RH2ReportList', 
+        'Get-RH2ResilienceScore', 
         'Get-RH2ResolvedTestRunTargetResourceList', 
         'Get-RH2ResourceList', 
         'Get-RH2ResourceTag', 
+        'Get-RH2ScoringConfiguration', 
         'Get-RH2Service', 
         'Get-RH2ServiceEventList', 
         'Get-RH2ServiceFunctionList', 
         'Get-RH2ServiceList', 
+        'Get-RH2ServiceScoreEventList', 
         'Get-RH2ServiceTopologyEdgeList', 
         'Get-RH2System', 
         'Get-RH2SystemEventList', 
@@ -159,6 +162,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-RH2System', 
         'Update-RH2Test', 
         'Update-RH2UserJourney', 
+        'Write-RH2ScoringConfiguration', 
         'Write-RH2TestSource')
 
     # Variables to export from this module

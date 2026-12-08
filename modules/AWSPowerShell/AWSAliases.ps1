@@ -19783,6 +19783,7 @@ Set-Alias -Name Delete-INVInvoiceUnit -Value Remove-INVInvoiceUnit
 Set-Alias -Name INV-DeleteInvoiceUnit -Value Remove-INVInvoiceUnit
 Set-Alias -Name Delete-INVProcurementPortalPreference -Value Remove-INVProcurementPortalPreference
 Set-Alias -Name INV-DeleteProcurementPortalPreference -Value Remove-INVProcurementPortalPreference
+Set-Alias -Name INV-GetEinvoiceDocument -Value Get-INVEinvoiceDocument
 Set-Alias -Name INV-GetInvoicePDF -Value Get-INVInvoicePDF
 Set-Alias -Name INV-GetInvoiceUnit -Value Get-INVInvoiceUnit
 Set-Alias -Name INV-GetProcurementPortalPreference -Value Get-INVProcurementPortalPreference
@@ -32095,6 +32096,8 @@ Set-Alias -Name Get-RH2DependencyInsights -Value Get-RH2DependencyInsight
 Set-Alias -Name RH2-GetDependencyInsights -Value Get-RH2DependencyInsight
 Set-Alias -Name RH2-GetFailureModeFinding -Value Get-RH2FailureModeFinding
 Set-Alias -Name RH2-GetPolicy -Value Get-RH2Policy
+Set-Alias -Name RH2-GetResilienceScore -Value Get-RH2ResilienceScore
+Set-Alias -Name RH2-GetScoringConfiguration -Value Get-RH2ScoringConfiguration
 Set-Alias -Name RH2-GetService -Value Get-RH2Service
 Set-Alias -Name RH2-GetSystem -Value Get-RH2System
 Set-Alias -Name RH2-GetTest -Value Get-RH2Test
@@ -32142,6 +32145,9 @@ Set-Alias -Name RH2-ListServiceFunctions -Value Get-RH2ServiceFunctionList
 Set-Alias -Name List-RH2Services -Value Get-RH2ServiceList
 Set-Alias -Name List-RH2ServiceList -Value Get-RH2ServiceList
 Set-Alias -Name RH2-ListServices -Value Get-RH2ServiceList
+Set-Alias -Name List-RH2ServiceScoreEvents -Value Get-RH2ServiceScoreEventList
+Set-Alias -Name List-RH2ServiceScoreEventList -Value Get-RH2ServiceScoreEventList
+Set-Alias -Name RH2-ListServiceScoreEvents -Value Get-RH2ServiceScoreEventList
 Set-Alias -Name List-RH2ServiceTopologyEdges -Value Get-RH2ServiceTopologyEdgeList
 Set-Alias -Name List-RH2ServiceTopologyEdgeList -Value Get-RH2ServiceTopologyEdgeList
 Set-Alias -Name RH2-ListServiceTopologyEdges -Value Get-RH2ServiceTopologyEdgeList
@@ -32179,6 +32185,8 @@ Set-Alias -Name RH2-ListTestTemplates -Value Get-RH2TestTemplateList
 Set-Alias -Name List-RH2UserJourneys -Value Get-RH2UserJourneyList
 Set-Alias -Name List-RH2UserJourneyList -Value Get-RH2UserJourneyList
 Set-Alias -Name RH2-ListUserJourneys -Value Get-RH2UserJourneyList
+Set-Alias -Name Put-RH2ScoringConfiguration -Value Write-RH2ScoringConfiguration
+Set-Alias -Name RH2-PutScoringConfiguration -Value Write-RH2ScoringConfiguration
 Set-Alias -Name Put-RH2TestSources -Value Write-RH2TestSource
 Set-Alias -Name Put-RH2TestSource -Value Write-RH2TestSource
 Set-Alias -Name RH2-PutTestSources -Value Write-RH2TestSource
@@ -36979,6 +36987,7 @@ Set-Alias -Name SSO-ListAccounts -Value Get-SSOAccountList
 Set-Alias -Name Logout-SSO -Value Close-SSOSession
 Set-Alias -Name Logout-SSOSession -Value Close-SSOSession
 Set-Alias -Name SSO-Logout -Value Close-SSOSession
+Set-Alias -Name STUP-GetSpendSummary -Value Get-STUPSpendSummary
 Set-Alias -Name Create-SFNActivity -Value New-SFNActivity
 Set-Alias -Name SFN-CreateActivity -Value New-SFNActivity
 Set-Alias -Name Create-SFNStateMachineAlias -Value New-SFNStateMachineAlias
