@@ -1,3 +1,0 @@
-﻿# Proton
-
-Export-ModuleMember -Alias *

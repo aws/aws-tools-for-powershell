@@ -845,9 +845,6 @@
     <Reference Include="AWSSDK.LocationService">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.LocationService.dll</HintPath>
     </Reference>
-    <Reference Include="AWSSDK.LookoutEquipment">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.LookoutEquipment.dll</HintPath>
-    </Reference>
     <Reference Include="AWSSDK.MachineLearning">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.MachineLearning.dll</HintPath>
     </Reference>
@@ -1090,9 +1087,6 @@
     </Reference>
     <Reference Include="AWSSDK.PrometheusService">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.PrometheusService.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.Proton">
-      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.Proton.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.QApps">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.QApps.dll</HintPath>
@@ -2213,9 +2207,6 @@
     <Reference Include="AWSSDK.LocationService">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.LocationService.dll</HintPath>
     </Reference>
-    <Reference Include="AWSSDK.LookoutEquipment">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.LookoutEquipment.dll</HintPath>
-    </Reference>
     <Reference Include="AWSSDK.MachineLearning">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.MachineLearning.dll</HintPath>
     </Reference>
@@ -2458,9 +2449,6 @@
     </Reference>
     <Reference Include="AWSSDK.PrometheusService">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.PrometheusService.dll</HintPath>
-    </Reference>
-    <Reference Include="AWSSDK.Proton">
-      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.Proton.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.QApps">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.QApps.dll</HintPath>

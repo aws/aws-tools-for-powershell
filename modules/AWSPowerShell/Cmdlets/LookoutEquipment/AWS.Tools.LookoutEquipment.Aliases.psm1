@@ -1,3 +1,0 @@
-﻿# LookoutEquipment
-
-Export-ModuleMember -Alias *
