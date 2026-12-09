@@ -84,8 +84,7 @@ namespace Amazon.PowerShell.Cmdlets.EMI
         #region Parameter Sport
         /// <summary>
         /// <para>
-        /// <para>The sport to search for fixtures. Valid values: basketball (search for basketball
-        /// fixtures), american-football (search for american-football fixtures). </para>
+        /// <para>The sport to search for fixtures. Valid values: </para><ul><li><para>basketball</para></li><li><para>american-football</para></li><li><para>ice-hockey</para></li><li><para>soccer</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR

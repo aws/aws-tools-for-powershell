@@ -30,7 +30,11 @@ using Amazon.SecurityIR.Model;
 namespace Amazon.PowerShell.Cmdlets.SecurityIR
 {
     /// <summary>
-    /// Returns finding-lifecycle metrics for a membership over a date range.
+    /// Returns finding-lifecycle metrics for a membership over a specified date range. This
+    /// read-only operation provides aggregate counts that describe how security findings
+    /// progressed through the finding lifecycle, from ingestion through triage, investigation,
+    /// and escalation, including false-positive, true-positive, and in-progress counts. The
+    /// metrics are scoped to a single membership and to a day-aligned UTC date range.
     /// </summary>
     [Cmdlet("Get", "SecurityIRFindingMetric")]
     [OutputType("Amazon.SecurityIR.Model.GetFindingMetricsResponse")]
@@ -47,7 +51,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter EndDate
         /// <summary>
         /// <para>
-        /// The end of the day-aligned UTC window, inclusive.
+        /// <para>The end of the date range to retrieve metrics for. This value is the end of a day-aligned
+        /// UTC window and is inclusive.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -63,7 +68,7 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter MembershipId
         /// <summary>
         /// <para>
-        /// The membership ID to retrieve metrics for.
+        /// <para>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -80,7 +85,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter StartDate
         /// <summary>
         /// <para>
-        /// The start of the day-aligned UTC window, inclusive.
+        /// <para>The start of the date range to retrieve metrics for. This value is the beginning of
+        /// a day-aligned UTC window and is inclusive.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

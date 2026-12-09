@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Update", "MMGRRelay", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager UpdateRelay API operation.", Operation = new[] {"UpdateRelay"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateRelayResponse))]
+    [AWSCmdlet("Calls the MailManager UpdateRelay API operation.", Operation = new[] {"UpdateRelay"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateRelayResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.UpdateRelayResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.UpdateRelayResponse) be returned by specifying '-Select *'."
@@ -267,7 +267,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.UpdateRelayResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.UpdateRelayRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "UpdateRelay");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "UpdateRelay");
             try
             {
                 return client.UpdateRelayAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

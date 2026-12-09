@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Remove", "MMGRAddonSubscription", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager DeleteAddonSubscription API operation.", Operation = new[] {"DeleteAddonSubscription"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteAddonSubscriptionResponse))]
+    [AWSCmdlet("Calls the MailManager DeleteAddonSubscription API operation.", Operation = new[] {"DeleteAddonSubscription"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteAddonSubscriptionResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.DeleteAddonSubscriptionResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.DeleteAddonSubscriptionResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.DeleteAddonSubscriptionResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.DeleteAddonSubscriptionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "DeleteAddonSubscription");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "DeleteAddonSubscription");
             try
             {
                 return client.DeleteAddonSubscriptionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

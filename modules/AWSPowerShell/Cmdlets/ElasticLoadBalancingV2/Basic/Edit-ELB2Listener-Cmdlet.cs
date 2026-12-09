@@ -209,7 +209,11 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         /// <summary>
         /// <para>
         /// <para>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers
-        /// are supported.</para><para>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security
+        /// are supported.</para><para>We recommend <c>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</c>, which supports TLS
+        /// 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information
+        /// about post-quantum cryptography, see <a href="http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/">Migrating
+        /// to quantum-resistant cryptography</a> on the Amazon Web Services website.</para><ul><li><para>If you need a FIPS security policy, we recommend <c>ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09</c>.</para></li><li><para>[Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend
+        /// <c>ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07</c>.</para></li></ul><para>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security
         /// policies</a> in the <i>Application Load Balancers Guide</i> or <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security
         /// policies</a> in the <i>Network Load Balancers Guide</i>.</para>
         /// </para>

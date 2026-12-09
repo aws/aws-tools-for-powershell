@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTPrefetchSchedule")]
     [OutputType("Amazon.MediaTailor.Model.GetPrefetchScheduleResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor GetPrefetchSchedule API operation.", Operation = new[] {"GetPrefetchSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetPrefetchScheduleResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor GetPrefetchSchedule API operation.", Operation = new[] {"GetPrefetchSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetPrefetchScheduleResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.GetPrefetchScheduleResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.GetPrefetchScheduleResponse object containing multiple properties."
     )]
@@ -187,7 +187,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.GetPrefetchScheduleResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.GetPrefetchScheduleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "GetPrefetchSchedule");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "GetPrefetchSchedule");
             try
             {
                 return client.GetPrefetchScheduleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

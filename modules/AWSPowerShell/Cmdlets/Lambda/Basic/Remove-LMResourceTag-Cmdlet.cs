@@ -31,7 +31,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
 {
     /// <summary>
     /// Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-    /// from a function, event source mapping, or code signing configuration.
+    /// from a function, event source mapping, code signing configuration, capacity provider,
+    /// network connector, customer-managed runtime, or layer.
     /// </summary>
     [Cmdlet("Remove", "LMResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
@@ -49,7 +50,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
         #region Parameter Resource
         /// <summary>
         /// <para>
-        /// <para>The resource's Amazon Resource Name (ARN).</para>
+        /// <para>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing
+        /// tags from versions or aliases, for example function versions or function aliases.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("New", "MMGRRelay", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager CreateRelay API operation.", Operation = new[] {"CreateRelay"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateRelayResponse))]
+    [AWSCmdlet("Calls the MailManager CreateRelay API operation.", Operation = new[] {"CreateRelay"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateRelayResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.CreateRelayResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.CreateRelayResponse) can be returned by specifying '-Select *'."
@@ -319,7 +319,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.CreateRelayResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.CreateRelayRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "CreateRelay");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "CreateRelay");
             try
             {
                 return client.CreateRelayAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

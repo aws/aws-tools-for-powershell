@@ -28,7 +28,7 @@ using Amazon.MediaTailor.Model;
 
 namespace Amazon.PowerShell.Cmdlets.EMT
 {
-    [AWSClientCmdlet("AWS Elemental MediaTailor", "EMT", "2018-04-23", "MediaTailor")]
+    [AWSClientCmdlet("AWS MediaTailor", "EMT", "2018-04-23", "MediaTailor")]
     public abstract partial class AmazonMediaTailorClientCmdlet : ServiceCmdlet
     {
         protected IAmazonMediaTailor Client { get; private set; }

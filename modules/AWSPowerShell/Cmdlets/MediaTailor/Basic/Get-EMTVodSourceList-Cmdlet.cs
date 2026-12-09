@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTVodSourceList")]
     [OutputType("Amazon.MediaTailor.Model.VodSource")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor ListVodSources API operation.", Operation = new[] {"ListVodSources"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ListVodSourcesResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor ListVodSources API operation.", Operation = new[] {"ListVodSources"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ListVodSourcesResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.VodSource or Amazon.MediaTailor.Model.ListVodSourcesResponse",
         "This cmdlet returns a collection of Amazon.MediaTailor.Model.VodSource objects.",
         "The service call response (type Amazon.MediaTailor.Model.ListVodSourcesResponse) can be returned by specifying '-Select *'."
@@ -233,7 +233,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.ListVodSourcesResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.ListVodSourcesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "ListVodSources");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "ListVodSources");
             try
             {
                 return client.ListVodSourcesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

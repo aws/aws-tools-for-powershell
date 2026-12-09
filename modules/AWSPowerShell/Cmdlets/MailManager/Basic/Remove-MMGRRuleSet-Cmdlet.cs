@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Remove", "MMGRRuleSet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager DeleteRuleSet API operation.", Operation = new[] {"DeleteRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteRuleSetResponse))]
+    [AWSCmdlet("Calls the MailManager DeleteRuleSet API operation.", Operation = new[] {"DeleteRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteRuleSetResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.DeleteRuleSetResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.DeleteRuleSetResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.DeleteRuleSetResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.DeleteRuleSetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "DeleteRuleSet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "DeleteRuleSet");
             try
             {
                 return client.DeleteRuleSetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

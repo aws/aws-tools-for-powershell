@@ -75,7 +75,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter CaseMetadata
         /// <summary>
         /// <para>
-        /// <para>Update the case request with case metadata</para><para />
+        /// <para>Metadata entries to update for the case. This allows you to modify custom key-value
+        /// pairs associated with the case for organizational and tracking purposes.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

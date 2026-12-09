@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTAlertList")]
     [OutputType("Amazon.MediaTailor.Model.Alert")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor ListAlerts API operation.", Operation = new[] {"ListAlerts"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ListAlertsResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor ListAlerts API operation.", Operation = new[] {"ListAlerts"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ListAlertsResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.Alert or Amazon.MediaTailor.Model.ListAlertsResponse",
         "This cmdlet returns a collection of Amazon.MediaTailor.Model.Alert objects.",
         "The service call response (type Amazon.MediaTailor.Model.ListAlertsResponse) can be returned by specifying '-Select *'."
@@ -232,7 +232,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.ListAlertsResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.ListAlertsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "ListAlerts");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "ListAlerts");
             try
             {
                 return client.ListAlertsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

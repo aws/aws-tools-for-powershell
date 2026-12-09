@@ -31,7 +31,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
 {
     /// <summary>
     /// Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-    /// to a function, event source mapping, or code signing configuration.
+    /// to a function, event source mapping, code signing configuration, capacity provider,
+    /// network connector, customer-managed runtime, or layer.
     /// </summary>
     [Cmdlet("Add", "LMResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -49,7 +50,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
         #region Parameter Resource
         /// <summary>
         /// <para>
-        /// <para>The resource's Amazon Resource Name (ARN).</para>
+        /// <para>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags
+        /// to versions or aliases, for example function versions or function aliases.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

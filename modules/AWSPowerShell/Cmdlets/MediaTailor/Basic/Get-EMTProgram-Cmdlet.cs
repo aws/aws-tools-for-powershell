@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTProgram")]
     [OutputType("Amazon.MediaTailor.Model.DescribeProgramResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor DescribeProgram API operation.", Operation = new[] {"DescribeProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DescribeProgramResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor DescribeProgram API operation.", Operation = new[] {"DescribeProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DescribeProgramResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.DescribeProgramResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.DescribeProgramResponse object containing multiple properties."
     )]
@@ -182,7 +182,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.DescribeProgramResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.DescribeProgramRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "DescribeProgram");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "DescribeProgram");
             try
             {
                 return client.DescribeProgramAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

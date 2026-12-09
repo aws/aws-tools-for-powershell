@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Remove", "MMGRMemberFromAddressList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager DeregisterMemberFromAddressList API operation.", Operation = new[] {"DeregisterMemberFromAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeregisterMemberFromAddressListResponse))]
+    [AWSCmdlet("Calls the MailManager DeregisterMemberFromAddressList API operation.", Operation = new[] {"DeregisterMemberFromAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeregisterMemberFromAddressListResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.DeregisterMemberFromAddressListResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.DeregisterMemberFromAddressListResponse) be returned by specifying '-Select *'."
@@ -197,7 +197,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.DeregisterMemberFromAddressListResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.DeregisterMemberFromAddressListRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "DeregisterMemberFromAddressList");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "DeregisterMemberFromAddressList");
             try
             {
                 return client.DeregisterMemberFromAddressListAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

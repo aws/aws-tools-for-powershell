@@ -159,6 +159,8 @@ $SES2_Completers = {
             ($_ -eq "New-SES2ConfigurationSet/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "Write-SES2ConfigurationSetVdmOption/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "New-SES2ConfigurationSet/SuppressionOptions_ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
+            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
+            ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
             ($_ -eq "Write-SES2AccountSuppressionAttribute/ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "Write-SES2ConfigurationSetSuppressionOption/ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "Write-SES2AccountVdmAttribute/VdmAttributes_VdmEnabled")
@@ -171,7 +173,8 @@ $SES2_Completers = {
         # Amazon.SimpleEmailV2.HttpsPolicy
         {
             ($_ -eq "Write-SES2ConfigurationSetTrackingOption/HttpsPolicy") -Or
-            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_HttpsPolicy")
+            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_HttpsPolicy") -Or
+            ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_HttpsPolicy")
         }
         {
             $v = "OPTIONAL","REQUIRE","REQUIRE_OPEN_ONLY"
@@ -363,7 +366,8 @@ $SES2_map = @{
     "SuppressionOptions_ValidationOptions_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("New-SES2ConfigurationSet")
     "SuppressionScope"=@("Write-SES2ConfigurationSetSuppressionOption","Write-SES2TenantSuppressionAttribute")
     "TlsPolicy"=@("Write-SES2ConfigurationSetDeliveryOption")
-    "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet")
+    "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
+    "TrackingOptions_MessageThreading_Status"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
     "ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationAttributes_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationOptions_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2ConfigurationSetSuppressionOption")

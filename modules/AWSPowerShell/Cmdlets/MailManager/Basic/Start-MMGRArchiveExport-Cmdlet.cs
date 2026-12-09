@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Start", "MMGRArchiveExport", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager StartArchiveExport API operation.", Operation = new[] {"StartArchiveExport"}, SelectReturnType = typeof(Amazon.MailManager.Model.StartArchiveExportResponse))]
+    [AWSCmdlet("Calls the MailManager StartArchiveExport API operation.", Operation = new[] {"StartArchiveExport"}, SelectReturnType = typeof(Amazon.MailManager.Model.StartArchiveExportResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.StartArchiveExportResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.StartArchiveExportResponse) can be returned by specifying '-Select *'."
@@ -368,7 +368,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.StartArchiveExportResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.StartArchiveExportRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "StartArchiveExport");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "StartArchiveExport");
             try
             {
                 return client.StartArchiveExportAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

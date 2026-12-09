@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("New", "MMGRAddonInstance", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager CreateAddonInstance API operation.", Operation = new[] {"CreateAddonInstance"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateAddonInstanceResponse))]
+    [AWSCmdlet("Calls the MailManager CreateAddonInstance API operation.", Operation = new[] {"CreateAddonInstance"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateAddonInstanceResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.CreateAddonInstanceResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.CreateAddonInstanceResponse) can be returned by specifying '-Select *'."
@@ -213,7 +213,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.CreateAddonInstanceResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.CreateAddonInstanceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "CreateAddonInstance");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "CreateAddonInstance");
             try
             {
                 return client.CreateAddonInstanceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

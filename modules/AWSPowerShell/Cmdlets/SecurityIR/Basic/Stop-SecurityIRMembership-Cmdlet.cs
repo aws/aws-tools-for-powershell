@@ -31,6 +31,11 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
 {
     /// <summary>
     /// Cancels an existing membership.
+    /// 
+    ///  <note><para>
+    /// When you cancel a membership, it will be closed immediately. You will lose access
+    /// to all membership features and services right away.
+    /// </para></note>
     /// </summary>
     [Cmdlet("Stop", "SecurityIRMembership", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
@@ -48,8 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter MembershipId
         /// <summary>
         /// <para>
-        /// <para>Required element used in combination with CancelMembershipRequest to identify the
-        /// membership ID to cancel. </para>
+        /// <para>The unique identifier of the membership to cancel.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

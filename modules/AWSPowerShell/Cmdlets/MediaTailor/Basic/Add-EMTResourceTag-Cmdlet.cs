@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Add", "EMTResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -216,7 +216,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.TagResourceResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

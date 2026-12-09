@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Write", "EMTFunction", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.PutFunctionResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor PutFunction API operation.", Operation = new[] {"PutFunction"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.PutFunctionResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor PutFunction API operation.", Operation = new[] {"PutFunction"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.PutFunctionResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.PutFunctionResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.PutFunctionResponse object containing multiple properties."
     )]
@@ -1621,7 +1621,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.PutFunctionResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.PutFunctionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "PutFunction");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "PutFunction");
             try
             {
                 return client.PutFunctionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

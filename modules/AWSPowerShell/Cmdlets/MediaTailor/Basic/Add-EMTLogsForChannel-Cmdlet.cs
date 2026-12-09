@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Add", "EMTLogsForChannel", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor ConfigureLogsForChannel API operation.", Operation = new[] {"ConfigureLogsForChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor ConfigureLogsForChannel API operation.", Operation = new[] {"ConfigureLogsForChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse object containing multiple properties."
     )]
@@ -206,7 +206,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.ConfigureLogsForChannelResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.ConfigureLogsForChannelRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "ConfigureLogsForChannel");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "ConfigureLogsForChannel");
             try
             {
                 return client.ConfigureLogsForChannelAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

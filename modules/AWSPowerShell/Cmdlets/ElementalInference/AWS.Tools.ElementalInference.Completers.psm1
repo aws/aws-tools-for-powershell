@@ -93,7 +93,7 @@ $EMI_Completers = {
         # Amazon.ElementalInference.DataSourceSport
         "Search-EMIFixture/Sport"
         {
-            $v = "american-football","basketball"
+            $v = "american-football","basketball","ice-hockey","soccer"
             break
         }
 

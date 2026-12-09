@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Stop", "MMGRArchiveExport", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager StopArchiveExport API operation.", Operation = new[] {"StopArchiveExport"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopArchiveExportResponse))]
+    [AWSCmdlet("Calls the MailManager StopArchiveExport API operation.", Operation = new[] {"StopArchiveExport"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopArchiveExportResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.StopArchiveExportResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.StopArchiveExportResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.StopArchiveExportResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.StopArchiveExportRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "StopArchiveExport");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "StopArchiveExport");
             try
             {
                 return client.StopArchiveExportAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

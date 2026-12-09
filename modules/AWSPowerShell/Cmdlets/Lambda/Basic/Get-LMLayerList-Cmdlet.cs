@@ -75,6 +75,24 @@ namespace Amazon.PowerShell.Cmdlets.LM
         public Amazon.Lambda.Runtime CompatibleRuntime { get; set; }
         #endregion
         
+        #region Parameter State
+        /// <summary>
+        /// <para>
+        /// <para>Filters the list by layer state. Use <c>None</c> to list only layers that have versions
+        /// but no layer resource. If you don't specify a state, the list includes every layer,
+        /// including layers that have versions but no layer resource.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("States")]
+        public System.String[] State { get; set; }
+        #endregion
+        
         #region Parameter Marker
         /// <summary>
         /// <para>
@@ -159,6 +177,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
                     " to the service to specify how many items should be returned by each service call.");
             }
             #endif
+            if (this.State != null)
+            {
+                context.State = new List<System.String>(this.State);
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -189,6 +211,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
             if (cmdletContext.MaxItem != null)
             {
                 request.MaxItems = AutoIterationHelpers.ConvertEmitLimitToServiceTypeInt32(cmdletContext.MaxItem.Value);
+            }
+            if (cmdletContext.State != null)
+            {
+                request.States = cmdletContext.State;
             }
             
             // Initialize loop variant and commence piping
@@ -252,6 +278,10 @@ namespace Amazon.PowerShell.Cmdlets.LM
             if (cmdletContext.CompatibleRuntime != null)
             {
                 request.CompatibleRuntime = cmdletContext.CompatibleRuntime;
+            }
+            if (cmdletContext.State != null)
+            {
+                request.States = cmdletContext.State;
             }
             
             // Initialize loop variants and commence piping
@@ -370,6 +400,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
             public Amazon.Lambda.Runtime CompatibleRuntime { get; set; }
             public System.String Marker { get; set; }
             public int? MaxItem { get; set; }
+            public List<System.String> State { get; set; }
             public System.Func<Amazon.Lambda.Model.ListLayersResponse, GetLMLayerListCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Layers;
         }

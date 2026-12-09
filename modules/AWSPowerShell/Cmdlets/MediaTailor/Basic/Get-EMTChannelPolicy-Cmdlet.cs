@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTChannelPolicy")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor GetChannelPolicy API operation.", Operation = new[] {"GetChannelPolicy"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetChannelPolicyResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor GetChannelPolicy API operation.", Operation = new[] {"GetChannelPolicy"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetChannelPolicyResponse))]
     [AWSCmdletOutput("System.String or Amazon.MediaTailor.Model.GetChannelPolicyResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MediaTailor.Model.GetChannelPolicyResponse) can be returned by specifying '-Select *'."
@@ -155,7 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.GetChannelPolicyResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.GetChannelPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "GetChannelPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "GetChannelPolicy");
             try
             {
                 return client.GetChannelPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

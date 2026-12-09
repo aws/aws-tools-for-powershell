@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRMemberOfAddressList")]
     [OutputType("Amazon.MailManager.Model.GetMemberOfAddressListResponse")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager GetMemberOfAddressList API operation.", Operation = new[] {"GetMemberOfAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetMemberOfAddressListResponse))]
+    [AWSCmdlet("Calls the MailManager GetMemberOfAddressList API operation.", Operation = new[] {"GetMemberOfAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetMemberOfAddressListResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.GetMemberOfAddressListResponse",
         "This cmdlet returns an Amazon.MailManager.Model.GetMemberOfAddressListResponse object containing multiple properties."
     )]
@@ -181,7 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.GetMemberOfAddressListResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.GetMemberOfAddressListRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "GetMemberOfAddressList");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "GetMemberOfAddressList");
             try
             {
                 return client.GetMemberOfAddressListAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

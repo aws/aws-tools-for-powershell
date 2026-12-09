@@ -209,6 +209,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeletePipelineExecutionArtifacts" OutputProperty="ArtifactsPersistenceStatus" Verb="Remove" Noun="PipelineExecutionArtifact" ShouldProcessTarget="PipelineExecutionId,PipelineName,WorkspaceName" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeletePortal" OutputProperty="PortalStatus" Verb="Remove" Noun="Portal" ShouldProcessTarget="PortalId" PipelineParameter="PortalId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -565,6 +569,10 @@
                 <Param Name="MultiLayerStorage_CustomerManagedS3Storage_RoleArn" NewName="CustomerManagedS3Storage_RoleArn" />
                 <Param Name="MultiLayerStorage_CustomerManagedS3Storage_S3ResourceArn" NewName="CustomerManagedS3Storage_S3ResourceArn" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RedrivePipelineExecution" OutputProperty="*" Verb="Restart" Noun="PipelineExecution" ShouldProcessTarget="PipelineExecutionId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StartPipelineExecution" OutputProperty="PipelineExecutionId" Verb="Start" Noun="PipelineExecution" ShouldProcessTarget="PipelineName,WorkspaceName" PipelineParameter="" NoPipelineParameter="true">

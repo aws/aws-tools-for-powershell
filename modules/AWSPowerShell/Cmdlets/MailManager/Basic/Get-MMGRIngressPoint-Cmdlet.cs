@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRIngressPoint")]
     [OutputType("Amazon.MailManager.Model.GetIngressPointResponse")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager GetIngressPoint API operation.", Operation = new[] {"GetIngressPoint"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetIngressPointResponse))]
+    [AWSCmdlet("Calls the MailManager GetIngressPoint API operation.", Operation = new[] {"GetIngressPoint"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetIngressPointResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.GetIngressPointResponse",
         "This cmdlet returns an Amazon.MailManager.Model.GetIngressPointResponse object containing multiple properties."
     )]
@@ -171,7 +171,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.GetIngressPointResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.GetIngressPointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "GetIngressPoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "GetIngressPoint");
             try
             {
                 return client.GetIngressPointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

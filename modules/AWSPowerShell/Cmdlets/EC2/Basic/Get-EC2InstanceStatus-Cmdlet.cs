@@ -44,6 +44,11 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </para></li><li><para><b>Application status checks</b> - Amazon EC2 reports application-level health status
     /// for instances, indicating whether applications running on the instance are functioning
     /// properly.
+    /// </para></li><li><para><b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that affect
+    /// the performance of accelerated computing instances without making the instance unreachable.
+    /// Performance status checks run only on supported accelerated instance types. For more
+    /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+    /// checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.
     /// </para></li><li><para><b>Scheduled events</b> - Amazon EC2 can schedule events (such as reboot, stop, or
     /// terminate) for your instances related to hardware issues, software updates, or system
     /// maintenance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html">Scheduled
@@ -107,7 +112,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// | <c>initializing</c> | <c>insufficient-data</c> | <c>not-applicable</c>).</para></li><li><para><c>attached-ebs-status.status</c> - The status of the attached EBS volume for the
         /// instance (<c>ok</c> | <c>impaired</c> | <c>initializing</c> | <c>insufficient-data</c>
         /// | <c>not-applicable</c>).</para></li><li><para><c>application-status.status</c> - The application status of the instance (<c>ok</c>
-        /// | <c>impaired</c> | <c>initializing</c> | <c>insufficient-data</c> | <c>not-applicable</c>).</para></li></ul><para />
+        /// | <c>impaired</c> | <c>initializing</c> | <c>insufficient-data</c> | <c>not-applicable</c>).</para></li><li><para><c>performance-status.status</c> - The performance status of the instance (<c>ok</c>
+        /// | <c>impaired</c> | <c>initializing</c> | <c>insufficient-data</c> | <c>not-applicable</c>).</para></li><li><para><c>performance-status.impaired-since</c> - The date and time when the performance
+        /// status became impaired (for example, <c>2014-09-15T17:15:20.000Z</c>).</para></li><li><para><c>performance-status.remediation</c> - The recommended action to remediate the impaired
+        /// instance, if one is available (for example, <c>reboot</c>).</para></li></ul><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

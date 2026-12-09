@@ -444,6 +444,7 @@ $LM_SelectMap = @{
                "New-LMEventSourceMapping",
                "Publish-LMFunction",
                "New-LMFunctionUrlConfig",
+               "New-LMLayer",
                "Remove-LMAlias",
                "Remove-LMCapacityProvider",
                "Remove-LMCodeSigningConfig",
@@ -454,6 +455,7 @@ $LM_SelectMap = @{
                "Remove-LMFunctionConcurrency",
                "Remove-LMFunctionEventInvokeConfig",
                "Remove-LMFunctionUrlConfig",
+               "Remove-LMLayer",
                "Remove-LMLayerVersion",
                "Remove-LMProvisionedConcurrencyConfig",
                "Remove-LMResourcePolicy",
@@ -473,6 +475,7 @@ $LM_SelectMap = @{
                "Get-LMFunctionRecursionConfig",
                "Get-LMFunctionScalingConfig",
                "Get-LMFunctionUrlConfig",
+               "Get-LMLayer",
                "Get-LMLayerVersion",
                "Get-LMLayerVersionByArn",
                "Get-LMLayerVersionPolicy",
@@ -524,7 +527,8 @@ $LM_SelectMap = @{
                "Update-LMFunctionCode",
                "Update-LMFunctionConfiguration",
                "Update-LMFunctionEventInvokeConfig",
-               "Update-LMFunctionUrlConfig")
+               "Update-LMFunctionUrlConfig",
+               "Update-LMLayer")
 }
 
 _awsArgumentCompleterRegistration $LM_SelectCompleters $LM_SelectMap

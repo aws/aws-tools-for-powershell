@@ -104,7 +104,8 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #region Parameter TrackingOptions_CustomRedirectDomain
         /// <summary>
         /// <para>
-        /// <para>The domain to use for tracking open and click events.</para>
+        /// <para>The domain to use for tracking open and click events. This value is optional when
+        /// you specify <c>MessageThreading</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -185,6 +186,43 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         public Amazon.SimpleEmailV2.FeatureStatus GuardianOptions_OptimizedSharedDelivery { get; set; }
         #endregion
         
+        #region Parameter TrackingOptions_MessageThreading_ReplyRuleSetArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the Mail Manager rule set that processes the replies
+        /// to your emails. The rule set must exist in your account, in the same Amazon Web Services
+        /// Region and partition as the configuration set. For example, <c>arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-wpdy6onuostm2jc5eluoqv61</c>.</para><para>You must specify this value when you create a configuration set that uses message
+        /// threading.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TrackingOptions_MessageThreading_ReplyRuleSetArn { get; set; }
+        #endregion
+        
+        #region Parameter TrackingOptions_MessageThreading_ReplyToDisplayName
+        /// <summary>
+        /// <para>
+        /// Amazon.SimpleEmailV2.Model.MessageThreading.ReplyToDisplayName
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TrackingOptions_MessageThreading_ReplyToDisplayName { get; set; }
+        #endregion
+        
+        #region Parameter TrackingOptions_MessageThreading_ReplyToLocalPartPrefix
+        /// <summary>
+        /// <para>
+        /// <para>The prefix of the local part of the <c>Reply-To</c> address that Amazon SES API v2
+        /// adds to your emails. Amazon SES API v2 adds a hyphen and a unique token after the
+        /// prefix. For example, the prefix <c>support</c> results in a local part such as <c>support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK</c>.</para><para>The prefix can have a maximum of 16 characters. It can contain letters (A-Z, a-z),
+        /// digits (0-9), hyphens (-), and underscores (_). It must start and end with a letter
+        /// or a digit. An empty value, or no value, means that the local part has the token only.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TrackingOptions_MessageThreading_ReplyToLocalPartPrefix { get; set; }
+        #endregion
+        
         #region Parameter ReputationOptions_ReputationMetricsEnabled
         /// <summary>
         /// <para>
@@ -245,6 +283,22 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.SimpleEmailV2.SignatureFormat")]
         public Amazon.SimpleEmailV2.SignatureFormat MessageSecurityOptions_SigningScheme_SmimeScheme_SignatureFormat { get; set; }
+        #endregion
+        
+        #region Parameter TrackingOptions_MessageThreading_Status
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether message threading is enabled for the configuration set. If the value
+        /// is <c>ENABLED</c>, Amazon SES API v2 applies message threading to the emails that
+        /// you send using the configuration set. If the value is <c>DISABLED</c>, Amazon SES
+        /// API v2 does not apply message threading, and removes any <c>X-SES-CONVERSATION-ID</c>
+        /// header from your emails. You must specify this value when you create a configuration
+        /// set that uses message threading.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.FeatureStatus")]
+        public Amazon.SimpleEmailV2.FeatureStatus TrackingOptions_MessageThreading_Status { get; set; }
         #endregion
         
         #region Parameter SuppressionOptions_SuppressedReason
@@ -388,6 +442,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             }
             context.TrackingOptions_CustomRedirectDomain = this.TrackingOptions_CustomRedirectDomain;
             context.TrackingOptions_HttpsPolicy = this.TrackingOptions_HttpsPolicy;
+            context.TrackingOptions_MessageThreading_ReplyRuleSetArn = this.TrackingOptions_MessageThreading_ReplyRuleSetArn;
+            context.TrackingOptions_MessageThreading_ReplyToDisplayName = this.TrackingOptions_MessageThreading_ReplyToDisplayName;
+            context.TrackingOptions_MessageThreading_ReplyToLocalPartPrefix = this.TrackingOptions_MessageThreading_ReplyToLocalPartPrefix;
+            context.TrackingOptions_MessageThreading_Status = this.TrackingOptions_MessageThreading_Status;
             context.DashboardOptions_EngagementMetric = this.DashboardOptions_EngagementMetric;
             context.GuardianOptions_OptimizedSharedDelivery = this.GuardianOptions_OptimizedSharedDelivery;
             
@@ -707,6 +765,61 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 request.TrackingOptions.HttpsPolicy = requestTrackingOptions_trackingOptions_HttpsPolicy;
                 requestTrackingOptionsIsNull = false;
             }
+            Amazon.SimpleEmailV2.Model.MessageThreading requestTrackingOptions_trackingOptions_MessageThreading = null;
+            
+             // populate MessageThreading
+            var requestTrackingOptions_trackingOptions_MessageThreadingIsNull = true;
+            requestTrackingOptions_trackingOptions_MessageThreading = new Amazon.SimpleEmailV2.Model.MessageThreading();
+            System.String requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyRuleSetArn = null;
+            if (cmdletContext.TrackingOptions_MessageThreading_ReplyRuleSetArn != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyRuleSetArn = cmdletContext.TrackingOptions_MessageThreading_ReplyRuleSetArn;
+            }
+            if (requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyRuleSetArn != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading.ReplyRuleSetArn = requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyRuleSetArn;
+                requestTrackingOptions_trackingOptions_MessageThreadingIsNull = false;
+            }
+            System.String requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToDisplayName = null;
+            if (cmdletContext.TrackingOptions_MessageThreading_ReplyToDisplayName != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToDisplayName = cmdletContext.TrackingOptions_MessageThreading_ReplyToDisplayName;
+            }
+            if (requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToDisplayName != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading.ReplyToDisplayName = requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToDisplayName;
+                requestTrackingOptions_trackingOptions_MessageThreadingIsNull = false;
+            }
+            System.String requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToLocalPartPrefix = null;
+            if (cmdletContext.TrackingOptions_MessageThreading_ReplyToLocalPartPrefix != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToLocalPartPrefix = cmdletContext.TrackingOptions_MessageThreading_ReplyToLocalPartPrefix;
+            }
+            if (requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToLocalPartPrefix != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading.ReplyToLocalPartPrefix = requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_ReplyToLocalPartPrefix;
+                requestTrackingOptions_trackingOptions_MessageThreadingIsNull = false;
+            }
+            Amazon.SimpleEmailV2.FeatureStatus requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_Status = null;
+            if (cmdletContext.TrackingOptions_MessageThreading_Status != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_Status = cmdletContext.TrackingOptions_MessageThreading_Status;
+            }
+            if (requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_Status != null)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading.Status = requestTrackingOptions_trackingOptions_MessageThreading_trackingOptions_MessageThreading_Status;
+                requestTrackingOptions_trackingOptions_MessageThreadingIsNull = false;
+            }
+             // determine if requestTrackingOptions_trackingOptions_MessageThreading should be set to null
+            if (requestTrackingOptions_trackingOptions_MessageThreadingIsNull)
+            {
+                requestTrackingOptions_trackingOptions_MessageThreading = null;
+            }
+            if (requestTrackingOptions_trackingOptions_MessageThreading != null)
+            {
+                request.TrackingOptions.MessageThreading = requestTrackingOptions_trackingOptions_MessageThreading;
+                requestTrackingOptionsIsNull = false;
+            }
              // determine if request.TrackingOptions should be set to null
             if (requestTrackingOptionsIsNull)
             {
@@ -844,6 +957,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             public List<Amazon.SimpleEmailV2.Model.Tag> Tag { get; set; }
             public System.String TrackingOptions_CustomRedirectDomain { get; set; }
             public Amazon.SimpleEmailV2.HttpsPolicy TrackingOptions_HttpsPolicy { get; set; }
+            public System.String TrackingOptions_MessageThreading_ReplyRuleSetArn { get; set; }
+            public System.String TrackingOptions_MessageThreading_ReplyToDisplayName { get; set; }
+            public System.String TrackingOptions_MessageThreading_ReplyToLocalPartPrefix { get; set; }
+            public Amazon.SimpleEmailV2.FeatureStatus TrackingOptions_MessageThreading_Status { get; set; }
             public Amazon.SimpleEmailV2.FeatureStatus DashboardOptions_EngagementMetric { get; set; }
             public Amazon.SimpleEmailV2.FeatureStatus GuardianOptions_OptimizedSharedDelivery { get; set; }
             public System.Func<Amazon.SimpleEmailV2.Model.CreateConfigurationSetResponse, NewSES2ConfigurationSetCmdlet, object> Select { get; set; } =

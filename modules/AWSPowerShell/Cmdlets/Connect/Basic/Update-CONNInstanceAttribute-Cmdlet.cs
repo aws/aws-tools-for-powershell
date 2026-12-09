@@ -58,7 +58,9 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// Lex bot alias resource based policy to include the <c>lex:RecognizeMessageAsync</c>
         /// action for the connect instance ARN resource.</para></note><note><para>If you set the attribute type <c>AUTO_MUTE_AGENT_ON_HOLD</c> to <c>true</c>, the system
         /// automatically mutes agents while they're on hold and unmutes them when they resume
-        /// the contact. Agents can't change their mute state while on hold.</para></note>
+        /// the contact. Agents can't change their mute state while on hold.</para></note><note><para>If you set the attribute type <c>LIVE_SCREEN_MONITORING</c> to <c>true</c>, Amazon
+        /// Connect records live screen monitoring sessions. The instance must also have a storage
+        /// configuration for the <c>SCREEN_RECORDINGS</c> resource type.</para><para>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</para></note>
         /// </para>
         /// </summary>
         #if !MODULAR

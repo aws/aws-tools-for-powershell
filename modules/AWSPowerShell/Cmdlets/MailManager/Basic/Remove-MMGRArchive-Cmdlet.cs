@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Remove", "MMGRArchive", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager DeleteArchive API operation.", Operation = new[] {"DeleteArchive"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteArchiveResponse))]
+    [AWSCmdlet("Calls the MailManager DeleteArchive API operation.", Operation = new[] {"DeleteArchive"}, SelectReturnType = typeof(Amazon.MailManager.Model.DeleteArchiveResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.DeleteArchiveResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.DeleteArchiveResponse) be returned by specifying '-Select *'."
@@ -173,7 +173,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.DeleteArchiveResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.DeleteArchiveRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "DeleteArchive");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "DeleteArchive");
             try
             {
                 return client.DeleteArchiveAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -203,6 +203,17 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.AwsOrganizationsFeature
+        {
+            ($_ -eq "Disable-EC2AwsOrganizationsFeature/Feature") -Or
+            ($_ -eq "Enable-EC2AwsOrganizationsFeature/Feature") -Or
+            ($_ -eq "Get-EC2AwsOrganizationsFeatureState/Feature")
+        }
+        {
+            $v = "image-organization-path-stamping"
+            break
+        }
+
         # Amazon.EC2.BareMetal
         {
             ($_ -eq "Get-EC2InstanceTypesFromInstanceRequirement/InstanceRequirements_BareMetal") -Or
@@ -1804,6 +1815,7 @@ $EC2_map = @{
     "ExportToS3Task_ContainerFormat"=@("New-EC2InstanceExportTask")
     "ExportToS3Task_DiskImageFormat"=@("New-EC2InstanceExportTask")
     "ExternalAuthorityConfiguration_Type"=@("Edit-EC2IpamScope","New-EC2IpamScope")
+    "Feature"=@("Disable-EC2AwsOrganizationsFeature","Enable-EC2AwsOrganizationsFeature","Get-EC2AwsOrganizationsFeatureState")
     "GlobalAccelerator"=@("Edit-EC2AccountVpcEncryptionControl")
     "GlobalAcceleratorExclusion"=@("Edit-EC2VpcEncryptionControl")
     "HostMaintenance"=@("Edit-EC2Host","New-EC2Host")
@@ -2557,6 +2569,8 @@ $EC2_SelectMap = @{
                "Disable-EC2AllowedImagesSetting",
                "Disable-EC2ApplicationStatusCheckSuppression",
                "Disable-EC2AwsNetworkPerformanceMetricSubscription",
+               "Disable-EC2AwsOrganizationsFeature",
+               "Disable-EC2AwsOrganizationsManagement",
                "Disable-EC2CapacityManager",
                "Disable-EC2EbsEncryptionByDefault",
                "Disable-EC2FastLaunch",
@@ -2600,6 +2614,8 @@ $EC2_SelectMap = @{
                "Enable-EC2AllowedImagesSetting",
                "Enable-EC2ApplicationStatusCheckSuppression",
                "Enable-EC2AwsNetworkPerformanceMetricSubscription",
+               "Enable-EC2AwsOrganizationsFeature",
+               "Enable-EC2AwsOrganizationsManagement",
                "Enable-EC2CapacityManager",
                "Enable-EC2EbsEncryptionByDefault",
                "Enable-EC2FastLaunch",
@@ -2632,6 +2648,7 @@ $EC2_SelectMap = @{
                "Get-EC2AssociatedEnclaveCertificateIamRole",
                "Get-EC2AssociatedIpv6PoolCidr",
                "Get-EC2AwsNetworkPerformanceData",
+               "Get-EC2AwsOrganizationsFeatureState",
                "Get-EC2CapacityManagerAttribute",
                "Get-EC2CapacityManagerMetricData",
                "Get-EC2CapacityManagerMetricDimension",

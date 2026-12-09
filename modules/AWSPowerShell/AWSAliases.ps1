@@ -5993,6 +5993,8 @@ Set-Alias -Name Delete-CFNStackInstance -Value Remove-CFNStackInstance
 Set-Alias -Name CFN-DeleteStackInstances -Value Remove-CFNStackInstance
 Set-Alias -Name Delete-CFNStackSet -Value Remove-CFNStackSet
 Set-Alias -Name CFN-DeleteStackSet -Value Remove-CFNStackSet
+Set-Alias -Name Delete-CFNTypePolicy -Value Remove-CFNTypePolicy
+Set-Alias -Name CFN-DeleteTypePolicy -Value Remove-CFNTypePolicy
 Set-Alias -Name Deregister-CFNType -Value Unregister-CFNType
 Set-Alias -Name CFN-DeregisterType -Value Unregister-CFNType
 Set-Alias -Name Describe-CFNAccountLimits -Value Get-CFNAccountLimit
@@ -6065,6 +6067,7 @@ Set-Alias -Name CFN-GetHookResult -Value Get-CFNHookResultDetail
 Set-Alias -Name CFN-GetStackPolicy -Value Get-CFNStackPolicy
 Set-Alias -Name CFN-GetTemplate -Value Get-CFNTemplate
 Set-Alias -Name CFN-GetTemplateSummary -Value Get-CFNTemplateSummary
+Set-Alias -Name CFN-GetTypePolicy -Value Get-CFNTypePolicy
 Set-Alias -Name CFN-ImportStacksToStackSet -Value Import-CFNStacksToStackSet
 Set-Alias -Name List-CFNChangeSets -Value Get-CFNChangeSetList
 Set-Alias -Name List-CFNChangeSetList -Value Get-CFNChangeSetList
@@ -6130,6 +6133,8 @@ Set-Alias -Name List-CFNTypeVersions -Value Get-CFNTypeVersion
 Set-Alias -Name List-CFNTypeVersion -Value Get-CFNTypeVersion
 Set-Alias -Name CFN-ListTypeVersions -Value Get-CFNTypeVersion
 Set-Alias -Name CFN-PublishType -Value Publish-CFNType
+Set-Alias -Name Put-CFNTypePolicy -Value Write-CFNTypePolicy
+Set-Alias -Name CFN-PutTypePolicy -Value Write-CFNTypePolicy
 Set-Alias -Name Record-CFNHandlerProgress -Value Write-CFNHandlerProgress
 Set-Alias -Name CFN-RecordHandlerProgress -Value Write-CFNHandlerProgress
 Set-Alias -Name CFN-RegisterPublisher -Value Register-CFNPublisher
@@ -13913,6 +13918,8 @@ Set-Alias -Name Disable-EC2AllowedImagesSettings -Value Disable-EC2AllowedImages
 Set-Alias -Name EC2-DisableAllowedImagesSettings -Value Disable-EC2AllowedImagesSetting
 Set-Alias -Name EC2-DisableApplicationStatusCheckSuppression -Value Disable-EC2ApplicationStatusCheckSuppression
 Set-Alias -Name EC2-DisableAwsNetworkPerformanceMetricSubscription -Value Disable-EC2AwsNetworkPerformanceMetricSubscription
+Set-Alias -Name EC2-DisableAwsOrganizationsFeature -Value Disable-EC2AwsOrganizationsFeature
+Set-Alias -Name EC2-DisableAwsOrganizationsManagement -Value Disable-EC2AwsOrganizationsManagement
 Set-Alias -Name EC2-DisableCapacityManager -Value Disable-EC2CapacityManager
 Set-Alias -Name EC2-DisableEbsEncryptionByDefault -Value Disable-EC2EbsEncryptionByDefault
 Set-Alias -Name EC2-DisableFastLaunch -Value Disable-EC2FastLaunch
@@ -13980,6 +13987,8 @@ Set-Alias -Name Enable-EC2AllowedImagesSettings -Value Enable-EC2AllowedImagesSe
 Set-Alias -Name EC2-EnableAllowedImagesSettings -Value Enable-EC2AllowedImagesSetting
 Set-Alias -Name EC2-EnableApplicationStatusCheckSuppression -Value Enable-EC2ApplicationStatusCheckSuppression
 Set-Alias -Name EC2-EnableAwsNetworkPerformanceMetricSubscription -Value Enable-EC2AwsNetworkPerformanceMetricSubscription
+Set-Alias -Name EC2-EnableAwsOrganizationsFeature -Value Enable-EC2AwsOrganizationsFeature
+Set-Alias -Name EC2-EnableAwsOrganizationsManagement -Value Enable-EC2AwsOrganizationsManagement
 Set-Alias -Name EC2-EnableCapacityManager -Value Enable-EC2CapacityManager
 Set-Alias -Name EC2-EnableEbsEncryptionByDefault -Value Enable-EC2EbsEncryptionByDefault
 Set-Alias -Name EC2-EnableFastLaunch -Value Enable-EC2FastLaunch
@@ -14020,6 +14029,7 @@ Set-Alias -Name EC2-GetAssociatedEnclaveCertificateIamRoles -Value Get-EC2Associ
 Set-Alias -Name Get-EC2AssociatedIpv6PoolCidrs -Value Get-EC2AssociatedIpv6PoolCidr
 Set-Alias -Name EC2-GetAssociatedIpv6PoolCidrs -Value Get-EC2AssociatedIpv6PoolCidr
 Set-Alias -Name EC2-GetAwsNetworkPerformanceData -Value Get-EC2AwsNetworkPerformanceData
+Set-Alias -Name EC2-GetAwsOrganizationsFeatureState -Value Get-EC2AwsOrganizationsFeatureState
 Set-Alias -Name Get-EC2CapacityManagerAttributes -Value Get-EC2CapacityManagerAttribute
 Set-Alias -Name EC2-GetCapacityManagerAttributes -Value Get-EC2CapacityManagerAttribute
 Set-Alias -Name EC2-GetCapacityManagerMetricData -Value Get-EC2CapacityManagerMetricData
@@ -20736,6 +20746,9 @@ Set-Alias -Name Delete-IOTSWGateway -Value Remove-IOTSWGateway
 Set-Alias -Name IOTSW-DeleteGateway -Value Remove-IOTSWGateway
 Set-Alias -Name Delete-IOTSWPipeline -Value Remove-IOTSWPipeline
 Set-Alias -Name IOTSW-DeletePipeline -Value Remove-IOTSWPipeline
+Set-Alias -Name Delete-IOTSWPipelineExecutionArtifacts -Value Remove-IOTSWPipelineExecutionArtifact
+Set-Alias -Name Delete-IOTSWPipelineExecutionArtifact -Value Remove-IOTSWPipelineExecutionArtifact
+Set-Alias -Name IOTSW-DeletePipelineExecutionArtifacts -Value Remove-IOTSWPipelineExecutionArtifact
 Set-Alias -Name Delete-IOTSWPortal -Value Remove-IOTSWPortal
 Set-Alias -Name IOTSW-DeletePortal -Value Remove-IOTSWPortal
 Set-Alias -Name Delete-IOTSWProject -Value Remove-IOTSWProject
@@ -20943,6 +20956,8 @@ Set-Alias -Name Put-IOTSWLoggingOption -Value Write-IOTSWLoggingOption
 Set-Alias -Name IOTSW-PutLoggingOptions -Value Write-IOTSWLoggingOption
 Set-Alias -Name Put-IOTSWStorageConfiguration -Value Write-IOTSWStorageConfiguration
 Set-Alias -Name IOTSW-PutStorageConfiguration -Value Write-IOTSWStorageConfiguration
+Set-Alias -Name Redrive-IOTSWPipelineExecution -Value Restart-IOTSWPipelineExecution
+Set-Alias -Name IOTSW-RedrivePipelineExecution -Value Restart-IOTSWPipelineExecution
 Set-Alias -Name IOTSW-StartPipelineExecution -Value Start-IOTSWPipelineExecution
 Set-Alias -Name Start-IOTSWQuery -Value Start-IOTSWQueryExecution
 Set-Alias -Name IOTSW-StartQuery -Value Start-IOTSWQueryExecution
@@ -22504,6 +22519,8 @@ Set-Alias -Name Create-LMFunction -Value Publish-LMFunction
 Set-Alias -Name LM-CreateFunction -Value Publish-LMFunction
 Set-Alias -Name Create-LMFunctionUrlConfig -Value New-LMFunctionUrlConfig
 Set-Alias -Name LM-CreateFunctionUrlConfig -Value New-LMFunctionUrlConfig
+Set-Alias -Name Create-LMLayer -Value New-LMLayer
+Set-Alias -Name LM-CreateLayer -Value New-LMLayer
 Set-Alias -Name Delete-LMAlias -Value Remove-LMAlias
 Set-Alias -Name LM-DeleteAlias -Value Remove-LMAlias
 Set-Alias -Name Delete-LMCapacityProvider -Value Remove-LMCapacityProvider
@@ -22524,6 +22541,8 @@ Set-Alias -Name Delete-LMFunctionEventInvokeConfig -Value Remove-LMFunctionEvent
 Set-Alias -Name LM-DeleteFunctionEventInvokeConfig -Value Remove-LMFunctionEventInvokeConfig
 Set-Alias -Name Delete-LMFunctionUrlConfig -Value Remove-LMFunctionUrlConfig
 Set-Alias -Name LM-DeleteFunctionUrlConfig -Value Remove-LMFunctionUrlConfig
+Set-Alias -Name Delete-LMLayer -Value Remove-LMLayer
+Set-Alias -Name LM-DeleteLayer -Value Remove-LMLayer
 Set-Alias -Name Delete-LMLayerVersion -Value Remove-LMLayerVersion
 Set-Alias -Name LM-DeleteLayerVersion -Value Remove-LMLayerVersion
 Set-Alias -Name Delete-LMProvisionedConcurrencyConfig -Value Remove-LMProvisionedConcurrencyConfig
@@ -22547,6 +22566,7 @@ Set-Alias -Name LM-GetFunctionEventInvokeConfig -Value Get-LMFunctionEventInvoke
 Set-Alias -Name LM-GetFunctionRecursionConfig -Value Get-LMFunctionRecursionConfig
 Set-Alias -Name LM-GetFunctionScalingConfig -Value Get-LMFunctionScalingConfig
 Set-Alias -Name LM-GetFunctionUrlConfig -Value Get-LMFunctionUrlConfig
+Set-Alias -Name LM-GetLayer -Value Get-LMLayer
 Set-Alias -Name LM-GetLayerVersion -Value Get-LMLayerVersion
 Set-Alias -Name LM-GetLayerVersionByArn -Value Get-LMLayerVersionByArn
 Set-Alias -Name LM-GetLayerVersionPolicy -Value Get-LMLayerVersionPolicy
@@ -22637,6 +22657,7 @@ Set-Alias -Name LM-UpdateFunctionCode -Value Update-LMFunctionCode
 Set-Alias -Name LM-UpdateFunctionConfiguration -Value Update-LMFunctionConfiguration
 Set-Alias -Name LM-UpdateFunctionEventInvokeConfig -Value Update-LMFunctionEventInvokeConfig
 Set-Alias -Name LM-UpdateFunctionUrlConfig -Value Update-LMFunctionUrlConfig
+Set-Alias -Name LM-UpdateLayer -Value Update-LMLayer
 Set-Alias -Name Create-LWIZDeployment -Value New-LWIZDeployment
 Set-Alias -Name LWIZ-CreateDeployment -Value New-LWIZDeployment
 Set-Alias -Name Delete-LWIZDeployment -Value Remove-LWIZDeployment

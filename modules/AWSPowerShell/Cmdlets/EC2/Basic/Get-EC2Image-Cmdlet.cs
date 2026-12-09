@@ -146,7 +146,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// The valid aliases are defined in an Amazon-maintained list. This is not the Amazon
         /// Web Services account alias that can be set using the IAM console. We recommend that
         /// you use the <b>Owner</b> request parameter instead of this filter.</para></li><li><para><c>owner-id</c> - The Amazon Web Services account ID of the owner. We recommend that
-        /// you use the <b>Owner</b> request parameter instead of this filter.</para></li><li><para><c>platform</c> - The platform. The only supported value is <c>windows</c>.</para></li><li><para><c>product-code</c> - The product code.</para></li><li><para><c>product-code.type</c> - The type of the product code (<c>marketplace</c>).</para></li><li><para><c>public-ssm-parameter-name</c> - The name of a public Systems Manager parameter
+        /// you use the <b>Owner</b> request parameter instead of this filter.</para></li><li><para><c>owner-organization-path</c> - The organization path of the owning account, in
+        /// the format of the <c>aws:PrincipalOrgPaths</c> condition key (for example, <c>o-123/r-xxx/ou-def/ou-abc/</c>).</para></li><li><para><c>platform</c> - The platform. The only supported value is <c>windows</c>.</para></li><li><para><c>product-code</c> - The product code.</para></li><li><para><c>product-code.type</c> - The type of the product code (<c>marketplace</c>).</para></li><li><para><c>public-ssm-parameter-name</c> - The name of a public Systems Manager parameter
         /// associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace
         /// under <c>aws/service/</c>. Returns all AMIs that have ever been associated with the
         /// parameter, including previous versions.</para></li><li><para><c>ramdisk-id</c> - The RAM disk ID.</para></li><li><para><c>root-device-name</c> - The device name of the root device volume (for example,

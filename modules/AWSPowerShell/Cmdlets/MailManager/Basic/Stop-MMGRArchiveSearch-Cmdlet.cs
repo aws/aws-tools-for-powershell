@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Stop", "MMGRArchiveSearch", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager StopArchiveSearch API operation.", Operation = new[] {"StopArchiveSearch"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopArchiveSearchResponse))]
+    [AWSCmdlet("Calls the MailManager StopArchiveSearch API operation.", Operation = new[] {"StopArchiveSearch"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopArchiveSearchResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.StopArchiveSearchResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.StopArchiveSearchResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.StopArchiveSearchResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.StopArchiveSearchRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "StopArchiveSearch");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "StopArchiveSearch");
             try
             {
                 return client.StopArchiveSearchAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

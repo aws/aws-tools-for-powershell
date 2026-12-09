@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRArchiveExportList")]
     [OutputType("Amazon.MailManager.Model.ExportSummary")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager ListArchiveExports API operation.", Operation = new[] {"ListArchiveExports"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListArchiveExportsResponse))]
+    [AWSCmdlet("Calls the MailManager ListArchiveExports API operation.", Operation = new[] {"ListArchiveExports"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListArchiveExportsResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.ExportSummary or Amazon.MailManager.Model.ListArchiveExportsResponse",
         "This cmdlet returns a collection of Amazon.MailManager.Model.ExportSummary objects.",
         "The service call response (type Amazon.MailManager.Model.ListArchiveExportsResponse) can be returned by specifying '-Select *'."
@@ -240,7 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.ListArchiveExportsResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.ListArchiveExportsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "ListArchiveExports");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "ListArchiveExports");
             try
             {
                 return client.ListArchiveExportsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Add", "MMGRResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the MailManager TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -207,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.TagResourceResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

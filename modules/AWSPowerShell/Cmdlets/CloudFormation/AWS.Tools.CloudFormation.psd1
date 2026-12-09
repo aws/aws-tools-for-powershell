@@ -136,6 +136,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-CFNTemplateSummary', 
         'Get-CFNType', 
         'Get-CFNTypeList', 
+        'Get-CFNTypePolicy', 
         'Get-CFNTypeRegistration', 
         'Get-CFNTypeRegistrationList', 
         'Get-CFNTypeVersion', 
@@ -156,6 +157,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Remove-CFNStack', 
         'Remove-CFNStackInstance', 
         'Remove-CFNStackSet', 
+        'Remove-CFNTypePolicy', 
         'Resume-CFNUpdateRollback', 
         'Send-CFNResourceSignal', 
         'Set-CFNAlias', 
@@ -180,7 +182,8 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-CFNStackSet', 
         'Update-CFNTerminationProtection', 
         'Wait-CFNStack', 
-        'Write-CFNHandlerProgress')
+        'Write-CFNHandlerProgress', 
+        'Write-CFNTypePolicy')
 
     # Variables to export from this module
     VariablesToExport = '*'

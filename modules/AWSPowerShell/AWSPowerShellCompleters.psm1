@@ -17424,11 +17424,14 @@ $CFN_Completers = {
         {
             ($_ -eq "Get-CFNType/Type") -Or
             ($_ -eq "Get-CFNTypeList/Type") -Or
+            ($_ -eq "Get-CFNTypePolicy/Type") -Or
             ($_ -eq "Get-CFNTypeRegistrationList/Type") -Or
             ($_ -eq "Get-CFNTypeVersion/Type") -Or
             ($_ -eq "Register-CFNType/Type") -Or
+            ($_ -eq "Remove-CFNTypePolicy/Type") -Or
             ($_ -eq "Set-CFNTypeDefaultVersion/Type") -Or
-            ($_ -eq "Unregister-CFNType/Type")
+            ($_ -eq "Unregister-CFNType/Type") -Or
+            ($_ -eq "Write-CFNTypePolicy/Type")
         }
         {
             $v = "HOOK","MODULE","RESOURCE"
@@ -17503,7 +17506,7 @@ $CFN_Completers = {
         # Amazon.CloudFormation.Visibility
         "Get-CFNTypeList/Visibility"
         {
-            $v = "PRIVATE","PUBLIC"
+            $v = "ORG","PRIVATE","PUBLIC"
             break
         }
 
@@ -17540,7 +17543,7 @@ $CFN_map = @{
     "TemplateConfiguration_DeletionPolicy"=@("New-CFNGeneratedTemplate","Update-CFNGeneratedTemplate")
     "TemplateConfiguration_UpdateReplacePolicy"=@("New-CFNGeneratedTemplate","Update-CFNGeneratedTemplate")
     "TemplateStage"=@("Get-CFNTemplate")
-    "Type"=@("Disable-CFNType","Enable-CFNType","Get-CFNType","Get-CFNTypeList","Get-CFNTypeRegistrationList","Get-CFNTypeVersion","Publish-CFNType","Register-CFNType","Set-CFNTypeConfiguration","Set-CFNTypeDefaultVersion","Test-CFNType","Unregister-CFNType")
+    "Type"=@("Disable-CFNType","Enable-CFNType","Get-CFNType","Get-CFNTypeList","Get-CFNTypePolicy","Get-CFNTypeRegistrationList","Get-CFNTypeVersion","Publish-CFNType","Register-CFNType","Remove-CFNTypePolicy","Set-CFNTypeConfiguration","Set-CFNTypeDefaultVersion","Test-CFNType","Unregister-CFNType","Write-CFNTypePolicy")
     "VersionBump"=@("Enable-CFNType")
     "Visibility"=@("Get-CFNTypeList")
 }
@@ -17613,6 +17616,7 @@ $CFN_SelectMap = @{
                "Remove-CFNStack",
                "Remove-CFNStackInstance",
                "Remove-CFNStackSet",
+               "Remove-CFNTypePolicy",
                "Unregister-CFNType",
                "Get-CFNAccountLimit",
                "Get-CFNChangeSet",
@@ -17645,6 +17649,7 @@ $CFN_SelectMap = @{
                "Get-CFNStackPolicy",
                "Get-CFNTemplate",
                "Get-CFNTemplateSummary",
+               "Get-CFNTypePolicy",
                "Import-CFNStacksToStackSet",
                "Get-CFNChangeSetList",
                "Get-CFNExport",
@@ -17668,6 +17673,7 @@ $CFN_SelectMap = @{
                "Get-CFNTypeList",
                "Get-CFNTypeVersion",
                "Publish-CFNType",
+               "Write-CFNTypePolicy",
                "Write-CFNHandlerProgress",
                "Register-CFNPublisher",
                "Register-CFNType",
@@ -18392,8 +18398,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18853,8 +18859,8 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Search-CSDDocument",
-               "Get-CSDSuggestion",
+    "Select"=@("Get-CSDSuggestion",
+               "Search-CSDDocument",
                "Write-CSDDocument")
 }
 
@@ -24632,7 +24638,7 @@ $CONN_Completers = {
             ($_ -eq "Update-CONNInstanceAttribute/AttributeType")
         }
         {
-            $v = "AUTO_MUTE_AGENT_ON_HOLD","AUTO_RESOLVE_BEST_VOICES","CONTACTFLOW_LOGS","CONTACT_LENS","EARLY_MEDIA","ENHANCED_CHAT_MONITORING","ENHANCED_CONTACT_MONITORING","HIGH_VOLUME_OUTBOUND","INBOUND_CALLS","MESSAGE_STREAMING","MULTI_PARTY_CHAT_CONFERENCE","MULTI_PARTY_CONFERENCE","OUTBOUND_CALLS","USE_CUSTOM_TTS_VOICES"
+            $v = "AUTO_MUTE_AGENT_ON_HOLD","AUTO_RESOLVE_BEST_VOICES","CONTACTFLOW_LOGS","CONTACT_LENS","EARLY_MEDIA","ENHANCED_CHAT_MONITORING","ENHANCED_CONTACT_MONITORING","HIGH_VOLUME_OUTBOUND","INBOUND_CALLS","LIVE_SCREEN_MONITORING","MESSAGE_STREAMING","MULTI_PARTY_CHAT_CONFERENCE","MULTI_PARTY_CONFERENCE","OUTBOUND_CALLS","USE_CUSTOM_TTS_VOICES"
             break
         }
 
@@ -34260,12 +34266,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "ConvertFrom-DDBItem",
                "New-DDBTable",
-               "Add-DDBKeySchema",
+               "New-DDBTableSchema",
                "Add-DDBIndexSchema",
                "ConvertTo-DDBItem",
-               "New-DDBTableSchema")
+               "ConvertFrom-DDBItem",
+               "Add-DDBKeySchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -34632,6 +34638,17 @@ $EC2_Completers = {
         "New-EC2NatGateway/AvailabilityMode"
         {
             $v = "regional","zonal"
+            break
+        }
+
+        # Amazon.EC2.AwsOrganizationsFeature
+        {
+            ($_ -eq "Disable-EC2AwsOrganizationsFeature/Feature") -Or
+            ($_ -eq "Enable-EC2AwsOrganizationsFeature/Feature") -Or
+            ($_ -eq "Get-EC2AwsOrganizationsFeatureState/Feature")
+        }
+        {
+            $v = "image-organization-path-stamping"
             break
         }
 
@@ -36236,6 +36253,7 @@ $EC2_map = @{
     "ExportToS3Task_ContainerFormat"=@("New-EC2InstanceExportTask")
     "ExportToS3Task_DiskImageFormat"=@("New-EC2InstanceExportTask")
     "ExternalAuthorityConfiguration_Type"=@("Edit-EC2IpamScope","New-EC2IpamScope")
+    "Feature"=@("Disable-EC2AwsOrganizationsFeature","Enable-EC2AwsOrganizationsFeature","Get-EC2AwsOrganizationsFeatureState")
     "GlobalAccelerator"=@("Edit-EC2AccountVpcEncryptionControl")
     "GlobalAcceleratorExclusion"=@("Edit-EC2VpcEncryptionControl")
     "HostMaintenance"=@("Edit-EC2Host","New-EC2Host")
@@ -36989,6 +37007,8 @@ $EC2_SelectMap = @{
                "Disable-EC2AllowedImagesSetting",
                "Disable-EC2ApplicationStatusCheckSuppression",
                "Disable-EC2AwsNetworkPerformanceMetricSubscription",
+               "Disable-EC2AwsOrganizationsFeature",
+               "Disable-EC2AwsOrganizationsManagement",
                "Disable-EC2CapacityManager",
                "Disable-EC2EbsEncryptionByDefault",
                "Disable-EC2FastLaunch",
@@ -37032,6 +37052,8 @@ $EC2_SelectMap = @{
                "Enable-EC2AllowedImagesSetting",
                "Enable-EC2ApplicationStatusCheckSuppression",
                "Enable-EC2AwsNetworkPerformanceMetricSubscription",
+               "Enable-EC2AwsOrganizationsFeature",
+               "Enable-EC2AwsOrganizationsManagement",
                "Enable-EC2CapacityManager",
                "Enable-EC2EbsEncryptionByDefault",
                "Enable-EC2FastLaunch",
@@ -37064,6 +37086,7 @@ $EC2_SelectMap = @{
                "Get-EC2AssociatedEnclaveCertificateIamRole",
                "Get-EC2AssociatedIpv6PoolCidr",
                "Get-EC2AwsNetworkPerformanceData",
+               "Get-EC2AwsOrganizationsFeatureState",
                "Get-EC2CapacityManagerAttribute",
                "Get-EC2CapacityManagerMetricData",
                "Get-EC2CapacityManagerMetricDimension",
@@ -40221,7 +40244,7 @@ $EMI_Completers = {
         # Amazon.ElementalInference.DataSourceSport
         "Search-EMIFixture/Sport"
         {
-            $v = "american-football","basketball"
+            $v = "american-football","basketball","ice-hockey","soccer"
             break
         }
 
@@ -52656,6 +52679,7 @@ $IOTSW_SelectMap = @{
                "Remove-IOTSWDataset",
                "Remove-IOTSWGateway",
                "Remove-IOTSWPipeline",
+               "Remove-IOTSWPipelineExecutionArtifact",
                "Remove-IOTSWPortal",
                "Remove-IOTSWProject",
                "Remove-IOTSWTask",
@@ -52743,6 +52767,7 @@ $IOTSW_SelectMap = @{
                "Write-IOTSWDefaultEncryptionConfiguration",
                "Write-IOTSWLoggingOption",
                "Write-IOTSWStorageConfiguration",
+               "Restart-IOTSWPipelineExecution",
                "Start-IOTSWPipelineExecution",
                "Start-IOTSWQueryExecution",
                "Start-IOTSWSearch",
@@ -57386,6 +57411,7 @@ $LM_SelectMap = @{
                "New-LMEventSourceMapping",
                "Publish-LMFunction",
                "New-LMFunctionUrlConfig",
+               "New-LMLayer",
                "Remove-LMAlias",
                "Remove-LMCapacityProvider",
                "Remove-LMCodeSigningConfig",
@@ -57396,6 +57422,7 @@ $LM_SelectMap = @{
                "Remove-LMFunctionConcurrency",
                "Remove-LMFunctionEventInvokeConfig",
                "Remove-LMFunctionUrlConfig",
+               "Remove-LMLayer",
                "Remove-LMLayerVersion",
                "Remove-LMProvisionedConcurrencyConfig",
                "Remove-LMResourcePolicy",
@@ -57415,6 +57442,7 @@ $LM_SelectMap = @{
                "Get-LMFunctionRecursionConfig",
                "Get-LMFunctionScalingConfig",
                "Get-LMFunctionUrlConfig",
+               "Get-LMLayer",
                "Get-LMLayerVersion",
                "Get-LMLayerVersionByArn",
                "Get-LMLayerVersionPolicy",
@@ -57466,7 +57494,8 @@ $LM_SelectMap = @{
                "Update-LMFunctionCode",
                "Update-LMFunctionConfiguration",
                "Update-LMFunctionEventInvokeConfig",
-               "Update-LMFunctionUrlConfig")
+               "Update-LMFunctionUrlConfig",
+               "Update-LMLayer")
 }
 
 _awsArgumentCompleterRegistration $LM_SelectCompleters $LM_SelectMap
@@ -60288,7 +60317,7 @@ $MAC2_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $MAC2_SelectCompleters $MAC2_SelectMap
-# Argument completions for service Amazon SES Mail Manager
+# Argument completions for service MailManager
 
 
 $MMGR_Completers = {
@@ -63699,7 +63728,7 @@ $EMS_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $EMS_SelectCompleters $EMS_SelectMap
-# Argument completions for service AWS Elemental MediaTailor
+# Argument completions for service AWS MediaTailor
 
 
 $EMT_Completers = {
@@ -87082,17 +87111,17 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Copy-S3Object",
-               "Get-S3PreSignedURL",
                "Remove-S3Bucket",
-               "Remove-S3MultipartUpload",
-               "Write-S3Object",
-               "Remove-S3Object",
-               "Mount-S3PSDrive",
-               "Dismount-S3PSDrive",
                "New-S3Bucket",
-               "Get-S3MultipartUpload",
+               "Copy-S3Object",
                "Read-S3Object",
+               "Write-S3Object",
+               "Dismount-S3PSDrive",
+               "Get-S3MultipartUpload",
+               "Remove-S3Object",
+               "Get-S3PreSignedURL",
+               "Mount-S3PSDrive",
+               "Remove-S3MultipartUpload",
                "Test-S3Bucket")
 }
 
@@ -94193,6 +94222,8 @@ $SES2_Completers = {
             ($_ -eq "New-SES2ConfigurationSet/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "Write-SES2ConfigurationSetVdmOption/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "New-SES2ConfigurationSet/SuppressionOptions_ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
+            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
+            ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
             ($_ -eq "Write-SES2AccountSuppressionAttribute/ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "Write-SES2ConfigurationSetSuppressionOption/ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "Write-SES2AccountVdmAttribute/VdmAttributes_VdmEnabled")
@@ -94205,7 +94236,8 @@ $SES2_Completers = {
         # Amazon.SimpleEmailV2.HttpsPolicy
         {
             ($_ -eq "Write-SES2ConfigurationSetTrackingOption/HttpsPolicy") -Or
-            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_HttpsPolicy")
+            ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_HttpsPolicy") -Or
+            ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_HttpsPolicy")
         }
         {
             $v = "OPTIONAL","REQUIRE","REQUIRE_OPEN_ONLY"
@@ -94397,7 +94429,8 @@ $SES2_map = @{
     "SuppressionOptions_ValidationOptions_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("New-SES2ConfigurationSet")
     "SuppressionScope"=@("Write-SES2ConfigurationSetSuppressionOption","Write-SES2TenantSuppressionAttribute")
     "TlsPolicy"=@("Write-SES2ConfigurationSetDeliveryOption")
-    "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet")
+    "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
+    "TrackingOptions_MessageThreading_Status"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
     "ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationAttributes_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationOptions_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2ConfigurationSetSuppressionOption")
@@ -104742,44 +104775,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -104819,3 +104814,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

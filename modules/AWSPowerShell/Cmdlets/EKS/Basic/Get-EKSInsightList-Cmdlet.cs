@@ -42,6 +42,9 @@ namespace Amazon.PowerShell.Cmdlets.EKS
     /// </para></li><li><para><c>MISCONFIGURATION</c>: Amazon EKS identifies misconfiguration in your EKS Hybrid
     /// Nodes setup that could impair functionality of your cluster or workloads. These are
     /// called configuration insights.
+    /// </para></li><li><para><c>CA_ROTATION</c>: Amazon EKS identifies issues that could impact your ability to
+    /// complete a cluster certificate authority (CA) rotation. These are called CA rotation
+    /// insights.
     /// </para></li></ul><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "EKSInsightList")]
@@ -63,7 +66,9 @@ namespace Amazon.PowerShell.Cmdlets.EKS
         /// <para>The categories to use to filter insights. The following lists the available categories:</para><ul><li><para><c>UPGRADE_READINESS</c>: Amazon EKS identifies issues that could impact your ability
         /// to upgrade to new versions of Kubernetes. These are called upgrade insights.</para></li><li><para><c>MISCONFIGURATION</c>: Amazon EKS identifies misconfiguration in your EKS Hybrid
         /// Nodes setup that could impair functionality of your cluster or workloads. These are
-        /// called configuration insights.</para></li></ul><para />
+        /// called configuration insights.</para></li><li><para><c>CA_ROTATION</c>: Amazon EKS identifies issues that could impact your ability to
+        /// complete a cluster certificate authority (CA) rotation. These are called CA rotation
+        /// insights.</para></li></ul><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Start", "EMTChannel", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor StartChannel API operation.", Operation = new[] {"StartChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.StartChannelResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor StartChannel API operation.", Operation = new[] {"StartChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.StartChannelResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.StartChannelResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.StartChannelResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.StartChannelResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.StartChannelRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "StartChannel");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "StartChannel");
             try
             {
                 return client.StartChannelAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

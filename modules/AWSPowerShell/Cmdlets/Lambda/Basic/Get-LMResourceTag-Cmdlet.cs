@@ -30,8 +30,10 @@ using Amazon.Lambda.Model;
 namespace Amazon.PowerShell.Cmdlets.LM
 {
     /// <summary>
-    /// Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-    /// You can also view function tags with <a>GetFunction</a>.
+    /// Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+    /// of a function, event source mapping, code signing configuration, capacity provider,
+    /// network connector, customer-managed runtime, or layer. You can also view function
+    /// tags with <a>GetFunction</a>.
     /// </summary>
     [Cmdlet("Get", "LMResourceTag")]
     [OutputType("System.String")]
@@ -49,8 +51,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
         #region Parameter Resource
         /// <summary>
         /// <para>
-        /// <para>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags
-        /// to function aliases or versions.</para>
+        /// <para>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions
+        /// or aliases, for example function versions or function aliases.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

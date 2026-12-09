@@ -33,7 +33,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
     /// Updates the resolver type for a case.
     /// 
     ///  <important><para>
-    /// This is a one-way action and cannot be reversed.
+    /// This operation only supports changing a case from Self-managed to AWS-supported resolution.
+    /// Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
     /// </para></important>
     /// </summary>
     [Cmdlet("Update", "SecurityIRResolverType", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
@@ -68,7 +69,9 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter ResolverType
         /// <summary>
         /// <para>
-        /// <para>Required element for UpdateResolverType to identify the new resolver.</para>
+        /// <para>Required element for UpdateResolverType to identify the new resolver.</para><para>Valid values are <c>AWS</c> (for AWS-supported) or <c>Self</c> (for Self-managed).
+        /// Note that you can only transition from Self-managed to AWS-supported. Attempting to
+        /// change an AWS-supported case to Self-managed will result in an error.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

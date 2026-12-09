@@ -2242,6 +2242,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisableAwsOrganizationsFeature" OutputProperty="Return" Verb="Disable" Noun="AwsOrganizationsFeature" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisableAwsOrganizationsManagement" OutputProperty="Return" Verb="Disable" Noun="AwsOrganizationsManagement" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DisableCapacityManager" OutputProperty="*" Verb="Disable" Noun="CapacityManager" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -2416,6 +2424,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="EnableAwsOrganizationsFeature" OutputProperty="Return" Verb="Enable" Noun="AwsOrganizationsFeature" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="EnableAwsOrganizationsManagement" OutputProperty="Return" Verb="Enable" Noun="AwsOrganizationsManagement" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="EnableCapacityManager" OutputProperty="*" Verb="Enable" Noun="CapacityManager" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -2541,6 +2557,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetAwsNetworkPerformanceData" OutputProperty="DataResponses" Verb="Get" Noun="AwsNetworkPerformanceData" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAwsOrganizationsFeatureState" OutputProperty="*" Verb="Get" Noun="AwsOrganizationsFeatureState" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

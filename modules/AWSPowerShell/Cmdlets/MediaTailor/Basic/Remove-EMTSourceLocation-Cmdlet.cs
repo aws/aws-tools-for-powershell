@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Remove", "EMTSourceLocation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor DeleteSourceLocation API operation.", Operation = new[] {"DeleteSourceLocation"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeleteSourceLocationResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor DeleteSourceLocation API operation.", Operation = new[] {"DeleteSourceLocation"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeleteSourceLocationResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.DeleteSourceLocationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.DeleteSourceLocationResponse) be returned by specifying '-Select *'."
@@ -171,7 +171,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.DeleteSourceLocationResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.DeleteSourceLocationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "DeleteSourceLocation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "DeleteSourceLocation");
             try
             {
                 return client.DeleteSourceLocationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

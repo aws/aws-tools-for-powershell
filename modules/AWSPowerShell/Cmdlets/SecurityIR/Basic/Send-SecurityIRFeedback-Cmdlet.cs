@@ -30,7 +30,9 @@ using Amazon.SecurityIR.Model;
 namespace Amazon.PowerShell.Cmdlets.SecurityIR
 {
     /// <summary>
-    /// Send feedback based on response investigation action
+    /// Submits feedback about an investigation action or result. This operation allows users
+    /// to provide usefulness ratings and comments to help improve the quality of investigation
+    /// recommendations and actions.
     /// </summary>
     [Cmdlet("Send", "SecurityIRFeedback", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -48,7 +50,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter CaseId
         /// <summary>
         /// <para>
-        /// <para>Send feedback based on request caseID</para>
+        /// <para>Required element that specifies the unique identifier of the case for which to submit
+        /// feedback.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -65,7 +68,9 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter Comment
         /// <summary>
         /// <para>
-        /// <para>Send feedback based on request comments</para>
+        /// <para>Optional text feedback providing additional context or details about the usefulness
+        /// rating. This can include specific suggestions for improvement or explanations of the
+        /// rating.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -75,7 +80,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter ResultId
         /// <summary>
         /// <para>
-        /// <para>Send feedback based on request result ID</para>
+        /// <para>The unique identifier of the investigation result or action for which feedback is
+        /// being provided.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -92,7 +98,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter Usefulness
         /// <summary>
         /// <para>
-        /// <para>Required enum value indicating user assessment of result q.....</para>
+        /// <para>A rating indicating how useful the investigation result or action was. This helps
+        /// improve future recommendations and investigation quality.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

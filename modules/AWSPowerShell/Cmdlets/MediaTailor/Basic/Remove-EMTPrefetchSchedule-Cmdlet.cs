@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Remove", "EMTPrefetchSchedule", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor DeletePrefetchSchedule API operation.", Operation = new[] {"DeletePrefetchSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeletePrefetchScheduleResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor DeletePrefetchSchedule API operation.", Operation = new[] {"DeletePrefetchSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeletePrefetchScheduleResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.DeletePrefetchScheduleResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.DeletePrefetchScheduleResponse) be returned by specifying '-Select *'."
@@ -201,7 +201,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.DeletePrefetchScheduleResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.DeletePrefetchScheduleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "DeletePrefetchSchedule");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "DeletePrefetchSchedule");
             try
             {
                 return client.DeletePrefetchScheduleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

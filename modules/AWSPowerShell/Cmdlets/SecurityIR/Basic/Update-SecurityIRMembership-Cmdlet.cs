@@ -155,11 +155,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter UndoMembershipCancellation
         /// <summary>
         /// <para>
-        /// <para>The <c>undoMembershipCancellation</c> parameter is a boolean flag that indicates whether
-        /// to reverse a previously requested membership cancellation. When set to true, this
-        /// will revoke the cancellation request and maintain the membership status. </para><para>This parameter is optional and can be used in scenarios where you need to restore
-        /// a membership that was marked for cancellation but hasn't been fully terminated yet.
-        /// </para><ul><li><para>If set to <c>true</c>, the cancellation request will be revoked </para></li><li><para>If set to <c>false</c> the service will throw a ValidationException. </para></li></ul>
+        /// <para>When set to true, reverses a previous membership cancellation and restores the membership
+        /// to active status.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

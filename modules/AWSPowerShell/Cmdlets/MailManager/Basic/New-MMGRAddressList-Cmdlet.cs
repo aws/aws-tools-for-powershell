@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("New", "MMGRAddressList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager CreateAddressList API operation.", Operation = new[] {"CreateAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateAddressListResponse))]
+    [AWSCmdlet("Calls the MailManager CreateAddressList API operation.", Operation = new[] {"CreateAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateAddressListResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.CreateAddressListResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.CreateAddressListResponse) can be returned by specifying '-Select *'."
@@ -210,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.CreateAddressListResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.CreateAddressListRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "CreateAddressList");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "CreateAddressList");
             try
             {
                 return client.CreateAddressListAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

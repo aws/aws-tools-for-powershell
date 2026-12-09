@@ -28,7 +28,7 @@ using Amazon.MailManager.Model;
 
 namespace Amazon.PowerShell.Cmdlets.MMGR
 {
-    [AWSClientCmdlet("Amazon SES Mail Manager", "MMGR", "2023-10-17", "MailManager")]
+    [AWSClientCmdlet("MailManager", "MMGR", "2023-10-17", "MailManager")]
     public abstract partial class AmazonMailManagerClientCmdlet : ServiceCmdlet
     {
         protected IAmazonMailManager Client { get; private set; }

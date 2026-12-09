@@ -5,7 +5,7 @@
     <C2jFilename>mailmanager</C2jFilename>
     <AssemblyName>MailManager</AssemblyName>
     <ServiceNounPrefix>MMGR</ServiceNounPrefix>
-    <ServiceName>Amazon SES Mail Manager</ServiceName>
+    <ServiceName>MailManager</ServiceName>
     <ServiceId>MailManager</ServiceId>
     <ServiceClientInterface>IAmazonMailManager</ServiceClientInterface>
     <ServiceClient>AmazonMailManagerClient</ServiceClient>

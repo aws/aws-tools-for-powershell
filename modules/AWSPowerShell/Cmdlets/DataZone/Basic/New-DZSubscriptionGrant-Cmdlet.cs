@@ -44,6 +44,16 @@ namespace Amazon.PowerShell.Cmdlets.DZ
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter SubscribedLocation_AccountId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Amazon Web Services account in which the subscription grant is fulfilled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedLocation_AccountId { get; set; }
+        #endregion
+        
         #region Parameter AssetTargetName
         /// <summary>
         /// <para>
@@ -103,6 +113,56 @@ namespace Amazon.PowerShell.Cmdlets.DZ
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("GrantedEntity_Listing_Identifier")]
         public System.String Listing_Identifier { get; set; }
+        #endregion
+        
+        #region Parameter SubscribedPrincipal_Group_Identifier
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the subscribed group.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedPrincipal_Group_Identifier { get; set; }
+        #endregion
+        
+        #region Parameter SubscribedPrincipal_Iam_Identifier
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the subscribed IAM principal.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedPrincipal_Iam_Identifier { get; set; }
+        #endregion
+        
+        #region Parameter SubscribedPrincipal_Project_Identifier
+        /// <summary>
+        /// <para>
+        /// <para>The identifier of the project that is to be given a subscription grant.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedPrincipal_Project_Identifier { get; set; }
+        #endregion
+        
+        #region Parameter SubscribedPrincipal_User_Identifier
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the subscribed user.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedPrincipal_User_Identifier { get; set; }
+        #endregion
+        
+        #region Parameter SubscribedLocation_Region
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Web Services Region in which the subscription grant is fulfilled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SubscribedLocation_Region { get; set; }
         #endregion
         
         #region Parameter Listing_Revision
@@ -204,6 +264,12 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             #endif
             context.Listing_Identifier = this.Listing_Identifier;
             context.Listing_Revision = this.Listing_Revision;
+            context.SubscribedLocation_AccountId = this.SubscribedLocation_AccountId;
+            context.SubscribedLocation_Region = this.SubscribedLocation_Region;
+            context.SubscribedPrincipal_Group_Identifier = this.SubscribedPrincipal_Group_Identifier;
+            context.SubscribedPrincipal_Iam_Identifier = this.SubscribedPrincipal_Iam_Identifier;
+            context.SubscribedPrincipal_Project_Identifier = this.SubscribedPrincipal_Project_Identifier;
+            context.SubscribedPrincipal_User_Identifier = this.SubscribedPrincipal_User_Identifier;
             context.SubscriptionTargetIdentifier = this.SubscriptionTargetIdentifier;
             
             // allow further manipulation of loaded context prior to processing
@@ -281,6 +347,144 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             {
                 request.GrantedEntity = null;
             }
+            
+             // populate SubscribedLocation
+            var requestSubscribedLocationIsNull = true;
+            request.SubscribedLocation = new Amazon.DataZone.Model.SubscribedLocation();
+            System.String requestSubscribedLocation_subscribedLocation_AccountId = null;
+            if (cmdletContext.SubscribedLocation_AccountId != null)
+            {
+                requestSubscribedLocation_subscribedLocation_AccountId = cmdletContext.SubscribedLocation_AccountId;
+            }
+            if (requestSubscribedLocation_subscribedLocation_AccountId != null)
+            {
+                request.SubscribedLocation.AccountId = requestSubscribedLocation_subscribedLocation_AccountId;
+                requestSubscribedLocationIsNull = false;
+            }
+            System.String requestSubscribedLocation_subscribedLocation_Region = null;
+            if (cmdletContext.SubscribedLocation_Region != null)
+            {
+                requestSubscribedLocation_subscribedLocation_Region = cmdletContext.SubscribedLocation_Region;
+            }
+            if (requestSubscribedLocation_subscribedLocation_Region != null)
+            {
+                request.SubscribedLocation.Region = requestSubscribedLocation_subscribedLocation_Region;
+                requestSubscribedLocationIsNull = false;
+            }
+             // determine if request.SubscribedLocation should be set to null
+            if (requestSubscribedLocationIsNull)
+            {
+                request.SubscribedLocation = null;
+            }
+            
+             // populate SubscribedPrincipal
+            var requestSubscribedPrincipalIsNull = true;
+            request.SubscribedPrincipal = new Amazon.DataZone.Model.SubscribedPrincipalInput();
+            Amazon.DataZone.Model.SubscribedGroupInput requestSubscribedPrincipal_subscribedPrincipal_Group = null;
+            
+             // populate Group
+            var requestSubscribedPrincipal_subscribedPrincipal_GroupIsNull = true;
+            requestSubscribedPrincipal_subscribedPrincipal_Group = new Amazon.DataZone.Model.SubscribedGroupInput();
+            System.String requestSubscribedPrincipal_subscribedPrincipal_Group_subscribedPrincipal_Group_Identifier = null;
+            if (cmdletContext.SubscribedPrincipal_Group_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Group_subscribedPrincipal_Group_Identifier = cmdletContext.SubscribedPrincipal_Group_Identifier;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Group_subscribedPrincipal_Group_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Group.Identifier = requestSubscribedPrincipal_subscribedPrincipal_Group_subscribedPrincipal_Group_Identifier;
+                requestSubscribedPrincipal_subscribedPrincipal_GroupIsNull = false;
+            }
+             // determine if requestSubscribedPrincipal_subscribedPrincipal_Group should be set to null
+            if (requestSubscribedPrincipal_subscribedPrincipal_GroupIsNull)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Group = null;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Group != null)
+            {
+                request.SubscribedPrincipal.Group = requestSubscribedPrincipal_subscribedPrincipal_Group;
+                requestSubscribedPrincipalIsNull = false;
+            }
+            Amazon.DataZone.Model.SubscribedIamPrincipalInput requestSubscribedPrincipal_subscribedPrincipal_Iam = null;
+            
+             // populate Iam
+            var requestSubscribedPrincipal_subscribedPrincipal_IamIsNull = true;
+            requestSubscribedPrincipal_subscribedPrincipal_Iam = new Amazon.DataZone.Model.SubscribedIamPrincipalInput();
+            System.String requestSubscribedPrincipal_subscribedPrincipal_Iam_subscribedPrincipal_Iam_Identifier = null;
+            if (cmdletContext.SubscribedPrincipal_Iam_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Iam_subscribedPrincipal_Iam_Identifier = cmdletContext.SubscribedPrincipal_Iam_Identifier;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Iam_subscribedPrincipal_Iam_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Iam.Identifier = requestSubscribedPrincipal_subscribedPrincipal_Iam_subscribedPrincipal_Iam_Identifier;
+                requestSubscribedPrincipal_subscribedPrincipal_IamIsNull = false;
+            }
+             // determine if requestSubscribedPrincipal_subscribedPrincipal_Iam should be set to null
+            if (requestSubscribedPrincipal_subscribedPrincipal_IamIsNull)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Iam = null;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Iam != null)
+            {
+                request.SubscribedPrincipal.Iam = requestSubscribedPrincipal_subscribedPrincipal_Iam;
+                requestSubscribedPrincipalIsNull = false;
+            }
+            Amazon.DataZone.Model.SubscribedProjectInput requestSubscribedPrincipal_subscribedPrincipal_Project = null;
+            
+             // populate Project
+            var requestSubscribedPrincipal_subscribedPrincipal_ProjectIsNull = true;
+            requestSubscribedPrincipal_subscribedPrincipal_Project = new Amazon.DataZone.Model.SubscribedProjectInput();
+            System.String requestSubscribedPrincipal_subscribedPrincipal_Project_subscribedPrincipal_Project_Identifier = null;
+            if (cmdletContext.SubscribedPrincipal_Project_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Project_subscribedPrincipal_Project_Identifier = cmdletContext.SubscribedPrincipal_Project_Identifier;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Project_subscribedPrincipal_Project_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Project.Identifier = requestSubscribedPrincipal_subscribedPrincipal_Project_subscribedPrincipal_Project_Identifier;
+                requestSubscribedPrincipal_subscribedPrincipal_ProjectIsNull = false;
+            }
+             // determine if requestSubscribedPrincipal_subscribedPrincipal_Project should be set to null
+            if (requestSubscribedPrincipal_subscribedPrincipal_ProjectIsNull)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_Project = null;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_Project != null)
+            {
+                request.SubscribedPrincipal.Project = requestSubscribedPrincipal_subscribedPrincipal_Project;
+                requestSubscribedPrincipalIsNull = false;
+            }
+            Amazon.DataZone.Model.SubscribedUserInput requestSubscribedPrincipal_subscribedPrincipal_User = null;
+            
+             // populate User
+            var requestSubscribedPrincipal_subscribedPrincipal_UserIsNull = true;
+            requestSubscribedPrincipal_subscribedPrincipal_User = new Amazon.DataZone.Model.SubscribedUserInput();
+            System.String requestSubscribedPrincipal_subscribedPrincipal_User_subscribedPrincipal_User_Identifier = null;
+            if (cmdletContext.SubscribedPrincipal_User_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_User_subscribedPrincipal_User_Identifier = cmdletContext.SubscribedPrincipal_User_Identifier;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_User_subscribedPrincipal_User_Identifier != null)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_User.Identifier = requestSubscribedPrincipal_subscribedPrincipal_User_subscribedPrincipal_User_Identifier;
+                requestSubscribedPrincipal_subscribedPrincipal_UserIsNull = false;
+            }
+             // determine if requestSubscribedPrincipal_subscribedPrincipal_User should be set to null
+            if (requestSubscribedPrincipal_subscribedPrincipal_UserIsNull)
+            {
+                requestSubscribedPrincipal_subscribedPrincipal_User = null;
+            }
+            if (requestSubscribedPrincipal_subscribedPrincipal_User != null)
+            {
+                request.SubscribedPrincipal.User = requestSubscribedPrincipal_subscribedPrincipal_User;
+                requestSubscribedPrincipalIsNull = false;
+            }
+             // determine if request.SubscribedPrincipal should be set to null
+            if (requestSubscribedPrincipalIsNull)
+            {
+                request.SubscribedPrincipal = null;
+            }
             if (cmdletContext.SubscriptionTargetIdentifier != null)
             {
                 request.SubscriptionTargetIdentifier = cmdletContext.SubscriptionTargetIdentifier;
@@ -346,6 +550,12 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             public System.String EnvironmentIdentifier { get; set; }
             public System.String Listing_Identifier { get; set; }
             public System.String Listing_Revision { get; set; }
+            public System.String SubscribedLocation_AccountId { get; set; }
+            public System.String SubscribedLocation_Region { get; set; }
+            public System.String SubscribedPrincipal_Group_Identifier { get; set; }
+            public System.String SubscribedPrincipal_Iam_Identifier { get; set; }
+            public System.String SubscribedPrincipal_Project_Identifier { get; set; }
+            public System.String SubscribedPrincipal_User_Identifier { get; set; }
             public System.String SubscriptionTargetIdentifier { get; set; }
             public System.Func<Amazon.DataZone.Model.CreateSubscriptionGrantResponse, NewDZSubscriptionGrantCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Add", "EMTLogsForPlaybackConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor ConfigureLogsForPlaybackConfiguration API operation.", Operation = new[] {"ConfigureLogsForPlaybackConfiguration"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor ConfigureLogsForPlaybackConfiguration API operation.", Operation = new[] {"ConfigureLogsForPlaybackConfiguration"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse object containing multiple properties."
     )]
@@ -377,7 +377,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.ConfigureLogsForPlaybackConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "ConfigureLogsForPlaybackConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "ConfigureLogsForPlaybackConfiguration");
             try
             {
                 return client.ConfigureLogsForPlaybackConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Update", "MMGRArchive", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager UpdateArchive API operation.", Operation = new[] {"UpdateArchive"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateArchiveResponse))]
+    [AWSCmdlet("Calls the MailManager UpdateArchive API operation.", Operation = new[] {"UpdateArchive"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateArchiveResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.UpdateArchiveResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.UpdateArchiveResponse) be returned by specifying '-Select *'."
@@ -215,7 +215,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.UpdateArchiveResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.UpdateArchiveRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "UpdateArchive");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "UpdateArchive");
             try
             {
                 return client.UpdateArchiveAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

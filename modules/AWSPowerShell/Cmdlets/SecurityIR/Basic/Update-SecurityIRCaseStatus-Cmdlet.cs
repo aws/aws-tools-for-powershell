@@ -37,6 +37,10 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
     /// </para><ul><li><para>
     /// Submitted → Detection and Analysis
     /// </para></li><li><para>
+    /// Submitted → Post-incident Activities
+    /// </para></li><li><para>
+    /// Submitted → Containment, Eradication, and Recovery
+    /// </para></li><li><para>
     /// Detection and Analysis → Containment, Eradication, and Recovery
     /// </para></li><li><para>
     /// Detection and Analysis → Post-incident Activities

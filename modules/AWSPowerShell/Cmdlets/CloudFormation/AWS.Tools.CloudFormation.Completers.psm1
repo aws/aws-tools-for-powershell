@@ -271,11 +271,14 @@ $CFN_Completers = {
         {
             ($_ -eq "Get-CFNType/Type") -Or
             ($_ -eq "Get-CFNTypeList/Type") -Or
+            ($_ -eq "Get-CFNTypePolicy/Type") -Or
             ($_ -eq "Get-CFNTypeRegistrationList/Type") -Or
             ($_ -eq "Get-CFNTypeVersion/Type") -Or
             ($_ -eq "Register-CFNType/Type") -Or
+            ($_ -eq "Remove-CFNTypePolicy/Type") -Or
             ($_ -eq "Set-CFNTypeDefaultVersion/Type") -Or
-            ($_ -eq "Unregister-CFNType/Type")
+            ($_ -eq "Unregister-CFNType/Type") -Or
+            ($_ -eq "Write-CFNTypePolicy/Type")
         }
         {
             $v = "HOOK","MODULE","RESOURCE"
@@ -350,7 +353,7 @@ $CFN_Completers = {
         # Amazon.CloudFormation.Visibility
         "Get-CFNTypeList/Visibility"
         {
-            $v = "PRIVATE","PUBLIC"
+            $v = "ORG","PRIVATE","PUBLIC"
             break
         }
 
@@ -387,7 +390,7 @@ $CFN_map = @{
     "TemplateConfiguration_DeletionPolicy"=@("New-CFNGeneratedTemplate","Update-CFNGeneratedTemplate")
     "TemplateConfiguration_UpdateReplacePolicy"=@("New-CFNGeneratedTemplate","Update-CFNGeneratedTemplate")
     "TemplateStage"=@("Get-CFNTemplate")
-    "Type"=@("Disable-CFNType","Enable-CFNType","Get-CFNType","Get-CFNTypeList","Get-CFNTypeRegistrationList","Get-CFNTypeVersion","Publish-CFNType","Register-CFNType","Set-CFNTypeConfiguration","Set-CFNTypeDefaultVersion","Test-CFNType","Unregister-CFNType")
+    "Type"=@("Disable-CFNType","Enable-CFNType","Get-CFNType","Get-CFNTypeList","Get-CFNTypePolicy","Get-CFNTypeRegistrationList","Get-CFNTypeVersion","Publish-CFNType","Register-CFNType","Remove-CFNTypePolicy","Set-CFNTypeConfiguration","Set-CFNTypeDefaultVersion","Test-CFNType","Unregister-CFNType","Write-CFNTypePolicy")
     "VersionBump"=@("Enable-CFNType")
     "Visibility"=@("Get-CFNTypeList")
 }
@@ -460,6 +463,7 @@ $CFN_SelectMap = @{
                "Remove-CFNStack",
                "Remove-CFNStackInstance",
                "Remove-CFNStackSet",
+               "Remove-CFNTypePolicy",
                "Unregister-CFNType",
                "Get-CFNAccountLimit",
                "Get-CFNChangeSet",
@@ -492,6 +496,7 @@ $CFN_SelectMap = @{
                "Get-CFNStackPolicy",
                "Get-CFNTemplate",
                "Get-CFNTemplateSummary",
+               "Get-CFNTypePolicy",
                "Import-CFNStacksToStackSet",
                "Get-CFNChangeSetList",
                "Get-CFNExport",
@@ -515,6 +520,7 @@ $CFN_SelectMap = @{
                "Get-CFNTypeList",
                "Get-CFNTypeVersion",
                "Publish-CFNType",
+               "Write-CFNTypePolicy",
                "Write-CFNHandlerProgress",
                "Register-CFNPublisher",
                "Register-CFNType",

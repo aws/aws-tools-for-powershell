@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRArchiveSearchList")]
     [OutputType("Amazon.MailManager.Model.SearchSummary")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager ListArchiveSearches API operation.", Operation = new[] {"ListArchiveSearches"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListArchiveSearchesResponse))]
+    [AWSCmdlet("Calls the MailManager ListArchiveSearches API operation.", Operation = new[] {"ListArchiveSearches"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListArchiveSearchesResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.SearchSummary or Amazon.MailManager.Model.ListArchiveSearchesResponse",
         "This cmdlet returns a collection of Amazon.MailManager.Model.SearchSummary objects.",
         "The service call response (type Amazon.MailManager.Model.ListArchiveSearchesResponse) can be returned by specifying '-Select *'."
@@ -240,7 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.ListArchiveSearchesResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.ListArchiveSearchesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "ListArchiveSearches");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "ListArchiveSearches");
             try
             {
                 return client.ListArchiveSearchesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

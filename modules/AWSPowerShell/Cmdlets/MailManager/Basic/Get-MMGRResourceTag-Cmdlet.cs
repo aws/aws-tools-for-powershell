@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRResourceTag")]
     [OutputType("Amazon.MailManager.Model.Tag")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the MailManager ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.Tag or Amazon.MailManager.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of Amazon.MailManager.Model.Tag objects.",
         "The service call response (type Amazon.MailManager.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

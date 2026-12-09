@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRTrafficPolicyList")]
     [OutputType("Amazon.MailManager.Model.TrafficPolicy")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager ListTrafficPolicies API operation.", Operation = new[] {"ListTrafficPolicies"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListTrafficPoliciesResponse))]
+    [AWSCmdlet("Calls the MailManager ListTrafficPolicies API operation.", Operation = new[] {"ListTrafficPolicies"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListTrafficPoliciesResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.TrafficPolicy or Amazon.MailManager.Model.ListTrafficPoliciesResponse",
         "This cmdlet returns a collection of Amazon.MailManager.Model.TrafficPolicy objects.",
         "The service call response (type Amazon.MailManager.Model.ListTrafficPoliciesResponse) can be returned by specifying '-Select *'."
@@ -211,7 +211,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.ListTrafficPoliciesResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.ListTrafficPoliciesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "ListTrafficPolicies");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "ListTrafficPolicies");
             try
             {
                 return client.ListTrafficPoliciesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

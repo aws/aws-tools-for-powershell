@@ -33,7 +33,7 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
     /// Retrieves detailed information about a specific pipeline execution, including the
     /// overall execution status and the status of each individual compute node. Use this
     /// operation to monitor execution progress and inspect per-node results, environment
-    /// variables, and error details.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// variables, error details, and the lifecycle of retained execution artifacts.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "IOTSWPipelineExecution")]
     [OutputType("Amazon.IoTSiteWise.Model.DescribePipelineExecutionResponse")]

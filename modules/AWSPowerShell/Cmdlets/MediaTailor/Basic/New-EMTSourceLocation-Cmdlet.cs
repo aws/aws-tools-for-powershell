@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("New", "EMTSourceLocation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.CreateSourceLocationResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor CreateSourceLocation API operation.", Operation = new[] {"CreateSourceLocation"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateSourceLocationResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor CreateSourceLocation API operation.", Operation = new[] {"CreateSourceLocation"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateSourceLocationResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.CreateSourceLocationResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.CreateSourceLocationResponse object containing multiple properties."
     )]
@@ -439,7 +439,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.CreateSourceLocationResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.CreateSourceLocationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "CreateSourceLocation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "CreateSourceLocation");
             try
             {
                 return client.CreateSourceLocationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

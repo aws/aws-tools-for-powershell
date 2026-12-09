@@ -97,6 +97,18 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
         public System.Int32? ExecutionPriority { get; set; }
         #endregion
         
+        #region Parameter ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour
+        /// <summary>
+        /// <para>
+        /// <para>The number of hours to retain artifacts from a failed pipeline execution. Specify
+        /// 0 to delete artifacts when the execution fails.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHours")]
+        public System.Int32? ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour { get; set; }
+        #endregion
+        
         #region Parameter ExecutionEnvironmentVariableOverrides_Global
         /// <summary>
         /// <para>
@@ -211,6 +223,7 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.ClientToken = this.ClientToken;
+            context.ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour = this.ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour;
             if (this.ExecutionEnvironmentVariableOverrides_ComputeNode != null)
             {
                 context.ExecutionEnvironmentVariableOverrides_ComputeNode = new Dictionary<System.String, Dictionary<System.String, System.String>>(StringComparer.Ordinal);
@@ -281,6 +294,25 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
             if (cmdletContext.ClientToken != null)
             {
                 request.ClientToken = cmdletContext.ClientToken;
+            }
+            
+             // populate ExecutionArtifactsPersistenceConfigurationOverrides
+            var requestExecutionArtifactsPersistenceConfigurationOverridesIsNull = true;
+            request.ExecutionArtifactsPersistenceConfigurationOverrides = new Amazon.IoTSiteWise.Model.ArtifactsPersistenceConfiguration();
+            System.Int32? requestExecutionArtifactsPersistenceConfigurationOverrides_executionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour = null;
+            if (cmdletContext.ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour != null)
+            {
+                requestExecutionArtifactsPersistenceConfigurationOverrides_executionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour = cmdletContext.ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour.Value;
+            }
+            if (requestExecutionArtifactsPersistenceConfigurationOverrides_executionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour != null)
+            {
+                request.ExecutionArtifactsPersistenceConfigurationOverrides.FailedExecutionRetentionInHours = requestExecutionArtifactsPersistenceConfigurationOverrides_executionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour.Value;
+                requestExecutionArtifactsPersistenceConfigurationOverridesIsNull = false;
+            }
+             // determine if request.ExecutionArtifactsPersistenceConfigurationOverrides should be set to null
+            if (requestExecutionArtifactsPersistenceConfigurationOverridesIsNull)
+            {
+                request.ExecutionArtifactsPersistenceConfigurationOverrides = null;
             }
             
              // populate ExecutionEnvironmentVariableOverrides
@@ -398,6 +430,7 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String ClientToken { get; set; }
+            public System.Int32? ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour { get; set; }
             public Dictionary<System.String, Dictionary<System.String, System.String>> ExecutionEnvironmentVariableOverrides_ComputeNode { get; set; }
             public Dictionary<System.String, System.String> ExecutionEnvironmentVariableOverrides_Global { get; set; }
             public Dictionary<System.String, List<Amazon.IoTSiteWise.Model.Mount>> ExecutionMountOverrides_ComputeNode { get; set; }

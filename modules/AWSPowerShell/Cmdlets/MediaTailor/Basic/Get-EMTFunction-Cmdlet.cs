@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTFunction")]
     [OutputType("Amazon.MediaTailor.Model.GetFunctionResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor GetFunction API operation.", Operation = new[] {"GetFunction"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetFunctionResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor GetFunction API operation.", Operation = new[] {"GetFunction"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetFunctionResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.GetFunctionResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.GetFunctionResponse object containing multiple properties."
     )]
@@ -155,7 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.GetFunctionResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.GetFunctionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "GetFunction");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "GetFunction");
             try
             {
                 return client.GetFunctionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

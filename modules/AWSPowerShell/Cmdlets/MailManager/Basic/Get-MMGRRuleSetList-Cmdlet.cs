@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRRuleSetList")]
     [OutputType("Amazon.MailManager.Model.RuleSet")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager ListRuleSets API operation.", Operation = new[] {"ListRuleSets"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListRuleSetsResponse))]
+    [AWSCmdlet("Calls the MailManager ListRuleSets API operation.", Operation = new[] {"ListRuleSets"}, SelectReturnType = typeof(Amazon.MailManager.Model.ListRuleSetsResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.RuleSet or Amazon.MailManager.Model.ListRuleSetsResponse",
         "This cmdlet returns a collection of Amazon.MailManager.Model.RuleSet objects.",
         "The service call response (type Amazon.MailManager.Model.ListRuleSetsResponse) can be returned by specifying '-Select *'."
@@ -44,6 +44,24 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter Filter
+        /// <summary>
+        /// <para>
+        /// <para>The filters to apply to the list. Each key is a filter name and each value is a filter
+        /// value. The only supported key is <c>CONTAINS_ACTION_TYPE</c>. For example, the key
+        /// <c>CONTAINS_ACTION_TYPE</c> with the value <c>REPLY</c> returns only the rule sets
+        /// that contain at least one Reply action.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable Filter { get; set; }
+        #endregion
         
         #region Parameter NextToken
         /// <summary>
@@ -118,6 +136,14 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
                 context.Select = CreateSelectDelegate<Amazon.MailManager.Model.ListRuleSetsResponse, GetMMGRRuleSetListCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            if (this.Filter != null)
+            {
+                context.Filter = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Filter.Keys)
+                {
+                    context.Filter.Add((String)hashKey, (System.String)(this.Filter[hashKey]));
+                }
+            }
             context.NextToken = this.NextToken;
             context.PageSize = this.PageSize;
             #if !MODULAR
@@ -147,6 +173,10 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
             // create request and set iteration invariants
             var request = new Amazon.MailManager.Model.ListRuleSetsRequest();
             
+            if (cmdletContext.Filter != null)
+            {
+                request.Filter = cmdletContext.Filter;
+            }
             if (cmdletContext.PageSize != null)
             {
                 request.PageSize = AutoIterationHelpers.ConvertEmitLimitToServiceTypeInt32(cmdletContext.PageSize.Value);
@@ -211,7 +241,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.ListRuleSetsResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.ListRuleSetsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "ListRuleSets");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "ListRuleSets");
             try
             {
                 return client.ListRuleSetsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -231,6 +261,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Dictionary<System.String, System.String> Filter { get; set; }
             public System.String NextToken { get; set; }
             public int? PageSize { get; set; }
             public System.Func<Amazon.MailManager.Model.ListRuleSetsResponse, GetMMGRRuleSetListCmdlet, object> Select { get; set; } =

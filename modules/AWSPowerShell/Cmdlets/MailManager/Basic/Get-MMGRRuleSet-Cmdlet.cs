@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRRuleSet")]
     [OutputType("Amazon.MailManager.Model.GetRuleSetResponse")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager GetRuleSet API operation.", Operation = new[] {"GetRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetRuleSetResponse))]
+    [AWSCmdlet("Calls the MailManager GetRuleSet API operation.", Operation = new[] {"GetRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetRuleSetResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.GetRuleSetResponse",
         "This cmdlet returns an Amazon.MailManager.Model.GetRuleSetResponse object containing multiple properties."
     )]
@@ -153,7 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.GetRuleSetResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.GetRuleSetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "GetRuleSet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "GetRuleSet");
             try
             {
                 return client.GetRuleSetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

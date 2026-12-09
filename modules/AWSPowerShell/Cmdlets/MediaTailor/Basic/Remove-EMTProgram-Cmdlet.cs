@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Remove", "EMTProgram", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor DeleteProgram API operation.", Operation = new[] {"DeleteProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeleteProgramResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor DeleteProgram API operation.", Operation = new[] {"DeleteProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.DeleteProgramResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.DeleteProgramResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.DeleteProgramResponse) be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.DeleteProgramResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.DeleteProgramRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "DeleteProgram");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "DeleteProgram");
             try
             {
                 return client.DeleteProgramAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Update", "EMTChannel", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.UpdateChannelResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor UpdateChannel API operation.", Operation = new[] {"UpdateChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.UpdateChannelResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor UpdateChannel API operation.", Operation = new[] {"UpdateChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.UpdateChannelResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.UpdateChannelResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.UpdateChannelResponse object containing multiple properties."
     )]
@@ -316,7 +316,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.UpdateChannelResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.UpdateChannelRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "UpdateChannel");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "UpdateChannel");
             try
             {
                 return client.UpdateChannelAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

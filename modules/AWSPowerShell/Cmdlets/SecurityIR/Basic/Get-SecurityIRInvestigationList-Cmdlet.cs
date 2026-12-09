@@ -30,7 +30,8 @@ using Amazon.SecurityIR.Model;
 namespace Amazon.PowerShell.Cmdlets.SecurityIR
 {
     /// <summary>
-    /// Investigation performed by an agent for a security incident...<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists all investigations associated with cases that the requester has access to. Investigations
+    /// are performed by agents to analyze and respond to security incidents.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SecurityIRInvestigationList")]
     [OutputType("Amazon.SecurityIR.Model.InvestigationAction")]
@@ -48,7 +49,8 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter CaseId
         /// <summary>
         /// <para>
-        /// <para>Investigation performed by an agent for a security incident per caseID</para>
+        /// <para>Required element that specifies the unique identifier of the case for which to list
+        /// investigations.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -65,8 +67,7 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// <para>Investigation performed by an agent for a security incident request, returning max
-        /// results</para>
+        /// <para>Optional element for ListInvestigations to limit the number of responses.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -82,7 +83,9 @@ namespace Amazon.PowerShell.Cmdlets.SecurityIR
         #region Parameter NextToken
         /// <summary>
         /// <para>
-        /// <para>Investigation performed by an agent for a security incident request</para>
+        /// <para>An optional string that, if supplied, must be copied from the output of a previous
+        /// call to ListInvestigations. When provided in this manner, the API fetches the next
+        /// page of results.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> This parameter is only used if you are manually controlling output pagination of the service API call.

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Add", "MMGRMemberToAddressList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager RegisterMemberToAddressList API operation.", Operation = new[] {"RegisterMemberToAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.RegisterMemberToAddressListResponse))]
+    [AWSCmdlet("Calls the MailManager RegisterMemberToAddressList API operation.", Operation = new[] {"RegisterMemberToAddressList"}, SelectReturnType = typeof(Amazon.MailManager.Model.RegisterMemberToAddressListResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.RegisterMemberToAddressListResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.RegisterMemberToAddressListResponse) be returned by specifying '-Select *'."
@@ -197,7 +197,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.RegisterMemberToAddressListResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.RegisterMemberToAddressListRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "RegisterMemberToAddressList");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "RegisterMemberToAddressList");
             try
             {
                 return client.RegisterMemberToAddressListAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

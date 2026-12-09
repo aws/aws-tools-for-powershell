@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTPlaybackConfiguration")]
     [OutputType("Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor GetPlaybackConfiguration API operation.", Operation = new[] {"GetPlaybackConfiguration"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor GetPlaybackConfiguration API operation.", Operation = new[] {"GetPlaybackConfiguration"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse object containing multiple properties."
     )]
@@ -155,7 +155,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.GetPlaybackConfigurationResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.GetPlaybackConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "GetPlaybackConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "GetPlaybackConfiguration");
             try
             {
                 return client.GetPlaybackConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

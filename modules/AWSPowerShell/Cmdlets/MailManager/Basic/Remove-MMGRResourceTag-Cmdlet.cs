@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Remove", "MMGRResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the MailManager UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.MailManager.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -207,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

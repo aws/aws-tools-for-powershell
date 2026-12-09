@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Stop", "EMTChannel", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor StopChannel API operation.", Operation = new[] {"StopChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.StopChannelResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor StopChannel API operation.", Operation = new[] {"StopChannel"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.StopChannelResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.StopChannelResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.StopChannelResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.StopChannelResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.StopChannelRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "StopChannel");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "StopChannel");
             try
             {
                 return client.StopChannelAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

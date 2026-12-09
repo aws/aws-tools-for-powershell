@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.AHL
 {
     /// <summary>
     /// Restore a backup-enabled data store to a point in time. Creates a new data store from
-    /// the backup.
+    /// the backup. This operation is in preview and is available only to allowlisted accounts.
     /// </summary>
     [Cmdlet("Restore", "AHLFHIRDatastore", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.HealthLake.Model.RestoreFHIRDatastoreResponse")]

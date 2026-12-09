@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRAddressListImportJob")]
     [OutputType("Amazon.MailManager.Model.GetAddressListImportJobResponse")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager GetAddressListImportJob API operation.", Operation = new[] {"GetAddressListImportJob"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetAddressListImportJobResponse))]
+    [AWSCmdlet("Calls the MailManager GetAddressListImportJob API operation.", Operation = new[] {"GetAddressListImportJob"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetAddressListImportJobResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.GetAddressListImportJobResponse",
         "This cmdlet returns an Amazon.MailManager.Model.GetAddressListImportJobResponse object containing multiple properties."
     )]
@@ -153,7 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.GetAddressListImportJobResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.GetAddressListImportJobRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "GetAddressListImportJob");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "GetAddressListImportJob");
             try
             {
                 return client.GetAddressListImportJobAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

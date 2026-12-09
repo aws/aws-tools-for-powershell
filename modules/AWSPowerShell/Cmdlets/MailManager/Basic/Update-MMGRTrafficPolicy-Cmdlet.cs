@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Update", "MMGRTrafficPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager UpdateTrafficPolicy API operation.", Operation = new[] {"UpdateTrafficPolicy"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateTrafficPolicyResponse))]
+    [AWSCmdlet("Calls the MailManager UpdateTrafficPolicy API operation.", Operation = new[] {"UpdateTrafficPolicy"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateTrafficPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.UpdateTrafficPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.UpdateTrafficPolicyResponse) be returned by specifying '-Select *'."
@@ -242,7 +242,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.UpdateTrafficPolicyResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.UpdateTrafficPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "UpdateTrafficPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "UpdateTrafficPolicy");
             try
             {
                 return client.UpdateTrafficPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -89,6 +89,18 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
         public System.Collections.Hashtable EnvironmentVariable { get; set; }
         #endregion
         
+        #region Parameter ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour
+        /// <summary>
+        /// <para>
+        /// <para>The number of hours to retain artifacts from a failed pipeline execution. Specify
+        /// 0 to delete artifacts when the execution fails.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHours")]
+        public System.Int32? ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour { get; set; }
+        #endregion
+        
         #region Parameter PipelineName
         /// <summary>
         /// <para>
@@ -169,6 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
                 context.Select = CreateSelectDelegate<Amazon.IoTSiteWise.Model.UpdatePipelineResponse, UpdateIOTSWPipelineCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour = this.ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour;
             if (this.Computation != null)
             {
                 context.Computation = new List<Amazon.IoTSiteWise.Model.ComputeNode>(this.Computation);
@@ -212,6 +225,25 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
             // create request
             var request = new Amazon.IoTSiteWise.Model.UpdatePipelineRequest();
             
+            
+             // populate ArtifactsPersistenceConfiguration
+            var requestArtifactsPersistenceConfigurationIsNull = true;
+            request.ArtifactsPersistenceConfiguration = new Amazon.IoTSiteWise.Model.ArtifactsPersistenceConfiguration();
+            System.Int32? requestArtifactsPersistenceConfiguration_artifactsPersistenceConfiguration_FailedExecutionRetentionInHour = null;
+            if (cmdletContext.ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour != null)
+            {
+                requestArtifactsPersistenceConfiguration_artifactsPersistenceConfiguration_FailedExecutionRetentionInHour = cmdletContext.ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour.Value;
+            }
+            if (requestArtifactsPersistenceConfiguration_artifactsPersistenceConfiguration_FailedExecutionRetentionInHour != null)
+            {
+                request.ArtifactsPersistenceConfiguration.FailedExecutionRetentionInHours = requestArtifactsPersistenceConfiguration_artifactsPersistenceConfiguration_FailedExecutionRetentionInHour.Value;
+                requestArtifactsPersistenceConfigurationIsNull = false;
+            }
+             // determine if request.ArtifactsPersistenceConfiguration should be set to null
+            if (requestArtifactsPersistenceConfigurationIsNull)
+            {
+                request.ArtifactsPersistenceConfiguration = null;
+            }
             if (cmdletContext.Computation != null)
             {
                 request.Computations = cmdletContext.Computation;
@@ -287,6 +319,7 @@ namespace Amazon.PowerShell.Cmdlets.IOTSW
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.Int32? ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour { get; set; }
             public List<Amazon.IoTSiteWise.Model.ComputeNode> Computation { get; set; }
             public System.String Description { get; set; }
             public Dictionary<System.String, System.String> EnvironmentVariable { get; set; }

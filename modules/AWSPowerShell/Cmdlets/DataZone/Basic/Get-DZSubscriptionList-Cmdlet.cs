@@ -111,6 +111,18 @@ namespace Amazon.PowerShell.Cmdlets.DZ
         public System.String OwningUserId { get; set; }
         #endregion
         
+        #region Parameter RequesterId
+        /// <summary>
+        /// <para>
+        /// <para>The identifier of the user who submitted the originating subscription request. Use
+        /// this parameter to list subscriptions that the caller submitted, either for themselves
+        /// or on behalf of a group.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String RequesterId { get; set; }
+        #endregion
+        
         #region Parameter SortOrder
         /// <summary>
         /// <para>
@@ -254,6 +266,7 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             context.OwningIamPrincipalArn = this.OwningIamPrincipalArn;
             context.OwningProjectId = this.OwningProjectId;
             context.OwningUserId = this.OwningUserId;
+            context.RequesterId = this.RequesterId;
             context.SortBy = this.SortBy;
             context.SortOrder = this.SortOrder;
             context.Status = this.Status;
@@ -304,6 +317,10 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             if (cmdletContext.OwningUserId != null)
             {
                 request.OwningUserId = cmdletContext.OwningUserId;
+            }
+            if (cmdletContext.RequesterId != null)
+            {
+                request.RequesterId = cmdletContext.RequesterId;
             }
             if (cmdletContext.SortBy != null)
             {
@@ -412,6 +429,7 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             public System.String OwningIamPrincipalArn { get; set; }
             public System.String OwningProjectId { get; set; }
             public System.String OwningUserId { get; set; }
+            public System.String RequesterId { get; set; }
             [System.ObsoleteAttribute]
             public Amazon.DataZone.SortKey SortBy { get; set; }
             public Amazon.DataZone.SortOrder SortOrder { get; set; }

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Get", "MMGRAddonInstance")]
     [OutputType("Amazon.MailManager.Model.GetAddonInstanceResponse")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager GetAddonInstance API operation.", Operation = new[] {"GetAddonInstance"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetAddonInstanceResponse))]
+    [AWSCmdlet("Calls the MailManager GetAddonInstance API operation.", Operation = new[] {"GetAddonInstance"}, SelectReturnType = typeof(Amazon.MailManager.Model.GetAddonInstanceResponse))]
     [AWSCmdletOutput("Amazon.MailManager.Model.GetAddonInstanceResponse",
         "This cmdlet returns an Amazon.MailManager.Model.GetAddonInstanceResponse object containing multiple properties."
     )]
@@ -153,7 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.GetAddonInstanceResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.GetAddonInstanceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "GetAddonInstance");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "GetAddonInstance");
             try
             {
                 return client.GetAddonInstanceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

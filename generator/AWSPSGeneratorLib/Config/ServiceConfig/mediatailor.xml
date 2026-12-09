@@ -5,7 +5,7 @@
     <C2jFilename>mediatailor</C2jFilename>
     <AssemblyName>MediaTailor</AssemblyName>
     <ServiceNounPrefix>EMT</ServiceNounPrefix>
-    <ServiceName>AWS Elemental MediaTailor</ServiceName>
+    <ServiceName>AWS MediaTailor</ServiceName>
     <ServiceId>MediaTailor</ServiceId>
     <ServiceClientInterface>IAmazonMediaTailor</ServiceClientInterface>
     <ServiceClient>AmazonMediaTailorClient</ServiceClient>

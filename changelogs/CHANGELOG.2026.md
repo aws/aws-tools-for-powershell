@@ -1,4 +1,43 @@
-﻿### 5.0.354 (2026-12-08 20:01Z)
+﻿### 5.0.355 (2026-12-09 20:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.21.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon DataZone
+    * Modified cmdlet Get-DZSubscriptionGrantList: added parameter RequesterId.
+    * Modified cmdlet Get-DZSubscriptionList: added parameter RequesterId.
+    * Modified cmdlet Get-DZSubscriptionRequestList: added parameter RequesterId.
+    * Modified cmdlet New-DZSubscriptionGrant: added parameters SubscribedLocation_AccountId, SubscribedLocation_Region, SubscribedPrincipal_Group_Identifier, SubscribedPrincipal_Iam_Identifier, SubscribedPrincipal_Project_Identifier and SubscribedPrincipal_User_Identifier.
+    * Modified cmdlet New-DZSubscriptionRequest: added parameters DefaultSubscribedLocation_AccountId and DefaultSubscribedLocation_Region.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Disable-EC2AwsOrganizationsFeature leveraging the DisableAwsOrganizationsFeature service API.
+    * Added cmdlet Disable-EC2AwsOrganizationsManagement leveraging the DisableAwsOrganizationsManagement service API.
+    * Added cmdlet Enable-EC2AwsOrganizationsFeature leveraging the EnableAwsOrganizationsFeature service API.
+    * Added cmdlet Enable-EC2AwsOrganizationsManagement leveraging the EnableAwsOrganizationsManagement service API.
+    * Added cmdlet Get-EC2AwsOrganizationsFeatureState leveraging the GetAwsOrganizationsFeatureState service API.
+  * Amazon Simple Email Service
+    * Modified cmdlet New-SES2ConfigurationSet: added parameters TrackingOptions_MessageThreading_ReplyRuleSetArn, TrackingOptions_MessageThreading_ReplyToDisplayName, TrackingOptions_MessageThreading_ReplyToLocalPartPrefix and TrackingOptions_MessageThreading_Status.
+    * Modified cmdlet Update-SES2ConfigurationSet: added parameters TrackingOptions_CustomRedirectDomain, TrackingOptions_HttpsPolicy, TrackingOptions_MessageThreading_ReplyRuleSetArn, TrackingOptions_MessageThreading_ReplyToDisplayName, TrackingOptions_MessageThreading_ReplyToLocalPartPrefix and TrackingOptions_MessageThreading_Status.
+  * AWS CloudFormation
+    * Added cmdlet Get-CFNTypePolicy leveraging the GetTypePolicy service API.
+    * Added cmdlet Remove-CFNTypePolicy leveraging the DeleteTypePolicy service API.
+    * Added cmdlet Write-CFNTypePolicy leveraging the PutTypePolicy service API.
+  * AWS IoT SiteWise
+    * Added cmdlet Remove-IOTSWPipelineExecutionArtifact leveraging the DeletePipelineExecutionArtifacts service API.
+    * Added cmdlet Restart-IOTSWPipelineExecution leveraging the RedrivePipelineExecution service API.
+    * Modified cmdlet New-IOTSWPipeline: added parameter ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour.
+    * Modified cmdlet Start-IOTSWPipelineExecution: added parameter ExecutionArtifactsPersistenceConfigurationOverrides_FailedExecutionRetentionInHour.
+    * Modified cmdlet Update-IOTSWPipeline: added parameter ArtifactsPersistenceConfiguration_FailedExecutionRetentionInHour.
+  * AWS Lambda
+    * Added cmdlet Get-LMLayer leveraging the GetLayer service API.
+    * Added cmdlet New-LMLayer leveraging the CreateLayer service API.
+    * Added cmdlet Remove-LMLayer leveraging the DeleteLayer service API.
+    * Added cmdlet Update-LMLayer leveraging the UpdateLayer service API.
+    * Modified cmdlet Get-LMLayerList: added parameter State.
+  * AWS MediaTailor
+    * Modified cmdlet New-EMTProgram: added parameters Scte35Markers_ProgramStartEndMarkers_SegmentationUpid and Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.
+    * Modified cmdlet Update-EMTProgram: added parameters Scte35Markers_ProgramStartEndMarkers_SegmentationUpid and Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.
+  * MailManager
+    * Modified cmdlet Get-MMGRRuleSetList: added parameter Filter.
+
+### 5.0.354 (2026-12-08 20:01Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.20.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * AWS Invoicing
     * Added cmdlet Get-INVEinvoiceDocument leveraging the GetEinvoiceDocument service API.

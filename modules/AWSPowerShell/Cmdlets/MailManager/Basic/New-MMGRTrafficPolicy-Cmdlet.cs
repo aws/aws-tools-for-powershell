@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("New", "MMGRTrafficPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager CreateTrafficPolicy API operation.", Operation = new[] {"CreateTrafficPolicy"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateTrafficPolicyResponse))]
+    [AWSCmdlet("Calls the MailManager CreateTrafficPolicy API operation.", Operation = new[] {"CreateTrafficPolicy"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateTrafficPolicyResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.CreateTrafficPolicyResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.CreateTrafficPolicyResponse) can be returned by specifying '-Select *'."
@@ -293,7 +293,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.CreateTrafficPolicyResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.CreateTrafficPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "CreateTrafficPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "CreateTrafficPolicy");
             try
             {
                 return client.CreateTrafficPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Stop", "MMGRAddressListImportJob", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager StopAddressListImportJob API operation.", Operation = new[] {"StopAddressListImportJob"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopAddressListImportJobResponse))]
+    [AWSCmdlet("Calls the MailManager StopAddressListImportJob API operation.", Operation = new[] {"StopAddressListImportJob"}, SelectReturnType = typeof(Amazon.MailManager.Model.StopAddressListImportJobResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.StopAddressListImportJobResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.StopAddressListImportJobResponse) be returned by specifying '-Select *'."
@@ -169,7 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.StopAddressListImportJobResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.StopAddressListImportJobRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "StopAddressListImportJob");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "StopAddressListImportJob");
             try
             {
                 return client.StopAddressListImportJobAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

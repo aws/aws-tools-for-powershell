@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Get", "EMTChannelSchedule")]
     [OutputType("Amazon.MediaTailor.Model.ScheduleEntry")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor GetChannelSchedule API operation.", Operation = new[] {"GetChannelSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetChannelScheduleResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor GetChannelSchedule API operation.", Operation = new[] {"GetChannelSchedule"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.GetChannelScheduleResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.ScheduleEntry or Amazon.MediaTailor.Model.GetChannelScheduleResponse",
         "This cmdlet returns a collection of Amazon.MediaTailor.Model.ScheduleEntry objects.",
         "The service call response (type Amazon.MediaTailor.Model.GetChannelScheduleResponse) can be returned by specifying '-Select *'."
@@ -257,7 +257,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.GetChannelScheduleResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.GetChannelScheduleRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "GetChannelSchedule");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "GetChannelSchedule");
             try
             {
                 return client.GetChannelScheduleAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

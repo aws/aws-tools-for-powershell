@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("New", "EMTLiveSource", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.CreateLiveSourceResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor CreateLiveSource API operation.", Operation = new[] {"CreateLiveSource"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateLiveSourceResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor CreateLiveSource API operation.", Operation = new[] {"CreateLiveSource"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateLiveSourceResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.CreateLiveSourceResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.CreateLiveSourceResponse object containing multiple properties."
     )]
@@ -265,7 +265,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.CreateLiveSourceResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.CreateLiveSourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "CreateLiveSource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "CreateLiveSource");
             try
             {
                 return client.CreateLiveSourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

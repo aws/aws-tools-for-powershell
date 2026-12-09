@@ -77,7 +77,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
         #region Parameter LayerName
         /// <summary>
         /// <para>
-        /// <para>The name or Amazon Resource Name (ARN) of the layer.</para>
+        /// <para>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer
+        /// name, it is limited to 140 characters in length.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

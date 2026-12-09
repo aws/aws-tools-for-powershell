@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("New", "MMGRRuleSet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager CreateRuleSet API operation.", Operation = new[] {"CreateRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateRuleSetResponse))]
+    [AWSCmdlet("Calls the MailManager CreateRuleSet API operation.", Operation = new[] {"CreateRuleSet"}, SelectReturnType = typeof(Amazon.MailManager.Model.CreateRuleSetResponse))]
     [AWSCmdletOutput("System.String or Amazon.MailManager.Model.CreateRuleSetResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.MailManager.Model.CreateRuleSetResponse) can be returned by specifying '-Select *'."
@@ -247,7 +247,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.CreateRuleSetResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.CreateRuleSetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "CreateRuleSet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "CreateRuleSet");
             try
             {
                 return client.CreateRuleSetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

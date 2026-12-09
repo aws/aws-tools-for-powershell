@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("New", "EMTProgram", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.CreateProgramResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor CreateProgram API operation.", Operation = new[] {"CreateProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateProgramResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor CreateProgram API operation.", Operation = new[] {"CreateProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.CreateProgramResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.CreateProgramResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.CreateProgramResponse object containing multiple properties."
     )]
@@ -182,6 +182,31 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("ScheduleConfiguration_Transition_ScheduledStartTimeMillis")]
         public System.Int64? Transition_ScheduledStartTimeMilli { get; set; }
+        #endregion
+        
+        #region Parameter Scte35Markers_ProgramStartEndMarkers_SegmentationUpid
+        /// <summary>
+        /// <para>
+        /// <para>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor.
+        /// The format depends on <c>SegmentationUpidType</c>. The value can be up to 255 bytes
+        /// and can contain only printable ASCII characters. If <c>SegmentationUpidType</c> is
+        /// 0, specify an empty string.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Scte35Markers_ProgramStartEndMarkers_SegmentationUpid { get; set; }
+        #endregion
+        
+        #region Parameter Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType
+        /// <summary>
+        /// <para>
+        /// <para>An integer from 0 to 17 that identifies the format of the Unique Program Identifier
+        /// (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not
+        /// used), <c>SegmentationUpid</c> must be an empty string.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType { get; set; }
         #endregion
         
         #region Parameter SourceLocationName
@@ -353,6 +378,8 @@ namespace Amazon.PowerShell.Cmdlets.EMT
                 WriteWarning("You are passing $null as a value for parameter Transition_Type which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid = this.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+            context.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = this.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType;
             context.SourceLocationName = this.SourceLocationName;
             #if MODULAR
             if (this.SourceLocationName == null && ParameterWasBound(nameof(this.SourceLocationName)))
@@ -514,6 +541,50 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             {
                 request.ScheduleConfiguration = null;
             }
+            
+             // populate Scte35Markers
+            var requestScte35MarkersIsNull = true;
+            request.Scte35Markers = new Amazon.MediaTailor.Model.Scte35Markers();
+            Amazon.MediaTailor.Model.ProgramStartEndMarkers requestScte35Markers_scte35Markers_ProgramStartEndMarkers = null;
+            
+             // populate ProgramStartEndMarkers
+            var requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = true;
+            requestScte35Markers_scte35Markers_ProgramStartEndMarkers = new Amazon.MediaTailor.Model.ProgramStartEndMarkers();
+            System.String requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid = null;
+            if (cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid = cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers.SegmentationUpid = requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = false;
+            }
+            System.Int32? requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = null;
+            if (cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.Value;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers.SegmentationUpidType = requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.Value;
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = false;
+            }
+             // determine if requestScte35Markers_scte35Markers_ProgramStartEndMarkers should be set to null
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers = null;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers != null)
+            {
+                request.Scte35Markers.ProgramStartEndMarkers = requestScte35Markers_scte35Markers_ProgramStartEndMarkers;
+                requestScte35MarkersIsNull = false;
+            }
+             // determine if request.Scte35Markers should be set to null
+            if (requestScte35MarkersIsNull)
+            {
+                request.Scte35Markers = null;
+            }
             if (cmdletContext.SourceLocationName != null)
             {
                 request.SourceLocationName = cmdletContext.SourceLocationName;
@@ -561,7 +632,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.CreateProgramResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.CreateProgramRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "CreateProgram");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "CreateProgram");
             try
             {
                 return client.CreateProgramAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -593,6 +664,8 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             public System.String Transition_RelativeProgram { get; set; }
             public System.Int64? Transition_ScheduledStartTimeMilli { get; set; }
             public System.String Transition_Type { get; set; }
+            public System.String Scte35Markers_ProgramStartEndMarkers_SegmentationUpid { get; set; }
+            public System.Int32? Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType { get; set; }
             public System.String SourceLocationName { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.String VodSourceName { get; set; }

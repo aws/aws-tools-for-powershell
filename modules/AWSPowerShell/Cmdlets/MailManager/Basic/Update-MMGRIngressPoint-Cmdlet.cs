@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
     /// </summary>
     [Cmdlet("Update", "MMGRIngressPoint", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon SES Mail Manager UpdateIngressPoint API operation.", Operation = new[] {"UpdateIngressPoint"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateIngressPointResponse))]
+    [AWSCmdlet("Calls the MailManager UpdateIngressPoint API operation.", Operation = new[] {"UpdateIngressPoint"}, SelectReturnType = typeof(Amazon.MailManager.Model.UpdateIngressPointResponse))]
     [AWSCmdletOutput("None or Amazon.MailManager.Model.UpdateIngressPointResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MailManager.Model.UpdateIngressPointResponse) be returned by specifying '-Select *'."
@@ -394,7 +394,7 @@ namespace Amazon.PowerShell.Cmdlets.MMGR
         
         private Amazon.MailManager.Model.UpdateIngressPointResponse CallAWSServiceOperation(IAmazonMailManager client, Amazon.MailManager.Model.UpdateIngressPointRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon SES Mail Manager", "UpdateIngressPoint");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "MailManager", "UpdateIngressPoint");
             try
             {
                 return client.UpdateIngressPointAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

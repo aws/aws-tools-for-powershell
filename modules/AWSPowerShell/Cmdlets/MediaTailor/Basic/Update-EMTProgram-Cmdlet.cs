@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Update", "EMTProgram", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.MediaTailor.Model.UpdateProgramResponse")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor UpdateProgram API operation.", Operation = new[] {"UpdateProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.UpdateProgramResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor UpdateProgram API operation.", Operation = new[] {"UpdateProgram"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.UpdateProgramResponse))]
     [AWSCmdletOutput("Amazon.MediaTailor.Model.UpdateProgramResponse",
         "This cmdlet returns an Amazon.MediaTailor.Model.UpdateProgramResponse object containing multiple properties."
     )]
@@ -143,6 +143,31 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         public System.Int64? Transition_ScheduledStartTimeMilli { get; set; }
         #endregion
         
+        #region Parameter Scte35Markers_ProgramStartEndMarkers_SegmentationUpid
+        /// <summary>
+        /// <para>
+        /// <para>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor.
+        /// The format depends on <c>SegmentationUpidType</c>. The value can be up to 255 bytes
+        /// and can contain only printable ASCII characters. If <c>SegmentationUpidType</c> is
+        /// 0, specify an empty string.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Scte35Markers_ProgramStartEndMarkers_SegmentationUpid { get; set; }
+        #endregion
+        
+        #region Parameter Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType
+        /// <summary>
+        /// <para>
+        /// <para>An integer from 0 to 17 that identifies the format of the Unique Program Identifier
+        /// (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not
+        /// used), <c>SegmentationUpid</c> must be an empty string.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType { get; set; }
+        #endregion
+        
         #region Parameter ClipRange_StartOffsetMilli
         /// <summary>
         /// <para>
@@ -227,6 +252,8 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             context.ClipRange_StartOffsetMilli = this.ClipRange_StartOffsetMilli;
             context.Transition_DurationMilli = this.Transition_DurationMilli;
             context.Transition_ScheduledStartTimeMilli = this.Transition_ScheduledStartTimeMilli;
+            context.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid = this.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+            context.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = this.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -339,6 +366,50 @@ namespace Amazon.PowerShell.Cmdlets.EMT
                 request.ScheduleConfiguration = null;
             }
             
+             // populate Scte35Markers
+            var requestScte35MarkersIsNull = true;
+            request.Scte35Markers = new Amazon.MediaTailor.Model.Scte35Markers();
+            Amazon.MediaTailor.Model.ProgramStartEndMarkers requestScte35Markers_scte35Markers_ProgramStartEndMarkers = null;
+            
+             // populate ProgramStartEndMarkers
+            var requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = true;
+            requestScte35Markers_scte35Markers_ProgramStartEndMarkers = new Amazon.MediaTailor.Model.ProgramStartEndMarkers();
+            System.String requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid = null;
+            if (cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid = cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers.SegmentationUpid = requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpid;
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = false;
+            }
+            System.Int32? requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = null;
+            if (cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType = cmdletContext.Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.Value;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType != null)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers.SegmentationUpidType = requestScte35Markers_scte35Markers_ProgramStartEndMarkers_scte35Markers_ProgramStartEndMarkers_SegmentationUpidType.Value;
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull = false;
+            }
+             // determine if requestScte35Markers_scte35Markers_ProgramStartEndMarkers should be set to null
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkersIsNull)
+            {
+                requestScte35Markers_scte35Markers_ProgramStartEndMarkers = null;
+            }
+            if (requestScte35Markers_scte35Markers_ProgramStartEndMarkers != null)
+            {
+                request.Scte35Markers.ProgramStartEndMarkers = requestScte35Markers_scte35Markers_ProgramStartEndMarkers;
+                requestScte35MarkersIsNull = false;
+            }
+             // determine if request.Scte35Markers should be set to null
+            if (requestScte35MarkersIsNull)
+            {
+                request.Scte35Markers = null;
+            }
+            
             CmdletOutput output;
             
             // issue call
@@ -373,7 +444,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.UpdateProgramResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.UpdateProgramRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "UpdateProgram");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "UpdateProgram");
             try
             {
                 return client.UpdateProgramAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -401,6 +472,8 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             public System.Int64? ClipRange_StartOffsetMilli { get; set; }
             public System.Int64? Transition_DurationMilli { get; set; }
             public System.Int64? Transition_ScheduledStartTimeMilli { get; set; }
+            public System.String Scte35Markers_ProgramStartEndMarkers_SegmentationUpid { get; set; }
+            public System.Int32? Scte35Markers_ProgramStartEndMarkers_SegmentationUpidType { get; set; }
             public System.Func<Amazon.MediaTailor.Model.UpdateProgramResponse, UpdateEMTProgramCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

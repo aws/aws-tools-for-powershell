@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
     /// </summary>
     [Cmdlet("Write", "EMTChannelPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS Elemental MediaTailor PutChannelPolicy API operation.", Operation = new[] {"PutChannelPolicy"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.PutChannelPolicyResponse))]
+    [AWSCmdlet("Calls the AWS MediaTailor PutChannelPolicy API operation.", Operation = new[] {"PutChannelPolicy"}, SelectReturnType = typeof(Amazon.MediaTailor.Model.PutChannelPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.MediaTailor.Model.PutChannelPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.MediaTailor.Model.PutChannelPolicyResponse) be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         
         private Amazon.MediaTailor.Model.PutChannelPolicyResponse CallAWSServiceOperation(IAmazonMediaTailor client, Amazon.MediaTailor.Model.PutChannelPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS Elemental MediaTailor", "PutChannelPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS MediaTailor", "PutChannelPolicy");
             try
             {
                 return client.PutChannelPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

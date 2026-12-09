@@ -44,6 +44,16 @@ namespace Amazon.PowerShell.Cmdlets.DZ
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter DefaultSubscribedLocation_AccountId
+        /// <summary>
+        /// <para>
+        /// <para>The ID of the Amazon Web Services account in which the subscription grant is fulfilled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String DefaultSubscribedLocation_AccountId { get; set; }
+        #endregion
+        
         #region Parameter AssetPermission
         /// <summary>
         /// <para>
@@ -107,6 +117,16 @@ namespace Amazon.PowerShell.Cmdlets.DZ
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("MetadataForms")]
         public Amazon.DataZone.Model.FormInput[] MetadataForm { get; set; }
+        #endregion
+        
+        #region Parameter DefaultSubscribedLocation_Region
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Web Services Region in which the subscription grant is fulfilled.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String DefaultSubscribedLocation_Region { get; set; }
         #endregion
         
         #region Parameter RequestReason
@@ -238,6 +258,8 @@ namespace Amazon.PowerShell.Cmdlets.DZ
                 context.AssetScope = new List<Amazon.DataZone.Model.AcceptedAssetScope>(this.AssetScope);
             }
             context.ClientToken = this.ClientToken;
+            context.DefaultSubscribedLocation_AccountId = this.DefaultSubscribedLocation_AccountId;
+            context.DefaultSubscribedLocation_Region = this.DefaultSubscribedLocation_Region;
             context.DomainIdentifier = this.DomainIdentifier;
             #if MODULAR
             if (this.DomainIdentifier == null && ParameterWasBound(nameof(this.DomainIdentifier)))
@@ -303,6 +325,35 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             if (cmdletContext.ClientToken != null)
             {
                 request.ClientToken = cmdletContext.ClientToken;
+            }
+            
+             // populate DefaultSubscribedLocation
+            var requestDefaultSubscribedLocationIsNull = true;
+            request.DefaultSubscribedLocation = new Amazon.DataZone.Model.SubscribedLocation();
+            System.String requestDefaultSubscribedLocation_defaultSubscribedLocation_AccountId = null;
+            if (cmdletContext.DefaultSubscribedLocation_AccountId != null)
+            {
+                requestDefaultSubscribedLocation_defaultSubscribedLocation_AccountId = cmdletContext.DefaultSubscribedLocation_AccountId;
+            }
+            if (requestDefaultSubscribedLocation_defaultSubscribedLocation_AccountId != null)
+            {
+                request.DefaultSubscribedLocation.AccountId = requestDefaultSubscribedLocation_defaultSubscribedLocation_AccountId;
+                requestDefaultSubscribedLocationIsNull = false;
+            }
+            System.String requestDefaultSubscribedLocation_defaultSubscribedLocation_Region = null;
+            if (cmdletContext.DefaultSubscribedLocation_Region != null)
+            {
+                requestDefaultSubscribedLocation_defaultSubscribedLocation_Region = cmdletContext.DefaultSubscribedLocation_Region;
+            }
+            if (requestDefaultSubscribedLocation_defaultSubscribedLocation_Region != null)
+            {
+                request.DefaultSubscribedLocation.Region = requestDefaultSubscribedLocation_defaultSubscribedLocation_Region;
+                requestDefaultSubscribedLocationIsNull = false;
+            }
+             // determine if request.DefaultSubscribedLocation should be set to null
+            if (requestDefaultSubscribedLocationIsNull)
+            {
+                request.DefaultSubscribedLocation = null;
             }
             if (cmdletContext.DomainIdentifier != null)
             {
@@ -382,6 +433,8 @@ namespace Amazon.PowerShell.Cmdlets.DZ
             public List<Amazon.DataZone.Model.AssetPermission> AssetPermission { get; set; }
             public List<Amazon.DataZone.Model.AcceptedAssetScope> AssetScope { get; set; }
             public System.String ClientToken { get; set; }
+            public System.String DefaultSubscribedLocation_AccountId { get; set; }
+            public System.String DefaultSubscribedLocation_Region { get; set; }
             public System.String DomainIdentifier { get; set; }
             public List<Amazon.DataZone.Model.FormInput> MetadataForm { get; set; }
             public System.String RequestReason { get; set; }
