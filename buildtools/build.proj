@@ -489,9 +489,6 @@
 
         <ItemGroup>
             <FileException Include="test/temp/test-credentials-correct" />
-
-            <FileException Include="Include/sdk/Models/elasticbeanstalk.examples.json" />
-            <FileException Include="Include/sdk/Models/elasticbeanstalk.customizations.json" />
         </ItemGroup>
 
         <!-- Exclude the text files from KeyScanner until signature block exclusion is implemented in the build task -->
