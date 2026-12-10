@@ -997,10 +997,11 @@ Describe -Tag "Smoke" "S3 PowerShell drive provider" {
         }
         # Mounting an SSO profile whose token is expired/absent must surface the SAME guided message the
         # S3 cmdlets give ("...run Invoke-AWSSSOLogin") rather than the raw SDK "No valid SSO Token could
-        # be found." / a generic NewDriveFailed. The provider calls the public
-        # SettingsStore.ThrowIfSsoLoginRequired up front (mirrors ServiceCmdlet.ValidateSSOToken).
+        # be found." / a generic NewDriveFailed. The mount lets the SDK report the expired sign-in and then
+        # raises that same guided message (SettingsStore.SsoTokenExpiredMessage) with the SDK's exception as
+        # the inner exception, so the error here is unchanged from when the provider checked the token itself.
         # Reproduces without a real SSO account via a throwaway AWS_CONFIG_FILE with an uncached SSO
-        # profile - IsSsoLoginRequiredAsync returns true when the token cache is empty.
+        # profile - the SDK raises a non-recoverable credentials error when the token cache is empty.
         #
         # Runs in a CHILD pwsh with AWS_CONFIG_FILE preset: the SDK caches the config-file location
         # process-wide at first resolution, and this suite already resolved credentials (the shared

@@ -187,7 +187,10 @@ namespace Amazon.PowerShell.Common
             return AWSCredentialsFactory.GetAWSCredentials(profile, profileSource);
         }
 
-        public static bool TryGetCredentials(this IAWSCredentialsArguments self, PSHost psHost, out AWSPSCredentials credentials, SessionState sessionState)
+        // useProfileCredentialsCache reuses the provider resolved for -ProfileName earlier in the session (see
+        // ProfileCredentialsCache). Service cmdlets set it; cmdlets that hand the credentials to the user or store
+        // them don't.
+        public static bool TryGetCredentials(this IAWSCredentialsArguments self, PSHost psHost, out AWSPSCredentials credentials, SessionState sessionState, bool useProfileCredentialsCache = false)
         {
             if (self == null) throw new ArgumentNullException("self");
 
@@ -215,9 +218,16 @@ namespace Amazon.PowerShell.Common
                 CredentialProfile credentialProfile;
                 if (profileChain.TryGetProfile(self.ProfileName, out credentialProfile))
                 {
-                    var regionArguments = self as IAWSRegionArguments
-                        ?? new StandaloneRegionArguments { ProfileLocation = self.ProfileLocation };
-                    innerCredentials = GetProfileCredentials(credentialProfile, profileChain, regionArguments, sessionState);
+                    // reuse the provider an earlier cmdlet in this session resolved for the profile, so its
+                    // cached credentials and refresh state carry over
+                    var profileCredentialsCache = useProfileCredentialsCache ? ProfileCredentialsCache.GetOrCreate(sessionState) : null;
+                    if (profileCredentialsCache == null || !profileCredentialsCache.TryGet(self.ProfileName, self.ProfileLocation, out innerCredentials))
+                    {
+                        var regionArguments = self as IAWSRegionArguments
+                            ?? new StandaloneRegionArguments { ProfileLocation = self.ProfileLocation };
+                        innerCredentials = GetProfileCredentials(credentialProfile, profileChain, regionArguments, sessionState);
+                        profileCredentialsCache?.Add(self.ProfileName, self.ProfileLocation, innerCredentials);
+                    }
                     source = CredentialsSource.Profile;
                     name = self.ProfileName;
                     credentialsFilePath = (credentialProfile.CredentialProfileStore as SharedCredentialsFile)?.FilePath;
@@ -853,15 +863,12 @@ namespace Amazon.PowerShell.Common
         /// <summary>
         /// If <paramref name="credentials"/> are SSO credentials whose cached token has expired and
         /// cannot be refreshed without an interactive login, throws an
-        /// <see cref="UnauthorizedAccessException"/> carrying the same guided message the service
-        /// cmdlets use ("SSO Token has expired. Please login by running Invoke-AWSSSOLogin."). A no-op
-        /// for any other credential type. SupportsGettingNewToken is forced off first so this only
-        /// validates the cached token and never starts an interactive login flow.
-        ///
-        /// Mirrors ServiceCmdlet.ValidateSSOToken so callers outside the cmdlet base classes - notably
-        /// the S3 PSDrive provider, which lives in a separate assembly (AWS.Tools.S3) and cannot reach
-        /// the internal SSOUtils - surface the same actionable error instead of a raw SDK failure.
+        /// <see cref="UnauthorizedAccessException"/> carrying the guided message
+        /// "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.". A no-op for any other
+        /// credential type. SupportsGettingNewToken is forced off first so this only validates the cached
+        /// token and never starts an interactive login flow.
         /// </summary>
+        [Obsolete("The cmdlets no longer check the SSO token before a call: the AWS SDK for .NET reports an expired sign-in when it has to refresh the credentials, and the cmdlets add the sign-in cmdlet to that error. This method is no longer used and will be removed in a future major version.")]
         public static void ThrowIfSsoLoginRequired(AWSCredentials credentials)
         {
             if (!(credentials is SSOAWSCredentials ssoCredentials))
@@ -875,6 +882,142 @@ namespace Amazon.PowerShell.Common
             if (Internal.SSOUtils.IsSsoLoginRequiredAsync(options).GetAwaiter().GetResult())
                 throw new UnauthorizedAccessException(
                     "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.");
+        }
+
+        // Bounds the walks over inner exceptions and assume-role source credentials.
+        private const int MaxRemediationSearchDepth = 8;
+
+        /// <summary>
+        /// Describes how a customer signs in again after a sign-in has expired: the cmdlet to run and the
+        /// sentence to add to the error.
+        /// </summary>
+        internal sealed class CredentialRemediation
+        {
+            internal CredentialRemediation(string command, string hint)
+            {
+                Command = command;
+                Hint = hint;
+            }
+
+            /// <summary>The cmdlet that signs in again, for example Invoke-AWSSSOLogin.</summary>
+            internal string Command { get; }
+
+            /// <summary>The sentence added to the error message.</summary>
+            internal string Hint { get; }
+
+            /// <summary>True when the credentials come from IAM Identity Center.</summary>
+            internal bool IsSso => string.Equals(Command, SsoSignInCommand, StringComparison.Ordinal);
+        }
+
+        internal const string SsoSignInCommand = "Invoke-AWSSSOLogin";
+        internal const string LoginSignInCommand = "Invoke-AWSLogin";
+
+        /// <summary>
+        /// The message the cmdlets reported from their own SSO token check before the SDK took over
+        /// reporting an expired sign-in. Kept so that the error a customer sees, and matches on, is
+        /// unchanged.
+        /// </summary>
+        internal const string SsoTokenExpiredMessage = "SSO Token has expired. Please login by running Invoke-AWSSSOLogin.";
+
+        /// <summary>
+        /// Returns text telling the user which cmdlet to run to sign in again when <paramref name="error"/>
+        /// is a non-recoverable credential error raised because an SSO or Login sign-in has expired, or null.
+        /// </summary>
+        internal static string GetCredentialRemediationHint(AWSCredentials credentials, string profileName, Exception error)
+        {
+            return GetCredentialRemediation(credentials, profileName, error)?.Hint;
+        }
+
+        /// <summary>
+        /// Returns how to sign in again when <paramref name="error"/> is a non-recoverable credential error
+        /// raised because an SSO or Login sign-in has expired, or null.
+        /// <paramref name="credentials"/> are the credentials the failed call used (null when the SDK's default
+        /// chain resolved them) and <paramref name="profileName"/> the profile they came from, if known.
+        /// Assume-role credentials are followed to their source credentials, and credentials that don't sign
+        /// in themselves fall back to what the profile signs in with, which is how an expired bearer token for
+        /// an SSO profile is recognized. Errors that a sign-in can't fix, such as STS rejecting the AssumeRole
+        /// call, return null.
+        ///
+        /// Shared with the S3 PSDrive provider, which lives in a separate assembly and cannot reach the
+        /// cmdlet base classes.
+        /// </summary>
+        internal static CredentialRemediation GetCredentialRemediation(AWSCredentials credentials, string profileName, Exception error)
+        {
+            if (!IsReauthenticationError(error))
+                return null;
+
+            string command = null;
+            if (credentials != null)
+            {
+                var root = credentials;
+                for (var depth = 0; depth < MaxRemediationSearchDepth && root is AssumeRoleAWSCredentials assumeRole && assumeRole.SourceCredentials != null; depth++)
+                    root = assumeRole.SourceCredentials;
+
+                if (root is SSOAWSCredentials)
+                    command = SsoSignInCommand;
+                else if (root is LoginAWSCredentials)
+                    command = LoginSignInCommand;
+                else
+                    // the credentials themselves don't sign in, but the profile may: a bearer token for an
+                    // SSO profile expires the same way, and the error then comes from the token provider
+                    command = GetSignInCommandForProfile(profileName);
+            }
+            else
+            {
+                // the SDK's default chain resolved the credentials; check what the default profile signs in with
+                profileName = Amazon.Runtime.Credentials.DefaultAWSCredentialsIdentityResolver.GetProfileName();
+                command = GetSignInCommandForProfile(profileName);
+            }
+
+            if (command == null)
+                return null;
+
+            var hint = string.IsNullOrEmpty(profileName)
+                ? $"Run {command} to sign in again."
+                : $"Run {command} -ProfileName {QuoteArgumentIfNeeded(profileName)} to sign in again.";
+            return new CredentialRemediation(command, hint);
+        }
+
+        // True if the exception chain holds a non-recoverable credential error that isn't an STS rejection.
+        private static bool IsReauthenticationError(Exception error)
+        {
+            var nonRecoverable = false;
+            for (var depth = 0; error != null && depth < MaxRemediationSearchDepth; depth++, error = error.InnerException)
+            {
+                if (error is Amazon.SecurityToken.AmazonSecurityTokenServiceException)
+                    return false;
+                if (error is AmazonNonRecoverableCredentialsException)
+                    nonRecoverable = true;
+            }
+            return nonRecoverable;
+        }
+
+        // Follows source_profile from the named profile and returns the sign-in cmdlet of the profile that
+        // supplies the credentials, or null when it doesn't use SSO or Login.
+        private static string GetSignInCommandForProfile(string profileName)
+        {
+            var chain = new CredentialProfileStoreChain();
+            for (var depth = 0; depth < MaxRemediationSearchDepth && !string.IsNullOrEmpty(profileName); depth++)
+            {
+                if (!chain.TryGetProfile(profileName, out var profile))
+                    return null;
+
+                var options = profile.Options;
+                if (!string.IsNullOrEmpty(options.SsoSession) || !string.IsNullOrEmpty(options.SsoStartUrl))
+                    return SsoSignInCommand;
+                if (!string.IsNullOrEmpty(options.LoginSession))
+                    return LoginSignInCommand;
+
+                profileName = options.SourceProfile;
+            }
+            return null;
+        }
+
+        private static string QuoteArgumentIfNeeded(string value)
+        {
+            return value.All(c => char.IsLetterOrDigit(c) || c == '-' || c == '_' || c == '.')
+                ? value
+                : "'" + value.Replace("'", "''") + "'";
         }
 
         public static IEnumerable<CredentialProfile> ListProfiles(string profileLocation)

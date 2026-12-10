@@ -18,6 +18,7 @@
 using System;
 using System.Management.Automation;
 using System.Management.Automation.Provider;
+using Amazon.Runtime;
 using Amazon.S3;
 using Amazon.S3.Model;
 
@@ -50,18 +51,20 @@ namespace Amazon.PowerShell.Cmdlets.S3
             // (`S3:\ -Recurse` works); a broken write path is not an acceptable trade, so Root stays empty.
 
             var dp = DynamicParameters as S3DriveParameters;
+            AWSCredentials creds = null;
+            string sourceProfileName = null;
 
             try
             {
                 var region = ResolveRegion(dp);
-                var creds = ResolveCredentials(dp, out var sourceProfileName,
+                creds = ResolveCredentials(dp, out sourceProfileName,
                     out var sourceProfileLocation);   // may be null -> SDK default chain
 
-                // For an SSO profile with an expired token, surface the guided
-                // "run Invoke-AWSSSOLogin" error up front (as the S3 cmdlets do) instead of letting
-                // ValidateRoot's ListBuckets fail with a raw SDK message that NewDrive's catch would
-                // then flatten into a generic "NewDriveFailed". No-op for non-SSO credentials.
-                Amazon.PowerShell.Common.SettingsStore.ThrowIfSsoLoginRequired(creds);
+                // As in the S3 cmdlets, mounting never starts the interactive sign-in flow. An SSO
+                // session that has expired surfaces from the SDK when the mount's first call needs
+                // credentials, and the catch below adds the cmdlet that signs in again.
+                if (creds is SSOAWSCredentials ssoCredentials)
+                    ssoCredentials.Options.SupportsGettingNewToken = false;
 
                 var client = creds != null
                     ? new AmazonS3Client(creds, region)
@@ -89,7 +92,18 @@ namespace Amazon.PowerShell.Cmdlets.S3
             }
             catch (Exception ex)
             {
-                WriteError(new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive));
+                // For an expired SSO or Login sign-in, say which cmdlet signs in again. An expired SSO
+                // session keeps the error the mount raised from its own token check before the SDK took
+                // over reporting it, so that scripts matching on that error still work.
+                var remediation = Amazon.PowerShell.Common.SettingsStore.GetCredentialRemediation(creds, sourceProfileName, ex);
+                var errorRecord = remediation != null && remediation.IsSso
+                    ? new ErrorRecord(
+                        new UnauthorizedAccessException(Amazon.PowerShell.Common.SettingsStore.SsoTokenExpiredMessage, ex),
+                        "NewDriveFailed", ErrorCategory.OpenError, drive)
+                    : new ErrorRecord(ex, "NewDriveFailed", ErrorCategory.OpenError, drive);
+                if (remediation != null && !remediation.IsSso)
+                    errorRecord.ErrorDetails = new System.Management.Automation.ErrorDetails($"{ex.Message} {remediation.Hint}");
+                WriteError(errorRecord);
                 return null;
             }
         }

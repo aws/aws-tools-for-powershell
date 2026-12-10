@@ -58,6 +58,16 @@ namespace Amazon.PowerShell.Common
         public IDictionary Header { get; set; }
         #endregion
 
+        // The credentials the signature was signed with, kept so that a sign-in that has expired can be
+        // reported with the cmdlet that signs in again.
+        private AWSCredentials _resolvedCredentials;
+        private string _resolvedProfileName;
+
+        private protected override SettingsStore.CredentialRemediation GetCredentialRemediation(Exception error)
+        {
+            return SettingsStore.GetCredentialRemediation(_resolvedCredentials, _resolvedProfileName, error);
+        }
+
         protected AWSSigV4Parameters BuildSigningParameters()
         {
             if (string.IsNullOrWhiteSpace(this.Service))
@@ -70,11 +80,18 @@ namespace Amazon.PowerShell.Common
             if (this.TryGetCredentials(Host, out var awsPSCredentials, SessionState))
             {
                 parameters.Credentials = awsPSCredentials.Credentials;
+                awsPSCredentials.TryGetSourceProfile(out _resolvedProfileName, out _);
                 WriteCredentialSourceDiagnostic(awsPSCredentials);
-                SettingsStore.ThrowIfSsoLoginRequired(parameters.Credentials);
+                if (parameters.Credentials is SSOAWSCredentials ssoAWSCredentials)
+                {
+                    // as in ServiceCmdlet: signing never starts the interactive sign-in flow
+                    ssoAWSCredentials.Options.SupportsGettingNewToken = false;
+                }
             }
             else
                 WriteVerbose("Offloading credential resolution to .NET SDK.");
+
+            _resolvedCredentials = parameters.Credentials;
 
             this.TryGetRegion(useInstanceMetadata: true, out var region, out var regionSource, SessionState);
             if (region != null)
