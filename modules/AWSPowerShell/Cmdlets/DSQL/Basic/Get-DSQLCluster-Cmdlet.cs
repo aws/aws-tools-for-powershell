@@ -61,6 +61,19 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         public System.String Identifier { get; set; }
         #endregion
         
+        #region Parameter IncludeDeleted
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to return a deleted cluster that you can still recover. If <c>true</c>,
+        /// a deleted cluster is returned with the status <c>DELETED</c> until its recovery window
+        /// closes. If you omit this parameter or specify <c>false</c>, a deleted cluster isn't
+        /// found.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IncludeDeleted { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is '*'.
@@ -98,6 +111,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
                 WriteWarning("You are passing $null as a value for parameter Identifier which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IncludeDeleted = this.IncludeDeleted;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -117,6 +131,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             if (cmdletContext.Identifier != null)
             {
                 request.Identifier = cmdletContext.Identifier;
+            }
+            if (cmdletContext.IncludeDeleted != null)
+            {
+                request.IncludeDeleted = cmdletContext.IncludeDeleted.Value;
             }
             
             CmdletOutput output;
@@ -174,6 +192,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String Identifier { get; set; }
+            public System.Boolean? IncludeDeleted { get; set; }
             public System.Func<Amazon.DSQL.Model.GetClusterResponse, GetDSQLClusterCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

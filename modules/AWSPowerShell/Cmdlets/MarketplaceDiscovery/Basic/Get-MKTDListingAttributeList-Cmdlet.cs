@@ -32,7 +32,14 @@ namespace Amazon.PowerShell.Cmdlets.MKTD
     /// <summary>
     /// Retrieves the requested attributes for a listing, including case studies and trust
     /// center information. The operation returns results in pages. Use <c>nextToken</c> to
-    /// retrieve the next page.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// retrieve the next page.
+    /// 
+    ///  <important><para><b>Do not depend on the order of attribute types in the response.</b> The order does
+    /// not follow the order of the values in <c>attributeTypes</c>. The service does not
+    /// guarantee any order between attribute types, and the order can change without notice.
+    /// You should identify each entry by the attribute type it contains instead of relying
+    /// on its position in the list.
+    /// </para></important><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "MKTDListingAttributeList")]
     [OutputType("Amazon.MarketplaceDiscovery.Model.ListListingAttributesResponse")]
@@ -49,7 +56,7 @@ namespace Amazon.PowerShell.Cmdlets.MKTD
         #region Parameter AttributeType
         /// <summary>
         /// <para>
-        /// <para>The attribute types to retrieve. Specify one or more of the following values:</para><dl><dt>CASE_STUDY</dt><dd><para>Case studies associated with the listing.</para></dd><dt>SPECIALIZATION_DETAIL</dt><dd><para>Specializations earned for the listing.</para></dd><dt>TRUST_CENTER_CERTIFICATION</dt><dd><para>Trust center certifications associated with the listing.</para></dd><dt>TRUST_CENTER_CONTROL</dt><dd><para>Trust center controls associated with the listing.</para></dd><dt>TRUST_CENTER_DOCUMENT</dt><dd><para>Trust center documents associated with the listing.</para></dd><dt>TRUST_CENTER_FAQ</dt><dd><para>The trust center FAQ associated with the listing.</para></dd><dt>TRUST_CENTER_SOURCE</dt><dd><para>Trust center sources associated with the listing.</para></dd><dt>TRUST_CENTER_UPDATE</dt><dd><para>Trust center updates associated with the listing.</para></dd></dl><para />
+        /// <para>The attribute types to retrieve. Specify one or more of the following values:</para><dl><dt>CASE_STUDY</dt><dd><para>Case studies associated with the listing.</para></dd><dt>SPECIALIZATION_DETAIL</dt><dd><para>Specializations earned for the listing.</para></dd><dt>TRUST_CENTER_CERTIFICATION</dt><dd><para>Trust center certifications associated with the listing.</para></dd><dt>TRUST_CENTER_CONTROL</dt><dd><para>Trust center controls associated with the listing.</para></dd><dt>TRUST_CENTER_DOCUMENT</dt><dd><para>Trust center documents associated with the listing.</para></dd><dt>TRUST_CENTER_FAQ</dt><dd><para>The trust center FAQ associated with the listing.</para></dd><dt>TRUST_CENTER_SOURCE</dt><dd><para>Trust center sources associated with the listing.</para></dd><dt>TRUST_CENTER_UPDATE</dt><dd><para>Trust center updates associated with the listing.</para></dd></dl><para>The order of these values does not control the order of attribute types in the response.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Get", "PCAADServicePrincipalNameList")]
     [OutputType("Amazon.PcaConnectorAd.Model.ServicePrincipalNameSummary")]
-    [AWSCmdlet("Calls the Pca Connector Ad ListServicePrincipalNames API operation.", Operation = new[] {"ListServicePrincipalNames"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd ListServicePrincipalNames API operation.", Operation = new[] {"ListServicePrincipalNames"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesResponse))]
     [AWSCmdletOutput("Amazon.PcaConnectorAd.Model.ServicePrincipalNameSummary or Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesResponse",
         "This cmdlet returns a collection of Amazon.PcaConnectorAd.Model.ServicePrincipalNameSummary objects.",
         "The service call response (type Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesResponse) can be returned by specifying '-Select *'."
@@ -243,7 +243,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.ListServicePrincipalNamesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "ListServicePrincipalNames");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "ListServicePrincipalNames");
             try
             {
                 return client.ListServicePrincipalNamesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

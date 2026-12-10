@@ -132,6 +132,7 @@ $SOCIAL_SelectMap = @{
                "Remove-SOCIALWhatsAppFlow",
                "Remove-SOCIALWhatsAppMessageMedia",
                "Remove-SOCIALWhatsAppMessageTemplate",
+               "Remove-SOCIALWhatsAppUsername",
                "Disable-SOCIALWhatsAppFlow",
                "Disconnect-SOCIALWhatsAppBusinessAccount",
                "Get-SOCIALLinkedWhatsAppBusinessAccount",
@@ -148,6 +149,7 @@ $SOCIAL_SelectMap = @{
                "Get-SOCIALWhatsAppFlowList",
                "Get-SOCIALWhatsAppMessageTemplateList",
                "Get-SOCIALWhatsAppTemplateLibraryList",
+               "Get-SOCIALWhatsAppUsernameSuggestionList",
                "Send-SOCIALWhatsAppMessageMedia",
                "Publish-SOCIALWhatsAppFlow",
                "Write-SOCIALWhatsAppBusinessAccountEventDestination",
@@ -160,7 +162,8 @@ $SOCIAL_SelectMap = @{
                "Update-SOCIALLinkedWhatsAppBusinessAccountPhoneNumber",
                "Update-SOCIALWhatsAppFlow",
                "Update-SOCIALWhatsAppFlowAsset",
-               "Update-SOCIALWhatsAppMessageTemplate")
+               "Update-SOCIALWhatsAppMessageTemplate",
+               "Update-SOCIALWhatsAppUsername")
 }
 
 _awsArgumentCompleterRegistration $SOCIAL_SelectCompleters $SOCIAL_SelectMap

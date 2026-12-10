@@ -80,6 +80,13 @@ $EUM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.EndUserMessaging.AcceptanceStatus
+        "Update-EUMAgreementAcceptance/AcceptanceStatus"
+        {
+            $v = "ACCEPTED","REVOKED","WITHDRAWN"
+            break
+        }
+
         # Amazon.EndUserMessaging.CodeType
         {
             ($_ -eq "New-EUMNotifyCodeConfiguration/CodeConfigurationParameters_CodeType") -Or
@@ -135,6 +142,7 @@ $EUM_Completers = {
 }
 
 $EUM_map = @{
+    "AcceptanceStatus"=@("Update-EUMAgreementAcceptance")
     "Channel"=@("Send-EUMNotifyCodeVerification")
     "ChannelParameters_Voice_VoiceMessageBodyTextType"=@("New-EUMNotifyCodeConfiguration","Update-EUMNotifyCodeConfiguration")
     "CodeConfigurationParameters_CodeType"=@("New-EUMNotifyCodeConfiguration","Update-EUMNotifyCodeConfiguration")
@@ -194,18 +202,24 @@ $EUM_SelectCompleters = {
 }
 
 $EUM_SelectMap = @{
-    "Select"=@("New-EUMBrandProfile",
+    "Select"=@("New-EUMAgreementAcceptance",
+               "New-EUMBrandProfile",
                "New-EUMBrandProfileAttribute",
                "New-EUMBrandProfileFromRegistration",
                "New-EUMNotifyCodeConfiguration",
                "New-EUMRegistrationsFromBrandProfile",
+               "Remove-EUMAgreementAcceptance",
                "Remove-EUMBrandProfile",
                "Remove-EUMBrandProfileAttribute",
                "Remove-EUMNotifyCodeConfiguration",
+               "Get-EUMAgreement",
+               "Get-EUMAgreementAcceptance",
                "Get-EUMBrandProfile",
                "Get-EUMBrandProfileAttribute",
                "Get-EUMJob",
                "Get-EUMNotifyCodeConfiguration",
+               "Get-EUMAgreementAcceptanceList",
+               "Get-EUMAgreementList",
                "Get-EUMBrandProfileAttributeList",
                "Get-EUMBrandProfileList",
                "Get-EUMJobList",
@@ -215,6 +229,7 @@ $EUM_SelectMap = @{
                "Send-EUMNotifyCodeVerification",
                "Add-EUMResourceTag",
                "Remove-EUMResourceTag",
+               "Update-EUMAgreementAcceptance",
                "Update-EUMBrandProfile",
                "Update-EUMBrandProfileAttribute",
                "Update-EUMBrandProfileFromRegistration",

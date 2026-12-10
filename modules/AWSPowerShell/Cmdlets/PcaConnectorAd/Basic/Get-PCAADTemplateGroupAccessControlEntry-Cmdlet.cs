@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Get", "PCAADTemplateGroupAccessControlEntry")]
     [OutputType("Amazon.PcaConnectorAd.Model.AccessControlEntry")]
-    [AWSCmdlet("Calls the Pca Connector Ad GetTemplateGroupAccessControlEntry API operation.", Operation = new[] {"GetTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd GetTemplateGroupAccessControlEntry API operation.", Operation = new[] {"GetTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryResponse))]
     [AWSCmdletOutput("Amazon.PcaConnectorAd.Model.AccessControlEntry or Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryResponse",
         "This cmdlet returns an Amazon.PcaConnectorAd.Model.AccessControlEntry object.",
         "The service call response (type Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryResponse) can be returned by specifying '-Select *'."
@@ -183,7 +183,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.GetTemplateGroupAccessControlEntryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "GetTemplateGroupAccessControlEntry");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "GetTemplateGroupAccessControlEntry");
             try
             {
                 return client.GetTemplateGroupAccessControlEntryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

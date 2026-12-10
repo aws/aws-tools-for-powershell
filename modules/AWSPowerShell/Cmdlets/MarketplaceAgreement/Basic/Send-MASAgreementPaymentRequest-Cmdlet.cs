@@ -101,6 +101,16 @@ namespace Amazon.PowerShell.Cmdlets.MAS
         public System.String Description { get; set; }
         #endregion
         
+        #region Parameter InvoiceDescription
+        /// <summary>
+        /// <para>
+        /// <para>An optional description to include on the invoice generated for the payment request.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String InvoiceDescription { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -215,6 +225,7 @@ namespace Amazon.PowerShell.Cmdlets.MAS
             #endif
             context.ClientToken = this.ClientToken;
             context.Description = this.Description;
+            context.InvoiceDescription = this.InvoiceDescription;
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -260,6 +271,10 @@ namespace Amazon.PowerShell.Cmdlets.MAS
             if (cmdletContext.Description != null)
             {
                 request.Description = cmdletContext.Description;
+            }
+            if (cmdletContext.InvoiceDescription != null)
+            {
+                request.InvoiceDescription = cmdletContext.InvoiceDescription;
             }
             if (cmdletContext.Name != null)
             {
@@ -328,6 +343,7 @@ namespace Amazon.PowerShell.Cmdlets.MAS
             public System.String ChargeAmount { get; set; }
             public System.String ClientToken { get; set; }
             public System.String Description { get; set; }
+            public System.String InvoiceDescription { get; set; }
             public System.String Name { get; set; }
             public System.String TermId { get; set; }
             public System.Func<Amazon.MarketplaceAgreement.Model.SendAgreementPaymentRequestResponse, SendMASAgreementPaymentRequestCmdlet, object> Select { get; set; } =

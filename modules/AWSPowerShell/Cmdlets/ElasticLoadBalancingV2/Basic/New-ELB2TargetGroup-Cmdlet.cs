@@ -245,6 +245,24 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
         public System.String ProtocolVersion { get; set; }
         #endregion
         
+        #region Parameter QuicCidEncryptionEnabled
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to enable QUIC connection ID encryption for the target group. You
+        /// can enable it only if the protocol is <c>QUIC</c> or <c>TCP_QUIC</c> and the IP address
+        /// type is <c>ipv4</c>. The default is <c>false</c>.</para><para>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services
+        /// account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager),
+        /// and rotates the encryption keys automatically. Your targets read their keys from the
+        /// secret and use them to encrypt the server ID and the nonce in the connection IDs that
+        /// they generate. You can't enable or disable QUIC connection ID encryption after you
+        /// create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt
+        /// QUIC connection IDs for your Network Load Balancer target groups</a>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? QuicCidEncryptionEnabled { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -377,6 +395,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
             context.Port = this.Port;
             context.Protocol = this.Protocol;
             context.ProtocolVersion = this.ProtocolVersion;
+            context.QuicCidEncryptionEnabled = this.QuicCidEncryptionEnabled;
             if (this.Tag != null)
             {
                 context.Tag = new List<Amazon.ElasticLoadBalancingV2.Model.Tag>(this.Tag);
@@ -478,6 +497,10 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
             {
                 request.ProtocolVersion = cmdletContext.ProtocolVersion;
             }
+            if (cmdletContext.QuicCidEncryptionEnabled != null)
+            {
+                request.QuicCidEncryptionEnabled = cmdletContext.QuicCidEncryptionEnabled.Value;
+            }
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
@@ -567,6 +590,7 @@ namespace Amazon.PowerShell.Cmdlets.ELB2
             public System.Int32? Port { get; set; }
             public Amazon.ElasticLoadBalancingV2.ProtocolEnum Protocol { get; set; }
             public System.String ProtocolVersion { get; set; }
+            public System.Boolean? QuicCidEncryptionEnabled { get; set; }
             public List<Amazon.ElasticLoadBalancingV2.Model.Tag> Tag { get; set; }
             public System.Int32? TargetControlPort { get; set; }
             public Amazon.ElasticLoadBalancingV2.TargetTypeEnum TargetType { get; set; }

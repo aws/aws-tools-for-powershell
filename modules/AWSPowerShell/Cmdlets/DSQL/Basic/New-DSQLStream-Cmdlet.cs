@@ -30,15 +30,16 @@ using Amazon.DSQL.Model;
 namespace Amazon.PowerShell.Cmdlets.DSQL
 {
     /// <summary>
-    /// Creates a new change data capture (CDC) stream for a cluster. The stream captures
-    /// database changes and delivers them to the specified target destination.
+    /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream
+    /// captures database changes and delivers them to the specified target destination.
     /// 
     ///  
     /// <para><b>Required permissions</b></para><dl><dt>dsql:CreateStream</dt><dd><para>
     /// Permission to create a new stream.
     /// </para><para>
     /// Resources: <c>arn:aws:dsql:region:account-id:cluster/cluster-id</c></para></dd><dt>iam:PassRole</dt><dd><para>
-    /// Permission to pass the IAM role specified in the target definition to the service.
+    /// Permission to pass the IAM role specified in the target definition to the Aurora DSQL
+    /// service.
     /// </para><para>
     /// Resources: ARN of the IAM role specified in <c>targetDefinition.kinesis.roleArn</c></para></dd><dt>kms:Decrypt</dt><dd><para>
     /// Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt

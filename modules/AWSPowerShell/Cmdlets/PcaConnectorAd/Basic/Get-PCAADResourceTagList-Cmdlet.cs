@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Get", "PCAADResourceTagList")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Pca Connector Ad ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("System.String or Amazon.PcaConnectorAd.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of System.String objects.",
         "The service call response (type Amazon.PcaConnectorAd.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -34,12 +34,12 @@ namespace Amazon.PowerShell.Cmdlets.INTC
     /// 
     ///  
     /// <para>
-    /// The proposal contains the Environment and bandwidth that were chosen on the partner's
-    /// portal and cannot be modified.
+    /// The proposal contains the <a>Environment</a> and bandwidth that were chosen on the
+    /// partner's portal and cannot be modified.
     /// </para><para>
-    /// Upon accepting the proposal a connection will be made between the AWS network as accessed
-    /// via the selected Attach Point and the network previously selected network on the partner's
-    /// portal.
+    /// Upon accepting the proposal a connection will be made between the Amazon Web Services
+    /// network as accessed via the selected <a>AttachPoint</a> and the network previously
+    /// selected network on the partner's portal.
     /// </para>
     /// </summary>
     [Cmdlet("Approve", "INTCConnectionProposal", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

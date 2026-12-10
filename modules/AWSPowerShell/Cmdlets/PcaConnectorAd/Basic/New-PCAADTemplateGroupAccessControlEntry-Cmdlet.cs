@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("New", "PCAADTemplateGroupAccessControlEntry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad CreateTemplateGroupAccessControlEntry API operation.", Operation = new[] {"CreateTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd CreateTemplateGroupAccessControlEntry API operation.", Operation = new[] {"CreateTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryResponse) be returned by specifying '-Select *'."
@@ -298,7 +298,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.CreateTemplateGroupAccessControlEntryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "CreateTemplateGroupAccessControlEntry");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "CreateTemplateGroupAccessControlEntry");
             try
             {
                 return client.CreateTemplateGroupAccessControlEntryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

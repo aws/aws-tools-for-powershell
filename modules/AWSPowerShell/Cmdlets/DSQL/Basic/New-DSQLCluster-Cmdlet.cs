@@ -55,7 +55,23 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
     /// </para><ul><li><para>
     /// Local cluster: <c>arn:aws:dsql:region:account-id:cluster/*</c></para></li><li><para>
     /// Each peer cluster: exact ARN of each specified peer cluster
-    /// </para></li></ul></dd><dt>dsql:PutWitnessRegion</dt><dd><para>
+    /// </para></li></ul></dd><dt>dsql:UpdateClusterRecoveryConfiguration</dt><dd><para>
+    /// With this permission, you can set the cluster's recovery period. You need this permission
+    /// in the following cases:
+    /// </para><ul><li><para>
+    /// You create an empty cluster and specify <c>recoveryPeriodInDays</c>.
+    /// </para></li><li><para>
+    /// You create a cluster from a source and the new cluster's recovery period isn't 0 (the
+    /// default). The new cluster's recovery period is the value that you specify. If you
+    /// don't specify <c>recoveryPeriodInDays</c>, the new cluster copies the source cluster's
+    /// recovery period.
+    /// </para></li></ul><para>
+    /// Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c></para></dd><dt>dsql:CreateClusterFromSource</dt><dd><para>
+    /// With this permission, you can create a cluster from a source cluster's data. You need
+    /// this permission when you specify <c>source</c>.
+    /// </para><para>
+    /// Resources: exact ARN of the source cluster
+    /// </para></dd><dt>dsql:PutWitnessRegion</dt><dd><para>
     /// When specifying <c>multiRegionProperties.witnessRegion</c>, permission to set a witness
     /// Region. This permission is checked both in the cluster Region and in the witness Region.
     /// </para><para>
@@ -94,7 +110,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>The set of peered clusters that form the multi-Region cluster configuration. Each
-        /// peered cluster represents a database instance in a different Region.</para><para />
+        /// peered cluster represents a database instance in a different Amazon Web Services Region.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -134,7 +150,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring
-        /// collects detailed, query-level database metrics to help you analyze and resolve performance
+        /// collects detailed database metrics and logs to help you analyze and resolve performance
         /// issues. If you omit this parameter, no metric groups are enabled.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -148,6 +164,17 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         public Amazon.DSQL.Model.MetricGroupRequest[] MetricGroup { get; set; }
         #endregion
         
+        #region Parameter Source_PointInTime_Target_Timespec_Nanosecond
+        /// <summary>
+        /// <para>
+        /// <para>The number of nanoseconds after <c>seconds</c>. The default is 0.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Source_PointInTime_Target_Timespec_Nanoseconds")]
+        public System.Int32? Source_PointInTime_Target_Timespec_Nanosecond { get; set; }
+        #endregion
+        
         #region Parameter Policy
         /// <summary>
         /// <para>
@@ -157,6 +184,45 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Policy { get; set; }
+        #endregion
+        
+        #region Parameter RecoveryPeriodInDay
+        /// <summary>
+        /// <para>
+        /// <para>The number of days that you can recover the cluster to an earlier point in time. To
+        /// opt the cluster out of point-in-time recovery, specify 0.</para><para>If you don't specify <c>recoveryPeriodInDays</c> and you create a new cluster, it
+        /// defaults to 0. If you create a cluster from a source and don't specify it, the new
+        /// cluster copies the source cluster's recovery period.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RecoveryPeriodInDays")]
+        public System.Int32? RecoveryPeriodInDay { get; set; }
+        #endregion
+        
+        #region Parameter Source_PointInTime_Target_Timespec_Second
+        /// <summary>
+        /// <para>
+        /// <para>The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum
+        /// value is 9999-12-31T23:59:59Z.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Source_PointInTime_Target_Timespec_Seconds")]
+        public System.Int64? Source_PointInTime_Target_Timespec_Second { get; set; }
+        #endregion
+        
+        #region Parameter Source_PointInTime_SourceClusterIdentifier
+        /// <summary>
+        /// <para>
+        /// <para>The source cluster's ID or ARN. You can specify the source cluster as either of the
+        /// following:</para><ul><li><para>The source cluster ID.</para></li><li><para>The source cluster ARN.</para></li></ul><para>The source cluster must be in the same partition, Amazon Web Services Region, and
+        /// account as the new cluster. You can specify a deleted cluster whose recovery window
+        /// hasn't closed.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Source_PointInTime_SourceClusterIdentifier { get; set; }
         #endregion
         
         #region Parameter Tag
@@ -175,11 +241,21 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         public System.Collections.Hashtable Tag { get; set; }
         #endregion
         
+        #region Parameter Source_PointInTime_Target_Timestamp
+        /// <summary>
+        /// <para>
+        /// <para>The point in time, to millisecond precision.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.DateTime? Source_PointInTime_Target_Timestamp { get; set; }
+        #endregion
+        
         #region Parameter MultiRegionProperties_WitnessRegion
         /// <summary>
         /// <para>
-        /// <para>The Region that serves as the witness region for a multi-Region cluster. The witness
-        /// Region helps maintain cluster consistency and quorum.</para>
+        /// <para>The Amazon Web Services Region that serves as the witness region for a multi-Region
+        /// cluster. The witness Region helps maintain cluster consistency and quorum.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -261,6 +337,11 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             }
             context.MultiRegionProperties_WitnessRegion = this.MultiRegionProperties_WitnessRegion;
             context.Policy = this.Policy;
+            context.RecoveryPeriodInDay = this.RecoveryPeriodInDay;
+            context.Source_PointInTime_SourceClusterIdentifier = this.Source_PointInTime_SourceClusterIdentifier;
+            context.Source_PointInTime_Target_Timespec_Nanosecond = this.Source_PointInTime_Target_Timespec_Nanosecond;
+            context.Source_PointInTime_Target_Timespec_Second = this.Source_PointInTime_Target_Timespec_Second;
+            context.Source_PointInTime_Target_Timestamp = this.Source_PointInTime_Target_Timestamp;
             if (this.Tag != null)
             {
                 context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -338,6 +419,104 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             {
                 request.Policy = cmdletContext.Policy;
             }
+            if (cmdletContext.RecoveryPeriodInDay != null)
+            {
+                request.RecoveryPeriodInDays = cmdletContext.RecoveryPeriodInDay.Value;
+            }
+            
+             // populate Source
+            var requestSourceIsNull = true;
+            request.Source = new Amazon.DSQL.Model.ClusterSource();
+            Amazon.DSQL.Model.PointInTimeSource requestSource_source_PointInTime = null;
+            
+             // populate PointInTime
+            var requestSource_source_PointInTimeIsNull = true;
+            requestSource_source_PointInTime = new Amazon.DSQL.Model.PointInTimeSource();
+            System.String requestSource_source_PointInTime_source_PointInTime_SourceClusterIdentifier = null;
+            if (cmdletContext.Source_PointInTime_SourceClusterIdentifier != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_SourceClusterIdentifier = cmdletContext.Source_PointInTime_SourceClusterIdentifier;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_SourceClusterIdentifier != null)
+            {
+                requestSource_source_PointInTime.SourceClusterIdentifier = requestSource_source_PointInTime_source_PointInTime_SourceClusterIdentifier;
+                requestSource_source_PointInTimeIsNull = false;
+            }
+            Amazon.DSQL.Model.PointInTimeTarget requestSource_source_PointInTime_source_PointInTime_Target = null;
+            
+             // populate Target
+            var requestSource_source_PointInTime_source_PointInTime_TargetIsNull = true;
+            requestSource_source_PointInTime_source_PointInTime_Target = new Amazon.DSQL.Model.PointInTimeTarget();
+            System.DateTime? requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timestamp = null;
+            if (cmdletContext.Source_PointInTime_Target_Timestamp != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timestamp = cmdletContext.Source_PointInTime_Target_Timestamp.Value;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timestamp != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target.Timestamp = requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timestamp.Value;
+                requestSource_source_PointInTime_source_PointInTime_TargetIsNull = false;
+            }
+            Amazon.DSQL.Model.Timespec requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec = null;
+            
+             // populate Timespec
+            var requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_TimespecIsNull = true;
+            requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec = new Amazon.DSQL.Model.Timespec();
+            System.Int32? requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Nanosecond = null;
+            if (cmdletContext.Source_PointInTime_Target_Timespec_Nanosecond != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Nanosecond = cmdletContext.Source_PointInTime_Target_Timespec_Nanosecond.Value;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Nanosecond != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec.Nanoseconds = requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Nanosecond.Value;
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_TimespecIsNull = false;
+            }
+            System.Int64? requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Second = null;
+            if (cmdletContext.Source_PointInTime_Target_Timespec_Second != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Second = cmdletContext.Source_PointInTime_Target_Timespec_Second.Value;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Second != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec.Seconds = requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec_source_PointInTime_Target_Timespec_Second.Value;
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_TimespecIsNull = false;
+            }
+             // determine if requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec should be set to null
+            if (requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_TimespecIsNull)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec = null;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec != null)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target.Timespec = requestSource_source_PointInTime_source_PointInTime_Target_source_PointInTime_Target_Timespec;
+                requestSource_source_PointInTime_source_PointInTime_TargetIsNull = false;
+            }
+             // determine if requestSource_source_PointInTime_source_PointInTime_Target should be set to null
+            if (requestSource_source_PointInTime_source_PointInTime_TargetIsNull)
+            {
+                requestSource_source_PointInTime_source_PointInTime_Target = null;
+            }
+            if (requestSource_source_PointInTime_source_PointInTime_Target != null)
+            {
+                requestSource_source_PointInTime.Target = requestSource_source_PointInTime_source_PointInTime_Target;
+                requestSource_source_PointInTimeIsNull = false;
+            }
+             // determine if requestSource_source_PointInTime should be set to null
+            if (requestSource_source_PointInTimeIsNull)
+            {
+                requestSource_source_PointInTime = null;
+            }
+            if (requestSource_source_PointInTime != null)
+            {
+                request.Source.PointInTime = requestSource_source_PointInTime;
+                requestSourceIsNull = false;
+            }
+             // determine if request.Source should be set to null
+            if (requestSourceIsNull)
+            {
+                request.Source = null;
+            }
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
@@ -405,6 +584,11 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             public List<System.String> MultiRegionProperties_Cluster { get; set; }
             public System.String MultiRegionProperties_WitnessRegion { get; set; }
             public System.String Policy { get; set; }
+            public System.Int32? RecoveryPeriodInDay { get; set; }
+            public System.String Source_PointInTime_SourceClusterIdentifier { get; set; }
+            public System.Int32? Source_PointInTime_Target_Timespec_Nanosecond { get; set; }
+            public System.Int64? Source_PointInTime_Target_Timespec_Second { get; set; }
+            public System.DateTime? Source_PointInTime_Target_Timestamp { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.DSQL.Model.CreateClusterResponse, NewDSQLClusterCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

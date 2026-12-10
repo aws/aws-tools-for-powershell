@@ -28,7 +28,7 @@ using Amazon.PcaConnectorAd.Model;
 
 namespace Amazon.PowerShell.Cmdlets.PCAAD
 {
-    [AWSClientCmdlet("Pca Connector Ad", "PCAAD", "2018-05-10", "PcaConnectorAd")]
+    [AWSClientCmdlet("PcaConnectorAd", "PCAAD", "2018-05-10", "PcaConnectorAd")]
     public abstract partial class AmazonPcaConnectorAdClientCmdlet : ServiceCmdlet
     {
         protected IAmazonPcaConnectorAd Client { get; private set; }

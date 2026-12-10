@@ -30,7 +30,8 @@ using Amazon.Interconnect.Model;
 namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
-    /// Describes the details of a connection proposal generated at a partner's portal.
+    /// Describes the details of a connection proposal generated at a partner's portal. This
+    /// proposal is delivered in the form of an Activation Key.
     /// </summary>
     [Cmdlet("Get", "INTCConnectionProposalDetail")]
     [OutputType("Amazon.Interconnect.Model.DescribeConnectionProposalResponse")]

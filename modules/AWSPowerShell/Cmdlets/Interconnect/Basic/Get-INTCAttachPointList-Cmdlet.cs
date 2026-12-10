@@ -30,8 +30,8 @@ using Amazon.Interconnect.Model;
 namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
-    /// Lists all Attach Points the caller has access to that are valid for the specified
-    /// <a>Environment</a>.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists all <a>AttachPoint</a> options the caller has access to that are valid for the
+    /// specified <a>Environment</a>.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "INTCAttachPointList")]
     [OutputType("Amazon.Interconnect.Model.AttachPointDescriptor")]

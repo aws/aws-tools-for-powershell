@@ -125,6 +125,16 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         public System.Boolean? Encrypted { get; set; }
         #endregion
         
+        #region Parameter VolumePlacement_GroupId
+        /// <summary>
+        /// <para>
+        /// <para>Reserved for future use.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String VolumePlacement_GroupId { get; set; }
+        #endregion
+        
         #region Parameter Iops
         /// <summary>
         /// <para>
@@ -179,6 +189,16 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String OutpostArn { get; set; }
+        #endregion
+        
+        #region Parameter VolumePlacement_PartitionNumber
+        /// <summary>
+        /// <para>
+        /// <para>Reserved for future use.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? VolumePlacement_PartitionNumber { get; set; }
         #endregion
         
         #region Parameter Operator_Principal
@@ -393,6 +413,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             context.Throughput = this.Throughput;
             context.TrimOnAttach = this.TrimOnAttach;
             context.VolumeInitializationRate = this.VolumeInitializationRate;
+            context.VolumePlacement_GroupId = this.VolumePlacement_GroupId;
+            context.VolumePlacement_PartitionNumber = this.VolumePlacement_PartitionNumber;
             context.VolumeType = this.VolumeType;
             
             // allow further manipulation of loaded context prior to processing
@@ -518,6 +540,35 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             {
                 request.VolumeInitializationRate = cmdletContext.VolumeInitializationRate.Value;
             }
+            
+             // populate VolumePlacement
+            var requestVolumePlacementIsNull = true;
+            request.VolumePlacement = new Amazon.EC2.Model.VolumePlacement();
+            System.String requestVolumePlacement_volumePlacement_GroupId = null;
+            if (cmdletContext.VolumePlacement_GroupId != null)
+            {
+                requestVolumePlacement_volumePlacement_GroupId = cmdletContext.VolumePlacement_GroupId;
+            }
+            if (requestVolumePlacement_volumePlacement_GroupId != null)
+            {
+                request.VolumePlacement.GroupId = requestVolumePlacement_volumePlacement_GroupId;
+                requestVolumePlacementIsNull = false;
+            }
+            System.Int32? requestVolumePlacement_volumePlacement_PartitionNumber = null;
+            if (cmdletContext.VolumePlacement_PartitionNumber != null)
+            {
+                requestVolumePlacement_volumePlacement_PartitionNumber = cmdletContext.VolumePlacement_PartitionNumber.Value;
+            }
+            if (requestVolumePlacement_volumePlacement_PartitionNumber != null)
+            {
+                request.VolumePlacement.PartitionNumber = requestVolumePlacement_volumePlacement_PartitionNumber.Value;
+                requestVolumePlacementIsNull = false;
+            }
+             // determine if request.VolumePlacement should be set to null
+            if (requestVolumePlacementIsNull)
+            {
+                request.VolumePlacement = null;
+            }
             if (cmdletContext.VolumeType != null)
             {
                 request.VolumeType = cmdletContext.VolumeType;
@@ -595,6 +646,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             public System.Int32? Throughput { get; set; }
             public Amazon.EC2.TrimOnAttach TrimOnAttach { get; set; }
             public System.Int32? VolumeInitializationRate { get; set; }
+            public System.String VolumePlacement_GroupId { get; set; }
+            public System.Int32? VolumePlacement_PartitionNumber { get; set; }
             public Amazon.EC2.VolumeType VolumeType { get; set; }
             public System.Func<Amazon.EC2.Model.CreateVolumeResponse, NewEC2VolumeCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Volume;

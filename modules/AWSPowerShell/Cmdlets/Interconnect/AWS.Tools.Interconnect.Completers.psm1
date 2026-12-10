@@ -155,10 +155,13 @@ $INTC_SelectMap = @{
                "Get-INTCConnectionProposalDetail",
                "Get-INTCConnection",
                "Get-INTCEnvironment",
+               "Get-INTCPartnerAvailabilitySearch",
                "Get-INTCAttachPointList",
                "Get-INTCConnectionList",
                "Get-INTCEnvironmentList",
+               "Get-INTCPartnerAvailabilitySearchList",
                "Get-INTCResourceTag",
+               "Start-INTCPartnerAvailabilitySearch",
                "Add-INTCResourceTag",
                "Remove-INTCResourceTag",
                "Update-INTCConnection")

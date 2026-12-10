@@ -30,7 +30,7 @@ using Amazon.Interconnect.Model;
 namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
-    /// Deletes an existing Connection with the supplied identifier.
+    /// Deletes an existing <a>Connection</a> with the supplied identifier.
     /// 
     ///  
     /// <para>

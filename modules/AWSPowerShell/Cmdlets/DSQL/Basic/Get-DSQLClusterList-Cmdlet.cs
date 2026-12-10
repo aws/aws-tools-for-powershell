@@ -45,6 +45,18 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter IncludeDeleted
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to include deleted clusters that you can still recover. If <c>true</c>,
+        /// the list includes deleted clusters whose recovery window hasn't closed. If you omit
+        /// this parameter or specify <c>false</c>, deleted clusters aren't listed.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? IncludeDeleted { get; set; }
+        #endregion
+        
         #region Parameter MaxResult
         /// <summary>
         /// <para>
@@ -119,6 +131,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
                 context.Select = CreateSelectDelegate<Amazon.DSQL.Model.ListClustersResponse, GetDSQLClusterListCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.IncludeDeleted = this.IncludeDeleted;
             context.MaxResult = this.MaxResult;
             #if !MODULAR
             if (ParameterWasBound(nameof(this.MaxResult)) && this.MaxResult.HasValue)
@@ -148,6 +161,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             // create request and set iteration invariants
             var request = new Amazon.DSQL.Model.ListClustersRequest();
             
+            if (cmdletContext.IncludeDeleted != null)
+            {
+                request.IncludeDeleted = cmdletContext.IncludeDeleted.Value;
+            }
             if (cmdletContext.MaxResult != null)
             {
                 request.MaxResults = AutoIterationHelpers.ConvertEmitLimitToServiceTypeInt32(cmdletContext.MaxResult.Value);
@@ -232,6 +249,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.Boolean? IncludeDeleted { get; set; }
             public int? MaxResult { get; set; }
             public System.String NextToken { get; set; }
             public System.Func<Amazon.DSQL.Model.ListClustersResponse, GetDSQLClusterListCmdlet, object> Select { get; set; } =

@@ -30,8 +30,12 @@ using Amazon.Interconnect.Model;
 namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
-    /// List all current tags on the specified resource. Currently this supports <a>Connection</a>
-    /// resources.
+    /// List all current tags on the specified resource.
+    /// 
+    ///  
+    /// <para>
+    /// Currently this only supports <a>Connection</a> resources. 
+    /// </para>
     /// </summary>
     [Cmdlet("Get", "INTCResourceTag")]
     [OutputType("System.String")]
@@ -49,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.INTC
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// <para>The resource ARN for which to list tags. </para>
+        /// <para>The resource ARN for which to list tags.</para><para>Currently this must be an ARN for a <a>Connection</a> resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

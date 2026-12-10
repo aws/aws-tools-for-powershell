@@ -31,15 +31,22 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
 {
     /// <summary>
     /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
-    /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add
-    /// or modify witness Region support and manage peer relationships with clusters in other
-    /// Regions.
+    /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set
+    /// the witness Region and peer clusters of a multi-Region cluster.
     /// 
-    ///  <note><para>
+    ///  <note><para><i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster
+    /// is in the <c>PENDING_SETUP</c> state. After peering completes, <i>UpdateCluster</i>
+    /// rejects any request that includes <i>multiRegionProperties</i>. To use a different
+    /// witness Region or peer clusters, create a new multi-Region cluster.
+    /// </para><para>
     /// Note that updating multi-Region clusters requires additional IAM permissions beyond
     /// those needed for standard cluster updates, as detailed in the Permissions section.
     /// </para></note><para><b>Required permissions</b></para><dl><dt>dsql:UpdateCluster</dt><dd><para>
     /// Permission to update a DSQL cluster.
+    /// </para><para>
+    /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i></c></para></dd></dl><dl><dt>dsql:UpdateClusterRecoveryConfiguration</dt><dd><para>
+    /// With this permission, you can set the cluster's recovery period. You need this permission
+    /// when you specify <c>recoveryPeriodInDays</c>.
     /// </para><para>
     /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i></c></para></dd></dl><dl><dt>dsql:PutMultiRegionProperties</dt><dd><para>
     /// Permission to configure multi-Region properties for a cluster.
@@ -91,7 +98,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>The set of peered clusters that form the multi-Region cluster configuration. Each
-        /// peered cluster represents a database instance in a different Region.</para><para />
+        /// peered cluster represents a database instance in a different Amazon Web Services Region.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -162,11 +169,24 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         public Amazon.DSQL.Model.MetricGroupRequest[] MetricGroup { get; set; }
         #endregion
         
+        #region Parameter RecoveryPeriodInDay
+        /// <summary>
+        /// <para>
+        /// <para>The number of days that you can recover the cluster to an earlier point in time. To
+        /// opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter,
+        /// the recovery period doesn't change.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RecoveryPeriodInDays")]
+        public System.Int32? RecoveryPeriodInDay { get; set; }
+        #endregion
+        
         #region Parameter MultiRegionProperties_WitnessRegion
         /// <summary>
         /// <para>
-        /// <para>The Region that serves as the witness region for a multi-Region cluster. The witness
-        /// Region helps maintain cluster consistency and quorum.</para>
+        /// <para>The Amazon Web Services Region that serves as the witness region for a multi-Region
+        /// cluster. The witness Region helps maintain cluster consistency and quorum.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -253,6 +273,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
                 context.MultiRegionProperties_Cluster = new List<System.String>(this.MultiRegionProperties_Cluster);
             }
             context.MultiRegionProperties_WitnessRegion = this.MultiRegionProperties_WitnessRegion;
+            context.RecoveryPeriodInDay = this.RecoveryPeriodInDay;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -318,6 +339,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             {
                 request.MultiRegionProperties = null;
             }
+            if (cmdletContext.RecoveryPeriodInDay != null)
+            {
+                request.RecoveryPeriodInDays = cmdletContext.RecoveryPeriodInDay.Value;
+            }
             
             CmdletOutput output;
             
@@ -380,6 +405,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             public List<Amazon.DSQL.Model.MetricGroupRequest> MetricGroup { get; set; }
             public List<System.String> MultiRegionProperties_Cluster { get; set; }
             public System.String MultiRegionProperties_WitnessRegion { get; set; }
+            public System.Int32? RecoveryPeriodInDay { get; set; }
             public System.Func<Amazon.DSQL.Model.UpdateClusterResponse, UpdateDSQLClusterCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

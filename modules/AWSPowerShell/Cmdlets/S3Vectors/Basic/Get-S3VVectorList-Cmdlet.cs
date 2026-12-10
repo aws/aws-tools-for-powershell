@@ -153,10 +153,10 @@ namespace Amazon.PowerShell.Cmdlets.S3V
         /// <summary>
         /// <para>
         /// <para>The maximum number of vectors to return on a page.</para><para>If you don't specify <c>maxResults</c>, the <c>ListVectors</c> operation uses a default
-        /// value of 500.</para><para>If the processed dataset size exceeds 1 MB before reaching the <c>maxResults</c> value,
-        /// the operation stops and returns the vectors that are retrieved up to that point, along
-        /// with a <c>nextToken</c> that you can use in a subsequent request to retrieve the next
-        /// set of results.</para>
+        /// value of 500.</para><para>If the processed dataset size exceeds 60 MB before reaching the <c>maxResults</c>
+        /// value, the operation stops and returns the vectors that are retrieved up to that point,
+        /// along with a <c>nextToken</c> that you can use in a subsequent request to retrieve
+        /// the next set of results.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.

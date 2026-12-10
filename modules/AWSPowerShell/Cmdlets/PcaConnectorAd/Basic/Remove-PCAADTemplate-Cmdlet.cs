@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Remove", "PCAADTemplate", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad DeleteTemplate API operation.", Operation = new[] {"DeleteTemplate"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteTemplateResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd DeleteTemplate API operation.", Operation = new[] {"DeleteTemplate"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteTemplateResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.DeleteTemplateResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.DeleteTemplateResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.DeleteTemplateResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.DeleteTemplateRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "DeleteTemplate");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "DeleteTemplate");
             try
             {
                 return client.DeleteTemplateAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

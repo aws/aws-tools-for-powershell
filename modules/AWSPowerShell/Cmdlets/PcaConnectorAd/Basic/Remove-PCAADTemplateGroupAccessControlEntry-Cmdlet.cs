@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Remove", "PCAADTemplateGroupAccessControlEntry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad DeleteTemplateGroupAccessControlEntry API operation.", Operation = new[] {"DeleteTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd DeleteTemplateGroupAccessControlEntry API operation.", Operation = new[] {"DeleteTemplateGroupAccessControlEntry"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryResponse) be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.DeleteTemplateGroupAccessControlEntryRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "DeleteTemplateGroupAccessControlEntry");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "DeleteTemplateGroupAccessControlEntry");
             try
             {
                 return client.DeleteTemplateGroupAccessControlEntryAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

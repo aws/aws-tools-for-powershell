@@ -30,8 +30,13 @@ using Amazon.Interconnect.Model;
 namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
-    /// Lists all of the environments that can produce connections that will land in the called
-    /// AWS region.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Provides the list of all <a>Environment</a> objects known to the service.
+    /// 
+    ///  
+    /// <para>
+    /// When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine
+    /// the partner and location the resulting connectivity provides access to.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "INTCEnvironmentList")]
     [OutputType("Amazon.Interconnect.Model.Environment")]

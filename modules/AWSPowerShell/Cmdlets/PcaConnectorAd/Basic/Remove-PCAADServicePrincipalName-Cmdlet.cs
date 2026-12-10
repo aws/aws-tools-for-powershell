@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Remove", "PCAADServicePrincipalName", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad DeleteServicePrincipalName API operation.", Operation = new[] {"DeleteServicePrincipalName"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd DeleteServicePrincipalName API operation.", Operation = new[] {"DeleteServicePrincipalName"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameResponse) be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.DeleteServicePrincipalNameRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "DeleteServicePrincipalName");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "DeleteServicePrincipalName");
             try
             {
                 return client.DeleteServicePrincipalNameAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

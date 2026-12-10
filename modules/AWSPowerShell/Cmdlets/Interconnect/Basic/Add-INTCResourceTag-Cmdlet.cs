@@ -31,6 +31,11 @@ namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
     /// Add new tags to the specified resource.
+    /// 
+    ///  
+    /// <para>
+    /// Currently this only supports <a>Connection</a> resources. 
+    /// </para>
     /// </summary>
     [Cmdlet("Add", "INTCResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -48,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.INTC
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// <para>The ARN of the resource that should receive the new tags.</para>
+        /// <para>The ARN of the resource that should receive the new tags.</para><para>Currently this must be an ARN for a <a>Connection</a> resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

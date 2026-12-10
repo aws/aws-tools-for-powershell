@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("New", "PCAADServicePrincipalName", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad CreateServicePrincipalName API operation.", Operation = new[] {"CreateServicePrincipalName"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd CreateServicePrincipalName API operation.", Operation = new[] {"CreateServicePrincipalName"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameResponse) be returned by specifying '-Select *'."
@@ -214,7 +214,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.CreateServicePrincipalNameRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "CreateServicePrincipalName");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "CreateServicePrincipalName");
             try
             {
                 return client.CreateServicePrincipalNameAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

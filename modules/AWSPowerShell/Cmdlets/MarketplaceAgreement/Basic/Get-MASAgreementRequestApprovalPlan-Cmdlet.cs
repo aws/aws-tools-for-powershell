@@ -30,10 +30,11 @@ using Amazon.MarketplaceAgreement.Model;
 namespace Amazon.PowerShell.Cmdlets.MAS
 {
     /// <summary>
-    /// Retrieves the approval plans that apply to an agreement request. Only the acceptor
-    /// of the agreement request can call this operation. Each approval plan lists its approval
-    /// levels and the approvers at each level. Pass the <c>planReference</c> of an approval
-    /// plan to <c>StartAgreementApprovals</c> to start an agreement approval for it.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Retrieves the approval plans that apply to an agreement request. The acceptor, or
+    /// the management account or a delegated administrator of the acceptor's AWS organization,
+    /// can call this operation. Each approval plan lists its approval levels and the approvers
+    /// at each level. Pass the <c>planReference</c> of an approval plan to <c>StartAgreementApprovals</c>
+    /// to start an agreement approval for it.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "MASAgreementRequestApprovalPlan")]
     [OutputType("Amazon.MarketplaceAgreement.Model.AgreementApprovalPlan")]

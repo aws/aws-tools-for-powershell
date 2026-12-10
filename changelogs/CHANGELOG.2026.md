@@ -1,4 +1,48 @@
-﻿### 5.0.355 (2026-12-09 20:01Z)
+﻿### 5.0.356 (2026-12-10 20:04Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.22.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * [Breaking Change] Removed support for Amazon Lookout for Equipment
+  * [Breaking Change] Removed support for AWS Proton
+  * Amazon Aurora DSQL
+    * Modified cmdlet Get-DSQLCluster: added parameter IncludeDeleted.
+    * Modified cmdlet Get-DSQLClusterList: added parameter IncludeDeleted.
+    * Modified cmdlet New-DSQLCluster: added parameters RecoveryPeriodInDay, Source_PointInTime_SourceClusterIdentifier, Source_PointInTime_Target_Timespec_Nanosecond, Source_PointInTime_Target_Timespec_Second and Source_PointInTime_Target_Timestamp.
+    * Modified cmdlet Update-DSQLCluster: added parameter RecoveryPeriodInDay.
+  * Amazon Elastic Compute Cloud
+    * Modified cmdlet New-EC2Volume: added parameters VolumePlacement_GroupId and VolumePlacement_PartitionNumber.
+  * Amazon OpenSearch Service
+    * Added cmdlet Get-OSIngestionJob leveraging the GetIngestionJob service API.
+    * Added cmdlet Get-OSIngestionJobList leveraging the ListIngestionJobs service API.
+    * Added cmdlet Get-OSIngestionStream leveraging the GetIngestionStream service API.
+    * Added cmdlet Get-OSIngestionStreamList leveraging the ListIngestionStreams service API.
+    * Added cmdlet New-OSIngestionJob leveraging the CreateIngestionJob service API.
+    * Added cmdlet New-OSIngestionStream leveraging the CreateIngestionStream service API.
+    * Added cmdlet Remove-OSIngestionStream leveraging the DeleteIngestionStream service API.
+    * Added cmdlet Stop-OSIngestionJob leveraging the CancelIngestionJob service API.
+  * Amazon S3 Vectors
+    * Added cmdlet Get-S3VVectorBucketLogging leveraging the GetVectorBucketLogging service API.
+    * Added cmdlet Write-S3VVectorBucketLogging leveraging the PutVectorBucketLogging service API.
+  * AWS End User Messaging
+    * Added cmdlet Get-EUMAgreement leveraging the GetAgreement service API.
+    * Added cmdlet Get-EUMAgreementAcceptance leveraging the GetAgreementAcceptance service API.
+    * Added cmdlet Get-EUMAgreementAcceptanceList leveraging the ListAgreementAcceptances service API.
+    * Added cmdlet Get-EUMAgreementList leveraging the ListAgreements service API.
+    * Added cmdlet New-EUMAgreementAcceptance leveraging the CreateAgreementAcceptance service API.
+    * Added cmdlet Remove-EUMAgreementAcceptance leveraging the DeleteAgreementAcceptance service API.
+    * Added cmdlet Update-EUMAgreementAcceptance leveraging the UpdateAgreementAcceptance service API.
+  * AWS End User Messaging Social
+    * Added cmdlet Get-SOCIALWhatsAppUsernameSuggestionList leveraging the ListWhatsAppUsernameSuggestions service API.
+    * Added cmdlet Remove-SOCIALWhatsAppUsername leveraging the DeleteWhatsAppUsername service API.
+    * Added cmdlet Update-SOCIALWhatsAppUsername leveraging the UpdateWhatsAppUsername service API.
+  * AWS Marketplace Agreement Service
+    * Modified cmdlet Send-MASAgreementPaymentRequest: added parameter InvoiceDescription.
+  * Elastic Load Balancing
+    * Modified cmdlet New-ELB2TargetGroup: added parameter QuicCidEncryptionEnabled.
+  * Interconnect
+    * Added cmdlet Get-INTCPartnerAvailabilitySearch leveraging the GetPartnerAvailabilitySearch service API.
+    * Added cmdlet Get-INTCPartnerAvailabilitySearchList leveraging the ListPartnerAvailabilitySearches service API.
+    * Added cmdlet Start-INTCPartnerAvailabilitySearch leveraging the StartPartnerAvailabilitySearch service API.
+
+### 5.0.355 (2026-12-09 20:01Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.21.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon DataZone
     * Modified cmdlet Get-DZSubscriptionGrantList: added parameter RequesterId.

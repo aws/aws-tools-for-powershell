@@ -37,8 +37,8 @@ namespace Amazon.PowerShell.Cmdlets.INTC
     /// The Environment dictates the specified partner and location to which the other end
     /// of the connection should attach. You can see a list of the available Environments
     /// by calling <a>ListEnvironments</a></para><para>
-    /// The Attach Point specifies where within the AWS Network your connection will logically
-    /// connect.
+    /// The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your
+    /// connection will logically connect.
     /// </para><para>
     /// After a successful call to this method, the resulting <a>Connection</a> will return
     /// an Activation Key which will need to be brought to the specific partner's portal to

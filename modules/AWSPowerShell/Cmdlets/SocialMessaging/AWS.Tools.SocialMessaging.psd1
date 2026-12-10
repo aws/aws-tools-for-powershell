@@ -105,6 +105,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-SOCIALWhatsAppMessageTemplate', 
         'Get-SOCIALWhatsAppMessageTemplateList', 
         'Get-SOCIALWhatsAppTemplateLibraryList', 
+        'Get-SOCIALWhatsAppUsernameSuggestionList', 
         'New-SOCIALWhatsAppDataset', 
         'New-SOCIALWhatsAppFlow', 
         'New-SOCIALWhatsAppMessageTemplate', 
@@ -115,6 +116,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Remove-SOCIALWhatsAppFlow', 
         'Remove-SOCIALWhatsAppMessageMedia', 
         'Remove-SOCIALWhatsAppMessageTemplate', 
+        'Remove-SOCIALWhatsAppUsername', 
         'Send-SOCIALWhatsAppCallEvent', 
         'Send-SOCIALWhatsAppConversionEvent', 
         'Send-SOCIALWhatsAppMessage', 
@@ -123,6 +125,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-SOCIALWhatsAppFlow', 
         'Update-SOCIALWhatsAppFlowAsset', 
         'Update-SOCIALWhatsAppMessageTemplate', 
+        'Update-SOCIALWhatsAppUsername', 
         'Write-SOCIALWhatsAppBusinessAccountEventDestination', 
         'Write-SOCIALWhatsAppBusinessPublicKey')
 

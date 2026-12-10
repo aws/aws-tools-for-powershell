@@ -5,7 +5,7 @@
     <C2jFilename>pca-connector-ad</C2jFilename>
     <AssemblyName>PcaConnectorAd</AssemblyName>
     <ServiceNounPrefix>PCAAD</ServiceNounPrefix>
-    <ServiceName>Pca Connector Ad</ServiceName>
+    <ServiceName>PcaConnectorAd</ServiceName>
     <ServiceId>Pca Connector Ad</ServiceId>
     <ServiceClientInterface>IAmazonPcaConnectorAd</ServiceClientInterface>
     <ServiceClient>AmazonPcaConnectorAdClient</ServiceClient>

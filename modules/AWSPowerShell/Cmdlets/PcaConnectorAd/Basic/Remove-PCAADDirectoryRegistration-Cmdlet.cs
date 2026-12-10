@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Remove", "PCAADDirectoryRegistration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad DeleteDirectoryRegistration API operation.", Operation = new[] {"DeleteDirectoryRegistration"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd DeleteDirectoryRegistration API operation.", Operation = new[] {"DeleteDirectoryRegistration"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.DeleteDirectoryRegistrationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "DeleteDirectoryRegistration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "DeleteDirectoryRegistration");
             try
             {
                 return client.DeleteDirectoryRegistrationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -50,7 +50,10 @@ namespace Amazon.PowerShell.Cmdlets.MKTD
         /// <summary>
         /// <para>
         /// <para>The facet types to retrieve. If you omit this field or leave it empty, the service
-        /// returns all available facets.</para><para />
+        /// returns all available facets. The values for each facet type are as follows:</para><dl><dt>AVERAGE_CUSTOMER_RATING</dt><dd><para>Average customer ratings. To filter by rating, use <c>MIN_AVERAGE_CUSTOMER_RATING</c>
+        /// and <c>MAX_AVERAGE_CUSTOMER_RATING</c>.</para></dd><dt>CATEGORY</dt><dd><para>Category identifiers.</para></dd><dt>CERTIFICATES</dt><dd><para>Certification identifiers, such as <c>ISO_27001</c> or <c>SOC2_TYPE_2</c>.</para></dd><dt>DEPLOYED_ON_AWS</dt><dd><para>The single value <c>DEPLOYED_ON_AWS</c>, for listings whose products are deployed
+        /// on AWS infrastructure.</para></dd><dt>FULFILLMENT_OPTION_TYPE</dt><dd><para>Fulfillment option types, such as <c>SAAS</c>, <c>AMAZON_MACHINE_IMAGE</c>, or <c>CONTAINER</c>.</para></dd><dt>NUMBER_OF_PRODUCTS</dt><dd><para><c>SINGLE_PRODUCT</c> for single-product listings and <c>MULTI_PRODUCT</c> for multi-product
+        /// solutions.</para></dd><dt>PRICING_MODEL</dt><dd><para>Pricing models, such as <c>BYOL</c> or <c>USAGE</c>.</para></dd><dt>PRICING_UNIT</dt><dd><para>Pricing units, such as <c>USERS</c>, <c>HOSTS</c>, or <c>REQUESTS</c>.</para></dd><dt>PUBLISHER</dt><dd><para>Publisher identifiers.</para></dd><dt>SELLER_ENGAGEMENT</dt><dd><para><c>SellerEngagementType</c> values, such as <c>BUY_NOW</c> or <c>REQUEST_FOR_DEMO</c>.</para></dd><dt>SPECIALIZATION</dt><dd><para>Specialization identifiers.</para></dd><dt>SPECIALIZATION_CATEGORY</dt><dd><para>Specialization category identifiers.</para></dd><dt>TRUST_CENTER</dt><dd><para>The single value <c>HAS_TRUST_CENTER</c>, for listings that have a trust center.</para></dd></dl><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

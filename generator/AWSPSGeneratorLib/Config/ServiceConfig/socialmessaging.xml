@@ -65,6 +65,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteWhatsAppUsername" Verb="Remove" Noun="WhatsAppUsername" ShouldProcessTarget="OriginationPhoneNumberId" PipelineParameter="OriginationPhoneNumberId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeprecateWhatsAppFlow" Verb="Disable" Noun="WhatsAppFlow" ShouldProcessTarget="FlowId,Id" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -129,6 +133,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListWhatsAppUsernameSuggestions" OutputProperty="MetaUsernameSuggestions" Verb="Get" Noun="WhatsAppUsernameSuggestionList" PipelineParameter="OriginationPhoneNumberId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PostWhatsAppMessageMedia" OutputProperty="MediaId" Verb="Send" Noun="WhatsAppMessageMedia" ShouldProcessTarget="OriginationPhoneNumberId" PipelineParameter="OriginationPhoneNumberId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -178,6 +186,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateWhatsAppMessageTemplate" Verb="Update" Noun="WhatsAppMessageTemplate" ShouldProcessTarget="Id" PipelineParameter="Id" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateWhatsAppUsername" OutputProperty="Status" Verb="Update" Noun="WhatsAppUsername" ShouldProcessTarget="OriginationPhoneNumberId,Username" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

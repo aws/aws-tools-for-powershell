@@ -17693,8 +17693,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Wait-CFNStack",
-               "Test-CFNStack")
+               "Test-CFNStack",
+               "Wait-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18398,8 +18398,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -34266,12 +34266,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTable",
                "New-DDBTableSchema",
-               "Add-DDBIndexSchema",
-               "ConvertTo-DDBItem",
+               "Add-DDBKeySchema",
+               "New-DDBTable",
                "ConvertFrom-DDBItem",
-               "Add-DDBKeySchema")
+               "ConvertTo-DDBItem",
+               "Add-DDBIndexSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37344,8 +37344,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2PasswordData",
-               "Get-EC2InstanceMetadata")
+               "Get-EC2InstanceMetadata",
+               "Get-EC2PasswordData")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -40836,6 +40836,13 @@ $EUM_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.EndUserMessaging.AcceptanceStatus
+        "Update-EUMAgreementAcceptance/AcceptanceStatus"
+        {
+            $v = "ACCEPTED","REVOKED","WITHDRAWN"
+            break
+        }
+
         # Amazon.EndUserMessaging.CodeType
         {
             ($_ -eq "New-EUMNotifyCodeConfiguration/CodeConfigurationParameters_CodeType") -Or
@@ -40891,6 +40898,7 @@ $EUM_Completers = {
 }
 
 $EUM_map = @{
+    "AcceptanceStatus"=@("Update-EUMAgreementAcceptance")
     "Channel"=@("Send-EUMNotifyCodeVerification")
     "ChannelParameters_Voice_VoiceMessageBodyTextType"=@("New-EUMNotifyCodeConfiguration","Update-EUMNotifyCodeConfiguration")
     "CodeConfigurationParameters_CodeType"=@("New-EUMNotifyCodeConfiguration","Update-EUMNotifyCodeConfiguration")
@@ -40950,18 +40958,24 @@ $EUM_SelectCompleters = {
 }
 
 $EUM_SelectMap = @{
-    "Select"=@("New-EUMBrandProfile",
+    "Select"=@("New-EUMAgreementAcceptance",
+               "New-EUMBrandProfile",
                "New-EUMBrandProfileAttribute",
                "New-EUMBrandProfileFromRegistration",
                "New-EUMNotifyCodeConfiguration",
                "New-EUMRegistrationsFromBrandProfile",
+               "Remove-EUMAgreementAcceptance",
                "Remove-EUMBrandProfile",
                "Remove-EUMBrandProfileAttribute",
                "Remove-EUMNotifyCodeConfiguration",
+               "Get-EUMAgreement",
+               "Get-EUMAgreementAcceptance",
                "Get-EUMBrandProfile",
                "Get-EUMBrandProfileAttribute",
                "Get-EUMJob",
                "Get-EUMNotifyCodeConfiguration",
+               "Get-EUMAgreementAcceptanceList",
+               "Get-EUMAgreementList",
                "Get-EUMBrandProfileAttributeList",
                "Get-EUMBrandProfileList",
                "Get-EUMJobList",
@@ -40971,6 +40985,7 @@ $EUM_SelectMap = @{
                "Send-EUMNotifyCodeVerification",
                "Add-EUMResourceTag",
                "Remove-EUMResourceTag",
+               "Update-EUMAgreementAcceptance",
                "Update-EUMBrandProfile",
                "Update-EUMBrandProfileAttribute",
                "Update-EUMBrandProfileFromRegistration",
@@ -50096,10 +50111,13 @@ $INTC_SelectMap = @{
                "Get-INTCConnectionProposalDetail",
                "Get-INTCConnection",
                "Get-INTCEnvironment",
+               "Get-INTCPartnerAvailabilitySearch",
                "Get-INTCAttachPointList",
                "Get-INTCConnectionList",
                "Get-INTCEnvironmentList",
+               "Get-INTCPartnerAvailabilitySearchList",
                "Get-INTCResourceTag",
+               "Start-INTCPartnerAvailabilitySearch",
                "Add-INTCResourceTag",
                "Remove-INTCResourceTag",
                "Update-INTCConnection")
@@ -70706,11 +70724,14 @@ $OS_SelectMap = @{
                "Mount-OSDataSource",
                "Approve-OSVpcEndpointAccess",
                "Stop-OSDomainConfigChange",
+               "Stop-OSIngestionJob",
                "Stop-OSServiceSoftwareUpdate",
                "Compare-OSDomainConfiguration",
                "New-OSApplication",
                "New-OSDomain",
                "New-OSIndex",
+               "New-OSIngestionJob",
+               "New-OSIngestionStream",
                "New-OSOutboundConnection",
                "New-OSPackage",
                "New-OSVpcEndpoint",
@@ -70720,6 +70741,7 @@ $OS_SelectMap = @{
                "Remove-OSDomain",
                "Remove-OSInboundConnection",
                "Remove-OSIndex",
+               "Remove-OSIngestionStream",
                "Remove-OSOutboundConnection",
                "Remove-OSPackage",
                "Remove-OSVpcEndpoint",
@@ -70754,6 +70776,8 @@ $OS_SelectMap = @{
                "Get-OSDirectQueryDataSource",
                "Get-OSDomainMaintenanceStatus",
                "Get-OSIndex",
+               "Get-OSIngestionJob",
+               "Get-OSIngestionStream",
                "Get-OSMigration",
                "Get-OSPackageVersionHistory",
                "Get-OSUpgradeHistory",
@@ -70766,6 +70790,8 @@ $OS_SelectMap = @{
                "Get-OSDomainMaintenanceList",
                "Get-OSDomainNameList",
                "Get-OSDomainsForPackageList",
+               "Get-OSIngestionJobList",
+               "Get-OSIngestionStreamList",
                "Get-OSInsightList",
                "Get-OSInstanceTypeDetailList",
                "Get-OSMigrationList",
@@ -74208,7 +74234,7 @@ $PAYM_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $PAYM_SelectCompleters $PAYM_SelectMap
-# Argument completions for service Pca Connector Ad
+# Argument completions for service PcaConnectorAd
 
 
 $PCAAD_Completers = {
@@ -86612,18 +86638,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Remove-S3Bucket",
                "New-S3Bucket",
-               "Copy-S3Object",
                "Read-S3Object",
                "Write-S3Object",
-               "Dismount-S3PSDrive",
-               "Get-S3MultipartUpload",
-               "Remove-S3Object",
-               "Get-S3PreSignedURL",
-               "Mount-S3PSDrive",
                "Remove-S3MultipartUpload",
-               "Test-S3Bucket")
+               "Dismount-S3PSDrive",
+               "Mount-S3PSDrive",
+               "Copy-S3Object",
+               "Remove-S3Object",
+               "Test-S3Bucket",
+               "Get-S3MultipartUpload",
+               "Remove-S3Bucket",
+               "Get-S3PreSignedURL")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -87631,6 +87657,13 @@ $S3V_Completers = {
             break
         }
 
+        # Amazon.S3Vectors.PartitionDateSource
+        "Write-S3VVectorBucketLogging/VectorBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"
+        {
+            $v = "DeliveryTime","EventTime"
+            break
+        }
+
         # Amazon.S3Vectors.SseType
         {
             ($_ -eq "New-S3VIndex/EncryptionConfiguration_SseType") -Or
@@ -87656,6 +87689,7 @@ $S3V_map = @{
     "EncryptionConfiguration_SseType"=@("New-S3VIndex","New-S3VVectorBucket")
     "IndexMode"=@("Update-S3VIndexMode")
     "QueryMode"=@("Search-S3VVector")
+    "VectorBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"=@("Write-S3VVectorBucketLogging")
 }
 
 _awsArgumentCompleterRegistration $S3V_Completers $S3V_map
@@ -87716,6 +87750,7 @@ $S3V_SelectMap = @{
                "Remove-S3VVector",
                "Get-S3VIndex",
                "Get-S3VVectorBucket",
+               "Get-S3VVectorBucketLogging",
                "Get-S3VVectorBucketPolicy",
                "Get-S3VVector",
                "Get-S3VIndexList",
@@ -87723,6 +87758,7 @@ $S3V_SelectMap = @{
                "Get-S3VVectorBucketList",
                "Get-S3VVectorList",
                "Write-S3VVectorBucketDefaultIndexMode",
+               "Write-S3VVectorBucketLogging",
                "Write-S3VVectorBucketPolicy",
                "Write-S3VVector",
                "Search-S3VVector",
@@ -94996,6 +95032,7 @@ $SOCIAL_SelectMap = @{
                "Remove-SOCIALWhatsAppFlow",
                "Remove-SOCIALWhatsAppMessageMedia",
                "Remove-SOCIALWhatsAppMessageTemplate",
+               "Remove-SOCIALWhatsAppUsername",
                "Disable-SOCIALWhatsAppFlow",
                "Disconnect-SOCIALWhatsAppBusinessAccount",
                "Get-SOCIALLinkedWhatsAppBusinessAccount",
@@ -95012,6 +95049,7 @@ $SOCIAL_SelectMap = @{
                "Get-SOCIALWhatsAppFlowList",
                "Get-SOCIALWhatsAppMessageTemplateList",
                "Get-SOCIALWhatsAppTemplateLibraryList",
+               "Get-SOCIALWhatsAppUsernameSuggestionList",
                "Send-SOCIALWhatsAppMessageMedia",
                "Publish-SOCIALWhatsAppFlow",
                "Write-SOCIALWhatsAppBusinessAccountEventDestination",
@@ -95024,7 +95062,8 @@ $SOCIAL_SelectMap = @{
                "Update-SOCIALLinkedWhatsAppBusinessAccountPhoneNumber",
                "Update-SOCIALWhatsAppFlow",
                "Update-SOCIALWhatsAppFlowAsset",
-               "Update-SOCIALWhatsAppMessageTemplate")
+               "Update-SOCIALWhatsAppMessageTemplate",
+               "Update-SOCIALWhatsAppUsername")
 }
 
 _awsArgumentCompleterRegistration $SOCIAL_SelectCompleters $SOCIAL_SelectMap
@@ -97217,8 +97256,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -104276,6 +104315,44 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -104315,41 +104392,3 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

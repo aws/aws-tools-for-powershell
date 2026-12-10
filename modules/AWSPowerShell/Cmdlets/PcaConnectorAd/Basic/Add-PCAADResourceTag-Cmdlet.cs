@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Add", "PCAADResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -210,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.TagResourceResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

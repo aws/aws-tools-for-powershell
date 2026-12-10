@@ -19,6 +19,10 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="CreateAgreementAcceptance" OutputProperty="AgreementAcceptance" Verb="New" Noun="AgreementAcceptance" ShouldProcessTarget="AgreementName" PipelineParameter="AgreementName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateBrandProfile" OutputProperty="*" Verb="New" Noun="BrandProfile" ShouldProcessTarget="BrandProfileName" PipelineParameter="BrandProfileName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -39,6 +43,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAgreementAcceptance" Verb="Remove" Noun="AgreementAcceptance" ShouldProcessTarget="AcceptanceId" PipelineParameter="AcceptanceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteBrandProfile" OutputProperty="*" Verb="Remove" Noun="BrandProfile" ShouldProcessTarget="BrandProfileId" PipelineParameter="BrandProfileId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -48,6 +56,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteNotifyCodeConfiguration" Verb="Remove" Noun="NotifyCodeConfiguration" ShouldProcessTarget="NotifyCodeConfigurationId" PipelineParameter="NotifyCodeConfigurationId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAgreement" OutputProperty="Agreement" Verb="Get" Noun="Agreement" PipelineParameter="AgreementName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAgreementAcceptance" OutputProperty="AgreementAcceptance" Verb="Get" Noun="AgreementAcceptance" PipelineParameter="AcceptanceId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -64,6 +80,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetNotifyCodeConfiguration" OutputProperty="NotifyCodeConfiguration" Verb="Get" Noun="NotifyCodeConfiguration" PipelineParameter="NotifyCodeConfigurationId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAgreementAcceptances" OutputProperty="AgreementAcceptances" Verb="Get" Noun="AgreementAcceptanceList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAgreements" OutputProperty="Agreements" Verb="Get" Noun="AgreementList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -100,6 +124,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAgreementAcceptance" OutputProperty="AgreementAcceptance" Verb="Update" Noun="AgreementAcceptance" ShouldProcessTarget="AcceptanceId" PipelineParameter="AcceptanceId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

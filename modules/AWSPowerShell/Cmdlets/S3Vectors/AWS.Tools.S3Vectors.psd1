@@ -94,6 +94,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-S3VVector', 
         'Get-S3VVectorBucket', 
         'Get-S3VVectorBucketList', 
+        'Get-S3VVectorBucketLogging', 
         'Get-S3VVectorBucketPolicy', 
         'Get-S3VVectorList', 
         'New-S3VIndex', 
@@ -108,6 +109,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-S3VMetadataConfiguration', 
         'Write-S3VVector', 
         'Write-S3VVectorBucketDefaultIndexMode', 
+        'Write-S3VVectorBucketLogging', 
         'Write-S3VVectorBucketPolicy')
 
     # Variables to export from this module

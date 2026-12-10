@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Update", "PCAADTemplate", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Pca Connector Ad UpdateTemplate API operation.", Operation = new[] {"UpdateTemplate"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.UpdateTemplateResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd UpdateTemplate API operation.", Operation = new[] {"UpdateTemplate"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.UpdateTemplateResponse))]
     [AWSCmdletOutput("None or Amazon.PcaConnectorAd.Model.UpdateTemplateResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.PcaConnectorAd.Model.UpdateTemplateResponse) be returned by specifying '-Select *'."
@@ -3566,7 +3566,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.UpdateTemplateResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.UpdateTemplateRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "UpdateTemplate");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "UpdateTemplate");
             try
             {
                 return client.UpdateTemplateAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -105,6 +105,13 @@ $S3V_Completers = {
             break
         }
 
+        # Amazon.S3Vectors.PartitionDateSource
+        "Write-S3VVectorBucketLogging/VectorBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"
+        {
+            $v = "DeliveryTime","EventTime"
+            break
+        }
+
         # Amazon.S3Vectors.SseType
         {
             ($_ -eq "New-S3VIndex/EncryptionConfiguration_SseType") -Or
@@ -130,6 +137,7 @@ $S3V_map = @{
     "EncryptionConfiguration_SseType"=@("New-S3VIndex","New-S3VVectorBucket")
     "IndexMode"=@("Update-S3VIndexMode")
     "QueryMode"=@("Search-S3VVector")
+    "VectorBucketLoggingStatus_LoggingEnabled_TargetObjectKeyFormat_PartitionedPrefix_PartitionDateSource"=@("Write-S3VVectorBucketLogging")
 }
 
 _awsArgumentCompleterRegistration $S3V_Completers $S3V_map
@@ -190,6 +198,7 @@ $S3V_SelectMap = @{
                "Remove-S3VVector",
                "Get-S3VIndex",
                "Get-S3VVectorBucket",
+               "Get-S3VVectorBucketLogging",
                "Get-S3VVectorBucketPolicy",
                "Get-S3VVector",
                "Get-S3VIndexList",
@@ -197,6 +206,7 @@ $S3V_SelectMap = @{
                "Get-S3VVectorBucketList",
                "Get-S3VVectorList",
                "Write-S3VVectorBucketDefaultIndexMode",
+               "Write-S3VVectorBucketLogging",
                "Write-S3VVectorBucketPolicy",
                "Write-S3VVector",
                "Search-S3VVector",

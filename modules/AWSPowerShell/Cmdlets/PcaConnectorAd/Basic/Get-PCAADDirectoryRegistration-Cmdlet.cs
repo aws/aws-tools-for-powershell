@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
     /// </summary>
     [Cmdlet("Get", "PCAADDirectoryRegistration")]
     [OutputType("Amazon.PcaConnectorAd.Model.DirectoryRegistration")]
-    [AWSCmdlet("Calls the Pca Connector Ad GetDirectoryRegistration API operation.", Operation = new[] {"GetDirectoryRegistration"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationResponse))]
+    [AWSCmdlet("Calls the PcaConnectorAd GetDirectoryRegistration API operation.", Operation = new[] {"GetDirectoryRegistration"}, SelectReturnType = typeof(Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationResponse))]
     [AWSCmdletOutput("Amazon.PcaConnectorAd.Model.DirectoryRegistration or Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationResponse",
         "This cmdlet returns an Amazon.PcaConnectorAd.Model.DirectoryRegistration object.",
         "The service call response (type Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.PCAAD
         
         private Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationResponse CallAWSServiceOperation(IAmazonPcaConnectorAd client, Amazon.PcaConnectorAd.Model.GetDirectoryRegistrationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Pca Connector Ad", "GetDirectoryRegistration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "PcaConnectorAd", "GetDirectoryRegistration");
             try
             {
                 return client.GetDirectoryRegistrationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

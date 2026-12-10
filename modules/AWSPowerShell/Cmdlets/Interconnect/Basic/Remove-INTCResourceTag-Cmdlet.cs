@@ -31,6 +31,11 @@ namespace Amazon.PowerShell.Cmdlets.INTC
 {
     /// <summary>
     /// Removes tags from the specified resource.
+    /// 
+    ///  
+    /// <para>
+    /// Currently this only supports <a>Connection</a> resources. 
+    /// </para>
     /// </summary>
     [Cmdlet("Remove", "INTCResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
@@ -48,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.INTC
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// <para>The ARN of the resource from which the specified tags should be removed.</para>
+        /// <para>The ARN of the resource from which the specified tags should be removed.</para><para>Currently this must be an ARN for a <a>Connection</a> resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

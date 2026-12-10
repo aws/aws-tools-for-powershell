@@ -95,10 +95,13 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-INTCConnectionProposalDetail', 
         'Get-INTCEnvironment', 
         'Get-INTCEnvironmentList', 
+        'Get-INTCPartnerAvailabilitySearch', 
+        'Get-INTCPartnerAvailabilitySearchList', 
         'Get-INTCResourceTag', 
         'New-INTCConnection', 
         'Remove-INTCConnection', 
         'Remove-INTCResourceTag', 
+        'Start-INTCPartnerAvailabilitySearch', 
         'Update-INTCConnection')
 
     # Variables to export from this module
