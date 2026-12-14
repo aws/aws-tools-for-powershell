@@ -63,6 +63,17 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         public System.String TestTemplateArn { get; set; }
         #endregion
         
+        #region Parameter TestTemplateVersion
+        /// <summary>
+        /// <para>
+        /// <para>The version of the test template to retrieve. If you don't specify a version, the
+        /// operation returns the latest version.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestTemplateVersion { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is 'TestTemplate'.
@@ -100,6 +111,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
                 WriteWarning("You are passing $null as a value for parameter TestTemplateArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.TestTemplateVersion = this.TestTemplateVersion;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -119,6 +131,10 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             if (cmdletContext.TestTemplateArn != null)
             {
                 request.TestTemplateArn = cmdletContext.TestTemplateArn;
+            }
+            if (cmdletContext.TestTemplateVersion != null)
+            {
+                request.TestTemplateVersion = cmdletContext.TestTemplateVersion;
             }
             
             CmdletOutput output;
@@ -176,6 +192,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String TestTemplateArn { get; set; }
+            public System.String TestTemplateVersion { get; set; }
             public System.Func<Amazon.Resiliencehubv2.Model.GetTestTemplateResponse, GetRH2TestTemplateCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.TestTemplate;
         }

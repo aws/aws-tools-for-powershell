@@ -53,8 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorArn
         /// <summary>
         /// <para>
-        /// The ARN of the Collector to associate with
-        /// this Environment.
+        /// <para>The Amazon Resource Name (ARN) of the collector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -71,11 +70,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorDataAccessRoleArn
         /// <summary>
         /// <para>
-        /// IAM role in the Environment
-        /// account that Continuum assumes before authorizing access to associated Collector inventory.
-        /// Every association, including a same-account association, requires this role. The supplied
-        /// ARN replaces the Environment's previously stored role. The customer is responsible
-        /// for granting the role access to every Collector that should contribute data.
+        /// <para>The Amazon Resource Name (ARN) of the collector Data Access Role.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -92,8 +87,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The unique identifier of the Environment
-        /// making the association.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -110,13 +104,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Caller-provided token that makes retried association
-        /// requests idempotent. The first successful request binds the token to the complete
-        /// Collector ARN, supplied role, and result for at least 24 hours. During that retry
-        /// window, reusing it with a different request fails with ConflictException. A matching
-        /// replay still requires the supplied role to have current Collector access. Once authorized,
-        /// a matching replay returns the stored result without changing association state. Revocation
-        /// can deny a replay; it does not remove the stored association or its original result.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -65,8 +65,8 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>Specifies whether to return a deleted cluster that you can still recover. If <c>true</c>,
-        /// a deleted cluster is returned with the status <c>DELETED</c> until its recovery window
-        /// closes. If you omit this parameter or specify <c>false</c>, a deleted cluster isn't
+        /// a deleted cluster is returned with the status <c>DELETED</c> until its <c>recoverableUntil</c>
+        /// time. If you omit this parameter or specify <c>false</c>, a deleted cluster isn't
         /// found.</para>
         /// </para>
         /// </summary>

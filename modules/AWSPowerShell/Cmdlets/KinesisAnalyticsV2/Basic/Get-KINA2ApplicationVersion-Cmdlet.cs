@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Get", "KINA2ApplicationVersion")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.ApplicationDetail")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DescribeApplicationVersion API operation.", Operation = new[] {"DescribeApplicationVersion"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DescribeApplicationVersion API operation.", Operation = new[] {"DescribeApplicationVersion"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.ApplicationDetail or Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.ApplicationDetail object.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionResponse) can be returned by specifying '-Select *'."
@@ -187,7 +187,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DescribeApplicationVersionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DescribeApplicationVersion");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DescribeApplicationVersion");
             try
             {
                 return client.DescribeApplicationVersionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

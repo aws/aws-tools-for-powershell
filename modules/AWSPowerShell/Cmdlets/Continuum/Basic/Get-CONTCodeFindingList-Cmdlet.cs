@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The environment whose findings to list.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

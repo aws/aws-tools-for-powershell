@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Remove", "KINA2ResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.KinesisAnalyticsV2.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.KinesisAnalyticsV2.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

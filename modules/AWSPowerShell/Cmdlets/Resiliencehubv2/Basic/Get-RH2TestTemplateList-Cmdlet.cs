@@ -46,6 +46,18 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter Source
+        /// <summary>
+        /// <para>
+        /// <para>Filters the test templates by where they come from. If you don't specify a source,
+        /// the operation returns test templates from all sources.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Resiliencehubv2.TestTemplateSource")]
+        public Amazon.Resiliencehubv2.TestTemplateSource Source { get; set; }
+        #endregion
+        
         #region Parameter MaxResult
         /// <summary>
         /// <para>
@@ -127,6 +139,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             }
             #endif
             context.NextToken = this.NextToken;
+            context.Source = this.Source;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -148,6 +161,10 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             if (cmdletContext.MaxResult != null)
             {
                 request.MaxResults = AutoIterationHelpers.ConvertEmitLimitToServiceTypeInt32(cmdletContext.MaxResult.Value);
+            }
+            if (cmdletContext.Source != null)
+            {
+                request.Source = cmdletContext.Source;
             }
             
             // Initialize loop variant and commence piping
@@ -230,6 +247,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         {
             public int? MaxResult { get; set; }
             public System.String NextToken { get; set; }
+            public Amazon.Resiliencehubv2.TestTemplateSource Source { get; set; }
             public System.Func<Amazon.Resiliencehubv2.Model.ListTestTemplatesResponse, GetRH2TestTemplateListCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.TestTemplates;
         }

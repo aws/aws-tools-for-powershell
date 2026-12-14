@@ -28,7 +28,7 @@ using Amazon.PaymentCryptographyData.Model;
 
 namespace Amazon.PowerShell.Cmdlets.PAYCD
 {
-    [AWSClientCmdlet("Payment Cryptography Data", "PAYCD", "2022-02-03", "PaymentCryptographyData")]
+    [AWSClientCmdlet("Payment Cryptography Data Plane", "PAYCD", "2022-02-03", "PaymentCryptographyData")]
     public abstract partial class AmazonPaymentCryptographyDataClientCmdlet : ServiceCmdlet
     {
         protected IAmazonPaymentCryptographyData Client { get; private set; }

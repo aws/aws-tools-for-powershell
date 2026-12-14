@@ -62,7 +62,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Convert", "PAYCDKeyMaterial", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.WrappedWorkingKey")]
-    [AWSCmdlet("Calls the Payment Cryptography Data TranslateKeyMaterial API operation.", Operation = new[] {"TranslateKeyMaterial"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane TranslateKeyMaterial API operation.", Operation = new[] {"TranslateKeyMaterial"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.WrappedWorkingKey or Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.WrappedWorkingKey object.",
         "The service call response (type Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialResponse) can be returned by specifying '-Select *'."
@@ -456,7 +456,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.TranslateKeyMaterialRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "TranslateKeyMaterial");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "TranslateKeyMaterial");
             try
             {
                 return client.TranslateKeyMaterialAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

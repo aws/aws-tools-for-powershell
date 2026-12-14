@@ -69,7 +69,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Update", "PAYCDEncryptData", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data ReEncryptData API operation.", Operation = new[] {"ReEncryptData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane ReEncryptData API operation.", Operation = new[] {"ReEncryptData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse object containing multiple properties."
     )]
@@ -1213,7 +1213,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.ReEncryptDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.ReEncryptDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "ReEncryptData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "ReEncryptData");
             try
             {
                 return client.ReEncryptDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

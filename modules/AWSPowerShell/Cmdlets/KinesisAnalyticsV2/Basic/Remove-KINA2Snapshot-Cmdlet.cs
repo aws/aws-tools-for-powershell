@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Remove", "KINA2Snapshot", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DeleteSnapshot API operation.", Operation = new[] {"DeleteSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DeleteSnapshot API operation.", Operation = new[] {"DeleteSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse object containing multiple properties."
     )]
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DeleteSnapshotRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DeleteSnapshot");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DeleteSnapshot");
             try
             {
                 return client.DeleteSnapshotAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

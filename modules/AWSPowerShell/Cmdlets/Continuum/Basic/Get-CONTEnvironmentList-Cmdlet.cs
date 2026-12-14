@@ -30,9 +30,7 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Lists all environments in your account in descending environmentId order. This complete-inventory
-    /// operation intentionally has no response filters; see the input documentation for the
-    /// API standards justification.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists all environments in your account in descending environmentId order.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CONTEnvironmentList")]
     [OutputType("Amazon.Continuum.Model.EnvironmentListEntry")]

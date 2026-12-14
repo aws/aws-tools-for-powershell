@@ -48,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The unique identifier of the environment
-        /// to delete.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

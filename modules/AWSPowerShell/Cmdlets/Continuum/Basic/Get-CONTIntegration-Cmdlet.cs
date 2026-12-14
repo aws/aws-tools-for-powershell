@@ -30,7 +30,7 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Reads a Continuum integration owned by the forwarded customer account.
+    /// Retrieves information about an integration.
     /// </summary>
     [Cmdlet("Get", "CONTIntegration")]
     [OutputType("Amazon.Continuum.Model.GetIntegrationResponse")]
@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter IntegrationId
         /// <summary>
         /// <para>
-        /// <para>The unique identifier of the integration to retrieve.</para>
+        /// <para>The identifier of the integration.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

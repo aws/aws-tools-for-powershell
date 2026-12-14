@@ -23,6 +23,38 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="BatchDeletePentests" OutputProperty="*" Verb="Remove" Noun="PentestBatch" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentestFindings" OutputProperty="*" Verb="Get" Noun="PentestFindingBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentestJobs" OutputProperty="*" Verb="Get" Noun="PentestJobBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentestJobTasks" OutputProperty="*" Verb="Get" Noun="PentestJobTaskBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentests" OutputProperty="*" Verb="Get" Noun="PentestBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentestThreatModelRuns" OutputProperty="*" Verb="Get" Noun="PentestThreatModelRunBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetPentestThreats" OutputProperty="*" Verb="Get" Noun="PentestThreatBatch" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetTargetDomains" OutputProperty="*" Verb="Get" Noun="TargetDomainBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateCodeFinding" OutputProperty="*" Verb="New" Noun="CodeFinding" ShouldProcessTarget="EnvironmentId" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -47,11 +79,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreatePentest" OutputProperty="*" Verb="New" Noun="Pentest" ShouldProcessTarget="EnvironmentId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateSupplyChainPolicy" OutputProperty="*" Verb="New" Noun="SupplyChainPolicy" ShouldProcessTarget="Policy_Name" PipelineParameter="Policy_Name" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="CreateSupplyChainPolicyException" OutputProperty="*" Verb="New" Noun="SupplyChainPolicyException" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateTargetDomain" OutputProperty="*" Verb="New" Noun="TargetDomain" ShouldProcessTarget="TargetDomainName" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -72,6 +112,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteSupplyChainPolicyException" Verb="Remove" Noun="SupplyChainPolicyException" ShouldProcessTarget="Id" PipelineParameter="Id" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteTargetDomain" OutputProperty="TargetDomainId" Verb="Remove" Noun="TargetDomain" ShouldProcessTarget="TargetDomainId" PipelineParameter="TargetDomainId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -179,6 +223,42 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestActorMessages" OutputProperty="Messages" Verb="Get" Noun="PentestActorMessageList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestDiscoveredEndpoints" OutputProperty="DiscoveredEndpoints" Verb="Get" Noun="PentestDiscoveredEndpointList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestFindings" OutputProperty="FindingsSummaries" Verb="Get" Noun="PentestFindingList" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestIntegratedResources" OutputProperty="IntegratedResourceSummaries" Verb="Get" Noun="PentestIntegratedResourceList" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestJobs" OutputProperty="PentestJobSummaries" Verb="Get" Noun="PentestJobList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestJobTasks" OutputProperty="TaskSummaries" Verb="Get" Noun="PentestJobTaskList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentests" OutputProperty="PentestSummaries" Verb="Get" Noun="PentestList" PipelineParameter="EnvironmentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestThreatModelRuns" OutputProperty="PentestThreatModelRunSummaries" Verb="Get" Noun="PentestThreatModelRunList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPentestThreats" OutputProperty="Threats" Verb="Get" Noun="PentestThreatList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListSupplyChainPolicies" OutputProperty="Policies" Verb="Get" Noun="SupplyChainPolicyList" PipelineParameter="PolicyType" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -191,11 +271,35 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListTargetDomains" OutputProperty="TargetDomainSummaries" Verb="Get" Noun="TargetDomainList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="PutResourcePolicy" OutputProperty="*" Verb="Write" Noun="ResourcePolicy" ShouldProcessTarget="Arn" PipelineParameter="Arn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StartIntegrationAuthorization" OutputProperty="*" Verb="Start" Noun="IntegrationAuthorization" ShouldProcessTarget="ProviderType" PipelineParameter="ProviderType" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartPentestCodeRemediation" Verb="Start" Noun="PentestCodeRemediation" ShouldProcessTarget="EnvironmentId,PentestJobId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartPentestJob" OutputProperty="*" Verb="Start" Noun="PentestJob" ShouldProcessTarget="EnvironmentId,PentestId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartPentestThreatModelRun" OutputProperty="*" Verb="Start" Noun="PentestThreatModelRun" ShouldProcessTarget="EnvironmentId,PentestId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StopPentestJob" Verb="Stop" Noun="PentestJob" ShouldProcessTarget="PentestJobId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StopPentestThreatModelRun" Verb="Stop" Noun="PentestThreatModelRun" ShouldProcessTarget="PentestThreatModelRunId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -219,11 +323,31 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="UpdatePentest" OutputProperty="*" Verb="Update" Noun="Pentest" ShouldProcessTarget="PentestId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdatePentestFinding" Verb="Update" Noun="PentestFinding" ShouldProcessTarget="EnvironmentId,FindingId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdatePentestIntegratedResources" Verb="Update" Noun="PentestIntegratedResource" ShouldProcessTarget="EnvironmentId,IntegrationId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="UpdateSupplyChainPolicy" OutputProperty="*" Verb="Update" Noun="SupplyChainPolicy" ShouldProcessTarget="Id" PipelineParameter="Id" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateSupplyChainPolicyException" OutputProperty="*" Verb="Update" Noun="SupplyChainPolicyException" ShouldProcessTarget="Id" PipelineParameter="Id" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateTargetDomain" OutputProperty="*" Verb="Update" Noun="TargetDomain" ShouldProcessTarget="TargetDomainId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="VerifyTargetDomain" OutputProperty="*" Verb="Confirm" Noun="TargetDomain" ShouldProcessTarget="TargetDomainId" PipelineParameter="TargetDomainId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

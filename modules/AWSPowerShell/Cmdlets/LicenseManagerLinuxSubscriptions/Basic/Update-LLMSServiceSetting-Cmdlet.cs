@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Update", "LLMSServiceSetting", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions UpdateServiceSettings API operation.", Operation = new[] {"UpdateServiceSettings"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions UpdateServiceSettings API operation.", Operation = new[] {"UpdateServiceSettings"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse",
         "This cmdlet returns an Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse object containing multiple properties."
     )]
@@ -272,7 +272,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.UpdateServiceSettingsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "UpdateServiceSettings");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "UpdateServiceSettings");
             try
             {
                 return client.UpdateServiceSettingsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

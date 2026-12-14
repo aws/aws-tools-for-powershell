@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Stop", "KINA2Application", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 StopApplication API operation.", Operation = new[] {"StopApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics StopApplication API operation.", Operation = new[] {"StopApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse object containing multiple properties."
     )]
@@ -200,7 +200,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.StopApplicationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.StopApplicationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "StopApplication");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "StopApplication");
             try
             {
                 return client.StopApplicationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

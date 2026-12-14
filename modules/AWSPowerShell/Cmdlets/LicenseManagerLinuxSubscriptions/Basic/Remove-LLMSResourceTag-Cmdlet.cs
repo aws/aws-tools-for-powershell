@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Remove", "LLMSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -207,7 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

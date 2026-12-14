@@ -70,7 +70,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("New", "PAYCDAs2805KekValidation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data GenerateAs2805KekValidation API operation.", Operation = new[] {"GenerateAs2805KekValidation"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane GenerateAs2805KekValidation API operation.", Operation = new[] {"GenerateAs2805KekValidation"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse object containing multiple properties."
     )]
@@ -340,7 +340,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "GenerateAs2805KekValidation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "GenerateAs2805KekValidation");
             try
             {
                 return client.GenerateAs2805KekValidationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

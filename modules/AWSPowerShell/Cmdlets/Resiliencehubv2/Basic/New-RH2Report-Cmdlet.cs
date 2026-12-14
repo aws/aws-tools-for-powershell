@@ -80,6 +80,17 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         public System.String ServiceArn { get; set; }
         #endregion
         
+        #region Parameter TestRunId
+        /// <summary>
+        /// <para>
+        /// <para>The identifier of the test run to generate the report for. Required when reportType
+        /// is TESTING, and not supported for other report types.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestRunId { get; set; }
+        #endregion
+        
         #region Parameter ClientToken
         /// <summary>
         /// <para>
@@ -151,6 +162,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
                 WriteWarning("You are passing $null as a value for parameter ServiceArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.TestRunId = this.TestRunId;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -178,6 +190,10 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             if (cmdletContext.ServiceArn != null)
             {
                 request.ServiceArn = cmdletContext.ServiceArn;
+            }
+            if (cmdletContext.TestRunId != null)
+            {
+                request.TestRunId = cmdletContext.TestRunId;
             }
             
             CmdletOutput output;
@@ -237,6 +253,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             public System.String ClientToken { get; set; }
             public Amazon.Resiliencehubv2.ReportType ReportType { get; set; }
             public System.String ServiceArn { get; set; }
+            public System.String TestRunId { get; set; }
             public System.Func<Amazon.Resiliencehubv2.Model.CreateReportResponse, NewRH2ReportCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.ReportGenerationResult;
         }

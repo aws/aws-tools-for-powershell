@@ -87,6 +87,16 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.DomainVerificationMethod
+        {
+            ($_ -eq "New-CONTTargetDomain/VerificationMethod") -Or
+            ($_ -eq "Update-CONTTargetDomain/VerificationMethod")
+        }
+        {
+            $v = "DNS_TXT","HTTP_ROUTE","PRIVATE_VPC"
+            break
+        }
+
         # Amazon.Continuum.FocusMode
         {
             ($_ -eq "New-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode") -Or
@@ -128,6 +138,87 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.PentestCleanUpStrategy
+        {
+            ($_ -eq "New-CONTPentest/CleanUpStrategy") -Or
+            ($_ -eq "Update-CONTPentest/CleanUpStrategy")
+        }
+        {
+            $v = "BEST_EFFORT_DELETE","RETAIN_ALL"
+            break
+        }
+
+        # Amazon.Continuum.PentestCodeRemediationStrategy
+        {
+            ($_ -eq "New-CONTPentest/CodeRemediationStrategy") -Or
+            ($_ -eq "Update-CONTPentest/CodeRemediationStrategy")
+        }
+        {
+            $v = "AUTOMATIC","DISABLED"
+            break
+        }
+
+        # Amazon.Continuum.PentestConfidenceLevel
+        "Get-CONTPentestFindingList/Confidence"
+        {
+            $v = "FALSE_POSITIVE","HIGH","LOW","MEDIUM","UNCONFIRMED"
+            break
+        }
+
+        # Amazon.Continuum.PentestFindingStatus
+        {
+            ($_ -eq "Get-CONTPentestFindingList/Status") -Or
+            ($_ -eq "Update-CONTPentestFinding/Status")
+        }
+        {
+            $v = "ACCEPTED","ACTIVE","FALSE_POSITIVE","RESOLVED"
+            break
+        }
+
+        # Amazon.Continuum.PentestJobType
+        {
+            ($_ -eq "Get-CONTPentestJobList/JobType") -Or
+            ($_ -eq "Start-CONTPentestJob/JobType")
+        }
+        {
+            $v = "FULL","REVALIDATION"
+            break
+        }
+
+        # Amazon.Continuum.PentestResourceType
+        "Get-CONTPentestIntegratedResourceList/ResourceType"
+        {
+            $v = "CODE_REPOSITORY"
+            break
+        }
+
+        # Amazon.Continuum.PentestRiskLevel
+        {
+            ($_ -eq "Get-CONTPentestFindingList/RiskLevel") -Or
+            ($_ -eq "Update-CONTPentestFinding/RiskLevel")
+        }
+        {
+            $v = "CRITICAL","HIGH","INFORMATIONAL","LOW","MEDIUM","UNKNOWN"
+            break
+        }
+
+        # Amazon.Continuum.PentestStepName
+        "Get-CONTPentestJobTaskList/StepName"
+        {
+            $v = "FINALIZING","PENTEST","PREFLIGHT","STATIC_ANALYSIS"
+            break
+        }
+
+        # Amazon.Continuum.PentestThreatModelingStrategy
+        {
+            ($_ -eq "New-CONTPentest/ThreatModelingStrategy") -Or
+            ($_ -eq "Update-CONTPentest/ThreatModelingStrategy")
+        }
+        {
+            $v = "DISABLED","EVERY_RUN","ONCE"
+            break
+        }
+
         # Amazon.Continuum.SupplyChainPolicyType
         "Get-CONTSupplyChainPolicyList/PolicyType"
         {
@@ -145,12 +236,22 @@ $CONT_Completers = {
 
 $CONT_map = @{
     "ArtifactType"=@("Get-CONTCodeIssueArtifactList")
+    "CleanUpStrategy"=@("New-CONTPentest","Update-CONTPentest")
+    "CodeRemediationStrategy"=@("New-CONTPentest","Update-CONTPentest")
+    "Confidence"=@("Get-CONTPentestFindingList")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode"=@("New-CONTEnvironment","Update-CONTEnvironment")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy"=@("New-CONTEnvironment","Update-CONTEnvironment")
+    "JobType"=@("Get-CONTPentestJobList","Start-CONTPentestJob")
     "PolicyType"=@("Get-CONTSupplyChainPolicyList")
     "ProviderConfiguration_Gitlab_TargetType"=@("New-CONTIntegration")
     "ProviderType"=@("Start-CONTIntegrationAuthorization")
+    "ResourceType"=@("Get-CONTPentestIntegratedResourceList")
+    "RiskLevel"=@("Get-CONTPentestFindingList","Update-CONTPentestFinding")
+    "Status"=@("Get-CONTPentestFindingList","Update-CONTPentestFinding")
+    "StepName"=@("Get-CONTPentestJobTaskList")
+    "ThreatModelingStrategy"=@("New-CONTPentest","Update-CONTPentest")
     "Type"=@("New-CONTCollector")
+    "VerificationMethod"=@("New-CONTTargetDomain","Update-CONTTargetDomain")
 }
 
 _awsArgumentCompleterRegistration $CONT_Completers $CONT_map
@@ -204,19 +305,30 @@ $CONT_SelectCompleters = {
 
 $CONT_SelectMap = @{
     "Select"=@("Register-CONTCollector",
+               "Remove-CONTPentestBatch",
+               "Get-CONTPentestFindingBatch",
+               "Get-CONTPentestJobBatch",
+               "Get-CONTPentestJobTaskBatch",
+               "Get-CONTPentestBatch",
+               "Get-CONTPentestThreatModelRunBatch",
+               "Get-CONTPentestThreatBatch",
+               "Get-CONTTargetDomainBatch",
                "New-CONTCodeFinding",
                "New-CONTCodeScan",
                "New-CONTCollector",
                "New-CONTEnvironment",
                "New-CONTIntegration",
                "New-CONTPackageDecision",
+               "New-CONTPentest",
                "New-CONTSupplyChainPolicy",
                "New-CONTSupplyChainPolicyException",
+               "New-CONTTargetDomain",
                "Remove-CONTCollector",
                "Remove-CONTEnvironment",
                "Remove-CONTIntegration",
                "Remove-CONTSupplyChainPolicy",
                "Remove-CONTSupplyChainPolicyException",
+               "Remove-CONTTargetDomain",
                "Unregister-CONTCollector",
                "Get-CONTCodeFinding",
                "Get-CONTCodeIssue",
@@ -243,18 +355,38 @@ $CONT_SelectMap = @{
                "Get-CONTEnvironmentList",
                "Get-CONTIntegrationList",
                "Get-CONTPackageDecisionList",
+               "Get-CONTPentestActorMessageList",
+               "Get-CONTPentestDiscoveredEndpointList",
+               "Get-CONTPentestFindingList",
+               "Get-CONTPentestIntegratedResourceList",
+               "Get-CONTPentestJobList",
+               "Get-CONTPentestJobTaskList",
+               "Get-CONTPentestList",
+               "Get-CONTPentestThreatModelRunList",
+               "Get-CONTPentestThreatList",
                "Get-CONTSupplyChainPolicyList",
                "Get-CONTSupplyChainPolicyExceptionList",
                "Get-CONTResourceTag",
+               "Get-CONTTargetDomainList",
                "Write-CONTResourcePolicy",
                "Start-CONTIntegrationAuthorization",
+               "Start-CONTPentestCodeRemediation",
+               "Start-CONTPentestJob",
+               "Start-CONTPentestThreatModelRun",
+               "Stop-CONTPentestJob",
+               "Stop-CONTPentestThreatModelRun",
                "Add-CONTResourceTag",
                "Remove-CONTResourceTag",
                "Update-CONTCollector",
                "Update-CONTEnvironment",
                "Update-CONTIntegration",
+               "Update-CONTPentest",
+               "Update-CONTPentestFinding",
+               "Update-CONTPentestIntegratedResource",
                "Update-CONTSupplyChainPolicy",
-               "Update-CONTSupplyChainPolicyException")
+               "Update-CONTSupplyChainPolicyException",
+               "Update-CONTTargetDomain",
+               "Confirm-CONTTargetDomain")
 }
 
 _awsArgumentCompleterRegistration $CONT_SelectCompleters $CONT_SelectMap

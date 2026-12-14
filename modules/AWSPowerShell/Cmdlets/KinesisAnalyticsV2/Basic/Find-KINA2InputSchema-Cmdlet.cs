@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Find", "KINA2InputSchema")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DiscoverInputSchema API operation.", Operation = new[] {"DiscoverInputSchema"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DiscoverInputSchema API operation.", Operation = new[] {"DiscoverInputSchema"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse object containing multiple properties."
     )]
@@ -258,7 +258,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DiscoverInputSchemaRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DiscoverInputSchema");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DiscoverInputSchema");
             try
             {
                 return client.DiscoverInputSchemaAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The environment that owns the finding.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -64,7 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter FindingId
         /// <summary>
         /// <para>
-        /// The unique identifier of the finding to retrieve.
+        /// <para>The identifier of the finding.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

@@ -49,9 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter KubernetesClusterRole_ExternalId
         /// <summary>
         /// <para>
-        /// Optional external ID Continuum supplies when
-        /// assuming roleArn. This must match the role trust policy when configured and does not
-        /// replace the caller's iam:PassRole permission.
+        /// <para>The identifier of the external.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -61,18 +59,34 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter KubernetesClusterRole_RoleArn
         /// <summary>
         /// <para>
-        /// IAM role the authenticated caller passes to Continuum.
+        /// <para>The Amazon Resource Name (ARN) of the role.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String KubernetesClusterRole_RoleArn { get; set; }
         #endregion
         
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// Tags to add to the Collector when it is created.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public System.Collections.Hashtable Tag { get; set; }
+        #endregion
+        
         #region Parameter Type
         /// <summary>
         /// <para>
-        /// Source to collect. Defaults to AWS_COLLECTOR when
-        /// omitted.
+        /// <para>The type.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
@@ -83,8 +97,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Caller-provided token that makes retried create
-        /// requests return the original Collector rather than creating a duplicate.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -140,6 +154,14 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             context.ClientToken = this.ClientToken;
             context.KubernetesClusterRole_ExternalId = this.KubernetesClusterRole_ExternalId;
             context.KubernetesClusterRole_RoleArn = this.KubernetesClusterRole_RoleArn;
+            if (this.Tag != null)
+            {
+                context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Tag.Keys)
+                {
+                    context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
+                }
+            }
             context.Type = this.Type;
             
             // allow further manipulation of loaded context prior to processing
@@ -189,6 +211,10 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             if (requestKubernetesClusterRoleIsNull)
             {
                 request.KubernetesClusterRole = null;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
             }
             if (cmdletContext.Type != null)
             {
@@ -252,6 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             public System.String ClientToken { get; set; }
             public System.String KubernetesClusterRole_ExternalId { get; set; }
             public System.String KubernetesClusterRole_RoleArn { get; set; }
+            public Dictionary<System.String, System.String> Tag { get; set; }
             public Amazon.Continuum.CollectorType Type { get; set; }
             public System.Func<Amazon.Continuum.Model.CreateCollectorResponse, NewCONTCollectorCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

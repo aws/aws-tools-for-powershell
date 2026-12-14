@@ -42,8 +42,9 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// in clear text. The encryption key transformation can be from PEK (Pin Encryption Key)
     /// to BDK (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK.
     /// </para><para>
-    /// Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH
-    /// (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+    /// Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic
+    /// Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation
+    /// for this operation.
     /// </para><para>
     /// Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be used
     /// when key material is frequently rotated, such as during every card transaction, and
@@ -60,6 +61,13 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// to a ECDH derived encryption key. For more information on establishing ECDH derived
     /// keys, see the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html">Creating
     /// keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
+    /// </para><para>
+    /// To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in your
+    /// account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+    /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. Only one
+    /// side of the translation can use a DK (ZKA) key, and the PIN block on that side must
+    /// use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+    /// <c>IncomingAs2805Attributes</c>.
     /// </para><para>
     /// The allowed combinations of PIN block format translations are guided by PCI. It is
     /// important to note that not all encrypted PIN block formats (example, format 1) require
@@ -82,7 +90,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Convert", "PAYCDPinData", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data TranslatePinData API operation.", Operation = new[] {"TranslatePinData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane TranslatePinData API operation.", Operation = new[] {"TranslatePinData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse object containing multiple properties."
     )]
@@ -183,7 +191,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// <summary>
         /// <para>
         /// <para>The <c>keyARN</c> of the encryption key under which incoming PIN block data is encrypted.
-        /// This key type can be PEK or BDK.</para><para>For dynamic keys, it is the <c>keyARN</c> of KEK of the TR-31 wrapped PEK. For ECDH,
+        /// This key type can be PEK, BDK, or DK (ZKA) key.</para><para>For dynamic keys, it is the <c>keyARN</c> of KEK of the TR-31 wrapped PEK. For ECDH,
         /// it is the <c>keyARN</c> of the asymmetric ECC key.</para>
         /// </para>
         /// </summary>
@@ -342,7 +350,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// <summary>
         /// <para>
         /// <para>The <c>keyARN</c> of the encryption key for encrypting outgoing PIN block data. This
-        /// key type can be PEK or BDK.</para><para>For ECDH, it is the <c>keyARN</c> of the asymmetric ECC key.</para>
+        /// key type can be PEK, BDK, or DK (ZKA) key.</para><para>For ECDH, it is the <c>keyARN</c> of the asymmetric ECC key.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -464,6 +472,27 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate { get; set; }
+        #endregion
+        
+        #region Parameter IncomingZkaAttributes_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>The random value that you receive from the sending party to derive the incoming PIN
+        /// block session key.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String IncomingZkaAttributes_RandomValue { get; set; }
+        #endregion
+        
+        #region Parameter OutgoingZkaAttributes_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>Amazon Web Services Payment Cryptography generates this value. You can't specify it.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String OutgoingZkaAttributes_RandomValue { get; set; }
         #endregion
         
         #region Parameter IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation
@@ -610,6 +639,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             context.IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate = this.IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate;
             context.IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation = this.IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation;
             context.IncomingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock = this.IncomingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock;
+            context.IncomingZkaAttributes_RandomValue = this.IncomingZkaAttributes_RandomValue;
             context.OutgoingDukptAttributes_DukptKeyDerivationType = this.OutgoingDukptAttributes_DukptKeyDerivationType;
             context.OutgoingDukptAttributes_DukptKeyVariant = this.OutgoingDukptAttributes_DukptKeyVariant;
             context.OutgoingDukptAttributes_KeySerialNumber = this.OutgoingDukptAttributes_KeySerialNumber;
@@ -633,6 +663,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             context.OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate = this.OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate;
             context.OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation = this.OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation;
             context.OutgoingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock = this.OutgoingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock;
+            context.OutgoingZkaAttributes_RandomValue = this.OutgoingZkaAttributes_RandomValue;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -964,6 +995,25 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
                 request.IncomingWrappedKey = null;
             }
             
+             // populate IncomingZkaAttributes
+            var requestIncomingZkaAttributesIsNull = true;
+            request.IncomingZkaAttributes = new Amazon.PaymentCryptographyData.Model.IncomingZkaPekDerivationAttributes();
+            System.String requestIncomingZkaAttributes_incomingZkaAttributes_RandomValue = null;
+            if (cmdletContext.IncomingZkaAttributes_RandomValue != null)
+            {
+                requestIncomingZkaAttributes_incomingZkaAttributes_RandomValue = cmdletContext.IncomingZkaAttributes_RandomValue;
+            }
+            if (requestIncomingZkaAttributes_incomingZkaAttributes_RandomValue != null)
+            {
+                request.IncomingZkaAttributes.RandomValue = requestIncomingZkaAttributes_incomingZkaAttributes_RandomValue;
+                requestIncomingZkaAttributesIsNull = false;
+            }
+             // determine if request.IncomingZkaAttributes should be set to null
+            if (requestIncomingZkaAttributesIsNull)
+            {
+                request.IncomingZkaAttributes = null;
+            }
+            
              // populate OutgoingDukptAttributes
             var requestOutgoingDukptAttributesIsNull = true;
             request.OutgoingDukptAttributes = new Amazon.PaymentCryptographyData.Model.DukptDerivationAttributes();
@@ -1245,6 +1295,25 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
                 request.OutgoingWrappedKey = null;
             }
             
+             // populate OutgoingZkaAttributes
+            var requestOutgoingZkaAttributesIsNull = true;
+            request.OutgoingZkaAttributes = new Amazon.PaymentCryptographyData.Model.OutgoingZkaPekDerivationAttributes();
+            System.String requestOutgoingZkaAttributes_outgoingZkaAttributes_RandomValue = null;
+            if (cmdletContext.OutgoingZkaAttributes_RandomValue != null)
+            {
+                requestOutgoingZkaAttributes_outgoingZkaAttributes_RandomValue = cmdletContext.OutgoingZkaAttributes_RandomValue;
+            }
+            if (requestOutgoingZkaAttributes_outgoingZkaAttributes_RandomValue != null)
+            {
+                request.OutgoingZkaAttributes.RandomValue = requestOutgoingZkaAttributes_outgoingZkaAttributes_RandomValue;
+                requestOutgoingZkaAttributesIsNull = false;
+            }
+             // determine if request.OutgoingZkaAttributes should be set to null
+            if (requestOutgoingZkaAttributesIsNull)
+            {
+                request.OutgoingZkaAttributes = null;
+            }
+            
             CmdletOutput output;
             
             // issue call
@@ -1279,7 +1348,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.TranslatePinDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "TranslatePinData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "TranslatePinData");
             try
             {
                 return client.TranslatePinDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -1319,6 +1388,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             public System.String IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate { get; set; }
             public System.String IncomingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation { get; set; }
             public System.String IncomingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock { get; set; }
+            public System.String IncomingZkaAttributes_RandomValue { get; set; }
             public Amazon.PaymentCryptographyData.DukptDerivationType OutgoingDukptAttributes_DukptKeyDerivationType { get; set; }
             public Amazon.PaymentCryptographyData.DukptKeyVariant OutgoingDukptAttributes_DukptKeyVariant { get; set; }
             public System.String OutgoingDukptAttributes_KeySerialNumber { get; set; }
@@ -1336,6 +1406,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             public System.String OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate { get; set; }
             public System.String OutgoingWrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_SharedInformation { get; set; }
             public System.String OutgoingWrappedKey_WrappedKeyMaterial_Tr31KeyBlock { get; set; }
+            public System.String OutgoingZkaAttributes_RandomValue { get; set; }
             public System.Func<Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse, ConvertPAYCDPinDataCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

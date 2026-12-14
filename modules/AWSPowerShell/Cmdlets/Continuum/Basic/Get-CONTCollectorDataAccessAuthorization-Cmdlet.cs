@@ -57,7 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter AccountId
         /// <summary>
         /// <para>
-        /// The AWS account that owns the Collector.
+        /// <para>The identifier of the account.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -74,7 +74,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorId
         /// <summary>
         /// <para>
-        /// The unique identifier of the Collector.
+        /// <para>The identifier of the collector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -91,9 +91,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentArn
         /// <summary>
         /// <para>
-        /// The full ARN of the Environment requesting
-        /// the Collector's data. The Environment must be in the caller's account. Continuum supplies
-        /// this value as the continuum:EnvironmentArn condition key.
+        /// <para>The Amazon Resource Name (ARN) of the environment.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

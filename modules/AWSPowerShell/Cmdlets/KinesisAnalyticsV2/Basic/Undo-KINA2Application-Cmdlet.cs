@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Undo", "KINA2Application", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.ApplicationDetail")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 RollbackApplication API operation.", Operation = new[] {"RollbackApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.RollbackApplicationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics RollbackApplication API operation.", Operation = new[] {"RollbackApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.RollbackApplicationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.ApplicationDetail or Amazon.KinesisAnalyticsV2.Model.RollbackApplicationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.ApplicationDetail object.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.RollbackApplicationResponse) can be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.RollbackApplicationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.RollbackApplicationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "RollbackApplication");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "RollbackApplication");
             try
             {
                 return client.RollbackApplicationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

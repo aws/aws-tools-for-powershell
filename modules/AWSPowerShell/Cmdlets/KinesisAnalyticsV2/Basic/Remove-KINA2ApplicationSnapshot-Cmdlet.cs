@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Remove", "KINA2ApplicationSnapshot", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DeleteApplicationSnapshot API operation.", Operation = new[] {"DeleteApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DeleteApplicationSnapshot API operation.", Operation = new[] {"DeleteApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotResponse))]
     [AWSCmdletOutput("None or Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotResponse) be returned by specifying '-Select *'."
@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         /// <summary>
         /// <para>
         /// <para>The creation timestamp of the application snapshot to delete. You can retrieve this
-        /// value using or .</para>
+        /// value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -225,7 +225,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DeleteApplicationSnapshotRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DeleteApplicationSnapshot");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DeleteApplicationSnapshot");
             try
             {
                 return client.DeleteApplicationSnapshotAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

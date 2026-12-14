@@ -68,8 +68,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         #region Parameter CandidateConfig_CustomerModelConfig_DatasetArn
         /// <summary>
         /// <para>
-        /// The dataset the candidate was evaluated on:
-        /// the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+        /// <para>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker
+        /// hub content <c>DataSet</c>, or the Amazon S3 URI of the dataset.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -79,12 +79,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
         #region Parameter CandidateConfig_CustomerModelConfig_Dimension
         /// <summary>
         /// <para>
-        /// Additional key-value pairs that define the
-        /// candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt
-        /// template, and RAG number of results. Dimensions are part of the candidate's identity:
-        /// two candidates that differ only in their dimensions are distinct candidates. Each
-        /// key can appear at most once.
-        /// <para />
+        /// <para>Additional key-value pairs that define the candidate, such as the retrieval-augmented
+        /// generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions
+        /// are part of the candidate's identity: two candidates that differ only in their dimensions
+        /// are distinct candidates. Each key can appear at most once.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

@@ -245,6 +245,30 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.TestTemplateEvaluationCriteria
+        {
+            ($_ -eq "New-RH2TestTemplate/EvaluationCriterion") -Or
+            ($_ -eq "New-RH2TestTemplateVersion/EvaluationCriterion")
+        }
+        {
+            $v = "RTO","SUSTAINED_HEALTH"
+            break
+        }
+
+        # Amazon.Resiliencehubv2.TestTemplateSource
+        "Get-RH2TestTemplateList/Source"
+        {
+            $v = "AWS","CROSS_ACCOUNT","SELF"
+            break
+        }
+
+        # Amazon.Resiliencehubv2.TestTemplateTestBoundary
+        "New-RH2TestTemplate/TestBoundary"
+        {
+            $v = "AVAILABILITY_ZONE","MULTI_REGION","REGION"
+            break
+        }
+
 
     }
 
@@ -257,6 +281,7 @@ $RH2_map = @{
     "AssessmentStatus"=@("Get-RH2ServiceList")
     "Criticality"=@("New-RH2ServiceFunction","Update-RH2Dependency","Update-RH2ServiceFunction")
     "DependencyDiscovery"=@("New-RH2Service","Update-RH2Service")
+    "EvaluationCriterion"=@("New-RH2TestTemplate","New-RH2TestTemplateVersion")
     "FailureCategory"=@("Get-RH2FailureModeFindingList")
     "MultiAz_DisasterRecoveryApproach"=@("New-RH2Policy","Update-RH2Policy")
     "MultiAzDisasterRecoveryApproach"=@("Import-RH2Policy")
@@ -273,8 +298,9 @@ $RH2_map = @{
     "Signals_ResilienceTesting_TestRunSuccessRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
     "SortBy"=@("Get-RH2FailureModeAssessmentList")
     "SortOrder"=@("Get-RH2FailureModeAssessmentList")
-    "Source"=@("Get-RH2AssertionList")
+    "Source"=@("Get-RH2AssertionList","Get-RH2TestTemplateList")
     "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding","Write-RH2ScoringConfiguration")
+    "TestBoundary"=@("New-RH2TestTemplate")
     "Type"=@("Get-RH2InputSourceList","Get-RH2TestRunSourceList","Get-RH2TestSourceList")
 }
 
@@ -337,6 +363,8 @@ $RH2_SelectMap = @{
                "New-RH2ServiceFunctionResource",
                "New-RH2System",
                "New-RH2Test",
+               "New-RH2TestTemplate",
+               "New-RH2TestTemplateVersion",
                "New-RH2UserJourney",
                "Remove-RH2Assertion",
                "Remove-RH2InputSource",
@@ -347,6 +375,7 @@ $RH2_SelectMap = @{
                "Remove-RH2System",
                "Remove-RH2Test",
                "Remove-RH2TestSource",
+               "Remove-RH2TestTemplate",
                "Remove-RH2UserJourney",
                "Get-RH2DependencyInsight",
                "Get-RH2FailureModeFinding",
@@ -387,6 +416,7 @@ $RH2_SelectMap = @{
                "Get-RH2TestList",
                "Get-RH2TestSourceList",
                "Get-RH2TestTemplateList",
+               "Get-RH2TestTemplateVersionList",
                "Get-RH2UserJourneyList",
                "Write-RH2ScoringConfiguration",
                "Write-RH2TestSource",
@@ -404,6 +434,7 @@ $RH2_SelectMap = @{
                "Update-RH2ServiceFunction",
                "Update-RH2System",
                "Update-RH2Test",
+               "Update-RH2TestTemplate",
                "Update-RH2UserJourney")
 }
 

@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Remove", "KINA2ApplicationReferenceDataSource", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DeleteApplicationReferenceDataSource API operation.", Operation = new[] {"DeleteApplicationReferenceDataSource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DeleteApplicationReferenceDataSource API operation.", Operation = new[] {"DeleteApplicationReferenceDataSource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse object containing multiple properties."
     )]
@@ -237,7 +237,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DeleteApplicationReferenceDataSourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DeleteApplicationReferenceDataSource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DeleteApplicationReferenceDataSource");
             try
             {
                 return client.DeleteApplicationReferenceDataSourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Add", "KINA2ApplicationInput", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 AddApplicationInput API operation.", Operation = new[] {"AddApplicationInput"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics AddApplicationInput API operation.", Operation = new[] {"AddApplicationInput"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse object containing multiple properties."
     )]
@@ -236,7 +236,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.AddApplicationInputResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.AddApplicationInputRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "AddApplicationInput");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "AddApplicationInput");
             try
             {
                 return client.AddApplicationInputAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

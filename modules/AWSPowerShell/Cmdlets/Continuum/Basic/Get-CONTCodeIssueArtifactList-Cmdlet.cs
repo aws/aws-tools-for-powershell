@@ -49,8 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ArtifactType
         /// <summary>
         /// <para>
-        /// Optional filter for a semantic artifact category.
-        /// Omit to list all artifacts attached to the issue.
+        /// <para>The artifact Type.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -61,7 +60,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The environment that owns the issue.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -78,7 +77,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter IssueId
         /// <summary>
         /// <para>
-        /// The issue whose artifacts to list.
+        /// <para>The identifier of the issue.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

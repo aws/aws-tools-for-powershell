@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.LICM
 {
     /// <summary>
     /// Creates a new version of the specified grant. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-    /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+    /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
     /// </summary>
     [Cmdlet("New", "LICMGrantVersion", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.LicenseManager.Model.CreateGrantVersionResponse")]

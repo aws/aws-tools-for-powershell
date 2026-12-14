@@ -344,6 +344,26 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
         public System.String Rule_SelectionCriterion { get; set; }
         #endregion
         
+        #region Parameter Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification
+        /// <summary>
+        /// <para>
+        /// <para> The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow
+        /// log records. This parameter is required when <c>LogFormat</c> includes any of the
+        /// following fields: <c>${interface-tag}</c>, <c>${interface-tag-2}</c>, <c>${instance-tag}</c>,
+        /// <c>${instance-tag-2}</c>, <c>${asg-tag}</c>, or <c>${asg-tag-2}</c>. </para><para> Specify one entry for each resource type whose tag fields are used in <c>LogFormat</c>.
+        /// Don't specify entries for resource types whose tag fields aren't used. </para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecifications")]
+        public Amazon.ObservabilityAdmin.Model.VPCFlowLogTagFieldSpecification[] Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -472,6 +492,10 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
             context.DestinationConfiguration_RetentionInDay = this.DestinationConfiguration_RetentionInDay;
             context.VPCFlowLogParameters_LogFormat = this.VPCFlowLogParameters_LogFormat;
             context.VPCFlowLogParameters_MaxAggregationInterval = this.VPCFlowLogParameters_MaxAggregationInterval;
+            if (this.Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification != null)
+            {
+                context.Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification = new List<Amazon.ObservabilityAdmin.Model.VPCFlowLogTagFieldSpecification>(this.Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification);
+            }
             context.VPCFlowLogParameters_TrafficType = this.VPCFlowLogParameters_TrafficType;
             context.WAFLoggingParameters_LogType = this.WAFLoggingParameters_LogType;
             context.LoggingFilter_DefaultBehavior = this.LoggingFilter_DefaultBehavior;
@@ -771,51 +795,6 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
                 requestRule_rule_DestinationConfiguration.ELBLoadBalancerLoggingParameters = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_ELBLoadBalancerLoggingParameters;
                 requestRule_rule_DestinationConfigurationIsNull = false;
             }
-            Amazon.ObservabilityAdmin.Model.VPCFlowLogParameters requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = null;
-            
-             // populate VPCFlowLogParameters
-            var requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = true;
-            requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = new Amazon.ObservabilityAdmin.Model.VPCFlowLogParameters();
-            System.String requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat = null;
-            if (cmdletContext.VPCFlowLogParameters_LogFormat != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat = cmdletContext.VPCFlowLogParameters_LogFormat;
-            }
-            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.LogFormat = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat;
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
-            }
-            System.Int32? requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval = null;
-            if (cmdletContext.VPCFlowLogParameters_MaxAggregationInterval != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval = cmdletContext.VPCFlowLogParameters_MaxAggregationInterval.Value;
-            }
-            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.MaxAggregationInterval = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval.Value;
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
-            }
-            System.String requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType = null;
-            if (cmdletContext.VPCFlowLogParameters_TrafficType != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType = cmdletContext.VPCFlowLogParameters_TrafficType;
-            }
-            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType != null)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.TrafficType = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType;
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
-            }
-             // determine if requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters should be set to null
-            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull)
-            {
-                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = null;
-            }
-            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters != null)
-            {
-                requestRule_rule_DestinationConfiguration.VPCFlowLogParameters = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters;
-                requestRule_rule_DestinationConfigurationIsNull = false;
-            }
             Amazon.ObservabilityAdmin.Model.WAFLoggingParameters requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_WAFLoggingParameters = null;
             
              // populate WAFLoggingParameters
@@ -884,6 +863,61 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
             if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_WAFLoggingParameters != null)
             {
                 requestRule_rule_DestinationConfiguration.WAFLoggingParameters = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_WAFLoggingParameters;
+                requestRule_rule_DestinationConfigurationIsNull = false;
+            }
+            Amazon.ObservabilityAdmin.Model.VPCFlowLogParameters requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = null;
+            
+             // populate VPCFlowLogParameters
+            var requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = true;
+            requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = new Amazon.ObservabilityAdmin.Model.VPCFlowLogParameters();
+            System.String requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat = null;
+            if (cmdletContext.VPCFlowLogParameters_LogFormat != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat = cmdletContext.VPCFlowLogParameters_LogFormat;
+            }
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.LogFormat = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_LogFormat;
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
+            }
+            System.Int32? requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval = null;
+            if (cmdletContext.VPCFlowLogParameters_MaxAggregationInterval != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval = cmdletContext.VPCFlowLogParameters_MaxAggregationInterval.Value;
+            }
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.MaxAggregationInterval = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_MaxAggregationInterval.Value;
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
+            }
+            List<Amazon.ObservabilityAdmin.Model.VPCFlowLogTagFieldSpecification> requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification = null;
+            if (cmdletContext.Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification = cmdletContext.Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification;
+            }
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.TagFieldSpecifications = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification;
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
+            }
+            System.String requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType = null;
+            if (cmdletContext.VPCFlowLogParameters_TrafficType != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType = cmdletContext.VPCFlowLogParameters_TrafficType;
+            }
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType != null)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters.TrafficType = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters_vPCFlowLogParameters_TrafficType;
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull = false;
+            }
+             // determine if requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters should be set to null
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParametersIsNull)
+            {
+                requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters = null;
+            }
+            if (requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters != null)
+            {
+                requestRule_rule_DestinationConfiguration.VPCFlowLogParameters = requestRule_rule_DestinationConfiguration_rule_DestinationConfiguration_VPCFlowLogParameters;
                 requestRule_rule_DestinationConfigurationIsNull = false;
             }
              // determine if requestRule_rule_DestinationConfiguration should be set to null
@@ -977,6 +1011,7 @@ namespace Amazon.PowerShell.Cmdlets.CWOADMN
             public System.Int32? DestinationConfiguration_RetentionInDay { get; set; }
             public System.String VPCFlowLogParameters_LogFormat { get; set; }
             public System.Int32? VPCFlowLogParameters_MaxAggregationInterval { get; set; }
+            public List<Amazon.ObservabilityAdmin.Model.VPCFlowLogTagFieldSpecification> Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification { get; set; }
             public System.String VPCFlowLogParameters_TrafficType { get; set; }
             public Amazon.ObservabilityAdmin.WAFLogType WAFLoggingParameters_LogType { get; set; }
             public Amazon.ObservabilityAdmin.FilterBehavior LoggingFilter_DefaultBehavior { get; set; }

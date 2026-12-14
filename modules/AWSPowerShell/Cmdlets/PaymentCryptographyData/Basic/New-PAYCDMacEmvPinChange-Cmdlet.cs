@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("New", "PAYCDMacEmvPinChange", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data GenerateMacEmvPinChange API operation.", Operation = new[] {"GenerateMacEmvPinChange"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane GenerateMacEmvPinChange API operation.", Operation = new[] {"GenerateMacEmvPinChange"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse object containing multiple properties."
     )]
@@ -1117,7 +1117,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "GenerateMacEmvPinChange");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "GenerateMacEmvPinChange");
             try
             {
                 return client.GenerateMacEmvPinChangeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

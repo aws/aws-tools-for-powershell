@@ -49,8 +49,8 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>Specifies whether to include deleted clusters that you can still recover. If <c>true</c>,
-        /// the list includes deleted clusters whose recovery window hasn't closed. If you omit
-        /// this parameter or specify <c>false</c>, deleted clusters aren't listed.</para>
+        /// the list includes deleted clusters whose <c>recoverableUntil</c> time hasn't passed.
+        /// If you omit this parameter or specify <c>false</c>, deleted clusters aren't listed.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

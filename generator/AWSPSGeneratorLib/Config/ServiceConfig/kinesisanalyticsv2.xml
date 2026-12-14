@@ -5,7 +5,7 @@
     <C2jFilename>kinesisanalyticsv2</C2jFilename>
     <AssemblyName>KinesisAnalyticsV2</AssemblyName>
     <ServiceNounPrefix>KINA2</ServiceNounPrefix>
-    <ServiceName>Amazon Kinesis Analytics V2</ServiceName>
+    <ServiceName>Amazon Kinesis Analytics</ServiceName>
     <ServiceId>Kinesis Analytics V2</ServiceId>
     <ServiceClientInterface>IAmazonKinesisAnalyticsV2</ServiceClientInterface>
     <ServiceClient>AmazonKinesisAnalyticsV2Client</ServiceClient>

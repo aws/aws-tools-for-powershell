@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Import", "KINA2Snapshot", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 ImportSnapshot API operation.", Operation = new[] {"ImportSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics ImportSnapshot API operation.", Operation = new[] {"ImportSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse object containing multiple properties."
     )]
@@ -515,7 +515,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.ImportSnapshotResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.ImportSnapshotRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "ImportSnapshot");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "ImportSnapshot");
             try
             {
                 return client.ImportSnapshotAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

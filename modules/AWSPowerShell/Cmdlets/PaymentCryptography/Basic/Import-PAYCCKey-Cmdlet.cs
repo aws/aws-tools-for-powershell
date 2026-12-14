@@ -159,7 +159,16 @@ namespace Amazon.PowerShell.Cmdlets.PAYCC
     /// pair in PEM format (base64 encoded) to derive a shared KEK.
     /// </para></li><li><para><c>CertificateAuthorityPublicKeyIdentifier</c>: The <c>keyARN</c> of the CA that
     /// signed the public key certificate of the receiving ECC key pair.
-    /// </para></li></ul><para><b>Cross-account use:</b> This operation supports cross-account use when the key
+    /// </para></li></ul><para><b>To import keys with key usage <c>TR31_11_ZKA_MASTER_KEY</c></b></para><para>
+    /// Using this operation, you can import a <c>TR31_11_ZKA_MASTER_KEY</c> key as a <c>Tr31KeyBlock</c>,
+    /// <c>DiffieHellmanTr31KeyBlock</c>, <c>Tr34KeyBlock</c>, or <c>KeyCryptogram</c>. You
+    /// can use the imported key for session key derivation.
+    /// </para><para>
+    /// The key under import must have the following attributes:
+    /// </para><ul><li><para><c>KeyClass</c>: <c>SYMMETRIC_KEY</c></para></li><li><para><c>KeyAlgorithm</c>: <c>TDES_2KEY</c></para></li><li><para><c>KeyModesOfUse</c>: <c>DeriveKey</c></para></li><li><para><c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c></para></li></ul><para>
+    /// When you use <c>KeyCryptogram</c>, provide these values in <c>KeyAttributes</c> for
+    /// the key under import.
+    /// </para><para><b>Cross-account use:</b> This operation supports cross-account use when the key
     /// has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based
     /// policies</a>.
     /// </para><para><b>Related operations:</b></para><ul><li><para><a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html">ExportKey</a></para></li><li><para><a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html">GetParametersForImport</a></para></li></ul>

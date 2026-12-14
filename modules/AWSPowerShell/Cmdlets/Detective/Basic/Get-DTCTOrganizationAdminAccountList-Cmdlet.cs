@@ -31,7 +31,13 @@ namespace Amazon.PowerShell.Cmdlets.DTCT
 {
     /// <summary>
     /// Returns information about the Detective administrator account for an organization.
-    /// Can only be called by the organization management account.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Can only be called by the organization management account.
+    /// 
+    ///  
+    /// <para>
+    /// ListOrganizationAdminAccounts is authorized on the <c>detective:ListOrganizationAdminAccount</c>
+    /// identity-based action.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "DTCTOrganizationAdminAccountList")]
     [OutputType("Amazon.Detective.Model.Administrator")]

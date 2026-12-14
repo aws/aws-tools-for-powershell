@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Get", "LLMSLinuxSubscriptionInstanceList")]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.Instance")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions ListLinuxSubscriptionInstances API operation.", Operation = new[] {"ListLinuxSubscriptionInstances"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions ListLinuxSubscriptionInstances API operation.", Operation = new[] {"ListLinuxSubscriptionInstances"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.Instance or Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesResponse",
         "This cmdlet returns a collection of Amazon.LicenseManagerLinuxSubscriptions.Model.Instance objects.",
         "The service call response (type Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesResponse) can be returned by specifying '-Select *'."
@@ -240,7 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionInstancesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "ListLinuxSubscriptionInstances");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "ListLinuxSubscriptionInstances");
             try
             {
                 return client.ListLinuxSubscriptionInstancesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

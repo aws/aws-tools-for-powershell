@@ -30,8 +30,8 @@ using Amazon.CostExplorer.Model;
 namespace Amazon.PowerShell.Cmdlets.CE
 {
     /// <summary>
-    /// Get a list of cost allocation tags. All inputs in the API are optional and serve as
-    /// filters. By default, all cost allocation tags are returned.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
+    /// Lists cost allocation tags. All inputs in the API are optional and serve as filters.
+    /// By default, the operation returns all cost allocation tags.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
     /// </summary>
     [Cmdlet("Get", "CECostAllocationTagList")]
     [OutputType("Amazon.CostExplorer.Model.CostAllocationTag")]
@@ -60,7 +60,9 @@ namespace Amazon.PowerShell.Cmdlets.CE
         #region Parameter TagKey
         /// <summary>
         /// <para>
-        /// <para>The list of cost allocation tag keys that are returned for this request. </para><para />
+        /// <para>The request returns only the cost allocation tag keys in this list. Each key must
+        /// match exactly, including case and any prefix. List each key only once. Otherwise,
+        /// the request fails with a <c>ValidationException</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -76,10 +78,9 @@ namespace Amazon.PowerShell.Cmdlets.CE
         #region Parameter Type
         /// <summary>
         /// <para>
-        /// <para>The type of <c>CostAllocationTag</c> object that are returned for this request. The
-        /// <c>AWSGenerated</c> type tags are tags that Amazon Web Services defines and applies
-        /// to support Amazon Web Services resources for cost allocation purposes. The <c>UserDefined</c>
-        /// type tags are tags that you define, create, and apply to resources. </para>
+        /// <para>The request returns only <c>CostAllocationTag</c> objects of this type. The tag type
+        /// depends on the key:</para><dl><dt>AWSGenerated</dt><dd><para>The key starts with <c>aws:</c>. Amazon Web Services defines and applies these tags
+        /// to supported Amazon Web Services resources for cost allocation purposes.</para></dd><dt>UserDefined</dt><dd><para>The key doesn't start with <c>aws:</c>.</para></dd></dl>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

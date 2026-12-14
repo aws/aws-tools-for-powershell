@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Add", "KINA2ApplicationVpcConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 AddApplicationVpcConfiguration API operation.", Operation = new[] {"AddApplicationVpcConfiguration"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics AddApplicationVpcConfiguration API operation.", Operation = new[] {"AddApplicationVpcConfiguration"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse object containing multiple properties."
     )]
@@ -316,7 +316,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.AddApplicationVpcConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "AddApplicationVpcConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "AddApplicationVpcConfiguration");
             try
             {
                 return client.AddApplicationVpcConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

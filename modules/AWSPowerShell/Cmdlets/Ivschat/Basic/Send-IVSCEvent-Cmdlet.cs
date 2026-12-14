@@ -51,7 +51,7 @@ namespace Amazon.PowerShell.Cmdlets.IVSC
         /// <summary>
         /// <para>
         /// <para>Application-defined metadata to attach to the event sent to clients. The maximum length
-        /// of the metadata is 1 KB total.</para><para />
+        /// of the metadata is 4 KB total.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

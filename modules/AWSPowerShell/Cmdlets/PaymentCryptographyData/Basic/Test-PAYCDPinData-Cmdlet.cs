@@ -36,11 +36,9 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// 
     ///  
     /// <para>
-    /// This operation verifies PIN data for user payment card. A card holder PIN data is
-    /// never transmitted in clear to or from Amazon Web Services Payment Cryptography. This
-    /// operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then
-    /// encrypts it using PIN Encryption Key (PEK) to create an <c>EncryptedPinBlock</c> for
-    /// transmission from Amazon Web Services Payment Cryptography. 
+    /// A card holder PIN data is never transmitted in clear to or from Amazon Web Services
+    /// Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or
+    /// PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>.
     /// </para><para>
     /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
@@ -53,7 +51,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Test", "PAYCDPinData")]
     [OutputType("Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data VerifyPinData API operation.", Operation = new[] {"VerifyPinData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane VerifyPinData API operation.", Operation = new[] {"VerifyPinData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse object containing multiple properties."
     )]
@@ -221,7 +219,13 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         #region Parameter PinDataLength
         /// <summary>
         /// <para>
-        /// <para>The length of PIN being verified.</para>
+        /// <para>The length of PIN being verified. This value can be from 4 to 12 digits. If you do
+        /// not specify this parameter, the entire PIN length that is protected by the offset
+        /// value is validated.</para><important><para>If you want to validate only a part of the PIN, use the <c>PinDataLength</c> parameter.
+        /// For example, if <c>PinDataLength</c> is set to 4 but the actual PIN is 6 digits, only
+        /// the rightmost 4 digits are validated and 2 digits are not checked. You might do this
+        /// intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits,
+        /// such as when the incoming network or merchant only supports a 4-digit PIN.</para></important>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -747,7 +751,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.VerifyPinDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.VerifyPinDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "VerifyPinData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "VerifyPinData");
             try
             {
                 return client.VerifyPinDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Remove", "KINA2Application", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DeleteApplication API operation.", Operation = new[] {"DeleteApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DeleteApplication API operation.", Operation = new[] {"DeleteApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DeleteApplicationResponse))]
     [AWSCmdletOutput("None or Amazon.KinesisAnalyticsV2.Model.DeleteApplicationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.KinesisAnalyticsV2.Model.DeleteApplicationResponse) be returned by specifying '-Select *'."
@@ -197,7 +197,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DeleteApplicationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DeleteApplicationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DeleteApplication");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DeleteApplication");
             try
             {
                 return client.DeleteApplicationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

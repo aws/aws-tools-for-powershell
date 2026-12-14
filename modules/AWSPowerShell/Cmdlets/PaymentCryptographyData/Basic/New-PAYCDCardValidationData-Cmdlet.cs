@@ -57,7 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("New", "PAYCDCardValidationData", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data GenerateCardValidationData API operation.", Operation = new[] {"GenerateCardValidationData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane GenerateCardValidationData API operation.", Operation = new[] {"GenerateCardValidationData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse object containing multiple properties."
     )]
@@ -731,7 +731,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.GenerateCardValidationDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "GenerateCardValidationData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "GenerateCardValidationData");
             try
             {
                 return client.GenerateCardValidationDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

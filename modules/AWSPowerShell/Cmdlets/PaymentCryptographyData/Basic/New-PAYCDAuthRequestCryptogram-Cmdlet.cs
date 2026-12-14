@@ -60,7 +60,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("New", "PAYCDAuthRequestCryptogram", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data GenerateAuthRequestCryptogram API operation.", Operation = new[] {"GenerateAuthRequestCryptogram"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane GenerateAuthRequestCryptogram API operation.", Operation = new[] {"GenerateAuthRequestCryptogram"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse object containing multiple properties."
     )]
@@ -724,7 +724,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.GenerateAuthRequestCryptogramRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "GenerateAuthRequestCryptogram");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "GenerateAuthRequestCryptogram");
             try
             {
                 return client.GenerateAuthRequestCryptogramAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

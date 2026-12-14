@@ -30,16 +30,24 @@ using Amazon.InspectorScan.Model;
 namespace Amazon.PowerShell.Cmdlets.ISCAN
 {
     /// <summary>
-    /// Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered
-    /// in that SBOM. You can generate compatible SBOMs for your resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon
-    /// Inspector SBOM generator</a>.
+    /// Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities.
+    /// You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon
+    /// Inspector SBOM generator</a>. 
     /// 
-    ///  <note><para>
+    ///  
+    /// <para>
     ///  The output of this action reports NVD and CVSS scores when NVD and CVSS scores are
     /// available. Because the output reports both scores, you might notice a discrepency
-    /// between them. However, you can triage the severity of either score depending on the
-    /// vendor of your choosing. 
-    /// </para></note>
+    /// between them. However, you can triage the severity of either score depending on your
+    /// chosen vendor. 
+    /// </para><note><para>
+    ///  This action supports a maximum of 5,000 components per request and supports a maximum
+    /// response size of 10MB (compressed or uncompressed). 
+    /// </para></note><para>
+    ///  For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported
+    /// operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>.
+    /// 
+    /// </para>
     /// </summary>
     [Cmdlet("Invoke", "ISCANSbomScan", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Runtime.Documents.Document")]
@@ -69,7 +77,7 @@ namespace Amazon.PowerShell.Cmdlets.ISCAN
         /// <summary>
         /// <para>
         /// <para>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format.
-        /// This format limits you to passing 2000 components before throwing a <c>ValidException</c>
+        /// This format limits you to passing 5000 components before throwing a <c>ValidException</c>
         /// error.</para>
         /// </para>
         /// </summary>
@@ -81,6 +89,41 @@ namespace Amazon.PowerShell.Cmdlets.ISCAN
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.Management.Automation.PSObject Sbom { get; set; }
+        #endregion
+        
+        #region Parameter ScanDuplicate
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to scan components that the SBOM identifies as duplicates. If <c>true</c>,
+        /// the scan includes them. If <c>false</c> or not set, the scan skips them.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ScanDuplicates")]
+        public System.Boolean? ScanDuplicate { get; set; }
+        #endregion
+        
+        #region Parameter Truncated
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to return only the ID and affected components for each vulnerability.
+        /// The default is <c>false</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? Truncated { get; set; }
+        #endregion
+        
+        #region Parameter UseVendorAdvisory
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to return vendor advisory IDs as vulnerabilities when available.
+        /// Currently supported for Amazon Linux 2023 only. The default is <c>false</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("UseVendorAdvisories")]
+        public System.Boolean? UseVendorAdvisory { get; set; }
         #endregion
         
         #region Parameter Select
@@ -137,6 +180,9 @@ namespace Amazon.PowerShell.Cmdlets.ISCAN
                 WriteWarning("You are passing $null as a value for parameter Sbom which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ScanDuplicate = this.ScanDuplicate;
+            context.Truncated = this.Truncated;
+            context.UseVendorAdvisory = this.UseVendorAdvisory;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -160,6 +206,18 @@ namespace Amazon.PowerShell.Cmdlets.ISCAN
             if (cmdletContext.Sbom != null)
             {
                 request.Sbom = Amazon.PowerShell.Common.DocumentHelper.ToDocument(cmdletContext.Sbom);
+            }
+            if (cmdletContext.ScanDuplicate != null)
+            {
+                request.ScanDuplicates = cmdletContext.ScanDuplicate.Value;
+            }
+            if (cmdletContext.Truncated != null)
+            {
+                request.Truncated = cmdletContext.Truncated.Value;
+            }
+            if (cmdletContext.UseVendorAdvisory != null)
+            {
+                request.UseVendorAdvisories = cmdletContext.UseVendorAdvisory.Value;
             }
             
             CmdletOutput output;
@@ -218,6 +276,9 @@ namespace Amazon.PowerShell.Cmdlets.ISCAN
         {
             public Amazon.InspectorScan.OutputFormat OutputFormat { get; set; }
             public System.Management.Automation.PSObject Sbom { get; set; }
+            public System.Boolean? ScanDuplicate { get; set; }
+            public System.Boolean? Truncated { get; set; }
+            public System.Boolean? UseVendorAdvisory { get; set; }
             public System.Func<Amazon.InspectorScan.Model.ScanSbomResponse, InvokeISCANSbomScanCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Sbom;
         }

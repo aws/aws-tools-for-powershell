@@ -151,6 +151,21 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         public System.String TestId { get; set; }
         #endregion
         
+        #region Parameter TestTemplateVersion
+        /// <summary>
+        /// <para>
+        /// <para>The version of the custom test template to pin the test to. The test takes the actions,
+        /// evaluation criteria, and duration of that version. Member accounts can use only the
+        /// latest version of a shared test template. You can't change the version of a test that
+        /// you created from a recommended test template.</para><para>AWS Resilience Hub checks the test boundary and RTO again for the new version. If
+        /// the version can't be used, the operation fails with the message <c>Version N can't
+        /// be used for this test</c>, followed by the reason.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestTemplateVersion { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is 'Test'.
@@ -239,6 +254,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
                 WriteWarning("You are passing $null as a value for parameter TestId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.TestTemplateVersion = this.TestTemplateVersion;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -314,6 +330,10 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             {
                 request.TestId = cmdletContext.TestId;
             }
+            if (cmdletContext.TestTemplateVersion != null)
+            {
+                request.TestTemplateVersion = cmdletContext.TestTemplateVersion;
+            }
             
             CmdletOutput output;
             
@@ -377,6 +397,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             public System.String ServiceArn { get; set; }
             public List<Amazon.Resiliencehubv2.Model.StopCondition> StopCondition { get; set; }
             public System.String TestId { get; set; }
+            public System.String TestTemplateVersion { get; set; }
             public System.Func<Amazon.Resiliencehubv2.Model.UpdateTestResponse, UpdateRH2TestCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Test;
         }

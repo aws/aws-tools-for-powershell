@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ArtifactId
         /// <summary>
         /// <para>
-        /// The unique identifier of the artifact to retrieve.
+        /// <para>The identifier of the artifact.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -64,7 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The environment that owns the issue.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -81,7 +81,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter IssueId
         /// <summary>
         /// <para>
-        /// The issue the artifact is attached to.
+        /// <para>The identifier of the issue.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

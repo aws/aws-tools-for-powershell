@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.IVSC
         /// <para>
         /// <para>Specifies the fallback behavior (whether the message is allowed or denied) if the
         /// handler does not return a valid response, encounters an error, or times out. (For
-        /// the timeout period, see <a href="https://docs.aws.amazon.com/ivs/latest/userguide/service-quotas.html">
+        /// the timeout period, see <a href="https://docs.aws.amazon.com/ivs/latest/ChatUserGuide/service-quotas.html">
         /// Service Quotas</a>.) If allowed, the message is delivered with returned content to
         /// all users connected to the room. If denied, the message is not delivered to any user.
         /// Default: <c>ALLOW</c>.</para>

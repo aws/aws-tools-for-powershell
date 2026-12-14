@@ -50,8 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorId
         /// <summary>
         /// <para>
-        /// The unique identifier of the Collector whose
-        /// associations to list.
+        /// <para>The identifier of the collector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

@@ -56,7 +56,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Update", "KINA2ApplicationMaintenanceConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 UpdateApplicationMaintenanceConfiguration API operation.", Operation = new[] {"UpdateApplicationMaintenanceConfiguration"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics UpdateApplicationMaintenanceConfiguration API operation.", Operation = new[] {"UpdateApplicationMaintenanceConfiguration"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse object containing multiple properties."
     )]
@@ -234,7 +234,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.UpdateApplicationMaintenanceConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "UpdateApplicationMaintenanceConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "UpdateApplicationMaintenanceConfiguration");
             try
             {
                 return client.UpdateApplicationMaintenanceConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

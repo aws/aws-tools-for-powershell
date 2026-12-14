@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Register", "LLMSSubscriptionProvider", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions RegisterSubscriptionProvider API operation.", Operation = new[] {"RegisterSubscriptionProvider"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions RegisterSubscriptionProvider API operation.", Operation = new[] {"RegisterSubscriptionProvider"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse",
         "This cmdlet returns an Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse object containing multiple properties."
     )]
@@ -228,7 +228,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.RegisterSubscriptionProviderRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "RegisterSubscriptionProvider");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "RegisterSubscriptionProvider");
             try
             {
                 return client.RegisterSubscriptionProviderAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

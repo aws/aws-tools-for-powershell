@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Add", "LLMSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -212,7 +212,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

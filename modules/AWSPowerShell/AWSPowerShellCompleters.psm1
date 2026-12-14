@@ -17693,8 +17693,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Test-CFNStack",
-               "Wait-CFNStack")
+               "Wait-CFNStack",
+               "Test-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18859,9 +18859,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
+    "Select"=@("Write-CSDDocument",
                "Search-CSDDocument",
-               "Write-CSDDocument")
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -26963,6 +26963,16 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.DomainVerificationMethod
+        {
+            ($_ -eq "New-CONTTargetDomain/VerificationMethod") -Or
+            ($_ -eq "Update-CONTTargetDomain/VerificationMethod")
+        }
+        {
+            $v = "DNS_TXT","HTTP_ROUTE","PRIVATE_VPC"
+            break
+        }
+
         # Amazon.Continuum.FocusMode
         {
             ($_ -eq "New-CONTEnvironment/Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode") -Or
@@ -27004,6 +27014,87 @@ $CONT_Completers = {
             break
         }
 
+        # Amazon.Continuum.PentestCleanUpStrategy
+        {
+            ($_ -eq "New-CONTPentest/CleanUpStrategy") -Or
+            ($_ -eq "Update-CONTPentest/CleanUpStrategy")
+        }
+        {
+            $v = "BEST_EFFORT_DELETE","RETAIN_ALL"
+            break
+        }
+
+        # Amazon.Continuum.PentestCodeRemediationStrategy
+        {
+            ($_ -eq "New-CONTPentest/CodeRemediationStrategy") -Or
+            ($_ -eq "Update-CONTPentest/CodeRemediationStrategy")
+        }
+        {
+            $v = "AUTOMATIC","DISABLED"
+            break
+        }
+
+        # Amazon.Continuum.PentestConfidenceLevel
+        "Get-CONTPentestFindingList/Confidence"
+        {
+            $v = "FALSE_POSITIVE","HIGH","LOW","MEDIUM","UNCONFIRMED"
+            break
+        }
+
+        # Amazon.Continuum.PentestFindingStatus
+        {
+            ($_ -eq "Get-CONTPentestFindingList/Status") -Or
+            ($_ -eq "Update-CONTPentestFinding/Status")
+        }
+        {
+            $v = "ACCEPTED","ACTIVE","FALSE_POSITIVE","RESOLVED"
+            break
+        }
+
+        # Amazon.Continuum.PentestJobType
+        {
+            ($_ -eq "Get-CONTPentestJobList/JobType") -Or
+            ($_ -eq "Start-CONTPentestJob/JobType")
+        }
+        {
+            $v = "FULL","REVALIDATION"
+            break
+        }
+
+        # Amazon.Continuum.PentestResourceType
+        "Get-CONTPentestIntegratedResourceList/ResourceType"
+        {
+            $v = "CODE_REPOSITORY"
+            break
+        }
+
+        # Amazon.Continuum.PentestRiskLevel
+        {
+            ($_ -eq "Get-CONTPentestFindingList/RiskLevel") -Or
+            ($_ -eq "Update-CONTPentestFinding/RiskLevel")
+        }
+        {
+            $v = "CRITICAL","HIGH","INFORMATIONAL","LOW","MEDIUM","UNKNOWN"
+            break
+        }
+
+        # Amazon.Continuum.PentestStepName
+        "Get-CONTPentestJobTaskList/StepName"
+        {
+            $v = "FINALIZING","PENTEST","PREFLIGHT","STATIC_ANALYSIS"
+            break
+        }
+
+        # Amazon.Continuum.PentestThreatModelingStrategy
+        {
+            ($_ -eq "New-CONTPentest/ThreatModelingStrategy") -Or
+            ($_ -eq "Update-CONTPentest/ThreatModelingStrategy")
+        }
+        {
+            $v = "DISABLED","EVERY_RUN","ONCE"
+            break
+        }
+
         # Amazon.Continuum.SupplyChainPolicyType
         "Get-CONTSupplyChainPolicyList/PolicyType"
         {
@@ -27021,12 +27112,22 @@ $CONT_Completers = {
 
 $CONT_map = @{
     "ArtifactType"=@("Get-CONTCodeIssueArtifactList")
+    "CleanUpStrategy"=@("New-CONTPentest","Update-CONTPentest")
+    "CodeRemediationStrategy"=@("New-CONTPentest","Update-CONTPentest")
+    "Confidence"=@("Get-CONTPentestFindingList")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode"=@("New-CONTEnvironment","Update-CONTEnvironment")
     "Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy"=@("New-CONTEnvironment","Update-CONTEnvironment")
+    "JobType"=@("Get-CONTPentestJobList","Start-CONTPentestJob")
     "PolicyType"=@("Get-CONTSupplyChainPolicyList")
     "ProviderConfiguration_Gitlab_TargetType"=@("New-CONTIntegration")
     "ProviderType"=@("Start-CONTIntegrationAuthorization")
+    "ResourceType"=@("Get-CONTPentestIntegratedResourceList")
+    "RiskLevel"=@("Get-CONTPentestFindingList","Update-CONTPentestFinding")
+    "Status"=@("Get-CONTPentestFindingList","Update-CONTPentestFinding")
+    "StepName"=@("Get-CONTPentestJobTaskList")
+    "ThreatModelingStrategy"=@("New-CONTPentest","Update-CONTPentest")
     "Type"=@("New-CONTCollector")
+    "VerificationMethod"=@("New-CONTTargetDomain","Update-CONTTargetDomain")
 }
 
 _awsArgumentCompleterRegistration $CONT_Completers $CONT_map
@@ -27080,19 +27181,30 @@ $CONT_SelectCompleters = {
 
 $CONT_SelectMap = @{
     "Select"=@("Register-CONTCollector",
+               "Remove-CONTPentestBatch",
+               "Get-CONTPentestFindingBatch",
+               "Get-CONTPentestJobBatch",
+               "Get-CONTPentestJobTaskBatch",
+               "Get-CONTPentestBatch",
+               "Get-CONTPentestThreatModelRunBatch",
+               "Get-CONTPentestThreatBatch",
+               "Get-CONTTargetDomainBatch",
                "New-CONTCodeFinding",
                "New-CONTCodeScan",
                "New-CONTCollector",
                "New-CONTEnvironment",
                "New-CONTIntegration",
                "New-CONTPackageDecision",
+               "New-CONTPentest",
                "New-CONTSupplyChainPolicy",
                "New-CONTSupplyChainPolicyException",
+               "New-CONTTargetDomain",
                "Remove-CONTCollector",
                "Remove-CONTEnvironment",
                "Remove-CONTIntegration",
                "Remove-CONTSupplyChainPolicy",
                "Remove-CONTSupplyChainPolicyException",
+               "Remove-CONTTargetDomain",
                "Unregister-CONTCollector",
                "Get-CONTCodeFinding",
                "Get-CONTCodeIssue",
@@ -27119,18 +27231,38 @@ $CONT_SelectMap = @{
                "Get-CONTEnvironmentList",
                "Get-CONTIntegrationList",
                "Get-CONTPackageDecisionList",
+               "Get-CONTPentestActorMessageList",
+               "Get-CONTPentestDiscoveredEndpointList",
+               "Get-CONTPentestFindingList",
+               "Get-CONTPentestIntegratedResourceList",
+               "Get-CONTPentestJobList",
+               "Get-CONTPentestJobTaskList",
+               "Get-CONTPentestList",
+               "Get-CONTPentestThreatModelRunList",
+               "Get-CONTPentestThreatList",
                "Get-CONTSupplyChainPolicyList",
                "Get-CONTSupplyChainPolicyExceptionList",
                "Get-CONTResourceTag",
+               "Get-CONTTargetDomainList",
                "Write-CONTResourcePolicy",
                "Start-CONTIntegrationAuthorization",
+               "Start-CONTPentestCodeRemediation",
+               "Start-CONTPentestJob",
+               "Start-CONTPentestThreatModelRun",
+               "Stop-CONTPentestJob",
+               "Stop-CONTPentestThreatModelRun",
                "Add-CONTResourceTag",
                "Remove-CONTResourceTag",
                "Update-CONTCollector",
                "Update-CONTEnvironment",
                "Update-CONTIntegration",
+               "Update-CONTPentest",
+               "Update-CONTPentestFinding",
+               "Update-CONTPentestIntegratedResource",
                "Update-CONTSupplyChainPolicy",
-               "Update-CONTSupplyChainPolicyException")
+               "Update-CONTSupplyChainPolicyException",
+               "Update-CONTTargetDomain",
+               "Confirm-CONTTargetDomain")
 }
 
 _awsArgumentCompleterRegistration $CONT_SelectCompleters $CONT_SelectMap
@@ -34266,12 +34398,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTableSchema",
-               "Add-DDBKeySchema",
-               "New-DDBTable",
-               "ConvertFrom-DDBItem",
                "ConvertTo-DDBItem",
-               "Add-DDBIndexSchema")
+               "New-DDBTable",
+               "New-DDBTableSchema",
+               "Add-DDBIndexSchema",
+               "ConvertFrom-DDBItem",
+               "Add-DDBKeySchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37344,8 +37476,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2InstanceMetadata",
-               "Get-EC2PasswordData")
+               "Get-EC2PasswordData",
+               "Get-EC2InstanceMetadata")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -55611,7 +55743,7 @@ $KINA_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $KINA_SelectCompleters $KINA_SelectMap
-# Argument completions for service Amazon Kinesis Analytics V2
+# Argument completions for service Amazon Kinesis Analytics
 
 
 $KINA2_Completers = {
@@ -57803,7 +57935,7 @@ $LMB_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $LMB_SelectCompleters $LMB_SelectMap
-# Argument completions for service AWS License Manager - Linux Subscriptions
+# Argument completions for service AWS License Manager Linux Subscriptions
 
 
 $LLMS_Completers = {
@@ -73432,7 +73564,7 @@ $PC_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $PC_SelectCompleters $PC_SelectMap
-# Argument completions for service Payment Cryptography Data
+# Argument completions for service Payment Cryptography Data Plane
 
 
 $PAYCD_Completers = {
@@ -73693,6 +73825,30 @@ $PAYCD_Completers = {
             break
         }
 
+        # Amazon.PaymentCryptographyData.ZkaEncryptionMode
+        {
+            ($_ -eq "Unprotect-PAYCDData/DecryptionAttributes_ZkaDecrypt_Mode") -Or
+            ($_ -eq "Unprotect-PAYCDData/DecryptionAttributes_ZkaEncrypt_Mode") -Or
+            ($_ -eq "Protect-PAYCDData/EncryptionAttributes_ZkaDecrypt_Mode") -Or
+            ($_ -eq "Protect-PAYCDData/EncryptionAttributes_ZkaEncrypt_Mode")
+        }
+        {
+            $v = "CBC"
+            break
+        }
+
+        # Amazon.PaymentCryptographyData.ZkaMacAlgorithm
+        {
+            ($_ -eq "New-PAYCDMac/GenerationAttributes_ZkaGenerate_Algorithm") -Or
+            ($_ -eq "New-PAYCDMac/GenerationAttributes_ZkaVerify_Algorithm") -Or
+            ($_ -eq "Test-PAYCDMac/VerificationAttributes_ZkaGenerate_Algorithm") -Or
+            ($_ -eq "Test-PAYCDMac/VerificationAttributes_ZkaVerify_Algorithm")
+        }
+        {
+            $v = "ISO9797_ALGORITHM3"
+            break
+        }
+
 
     }
 
@@ -73704,6 +73860,8 @@ $PAYCD_Completers = {
 $PAYCD_map = @{
     "Amex_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")
     "Asymmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
+    "DecryptionAttributes_ZkaDecrypt_Mode"=@("Unprotect-PAYCDData")
+    "DecryptionAttributes_ZkaEncrypt_Mode"=@("Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyAlgorithm"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyDerivationFunction"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyDerivationHashAlgorithm"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
@@ -73729,8 +73887,12 @@ $PAYCD_map = @{
     "EmvCommon_PinBlockPaddingType"=@("New-PAYCDMacEmvPinChange")
     "EmvMac_MajorKeyDerivationMode"=@("New-PAYCDMac","Test-PAYCDMac")
     "EmvMac_SessionKeyDerivationMode"=@("New-PAYCDMac","Test-PAYCDMac")
+    "EncryptionAttributes_ZkaDecrypt_Mode"=@("Protect-PAYCDData")
+    "EncryptionAttributes_ZkaEncrypt_Mode"=@("Protect-PAYCDData")
     "EncryptionWrappedKey_KeyCheckValueAlgorithm"=@("New-PAYCDPinData","Test-PAYCDPinData")
     "GenerationAttributes_Algorithm"=@("New-PAYCDMac")
+    "GenerationAttributes_ZkaGenerate_Algorithm"=@("New-PAYCDMac")
+    "GenerationAttributes_ZkaVerify_Algorithm"=@("New-PAYCDMac")
     "IncomingDukptAttributes_DukptKeyDerivationType"=@("Convert-PAYCDPinData")
     "IncomingDukptAttributes_DukptKeyVariant"=@("Convert-PAYCDPinData")
     "IncomingEncryptionAttributes_Asymmetric_PaddingType"=@("Update-PAYCDEncryptData")
@@ -73765,6 +73927,8 @@ $PAYCD_map = @{
     "Symmetric_Mode"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "Symmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "VerificationAttributes_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_ZkaGenerate_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_ZkaVerify_Algorithm"=@("Test-PAYCDMac")
     "Visa_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")
     "WrappedKey_KeyCheckValueAlgorithm"=@("Protect-PAYCDData","Unprotect-PAYCDData")
 }
@@ -73956,7 +74120,7 @@ $PAYCC_Completers = {
             ($_ -eq "Import-PAYCCKey/KeyMaterial_RootCertificatePublicKey_KeyAttributes_KeyUsage")
         }
         {
-            $v = "TR31_B0_BASE_DERIVATION_KEY","TR31_C0_CARD_VERIFICATION_KEY","TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY","TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION","TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS","TR31_E1_EMV_MKEY_CONFIDENTIALITY","TR31_E2_EMV_MKEY_INTEGRITY","TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS","TR31_E5_EMV_MKEY_CARD_PERSONALIZATION","TR31_E6_EMV_MKEY_OTHER","TR31_K0_KEY_ENCRYPTION_KEY","TR31_K1_KEY_BLOCK_PROTECTION_KEY","TR31_K2_TR34_ASYMMETRIC_KEY","TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT","TR31_M0_ISO_16609_MAC_KEY","TR31_M1_ISO_9797_1_MAC_KEY","TR31_M3_ISO_9797_3_MAC_KEY","TR31_M6_ISO_9797_5_CMAC_KEY","TR31_M7_HMAC_KEY","TR31_P0_PIN_ENCRYPTION_KEY","TR31_P1_PIN_GENERATION_KEY","TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE","TR31_V1_IBM3624_PIN_VERIFICATION_KEY","TR31_V2_VISA_PIN_VERIFICATION_KEY"
+            $v = "TR31_11_ZKA_MASTER_KEY","TR31_B0_BASE_DERIVATION_KEY","TR31_C0_CARD_VERIFICATION_KEY","TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY","TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION","TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS","TR31_E1_EMV_MKEY_CONFIDENTIALITY","TR31_E2_EMV_MKEY_INTEGRITY","TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS","TR31_E5_EMV_MKEY_CARD_PERSONALIZATION","TR31_E6_EMV_MKEY_OTHER","TR31_K0_KEY_ENCRYPTION_KEY","TR31_K1_KEY_BLOCK_PROTECTION_KEY","TR31_K2_TR34_ASYMMETRIC_KEY","TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT","TR31_M0_ISO_16609_MAC_KEY","TR31_M1_ISO_9797_1_MAC_KEY","TR31_M3_ISO_9797_3_MAC_KEY","TR31_M6_ISO_9797_5_CMAC_KEY","TR31_M7_HMAC_KEY","TR31_P0_PIN_ENCRYPTION_KEY","TR31_P1_PIN_GENERATION_KEY","TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE","TR31_V1_IBM3624_PIN_VERIFICATION_KEY","TR31_V2_VISA_PIN_VERIFICATION_KEY"
             break
         }
 
@@ -83513,6 +83677,30 @@ $RH2_Completers = {
             break
         }
 
+        # Amazon.Resiliencehubv2.TestTemplateEvaluationCriteria
+        {
+            ($_ -eq "New-RH2TestTemplate/EvaluationCriterion") -Or
+            ($_ -eq "New-RH2TestTemplateVersion/EvaluationCriterion")
+        }
+        {
+            $v = "RTO","SUSTAINED_HEALTH"
+            break
+        }
+
+        # Amazon.Resiliencehubv2.TestTemplateSource
+        "Get-RH2TestTemplateList/Source"
+        {
+            $v = "AWS","CROSS_ACCOUNT","SELF"
+            break
+        }
+
+        # Amazon.Resiliencehubv2.TestTemplateTestBoundary
+        "New-RH2TestTemplate/TestBoundary"
+        {
+            $v = "AVAILABILITY_ZONE","MULTI_REGION","REGION"
+            break
+        }
+
 
     }
 
@@ -83525,6 +83713,7 @@ $RH2_map = @{
     "AssessmentStatus"=@("Get-RH2ServiceList")
     "Criticality"=@("New-RH2ServiceFunction","Update-RH2Dependency","Update-RH2ServiceFunction")
     "DependencyDiscovery"=@("New-RH2Service","Update-RH2Service")
+    "EvaluationCriterion"=@("New-RH2TestTemplate","New-RH2TestTemplateVersion")
     "FailureCategory"=@("Get-RH2FailureModeFindingList")
     "MultiAz_DisasterRecoveryApproach"=@("New-RH2Policy","Update-RH2Policy")
     "MultiAzDisasterRecoveryApproach"=@("Import-RH2Policy")
@@ -83541,8 +83730,9 @@ $RH2_map = @{
     "Signals_ResilienceTesting_TestRunSuccessRate_Status"=@("Get-RH2ResilienceScore","Write-RH2ScoringConfiguration")
     "SortBy"=@("Get-RH2FailureModeAssessmentList")
     "SortOrder"=@("Get-RH2FailureModeAssessmentList")
-    "Source"=@("Get-RH2AssertionList")
+    "Source"=@("Get-RH2AssertionList","Get-RH2TestTemplateList")
     "Status"=@("Get-RH2FailureModeFindingList","Update-RH2FailureModeFinding","Write-RH2ScoringConfiguration")
+    "TestBoundary"=@("New-RH2TestTemplate")
     "Type"=@("Get-RH2InputSourceList","Get-RH2TestRunSourceList","Get-RH2TestSourceList")
 }
 
@@ -83605,6 +83795,8 @@ $RH2_SelectMap = @{
                "New-RH2ServiceFunctionResource",
                "New-RH2System",
                "New-RH2Test",
+               "New-RH2TestTemplate",
+               "New-RH2TestTemplateVersion",
                "New-RH2UserJourney",
                "Remove-RH2Assertion",
                "Remove-RH2InputSource",
@@ -83615,6 +83807,7 @@ $RH2_SelectMap = @{
                "Remove-RH2System",
                "Remove-RH2Test",
                "Remove-RH2TestSource",
+               "Remove-RH2TestTemplate",
                "Remove-RH2UserJourney",
                "Get-RH2DependencyInsight",
                "Get-RH2FailureModeFinding",
@@ -83655,6 +83848,7 @@ $RH2_SelectMap = @{
                "Get-RH2TestList",
                "Get-RH2TestSourceList",
                "Get-RH2TestTemplateList",
+               "Get-RH2TestTemplateVersionList",
                "Get-RH2UserJourneyList",
                "Write-RH2ScoringConfiguration",
                "Write-RH2TestSource",
@@ -83672,6 +83866,7 @@ $RH2_SelectMap = @{
                "Update-RH2ServiceFunction",
                "Update-RH2System",
                "Update-RH2Test",
+               "Update-RH2TestTemplate",
                "Update-RH2UserJourney")
 }
 
@@ -86638,18 +86833,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "New-S3Bucket",
-               "Read-S3Object",
-               "Write-S3Object",
+               "Remove-S3Bucket",
                "Remove-S3MultipartUpload",
-               "Dismount-S3PSDrive",
+               "Get-S3MultipartUpload",
+               "Write-S3Object",
+               "Get-S3PreSignedURL",
                "Mount-S3PSDrive",
+               "Test-S3Bucket",
+               "Dismount-S3PSDrive",
                "Copy-S3Object",
                "Remove-S3Object",
-               "Test-S3Bucket",
-               "Get-S3MultipartUpload",
-               "Remove-S3Bucket",
-               "Get-S3PreSignedURL")
+               "New-S3Bucket",
+               "Read-S3Object")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -88862,6 +89057,13 @@ $SM_Completers = {
             break
         }
 
+        # Amazon.SageMaker.DcgmMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_DcgmMetrics_MetricLevel"
+        {
+            $v = "ADVANCED","BASIC","DISABLED"
+            break
+        }
+
         # Amazon.SageMaker.DirectInternetAccess
         "New-SMNotebookInstance/DirectInternetAccess"
         {
@@ -89032,6 +89234,13 @@ $SM_Completers = {
         }
         {
             $v = "Disabled","Enabled"
+            break
+        }
+
+        # Amazon.SageMaker.HostMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_HostMetrics_MetricLevel"
+        {
+            $v = "ADVANCED","BASIC","DISABLED"
             break
         }
 
@@ -89623,6 +89832,20 @@ $SM_Completers = {
         }
         {
             $v = "DataQuality","ModelBias","ModelExplainability","ModelQuality"
+            break
+        }
+
+        # Amazon.SageMaker.NcclMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_NcclMetrics_MetricLevel"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.SageMaker.NetworkMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_NetworkMetrics_MetricLevel"
+        {
+            $v = "DISABLED","ENABLED"
             break
         }
 
@@ -90478,6 +90701,10 @@ $SM_map = @{
     "DefaultSpaceSettings_KernelGatewayAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMDomain","Update-SMDomain")
     "DeploymentInstanceType"=@("New-SMOptimizationJob")
     "DesiredState"=@("Stop-SMInferenceExperiment")
+    "DetailedObservabilityConfig_DcgmMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_HostMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_NcclMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_NetworkMetrics_MetricLevel"=@("New-SMTrainingJob")
     "DirectInternetAccess"=@("New-SMNotebookInstance")
     "Direction"=@("Find-SMLineage")
     "DockerSettings_EnableDockerAccess"=@("New-SMDomain","Update-SMDomain")
@@ -104315,44 +104542,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -104392,3 +104581,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

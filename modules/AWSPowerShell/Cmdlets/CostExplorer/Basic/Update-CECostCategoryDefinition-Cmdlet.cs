@@ -30,9 +30,9 @@ using Amazon.CostExplorer.Model;
 namespace Amazon.PowerShell.Cmdlets.CE
 {
     /// <summary>
-    /// Updates an existing cost category. Changes made to the cost category rules will be
-    /// used to categorize the current month’s expenses and future expenses. This won’t change
-    /// categorization for the previous months.
+    /// Updates an existing cost category. Changes apply from <c>EffectiveStart</c>, or from
+    /// the first day of the current month if you don't specify it. To apply changes to earlier
+    /// months, set <c>EffectiveStart</c> to the first day of a month in the previous 12 months.
     /// </summary>
     [Cmdlet("Update", "CECostCategoryDefinition", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.CostExplorer.Model.UpdateCostCategoryDefinitionResponse")]

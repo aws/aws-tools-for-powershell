@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// The ARN of a resource in the caller's account.
+        /// <para>The Amazon Resource Name (ARN) of the resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

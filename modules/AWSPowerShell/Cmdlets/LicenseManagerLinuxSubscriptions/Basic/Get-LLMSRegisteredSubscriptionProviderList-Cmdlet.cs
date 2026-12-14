@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Get", "LLMSRegisteredSubscriptionProviderList")]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.RegisteredSubscriptionProvider")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions ListRegisteredSubscriptionProviders API operation.", Operation = new[] {"ListRegisteredSubscriptionProviders"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions ListRegisteredSubscriptionProviders API operation.", Operation = new[] {"ListRegisteredSubscriptionProviders"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.RegisteredSubscriptionProvider or Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersResponse",
         "This cmdlet returns a collection of Amazon.LicenseManagerLinuxSubscriptions.Model.RegisteredSubscriptionProvider objects.",
         "The service call response (type Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersResponse) can be returned by specifying '-Select *'."
@@ -234,7 +234,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.ListRegisteredSubscriptionProvidersRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "ListRegisteredSubscriptionProviders");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "ListRegisteredSubscriptionProviders");
             try
             {
                 return client.ListRegisteredSubscriptionProvidersAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

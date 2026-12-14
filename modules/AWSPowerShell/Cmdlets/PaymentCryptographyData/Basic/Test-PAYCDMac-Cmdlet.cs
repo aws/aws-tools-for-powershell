@@ -40,6 +40,10 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated
     /// values. 
     /// </para><para>
+    /// To verify a MAC using DK (ZKA) session key derivation, you must already have a DK
+    /// (ZKA) key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>,
+    /// <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+    /// </para><para>
     /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
@@ -51,7 +55,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Test", "PAYCDMac")]
     [OutputType("Amazon.PaymentCryptographyData.Model.VerifyMacResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data VerifyMac API operation.", Operation = new[] {"VerifyMac"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyMacResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane VerifyMac API operation.", Operation = new[] {"VerifyMac"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyMacResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.VerifyMacResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.VerifyMacResponse object containing multiple properties."
     )]
@@ -64,12 +68,39 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         #region Parameter VerificationAttributes_Algorithm
         /// <summary>
         /// <para>
-        /// <para>The encryption algorithm for MAC generation or verification.</para>
+        /// <para>The encryption algorithm for MAC generation or verification.</para><para>For HMAC, the algorithm you choose depends on the key algorithm of the <c>TR31_M7_HMAC_KEY</c>
+        /// key:</para><ul><li><para><c>HMAC</c>: the key algorithm must be <c>HMAC_SHA224</c>, <c>HMAC_SHA256</c>, <c>HMAC_SHA384</c>,
+        /// or <c>HMAC_SHA512</c>. The hash algorithm is the one set by the key.</para></li><li><para><c>HMAC_SHA224</c>, <c>HMAC_SHA256</c>, <c>HMAC_SHA384</c>, and <c>HMAC_SHA512</c>:
+        /// the key algorithm must be <c>TDES_2KEY</c>, <c>TDES_3KEY</c>, <c>AES_128</c>, <c>AES_192</c>,
+        /// or <c>AES_256</c>. You cannot use these values with an <c>HMAC_SHA*</c> key; use <c>HMAC</c>
+        /// instead.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.PaymentCryptographyData.MacAlgorithm")]
         public Amazon.PaymentCryptographyData.MacAlgorithm VerificationAttributes_Algorithm { get; set; }
+        #endregion
+        
+        #region Parameter VerificationAttributes_ZkaGenerate_Algorithm
+        /// <summary>
+        /// <para>
+        /// <para>The encryption algorithm for MAC generation.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PaymentCryptographyData.ZkaMacAlgorithm")]
+        public Amazon.PaymentCryptographyData.ZkaMacAlgorithm VerificationAttributes_ZkaGenerate_Algorithm { get; set; }
+        #endregion
+        
+        #region Parameter VerificationAttributes_ZkaVerify_Algorithm
+        /// <summary>
+        /// <para>
+        /// <para>The encryption algorithm for MAC verification.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PaymentCryptographyData.ZkaMacAlgorithm")]
+        public Amazon.PaymentCryptographyData.ZkaMacAlgorithm VerificationAttributes_ZkaVerify_Algorithm { get; set; }
         #endregion
         
         #region Parameter SessionKeyDerivationValue_ApplicationCryptogram
@@ -249,7 +280,11 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         #region Parameter MacLength
         /// <summary>
         /// <para>
-        /// <para>The length of the MAC.</para>
+        /// <para>The length of the MAC. The unit and valid values depend on the MAC algorithm:</para><ul><li><para><c>ISO9797_ALGORITHM1</c>, <c>ISO9797_ALGORITHM3</c>, and <c>CMAC</c> with a TDES
+        /// key: 8 or 16 hexadecimal characters.</para></li><li><para><c>CMAC</c> with an AES key: 8, 16, or 32 hexadecimal characters.</para></li><li><para><c>AS2805_4_1</c>: 8 hexadecimal characters.</para></li><li><para><c>DukptCmac</c>, <c>DukptIso9797Algorithm1</c>, and <c>DukptIso9797Algorithm3</c>:</para><ul><li><para>TDES working key: 8 or 16 hexadecimal characters.</para></li><li><para>AES working key: 8, 16, or 32 hexadecimal characters.</para></li></ul></li><li><para><c>EmvMac</c>: 4 or 8 bytes.</para></li><li><para><c>ZkaVerify</c>: 8 or 16 hexadecimal characters.</para></li><li><para>HMAC: this value is currently ignored. <c>Mac</c> must be the full output of the hash
+        /// algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384,
+        /// or SHA-512.</para></li></ul><para>For <c>ISO9797_ALGORITHM1</c>, <c>ISO9797_ALGORITHM3</c>, <c>CMAC</c>, and <c>ZkaVerify</c>,
+        /// the number of hexadecimal characters in <c>Mac</c> must equal this value.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -307,6 +342,28 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("VerificationAttributes_EmvMac_PrimaryAccountNumber")]
         public System.String EmvMac_PrimaryAccountNumber { get; set; }
+        #endregion
+        
+        #region Parameter VerificationAttributes_ZkaGenerate_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>The random value to derive the MAC session key. If no value is provided, Amazon Web
+        /// Services Payment Cryptography generates one and returns it in the response.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String VerificationAttributes_ZkaGenerate_RandomValue { get; set; }
+        #endregion
+        
+        #region Parameter VerificationAttributes_ZkaVerify_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>The random value that you receive from the generating party to derive the MAC session
+        /// key.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String VerificationAttributes_ZkaVerify_RandomValue { get; set; }
         #endregion
         
         #region Parameter EmvMac_SessionKeyDerivationMode
@@ -389,6 +446,10 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             context.EmvMac_SessionKeyDerivationMode = this.EmvMac_SessionKeyDerivationMode;
             context.SessionKeyDerivationValue_ApplicationCryptogram = this.SessionKeyDerivationValue_ApplicationCryptogram;
             context.SessionKeyDerivationValue_ApplicationTransactionCounter = this.SessionKeyDerivationValue_ApplicationTransactionCounter;
+            context.VerificationAttributes_ZkaGenerate_Algorithm = this.VerificationAttributes_ZkaGenerate_Algorithm;
+            context.VerificationAttributes_ZkaGenerate_RandomValue = this.VerificationAttributes_ZkaGenerate_RandomValue;
+            context.VerificationAttributes_ZkaVerify_Algorithm = this.VerificationAttributes_ZkaVerify_Algorithm;
+            context.VerificationAttributes_ZkaVerify_RandomValue = this.VerificationAttributes_ZkaVerify_RandomValue;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -433,6 +494,76 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             if (requestVerificationAttributes_verificationAttributes_Algorithm != null)
             {
                 request.VerificationAttributes.Algorithm = requestVerificationAttributes_verificationAttributes_Algorithm;
+                requestVerificationAttributesIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaGenerate requestVerificationAttributes_verificationAttributes_ZkaGenerate = null;
+            
+             // populate ZkaGenerate
+            var requestVerificationAttributes_verificationAttributes_ZkaGenerateIsNull = true;
+            requestVerificationAttributes_verificationAttributes_ZkaGenerate = new Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaGenerate();
+            Amazon.PaymentCryptographyData.ZkaMacAlgorithm requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_Algorithm = null;
+            if (cmdletContext.VerificationAttributes_ZkaGenerate_Algorithm != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_Algorithm = cmdletContext.VerificationAttributes_ZkaGenerate_Algorithm;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_Algorithm != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaGenerate.Algorithm = requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_Algorithm;
+                requestVerificationAttributes_verificationAttributes_ZkaGenerateIsNull = false;
+            }
+            System.String requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_RandomValue = null;
+            if (cmdletContext.VerificationAttributes_ZkaGenerate_RandomValue != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_RandomValue = cmdletContext.VerificationAttributes_ZkaGenerate_RandomValue;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_RandomValue != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaGenerate.RandomValue = requestVerificationAttributes_verificationAttributes_ZkaGenerate_verificationAttributes_ZkaGenerate_RandomValue;
+                requestVerificationAttributes_verificationAttributes_ZkaGenerateIsNull = false;
+            }
+             // determine if requestVerificationAttributes_verificationAttributes_ZkaGenerate should be set to null
+            if (requestVerificationAttributes_verificationAttributes_ZkaGenerateIsNull)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaGenerate = null;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaGenerate != null)
+            {
+                request.VerificationAttributes.ZkaGenerate = requestVerificationAttributes_verificationAttributes_ZkaGenerate;
+                requestVerificationAttributesIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaVerify requestVerificationAttributes_verificationAttributes_ZkaVerify = null;
+            
+             // populate ZkaVerify
+            var requestVerificationAttributes_verificationAttributes_ZkaVerifyIsNull = true;
+            requestVerificationAttributes_verificationAttributes_ZkaVerify = new Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaVerify();
+            Amazon.PaymentCryptographyData.ZkaMacAlgorithm requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_Algorithm = null;
+            if (cmdletContext.VerificationAttributes_ZkaVerify_Algorithm != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_Algorithm = cmdletContext.VerificationAttributes_ZkaVerify_Algorithm;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_Algorithm != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaVerify.Algorithm = requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_Algorithm;
+                requestVerificationAttributes_verificationAttributes_ZkaVerifyIsNull = false;
+            }
+            System.String requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_RandomValue = null;
+            if (cmdletContext.VerificationAttributes_ZkaVerify_RandomValue != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_RandomValue = cmdletContext.VerificationAttributes_ZkaVerify_RandomValue;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_RandomValue != null)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaVerify.RandomValue = requestVerificationAttributes_verificationAttributes_ZkaVerify_verificationAttributes_ZkaVerify_RandomValue;
+                requestVerificationAttributes_verificationAttributes_ZkaVerifyIsNull = false;
+            }
+             // determine if requestVerificationAttributes_verificationAttributes_ZkaVerify should be set to null
+            if (requestVerificationAttributes_verificationAttributes_ZkaVerifyIsNull)
+            {
+                requestVerificationAttributes_verificationAttributes_ZkaVerify = null;
+            }
+            if (requestVerificationAttributes_verificationAttributes_ZkaVerify != null)
+            {
+                request.VerificationAttributes.ZkaVerify = requestVerificationAttributes_verificationAttributes_ZkaVerify;
                 requestVerificationAttributesIsNull = false;
             }
             Amazon.PaymentCryptographyData.Model.MacAlgorithmDukpt requestVerificationAttributes_verificationAttributes_DukptCmac = null;
@@ -700,7 +831,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.VerifyMacResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.VerifyMacRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "VerifyMac");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "VerifyMac");
             try
             {
                 return client.VerifyMacAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -740,6 +871,10 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             public Amazon.PaymentCryptographyData.SessionKeyDerivationMode EmvMac_SessionKeyDerivationMode { get; set; }
             public System.String SessionKeyDerivationValue_ApplicationCryptogram { get; set; }
             public System.String SessionKeyDerivationValue_ApplicationTransactionCounter { get; set; }
+            public Amazon.PaymentCryptographyData.ZkaMacAlgorithm VerificationAttributes_ZkaGenerate_Algorithm { get; set; }
+            public System.String VerificationAttributes_ZkaGenerate_RandomValue { get; set; }
+            public Amazon.PaymentCryptographyData.ZkaMacAlgorithm VerificationAttributes_ZkaVerify_Algorithm { get; set; }
+            public System.String VerificationAttributes_ZkaVerify_RandomValue { get; set; }
             public System.Func<Amazon.PaymentCryptographyData.Model.VerifyMacResponse, TestPAYCDMacCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

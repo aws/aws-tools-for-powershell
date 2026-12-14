@@ -28,7 +28,7 @@ using Amazon.LicenseManagerLinuxSubscriptions.Model;
 
 namespace Amazon.PowerShell.Cmdlets.LLMS
 {
-    [AWSClientCmdlet("AWS License Manager - Linux Subscriptions", "LLMS", "2018-05-10", "LicenseManagerLinuxSubscriptions")]
+    [AWSClientCmdlet("AWS License Manager Linux Subscriptions", "LLMS", "2018-05-10", "LicenseManagerLinuxSubscriptions")]
     public abstract partial class AmazonLicenseManagerLinuxSubscriptionsClientCmdlet : ServiceCmdlet
     {
         protected IAmazonLicenseManagerLinuxSubscriptions Client { get; private set; }

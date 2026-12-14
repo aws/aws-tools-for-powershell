@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("New", "KINA2ApplicationSnapshot", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 CreateApplicationSnapshot API operation.", Operation = new[] {"CreateApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics CreateApplicationSnapshot API operation.", Operation = new[] {"CreateApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotResponse))]
     [AWSCmdletOutput("None or Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotResponse) be returned by specifying '-Select *'."
@@ -197,7 +197,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.CreateApplicationSnapshotRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "CreateApplicationSnapshot");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "CreateApplicationSnapshot");
             try
             {
                 return client.CreateApplicationSnapshotAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

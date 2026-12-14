@@ -65,11 +65,11 @@ namespace Amazon.PowerShell.Cmdlets.IVSC
         #region Parameter TagKey
         /// <summary>
         /// <para>
-        /// <para>Array of tags to be removed. Array of maps, each of the form <c>string:string (key:value)</c>.
-        /// See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best
+        /// <para>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best
         /// practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i>
         /// for details, including restrictions that apply to tags and "Tag naming limits and
-        /// requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</para><para />
+        /// requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented
+        /// there.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

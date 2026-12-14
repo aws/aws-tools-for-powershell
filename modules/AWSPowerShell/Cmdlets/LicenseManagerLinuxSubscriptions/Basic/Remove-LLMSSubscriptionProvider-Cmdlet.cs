@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Remove", "LLMSSubscriptionProvider", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions DeregisterSubscriptionProvider API operation.", Operation = new[] {"DeregisterSubscriptionProvider"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions DeregisterSubscriptionProvider API operation.", Operation = new[] {"DeregisterSubscriptionProvider"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderResponse))]
     [AWSCmdletOutput("None or Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderResponse) be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.DeregisterSubscriptionProviderRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "DeregisterSubscriptionProvider");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "DeregisterSubscriptionProvider");
             try
             {
                 return client.DeregisterSubscriptionProviderAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

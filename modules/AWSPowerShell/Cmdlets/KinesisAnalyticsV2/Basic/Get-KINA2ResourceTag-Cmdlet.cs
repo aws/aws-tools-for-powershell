@@ -36,7 +36,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Get", "KINA2ResourceTag")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.Tag")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.Tag or Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of Amazon.KinesisAnalyticsV2.Model.Tag objects.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -156,7 +156,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

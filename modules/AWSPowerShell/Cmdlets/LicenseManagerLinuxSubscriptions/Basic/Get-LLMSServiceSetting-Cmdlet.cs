@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Get", "LLMSServiceSetting")]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions GetServiceSettings API operation.", Operation = new[] {"GetServiceSettings"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions GetServiceSettings API operation.", Operation = new[] {"GetServiceSettings"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse",
         "This cmdlet returns an Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse object containing multiple properties."
     )]
@@ -125,7 +125,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.GetServiceSettingsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "GetServiceSettings");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "GetServiceSettings");
             try
             {
                 return client.GetServiceSettingsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
     /// </summary>
     [Cmdlet("Get", "LLMSLinuxSubscriptionList")]
     [OutputType("Amazon.LicenseManagerLinuxSubscriptions.Model.Subscription")]
-    [AWSCmdlet("Calls the AWS License Manager - Linux Subscriptions ListLinuxSubscriptions API operation.", Operation = new[] {"ListLinuxSubscriptions"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsResponse))]
+    [AWSCmdlet("Calls the AWS License Manager Linux Subscriptions ListLinuxSubscriptions API operation.", Operation = new[] {"ListLinuxSubscriptions"}, SelectReturnType = typeof(Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsResponse))]
     [AWSCmdletOutput("Amazon.LicenseManagerLinuxSubscriptions.Model.Subscription or Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsResponse",
         "This cmdlet returns a collection of Amazon.LicenseManagerLinuxSubscriptions.Model.Subscription objects.",
         "The service call response (type Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsResponse) can be returned by specifying '-Select *'."
@@ -238,7 +238,7 @@ namespace Amazon.PowerShell.Cmdlets.LLMS
         
         private Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsResponse CallAWSServiceOperation(IAmazonLicenseManagerLinuxSubscriptions client, Amazon.LicenseManagerLinuxSubscriptions.Model.ListLinuxSubscriptionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager - Linux Subscriptions", "ListLinuxSubscriptions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "AWS License Manager Linux Subscriptions", "ListLinuxSubscriptions");
             try
             {
                 return client.ListLinuxSubscriptionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

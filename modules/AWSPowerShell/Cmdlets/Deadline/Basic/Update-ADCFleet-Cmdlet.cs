@@ -523,6 +523,25 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         public Amazon.Deadline.ServiceManagedFleetOperatingSystemFamily InstanceCapabilities_OsFamily { get; set; }
         #endregion
         
+        #region Parameter Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region
+        /// <summary>
+        /// <para>
+        /// The list of additional Amazon Web Services Regions
+        /// in which the fleet can launch workers. Each entry identifies one Region. To make the
+        /// fleet single-Region, omit <c>multiRegionConfiguration</c>.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Regions")]
+        public Amazon.Deadline.Model.RegionConfiguration[] Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region { get; set; }
+        #endregion
+        
         #region Parameter VpcConfiguration_ResourceConfigurationArn
         /// <summary>
         /// <para>
@@ -903,6 +922,10 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             context.Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Max = this.Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Max;
             context.Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Min = this.Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Min;
             context.InstanceMarketOptions_Type = this.InstanceMarketOptions_Type;
+            if (this.Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region != null)
+            {
+                context.Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region = new List<Amazon.Deadline.Model.RegionConfiguration>(this.Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region);
+            }
             context.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_Iops = this.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_Iops;
             context.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_LastUsedTtlHour = this.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_LastUsedTtlHour;
             context.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_MountPath = this.Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_MountPath;
@@ -1291,6 +1314,46 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_InstanceMarketOptions != null)
             {
                 requestConfiguration_configuration_ServiceManagedEc2.InstanceMarketOptions = requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_InstanceMarketOptions;
+                requestConfiguration_configuration_ServiceManagedEc2IsNull = false;
+            }
+            Amazon.Deadline.Model.MultiRegionConfiguration requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration = null;
+            
+             // populate MultiRegionConfiguration
+            var requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfigurationIsNull = true;
+            requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration = new Amazon.Deadline.Model.MultiRegionConfiguration();
+            Amazon.Deadline.Model.RegionSelectionConfiguration requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection = null;
+            
+             // populate RegionSelection
+            var requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelectionIsNull = true;
+            requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection = new Amazon.Deadline.Model.RegionSelectionConfiguration();
+            List<Amazon.Deadline.Model.RegionConfiguration> requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region = null;
+            if (cmdletContext.Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region != null)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region = cmdletContext.Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region;
+            }
+            if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region != null)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection.Regions = requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region;
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelectionIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection should be set to null
+            if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelectionIsNull)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection = null;
+            }
+            if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection != null)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration.RegionSelection = requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration_configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection;
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfigurationIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration should be set to null
+            if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfigurationIsNull)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration = null;
+            }
+            if (requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration != null)
+            {
+                requestConfiguration_configuration_ServiceManagedEc2.MultiRegionConfiguration = requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_MultiRegionConfiguration;
                 requestConfiguration_configuration_ServiceManagedEc2IsNull = false;
             }
             Amazon.Deadline.Model.VpcConfiguration requestConfiguration_configuration_ServiceManagedEc2_configuration_ServiceManagedEc2_VpcConfiguration = null;
@@ -1856,6 +1919,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             public System.Int32? Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Max { get; set; }
             public System.Int32? Configuration_ServiceManagedEc2_InstanceCapabilities_VCpuCount_Min { get; set; }
             public Amazon.Deadline.Ec2MarketType InstanceMarketOptions_Type { get; set; }
+            public List<Amazon.Deadline.Model.RegionConfiguration> Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region { get; set; }
             public System.Int32? Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_Iops { get; set; }
             public System.Int32? Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_LastUsedTtlHour { get; set; }
             public System.String Configuration_ServiceManagedEc2_PersistentVolumeConfiguration_MountPath { get; set; }

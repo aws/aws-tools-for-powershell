@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Add", "KINA2ApplicationCloudWatchLoggingOption", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 AddApplicationCloudWatchLoggingOption API operation.", Operation = new[] {"AddApplicationCloudWatchLoggingOption"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics AddApplicationCloudWatchLoggingOption API operation.", Operation = new[] {"AddApplicationCloudWatchLoggingOption"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse object containing multiple properties."
     )]
@@ -249,7 +249,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.AddApplicationCloudWatchLoggingOptionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "AddApplicationCloudWatchLoggingOption");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "AddApplicationCloudWatchLoggingOption");
             try
             {
                 return client.AddApplicationCloudWatchLoggingOptionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

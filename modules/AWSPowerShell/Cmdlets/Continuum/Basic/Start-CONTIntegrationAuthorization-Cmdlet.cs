@@ -30,10 +30,10 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
-    /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
-    /// retains. The caller sends the state and code challenge to the provider's authorize
-    /// endpoint; CreateIntegration redeems the authorization code with the matching state.
+    /// Starts an OAuth authorization for a new integration and returns the values the caller
+    /// sends to the provider's authorization endpoint. The authorization belongs to the calling
+    /// AWS account, can be redeemed once by CreateIntegration from that same account, and
+    /// expires after ten minutes.
     /// </summary>
     [Cmdlet("Start", "CONTIntegrationAuthorization", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Continuum.Model.StartIntegrationAuthorizationResponse")]
@@ -50,8 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Name
         /// <summary>
         /// <para>
-        /// Optional name the resulting integration will be created
-        /// with. When set, the service pre-reserves the name against the forwarded customer account.
+        /// <para>The name of the resource.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -61,7 +60,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ProviderType
         /// <summary>
         /// <para>
-        /// Provider to authorize.
+        /// <para>Provider to authorize.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

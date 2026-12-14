@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("New", "KINA2ApplicationPresignedUrl", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 CreateApplicationPresignedUrl API operation.", Operation = new[] {"CreateApplicationPresignedUrl"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics CreateApplicationPresignedUrl API operation.", Operation = new[] {"CreateApplicationPresignedUrl"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlResponse))]
     [AWSCmdletOutput("System.String or Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlResponse) can be returned by specifying '-Select *'."
@@ -231,7 +231,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.CreateApplicationPresignedUrlRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "CreateApplicationPresignedUrl");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "CreateApplicationPresignedUrl");
             try
             {
                 return client.CreateApplicationPresignedUrlAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

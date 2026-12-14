@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Add", "KINA2ApplicationReferenceDataSource", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 AddApplicationReferenceDataSource API operation.", Operation = new[] {"AddApplicationReferenceDataSource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics AddApplicationReferenceDataSource API operation.", Operation = new[] {"AddApplicationReferenceDataSource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse object containing multiple properties."
     )]
@@ -238,7 +238,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.AddApplicationReferenceDataSourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "AddApplicationReferenceDataSource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "AddApplicationReferenceDataSource");
             try
             {
                 return client.AddApplicationReferenceDataSourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

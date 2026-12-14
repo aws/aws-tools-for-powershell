@@ -499,6 +499,50 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Int32? StoppingCondition_MaxWaitTimeInSecond { get; set; }
         #endregion
         
+        #region Parameter DetailedObservabilityConfig_DcgmMetrics_MetricLevel
+        /// <summary>
+        /// <para>
+        /// <para>The level of NVIDIA GPU metrics to collect. Valid values:</para><ul><li><para><c>DISABLED</c>: Don't collect NVIDIA GPU metrics.</para></li><li><para><c>BASIC</c>: Collect the basic set of NVIDIA GPU metrics.</para></li><li><para><c>ADVANCED</c>: Collect the basic set and additional NVIDIA GPU metrics.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.DcgmMetricLevel")]
+        public Amazon.SageMaker.DcgmMetricLevel DetailedObservabilityConfig_DcgmMetrics_MetricLevel { get; set; }
+        #endregion
+        
+        #region Parameter DetailedObservabilityConfig_HostMetrics_MetricLevel
+        /// <summary>
+        /// <para>
+        /// <para>The level of host metrics to collect. Valid values:</para><ul><li><para><c>DISABLED</c>: Don't collect host metrics.</para></li><li><para><c>BASIC</c>: Collect CPU, memory, and disk I/O metrics.</para></li><li><para><c>ADVANCED</c>: Collect the basic set and additional host metrics.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.HostMetricLevel")]
+        public Amazon.SageMaker.HostMetricLevel DetailedObservabilityConfig_HostMetrics_MetricLevel { get; set; }
+        #endregion
+        
+        #region Parameter DetailedObservabilityConfig_NcclMetrics_MetricLevel
+        /// <summary>
+        /// <para>
+        /// <para>Whether to collect NCCL metrics. Valid values:</para><ul><li><para><c>DISABLED</c>: Don't collect NCCL metrics.</para></li><li><para><c>ENABLED</c>: Collect NCCL metrics.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.NcclMetricLevel")]
+        public Amazon.SageMaker.NcclMetricLevel DetailedObservabilityConfig_NcclMetrics_MetricLevel { get; set; }
+        #endregion
+        
+        #region Parameter DetailedObservabilityConfig_NetworkMetrics_MetricLevel
+        /// <summary>
+        /// <para>
+        /// <para>Whether to collect EFA network metrics. Valid values:</para><ul><li><para><c>DISABLED</c>: Don't collect EFA network metrics.</para></li><li><para><c>ENABLED</c>: Collect EFA network metrics.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SageMaker.NetworkMetricLevel")]
+        public Amazon.SageMaker.NetworkMetricLevel DetailedObservabilityConfig_NetworkMetrics_MetricLevel { get; set; }
+        #endregion
+        
         #region Parameter MlflowConfig_MlflowExperimentName
         /// <summary>
         /// <para>
@@ -901,6 +945,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 context.DebugRuleConfiguration = new List<Amazon.SageMaker.Model.DebugRuleConfiguration>(this.DebugRuleConfiguration);
             }
+            context.DetailedObservabilityConfig_DcgmMetrics_MetricLevel = this.DetailedObservabilityConfig_DcgmMetrics_MetricLevel;
+            context.DetailedObservabilityConfig_HostMetrics_MetricLevel = this.DetailedObservabilityConfig_HostMetrics_MetricLevel;
+            context.DetailedObservabilityConfig_NcclMetrics_MetricLevel = this.DetailedObservabilityConfig_NcclMetrics_MetricLevel;
+            context.DetailedObservabilityConfig_NetworkMetrics_MetricLevel = this.DetailedObservabilityConfig_NetworkMetrics_MetricLevel;
             context.EnableInterContainerTrafficEncryption = this.EnableInterContainerTrafficEncryption;
             context.EnableManagedSpotTraining = this.EnableManagedSpotTraining;
             context.EnableNetworkIsolation = this.EnableNetworkIsolation;
@@ -1100,6 +1148,115 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (cmdletContext.DebugRuleConfiguration != null)
             {
                 request.DebugRuleConfigurations = cmdletContext.DebugRuleConfiguration;
+            }
+            
+             // populate DetailedObservabilityConfig
+            var requestDetailedObservabilityConfigIsNull = true;
+            request.DetailedObservabilityConfig = new Amazon.SageMaker.Model.DetailedObservabilityConfig();
+            Amazon.SageMaker.Model.DcgmMetrics requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics = null;
+            
+             // populate DcgmMetrics
+            var requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetricsIsNull = true;
+            requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics = new Amazon.SageMaker.Model.DcgmMetrics();
+            Amazon.SageMaker.DcgmMetricLevel requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics_detailedObservabilityConfig_DcgmMetrics_MetricLevel = null;
+            if (cmdletContext.DetailedObservabilityConfig_DcgmMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics_detailedObservabilityConfig_DcgmMetrics_MetricLevel = cmdletContext.DetailedObservabilityConfig_DcgmMetrics_MetricLevel;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics_detailedObservabilityConfig_DcgmMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics.MetricLevel = requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics_detailedObservabilityConfig_DcgmMetrics_MetricLevel;
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetricsIsNull = false;
+            }
+             // determine if requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics should be set to null
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetricsIsNull)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics = null;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics != null)
+            {
+                request.DetailedObservabilityConfig.DcgmMetrics = requestDetailedObservabilityConfig_detailedObservabilityConfig_DcgmMetrics;
+                requestDetailedObservabilityConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.HostMetrics requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics = null;
+            
+             // populate HostMetrics
+            var requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetricsIsNull = true;
+            requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics = new Amazon.SageMaker.Model.HostMetrics();
+            Amazon.SageMaker.HostMetricLevel requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics_detailedObservabilityConfig_HostMetrics_MetricLevel = null;
+            if (cmdletContext.DetailedObservabilityConfig_HostMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics_detailedObservabilityConfig_HostMetrics_MetricLevel = cmdletContext.DetailedObservabilityConfig_HostMetrics_MetricLevel;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics_detailedObservabilityConfig_HostMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics.MetricLevel = requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics_detailedObservabilityConfig_HostMetrics_MetricLevel;
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetricsIsNull = false;
+            }
+             // determine if requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics should be set to null
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetricsIsNull)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics = null;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics != null)
+            {
+                request.DetailedObservabilityConfig.HostMetrics = requestDetailedObservabilityConfig_detailedObservabilityConfig_HostMetrics;
+                requestDetailedObservabilityConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.NcclMetrics requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics = null;
+            
+             // populate NcclMetrics
+            var requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetricsIsNull = true;
+            requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics = new Amazon.SageMaker.Model.NcclMetrics();
+            Amazon.SageMaker.NcclMetricLevel requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics_detailedObservabilityConfig_NcclMetrics_MetricLevel = null;
+            if (cmdletContext.DetailedObservabilityConfig_NcclMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics_detailedObservabilityConfig_NcclMetrics_MetricLevel = cmdletContext.DetailedObservabilityConfig_NcclMetrics_MetricLevel;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics_detailedObservabilityConfig_NcclMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics.MetricLevel = requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics_detailedObservabilityConfig_NcclMetrics_MetricLevel;
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetricsIsNull = false;
+            }
+             // determine if requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics should be set to null
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetricsIsNull)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics = null;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics != null)
+            {
+                request.DetailedObservabilityConfig.NcclMetrics = requestDetailedObservabilityConfig_detailedObservabilityConfig_NcclMetrics;
+                requestDetailedObservabilityConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.NetworkMetrics requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics = null;
+            
+             // populate NetworkMetrics
+            var requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetricsIsNull = true;
+            requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics = new Amazon.SageMaker.Model.NetworkMetrics();
+            Amazon.SageMaker.NetworkMetricLevel requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics_detailedObservabilityConfig_NetworkMetrics_MetricLevel = null;
+            if (cmdletContext.DetailedObservabilityConfig_NetworkMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics_detailedObservabilityConfig_NetworkMetrics_MetricLevel = cmdletContext.DetailedObservabilityConfig_NetworkMetrics_MetricLevel;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics_detailedObservabilityConfig_NetworkMetrics_MetricLevel != null)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics.MetricLevel = requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics_detailedObservabilityConfig_NetworkMetrics_MetricLevel;
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetricsIsNull = false;
+            }
+             // determine if requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics should be set to null
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetricsIsNull)
+            {
+                requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics = null;
+            }
+            if (requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics != null)
+            {
+                request.DetailedObservabilityConfig.NetworkMetrics = requestDetailedObservabilityConfig_detailedObservabilityConfig_NetworkMetrics;
+                requestDetailedObservabilityConfigIsNull = false;
+            }
+             // determine if request.DetailedObservabilityConfig should be set to null
+            if (requestDetailedObservabilityConfigIsNull)
+            {
+                request.DetailedObservabilityConfig = null;
             }
             if (cmdletContext.EnableInterContainerTrafficEncryption != null)
             {
@@ -1640,6 +1797,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public System.String DebugHookConfig_LocalPath { get; set; }
             public System.String DebugHookConfig_S3OutputPath { get; set; }
             public List<Amazon.SageMaker.Model.DebugRuleConfiguration> DebugRuleConfiguration { get; set; }
+            public Amazon.SageMaker.DcgmMetricLevel DetailedObservabilityConfig_DcgmMetrics_MetricLevel { get; set; }
+            public Amazon.SageMaker.HostMetricLevel DetailedObservabilityConfig_HostMetrics_MetricLevel { get; set; }
+            public Amazon.SageMaker.NcclMetricLevel DetailedObservabilityConfig_NcclMetrics_MetricLevel { get; set; }
+            public Amazon.SageMaker.NetworkMetricLevel DetailedObservabilityConfig_NetworkMetrics_MetricLevel { get; set; }
             public System.Boolean? EnableInterContainerTrafficEncryption { get; set; }
             public System.Boolean? EnableManagedSpotTraining { get; set; }
             public System.Boolean? EnableNetworkIsolation { get; set; }

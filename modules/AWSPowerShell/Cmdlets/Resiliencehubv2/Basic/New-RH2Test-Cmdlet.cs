@@ -152,6 +152,19 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         public System.String TestTemplateArn { get; set; }
         #endregion
         
+        #region Parameter TestTemplateVersion
+        /// <summary>
+        /// <para>
+        /// <para>The version of a custom test template to create the test from. If you don't specify
+        /// a version, the test uses the latest version. Member accounts can use only the latest
+        /// version of a shared test template, and recommended test templates have only version
+        /// 1.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String TestTemplateVersion { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The default value is 'Test'.
@@ -240,6 +253,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
                 WriteWarning("You are passing $null as a value for parameter TestTemplateArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.TestTemplateVersion = this.TestTemplateVersion;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -315,6 +329,10 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             {
                 request.TestTemplateArn = cmdletContext.TestTemplateArn;
             }
+            if (cmdletContext.TestTemplateVersion != null)
+            {
+                request.TestTemplateVersion = cmdletContext.TestTemplateVersion;
+            }
             
             CmdletOutput output;
             
@@ -378,6 +396,7 @@ namespace Amazon.PowerShell.Cmdlets.RH2
             public System.String ServiceArn { get; set; }
             public List<Amazon.Resiliencehubv2.Model.StopCondition> StopCondition { get; set; }
             public System.String TestTemplateArn { get; set; }
+            public System.String TestTemplateVersion { get; set; }
             public System.Func<Amazon.Resiliencehubv2.Model.CreateTestResponse, NewRH2TestCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Test;
         }

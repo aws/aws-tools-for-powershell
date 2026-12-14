@@ -40,7 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Get", "KINA2SnapshotOperationDetail")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.SnapshotOperationInfoDetails")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DescribeSnapshotOperation API operation.", Operation = new[] {"DescribeSnapshotOperation"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DescribeSnapshotOperation API operation.", Operation = new[] {"DescribeSnapshotOperation"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.SnapshotOperationInfoDetails or Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.SnapshotOperationInfoDetails object.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationResponse) can be returned by specifying '-Select *'."
@@ -188,7 +188,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DescribeSnapshotOperationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DescribeSnapshotOperation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DescribeSnapshotOperation");
             try
             {
                 return client.DescribeSnapshotOperationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

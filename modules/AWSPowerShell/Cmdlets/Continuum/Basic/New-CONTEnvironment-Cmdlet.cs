@@ -49,9 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_Network_AllowedDomain
         /// <summary>
         /// <para>
-        /// Domains that an environment's agent execution
-        /// may contact.
-        /// <para />
+        /// <para>The allowed Domains.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -67,8 +65,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode
         /// <summary>
         /// <para>
-        /// Which findings Continuum pursues, by the severity
-        /// reported when the finding is created. Defaults to COMPREHENSIVE.
+        /// <para>Which findings Continuum pursues, by the severity reported when the finding is created.
+        /// Defaults to COMPREHENSIVE.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -76,11 +74,59 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         public Amazon.Continuum.FocusMode Configuration_CodeConfiguration_EnvironmentConfiguration_FocusMode { get; set; }
         #endregion
         
+        #region Parameter Configuration_PentestConfiguration_AwsResources_IamRole
+        /// <summary>
+        /// <para>
+        /// <para>IAM role ARNs. The caller must have <c>iam:PassRole</c> permission for every role
+        /// supplied.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_IamRoles")]
+        public System.String[] Configuration_PentestConfiguration_AwsResources_IamRole { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn
+        /// <summary>
+        /// <para>
+        /// <para>Lambda function ARNs used to retrieve tester credentials for pentests.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_LambdaFunctionArns")]
+        public System.String[] Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_PentestConfiguration_AwsResources_LogGroup
+        /// <summary>
+        /// <para>
+        /// <para>CloudWatch log group ARNs.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_LogGroups")]
+        public System.String[] Configuration_PentestConfiguration_AwsResources_LogGroup { get; set; }
+        #endregion
+        
         #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_IssueBudget_MaxIssuesPerScan
         /// <summary>
         /// <para>
-        /// Maximum new issues per scan, 1 to 1000.
-        /// 0 removes the cap.
+        /// <para>Maximum new issues per scan, 1 to 1000. 0 removes the cap.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -90,7 +136,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Name
         /// <summary>
         /// <para>
-        /// The customer-visible name of the environment.
+        /// <para>The name of the resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -107,8 +153,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_PatchCreationPolicy
         /// <summary>
         /// <para>
-        /// Whether Continuum creates a patch
-        /// for a proposed remediation. Defaults to DISABLED.
+        /// <para>The patch Creation Policy.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -119,9 +164,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Configuration_CodeConfiguration_SourceConfiguration_RepositorySource
         /// <summary>
         /// <para>
-        /// Explicit repository selections from
-        /// previously-created integrations.
-        /// <para />
+        /// <para>The repository Sources.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -134,11 +177,26 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         public Amazon.Continuum.Model.EnvironmentRepositorySource[] Configuration_CodeConfiguration_SourceConfiguration_RepositorySource { get; set; }
         #endregion
         
+        #region Parameter Configuration_PentestConfiguration_AwsResources_S3Bucket
+        /// <summary>
+        /// <para>
+        /// <para>S3 bucket ARNs.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_S3Buckets")]
+        public System.String[] Configuration_PentestConfiguration_AwsResources_S3Bucket { get; set; }
+        #endregion
+        
         #region Parameter Configuration_CodeConfiguration_SourceConfiguration_S3Source
         /// <summary>
         /// <para>
-        /// S3 sources backed by previously-created S3 integrations.
-        /// <para />
+        /// <para>The s3 Sources.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -154,13 +212,77 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency
         /// <summary>
         /// <para>
-        /// Recurring scan interval: P1D (1 day), P2D
-        /// (2 days), or P7D (7 days). PT0H disables recurring scans. Defaults to P1D when creating
-        /// an environment.
+        /// <para>The scan Frequency.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_PentestConfiguration_AwsResources_SecretArn
+        /// <summary>
+        /// <para>
+        /// <para>SecretsManager secret ARNs used to store tester credentials for pentests.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_SecretArns")]
+        public System.String[] Configuration_PentestConfiguration_AwsResources_SecretArn { get; set; }
+        #endregion
+        
+        #region Parameter Tag
+        /// <summary>
+        /// <para>
+        /// Tags to add to the environment when it is created.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Tags")]
+        public System.Collections.Hashtable Tag { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_PentestConfiguration_TargetDomainId
+        /// <summary>
+        /// <para>
+        /// <para>List of target domain IDs that can be used in pentests. Each ID names a target domain
+        /// in the caller's account, with the ARN <c>arn:{partition}:continuum:{region}:{account}:pentest-target-domain/{targetDomainId}</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_TargetDomainIds")]
+        public System.String[] Configuration_PentestConfiguration_TargetDomainId { get; set; }
+        #endregion
+        
+        #region Parameter Configuration_PentestConfiguration_AwsResources_Vpc
+        /// <summary>
+        /// <para>
+        /// <para>VPC configurations.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Configuration_PentestConfiguration_AwsResources_Vpcs")]
+        public Amazon.Continuum.Model.PentestVpc[] Configuration_PentestConfiguration_AwsResources_Vpc { get; set; }
         #endregion
         
         #region Parameter Select
@@ -225,6 +347,34 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             {
                 context.Configuration_CodeConfiguration_SourceConfiguration_S3Source = new List<Amazon.Continuum.Model.EnvironmentS3IntegrationSource>(this.Configuration_CodeConfiguration_SourceConfiguration_S3Source);
             }
+            if (this.Configuration_PentestConfiguration_AwsResources_IamRole != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_IamRole = new List<System.String>(this.Configuration_PentestConfiguration_AwsResources_IamRole);
+            }
+            if (this.Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn = new List<System.String>(this.Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn);
+            }
+            if (this.Configuration_PentestConfiguration_AwsResources_LogGroup != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_LogGroup = new List<System.String>(this.Configuration_PentestConfiguration_AwsResources_LogGroup);
+            }
+            if (this.Configuration_PentestConfiguration_AwsResources_S3Bucket != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_S3Bucket = new List<System.String>(this.Configuration_PentestConfiguration_AwsResources_S3Bucket);
+            }
+            if (this.Configuration_PentestConfiguration_AwsResources_SecretArn != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_SecretArn = new List<System.String>(this.Configuration_PentestConfiguration_AwsResources_SecretArn);
+            }
+            if (this.Configuration_PentestConfiguration_AwsResources_Vpc != null)
+            {
+                context.Configuration_PentestConfiguration_AwsResources_Vpc = new List<Amazon.Continuum.Model.PentestVpc>(this.Configuration_PentestConfiguration_AwsResources_Vpc);
+            }
+            if (this.Configuration_PentestConfiguration_TargetDomainId != null)
+            {
+                context.Configuration_PentestConfiguration_TargetDomainId = new List<System.String>(this.Configuration_PentestConfiguration_TargetDomainId);
+            }
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -232,6 +382,14 @@ namespace Amazon.PowerShell.Cmdlets.CONT
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.Tag != null)
+            {
+                context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.Tag.Keys)
+                {
+                    context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
+                }
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -397,6 +555,106 @@ namespace Amazon.PowerShell.Cmdlets.CONT
                 request.Configuration.CodeConfiguration = requestConfiguration_configuration_CodeConfiguration;
                 requestConfigurationIsNull = false;
             }
+            Amazon.Continuum.Model.PentestConfigurationInput requestConfiguration_configuration_PentestConfiguration = null;
+            
+             // populate PentestConfiguration
+            var requestConfiguration_configuration_PentestConfigurationIsNull = true;
+            requestConfiguration_configuration_PentestConfiguration = new Amazon.Continuum.Model.PentestConfigurationInput();
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_TargetDomainId = null;
+            if (cmdletContext.Configuration_PentestConfiguration_TargetDomainId != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_TargetDomainId = cmdletContext.Configuration_PentestConfiguration_TargetDomainId;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_TargetDomainId != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration.TargetDomainIds = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_TargetDomainId;
+                requestConfiguration_configuration_PentestConfigurationIsNull = false;
+            }
+            Amazon.Continuum.Model.PentestAwsResources requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources = null;
+            
+             // populate AwsResources
+            var requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = true;
+            requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources = new Amazon.Continuum.Model.PentestAwsResources();
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_IamRole = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_IamRole != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_IamRole = cmdletContext.Configuration_PentestConfiguration_AwsResources_IamRole;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_IamRole != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.IamRoles = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_IamRole;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LambdaFunctionArn = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LambdaFunctionArn = cmdletContext.Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LambdaFunctionArn != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.LambdaFunctionArns = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LambdaFunctionArn;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LogGroup = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_LogGroup != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LogGroup = cmdletContext.Configuration_PentestConfiguration_AwsResources_LogGroup;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LogGroup != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.LogGroups = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_LogGroup;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_S3Bucket = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_S3Bucket != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_S3Bucket = cmdletContext.Configuration_PentestConfiguration_AwsResources_S3Bucket;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_S3Bucket != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.S3Buckets = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_S3Bucket;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+            List<System.String> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_SecretArn = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_SecretArn != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_SecretArn = cmdletContext.Configuration_PentestConfiguration_AwsResources_SecretArn;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_SecretArn != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.SecretArns = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_SecretArn;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+            List<Amazon.Continuum.Model.PentestVpc> requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_Vpc = null;
+            if (cmdletContext.Configuration_PentestConfiguration_AwsResources_Vpc != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_Vpc = cmdletContext.Configuration_PentestConfiguration_AwsResources_Vpc;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_Vpc != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources.Vpcs = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources_configuration_PentestConfiguration_AwsResources_Vpc;
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources should be set to null
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResourcesIsNull)
+            {
+                requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources = null;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources != null)
+            {
+                requestConfiguration_configuration_PentestConfiguration.AwsResources = requestConfiguration_configuration_PentestConfiguration_configuration_PentestConfiguration_AwsResources;
+                requestConfiguration_configuration_PentestConfigurationIsNull = false;
+            }
+             // determine if requestConfiguration_configuration_PentestConfiguration should be set to null
+            if (requestConfiguration_configuration_PentestConfigurationIsNull)
+            {
+                requestConfiguration_configuration_PentestConfiguration = null;
+            }
+            if (requestConfiguration_configuration_PentestConfiguration != null)
+            {
+                request.Configuration.PentestConfiguration = requestConfiguration_configuration_PentestConfiguration;
+                requestConfigurationIsNull = false;
+            }
              // determine if request.Configuration should be set to null
             if (requestConfigurationIsNull)
             {
@@ -405,6 +663,10 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             if (cmdletContext.Name != null)
             {
                 request.Name = cmdletContext.Name;
+            }
+            if (cmdletContext.Tag != null)
+            {
+                request.Tags = cmdletContext.Tag;
             }
             
             CmdletOutput output;
@@ -468,7 +730,15 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             public System.String Configuration_CodeConfiguration_EnvironmentConfiguration_ScanFrequency { get; set; }
             public List<Amazon.Continuum.Model.EnvironmentRepositorySource> Configuration_CodeConfiguration_SourceConfiguration_RepositorySource { get; set; }
             public List<Amazon.Continuum.Model.EnvironmentS3IntegrationSource> Configuration_CodeConfiguration_SourceConfiguration_S3Source { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_AwsResources_IamRole { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_AwsResources_LogGroup { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_AwsResources_S3Bucket { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_AwsResources_SecretArn { get; set; }
+            public List<Amazon.Continuum.Model.PentestVpc> Configuration_PentestConfiguration_AwsResources_Vpc { get; set; }
+            public List<System.String> Configuration_PentestConfiguration_TargetDomainId { get; set; }
             public System.String Name { get; set; }
+            public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.Continuum.Model.CreateEnvironmentResponse, NewCONTEnvironmentCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// The ARN of a resource in the caller's account.
+        /// <para>The Amazon Resource Name (ARN) of the resource.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -64,8 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ExpectedRevisionId
         /// <summary>
         /// <para>
-        /// Optional optimistic-concurrency token
-        /// for the currently observed policy.
+        /// <para>The identifier of the expected Revision.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -75,10 +74,9 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Policy
         /// <summary>
         /// <para>
-        /// Omit or supply an empty Statement array to clear
-        /// resource-policy grants and store the canonical empty-statement policy. Cross-account
-        /// access is denied; same-account access remains subject to identity policies. Use an
-        /// explicit Deny statement to deny same-account principals too.
+        /// <para>The resource policy document to attach.</para><para>The following example policy allows the specified AWS account (the environment account)
+        /// to call <c>continuum:GetCollectorDataAccessAuthorization</c> on the collector identified
+        /// by the resource ARN. This authorizes cross-account collector data access.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

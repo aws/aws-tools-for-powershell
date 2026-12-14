@@ -1,4 +1,78 @@
-﻿### 5.0.356 (2026-12-10 20:04Z)
+﻿### 5.0.357 (2026-12-14 20:08Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.23.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Route 53
+    * [Breaking Change] Modified cmdlet Get-R53HostedZonesByVPC: the type of parameter MaxItem changed from System.String to System.Int32; added parameter NoAutoIteration.
+  * Amazon SageMaker Service
+    * Modified cmdlet New-SMTrainingJob: added parameters DetailedObservabilityConfig_DcgmMetrics_MetricLevel, DetailedObservabilityConfig_HostMetrics_MetricLevel, DetailedObservabilityConfig_NcclMetrics_MetricLevel and DetailedObservabilityConfig_NetworkMetrics_MetricLevel.
+  * Amazon VPC Lattice
+    * Modified cmdlet New-VPCLService: added parameter MaxRequestDurationSecond.
+    * Modified cmdlet Update-VPCLService: added parameter MaxRequestDurationSecond.
+  * AWS Continuum
+    * Added cmdlet Confirm-CONTTargetDomain leveraging the VerifyTargetDomain service API.
+    * Added cmdlet Get-CONTPentestActorMessageList leveraging the ListPentestActorMessages service API.
+    * Added cmdlet Get-CONTPentestBatch leveraging the BatchGetPentests service API.
+    * Added cmdlet Get-CONTPentestDiscoveredEndpointList leveraging the ListPentestDiscoveredEndpoints service API.
+    * Added cmdlet Get-CONTPentestFindingBatch leveraging the BatchGetPentestFindings service API.
+    * Added cmdlet Get-CONTPentestFindingList leveraging the ListPentestFindings service API.
+    * Added cmdlet Get-CONTPentestIntegratedResourceList leveraging the ListPentestIntegratedResources service API.
+    * Added cmdlet Get-CONTPentestJobBatch leveraging the BatchGetPentestJobs service API.
+    * Added cmdlet Get-CONTPentestJobList leveraging the ListPentestJobs service API.
+    * Added cmdlet Get-CONTPentestJobTaskBatch leveraging the BatchGetPentestJobTasks service API.
+    * Added cmdlet Get-CONTPentestJobTaskList leveraging the ListPentestJobTasks service API.
+    * Added cmdlet Get-CONTPentestList leveraging the ListPentests service API.
+    * Added cmdlet Get-CONTPentestThreatBatch leveraging the BatchGetPentestThreats service API.
+    * Added cmdlet Get-CONTPentestThreatList leveraging the ListPentestThreats service API.
+    * Added cmdlet Get-CONTPentestThreatModelRunBatch leveraging the BatchGetPentestThreatModelRuns service API.
+    * Added cmdlet Get-CONTPentestThreatModelRunList leveraging the ListPentestThreatModelRuns service API.
+    * Added cmdlet Get-CONTTargetDomainBatch leveraging the BatchGetTargetDomains service API.
+    * Added cmdlet Get-CONTTargetDomainList leveraging the ListTargetDomains service API.
+    * Added cmdlet New-CONTPentest leveraging the CreatePentest service API.
+    * Added cmdlet New-CONTTargetDomain leveraging the CreateTargetDomain service API.
+    * Added cmdlet Remove-CONTPentestBatch leveraging the BatchDeletePentests service API.
+    * Added cmdlet Remove-CONTTargetDomain leveraging the DeleteTargetDomain service API.
+    * Added cmdlet Start-CONTPentestCodeRemediation leveraging the StartPentestCodeRemediation service API.
+    * Added cmdlet Start-CONTPentestJob leveraging the StartPentestJob service API.
+    * Added cmdlet Start-CONTPentestThreatModelRun leveraging the StartPentestThreatModelRun service API.
+    * Added cmdlet Stop-CONTPentestJob leveraging the StopPentestJob service API.
+    * Added cmdlet Stop-CONTPentestThreatModelRun leveraging the StopPentestThreatModelRun service API.
+    * Added cmdlet Update-CONTPentest leveraging the UpdatePentest service API.
+    * Added cmdlet Update-CONTPentestFinding leveraging the UpdatePentestFinding service API.
+    * Added cmdlet Update-CONTPentestIntegratedResource leveraging the UpdatePentestIntegratedResources service API.
+    * Added cmdlet Update-CONTTargetDomain leveraging the UpdateTargetDomain service API.
+    * Modified cmdlet New-CONTCollector: added parameter Tag.
+    * Modified cmdlet New-CONTEnvironment: added parameters Configuration_PentestConfiguration_AwsResources_IamRole, Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn, Configuration_PentestConfiguration_AwsResources_LogGroup, Configuration_PentestConfiguration_AwsResources_S3Bucket, Configuration_PentestConfiguration_AwsResources_SecretArn, Configuration_PentestConfiguration_AwsResources_Vpc, Configuration_PentestConfiguration_TargetDomainId and Tag.
+    * Modified cmdlet Update-CONTEnvironment: added parameters Configuration_PentestConfiguration_AwsResources_IamRole, Configuration_PentestConfiguration_AwsResources_LambdaFunctionArn, Configuration_PentestConfiguration_AwsResources_LogGroup, Configuration_PentestConfiguration_AwsResources_S3Bucket, Configuration_PentestConfiguration_AwsResources_SecretArn, Configuration_PentestConfiguration_AwsResources_Vpc and Configuration_PentestConfiguration_TargetDomainId.
+  * AWS Resilience Hub V2
+    * Added cmdlet Get-RH2TestTemplateVersionList leveraging the ListTestTemplateVersions service API.
+    * Added cmdlet New-RH2TestTemplate leveraging the CreateTestTemplate service API.
+    * Added cmdlet New-RH2TestTemplateVersion leveraging the CreateTestTemplateVersion service API.
+    * Added cmdlet Remove-RH2TestTemplate leveraging the DeleteTestTemplate service API.
+    * Added cmdlet Update-RH2TestTemplate leveraging the UpdateTestTemplate service API.
+    * Modified cmdlet Get-RH2TestTemplate: added parameter TestTemplateVersion.
+    * Modified cmdlet Get-RH2TestTemplateList: added parameter Source.
+    * Modified cmdlet New-RH2Report: added parameter TestRunId.
+    * Modified cmdlet New-RH2Test: added parameter TestTemplateVersion.
+    * Modified cmdlet Update-RH2Test: added parameter TestTemplateVersion.
+  * AWSDeadlineCloud
+    * Modified cmdlet New-ADCFleet: added parameter Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region.
+    * Modified cmdlet New-ADCQueue: added parameter JobAttachmentSettings_MultiRegionSettings_Region.
+    * Modified cmdlet Update-ADCFleet: added parameter Configuration_ServiceManagedEc2_MultiRegionConfiguration_RegionSelection_Region.
+    * Modified cmdlet Update-ADCQueue: added parameter JobAttachmentSettings_MultiRegionSettings_Region.
+  * CloudWatch Observability Admin Service
+    * Modified cmdlet New-CWOADMNTelemetryRule: added parameter Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification.
+    * Modified cmdlet New-CWOADMNTelemetryRuleForOrganization: added parameter Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification.
+    * Modified cmdlet Update-CWOADMNTelemetryRule: added parameter Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification.
+    * Modified cmdlet Update-CWOADMNTelemetryRuleForOrganization: added parameter Rule_DestinationConfiguration_VPCFlowLogParameters_TagFieldSpecification.
+  * Inspector Scan
+    * Modified cmdlet Invoke-ISCANSbomScan: added parameters ScanDuplicate, Truncated and UseVendorAdvisory.
+  * Payment Cryptography Data Plane
+    * Modified cmdlet Convert-PAYCDPinData: added parameters IncomingZkaAttributes_RandomValue and OutgoingZkaAttributes_RandomValue.
+    * Modified cmdlet New-PAYCDMac: added parameters GenerationAttributes_ZkaGenerate_Algorithm, GenerationAttributes_ZkaGenerate_RandomValue, GenerationAttributes_ZkaVerify_Algorithm and GenerationAttributes_ZkaVerify_RandomValue.
+    * Modified cmdlet Protect-PAYCDData: added parameters EncryptionAttributes_ZkaDecrypt_InitializationVector, EncryptionAttributes_ZkaDecrypt_Mode, EncryptionAttributes_ZkaDecrypt_RandomValue, EncryptionAttributes_ZkaEncrypt_InitializationVector, EncryptionAttributes_ZkaEncrypt_Mode and EncryptionAttributes_ZkaEncrypt_RandomValue.
+    * Modified cmdlet Test-PAYCDMac: added parameters VerificationAttributes_ZkaGenerate_Algorithm, VerificationAttributes_ZkaGenerate_RandomValue, VerificationAttributes_ZkaVerify_Algorithm and VerificationAttributes_ZkaVerify_RandomValue.
+    * Modified cmdlet Unprotect-PAYCDData: added parameters DecryptionAttributes_ZkaDecrypt_InitializationVector, DecryptionAttributes_ZkaDecrypt_Mode, DecryptionAttributes_ZkaDecrypt_RandomValue, DecryptionAttributes_ZkaEncrypt_InitializationVector, DecryptionAttributes_ZkaEncrypt_Mode and DecryptionAttributes_ZkaEncrypt_RandomValue.
+
+### 5.0.356 (2026-12-10 20:04Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.22.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * [Breaking Change] Removed support for Amazon Lookout for Equipment
   * [Breaking Change] Removed support for AWS Proton

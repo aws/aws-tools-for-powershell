@@ -55,6 +55,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateTestTemplate" OutputProperty="TestTemplate" Verb="New" Noun="TestTemplate" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateTestTemplateVersion" OutputProperty="TestTemplate" Verb="New" Noun="TestTemplateVersion" ShouldProcessTarget="TestTemplateArn" PipelineParameter="TestTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateUserJourney" OutputProperty="UserJourney" Verb="New" Noun="UserJourney" ShouldProcessTarget="Name,SystemArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -92,6 +100,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteTestSources" Verb="Remove" Noun="TestSource" ShouldProcessTarget="TestId,ServiceArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteTestTemplate" OutputProperty="TestTemplateArn" Verb="Remove" Noun="TestTemplate" ShouldProcessTarget="TestTemplateArn" PipelineParameter="TestTemplateArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -255,6 +267,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListTestTemplateVersions" OutputProperty="TestTemplateVersions" Verb="Get" Noun="TestTemplateVersionList" PipelineParameter="TestTemplateArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListUserJourneys" OutputProperty="UserJourneySummaries" Verb="Get" Noun="UserJourneyList" PipelineParameter="SystemArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -320,6 +336,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateTest" OutputProperty="Test" Verb="Update" Noun="Test" ShouldProcessTarget="TestId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateTestTemplate" OutputProperty="TestTemplate" Verb="Update" Noun="TestTemplate" ShouldProcessTarget="TestTemplateArn" PipelineParameter="TestTemplateArn" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

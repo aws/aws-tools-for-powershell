@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Get", "KINA2ApplicationSnapshot")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.SnapshotDetails")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 DescribeApplicationSnapshot API operation.", Operation = new[] {"DescribeApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics DescribeApplicationSnapshot API operation.", Operation = new[] {"DescribeApplicationSnapshot"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.SnapshotDetails or Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.SnapshotDetails object.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotResponse) can be returned by specifying '-Select *'."
@@ -65,7 +65,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         #region Parameter SnapshotName
         /// <summary>
         /// <para>
-        /// <para>The identifier of an application snapshot. You can retrieve this value using .</para>
+        /// <para>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -182,7 +182,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.DescribeApplicationSnapshotRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "DescribeApplicationSnapshot");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "DescribeApplicationSnapshot");
             try
             {
                 return client.DescribeApplicationSnapshotAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

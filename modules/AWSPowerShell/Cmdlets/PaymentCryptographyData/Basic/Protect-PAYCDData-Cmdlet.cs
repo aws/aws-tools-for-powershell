@@ -31,7 +31,8 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
 {
     /// <summary>
     /// Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA),
-    /// or derived (DUKPT or EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
+    /// or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information,
+    /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
     /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
     /// 
     ///  
@@ -70,6 +71,10 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your
     /// account with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
     /// </para><para>
+    /// To encrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA)
+    /// key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+    /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+    /// </para><para>
     /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
@@ -81,7 +86,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Protect", "PAYCDData", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.PaymentCryptographyData.Model.EncryptDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data EncryptData API operation.", Operation = new[] {"EncryptData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.EncryptDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane EncryptData API operation.", Operation = new[] {"EncryptData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.EncryptDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.EncryptDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.EncryptDataResponse object containing multiple properties."
     )]
@@ -163,6 +168,28 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("EncryptionAttributes_Symmetric_InitializationVector")]
         public System.String Symmetric_InitializationVector { get; set; }
+        #endregion
+        
+        #region Parameter EncryptionAttributes_ZkaDecrypt_InitializationVector
+        /// <summary>
+        /// <para>
+        /// <para>An input used to provide the initial state. This value must be 16 hexadecimal characters.
+        /// If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EncryptionAttributes_ZkaDecrypt_InitializationVector { get; set; }
+        #endregion
+        
+        #region Parameter EncryptionAttributes_ZkaEncrypt_InitializationVector
+        /// <summary>
+        /// <para>
+        /// <para>An input used to provide the initial state. This value must be 16 hexadecimal characters.
+        /// If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EncryptionAttributes_ZkaEncrypt_InitializationVector { get; set; }
         #endregion
         
         #region Parameter DiffieHellmanSymmetricKey_KeyAlgorithm
@@ -297,6 +324,28 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         public Amazon.PaymentCryptographyData.EncryptionMode Symmetric_Mode { get; set; }
         #endregion
         
+        #region Parameter EncryptionAttributes_ZkaDecrypt_Mode
+        /// <summary>
+        /// <para>
+        /// <para>The block cipher method to use for decryption.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PaymentCryptographyData.ZkaEncryptionMode")]
+        public Amazon.PaymentCryptographyData.ZkaEncryptionMode EncryptionAttributes_ZkaDecrypt_Mode { get; set; }
+        #endregion
+        
+        #region Parameter EncryptionAttributes_ZkaEncrypt_Mode
+        /// <summary>
+        /// <para>
+        /// <para>The block cipher method to use for encryption.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PaymentCryptographyData.ZkaEncryptionMode")]
+        public Amazon.PaymentCryptographyData.ZkaEncryptionMode EncryptionAttributes_ZkaEncrypt_Mode { get; set; }
+        #endregion
+        
         #region Parameter Asymmetric_PaddingType
         /// <summary>
         /// <para>
@@ -375,6 +424,28 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("WrappedKey_WrappedKeyMaterial_DiffieHellmanSymmetricKey_PublicKeyCertificate")]
         public System.String DiffieHellmanSymmetricKey_PublicKeyCertificate { get; set; }
+        #endregion
+        
+        #region Parameter EncryptionAttributes_ZkaDecrypt_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>The random value that you receive from the encrypting party to derive the data session
+        /// key.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EncryptionAttributes_ZkaDecrypt_RandomValue { get; set; }
+        #endregion
+        
+        #region Parameter EncryptionAttributes_ZkaEncrypt_RandomValue
+        /// <summary>
+        /// <para>
+        /// <para>The random value to derive the data session key. If no value is provided, Amazon Web
+        /// Services Payment Cryptography generates one and returns it in the response.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EncryptionAttributes_ZkaEncrypt_RandomValue { get; set; }
         #endregion
         
         #region Parameter Emv_SessionDerivationData
@@ -476,6 +547,12 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             context.Symmetric_InitializationVector = this.Symmetric_InitializationVector;
             context.Symmetric_Mode = this.Symmetric_Mode;
             context.Symmetric_PaddingType = this.Symmetric_PaddingType;
+            context.EncryptionAttributes_ZkaDecrypt_InitializationVector = this.EncryptionAttributes_ZkaDecrypt_InitializationVector;
+            context.EncryptionAttributes_ZkaDecrypt_Mode = this.EncryptionAttributes_ZkaDecrypt_Mode;
+            context.EncryptionAttributes_ZkaDecrypt_RandomValue = this.EncryptionAttributes_ZkaDecrypt_RandomValue;
+            context.EncryptionAttributes_ZkaEncrypt_InitializationVector = this.EncryptionAttributes_ZkaEncrypt_InitializationVector;
+            context.EncryptionAttributes_ZkaEncrypt_Mode = this.EncryptionAttributes_ZkaEncrypt_Mode;
+            context.EncryptionAttributes_ZkaEncrypt_RandomValue = this.EncryptionAttributes_ZkaEncrypt_RandomValue;
             context.KeyIdentifier = this.KeyIdentifier;
             #if MODULAR
             if (this.KeyIdentifier == null && ParameterWasBound(nameof(this.KeyIdentifier)))
@@ -586,6 +663,96 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             if (requestEncryptionAttributes_encryptionAttributes_Symmetric != null)
             {
                 request.EncryptionAttributes.Symmetric = requestEncryptionAttributes_encryptionAttributes_Symmetric;
+                requestEncryptionAttributesIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.Model.ZkaDecryptAttributes requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt = null;
+            
+             // populate ZkaDecrypt
+            var requestEncryptionAttributes_encryptionAttributes_ZkaDecryptIsNull = true;
+            requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt = new Amazon.PaymentCryptographyData.Model.ZkaDecryptAttributes();
+            System.String requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_InitializationVector = null;
+            if (cmdletContext.EncryptionAttributes_ZkaDecrypt_InitializationVector != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_InitializationVector = cmdletContext.EncryptionAttributes_ZkaDecrypt_InitializationVector;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_InitializationVector != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt.InitializationVector = requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_InitializationVector;
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecryptIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.ZkaEncryptionMode requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_Mode = null;
+            if (cmdletContext.EncryptionAttributes_ZkaDecrypt_Mode != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_Mode = cmdletContext.EncryptionAttributes_ZkaDecrypt_Mode;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_Mode != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt.Mode = requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_Mode;
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecryptIsNull = false;
+            }
+            System.String requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_RandomValue = null;
+            if (cmdletContext.EncryptionAttributes_ZkaDecrypt_RandomValue != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_RandomValue = cmdletContext.EncryptionAttributes_ZkaDecrypt_RandomValue;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_RandomValue != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt.RandomValue = requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt_encryptionAttributes_ZkaDecrypt_RandomValue;
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecryptIsNull = false;
+            }
+             // determine if requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt should be set to null
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaDecryptIsNull)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt = null;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt != null)
+            {
+                request.EncryptionAttributes.ZkaDecrypt = requestEncryptionAttributes_encryptionAttributes_ZkaDecrypt;
+                requestEncryptionAttributesIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.Model.ZkaEncryptAttributes requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt = null;
+            
+             // populate ZkaEncrypt
+            var requestEncryptionAttributes_encryptionAttributes_ZkaEncryptIsNull = true;
+            requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt = new Amazon.PaymentCryptographyData.Model.ZkaEncryptAttributes();
+            System.String requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_InitializationVector = null;
+            if (cmdletContext.EncryptionAttributes_ZkaEncrypt_InitializationVector != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_InitializationVector = cmdletContext.EncryptionAttributes_ZkaEncrypt_InitializationVector;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_InitializationVector != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt.InitializationVector = requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_InitializationVector;
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncryptIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.ZkaEncryptionMode requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_Mode = null;
+            if (cmdletContext.EncryptionAttributes_ZkaEncrypt_Mode != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_Mode = cmdletContext.EncryptionAttributes_ZkaEncrypt_Mode;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_Mode != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt.Mode = requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_Mode;
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncryptIsNull = false;
+            }
+            System.String requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_RandomValue = null;
+            if (cmdletContext.EncryptionAttributes_ZkaEncrypt_RandomValue != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_RandomValue = cmdletContext.EncryptionAttributes_ZkaEncrypt_RandomValue;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_RandomValue != null)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt.RandomValue = requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt_encryptionAttributes_ZkaEncrypt_RandomValue;
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncryptIsNull = false;
+            }
+             // determine if requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt should be set to null
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaEncryptIsNull)
+            {
+                requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt = null;
+            }
+            if (requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt != null)
+            {
+                request.EncryptionAttributes.ZkaEncrypt = requestEncryptionAttributes_encryptionAttributes_ZkaEncrypt;
                 requestEncryptionAttributesIsNull = false;
             }
             Amazon.PaymentCryptographyData.Model.DukptEncryptionAttributes requestEncryptionAttributes_encryptionAttributes_Dukpt = null;
@@ -895,7 +1062,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.EncryptDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.EncryptDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "EncryptData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "EncryptData");
             try
             {
                 return client.EncryptDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();
@@ -930,6 +1097,12 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             public System.String Symmetric_InitializationVector { get; set; }
             public Amazon.PaymentCryptographyData.EncryptionMode Symmetric_Mode { get; set; }
             public Amazon.PaymentCryptographyData.PaddingType Symmetric_PaddingType { get; set; }
+            public System.String EncryptionAttributes_ZkaDecrypt_InitializationVector { get; set; }
+            public Amazon.PaymentCryptographyData.ZkaEncryptionMode EncryptionAttributes_ZkaDecrypt_Mode { get; set; }
+            public System.String EncryptionAttributes_ZkaDecrypt_RandomValue { get; set; }
+            public System.String EncryptionAttributes_ZkaEncrypt_InitializationVector { get; set; }
+            public Amazon.PaymentCryptographyData.ZkaEncryptionMode EncryptionAttributes_ZkaEncrypt_Mode { get; set; }
+            public System.String EncryptionAttributes_ZkaEncrypt_RandomValue { get; set; }
             public System.String KeyIdentifier { get; set; }
             public System.String PlainText { get; set; }
             public Amazon.PaymentCryptographyData.KeyCheckValueAlgorithm WrappedKey_KeyCheckValueAlgorithm { get; set; }

@@ -48,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorId
         /// <summary>
         /// <para>
-        /// The unique identifier of the Collector to
-        /// update.
+        /// <para>The identifier of the collector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -66,9 +65,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter KubernetesClusterRole_Set_ExternalId
         /// <summary>
         /// <para>
-        /// Optional external ID Continuum supplies when
-        /// assuming roleArn. This must match the role trust policy when configured and does not
-        /// replace the caller's iam:PassRole permission.
+        /// <para>The identifier of the external.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -78,7 +75,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter Name
         /// <summary>
         /// <para>
-        /// The new customer-visible name.
+        /// <para>The name of the resource.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -88,7 +85,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter KubernetesClusterRole_Remove
         /// <summary>
         /// <para>
-        /// Remove the configured role and external ID.
+        /// <para>The remove.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -98,7 +95,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter KubernetesClusterRole_Set_RoleArn
         /// <summary>
         /// <para>
-        /// IAM role the authenticated caller passes to Continuum.
+        /// <para>The Amazon Resource Name (ARN) of the role.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

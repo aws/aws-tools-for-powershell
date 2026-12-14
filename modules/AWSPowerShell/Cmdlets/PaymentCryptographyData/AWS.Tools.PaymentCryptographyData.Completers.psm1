@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service Payment Cryptography Data
+# Argument completions for service Payment Cryptography Data Plane
 
 
 $PAYCD_Completers = {
@@ -333,6 +333,30 @@ $PAYCD_Completers = {
             break
         }
 
+        # Amazon.PaymentCryptographyData.ZkaEncryptionMode
+        {
+            ($_ -eq "Unprotect-PAYCDData/DecryptionAttributes_ZkaDecrypt_Mode") -Or
+            ($_ -eq "Unprotect-PAYCDData/DecryptionAttributes_ZkaEncrypt_Mode") -Or
+            ($_ -eq "Protect-PAYCDData/EncryptionAttributes_ZkaDecrypt_Mode") -Or
+            ($_ -eq "Protect-PAYCDData/EncryptionAttributes_ZkaEncrypt_Mode")
+        }
+        {
+            $v = "CBC"
+            break
+        }
+
+        # Amazon.PaymentCryptographyData.ZkaMacAlgorithm
+        {
+            ($_ -eq "New-PAYCDMac/GenerationAttributes_ZkaGenerate_Algorithm") -Or
+            ($_ -eq "New-PAYCDMac/GenerationAttributes_ZkaVerify_Algorithm") -Or
+            ($_ -eq "Test-PAYCDMac/VerificationAttributes_ZkaGenerate_Algorithm") -Or
+            ($_ -eq "Test-PAYCDMac/VerificationAttributes_ZkaVerify_Algorithm")
+        }
+        {
+            $v = "ISO9797_ALGORITHM3"
+            break
+        }
+
 
     }
 
@@ -344,6 +368,8 @@ $PAYCD_Completers = {
 $PAYCD_map = @{
     "Amex_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")
     "Asymmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
+    "DecryptionAttributes_ZkaDecrypt_Mode"=@("Unprotect-PAYCDData")
+    "DecryptionAttributes_ZkaEncrypt_Mode"=@("Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyAlgorithm"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyDerivationFunction"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
     "DiffieHellmanSymmetricKey_KeyDerivationHashAlgorithm"=@("New-PAYCDPinData","Protect-PAYCDData","Test-PAYCDPinData","Unprotect-PAYCDData")
@@ -369,8 +395,12 @@ $PAYCD_map = @{
     "EmvCommon_PinBlockPaddingType"=@("New-PAYCDMacEmvPinChange")
     "EmvMac_MajorKeyDerivationMode"=@("New-PAYCDMac","Test-PAYCDMac")
     "EmvMac_SessionKeyDerivationMode"=@("New-PAYCDMac","Test-PAYCDMac")
+    "EncryptionAttributes_ZkaDecrypt_Mode"=@("Protect-PAYCDData")
+    "EncryptionAttributes_ZkaEncrypt_Mode"=@("Protect-PAYCDData")
     "EncryptionWrappedKey_KeyCheckValueAlgorithm"=@("New-PAYCDPinData","Test-PAYCDPinData")
     "GenerationAttributes_Algorithm"=@("New-PAYCDMac")
+    "GenerationAttributes_ZkaGenerate_Algorithm"=@("New-PAYCDMac")
+    "GenerationAttributes_ZkaVerify_Algorithm"=@("New-PAYCDMac")
     "IncomingDukptAttributes_DukptKeyDerivationType"=@("Convert-PAYCDPinData")
     "IncomingDukptAttributes_DukptKeyVariant"=@("Convert-PAYCDPinData")
     "IncomingEncryptionAttributes_Asymmetric_PaddingType"=@("Update-PAYCDEncryptData")
@@ -405,6 +435,8 @@ $PAYCD_map = @{
     "Symmetric_Mode"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "Symmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "VerificationAttributes_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_ZkaGenerate_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_ZkaVerify_Algorithm"=@("Test-PAYCDMac")
     "Visa_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")
     "WrappedKey_KeyCheckValueAlgorithm"=@("Protect-PAYCDData","Unprotect-PAYCDData")
 }

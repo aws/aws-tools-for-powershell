@@ -55,7 +55,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The environment to ingest the finding into.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -72,14 +72,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter OcsfDocument
         /// <summary>
         /// <para>
-        /// The OCSF finding document to ingest, verbatim.
-        /// Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application
-        /// Security Posture Finding) and validate against the vendored OCSF JSON Schema for that
-        /// class, including the Continuum overlay requirements that finding_info.uid be present
-        /// and that vulnerabilities[0].affected_code[0].file identify the code location. With
-        /// several repositories in the environment, the file path must begin with the repository
-        /// name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members
-        /// returned by GetCodeFinding. GetCodeFinding does not return the document itself.
+        /// <para>The ocsf Document.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -95,9 +88,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Caller-provided idempotency token. A retry
-        /// with the same token and an identical finding document replays the original result;
-        /// the same token with different content is rejected.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

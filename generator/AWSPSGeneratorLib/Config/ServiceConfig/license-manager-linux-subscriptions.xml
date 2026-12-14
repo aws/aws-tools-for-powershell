@@ -5,7 +5,7 @@
     <C2jFilename>license-manager-linux-subscriptions</C2jFilename>
     <AssemblyName>LicenseManagerLinuxSubscriptions</AssemblyName>
     <ServiceNounPrefix>LLMS</ServiceNounPrefix>
-    <ServiceName>AWS License Manager - Linux Subscriptions</ServiceName>
+    <ServiceName>AWS License Manager Linux Subscriptions</ServiceName>
     <ServiceId>License Manager Linux Subscriptions</ServiceId>
     <ServiceClientInterface>IAmazonLicenseManagerLinuxSubscriptions</ServiceClientInterface>
     <ServiceClient>AmazonLicenseManagerLinuxSubscriptionsClient</ServiceClient>

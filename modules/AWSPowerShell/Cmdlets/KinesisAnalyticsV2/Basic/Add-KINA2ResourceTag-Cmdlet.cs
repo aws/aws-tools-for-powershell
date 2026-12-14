@@ -37,7 +37,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Add", "KINA2ResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.KinesisAnalyticsV2.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.KinesisAnalyticsV2.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.TagResourceResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -204,6 +204,25 @@ namespace Amazon.PowerShell.Cmdlets.ADC
         public System.Double? SchedulingConfiguration_WeightedBalanced_PriorityWeight { get; set; }
         #endregion
         
+        #region Parameter JobAttachmentSettings_MultiRegionSettings_Region
+        /// <summary>
+        /// <para>
+        /// The per-Region job attachment storage settings.
+        /// When the queue is associated with a multi-Region fleet, every additional Region of
+        /// the fleet must have an entry.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("JobAttachmentSettings_MultiRegionSettings_Regions")]
+        public Amazon.Deadline.Model.RegionalJobAttachmentSetting[] JobAttachmentSettings_MultiRegionSettings_Region { get; set; }
+        #endregion
+        
         #region Parameter SchedulingConfiguration_PriorityBalanced_RenderingTaskBuffer
         /// <summary>
         /// <para>
@@ -436,6 +455,10 @@ namespace Amazon.PowerShell.Cmdlets.ADC
                 WriteWarning("You are passing $null as a value for parameter FarmId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.JobAttachmentSettings_MultiRegionSettings_Region != null)
+            {
+                context.JobAttachmentSettings_MultiRegionSettings_Region = new List<Amazon.Deadline.Model.RegionalJobAttachmentSetting>(this.JobAttachmentSettings_MultiRegionSettings_Region);
+            }
             context.JobAttachmentSettings_RootPrefix = this.JobAttachmentSettings_RootPrefix;
             context.JobAttachmentSettings_S3BucketName = this.JobAttachmentSettings_S3BucketName;
             context.Posix_Group = this.Posix_Group;
@@ -527,6 +550,31 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             if (requestJobAttachmentSettings_jobAttachmentSettings_S3BucketName != null)
             {
                 request.JobAttachmentSettings.S3BucketName = requestJobAttachmentSettings_jobAttachmentSettings_S3BucketName;
+                requestJobAttachmentSettingsIsNull = false;
+            }
+            Amazon.Deadline.Model.MultiRegionJobAttachmentSettings requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings = null;
+            
+             // populate MultiRegionSettings
+            var requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettingsIsNull = true;
+            requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings = new Amazon.Deadline.Model.MultiRegionJobAttachmentSettings();
+            List<Amazon.Deadline.Model.RegionalJobAttachmentSetting> requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings_jobAttachmentSettings_MultiRegionSettings_Region = null;
+            if (cmdletContext.JobAttachmentSettings_MultiRegionSettings_Region != null)
+            {
+                requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings_jobAttachmentSettings_MultiRegionSettings_Region = cmdletContext.JobAttachmentSettings_MultiRegionSettings_Region;
+            }
+            if (requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings_jobAttachmentSettings_MultiRegionSettings_Region != null)
+            {
+                requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings.Regions = requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings_jobAttachmentSettings_MultiRegionSettings_Region;
+                requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettingsIsNull = false;
+            }
+             // determine if requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings should be set to null
+            if (requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettingsIsNull)
+            {
+                requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings = null;
+            }
+            if (requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings != null)
+            {
+                request.JobAttachmentSettings.MultiRegionSettings = requestJobAttachmentSettings_jobAttachmentSettings_MultiRegionSettings;
                 requestJobAttachmentSettingsIsNull = false;
             }
              // determine if request.JobAttachmentSettings should be set to null
@@ -855,6 +903,7 @@ namespace Amazon.PowerShell.Cmdlets.ADC
             public System.String Description { get; set; }
             public System.String DisplayName { get; set; }
             public System.String FarmId { get; set; }
+            public List<Amazon.Deadline.Model.RegionalJobAttachmentSetting> JobAttachmentSettings_MultiRegionSettings_Region { get; set; }
             public System.String JobAttachmentSettings_RootPrefix { get; set; }
             public System.String JobAttachmentSettings_S3BucketName { get; set; }
             public System.String Posix_Group { get; set; }

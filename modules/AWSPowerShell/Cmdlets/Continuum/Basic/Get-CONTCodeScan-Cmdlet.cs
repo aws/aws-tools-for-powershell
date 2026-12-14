@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// Environment that owns the scan.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -65,7 +65,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter ScanRunId
         /// <summary>
         /// <para>
-        /// Scan to retrieve.
+        /// <para>The identifier of the scan Run.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

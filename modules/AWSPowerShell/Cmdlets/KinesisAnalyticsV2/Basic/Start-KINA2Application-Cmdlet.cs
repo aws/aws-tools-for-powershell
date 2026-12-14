@@ -35,7 +35,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Start", "KINA2Application", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 StartApplication API operation.", Operation = new[] {"StartApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics StartApplication API operation.", Operation = new[] {"StartApplication"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse",
         "This cmdlet returns an Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse object containing multiple properties."
     )]
@@ -186,7 +186,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.StartApplicationResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.StartApplicationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "StartApplication");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "StartApplication");
             try
             {
                 return client.StartApplicationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

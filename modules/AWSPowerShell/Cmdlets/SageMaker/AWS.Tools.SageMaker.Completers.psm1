@@ -548,6 +548,13 @@ $SM_Completers = {
             break
         }
 
+        # Amazon.SageMaker.DcgmMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_DcgmMetrics_MetricLevel"
+        {
+            $v = "ADVANCED","BASIC","DISABLED"
+            break
+        }
+
         # Amazon.SageMaker.DirectInternetAccess
         "New-SMNotebookInstance/DirectInternetAccess"
         {
@@ -718,6 +725,13 @@ $SM_Completers = {
         }
         {
             $v = "Disabled","Enabled"
+            break
+        }
+
+        # Amazon.SageMaker.HostMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_HostMetrics_MetricLevel"
+        {
+            $v = "ADVANCED","BASIC","DISABLED"
             break
         }
 
@@ -1309,6 +1323,20 @@ $SM_Completers = {
         }
         {
             $v = "DataQuality","ModelBias","ModelExplainability","ModelQuality"
+            break
+        }
+
+        # Amazon.SageMaker.NcclMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_NcclMetrics_MetricLevel"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
+        # Amazon.SageMaker.NetworkMetricLevel
+        "New-SMTrainingJob/DetailedObservabilityConfig_NetworkMetrics_MetricLevel"
+        {
+            $v = "DISABLED","ENABLED"
             break
         }
 
@@ -2164,6 +2192,10 @@ $SM_map = @{
     "DefaultSpaceSettings_KernelGatewayAppSettings_DefaultResourceSpec_InstanceType"=@("New-SMDomain","Update-SMDomain")
     "DeploymentInstanceType"=@("New-SMOptimizationJob")
     "DesiredState"=@("Stop-SMInferenceExperiment")
+    "DetailedObservabilityConfig_DcgmMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_HostMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_NcclMetrics_MetricLevel"=@("New-SMTrainingJob")
+    "DetailedObservabilityConfig_NetworkMetrics_MetricLevel"=@("New-SMTrainingJob")
     "DirectInternetAccess"=@("New-SMNotebookInstance")
     "Direction"=@("Find-SMLineage")
     "DockerSettings_EnableDockerAccess"=@("New-SMDomain","Update-SMDomain")

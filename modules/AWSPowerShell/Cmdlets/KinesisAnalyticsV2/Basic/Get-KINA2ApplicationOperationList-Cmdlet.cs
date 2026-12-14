@@ -43,7 +43,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
     /// </summary>
     [Cmdlet("Get", "KINA2ApplicationOperationList")]
     [OutputType("Amazon.KinesisAnalyticsV2.Model.ApplicationOperationInfo")]
-    [AWSCmdlet("Calls the Amazon Kinesis Analytics V2 ListApplicationOperations API operation.", Operation = new[] {"ListApplicationOperations"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsResponse))]
+    [AWSCmdlet("Calls the Amazon Kinesis Analytics ListApplicationOperations API operation.", Operation = new[] {"ListApplicationOperations"}, SelectReturnType = typeof(Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsResponse))]
     [AWSCmdletOutput("Amazon.KinesisAnalyticsV2.Model.ApplicationOperationInfo or Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsResponse",
         "This cmdlet returns a collection of Amazon.KinesisAnalyticsV2.Model.ApplicationOperationInfo objects.",
         "The service call response (type Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsResponse) can be returned by specifying '-Select *'."
@@ -260,7 +260,7 @@ namespace Amazon.PowerShell.Cmdlets.KINA2
         
         private Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsResponse CallAWSServiceOperation(IAmazonKinesisAnalyticsV2 client, Amazon.KinesisAnalyticsV2.Model.ListApplicationOperationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics V2", "ListApplicationOperations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon Kinesis Analytics", "ListApplicationOperations");
             try
             {
                 return client.ListApplicationOperationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

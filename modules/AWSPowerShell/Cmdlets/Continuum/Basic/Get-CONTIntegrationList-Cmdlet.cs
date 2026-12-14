@@ -30,7 +30,7 @@ using Amazon.Continuum.Model;
 namespace Amazon.PowerShell.Cmdlets.CONT
 {
     /// <summary>
-    /// Lists Continuum integrations owned by the forwarded customer account.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists the integrations in your account in descending integrationId order.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "CONTIntegrationList")]
     [OutputType("Amazon.Continuum.Model.IntegrationSummary")]
@@ -48,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter MaxResult
         /// <summary>
         /// <para>
-        /// Maximum number of integrations to return per
-        /// page.
+        /// <para>The maximum number of results to return in a single call. Must be between 1 and 100.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> In AWSPowerShell and AWSPowerShell.NetCore this parameter is used to limit the total number of items returned by the cmdlet.
@@ -65,8 +64,8 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter NextToken
         /// <summary>
         /// <para>
-        /// Pagination token returned by a previous call.
-        /// Omit for the first request.
+        /// <para>A pagination token returned by a previous call, used to retrieve the next page of
+        /// results.</para>
         /// </para>
         /// <para>
         /// <br/><b>Note:</b> This parameter is only used if you are manually controlling output pagination of the service API call.

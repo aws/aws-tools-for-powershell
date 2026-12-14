@@ -56,7 +56,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
     /// </summary>
     [Cmdlet("Test", "PAYCDCardValidationData")]
     [OutputType("Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse")]
-    [AWSCmdlet("Calls the Payment Cryptography Data VerifyCardValidationData API operation.", Operation = new[] {"VerifyCardValidationData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse))]
+    [AWSCmdlet("Calls the Payment Cryptography Data Plane VerifyCardValidationData API operation.", Operation = new[] {"VerifyCardValidationData"}, SelectReturnType = typeof(Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse))]
     [AWSCmdletOutput("Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse",
         "This cmdlet returns an Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse object containing multiple properties."
     )]
@@ -809,7 +809,7 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         
         private Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataResponse CallAWSServiceOperation(IAmazonPaymentCryptographyData client, Amazon.PaymentCryptographyData.Model.VerifyCardValidationDataRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data", "VerifyCardValidationData");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Payment Cryptography Data Plane", "VerifyCardValidationData");
             try
             {
                 return client.VerifyCardValidationDataAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

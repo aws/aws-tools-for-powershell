@@ -28,7 +28,7 @@ using Amazon.KinesisAnalyticsV2.Model;
 
 namespace Amazon.PowerShell.Cmdlets.KINA2
 {
-    [AWSClientCmdlet("Amazon Kinesis Analytics V2", "KINA2", "2018-05-23", "KinesisAnalyticsV2")]
+    [AWSClientCmdlet("Amazon Kinesis Analytics", "KINA2", "2018-05-23", "KinesisAnalyticsV2")]
     public abstract partial class AmazonKinesisAnalyticsV2ClientCmdlet : ServiceCmdlet
     {
         protected IAmazonKinesisAnalyticsV2 Client { get; private set; }

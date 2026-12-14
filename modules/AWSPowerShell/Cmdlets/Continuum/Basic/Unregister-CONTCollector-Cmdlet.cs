@@ -52,8 +52,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter CollectorArn
         /// <summary>
         /// <para>
-        /// The ARN of the Collector to disassociate
-        /// from this Environment.
+        /// <para>The Amazon Resource Name (ARN) of the collector.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -70,8 +69,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         #region Parameter EnvironmentId
         /// <summary>
         /// <para>
-        /// The unique identifier of the Environment
-        /// whose associations are updated.
+        /// <para>The identifier of the environment.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

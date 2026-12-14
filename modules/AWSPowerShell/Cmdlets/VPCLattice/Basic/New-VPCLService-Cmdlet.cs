@@ -97,6 +97,21 @@ namespace Amazon.PowerShell.Cmdlets.VPCL
         public System.Int32? IdleTimeoutSecond { get; set; }
         #endregion
         
+        #region Parameter MaxRequestDurationSecond
+        /// <summary>
+        /// <para>
+        /// <para>The maximum amount of time, in seconds, that a request to the service can take, including
+        /// a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds
+        /// (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes).
+        /// This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough
+        /// listeners.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("MaxRequestDurationSeconds")]
+        public System.Int32? MaxRequestDurationSecond { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -196,6 +211,7 @@ namespace Amazon.PowerShell.Cmdlets.VPCL
             context.ClientToken = this.ClientToken;
             context.CustomDomainName = this.CustomDomainName;
             context.IdleTimeoutSecond = this.IdleTimeoutSecond;
+            context.MaxRequestDurationSecond = this.MaxRequestDurationSecond;
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -246,6 +262,10 @@ namespace Amazon.PowerShell.Cmdlets.VPCL
             if (cmdletContext.IdleTimeoutSecond != null)
             {
                 request.IdleTimeoutSeconds = cmdletContext.IdleTimeoutSecond.Value;
+            }
+            if (cmdletContext.MaxRequestDurationSecond != null)
+            {
+                request.MaxRequestDurationSeconds = cmdletContext.MaxRequestDurationSecond.Value;
             }
             if (cmdletContext.Name != null)
             {
@@ -315,6 +335,7 @@ namespace Amazon.PowerShell.Cmdlets.VPCL
             public System.String ClientToken { get; set; }
             public System.String CustomDomainName { get; set; }
             public System.Int32? IdleTimeoutSecond { get; set; }
+            public System.Int32? MaxRequestDurationSecond { get; set; }
             public System.String Name { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.VPCLattice.Model.CreateServiceResponse, NewVPCLServiceCmdlet, object> Select { get; set; } =
