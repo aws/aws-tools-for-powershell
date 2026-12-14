@@ -129,6 +129,8 @@ namespace Amazon.PowerShell.Common
                             "ArgumentException", ErrorCategory.InvalidArgument, this));
                     }
 
+                    ProfileCredentialsCache.Clear(SessionState);
+
                     if (string.Equals(AWSCredentialsArgumentsFullCmdlet.AWSCredentialsObjectSet, ParameterSetName, StringComparison.Ordinal))
                     {
                         // We're storing from the -Credential parameter to a credentials file.
@@ -292,6 +294,7 @@ namespace Amazon.PowerShell.Common
 
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             string scope = MyInvocation.BoundParameters.ContainsKey("Scope") ? Scope.ToString() + ":" : "";
             // clear credentials from shell
             this.SessionState.PSVariable.Set(scope + SessionKeys.AWSCredentialsVariableName, null);
@@ -382,7 +385,7 @@ namespace Amazon.PowerShell.Common
                 var creds = this.SessionState.PSVariable.Get(SessionKeys.AWSCredentialsVariableName);
                 if (creds != null && creds.Value != null && creds.Value is AWSPSCredentials)
                 {
-                    if (creds.Value is SSOAWSCredentials ssoAWSCredentials)
+                    if ((creds.Value as AWSPSCredentials).Credentials is SSOAWSCredentials ssoAWSCredentials)
                     {
                         ssoAWSCredentials.Options.SupportsGettingNewToken = false;
                     }

@@ -106,6 +106,7 @@ namespace Amazon.PowerShell.Common
         }
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             WriteVerbose("Executing ProcessRecord().");
             base.ProcessRecord();
 
@@ -602,6 +603,7 @@ namespace Amazon.PowerShell.Common
         }
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             WriteVerbose("Executing ProcessRecord().");
             base.ProcessRecord();
 

@@ -109,6 +109,7 @@ namespace Amazon.PowerShell.Common
         }
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             base.ProcessRecord();
             CredentialProfileOptions profileOptions = null;
 
@@ -504,6 +505,7 @@ namespace Amazon.PowerShell.Common
         }
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             base.ProcessRecord();
             // When any of the required parameters are not passed, interactively prompt for the values.
 
@@ -1042,6 +1044,7 @@ namespace Amazon.PowerShell.Common
         }
         protected override void ProcessRecord()
         {
+            ProfileCredentialsCache.Clear(SessionState);
             base.ProcessRecord();
             var resourceIdentifiersText = "";
             if (!string.IsNullOrEmpty(ProfileName))
