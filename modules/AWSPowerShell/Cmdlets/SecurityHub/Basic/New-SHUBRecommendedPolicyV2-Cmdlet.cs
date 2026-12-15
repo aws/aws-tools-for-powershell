@@ -32,6 +32,12 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
     /// <summary>
     /// Begins the recommended policy generation to remediate a Security Hub finding. <c>GenerateRecommendedPolicyV2</c>
     /// only supports findings for unused permissions.
+    /// 
+    ///  
+    /// <para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+    /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     [Cmdlet("New", "SHUBRecommendedPolicyV2", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]

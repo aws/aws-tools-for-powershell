@@ -30,10 +30,17 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Create a new payment intent. A payment intent represents a customer's intention to
-    /// make a payment. It captures the checkout details (line items, total amount, return
-    /// URL) and serves as the entry point for the traditional payment flow before a specific
-    /// connector is selected. Authentication: IAM or OAuth
+    /// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage
+    /// payment intents, which represent a buyer's intention to pay a merchant. <c>CreatePaymentIntent</c>
+    /// creates a payment intent that records the checkout details, such as the line items,
+    /// the total amount, and the return URL, and the payment connector that processes the
+    /// payment.
+    /// 
+    ///  
+    /// <para>
+    /// Before the payment can proceed, the buyer approves the payment intent through the
+    /// URL that <c>CreateBuyerApprovalUrl</c> returns.
+    /// </para>
     /// </summary>
     [Cmdlet("New", "BACPaymentIntent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.PaymentIntent")]
@@ -51,8 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -62,11 +68,11 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountMode
         /// <summary>
         /// <para>
-        /// How to interpret totalAmount. EXACT (default)
-        /// charges totalAmount exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
-        /// flow: off-session charges accumulate up to it, and the service rejects any charge
-        /// that would take the total above it. Optional; absent means EXACT, so existing callers
-        /// are unaffected.
+        /// <para>How the service interprets <c>totalAmount</c>. If you omit it, the default is <c>EXACT</c>.
+        /// Valid values:</para><ul><li><para><c>EXACT</c> - Charges exactly the total amount. This is the default, for a purchase
+        /// that the buyer completes now.</para></li><li><para><c>UPTO</c> - Treats the total amount as a maximum. Off-session charges can add up
+        /// to this amount, and the service rejects any charge that would take the total above
+        /// it. Use it with the <c>SETUP</c> capture strategy.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -77,8 +83,12 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CaptureStrategy
         /// <summary>
         /// <para>
-        /// The capture timing strategy (INSTANT |
-        /// FUTURE).
+        /// <para>When the funds are captured. Valid values:</para><ul><li><para><c>INSTANT</c> - Captures the funds when the payment intent is authorized.</para></li><li><para><c>FUTURE</c> - Holds the funds when the payment intent is authorized, so that you
+        /// can capture them later with <c>CapturePaymentIntent</c>.</para></li><li><para><c>SETUP</c> - Saves a payment method without charging it. The service starts a Stripe-hosted
+        /// Checkout Session in setup mode. Later <c>CapturePaymentIntent</c> calls charge the
+        /// saved payment method off-session, one or more times, until the charges reach the total
+        /// amount. Use it with the <c>UPTO</c> amount mode. Supported for Stripe payment connectors
+        /// only.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -95,7 +105,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Discount_Currency
         /// <summary>
         /// <para>
-        /// The currency code for this amount.
+        /// <para>The currency of the amount. Valid values:</para><ul><li><para><c>USD</c> - US dollar.</para></li><li><para><c>EUR</c> - Euro.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -106,7 +116,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Shipping_Currency
         /// <summary>
         /// <para>
-        /// The currency code for this amount.
+        /// <para>The currency of the amount. Valid values:</para><ul><li><para><c>USD</c> - US dollar.</para></li><li><para><c>EUR</c> - Euro.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -117,7 +127,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Tax_Currency
         /// <summary>
         /// <para>
-        /// The currency code for this amount.
+        /// <para>The currency of the amount. Valid values:</para><ul><li><para><c>USD</c> - US dollar.</para></li><li><para><c>EUR</c> - Euro.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -128,7 +138,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_TotalAmount_Currency
         /// <summary>
         /// <para>
-        /// The currency code for this amount.
+        /// <para>The currency of the amount. Valid values:</para><ul><li><para><c>USD</c> - US dollar.</para></li><li><para><c>EUR</c> - Euro.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -145,12 +155,11 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_LineItem
         /// <summary>
         /// <para>
-        /// The line items included in this payment intent.
-        /// When present, the service requires the sum of `amount` × `quantity` across them, plus
-        /// `amountBreakdown.shipping` and `amountBreakdown.tax`, minus `amountBreakdown.discount`,
-        /// to equal `totalAmount`, or, for a SETUP intent whose `totalAmount` is an UPTO ceiling,
-        /// not to exceed it.
-        /// <para />
+        /// <para>The line items in this payment intent. When you provide line items, the sum of <c>amount</c>
+        /// × <c>quantity</c> across them, plus <c>amountBreakdown.shipping</c> and <c>amountBreakdown.tax</c>,
+        /// minus <c>amountBreakdown.discount</c>, must equal <c>totalAmount</c>. For a payment
+        /// intent that uses the <c>UPTO</c> amount mode, where <c>totalAmount</c> is a maximum,
+        /// the sum must not exceed it.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -166,8 +175,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_Merchant_Name
         /// <summary>
         /// <para>
-        /// The merchant name. The widget shows it to the buyer
-        /// on the Trusted Surface.
+        /// <para>The name of the merchant. The buyer approval widget shows it to the buyer.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -184,8 +192,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentConnectorId
         /// <summary>
         /// <para>
-        /// The connector used for this payment
-        /// intent.
+        /// <para>The ID of the payment connector that processes this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -202,8 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -220,8 +226,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_ReferenceId
         /// <summary>
         /// <para>
-        /// The merchant's reference identifier. The service
-        /// sends it to the payment provider. Optional.
+        /// <para>Your reference for this payment intent, such as an order number. The service sends
+        /// it to the payment provider.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -231,7 +237,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_ReturnUrl
         /// <summary>
         /// <para>
-        /// The URL to redirect to after payment selection.
+        /// <para>The URL to redirect the buyer to after they select a payment method.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -241,7 +247,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -251,7 +257,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Discount_Value
         /// <summary>
         /// <para>
-        /// The numeric value of the amount.
+        /// <para>The numeric value of the amount.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -261,7 +267,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Shipping_Value
         /// <summary>
         /// <para>
-        /// The numeric value of the amount.
+        /// <para>The numeric value of the amount.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -271,7 +277,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_AmountBreakdown_Tax_Value
         /// <summary>
         /// <para>
-        /// The numeric value of the amount.
+        /// <para>The numeric value of the amount.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -281,7 +287,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_TotalAmount_Value
         /// <summary>
         /// <para>
-        /// The numeric value of the amount.
+        /// <para>The numeric value of the amount.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -298,8 +304,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CheckoutDetails_Merchant_Website
         /// <summary>
         /// <para>
-        /// The optional website URL. The widget shows it
-        /// so the buyer can confirm the payee.
+        /// <para>The website URL of the merchant. The buyer approval widget shows it so that the buyer
+        /// can confirm who they are paying.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -309,7 +315,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Idempotency token to ensure request uniqueness.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

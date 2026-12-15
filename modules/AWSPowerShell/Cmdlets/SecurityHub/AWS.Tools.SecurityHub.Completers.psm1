@@ -290,6 +290,16 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.SecurityHubPlan
+        {
+            ($_ -eq "Enable-SHUBSecurityHubV2/SecurityHubPlan") -Or
+            ($_ -eq "Update-SHUBSecurityHubV2/SecurityHubPlan")
+        }
+        {
+            $v = "SECURITYHUB","SECURITYHUB_ESSENTIALS"
+            break
+        }
+
         # Amazon.SecurityHub.SeverityLabel
         "Update-SHUBFindingsBatch/Severity_Label"
         {
@@ -362,6 +372,7 @@ $SHUB_map = @{
     "ProviderName"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
     "RecordState"=@("Update-SHUBFinding")
     "RuleStatus"=@("New-SHUBAutomationRule","New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
+    "SecurityHubPlan"=@("Enable-SHUBSecurityHubV2","Update-SHUBSecurityHubV2")
     "Severity_Label"=@("Update-SHUBFindingsBatch")
     "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2","Get-SHUBSoftwareStatisticsV2")
     "Status"=@("Get-SHUBExportJobsV2List")
@@ -544,6 +555,7 @@ $SHUB_SelectMap = @{
                "Update-SHUBOrganizationConfiguration",
                "Update-SHUBSecurityControl",
                "Update-SHUBSecurityHubConfiguration",
+               "Update-SHUBSecurityHubV2",
                "Update-SHUBStandardsControl")
 }
 

@@ -30,8 +30,8 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
-    /// Authentication: IAM or OAuth
+    /// Creates a URL that the buyer opens to approve the current version of a payment intent.
+    /// The URL is opaque, and it must first be opened before the time in <c>expiresAt</c>.
     /// </summary>
     [Cmdlet("New", "BACBuyerApprovalUrl", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlResponse")]
@@ -48,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -59,8 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ParentOrigin
         /// <summary>
         /// <para>
-        /// The exact origin that is permitted to embed
-        /// the Buyer Approval widget.
+        /// <para>The exact origin of the web page that is permitted to embed the buyer approval widget.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -77,8 +75,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentIntentId
         /// <summary>
         /// <para>
-        /// The ID of the payment intent whose current
-        /// version requires approval.
+        /// <para>The ID of the payment intent whose current version the buyer approves.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -95,8 +92,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -113,7 +109,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -123,8 +119,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Idempotency token used to replay the original
-        /// created URL response.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request. A retry with the same token returns the original URL.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

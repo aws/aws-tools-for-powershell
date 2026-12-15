@@ -31,7 +31,13 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
 {
     /// <summary>
     /// Retrieves the recommended policy to remediate a Security Hub finding. <c>GetRecommendedPolicyV2</c>
-    /// only supports findings for unused permissions.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// only supports findings for unused permissions.
+    /// 
+    ///  
+    /// <para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+    /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SHUBRecommendedPolicyV2")]
     [OutputType("Amazon.SecurityHub.Model.GetRecommendedPolicyV2Response")]

@@ -46,6 +46,9 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
     /// </para><para>
     /// This operation returns paginated results. To retrieve additional results, use the
     /// <c>NextToken</c> value from the previous response.
+    /// </para><para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+    /// returns an <c>AccessDeniedException</c>.
     /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SHUBSoftwareResourcesV2")]

@@ -143,6 +143,13 @@ $MCAT_Completers = {
             break
         }
 
+        # Amazon.MarketplaceCatalog.PrincipalOfferSortBy
+        "Get-MCATEntityList/EntityTypeSort_PrincipalOfferSort_SortBy"
+        {
+            $v = "AcceptanceStrategy","AvailabilityEndDate","BuyerAccounts","EntityId","LastModifiedDate","Name","ReleaseDate","State","TargetAgreementId","TargetAgreementIntent"
+            break
+        }
+
         # Amazon.MarketplaceCatalog.ResaleAuthorizationSortBy
         "Get-MCATEntityList/ResaleAuthorizationSort_SortBy"
         {
@@ -163,6 +170,7 @@ $MCAT_Completers = {
             ($_ -eq "Get-MCATEntityList/ContainerProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/DataProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_PrincipalOfferSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/MachineLearningProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSetSort_SortOrder") -Or
@@ -201,6 +209,8 @@ $MCAT_map = @{
     "DataProductSort_SortOrder"=@("Get-MCATEntityList")
     "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"=@("Get-MCATEntityList")
     "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_PrincipalOfferSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_PrincipalOfferSort_SortOrder"=@("Get-MCATEntityList")
     "EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"=@("Get-MCATEntityList")
     "EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder"=@("Get-MCATEntityList")
     "Intent"=@("Start-MCATChangeSet")

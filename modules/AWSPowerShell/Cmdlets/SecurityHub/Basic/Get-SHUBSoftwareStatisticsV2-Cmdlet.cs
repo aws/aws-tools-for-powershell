@@ -46,6 +46,9 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
     /// </para><para>
     /// This operation doesn't paginate. Use <c>MaxStatisticResults</c> to control how many
     /// grouping values are returned.
+    /// </para><para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+    /// returns an <c>AccessDeniedException</c>.
     /// </para>
     /// </summary>
     [Cmdlet("Get", "SHUBSoftwareStatisticsV2")]

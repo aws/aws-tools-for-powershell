@@ -30,16 +30,25 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
-    /// Settles funds held at Authorize using the intent's partnerAuthorizationReference.
-    /// Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
-    /// INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
-    /// If the provider accepts the capture but has not settled it yet (e.g. PayPal capture
-    /// status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
-    /// in the intent's capturedAmount, and the intent status is unchanged. Do not retry with
-    /// a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent
-    /// call first refreshes pending captures, and GetPaymentIntent lists them. Authentication:
-    /// IAM or OAuth
+    /// Captures funds for a payment intent. For the <c>FUTURE</c> capture strategy, this
+    /// operation captures funds that were held at authorization. For the <c>SETUP</c> capture
+    /// strategy, it charges the saved payment method off-session. You don't call this operation
+    /// for the <c>INSTANT</c> capture strategy, which captures the funds at authorization.
+    /// 
+    ///  
+    /// <para>
+    /// The payment intent moves to <c>CAPTURED</c> when the full amount is captured, or to
+    /// <c>PARTIALLY_CAPTURED</c> when part of it is. Supported for Stripe, PayPal, and Amazon
+    /// Pay payment connectors. Amazon Pay supports one capture per authorization.
+    /// </para><para>
+    /// If the payment provider accepts the capture but hasn't settled it yet, for example
+    /// a PayPal capture with the status <c>PENDING</c>, the capture is returned with the
+    /// status <c>CAPTURE_PENDING</c>. A pending capture isn't counted in the payment intent's
+    /// <c>capturedAmount</c>, and the payment intent status doesn't change. Don't retry with
+    /// a new <c>clientToken</c>, because the capture already exists with the payment provider.
+    /// Later <c>CapturePaymentIntent</c> calls refresh pending captures, and <c>GetPaymentIntent</c>
+    /// lists them.
+    /// </para>
     /// </summary>
     [Cmdlet("Invoke", "BACCapturePaymentIntent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.CapturePaymentIntentResponse")]
@@ -56,8 +65,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -67,7 +75,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CaptureAmount_Currency
         /// <summary>
         /// <para>
-        /// The currency code for this amount.
+        /// <para>The currency of the amount. Valid values:</para><ul><li><para><c>USD</c> - US dollar.</para></li><li><para><c>EUR</c> - Euro.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -78,8 +86,9 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentIntentId
         /// <summary>
         /// <para>
-        /// The ID of the payment intent to capture
-        /// (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+        /// <para>The ID of the payment intent to capture. The payment intent must be in the <c>AUTHORIZED</c>
+        /// or <c>PARTIALLY_CAPTURED</c> status, or, for the <c>SETUP</c> capture strategy, in
+        /// the <c>SAVED</c> status.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -96,8 +105,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -114,7 +122,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -124,7 +132,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter CaptureAmount_Value
         /// <summary>
         /// <para>
-        /// The numeric value of the amount.
+        /// <para>The numeric value of the amount.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -134,12 +142,11 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Idempotency token identifying this capture.
-        /// AWS SDKs and the CLI generate one automatically. An intent can be captured more than
-        /// once (partial captures), so the service cannot tell a retry from a new capture on
-        /// its own: the token is what makes them distinguishable. Reuse the same clientToken
-        /// when retrying the same capture (the original result is returned and the provider is
-        /// not charged again); a new clientToken always requests a new capture.
+        /// <para>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs
+        /// and the Amazon Web Services CLI generate one automatically.</para><para>Because you can capture a payment intent more than once, the token is what distinguishes
+        /// a retry from a new capture. To retry a capture, use the same <c>clientToken</c>: the
+        /// original result is returned, and the payment provider doesn't charge the buyer again.
+        /// A new <c>clientToken</c> always requests a new capture.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

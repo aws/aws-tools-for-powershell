@@ -157,10 +157,14 @@ $MKTD_SelectCompleters = {
 }
 
 $MKTD_SelectMap = @{
-    "Select"=@("Get-MKTDListing",
+    "Select"=@("Get-MKTDOfferBatch",
+               "Get-MKTDProductBatch",
+               "Get-MKTDListing",
                "Get-MKTDOffer",
                "Get-MKTDOfferSet",
                "Get-MKTDOfferTerm",
+               "Get-MKTDPrincipalOffer",
+               "Get-MKTDPrincipalOfferTerm",
                "Get-MKTDProduct",
                "Get-MKTDFulfillmentOptionList",
                "Get-MKTDListingAttributeList",

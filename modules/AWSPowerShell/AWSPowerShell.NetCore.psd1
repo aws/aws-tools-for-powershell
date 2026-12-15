@@ -153,6 +153,8 @@ This product provides support for all AWS services in a single module. As an alt
         'AWSSDK.CloudWatchLogs.dll',
         'AWSSDK.CloudWatchOmni.dll',
         'AWSSDK.CloudWatchRUM.dll',
+        'AWSSDK.CODA.dll',
+        'AWSSDK.CODAAccess.dll',
         'AWSSDK.CodeArtifact.dll',
         'AWSSDK.CodeBuild.dll',
         'AWSSDK.CodeCatalyst.dll',

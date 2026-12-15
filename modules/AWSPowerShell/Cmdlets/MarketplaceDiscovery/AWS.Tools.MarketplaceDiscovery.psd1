@@ -91,9 +91,13 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-MKTDListing', 
         'Get-MKTDListingAttributeList', 
         'Get-MKTDOffer', 
+        'Get-MKTDOfferBatch', 
         'Get-MKTDOfferSet', 
         'Get-MKTDOfferTerm', 
+        'Get-MKTDPrincipalOffer', 
+        'Get-MKTDPrincipalOfferTerm', 
         'Get-MKTDProduct', 
+        'Get-MKTDProductBatch', 
         'Get-MKTDPurchaseOptionList', 
         'Search-MKTDFacet', 
         'Search-MKTDListing')

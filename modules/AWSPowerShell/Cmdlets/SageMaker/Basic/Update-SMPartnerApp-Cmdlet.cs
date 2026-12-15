@@ -165,6 +165,19 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Boolean? EnableIamSessionBasedIdentity { get; set; }
         #endregion
         
+        #region Parameter ApplicationConfig_EventBridgeConfiguration_EventBusName
+        /// <summary>
+        /// <para>
+        /// <para>The name of an event bus in the same Amazon Web Services account and Region as the
+        /// SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't check that
+        /// the event bus exists, so create the event bus and allow the app's execution role to
+        /// call <c>events:PutEvents</c> on it before you specify it.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ApplicationConfig_EventBridgeConfiguration_EventBusName { get; set; }
+        #endregion
+        
         #region Parameter IdcConfig_InstanceArn
         /// <summary>
         /// <para>
@@ -308,6 +321,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 context.ApplicationConfig_AssignedGroupPattern = new List<System.String>(this.ApplicationConfig_AssignedGroupPattern);
             }
+            context.ApplicationConfig_EventBridgeConfiguration_EventBusName = this.ApplicationConfig_EventBridgeConfiguration_EventBusName;
             if (this.ApplicationConfig_RoleGroupAssignment != null)
             {
                 context.ApplicationConfig_RoleGroupAssignment = new List<Amazon.SageMaker.Model.RoleGroupAssignment>(this.ApplicationConfig_RoleGroupAssignment);
@@ -392,6 +406,31 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (requestApplicationConfig_applicationConfig_RoleGroupAssignment != null)
             {
                 request.ApplicationConfig.RoleGroupAssignments = requestApplicationConfig_applicationConfig_RoleGroupAssignment;
+                requestApplicationConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.PartnerAppEventBridgeConfiguration requestApplicationConfig_applicationConfig_EventBridgeConfiguration = null;
+            
+             // populate EventBridgeConfiguration
+            var requestApplicationConfig_applicationConfig_EventBridgeConfigurationIsNull = true;
+            requestApplicationConfig_applicationConfig_EventBridgeConfiguration = new Amazon.SageMaker.Model.PartnerAppEventBridgeConfiguration();
+            System.String requestApplicationConfig_applicationConfig_EventBridgeConfiguration_applicationConfig_EventBridgeConfiguration_EventBusName = null;
+            if (cmdletContext.ApplicationConfig_EventBridgeConfiguration_EventBusName != null)
+            {
+                requestApplicationConfig_applicationConfig_EventBridgeConfiguration_applicationConfig_EventBridgeConfiguration_EventBusName = cmdletContext.ApplicationConfig_EventBridgeConfiguration_EventBusName;
+            }
+            if (requestApplicationConfig_applicationConfig_EventBridgeConfiguration_applicationConfig_EventBridgeConfiguration_EventBusName != null)
+            {
+                requestApplicationConfig_applicationConfig_EventBridgeConfiguration.EventBusName = requestApplicationConfig_applicationConfig_EventBridgeConfiguration_applicationConfig_EventBridgeConfiguration_EventBusName;
+                requestApplicationConfig_applicationConfig_EventBridgeConfigurationIsNull = false;
+            }
+             // determine if requestApplicationConfig_applicationConfig_EventBridgeConfiguration should be set to null
+            if (requestApplicationConfig_applicationConfig_EventBridgeConfigurationIsNull)
+            {
+                requestApplicationConfig_applicationConfig_EventBridgeConfiguration = null;
+            }
+            if (requestApplicationConfig_applicationConfig_EventBridgeConfiguration != null)
+            {
+                request.ApplicationConfig.EventBridgeConfiguration = requestApplicationConfig_applicationConfig_EventBridgeConfiguration;
                 requestApplicationConfigIsNull = false;
             }
              // determine if request.ApplicationConfig should be set to null
@@ -524,6 +563,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public List<System.String> ApplicationConfig_AdminUser { get; set; }
             public Dictionary<System.String, System.String> ApplicationConfig_Argument { get; set; }
             public List<System.String> ApplicationConfig_AssignedGroupPattern { get; set; }
+            public System.String ApplicationConfig_EventBridgeConfiguration_EventBusName { get; set; }
             public List<Amazon.SageMaker.Model.RoleGroupAssignment> ApplicationConfig_RoleGroupAssignment { get; set; }
             public System.String Arn { get; set; }
             public Amazon.SageMaker.PartnerAppAuthType AuthType { get; set; }

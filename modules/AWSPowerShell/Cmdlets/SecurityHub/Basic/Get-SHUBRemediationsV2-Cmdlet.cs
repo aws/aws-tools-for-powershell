@@ -33,7 +33,16 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
     /// Retrieves remediation targets for the account, or for all member accounts if the caller
     /// is the delegated administrator. Results are sorted by priority, highest first, and
     /// are paginated. Use <c>TargetUid</c> or <c>MetadataUid</c> to scope the request to
-    /// a single target or finding.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// a single target or finding.
+    /// 
+    ///  
+    /// <para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+    /// returns an <c>AccessDeniedException</c>. It also returns an <c>AccessDeniedException</c>
+    /// if you specify a <c>TargetUid</c> that belongs to an account without the Essentials
+    /// plan. If you're the delegated administrator, the results don't include member accounts
+    /// that don't have the Essentials plan enabled.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SHUBRemediationsV2")]
     [OutputType("Amazon.SecurityHub.Model.RemediationV2Item")]

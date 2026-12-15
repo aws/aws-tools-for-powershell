@@ -31,7 +31,13 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
 {
     /// <summary>
     /// Retrieves the exposure findings tied to a specific remediation target. Results are
-    /// sorted by previous severity, highest first, and are paginated.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// sorted by previous severity, highest first, and are paginated.
+    /// 
+    ///  
+    /// <para>
+    /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+    /// that owns the remediation target, this operation returns an <c>AccessDeniedException</c>.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SHUBExposuresByRemediationV2List")]
     [OutputType("Amazon.SecurityHub.Model.ListExposuresByRemediationV2Response")]

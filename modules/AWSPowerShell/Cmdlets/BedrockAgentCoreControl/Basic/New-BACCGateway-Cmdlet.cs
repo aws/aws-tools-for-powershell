@@ -345,6 +345,21 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.String KmsKeyArn { get; set; }
         #endregion
         
+        #region Parameter ProtocolConfiguration_Mcp_ListingFailureMode
+        /// <summary>
+        /// <para>
+        /// <para>Specifies what the gateway does when an MCP server target that lists its capabilities
+        /// dynamically fails during a Model Context Protocol (MCP) list operation (<c>tools/list</c>,
+        /// <c>prompts/list</c>, <c>resources/list</c>, or <c>resources/templates/list</c>). The
+        /// setting applies to all such targets on the gateway. If you don't specify a value,
+        /// the gateway uses <c>FAIL_FAST</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.ListingFailureMode")]
+        public Amazon.BedrockAgentCoreControl.ListingFailureMode ProtocolConfiguration_Mcp_ListingFailureMode { get; set; }
+        #endregion
+        
         #region Parameter PolicyEngineConfiguration_Mode
         /// <summary>
         /// <para>
@@ -745,6 +760,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.PolicyEngineConfiguration_Mode = this.PolicyEngineConfiguration_Mode;
             context.ProtocolConfiguration_Mcp_DisableMcpListToolsPagination = this.ProtocolConfiguration_Mcp_DisableMcpListToolsPagination;
             context.Mcp_Instruction = this.Mcp_Instruction;
+            context.ProtocolConfiguration_Mcp_ListingFailureMode = this.ProtocolConfiguration_Mcp_ListingFailureMode;
             context.Mcp_SearchType = this.Mcp_SearchType;
             context.ProtocolConfiguration_Mcp_SessionConfiguration_SessionTimeoutInSecond = this.ProtocolConfiguration_Mcp_SessionConfiguration_SessionTimeoutInSecond;
             context.ProtocolConfiguration_Mcp_StreamingConfiguration_EnableResponseStreaming = this.ProtocolConfiguration_Mcp_StreamingConfiguration_EnableResponseStreaming;
@@ -1154,6 +1170,16 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 requestProtocolConfiguration_protocolConfiguration_Mcp.Instructions = requestProtocolConfiguration_protocolConfiguration_Mcp_mcp_Instruction;
                 requestProtocolConfiguration_protocolConfiguration_McpIsNull = false;
             }
+            Amazon.BedrockAgentCoreControl.ListingFailureMode requestProtocolConfiguration_protocolConfiguration_Mcp_protocolConfiguration_Mcp_ListingFailureMode = null;
+            if (cmdletContext.ProtocolConfiguration_Mcp_ListingFailureMode != null)
+            {
+                requestProtocolConfiguration_protocolConfiguration_Mcp_protocolConfiguration_Mcp_ListingFailureMode = cmdletContext.ProtocolConfiguration_Mcp_ListingFailureMode;
+            }
+            if (requestProtocolConfiguration_protocolConfiguration_Mcp_protocolConfiguration_Mcp_ListingFailureMode != null)
+            {
+                requestProtocolConfiguration_protocolConfiguration_Mcp.ListingFailureMode = requestProtocolConfiguration_protocolConfiguration_Mcp_protocolConfiguration_Mcp_ListingFailureMode;
+                requestProtocolConfiguration_protocolConfiguration_McpIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.SearchType requestProtocolConfiguration_protocolConfiguration_Mcp_mcp_SearchType = null;
             if (cmdletContext.Mcp_SearchType != null)
             {
@@ -1340,6 +1366,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public Amazon.BedrockAgentCoreControl.GatewayPolicyEngineMode PolicyEngineConfiguration_Mode { get; set; }
             public System.Boolean? ProtocolConfiguration_Mcp_DisableMcpListToolsPagination { get; set; }
             public System.String Mcp_Instruction { get; set; }
+            public Amazon.BedrockAgentCoreControl.ListingFailureMode ProtocolConfiguration_Mcp_ListingFailureMode { get; set; }
             public Amazon.BedrockAgentCoreControl.SearchType Mcp_SearchType { get; set; }
             public System.Int32? ProtocolConfiguration_Mcp_SessionConfiguration_SessionTimeoutInSecond { get; set; }
             public System.Boolean? ProtocolConfiguration_Mcp_StreamingConfiguration_EnableResponseStreaming { get; set; }

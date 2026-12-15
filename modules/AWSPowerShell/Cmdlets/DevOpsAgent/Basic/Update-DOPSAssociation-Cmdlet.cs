@@ -360,6 +360,19 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         public System.String Configuration_Pagerduty_CustomerEmail { get; set; }
         #endregion
         
+        #region Parameter NotificationPolicy_Delivery
+        /// <summary>
+        /// <para>
+        /// <para>Whether AWS DevOps Agent posts notifications to the integration. <c>DISABLED</c> stops
+        /// investigation updates, mitigation updates, custom agent notifications and triage notices.
+        /// If you omit this field, notifications are on.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.DevOpsAgent.NotificationDeliveryStatus")]
+        public Amazon.DevOpsAgent.NotificationDeliveryStatus NotificationPolicy_Delivery { get; set; }
+        #endregion
+        
         #region Parameter Configuration_SourceAwsOrg_DeploymentState_DeployedAccountCount
         /// <summary>
         /// <para>
@@ -467,6 +480,25 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public Amazon.DevOpsAgent.Model.EventChannelConfiguration Configuration_EventChannel { get; set; }
+        #endregion
+        
+        #region Parameter NotificationPolicy_Filter_ExcludedTriageOutcome
+        /// <summary>
+        /// <para>
+        /// <para>The triage outcomes whose notices AWS DevOps Agent leaves out. <c>LINKED</c> leaves
+        /// out notices that triage linked an incident to another investigation, and <c>SKIPPED</c>
+        /// leaves out notices that triage skipped one. A left-out outcome also leaves out the
+        /// later notice when the incident is unlinked, unskipped or canceled.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("NotificationPolicy_Filter_ExcludedTriageOutcomes")]
+        public System.String[] NotificationPolicy_Filter_ExcludedTriageOutcome { get; set; }
         #endregion
         
         #region Parameter Configuration_SourceAws_ExternalId
@@ -606,6 +638,23 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.DevOpsAgent.GithubRepoOwnerType")]
         public Amazon.DevOpsAgent.GithubRepoOwnerType Configuration_Github_OwnerType { get; set; }
+        #endregion
+        
+        #region Parameter NotificationPolicy_Filter_Priority
+        /// <summary>
+        /// <para>
+        /// <para>The investigation priorities that post to the integration. AWS DevOps Agent doesn't
+        /// post updates about an investigation whose priority isn't in this list.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("NotificationPolicy_Filter_Priorities")]
+        public System.String[] NotificationPolicy_Filter_Priority { get; set; }
         #endregion
         
         #region Parameter Configuration_ReleaseManagement_NetworkAccess_PrivateAccess_PrivateConnectionName
@@ -807,6 +856,25 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Configuration_Pagerduty_Services")]
         public System.String[] Configuration_Pagerduty_Service { get; set; }
+        #endregion
+        
+        #region Parameter NotificationPolicy_Filter_SourceAssociationId
+        /// <summary>
+        /// <para>
+        /// <para>The IDs of the associations, in the same agent space, whose investigations post to
+        /// the integration. An investigation's source is the integration that started it. An
+        /// investigation without a source always matches. Valid only on Slack and Microsoft Teams
+        /// associations.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("NotificationPolicy_Filter_SourceAssociationIds")]
+        public System.String[] NotificationPolicy_Filter_SourceAssociationId { get; set; }
         #endregion
         
         #region Parameter Configuration_Azure_SubscriptionId
@@ -1182,6 +1250,19 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
                 context.Configuration_SourceAwsOrg_OrganizationalUnit_AccountId = new List<System.String>(this.Configuration_SourceAwsOrg_OrganizationalUnit_AccountId);
             }
             context.Configuration_SourceAwsOrg_OrganizationalUnit_OrganizationalUnitId = this.Configuration_SourceAwsOrg_OrganizationalUnit_OrganizationalUnitId;
+            context.NotificationPolicy_Delivery = this.NotificationPolicy_Delivery;
+            if (this.NotificationPolicy_Filter_ExcludedTriageOutcome != null)
+            {
+                context.NotificationPolicy_Filter_ExcludedTriageOutcome = new List<System.String>(this.NotificationPolicy_Filter_ExcludedTriageOutcome);
+            }
+            if (this.NotificationPolicy_Filter_Priority != null)
+            {
+                context.NotificationPolicy_Filter_Priority = new List<System.String>(this.NotificationPolicy_Filter_Priority);
+            }
+            if (this.NotificationPolicy_Filter_SourceAssociationId != null)
+            {
+                context.NotificationPolicy_Filter_SourceAssociationId = new List<System.String>(this.NotificationPolicy_Filter_SourceAssociationId);
+            }
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -2465,6 +2546,70 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
                 request.Configuration = null;
             }
             
+             // populate NotificationPolicy
+            var requestNotificationPolicyIsNull = true;
+            request.NotificationPolicy = new Amazon.DevOpsAgent.Model.NotificationPolicy();
+            Amazon.DevOpsAgent.NotificationDeliveryStatus requestNotificationPolicy_notificationPolicy_Delivery = null;
+            if (cmdletContext.NotificationPolicy_Delivery != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Delivery = cmdletContext.NotificationPolicy_Delivery;
+            }
+            if (requestNotificationPolicy_notificationPolicy_Delivery != null)
+            {
+                request.NotificationPolicy.Delivery = requestNotificationPolicy_notificationPolicy_Delivery;
+                requestNotificationPolicyIsNull = false;
+            }
+            Amazon.DevOpsAgent.Model.NotificationFilter requestNotificationPolicy_notificationPolicy_Filter = null;
+            
+             // populate Filter
+            var requestNotificationPolicy_notificationPolicy_FilterIsNull = true;
+            requestNotificationPolicy_notificationPolicy_Filter = new Amazon.DevOpsAgent.Model.NotificationFilter();
+            List<System.String> requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_ExcludedTriageOutcome = null;
+            if (cmdletContext.NotificationPolicy_Filter_ExcludedTriageOutcome != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_ExcludedTriageOutcome = cmdletContext.NotificationPolicy_Filter_ExcludedTriageOutcome;
+            }
+            if (requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_ExcludedTriageOutcome != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter.ExcludedTriageOutcomes = requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_ExcludedTriageOutcome;
+                requestNotificationPolicy_notificationPolicy_FilterIsNull = false;
+            }
+            List<System.String> requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_Priority = null;
+            if (cmdletContext.NotificationPolicy_Filter_Priority != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_Priority = cmdletContext.NotificationPolicy_Filter_Priority;
+            }
+            if (requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_Priority != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter.Priorities = requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_Priority;
+                requestNotificationPolicy_notificationPolicy_FilterIsNull = false;
+            }
+            List<System.String> requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_SourceAssociationId = null;
+            if (cmdletContext.NotificationPolicy_Filter_SourceAssociationId != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_SourceAssociationId = cmdletContext.NotificationPolicy_Filter_SourceAssociationId;
+            }
+            if (requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_SourceAssociationId != null)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter.SourceAssociationIds = requestNotificationPolicy_notificationPolicy_Filter_notificationPolicy_Filter_SourceAssociationId;
+                requestNotificationPolicy_notificationPolicy_FilterIsNull = false;
+            }
+             // determine if requestNotificationPolicy_notificationPolicy_Filter should be set to null
+            if (requestNotificationPolicy_notificationPolicy_FilterIsNull)
+            {
+                requestNotificationPolicy_notificationPolicy_Filter = null;
+            }
+            if (requestNotificationPolicy_notificationPolicy_Filter != null)
+            {
+                request.NotificationPolicy.Filter = requestNotificationPolicy_notificationPolicy_Filter;
+                requestNotificationPolicyIsNull = false;
+            }
+             // determine if request.NotificationPolicy should be set to null
+            if (requestNotificationPolicyIsNull)
+            {
+                request.NotificationPolicy = null;
+            }
+            
             CmdletOutput output;
             
             // issue call
@@ -2602,6 +2747,10 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
             public System.DateTime? Configuration_SourceAwsOrg_DeploymentState_LastEvaluatedAt { get; set; }
             public List<System.String> Configuration_SourceAwsOrg_OrganizationalUnit_AccountId { get; set; }
             public System.String Configuration_SourceAwsOrg_OrganizationalUnit_OrganizationalUnitId { get; set; }
+            public Amazon.DevOpsAgent.NotificationDeliveryStatus NotificationPolicy_Delivery { get; set; }
+            public List<System.String> NotificationPolicy_Filter_ExcludedTriageOutcome { get; set; }
+            public List<System.String> NotificationPolicy_Filter_Priority { get; set; }
+            public List<System.String> NotificationPolicy_Filter_SourceAssociationId { get; set; }
             public System.Func<Amazon.DevOpsAgent.Model.UpdateAssociationResponse, UpdateDOPSAssociationCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

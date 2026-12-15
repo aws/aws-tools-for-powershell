@@ -426,6 +426,24 @@ namespace Amazon.PowerShell.Cmdlets.RDS
         public System.Int32? Iops { get; set; }
         #endregion
         
+        #region Parameter KmsKeyId
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</para><para>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias
+        /// name for the KMS key.</para><para>If you specify a value for the <c>KmsKeyId</c> parameter, Amazon RDS encrypts the
+        /// restored DB instance with the specified KMS key. You can use this parameter to do
+        /// the following:</para><ul><li><para>Encrypt a DB instance that you restore from an unencrypted source DB instance or automated
+        /// backup.</para></li><li><para>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts
+        /// the source DB instance or automated backup.</para></li></ul><para>If you don't specify a value for the <c>KmsKeyId</c> parameter, the following occurs:</para><ul><li><para>If the source DB instance in <c>SourceDBInstanceIdentifier</c> is encrypted, then
+        /// Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt
+        /// the source DB instance.</para></li><li><para>If the source DB instance in <c>SourceDBInstanceIdentifier</c> isn't encrypted, then
+        /// the restored DB instance isn't encrypted.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String KmsKeyId { get; set; }
+        #endregion
+        
         #region Parameter LicenseModel
         /// <summary>
         /// <para>
@@ -836,6 +854,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             context.Engine = this.Engine;
             context.EngineLifecycleSupport = this.EngineLifecycleSupport;
             context.Iops = this.Iops;
+            context.KmsKeyId = this.KmsKeyId;
             context.LicenseModel = this.LicenseModel;
             context.ManageMasterUserPassword = this.ManageMasterUserPassword;
             context.MasterUserSecretKmsKeyId = this.MasterUserSecretKmsKeyId;
@@ -1006,6 +1025,10 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             if (cmdletContext.Iops != null)
             {
                 request.Iops = cmdletContext.Iops.Value;
+            }
+            if (cmdletContext.KmsKeyId != null)
+            {
+                request.KmsKeyId = cmdletContext.KmsKeyId;
             }
             if (cmdletContext.LicenseModel != null)
             {
@@ -1190,6 +1213,7 @@ namespace Amazon.PowerShell.Cmdlets.RDS
             public System.String Engine { get; set; }
             public System.String EngineLifecycleSupport { get; set; }
             public System.Int32? Iops { get; set; }
+            public System.String KmsKeyId { get; set; }
             public System.String LicenseModel { get; set; }
             public System.Boolean? ManageMasterUserPassword { get; set; }
             public System.String MasterUserSecretKmsKeyId { get; set; }

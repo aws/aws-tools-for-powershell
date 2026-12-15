@@ -30,10 +30,16 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization
-    /// intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization
-    /// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
-    /// cancelled. Authentication: IAM or OAuth
+    /// Cancels a payment intent that hasn't been captured. You can cancel a payment intent
+    /// in the <c>CREATED</c>, <c>INITIATED</c>, or <c>AUTHORIZED</c> status. A payment intent
+    /// that the payment provider has authorized has its authorization released (voided).
+    /// The payment intent moves to <c>CANCELLED</c>.
+    /// 
+    ///  
+    /// <para>
+    /// Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <c>SETUP</c>
+    /// capture strategy, cancellation is supported for Stripe only.
+    /// </para>
     /// </summary>
     [Cmdlet("Stop", "BACPaymentIntent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.PaymentIntent")]
@@ -51,8 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -62,7 +67,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentIntentId
         /// <summary>
         /// <para>
-        /// The ID of the payment intent to cancel.
+        /// <para>The ID of the payment intent to cancel.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -79,8 +84,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -97,7 +101,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -107,7 +111,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Idempotency token to ensure request uniqueness.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

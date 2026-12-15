@@ -326,6 +326,16 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.ListingFailureMode
+        {
+            ($_ -eq "New-BACCGateway/ProtocolConfiguration_Mcp_ListingFailureMode") -Or
+            ($_ -eq "Update-BACCGateway/ProtocolConfiguration_Mcp_ListingFailureMode")
+        }
+        {
+            $v = "FAIL_FAST","SKIP_FAILED"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.ListingMode
         {
             ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_McpServer_ListingMode") -Or
@@ -679,6 +689,7 @@ $BACC_map = @{
     "OutputConfig_CloudWatchConfig_ResultDestination"=@("New-BACCOnlineEvaluationConfig","Update-BACCOnlineEvaluationConfig")
     "PolicyEngineConfiguration_Mode"=@("New-BACCGateway","Update-BACCGateway")
     "PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
+    "ProtocolConfiguration_Mcp_ListingFailureMode"=@("New-BACCGateway","Update-BACCGateway")
     "ProtocolConfiguration_ServerProtocol"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "ProtocolType"=@("New-BACCGateway","Update-BACCGateway")
     "ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")

@@ -143,6 +143,16 @@ $APS_Completers = {
             break
         }
 
+        # Amazon.AppStream.NetworkOptimizerStatus
+        {
+            ($_ -eq "New-APSStack/NetworkOptimizerConfiguration_Status") -Or
+            ($_ -eq "Update-APSStack/NetworkOptimizerConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.AppStream.PackagingType
         "New-APSAppBlock/PackagingType"
         {
@@ -269,6 +279,7 @@ $APS_map = @{
     "CertificateBasedAuthProperties_Status"=@("New-APSDirectoryConfig","Update-APSDirectoryConfig")
     "FleetType"=@("New-APSFleet")
     "MessageAction"=@("New-APSUser")
+    "NetworkOptimizerConfiguration_Status"=@("New-APSStack","Update-APSStack")
     "PackagingType"=@("New-APSAppBlock")
     "Platform"=@("New-APSAppBlockBuilder","New-APSFleet","Update-APSAppBlockBuilder","Update-APSFleet")
     "State"=@("Update-APSThemeForStack")

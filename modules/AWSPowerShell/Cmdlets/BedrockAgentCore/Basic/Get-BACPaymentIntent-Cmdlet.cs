@@ -30,8 +30,7 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Get a payment intent by ID. Returns the full payment intent record from the database.
-    /// Authentication: IAM or OAuth
+    /// Gets a payment intent, including its checkout details, status, and captures.
     /// </summary>
     [Cmdlet("Get", "BACPaymentIntent")]
     [OutputType("Amazon.BedrockAgentCore.Model.PaymentIntent")]
@@ -49,8 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -60,7 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentIntentId
         /// <summary>
         /// <para>
-        /// The ID of the payment intent to retrieve.
+        /// <para>The ID of the payment intent to get.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -77,8 +75,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -95,7 +92,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

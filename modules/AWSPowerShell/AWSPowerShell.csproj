@@ -365,6 +365,12 @@
     <Reference Include="AWSSDK.CloudWatchRUM">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CloudWatchRUM.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.CODA">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CODA.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CODAAccess">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CODAAccess.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.CodeArtifact">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.CodeArtifact.dll</HintPath>
     </Reference>
@@ -1726,6 +1732,12 @@
     </Reference>
     <Reference Include="AWSSDK.CloudWatchRUM">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CloudWatchRUM.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CODA">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CODA.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.CODAAccess">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CODAAccess.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.CodeArtifact">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.CodeArtifact.dll</HintPath>

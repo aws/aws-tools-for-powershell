@@ -48,9 +48,8 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion
         /// <summary>
         /// <para>
-        /// The Amazon Pay region the merchant's authorization
-        /// token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and
-        /// the x-amz-pay-region value.
+        /// <para>The Amazon Pay region that the merchant's authorization token belongs to. AgentCore
+        /// uses it to select the Amazon Pay API endpoint.</para><ul><li><para><c>NA</c> - North America.</para></li><li><para><c>EU</c> - Europe.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -160,9 +159,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationToken
         /// <summary>
         /// <para>
-        /// Inline MWSAuthToken or delegated authorization
-        /// token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores
-        /// it as given and exchanges an MWSAuthToken at vend.
+        /// <para>The authorization token, provided inline: either the MWS authorization token from
+        /// the Seller Central grant or a delegated authorization token. AgentCore stores it for
+        /// you. Mutually exclusive with <c>authorizationTokenConfig</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -172,8 +171,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_AuthorizationTokenSource
         /// <summary>
         /// <para>
-        /// Where the authorization token
-        /// is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        /// <para>Where the authorization token is stored. If you provide <c>authorizationToken</c>
+        /// and omit this field, <c>MANAGED</c> is used.</para><ul><li><para><c>MANAGED</c> - AgentCore stores the authorization token that you provide in <c>authorizationToken</c>.</para></li><li><para><c>EXTERNAL</c> - The authorization token is in your own Amazon Web Services Secrets
+        /// Manager secret, referenced by <c>authorizationTokenConfig</c>.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -205,8 +205,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_PayPalConfiguration_ClientSecretSource
         /// <summary>
         /// <para>
-        /// Where the client secret is stored:
-        /// MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        /// <para>Where the client secret is stored. If you provide <c>clientSecret</c> and omit this
+        /// field, <c>MANAGED</c> is used.</para><ul><li><para><c>MANAGED</c> - AgentCore stores the client secret that you provide in <c>clientSecret</c>.</para></li><li><para><c>EXTERNAL</c> - The client secret is in your own Amazon Web Services Secrets Manager
+        /// secret, referenced by <c>clientSecretConfig</c>.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -234,7 +235,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_Environment
         /// <summary>
         /// <para>
-        /// Amazon Pay environment: LIVE or SANDBOX.
+        /// <para>The Amazon Pay environment of the merchant account.</para><ul><li><para><c>LIVE</c> - The Amazon Pay production environment.</para></li><li><para><c>SANDBOX</c> - The Amazon Pay sandbox environment, for testing.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -245,7 +246,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_PayPalConfiguration_Environment
         /// <summary>
         /// <para>
-        /// PayPal environment: LIVE or SANDBOX.
+        /// <para>The PayPal environment that the REST app belongs to.</para><ul><li><para><c>LIVE</c> - The PayPal production environment.</para></li><li><para><c>SANDBOX</c> - The PayPal sandbox environment, for testing.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -333,8 +334,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_MerchantId
         /// <summary>
         /// <para>
-        /// Amazon Pay merchant ID (Seller ID) of the merchant
-        /// account.
+        /// <para>The Amazon Pay merchant ID (Seller ID) of the merchant account.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -361,10 +361,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_StripeConfiguration_PublishableKey
         /// <summary>
         /// <para>
-        /// Stripe publishable key (pk_live_* or pk_test_*).
-        /// Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider
-        /// record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_
-        /// with rk_test_, pk_live_ with rk_live_).
+        /// <para>The Stripe publishable key, which begins with <c>pk_live_</c> or <c>pk_test_</c>.
+        /// Optional. Its mode must match the restricted key's: use <c>pk_test_</c> with <c>rk_test_</c>
+        /// and <c>pk_live_</c> with <c>rk_live_</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -386,9 +385,9 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_StripeConfiguration_RestrictedKeySource
         /// <summary>
         /// <para>
-        /// Who owns the Secrets Manager secret:
-        /// MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey
-        /// inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy.
+        /// <para>Where the restricted key is stored. If you provide <c>restrictedKey</c> and omit this
+        /// field, <c>MANAGED</c> is used.</para><ul><li><para><c>MANAGED</c> - AgentCore stores the restricted key that you provide in <c>restrictedKey</c>.</para></li><li><para><c>EXTERNAL</c> - The restricted key is in your own Amazon Web Services Secrets Manager
+        /// secret, referenced by <c>restrictedKeyConfig</c>.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -469,7 +468,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         #region Parameter ProviderConfigurationInput_AmazonPayConfiguration_StoreId
         /// <summary>
         /// <para>
-        /// Amazon Pay client store ID of the merchant's store.
+        /// <para>The Amazon Pay client store ID of the merchant's store.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

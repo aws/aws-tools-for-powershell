@@ -139,6 +139,36 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         public System.String EntityTypeFilters_OfferSetFilters_ReleaseDate_DateRange_AfterValue { get; set; }
         #endregion
         
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>AvailabilityEndDate</c> of a principal offer after a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>LastModifiedDate</c> of a principal offer after a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>ReleaseDate</c> of principal offers after a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue { get; set; }
+        #endregion
+        
         #region Parameter EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_AfterValue
         /// <summary>
         /// <para>
@@ -293,6 +323,36 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("OfferSetFilters_ReleaseDate_DateRange_BeforeValue")]
         public System.String EntityTypeFilters_OfferSetFilters_ReleaseDate_DateRange_BeforeValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>AvailabilityEndDate</c> of a principal offer before a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>LastModifiedDate</c> of a principal offer before a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>ReleaseDate</c> of principal offers before a date.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue { get; set; }
         #endregion
         
         #region Parameter EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_BeforeValue
@@ -510,6 +570,17 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         public Amazon.MarketplaceCatalog.OfferSortBy OfferSort_SortBy { get; set; }
         #endregion
         
+        #region Parameter EntityTypeSort_PrincipalOfferSort_SortBy
+        /// <summary>
+        /// <para>
+        /// <para>Allows to sort principal offers.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MarketplaceCatalog.PrincipalOfferSortBy")]
+        public Amazon.MarketplaceCatalog.PrincipalOfferSortBy EntityTypeSort_PrincipalOfferSort_SortBy { get; set; }
+        #endregion
+        
         #region Parameter ResaleAuthorizationSort_SortBy
         /// <summary>
         /// <para>
@@ -643,6 +714,17 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         [Alias("EntityTypeSort_OfferSort_SortOrder")]
         [AWSConstantClassSource("Amazon.MarketplaceCatalog.SortOrder")]
         public Amazon.MarketplaceCatalog.SortOrder OfferSort_SortOrder { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeSort_PrincipalOfferSort_SortOrder
+        /// <summary>
+        /// <para>
+        /// <para>Allows to sort principal offers.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MarketplaceCatalog.SortOrder")]
+        public Amazon.MarketplaceCatalog.SortOrder EntityTypeSort_PrincipalOfferSort_SortOrder { get; set; }
         #endregion
         
         #region Parameter ResaleAuthorizationSort_SortOrder
@@ -1175,6 +1257,97 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         public System.String[] EntityTypeFilters_OfferSetFilters_State_ValueList { get; set; }
         #endregion
         
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>AcceptanceStrategy</c> of a principal offer with list input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on entity id of a principal offer with list input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_Name_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>Name</c> of a principal offer with list input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_Name_ValueList { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_State_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>State</c> of a principal offer with list input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_State_ValueList { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>TargetAgreementId</c> of a principal offer with list input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>TargetAgreementIntent</c> of a principal offer with list
+        /// input.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList { get; set; }
+        #endregion
+        
         #region Parameter EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_ValueList
         /// <summary>
         /// <para>
@@ -1633,6 +1806,26 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
         public System.String EntityTypeFilters_OfferFilters_Name_WildCardValue { get; set; }
         #endregion
         
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>BuyerAccounts</c> of a principal offer with wild card input.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue { get; set; }
+        #endregion
+        
+        #region Parameter EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue
+        /// <summary>
+        /// <para>
+        /// <para>Allows filtering on the <c>Name</c> of a principal offer with wild card input.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue { get; set; }
+        #endregion
+        
         #region Parameter ManufacturerAccountId_WildCardValue
         /// <summary>
         /// <para>
@@ -1975,6 +2168,38 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
             {
                 context.EntityTypeFilters_OfferSetFilters_State_ValueList = new List<System.String>(this.EntityTypeFilters_OfferSetFilters_State_ValueList);
             }
+            if (this.EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList);
+            }
+            context.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue = this.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue;
+            context.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue = this.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue;
+            context.EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue = this.EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue;
+            if (this.EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList);
+            }
+            context.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue = this.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue;
+            context.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue = this.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue;
+            if (this.EntityTypeFilters_PrincipalOfferFilters_Name_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_Name_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_Name_ValueList);
+            }
+            context.EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue = this.EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue;
+            context.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue = this.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue;
+            context.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue = this.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue;
+            if (this.EntityTypeFilters_PrincipalOfferFilters_State_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_State_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_State_ValueList);
+            }
+            if (this.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList);
+            }
+            if (this.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList != null)
+            {
+                context.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList = new List<System.String>(this.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList);
+            }
             context.EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_AfterValue = this.EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_AfterValue;
             context.EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_BeforeValue = this.EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_BeforeValue;
             if (this.EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_ValueList != null)
@@ -2107,6 +2332,8 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
             context.OfferSetSort_SortOrder = this.OfferSetSort_SortOrder;
             context.OfferSort_SortBy = this.OfferSort_SortBy;
             context.OfferSort_SortOrder = this.OfferSort_SortOrder;
+            context.EntityTypeSort_PrincipalOfferSort_SortBy = this.EntityTypeSort_PrincipalOfferSort_SortBy;
+            context.EntityTypeSort_PrincipalOfferSort_SortOrder = this.EntityTypeSort_PrincipalOfferSort_SortOrder;
             context.ResaleAuthorizationSort_SortBy = this.ResaleAuthorizationSort_SortBy;
             context.ResaleAuthorizationSort_SortOrder = this.ResaleAuthorizationSort_SortOrder;
             context.SaaSProductSort_SortBy = this.SaaSProductSort_SortBy;
@@ -3517,6 +3744,356 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
                 request.EntityTypeFilters.SubsidiaryAuthorizationFilters = requestEntityTypeFilters_entityTypeFilters_SubsidiaryAuthorizationFilters;
                 requestEntityTypeFiltersIsNull = false;
             }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferFilters requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters = null;
+            
+             // populate PrincipalOfferFilters
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters = new Amazon.MarketplaceCatalog.Model.PrincipalOfferFilters();
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferAcceptanceStrategyFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy = null;
+            
+             // populate AcceptanceStrategy
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategyIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy = new Amazon.MarketplaceCatalog.Model.PrincipalOfferAcceptanceStrategyFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategyIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategyIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.AcceptanceStrategy = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferAvailabilityEndDateFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate = null;
+            
+             // populate AvailabilityEndDate
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDateIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate = new Amazon.MarketplaceCatalog.Model.PrincipalOfferAvailabilityEndDateFilter();
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferAvailabilityEndDateFilterDateRange requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange = null;
+            
+             // populate DateRange
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRangeIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange = new Amazon.MarketplaceCatalog.Model.PrincipalOfferAvailabilityEndDateFilterDateRange();
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange.AfterValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRangeIsNull = false;
+            }
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange.BeforeValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRangeIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRangeIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate.DateRange = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDateIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDateIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.AvailabilityEndDate = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferBuyerAccountsFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts = null;
+            
+             // populate BuyerAccounts
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccountsIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts = new Amazon.MarketplaceCatalog.Model.PrincipalOfferBuyerAccountsFilter();
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts.WildCardValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccountsIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccountsIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.BuyerAccounts = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_BuyerAccounts;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferEntityIdFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId = null;
+            
+             // populate EntityId
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityIdIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId = new Amazon.MarketplaceCatalog.Model.PrincipalOfferEntityIdFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId_entityTypeFilters_PrincipalOfferFilters_EntityId_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId_entityTypeFilters_PrincipalOfferFilters_EntityId_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId_entityTypeFilters_PrincipalOfferFilters_EntityId_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId_entityTypeFilters_PrincipalOfferFilters_EntityId_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityIdIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityIdIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.EntityId = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_EntityId;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferLastModifiedDateFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate = null;
+            
+             // populate LastModifiedDate
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDateIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate = new Amazon.MarketplaceCatalog.Model.PrincipalOfferLastModifiedDateFilter();
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferLastModifiedDateFilterDateRange requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange = null;
+            
+             // populate DateRange
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRangeIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange = new Amazon.MarketplaceCatalog.Model.PrincipalOfferLastModifiedDateFilterDateRange();
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange.AfterValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRangeIsNull = false;
+            }
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange.BeforeValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRangeIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRangeIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate.DateRange = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDateIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDateIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.LastModifiedDate = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_LastModifiedDate;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferReleaseDateFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate = null;
+            
+             // populate ReleaseDate
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDateIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate = new Amazon.MarketplaceCatalog.Model.PrincipalOfferReleaseDateFilter();
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferReleaseDateFilterDateRange requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange = null;
+            
+             // populate DateRange
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRangeIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange = new Amazon.MarketplaceCatalog.Model.PrincipalOfferReleaseDateFilterDateRange();
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange.AfterValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRangeIsNull = false;
+            }
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange.BeforeValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRangeIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRangeIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate.DateRange = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_entityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDateIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDateIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.ReleaseDate = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_ReleaseDate;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferStateFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State = null;
+            
+             // populate State
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_StateIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State = new Amazon.MarketplaceCatalog.Model.PrincipalOfferStateFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State_entityTypeFilters_PrincipalOfferFilters_State_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_State_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State_entityTypeFilters_PrincipalOfferFilters_State_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_State_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State_entityTypeFilters_PrincipalOfferFilters_State_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State_entityTypeFilters_PrincipalOfferFilters_State_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_StateIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_StateIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.State = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_State;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferTargetAgreementIdFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId = null;
+            
+             // populate TargetAgreementId
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIdIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId = new Amazon.MarketplaceCatalog.Model.PrincipalOfferTargetAgreementIdFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIdIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIdIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.TargetAgreementId = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementId;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferTargetAgreementIntentFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent = null;
+            
+             // populate TargetAgreementIntent
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntentIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent = new Amazon.MarketplaceCatalog.Model.PrincipalOfferTargetAgreementIntentFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntentIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntentIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.TargetAgreementIntent = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferNameFilter requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name = null;
+            
+             // populate Name
+            var requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_NameIsNull = true;
+            requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name = new Amazon.MarketplaceCatalog.Model.PrincipalOfferNameFilter();
+            List<System.String> requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_ValueList = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_Name_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_ValueList = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_Name_ValueList;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_ValueList != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name.ValueList = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_ValueList;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_NameIsNull = false;
+            }
+            System.String requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_WildCardValue = null;
+            if (cmdletContext.EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_WildCardValue = cmdletContext.EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_WildCardValue != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name.WildCardValue = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name_entityTypeFilters_PrincipalOfferFilters_Name_WildCardValue;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_NameIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_NameIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name != null)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters.Name = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters_entityTypeFilters_PrincipalOfferFilters_Name;
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull = false;
+            }
+             // determine if requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters should be set to null
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFiltersIsNull)
+            {
+                requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters = null;
+            }
+            if (requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters != null)
+            {
+                request.EntityTypeFilters.PrincipalOfferFilters = requestEntityTypeFilters_entityTypeFilters_PrincipalOfferFilters;
+                requestEntityTypeFiltersIsNull = false;
+            }
             Amazon.MarketplaceCatalog.Model.OfferFilters requestEntityTypeFilters_entityTypeFilters_OfferFilters = null;
             
              // populate OfferFilters
@@ -4826,6 +5403,41 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
                 request.EntityTypeSort.OfferSort = requestEntityTypeSort_entityTypeSort_OfferSort;
                 requestEntityTypeSortIsNull = false;
             }
+            Amazon.MarketplaceCatalog.Model.PrincipalOfferSort requestEntityTypeSort_entityTypeSort_PrincipalOfferSort = null;
+            
+             // populate PrincipalOfferSort
+            var requestEntityTypeSort_entityTypeSort_PrincipalOfferSortIsNull = true;
+            requestEntityTypeSort_entityTypeSort_PrincipalOfferSort = new Amazon.MarketplaceCatalog.Model.PrincipalOfferSort();
+            Amazon.MarketplaceCatalog.PrincipalOfferSortBy requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortBy = null;
+            if (cmdletContext.EntityTypeSort_PrincipalOfferSort_SortBy != null)
+            {
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortBy = cmdletContext.EntityTypeSort_PrincipalOfferSort_SortBy;
+            }
+            if (requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortBy != null)
+            {
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSort.SortBy = requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortBy;
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSortIsNull = false;
+            }
+            Amazon.MarketplaceCatalog.SortOrder requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortOrder = null;
+            if (cmdletContext.EntityTypeSort_PrincipalOfferSort_SortOrder != null)
+            {
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortOrder = cmdletContext.EntityTypeSort_PrincipalOfferSort_SortOrder;
+            }
+            if (requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortOrder != null)
+            {
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSort.SortOrder = requestEntityTypeSort_entityTypeSort_PrincipalOfferSort_entityTypeSort_PrincipalOfferSort_SortOrder;
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSortIsNull = false;
+            }
+             // determine if requestEntityTypeSort_entityTypeSort_PrincipalOfferSort should be set to null
+            if (requestEntityTypeSort_entityTypeSort_PrincipalOfferSortIsNull)
+            {
+                requestEntityTypeSort_entityTypeSort_PrincipalOfferSort = null;
+            }
+            if (requestEntityTypeSort_entityTypeSort_PrincipalOfferSort != null)
+            {
+                request.EntityTypeSort.PrincipalOfferSort = requestEntityTypeSort_entityTypeSort_PrincipalOfferSort;
+                requestEntityTypeSortIsNull = false;
+            }
             Amazon.MarketplaceCatalog.Model.ResaleAuthorizationSort requestEntityTypeSort_entityTypeSort_ResaleAuthorizationSort = null;
             
              // populate ResaleAuthorizationSort
@@ -5113,6 +5725,20 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
             public System.String EntityTypeFilters_OfferSetFilters_ReleaseDate_DateRange_BeforeValue { get; set; }
             public List<System.String> SolutionId_ValueList { get; set; }
             public List<System.String> EntityTypeFilters_OfferSetFilters_State_ValueList { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_Name_ValueList { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue { get; set; }
+            public System.String EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_State_ValueList { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList { get; set; }
+            public List<System.String> EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList { get; set; }
             public System.String EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_AfterValue { get; set; }
             public System.String EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_DateRange_BeforeValue { get; set; }
             public List<System.String> EntityTypeFilters_ResaleAuthorizationFilters_AvailabilityEndDate_ValueList { get; set; }
@@ -5173,6 +5799,8 @@ namespace Amazon.PowerShell.Cmdlets.MCAT
             public Amazon.MarketplaceCatalog.SortOrder OfferSetSort_SortOrder { get; set; }
             public Amazon.MarketplaceCatalog.OfferSortBy OfferSort_SortBy { get; set; }
             public Amazon.MarketplaceCatalog.SortOrder OfferSort_SortOrder { get; set; }
+            public Amazon.MarketplaceCatalog.PrincipalOfferSortBy EntityTypeSort_PrincipalOfferSort_SortBy { get; set; }
+            public Amazon.MarketplaceCatalog.SortOrder EntityTypeSort_PrincipalOfferSort_SortOrder { get; set; }
             public Amazon.MarketplaceCatalog.ResaleAuthorizationSortBy ResaleAuthorizationSort_SortBy { get; set; }
             public Amazon.MarketplaceCatalog.SortOrder ResaleAuthorizationSort_SortOrder { get; set; }
             public Amazon.MarketplaceCatalog.SaaSProductSortBy SaaSProductSort_SortBy { get; set; }

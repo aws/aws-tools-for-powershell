@@ -1,4 +1,36 @@
-﻿### 5.0.357 (2026-12-14 20:08Z)
+﻿### 5.0.358 (2026-12-15 20:05Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.24.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon AppStream
+    * Modified cmdlet New-APSStack: added parameter NetworkOptimizerConfiguration_Status.
+    * Modified cmdlet Update-APSStack: added parameter NetworkOptimizerConfiguration_Status.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCGateway: added parameter ProtocolConfiguration_Mcp_ListingFailureMode.
+    * Modified cmdlet Update-BACCGateway: added parameter ProtocolConfiguration_Mcp_ListingFailureMode.
+  * Amazon Connect Service
+    * Modified cmdlet Update-CONNTrafficDistribution: added parameter ChannelsConfig_Distribution.
+  * Amazon Relational Database Service
+    * Modified cmdlet Restore-RDSDBInstanceFromDBSnapshot: added parameter KmsKeyId.
+    * Modified cmdlet Restore-RDSDBInstanceToPointInTime: added parameter KmsKeyId.
+  * Amazon SageMaker Service
+    * Modified cmdlet New-SMPartnerApp: added parameter ApplicationConfig_EventBridgeConfiguration_EventBusName.
+    * Modified cmdlet Update-SMPartnerApp: added parameter ApplicationConfig_EventBridgeConfiguration_EventBusName.
+  * AWS DevOps Agent Service
+    * Modified cmdlet Add-DOPSService: added parameters NotificationPolicy_Delivery, NotificationPolicy_Filter_ExcludedTriageOutcome, NotificationPolicy_Filter_Priority and NotificationPolicy_Filter_SourceAssociationId.
+    * Modified cmdlet Update-DOPSAssociation: added parameters NotificationPolicy_Delivery, NotificationPolicy_Filter_ExcludedTriageOutcome, NotificationPolicy_Filter_Priority and NotificationPolicy_Filter_SourceAssociationId.
+  * AWS IAM CODA. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CODA and can be listed using the command 'Get-AWSCmdletName -Service CODA'.
+  * AWS IAM CODA Access. Added cmdlets to support the service. Cmdlets for the service have the noun prefix CODAAC and can be listed using the command 'Get-AWSCmdletName -Service CODAAC'.
+  * AWS Marketplace Catalog Service
+    * Modified cmdlet Get-MCATEntityList: added parameters EntityTypeFilters_PrincipalOfferFilters_AcceptanceStrategy_ValueList, EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_AfterValue, EntityTypeFilters_PrincipalOfferFilters_AvailabilityEndDate_DateRange_BeforeValue, EntityTypeFilters_PrincipalOfferFilters_BuyerAccounts_WildCardValue, EntityTypeFilters_PrincipalOfferFilters_EntityId_ValueList, EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_AfterValue, EntityTypeFilters_PrincipalOfferFilters_LastModifiedDate_DateRange_BeforeValue, EntityTypeFilters_PrincipalOfferFilters_Name_ValueList, EntityTypeFilters_PrincipalOfferFilters_Name_WildCardValue, EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_AfterValue, EntityTypeFilters_PrincipalOfferFilters_ReleaseDate_DateRange_BeforeValue, EntityTypeFilters_PrincipalOfferFilters_State_ValueList, EntityTypeFilters_PrincipalOfferFilters_TargetAgreementId_ValueList, EntityTypeFilters_PrincipalOfferFilters_TargetAgreementIntent_ValueList, EntityTypeSort_PrincipalOfferSort_SortBy and EntityTypeSort_PrincipalOfferSort_SortOrder.
+  * AWS Marketplace Discovery
+    * Added cmdlet Get-MKTDOfferBatch leveraging the BatchGetOffer service API.
+    * Added cmdlet Get-MKTDPrincipalOffer leveraging the GetPrincipalOffer service API.
+    * Added cmdlet Get-MKTDPrincipalOfferTerm leveraging the GetPrincipalOfferTerms service API.
+    * Added cmdlet Get-MKTDProductBatch leveraging the BatchGetProduct service API.
+  * AWS SecurityHub
+    * Added cmdlet Update-SHUBSecurityHubV2 leveraging the UpdateSecurityHubV2 service API.
+    * Modified cmdlet Enable-SHUBSecurityHubV2: added parameter SecurityHubPlan.
+
+### 5.0.357 (2026-12-14 20:08Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.23.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Route 53
     * [Breaking Change] Modified cmdlet Get-R53HostedZonesByVPC: the type of parameter MaxItem changed from System.String to System.Int32; added parameter NoAutoIteration.

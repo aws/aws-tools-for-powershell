@@ -30,13 +30,17 @@ using Amazon.BedrockAgentCore.Model;
 namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
-    /// Authorize a payment intent with its stored payment connector. Completes provider authorization
-    /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
-    /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
-    /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
-    /// server call that produces the authorization/charge-permission. The partnerCallbackResult
-    /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
-    /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+    /// Authorizes a payment intent with its payment connector. For the <c>FUTURE</c> capture
+    /// strategy, the funds are held and the payment intent moves to <c>AUTHORIZED</c>. For
+    /// the <c>INSTANT</c> capture strategy, the funds are captured and the payment intent
+    /// moves to <c>CAPTURED</c>.
+    /// 
+    ///  
+    /// <para>
+    /// For Stripe, this operation verifies the authorization that the buyer confirmed in
+    /// the browser. For PayPal and Amazon Pay, this operation creates the authorization with
+    /// the payment provider.
+    /// </para>
     /// </summary>
     [Cmdlet("Approve", "BACPaymentIntent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentResponse")]
@@ -53,8 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter AgentName
         /// <summary>
         /// <para>
-        /// The agent name associated with this request,
-        /// used for observability.
+        /// <para>The agent name associated with this request, used for observability.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -64,9 +67,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PartnerCallbackResult
         /// <summary>
         /// <para>
-        /// Optional callback result returned
-        /// by the payment partner after browser interaction. Stripe and PayPal do not require
-        /// it in the current flow; Amazon Pay uses it.
+        /// <para>The result that the payment provider returns after the buyer completes the provider's
+        /// checkout. The content depends on the payment provider:</para><ul><li><para>Amazon Pay - Required. The Amazon Pay checkout session ID.</para></li><li><para>PayPal - Not required.</para></li><li><para>Stripe - Not required. The buyer confirms the payment in the browser.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -76,8 +78,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentIntentId
         /// <summary>
         /// <para>
-        /// The ID of the payment intent to authorize
-        /// (must be in INITIATED status).
+        /// <para>The ID of the payment intent to authorize. The payment intent must be in the <c>INITIATED</c>
+        /// status.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -94,8 +96,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentManagerArn
         /// <summary>
         /// <para>
-        /// The ARN of the payment manager that
-        /// owns this payment intent.
+        /// <para>The ARN of the payment manager that owns this payment intent.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -112,7 +113,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter UserId
         /// <summary>
         /// <para>
-        /// The user ID associated with this payment intent.
+        /// <para>The user ID associated with this payment intent.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -122,7 +123,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// Idempotency token to ensure request uniqueness.
+        /// <para>A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

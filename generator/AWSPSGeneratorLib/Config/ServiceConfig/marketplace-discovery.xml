@@ -19,6 +19,14 @@
     <ParamEmitters />
     <MetadataProperties />
     <ServiceOperations>
+        <ServiceOperation MethodName="BatchGetOffer" OutputProperty="*" Verb="Get" Noun="OfferBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchGetProduct" OutputProperty="*" Verb="Get" Noun="ProductBatch" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetListing" OutputProperty="*" Verb="Get" Noun="Listing" PipelineParameter="ListingId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -32,6 +40,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetOfferTerms" OutputProperty="OfferTerms" Verb="Get" Noun="OfferTerm" PipelineParameter="OfferId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPrincipalOffer" OutputProperty="*" Verb="Get" Noun="PrincipalOffer" PipelineParameter="PrincipalOfferId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPrincipalOfferTerms" OutputProperty="*" Verb="Get" Noun="PrincipalOfferTerm" PipelineParameter="PrincipalOfferId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

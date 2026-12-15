@@ -5697,6 +5697,16 @@ $APS_Completers = {
             break
         }
 
+        # Amazon.AppStream.NetworkOptimizerStatus
+        {
+            ($_ -eq "New-APSStack/NetworkOptimizerConfiguration_Status") -Or
+            ($_ -eq "Update-APSStack/NetworkOptimizerConfiguration_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.AppStream.PackagingType
         "New-APSAppBlock/PackagingType"
         {
@@ -5823,6 +5833,7 @@ $APS_map = @{
     "CertificateBasedAuthProperties_Status"=@("New-APSDirectoryConfig","Update-APSDirectoryConfig")
     "FleetType"=@("New-APSFleet")
     "MessageAction"=@("New-APSUser")
+    "NetworkOptimizerConfiguration_Status"=@("New-APSStack","Update-APSStack")
     "PackagingType"=@("New-APSAppBlock")
     "Platform"=@("New-APSAppBlockBuilder","New-APSFleet","Update-APSAppBlockBuilder","Update-APSFleet")
     "State"=@("Update-APSThemeForStack")
@@ -11258,6 +11269,16 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.ListingFailureMode
+        {
+            ($_ -eq "New-BACCGateway/ProtocolConfiguration_Mcp_ListingFailureMode") -Or
+            ($_ -eq "Update-BACCGateway/ProtocolConfiguration_Mcp_ListingFailureMode")
+        }
+        {
+            $v = "FAIL_FAST","SKIP_FAILED"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.ListingMode
         {
             ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_McpServer_ListingMode") -Or
@@ -11611,6 +11632,7 @@ $BACC_map = @{
     "OutputConfig_CloudWatchConfig_ResultDestination"=@("New-BACCOnlineEvaluationConfig","Update-BACCOnlineEvaluationConfig")
     "PolicyEngineConfiguration_Mode"=@("New-BACCGateway","Update-BACCGateway")
     "PrivateEndpoint_ManagedVpcResource_EndpointIpAddressType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
+    "ProtocolConfiguration_Mcp_ListingFailureMode"=@("New-BACCGateway","Update-BACCGateway")
     "ProtocolConfiguration_ServerProtocol"=@("New-BACCAgentRuntime","Update-BACCAgentRuntime")
     "ProtocolType"=@("New-BACCGateway","Update-BACCGateway")
     "ProviderConfigurationInput_AmazonPayConfiguration_AmazonPayRegion"=@("New-BACCPaymentCredentialProvider","Update-BACCPaymentCredentialProvider")
@@ -18859,9 +18881,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Write-CSDDocument",
-               "Search-CSDDocument",
-               "Get-CSDSuggestion")
+    "Select"=@("Get-CSDSuggestion",
+               "Write-CSDDocument",
+               "Search-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -19591,6 +19613,194 @@ $CWOM_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $CWOM_SelectCompleters $CWOM_SelectMap
+# Argument completions for service AWS IAM CODA Access
+
+
+$CODAAC_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.CODAAC.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CODAAC_SelectMap = @{
+    "Select"=@("New-CODAACGrantContext")
+}
+
+_awsArgumentCompleterRegistration $CODAAC_SelectCompleters $CODAAC_SelectMap
+# Argument completions for service AWS IAM CODA
+
+
+$CODA_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.CODA.CapabilityType
+        "New-CODACapability/Type"
+        {
+            $v = "DELEGATION_AND_ACCESS","DELEGATION_ONLY"
+            break
+        }
+
+        # Amazon.CODA.DelegationDirection
+        "Get-CODADelegationList/Direction"
+        {
+            $v = "INCOMING","OUTGOING"
+            break
+        }
+
+        # Amazon.CODA.OwnerType
+        "Get-CODACapabilityList/OwnerType"
+        {
+            $v = "AWS_MANAGED","SERVICE_PROVIDER"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CODA_map = @{
+    "Direction"=@("Get-CODADelegationList")
+    "OwnerType"=@("Get-CODACapabilityList")
+    "Type"=@("New-CODACapability")
+}
+
+_awsArgumentCompleterRegistration $CODA_Completers $CODA_map
+
+$CODA_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.CODA.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$CODA_SelectMap = @{
+    "Select"=@("Approve-CODADelegation",
+               "Approve-CODADelegationRenewal",
+               "Add-CODACapabilityGrant",
+               "Stop-CODADelegation",
+               "New-CODAAccessGroup",
+               "New-CODACapability",
+               "New-CODADelegation",
+               "New-CODADelegationRenewal",
+               "New-CODAPackage",
+               "Remove-CODAAccessGroup",
+               "Remove-CODACapability",
+               "Remove-CODAPackage",
+               "Remove-CODACapabilityGrant",
+               "Get-CODAAccessGroup",
+               "Get-CODAAccessGroupPolicy",
+               "Get-CODACapability",
+               "Get-CODACapabilityGrant",
+               "Get-CODADelegation",
+               "Get-CODALinkedAccount",
+               "Get-CODAPackage",
+               "Get-CODASetting",
+               "Get-CODAAccessGroupList",
+               "Get-CODACapabilityList",
+               "Get-CODACapabilityGrantList",
+               "Get-CODADelegationList",
+               "Get-CODALinkedAccountList",
+               "Get-CODAPackageList",
+               "Get-CODAResourceTag",
+               "Write-CODAAccessGroupPolicy",
+               "Deny-CODADelegation",
+               "Deny-CODADelegationRenewal",
+               "Revoke-CODADelegation",
+               "Add-CODAResourceTag",
+               "Remove-CODAResourceTag",
+               "Update-CODAAccessGroup",
+               "Update-CODALinkedAccount",
+               "Update-CODASetting")
+}
+
+_awsArgumentCompleterRegistration $CODA_SelectCompleters $CODA_SelectMap
 # Argument completions for service AWS CodeArtifact
 
 
@@ -31260,6 +31470,16 @@ $DOPS_Completers = {
             break
         }
 
+        # Amazon.DevOpsAgent.NotificationDeliveryStatus
+        {
+            ($_ -eq "Add-DOPSService/NotificationPolicy_Delivery") -Or
+            ($_ -eq "Update-DOPSAssociation/NotificationPolicy_Delivery")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.DevOpsAgent.OrderType
         "Get-DOPSJournalRecordList/Order"
         {
@@ -31406,6 +31626,7 @@ $DOPS_map = @{
     "IncludedData"=@("Get-DOPSAgentSpace","Get-DOPSAgentSpaceList")
     "Mode_ServiceManaged_DnsResolution"=@("New-DOPSPrivateConnection")
     "Mode_ServiceManaged_IpAddressType"=@("New-DOPSPrivateConnection")
+    "NotificationPolicy_Delivery"=@("Add-DOPSService","Update-DOPSAssociation")
     "Order"=@("Get-DOPSBacklogTaskList","Get-DOPSJournalRecordList")
     "Priority"=@("Get-DOPSRecommendationList","New-DOPSBacklogTask")
     "Service"=@("Register-DOPSService")
@@ -34399,11 +34620,11 @@ $DDB_SelectMap = @{
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
                "ConvertTo-DDBItem",
-               "New-DDBTable",
+               "Add-DDBKeySchema",
+               "ConvertFrom-DDBItem",
                "New-DDBTableSchema",
                "Add-DDBIndexSchema",
-               "ConvertFrom-DDBItem",
-               "Add-DDBKeySchema")
+               "New-DDBTable")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -45611,8 +45832,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Write-GLCArchive",
-               "Read-GLCJobOutput")
+               "Read-GLCJobOutput",
+               "Write-GLCArchive")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -61051,6 +61272,13 @@ $MCAT_Completers = {
             break
         }
 
+        # Amazon.MarketplaceCatalog.PrincipalOfferSortBy
+        "Get-MCATEntityList/EntityTypeSort_PrincipalOfferSort_SortBy"
+        {
+            $v = "AcceptanceStrategy","AvailabilityEndDate","BuyerAccounts","EntityId","LastModifiedDate","Name","ReleaseDate","State","TargetAgreementId","TargetAgreementIntent"
+            break
+        }
+
         # Amazon.MarketplaceCatalog.ResaleAuthorizationSortBy
         "Get-MCATEntityList/ResaleAuthorizationSort_SortBy"
         {
@@ -61071,6 +61299,7 @@ $MCAT_Completers = {
             ($_ -eq "Get-MCATEntityList/ContainerProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/DataProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder") -Or
+            ($_ -eq "Get-MCATEntityList/EntityTypeSort_PrincipalOfferSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/MachineLearningProductSort_SortOrder") -Or
             ($_ -eq "Get-MCATEntityList/OfferSetSort_SortOrder") -Or
@@ -61109,6 +61338,8 @@ $MCAT_map = @{
     "DataProductSort_SortOrder"=@("Get-MCATEntityList")
     "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortBy"=@("Get-MCATEntityList")
     "EntityTypeSort_ExpressPrivateOfferConfigurationSort_SortOrder"=@("Get-MCATEntityList")
+    "EntityTypeSort_PrincipalOfferSort_SortBy"=@("Get-MCATEntityList")
+    "EntityTypeSort_PrincipalOfferSort_SortOrder"=@("Get-MCATEntityList")
     "EntityTypeSort_SubsidiaryAuthorizationSort_SortBy"=@("Get-MCATEntityList")
     "EntityTypeSort_SubsidiaryAuthorizationSort_SortOrder"=@("Get-MCATEntityList")
     "Intent"=@("Start-MCATChangeSet")
@@ -61373,10 +61604,14 @@ $MKTD_SelectCompleters = {
 }
 
 $MKTD_SelectMap = @{
-    "Select"=@("Get-MKTDListing",
+    "Select"=@("Get-MKTDOfferBatch",
+               "Get-MKTDProductBatch",
+               "Get-MKTDListing",
                "Get-MKTDOffer",
                "Get-MKTDOfferSet",
                "Get-MKTDOfferTerm",
+               "Get-MKTDPrincipalOffer",
+               "Get-MKTDPrincipalOfferTerm",
                "Get-MKTDProduct",
                "Get-MKTDFulfillmentOptionList",
                "Get-MKTDListingAttributeList",
@@ -69247,7 +69482,7 @@ $CWOADMN_Completers = {
             ($_ -eq "Update-CWOADMNTelemetryRuleForOrganization/Rule_ResourceType")
         }
         {
-            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::CloudWatchOmni","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::NetworkFirewall::Firewall","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
+            $v = "AWS::Bedrock::KnowledgeBase","AWS::BedrockAgentCore::Browser","AWS::BedrockAgentCore::CodeInterpreter","AWS::BedrockAgentCore::Gateway","AWS::BedrockAgentCore::Memory","AWS::BedrockAgentCore::PaymentManager","AWS::BedrockAgentCore::Runtime","AWS::BedrockAgentCore::WorkloadIdentity","AWS::CloudFront::Distribution","AWS::CloudTrail","AWS::CloudWatch::OTelEnrichment","AWS::CloudWatchOmni","AWS::Config::ConfigurationRecorder","AWS::EC2::Instance","AWS::EC2::VPC","AWS::EKS::Cluster","AWS::ElasticLoadBalancingV2::LoadBalancer","AWS::Lambda::Function","AWS::MSK::Cluster","AWS::NetworkFirewall::Firewall","AWS::Route53Resolver::ResolverEndpoint","AWS::S3::Bucket","AWS::SecurityHub::Hub","AWS::SecurityHub::HubV2","AWS::WAFv2::WebACL","AWS::XRay::TransactionSearchConfig"
             break
         }
 
@@ -86833,18 +87068,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Remove-S3Bucket",
+               "Mount-S3PSDrive",
                "Remove-S3MultipartUpload",
                "Get-S3MultipartUpload",
-               "Write-S3Object",
-               "Get-S3PreSignedURL",
-               "Mount-S3PSDrive",
-               "Test-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Copy-S3Object",
                "Remove-S3Object",
+               "Read-S3Object",
+               "Write-S3Object",
+               "Dismount-S3PSDrive",
+               "Get-S3PreSignedURL",
                "New-S3Bucket",
-               "Read-S3Object")
+               "Test-S3Bucket",
+               "Remove-S3Bucket",
+               "Copy-S3Object")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -92749,6 +92984,16 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.SecurityHubPlan
+        {
+            ($_ -eq "Enable-SHUBSecurityHubV2/SecurityHubPlan") -Or
+            ($_ -eq "Update-SHUBSecurityHubV2/SecurityHubPlan")
+        }
+        {
+            $v = "SECURITYHUB","SECURITYHUB_ESSENTIALS"
+            break
+        }
+
         # Amazon.SecurityHub.SeverityLabel
         "Update-SHUBFindingsBatch/Severity_Label"
         {
@@ -92821,6 +93066,7 @@ $SHUB_map = @{
     "ProviderName"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
     "RecordState"=@("Update-SHUBFinding")
     "RuleStatus"=@("New-SHUBAutomationRule","New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
+    "SecurityHubPlan"=@("Enable-SHUBSecurityHubV2","Update-SHUBSecurityHubV2")
     "Severity_Label"=@("Update-SHUBFindingsBatch")
     "SortOrder"=@("Get-SHUBFindingStatisticsV2","Get-SHUBResourcesStatisticsV2","Get-SHUBSoftwareStatisticsV2")
     "Status"=@("Get-SHUBExportJobsV2List")
@@ -93003,6 +93249,7 @@ $SHUB_SelectMap = @{
                "Update-SHUBOrganizationConfiguration",
                "Update-SHUBSecurityControl",
                "Update-SHUBSecurityHubConfiguration",
+               "Update-SHUBSecurityHubV2",
                "Update-SHUBStandardsControl")
 }
 

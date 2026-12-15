@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>coda</C2jFilename>
+    <AssemblyName>CODA</AssemblyName>
+    <ServiceNounPrefix>CODA</ServiceNounPrefix>
+    <ServiceName>AWS IAM CODA</ServiceName>
+    <ServiceId>CODA</ServiceId>
+    <ServiceClientInterface>IAmazonCODA</ServiceClientInterface>
+    <ServiceClient>AmazonCODAClient</ServiceClient>
+    <ServiceModuleGuid>163647e2-6a5d-4d04-b9f2-b3e3f6cf93b1</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="AcceptDelegation" OutputProperty="Delegation" Verb="Approve" Noun="Delegation" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AcceptDelegationRenewal" OutputProperty="Delegation" Verb="Approve" Noun="DelegationRenewal" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssociateCapabilityGrant" Verb="Add" Noun="CapabilityGrant" ShouldProcessTarget="CapabilityGrantArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CancelDelegation" OutputProperty="Delegation" Verb="Stop" Noun="Delegation" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAccessGroup" OutputProperty="AccessGroup" Verb="New" Noun="AccessGroup" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateCapability" OutputProperty="Capability" Verb="New" Noun="Capability" ShouldProcessTarget="Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDelegation" OutputProperty="Delegation" Verb="New" Noun="Delegation" ShouldProcessTarget="DefaultAccessGroupArn,PackageArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateDelegationRenewal" OutputProperty="Delegation" Verb="New" Noun="DelegationRenewal" ShouldProcessTarget="DelegationArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreatePackage" OutputProperty="Package" Verb="New" Noun="Package" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAccessGroup" Verb="Remove" Noun="AccessGroup" ShouldProcessTarget="AccessGroupArn" PipelineParameter="AccessGroupArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteCapability" Verb="Remove" Noun="Capability" ShouldProcessTarget="CapabilityArn" PipelineParameter="CapabilityArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeletePackage" Verb="Remove" Noun="Package" ShouldProcessTarget="PackageArn" PipelineParameter="PackageArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateCapabilityGrant" Verb="Remove" Noun="CapabilityGrant" ShouldProcessTarget="CapabilityGrantArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAccessGroup" OutputProperty="AccessGroup" Verb="Get" Noun="AccessGroup" PipelineParameter="AccessGroupArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetAccessGroupPolicy" OutputProperty="PolicyDocument" Verb="Get" Noun="AccessGroupPolicy" PipelineParameter="AccessGroupArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetCapability" OutputProperty="Capability" Verb="Get" Noun="Capability" PipelineParameter="CapabilityArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetCapabilityGrant" OutputProperty="CapabilityGrant" Verb="Get" Noun="CapabilityGrant" PipelineParameter="CapabilityGrantArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetDelegation" OutputProperty="*" Verb="Get" Noun="Delegation" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetLinkedAccount" OutputProperty="LinkedAccount" Verb="Get" Noun="LinkedAccount" PipelineParameter="LinkedAccountArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPackage" OutputProperty="Package" Verb="Get" Noun="Package" PipelineParameter="PackageArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetSettings" OutputProperty="Settings" Verb="Get" Noun="Setting" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAccessGroups" OutputProperty="AccessGroups" Verb="Get" Noun="AccessGroupList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCapabilities" OutputProperty="Capabilities" Verb="Get" Noun="CapabilityList" PipelineParameter="OwnerType" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCapabilityGrants" OutputProperty="CapabilityGrants" Verb="Get" Noun="CapabilityGrantList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDelegations" OutputProperty="Delegations" Verb="Get" Noun="DelegationList" PipelineParameter="Direction" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListLinkedAccounts" OutputProperty="LinkedAccounts" Verb="Get" Noun="LinkedAccountList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListPackages" OutputProperty="Packages" Verb="Get" Noun="PackageList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutAccessGroupPolicy" Verb="Write" Noun="AccessGroupPolicy" ShouldProcessTarget="AccessGroupArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RejectDelegation" OutputProperty="Delegation" Verb="Deny" Noun="Delegation" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RejectDelegationRenewal" OutputProperty="Delegation" Verb="Deny" Noun="DelegationRenewal" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="RevokeDelegation" OutputProperty="Delegation" Verb="Revoke" Noun="Delegation" ShouldProcessTarget="DelegationArn" PipelineParameter="DelegationArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TagResource" Verb="Add" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UntagResource" Verb="Remove" Noun="ResourceTag" ShouldProcessTarget="ResourceArn" PipelineParameter="ResourceArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAccessGroup" OutputProperty="AccessGroup" Verb="Update" Noun="AccessGroup" ShouldProcessTarget="AccessGroupArn" PipelineParameter="AccessGroupArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateLinkedAccount" OutputProperty="LinkedAccount" Verb="Update" Noun="LinkedAccount" ShouldProcessTarget="LinkedAccountArn" PipelineParameter="LinkedAccountArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateSettings" OutputProperty="Settings" Verb="Update" Noun="Setting" ShouldProcessTarget="" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

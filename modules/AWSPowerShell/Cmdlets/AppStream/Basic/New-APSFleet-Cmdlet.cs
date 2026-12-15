@@ -95,9 +95,11 @@ namespace Amazon.PowerShell.Cmdlets.APS
         /// <summary>
         /// <para>
         /// <para>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2.
-        /// Set to false to enable both IMDSv1 and IMDSv2.</para><note><para>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the
-        /// agent version or managed image update released on or after January 16, 2024 to support
-        /// IMDSv2 enforcement.</para></note>
+        /// Set to false to enable both IMDSv1 and IMDSv2.</para><note><para>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not
+        /// explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible
+        /// image uses a base image or managed image update released on or after January 16, 2024.
+        /// Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly
+        /// set this parameter to false.</para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -110,7 +112,7 @@ namespace Amazon.PowerShell.Cmdlets.APS
         /// <para>The amount of time that a streaming session remains active after users disconnect.
         /// If users try to reconnect to the streaming session after a disconnection or network
         /// interruption within this time interval, they are connected to their previous session.
-        /// Otherwise, they are connected to a new session with a new streaming instance. </para><para>Specify a value between 60 and 36000.</para>
+        /// Otherwise, they are connected to a new session with a new streaming instance. </para><para>Specify a value between 60 and 432000.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

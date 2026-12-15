@@ -68,10 +68,13 @@ namespace Amazon.PowerShell.Cmdlets.SMSAP
         #region Parameter AppRegistryArn
         /// <summary>
         /// <para>
-        /// <para>The Amazon Resource Name (ARN) of the application registry.</para>
+        /// <para>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application.
+        /// This member is deprecated. Use ApplicationId or ApplicationArn instead.</para>
         /// </para>
+        /// <para>This parameter is deprecated.</para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [System.ObsoleteAttribute("Use ApplicationId or ApplicationArn instead.")]
         public System.String AppRegistryArn { get; set; }
         #endregion
         
@@ -191,6 +194,7 @@ namespace Amazon.PowerShell.Cmdlets.SMSAP
         
         internal partial class CmdletContext : ExecutorContext
         {
+            [System.ObsoleteAttribute]
             public System.String AppRegistryArn { get; set; }
             public System.String ApplicationArn { get; set; }
             public System.String ApplicationId { get; set; }

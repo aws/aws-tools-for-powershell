@@ -43,7 +43,8 @@ namespace Amazon.PowerShell.Cmdlets.APS
     /// Always-On and On-Demand fleet types
     /// </para><para>
     /// You can update the <c>DisplayName</c>, <c>ComputeCapacity</c>, <c>ImageARN</c>, <c>ImageName</c>,
-    /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>DisconnectTimeoutInSeconds</c> attributes.
+    /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>RootVolumeConfig</c>, and <c>DisconnectTimeoutInSeconds</c>
+    /// attributes.
     /// </para></li><li><para>
     /// Elastic fleet type
     /// </para><para>
@@ -146,7 +147,7 @@ namespace Amazon.PowerShell.Cmdlets.APS
         /// <para>The amount of time that a streaming session remains active after users disconnect.
         /// If users try to reconnect to the streaming session after a disconnection or network
         /// interruption within this time interval, they are connected to their previous session.
-        /// Otherwise, they are connected to a new session with a new streaming instance. </para><para>Specify a value between 60 and 36000.</para>
+        /// Otherwise, they are connected to a new session with a new streaming instance. </para><para>Specify a value between 60 and 432000.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

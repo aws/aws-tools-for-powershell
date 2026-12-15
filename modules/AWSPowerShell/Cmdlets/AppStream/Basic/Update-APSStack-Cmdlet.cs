@@ -341,6 +341,18 @@ namespace Amazon.PowerShell.Cmdlets.APS
         public System.String ApplicationSettings_SettingsGroup { get; set; }
         #endregion
         
+        #region Parameter NetworkOptimizerConfiguration_Status
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether network optimization is enabled for the stack. ENABLED corresponds
+        /// to Always on in the console, and DISABLED corresponds to Always off.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.AppStream.NetworkOptimizerStatus")]
+        public Amazon.AppStream.NetworkOptimizerStatus NetworkOptimizerConfiguration_Status { get; set; }
+        #endregion
+        
         #region Parameter StorageConnectorAuthentication
         /// <summary>
         /// <para>
@@ -505,6 +517,7 @@ namespace Amazon.PowerShell.Cmdlets.APS
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.NetworkOptimizerConfiguration_Status = this.NetworkOptimizerConfiguration_Status;
             context.RedirectURL = this.RedirectURL;
             context.StorageConnectorAuthentication = this.StorageConnectorAuthentication;
             if (this.StorageConnector != null)
@@ -741,6 +754,25 @@ namespace Amazon.PowerShell.Cmdlets.APS
             {
                 request.Name = cmdletContext.Name;
             }
+            
+             // populate NetworkOptimizerConfiguration
+            var requestNetworkOptimizerConfigurationIsNull = true;
+            request.NetworkOptimizerConfiguration = new Amazon.AppStream.Model.NetworkOptimizerConfiguration();
+            Amazon.AppStream.NetworkOptimizerStatus requestNetworkOptimizerConfiguration_networkOptimizerConfiguration_Status = null;
+            if (cmdletContext.NetworkOptimizerConfiguration_Status != null)
+            {
+                requestNetworkOptimizerConfiguration_networkOptimizerConfiguration_Status = cmdletContext.NetworkOptimizerConfiguration_Status;
+            }
+            if (requestNetworkOptimizerConfiguration_networkOptimizerConfiguration_Status != null)
+            {
+                request.NetworkOptimizerConfiguration.Status = requestNetworkOptimizerConfiguration_networkOptimizerConfiguration_Status;
+                requestNetworkOptimizerConfigurationIsNull = false;
+            }
+             // determine if request.NetworkOptimizerConfiguration should be set to null
+            if (requestNetworkOptimizerConfigurationIsNull)
+            {
+                request.NetworkOptimizerConfiguration = null;
+            }
             if (cmdletContext.RedirectURL != null)
             {
                 request.RedirectURL = cmdletContext.RedirectURL;
@@ -882,6 +914,7 @@ namespace Amazon.PowerShell.Cmdlets.APS
             public List<System.String> EmbedHostDomain { get; set; }
             public System.String FeedbackURL { get; set; }
             public System.String Name { get; set; }
+            public Amazon.AppStream.NetworkOptimizerStatus NetworkOptimizerConfiguration_Status { get; set; }
             public System.String RedirectURL { get; set; }
             public Amazon.AppStream.StorageConnectorAuthentication StorageConnectorAuthentication { get; set; }
             public List<Amazon.AppStream.Model.StorageConnector> StorageConnector { get; set; }

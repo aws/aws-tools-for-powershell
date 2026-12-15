@@ -209,6 +209,16 @@ $DOPS_Completers = {
             break
         }
 
+        # Amazon.DevOpsAgent.NotificationDeliveryStatus
+        {
+            ($_ -eq "Add-DOPSService/NotificationPolicy_Delivery") -Or
+            ($_ -eq "Update-DOPSAssociation/NotificationPolicy_Delivery")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.DevOpsAgent.OrderType
         "Get-DOPSJournalRecordList/Order"
         {
@@ -355,6 +365,7 @@ $DOPS_map = @{
     "IncludedData"=@("Get-DOPSAgentSpace","Get-DOPSAgentSpaceList")
     "Mode_ServiceManaged_DnsResolution"=@("New-DOPSPrivateConnection")
     "Mode_ServiceManaged_IpAddressType"=@("New-DOPSPrivateConnection")
+    "NotificationPolicy_Delivery"=@("Add-DOPSService","Update-DOPSAssociation")
     "Order"=@("Get-DOPSBacklogTaskList","Get-DOPSJournalRecordList")
     "Priority"=@("Get-DOPSRecommendationList","New-DOPSBacklogTask")
     "Service"=@("Register-DOPSService")

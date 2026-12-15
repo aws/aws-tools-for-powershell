@@ -31,6 +31,12 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
 {
     /// <summary>
     /// Grants permission to create a connectorV2 based on input parameters.
+    /// 
+    ///  
+    /// <para>
+    /// To create an Azure connector, the Security Hub Essentials plan must be enabled for
+    /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     [Cmdlet("New", "SHUBConnectorV2", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SecurityHub.Model.CreateConnectorV2Response")]

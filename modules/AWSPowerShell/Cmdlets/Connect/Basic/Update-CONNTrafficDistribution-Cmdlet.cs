@@ -80,6 +80,24 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public Amazon.Connect.Model.Distribution[] AgentConfig_Distribution { get; set; }
         #endregion
         
+        #region Parameter ChannelsConfig_Distribution
+        /// <summary>
+        /// <para>
+        /// <para>The two Amazon Web Services Regions of the traffic distribution group and whether
+        /// each one is enabled. The list must include each Region exactly once, and at least
+        /// one Region must be enabled.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ChannelsConfig_Distributions")]
+        public Amazon.Connect.Model.ChannelsDistribution[] ChannelsConfig_Distribution { get; set; }
+        #endregion
+        
         #region Parameter SignInConfig_Distribution
         /// <summary>
         /// <para>
@@ -180,6 +198,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             {
                 context.AgentConfig_Distribution = new List<Amazon.Connect.Model.Distribution>(this.AgentConfig_Distribution);
             }
+            if (this.ChannelsConfig_Distribution != null)
+            {
+                context.ChannelsConfig_Distribution = new List<Amazon.Connect.Model.ChannelsDistribution>(this.ChannelsConfig_Distribution);
+            }
             context.Id = this.Id;
             #if MODULAR
             if (this.Id == null && ParameterWasBound(nameof(this.Id)))
@@ -229,6 +251,25 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (requestAgentConfigIsNull)
             {
                 request.AgentConfig = null;
+            }
+            
+             // populate ChannelsConfig
+            var requestChannelsConfigIsNull = true;
+            request.ChannelsConfig = new Amazon.Connect.Model.ChannelsConfig();
+            List<Amazon.Connect.Model.ChannelsDistribution> requestChannelsConfig_channelsConfig_Distribution = null;
+            if (cmdletContext.ChannelsConfig_Distribution != null)
+            {
+                requestChannelsConfig_channelsConfig_Distribution = cmdletContext.ChannelsConfig_Distribution;
+            }
+            if (requestChannelsConfig_channelsConfig_Distribution != null)
+            {
+                request.ChannelsConfig.Distributions = requestChannelsConfig_channelsConfig_Distribution;
+                requestChannelsConfigIsNull = false;
+            }
+             // determine if request.ChannelsConfig should be set to null
+            if (requestChannelsConfigIsNull)
+            {
+                request.ChannelsConfig = null;
             }
             if (cmdletContext.Id != null)
             {
@@ -328,6 +369,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         internal partial class CmdletContext : ExecutorContext
         {
             public List<Amazon.Connect.Model.Distribution> AgentConfig_Distribution { get; set; }
+            public List<Amazon.Connect.Model.ChannelsDistribution> ChannelsConfig_Distribution { get; set; }
             public System.String Id { get; set; }
             public List<Amazon.Connect.Model.SignInDistribution> SignInConfig_Distribution { get; set; }
             public List<Amazon.Connect.Model.Distribution> TelephonyConfig_Distribution { get; set; }

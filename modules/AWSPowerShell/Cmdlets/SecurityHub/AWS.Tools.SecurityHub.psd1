@@ -212,6 +212,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Update-SHUBOrganizationConfiguration', 
         'Update-SHUBSecurityControl', 
         'Update-SHUBSecurityHubConfiguration', 
+        'Update-SHUBSecurityHubV2', 
         'Update-SHUBStandardsControl')
 
     # Variables to export from this module

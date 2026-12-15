@@ -31,6 +31,12 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
 {
     /// <summary>
     /// Grants permission to update a connectorV2 based on its id and input parameters.
+    /// 
+    ///  
+    /// <para>
+    /// To update an Azure connector, the Security Hub Essentials plan must be enabled for
+    /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     [Cmdlet("Update", "SHUBConnectorV2", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SecurityHub.Model.UpdateConnectorV2Response")]

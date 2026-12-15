@@ -46,6 +46,23 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter SecurityHubPlan
+        /// <summary>
+        /// <para>
+        /// <para>The Security Hub plan to enable for the account in the current Amazon Web Services
+        /// Region. Valid values are the following:</para><ul><li><para><c>SECURITYHUB</c> - The standard Security Hub plan.</para></li><li><para><c>SECURITYHUB_ESSENTIALS</c> - The Security Hub Essentials plan, which includes
+        /// opt-in capabilities you can use, such as network scanning (<c>NETWORK_SCANNING</c>),
+        /// that aren't available with the <c>SECURITYHUB</c> plan.</para></li></ul><para>If you omit this parameter, the default is <c>SECURITYHUB_ESSENTIALS</c>.</para><para>If Security Hub is already enabled with a different plan, the request fails with a
+        /// <c>ConflictException</c>. To change the plan of an enabled account, use <c>UpdateSecurityHubV2</c>.
+        /// If an organization policy sets a plan for the account in the current Amazon Web Services
+        /// Region, the plan that you specify must match it.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SecurityHub.SecurityHubPlan")]
+        public Amazon.SecurityHub.SecurityHubPlan SecurityHubPlan { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -108,6 +125,7 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
                 context.Select = CreateSelectDelegate<Amazon.SecurityHub.Model.EnableSecurityHubV2Response, EnableSHUBSecurityHubV2Cmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.SecurityHubPlan = this.SecurityHubPlan;
             if (this.Tag != null)
             {
                 context.Tag = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
@@ -132,6 +150,10 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
             // create request
             var request = new Amazon.SecurityHub.Model.EnableSecurityHubV2Request();
             
+            if (cmdletContext.SecurityHubPlan != null)
+            {
+                request.SecurityHubPlan = cmdletContext.SecurityHubPlan;
+            }
             if (cmdletContext.Tag != null)
             {
                 request.Tags = cmdletContext.Tag;
@@ -191,6 +213,7 @@ namespace Amazon.PowerShell.Cmdlets.SHUB
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Amazon.SecurityHub.SecurityHubPlan SecurityHubPlan { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public System.Func<Amazon.SecurityHub.Model.EnableSecurityHubV2Response, EnableSHUBSecurityHubV2Cmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.HubV2Arn;

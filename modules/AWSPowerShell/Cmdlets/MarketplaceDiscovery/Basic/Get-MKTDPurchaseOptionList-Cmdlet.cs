@@ -30,10 +30,10 @@ using Amazon.MarketplaceDiscovery.Model;
 namespace Amazon.PowerShell.Cmdlets.MKTD
 {
     /// <summary>
-    /// Retrieves the purchase options (offers and offer sets) available to you. You can filter
-    /// results by product, seller, purchase option type, visibility scope, and availability
-    /// status. The operation returns results in pages. Use <c>nextToken</c> to retrieve the
-    /// next page.
+    /// Retrieves the purchase options (offers, offer sets, and principal offers) available
+    /// to you. You can filter results by product, seller, purchase option type, visibility
+    /// scope, and availability status. The operation returns results in pages. Use <c>nextToken</c>
+    /// to retrieve the next page.
     /// 
     ///  <note><para>
     /// You must include at least one of the following filters in the request: a <c>PRODUCT_ID</c>

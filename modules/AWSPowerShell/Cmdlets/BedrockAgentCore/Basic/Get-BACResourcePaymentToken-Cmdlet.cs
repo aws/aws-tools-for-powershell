@@ -69,8 +69,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentTokenRequest_PayPalTokenRequest
         /// <summary>
         /// <para>
-        /// Request for a short-lived PayPal OAuth2
-        /// access token.
+        /// <para>The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -168,8 +167,8 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         #region Parameter PaymentTokenRequest_StripeTokenRequest
         /// <summary>
         /// <para>
-        /// Request for the Stripe restricted key
-        /// that the credential provider stores.
+        /// <para>The Stripe token request. Returns the Stripe restricted key that the payment credential
+        /// provider stores.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
