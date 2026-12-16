@@ -14406,6 +14406,8 @@ Set-Alias -Name Modify-EC2ReservedInstance -Value Edit-EC2ReservedInstance
 Set-Alias -Name EC2-ModifyReservedInstances -Value Edit-EC2ReservedInstance
 Set-Alias -Name Modify-EC2RouteServer -Value Edit-EC2RouteServer
 Set-Alias -Name EC2-ModifyRouteServer -Value Edit-EC2RouteServer
+Set-Alias -Name Modify-EC2SecurityGroupAttribute -Value Edit-EC2SecurityGroupAttribute
+Set-Alias -Name EC2-ModifySecurityGroupAttribute -Value Edit-EC2SecurityGroupAttribute
 Set-Alias -Name Modify-EC2SecurityGroupRules -Value Edit-EC2SecurityGroupRule
 Set-Alias -Name Modify-EC2SecurityGroupRule -Value Edit-EC2SecurityGroupRule
 Set-Alias -Name EC2-ModifySecurityGroupRules -Value Edit-EC2SecurityGroupRule
@@ -14588,6 +14590,7 @@ Set-Alias -Name EC2-ResetFpgaImageAttribute -Value Reset-EC2FpgaImageAttribute
 Set-Alias -Name EC2-ResetImageAttribute -Value Reset-EC2ImageAttribute
 Set-Alias -Name EC2-ResetInstanceAttribute -Value Reset-EC2InstanceAttribute
 Set-Alias -Name EC2-ResetNetworkInterfaceAttribute -Value Reset-EC2NetworkInterfaceAttribute
+Set-Alias -Name EC2-ResetSecurityGroupAttribute -Value Reset-EC2SecurityGroupAttribute
 Set-Alias -Name EC2-ResetSnapshotAttribute -Value Reset-EC2SnapshotAttribute
 Set-Alias -Name EC2-RestoreAddressToClassic -Value Restore-EC2AddressToClassic
 Set-Alias -Name EC2-RestoreImageFromRecycleBin -Value Restore-EC2ImageFromRecycleBin
@@ -22658,6 +22661,8 @@ Set-Alias -Name LWEB-UntagResource -Value Remove-LWEBResourceTag
 Set-Alias -Name LWEB-UpdateWebFunctionEndpoint -Value Update-LWEBWebFunctionEndpoint
 Set-Alias -Name LM-AddLayerVersionPermission -Value Add-LMLayerVersionPermission
 Set-Alias -Name LM-AddPermission -Value Add-LMPermission
+Set-Alias -Name Cancel-LMDurableExecutionJob -Value Stop-LMDurableExecutionJob
+Set-Alias -Name LM-CancelDurableExecutionJob -Value Stop-LMDurableExecutionJob
 Set-Alias -Name LM-CheckpointDurableExecution -Value Checkpoint-LMDurableExecution
 Set-Alias -Name Create-LMAlias -Value New-LMAlias
 Set-Alias -Name LM-CreateAlias -Value New-LMAlias
@@ -22708,6 +22713,7 @@ Set-Alias -Name LM-GetCapacityProvider -Value Get-LMCapacityProvider
 Set-Alias -Name LM-GetCodeSigningConfig -Value Get-LMCodeSigningConfig
 Set-Alias -Name LM-GetDurableExecution -Value Get-LMDurableExecution
 Set-Alias -Name LM-GetDurableExecutionHistory -Value Get-LMDurableExecutionHistory
+Set-Alias -Name LM-GetDurableExecutionJob -Value Get-LMDurableExecutionJob
 Set-Alias -Name LM-GetDurableExecutionState -Value Get-LMDurableExecutionState
 Set-Alias -Name LM-GetEventSourceMapping -Value Get-LMEventSourceMapping
 Set-Alias -Name LM-GetFunction -Value Get-LMFunction
@@ -22738,6 +22744,9 @@ Set-Alias -Name LM-ListCapacityProviders -Value Get-LMCapacityProviderList
 Set-Alias -Name List-LMCodeSigningConfigs -Value Get-LMCodeSigningConfigList
 Set-Alias -Name List-LMCodeSigningConfigList -Value Get-LMCodeSigningConfigList
 Set-Alias -Name LM-ListCodeSigningConfigs -Value Get-LMCodeSigningConfigList
+Set-Alias -Name List-LMDurableExecutionJobs -Value Get-LMDurableExecutionJobList
+Set-Alias -Name List-LMDurableExecutionJobList -Value Get-LMDurableExecutionJobList
+Set-Alias -Name LM-ListDurableExecutionJobs -Value Get-LMDurableExecutionJobList
 Set-Alias -Name List-LMDurableExecutionsByFunction -Value Get-LMDurableExecutionsByFunctionList
 Set-Alias -Name List-LMDurableExecutionsByFunctionList -Value Get-LMDurableExecutionsByFunctionList
 Set-Alias -Name LM-ListDurableExecutionsByFunction -Value Get-LMDurableExecutionsByFunctionList
@@ -22799,6 +22808,7 @@ Set-Alias -Name LM-SendDurableExecutionCallbackFailure -Value Send-LMDurableExec
 Set-Alias -Name LM-SendDurableExecutionCallbackHeartbeat -Value Send-LMDurableExecutionCallbackHeartbeat
 Set-Alias -Name LM-SendDurableExecutionCallbackSuccess -Value Send-LMDurableExecutionCallbackSuccess
 Set-Alias -Name LM-StopDurableExecution -Value Stop-LMDurableExecution
+Set-Alias -Name LM-StopDurableExecutionsByFunction -Value Stop-LMDurableExecutionsByFunction
 Set-Alias -Name LM-TagResource -Value Add-LMResourceTag
 Set-Alias -Name LM-UntagResource -Value Remove-LMResourceTag
 Set-Alias -Name LM-UpdateAlias -Value Update-LMAlias
@@ -35652,6 +35662,8 @@ Set-Alias -Name Create-SES2DedicatedIpPool -Value New-SES2DedicatedIpPool
 Set-Alias -Name SES2-CreateDedicatedIpPool -Value New-SES2DedicatedIpPool
 Set-Alias -Name Create-SES2DeliverabilityTestReport -Value New-SES2DeliverabilityTestReport
 Set-Alias -Name SES2-CreateDeliverabilityTestReport -Value New-SES2DeliverabilityTestReport
+Set-Alias -Name Create-SES2DnsSetupUrl -Value New-SES2DnsSetupUrl
+Set-Alias -Name SES2-CreateDnsSetupUrl -Value New-SES2DnsSetupUrl
 Set-Alias -Name Create-SES2EmailIdentity -Value New-SES2EmailIdentity
 Set-Alias -Name SES2-CreateEmailIdentity -Value New-SES2EmailIdentity
 Set-Alias -Name Create-SES2EmailIdentityPolicy -Value New-SES2EmailIdentityPolicy
@@ -35721,10 +35733,12 @@ Set-Alias -Name Get-SES2EmailIdentityPolicies -Value Get-SES2EmailIdentityPolicy
 Set-Alias -Name SES2-GetEmailIdentityPolicies -Value Get-SES2EmailIdentityPolicy
 Set-Alias -Name SES2-GetEmailTemplate -Value Get-SES2EmailTemplate
 Set-Alias -Name SES2-GetExportJob -Value Get-SES2ExportJob
+Set-Alias -Name SES2-GetHealth -Value Get-SES2Health
 Set-Alias -Name SES2-GetImportJob -Value Get-SES2ImportJob
 Set-Alias -Name Get-SES2MessageInsights -Value Get-SES2MessageInsight
 Set-Alias -Name SES2-GetMessageInsights -Value Get-SES2MessageInsight
 Set-Alias -Name SES2-GetMultiRegionEndpoint -Value Get-SES2MultiRegionEndpoint
+Set-Alias -Name SES2-GetRecommendation -Value Get-SES2Recommendation
 Set-Alias -Name SES2-GetReputationEntity -Value Get-SES2ReputationEntity
 Set-Alias -Name SES2-GetSuppressedDestination -Value Get-SES2SuppressedDestination
 Set-Alias -Name SES2-GetTenant -Value Get-SES2Tenant
@@ -35767,6 +35781,9 @@ Set-Alias -Name SES2-ListImportJobs -Value Get-SES2ImportJobList
 Set-Alias -Name List-SES2MultiRegionEndpoints -Value Get-SES2MultiRegionEndpointList
 Set-Alias -Name List-SES2MultiRegionEndpointList -Value Get-SES2MultiRegionEndpointList
 Set-Alias -Name SES2-ListMultiRegionEndpoints -Value Get-SES2MultiRegionEndpointList
+Set-Alias -Name List-SES2RecommendationEvents -Value Get-SES2RecommendationEventList
+Set-Alias -Name List-SES2RecommendationEventList -Value Get-SES2RecommendationEventList
+Set-Alias -Name SES2-ListRecommendationEvents -Value Get-SES2RecommendationEventList
 Set-Alias -Name List-SES2Recommendations -Value Get-SES2RecommendationList
 Set-Alias -Name List-SES2RecommendationList -Value Get-SES2RecommendationList
 Set-Alias -Name SES2-ListRecommendations -Value Get-SES2RecommendationList
@@ -35871,6 +35888,7 @@ Set-Alias -Name SES2-UpdateContactList -Value Update-SES2ContactList
 Set-Alias -Name SES2-UpdateCustomVerificationEmailTemplate -Value Update-SES2CustomVerificationEmailTemplate
 Set-Alias -Name SES2-UpdateEmailIdentityPolicy -Value Update-SES2EmailIdentityPolicy
 Set-Alias -Name SES2-UpdateEmailTemplate -Value Update-SES2EmailTemplate
+Set-Alias -Name SES2-UpdateRecommendation -Value Update-SES2Recommendation
 Set-Alias -Name SES2-UpdateReputationEntityCustomerManagedStatus -Value Update-SES2ReputationEntityCustomerManagedStatus
 Set-Alias -Name SES2-UpdateReputationEntityPolicy -Value Update-SES2ReputationEntityPolicy
 Set-Alias -Name Associate-SHLDDRTLogBucket -Value Grant-SHLDDRTLogBucketAssociation

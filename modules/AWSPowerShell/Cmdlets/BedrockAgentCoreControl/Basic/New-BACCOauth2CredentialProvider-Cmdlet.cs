@@ -712,6 +712,21 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public Amazon.BedrockAgentCoreControl.Model.PrivateEndpointOverride[] Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateEndpointOverride { get; set; }
         #endregion
         
+        #region Parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond
+        /// <summary>
+        /// <para>
+        /// <para>The number of seconds before the access token expires at which AgentCore Identity
+        /// attempts to obtain a new access token. When the remaining lifetime of a stored access
+        /// token is at or below this value, AgentCore Identity no longer returns the stored access
+        /// token from the token vault. Instead, AgentCore Identity will attempt to obtain a new
+        /// access token. Valid values are 0 to 3600.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySeconds")]
+        public System.Int32? Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond { get; set; }
+        #endregion
+        
         #region Parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateEndpoint_SelfManagedLatticeResource_ResourceConfigurationIdentifier
         /// <summary>
         /// <para>
@@ -1119,6 +1134,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             }
             context.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_PrivateKeySource_KmsKeySource_KmsKeyArn = this.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_PrivateKeySource_KmsKeySource_KmsKeyArn;
             context.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_SigningAlgorithm = this.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_SigningAlgorithm;
+            context.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond = this.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond;
             context.GithubOauth2ProviderConfig_ClientId = this.GithubOauth2ProviderConfig_ClientId;
             context.GithubOauth2ProviderConfig_ClientSecret = this.GithubOauth2ProviderConfig_ClientSecret;
             context.Oauth2ProviderConfigInput_GithubOauth2ProviderConfig_ClientSecretConfig_JsonKey = this.Oauth2ProviderConfigInput_GithubOauth2ProviderConfig_ClientSecretConfig_JsonKey;
@@ -1939,6 +1955,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig.PrivateEndpointOverrides = requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateEndpointOverride;
                 requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfigIsNull = false;
             }
+            Amazon.BedrockAgentCoreControl.Model.TokenRefreshConfigType requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig = null;
+            
+             // populate TokenRefreshConfig
+            var requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfigIsNull = true;
+            requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig = new Amazon.BedrockAgentCoreControl.Model.TokenRefreshConfigType();
+            System.Int32? requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond = null;
+            if (cmdletContext.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond != null)
+            {
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond = cmdletContext.Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond.Value;
+            }
+            if (requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond != null)
+            {
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig.RefreshBeforeExpirySeconds = requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond.Value;
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfigIsNull = false;
+            }
+             // determine if requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig should be set to null
+            if (requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfigIsNull)
+            {
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig = null;
+            }
+            if (requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig != null)
+            {
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig.TokenRefreshConfig = requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig;
+                requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfigIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.Model.SecretReference requestOauth2ProviderConfigInput_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_oauth2ProviderConfigInput_CustomOauth2ProviderConfig_ClientSecretConfig = null;
             
              // populate ClientSecretConfig
@@ -2459,6 +2500,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public Dictionary<System.String, System.String> Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_AdditionalPayloadClaim { get; set; }
             public System.String Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_PrivateKeySource_KmsKeySource_KmsKeyArn { get; set; }
             public Amazon.BedrockAgentCoreControl.SigningAlgorithm Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_PrivateKeyJwtConfig_SigningAlgorithm { get; set; }
+            public System.Int32? Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond { get; set; }
             public System.String GithubOauth2ProviderConfig_ClientId { get; set; }
             public System.String GithubOauth2ProviderConfig_ClientSecret { get; set; }
             public System.String Oauth2ProviderConfigInput_GithubOauth2ProviderConfig_ClientSecretConfig_JsonKey { get; set; }

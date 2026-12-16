@@ -101,6 +101,16 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         public System.String ConfigurationSetName { get; set; }
         #endregion
         
+        #region Parameter ContactListOptions_ListManagementOptions_ContactListName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the contact list.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ContactListOptions_ListManagementOptions_ContactListName { get; set; }
+        #endregion
+        
         #region Parameter TrackingOptions_CustomRedirectDomain
         /// <summary>
         /// <para>
@@ -170,6 +180,18 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("DeliveryOptions_MaxDeliverySeconds")]
         public System.Int64? DeliveryOptions_MaxDeliverySecond { get; set; }
+        #endregion
+        
+        #region Parameter ContactListOptions_NoContactListOption
+        /// <summary>
+        /// <para>
+        /// <para>Specifies that Amazon SES applies no contact list or topic to emails that you send
+        /// using the configuration set.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ContactListOptions_NoContactListOptions")]
+        public Amazon.SimpleEmailV2.Model.NoContactListOptions ContactListOptions_NoContactListOption { get; set; }
         #endregion
         
         #region Parameter GuardianOptions_OptimizedSharedDelivery
@@ -367,6 +389,16 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         public Amazon.SimpleEmailV2.TlsPolicy DeliveryOptions_TlsPolicy { get; set; }
         #endregion
         
+        #region Parameter ContactListOptions_ListManagementOptions_TopicName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the topic.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ContactListOptions_ListManagementOptions_TopicName { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The cmdlet doesn't have a return value by default.
@@ -420,6 +452,9 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 WriteWarning("You are passing $null as a value for parameter ConfigurationSetName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ContactListOptions_ListManagementOptions_ContactListName = this.ContactListOptions_ListManagementOptions_ContactListName;
+            context.ContactListOptions_ListManagementOptions_TopicName = this.ContactListOptions_ListManagementOptions_TopicName;
+            context.ContactListOptions_NoContactListOption = this.ContactListOptions_NoContactListOption;
             context.DeliveryOptions_MaxDeliverySecond = this.DeliveryOptions_MaxDeliverySecond;
             context.DeliveryOptions_SendingPoolName = this.DeliveryOptions_SendingPoolName;
             context.DeliveryOptions_SharedPoolDeliveryMode = this.DeliveryOptions_SharedPoolDeliveryMode;
@@ -486,6 +521,60 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             if (cmdletContext.ConfigurationSetName != null)
             {
                 request.ConfigurationSetName = cmdletContext.ConfigurationSetName;
+            }
+            
+             // populate ContactListOptions
+            var requestContactListOptionsIsNull = true;
+            request.ContactListOptions = new Amazon.SimpleEmailV2.Model.ContactListOptions();
+            Amazon.SimpleEmailV2.Model.NoContactListOptions requestContactListOptions_contactListOptions_NoContactListOption = null;
+            if (cmdletContext.ContactListOptions_NoContactListOption != null)
+            {
+                requestContactListOptions_contactListOptions_NoContactListOption = cmdletContext.ContactListOptions_NoContactListOption;
+            }
+            if (requestContactListOptions_contactListOptions_NoContactListOption != null)
+            {
+                request.ContactListOptions.NoContactListOptions = requestContactListOptions_contactListOptions_NoContactListOption;
+                requestContactListOptionsIsNull = false;
+            }
+            Amazon.SimpleEmailV2.Model.ConfigurationSetListManagementOptions requestContactListOptions_contactListOptions_ListManagementOptions = null;
+            
+             // populate ListManagementOptions
+            var requestContactListOptions_contactListOptions_ListManagementOptionsIsNull = true;
+            requestContactListOptions_contactListOptions_ListManagementOptions = new Amazon.SimpleEmailV2.Model.ConfigurationSetListManagementOptions();
+            System.String requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_ContactListName = null;
+            if (cmdletContext.ContactListOptions_ListManagementOptions_ContactListName != null)
+            {
+                requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_ContactListName = cmdletContext.ContactListOptions_ListManagementOptions_ContactListName;
+            }
+            if (requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_ContactListName != null)
+            {
+                requestContactListOptions_contactListOptions_ListManagementOptions.ContactListName = requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_ContactListName;
+                requestContactListOptions_contactListOptions_ListManagementOptionsIsNull = false;
+            }
+            System.String requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_TopicName = null;
+            if (cmdletContext.ContactListOptions_ListManagementOptions_TopicName != null)
+            {
+                requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_TopicName = cmdletContext.ContactListOptions_ListManagementOptions_TopicName;
+            }
+            if (requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_TopicName != null)
+            {
+                requestContactListOptions_contactListOptions_ListManagementOptions.TopicName = requestContactListOptions_contactListOptions_ListManagementOptions_contactListOptions_ListManagementOptions_TopicName;
+                requestContactListOptions_contactListOptions_ListManagementOptionsIsNull = false;
+            }
+             // determine if requestContactListOptions_contactListOptions_ListManagementOptions should be set to null
+            if (requestContactListOptions_contactListOptions_ListManagementOptionsIsNull)
+            {
+                requestContactListOptions_contactListOptions_ListManagementOptions = null;
+            }
+            if (requestContactListOptions_contactListOptions_ListManagementOptions != null)
+            {
+                request.ContactListOptions.ListManagementOptions = requestContactListOptions_contactListOptions_ListManagementOptions;
+                requestContactListOptionsIsNull = false;
+            }
+             // determine if request.ContactListOptions should be set to null
+            if (requestContactListOptionsIsNull)
+            {
+                request.ContactListOptions = null;
             }
             
              // populate DeliveryOptions
@@ -941,6 +1030,9 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         {
             public System.String ArchivingOptions_ArchiveArn { get; set; }
             public System.String ConfigurationSetName { get; set; }
+            public System.String ContactListOptions_ListManagementOptions_ContactListName { get; set; }
+            public System.String ContactListOptions_ListManagementOptions_TopicName { get; set; }
+            public Amazon.SimpleEmailV2.Model.NoContactListOptions ContactListOptions_NoContactListOption { get; set; }
             public System.Int64? DeliveryOptions_MaxDeliverySecond { get; set; }
             public System.String DeliveryOptions_SendingPoolName { get; set; }
             public Amazon.SimpleEmailV2.SharedPoolDeliveryMode DeliveryOptions_SharedPoolDeliveryMode { get; set; }

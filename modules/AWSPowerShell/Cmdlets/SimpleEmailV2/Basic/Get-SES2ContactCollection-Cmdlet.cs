@@ -45,6 +45,38 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter AttributesToGet
+        /// <summary>
+        /// <para>
+        /// <para>The names of the contact attributes to return in the <c>AttributesData</c> of each
+        /// contact. You can specify up to 20 names. You can use this parameter with any filter,
+        /// or with no filter. If you don't specify this parameter, or if you specify an empty
+        /// list, <c>ListContacts</c> doesn't return attribute data.</para><para>To return every attribute in the contact attributes schema of the contact list, specify
+        /// <c>*</c> as the only name in the list. If the list contains <c>*</c> and any other
+        /// name, Amazon SES API v2 rejects the request with a <c>BadRequestException</c>.</para><para>If the contact list has a contact attributes schema, each name other than <c>*</c>
+        /// must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request
+        /// with a <c>BadRequestException</c>.</para><para>If the contact list has no schema, each name other than <c>*</c> must still be a valid
+        /// attribute path, or Amazon SES API v2 rejects the request with a <c>BadRequestException</c>.
+        /// A period (.) separates nesting levels, so <c>address.city</c> names the <c>city</c>
+        /// value inside <c>address</c>, never a key that contains a period. A name can have at
+        /// most 5 levels, and a level can't be empty, contain <c>[</c>, <c>]</c>, or <c>\</c>,
+        /// or have whitespace at its start or end. Amazon SES API v2 returns the value at each
+        /// listed path, nested the same way in <c>AttributesData</c>, and <c>*</c> returns every
+        /// top-level key of each contact. A stored key that itself contains a period can be returned
+        /// only with <c>*</c>.</para><para>A request that specifies one or more names also requires permission for <c>ses:GetContact</c>
+        /// on the contact list, in addition to <c>ses:ListContacts</c>. Without that permission,
+        /// the request fails with an <c>AccessDeniedException</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] AttributesToGet { get; set; }
+        #endregion
+        
         #region Parameter ContactListName
         /// <summary>
         /// <para>
@@ -71,6 +103,35 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.SimpleEmailV2.SubscriptionStatus")]
         public Amazon.SimpleEmailV2.SubscriptionStatus Filter_FilteredStatus { get; set; }
+        #endregion
+        
+        #region Parameter Filter_AttributeFilter_FilterGroup
+        /// <summary>
+        /// <para>
+        /// <para>The filter groups of the filter. You can specify from 1 to 5 filter groups.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Filter_AttributeFilter_FilterGroups")]
+        public Amazon.SimpleEmailV2.Model.ContactAttributeFilterGroup[] Filter_AttributeFilter_FilterGroup { get; set; }
+        #endregion
+        
+        #region Parameter Filter_AttributeFilter_LogicalOperator
+        /// <summary>
+        /// <para>
+        /// <para>The operator that combines the filter groups. If the value is <c>AND</c>, a contact
+        /// must match every filter group. If the value is <c>OR</c>, a contact must match at
+        /// least one filter group.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.ContactAttributeLogicalOperator")]
+        public Amazon.SimpleEmailV2.ContactAttributeLogicalOperator Filter_AttributeFilter_LogicalOperator { get; set; }
         #endregion
         
         #region Parameter TopicFilter_TopicName
@@ -166,6 +227,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 context.Select = CreateSelectDelegate<Amazon.SimpleEmailV2.Model.ListContactsResponse, GetSES2ContactCollectionCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            if (this.AttributesToGet != null)
+            {
+                context.AttributesToGet = new List<System.String>(this.AttributesToGet);
+            }
             context.ContactListName = this.ContactListName;
             #if MODULAR
             if (this.ContactListName == null && ParameterWasBound(nameof(this.ContactListName)))
@@ -173,6 +238,11 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 WriteWarning("You are passing $null as a value for parameter ContactListName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            if (this.Filter_AttributeFilter_FilterGroup != null)
+            {
+                context.Filter_AttributeFilter_FilterGroup = new List<Amazon.SimpleEmailV2.Model.ContactAttributeFilterGroup>(this.Filter_AttributeFilter_FilterGroup);
+            }
+            context.Filter_AttributeFilter_LogicalOperator = this.Filter_AttributeFilter_LogicalOperator;
             context.Filter_FilteredStatus = this.Filter_FilteredStatus;
             context.TopicFilter_TopicName = this.TopicFilter_TopicName;
             context.TopicFilter_UseDefaultIfPreferenceUnavailable = this.TopicFilter_UseDefaultIfPreferenceUnavailable;
@@ -196,6 +266,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             // create request and set iteration invariants
             var request = new Amazon.SimpleEmailV2.Model.ListContactsRequest();
             
+            if (cmdletContext.AttributesToGet != null)
+            {
+                request.AttributesToGet = cmdletContext.AttributesToGet;
+            }
             if (cmdletContext.ContactListName != null)
             {
                 request.ContactListName = cmdletContext.ContactListName;
@@ -212,6 +286,41 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             if (requestFilter_filter_FilteredStatus != null)
             {
                 request.Filter.FilteredStatus = requestFilter_filter_FilteredStatus;
+                requestFilterIsNull = false;
+            }
+            Amazon.SimpleEmailV2.Model.ContactAttributeFilter requestFilter_filter_AttributeFilter = null;
+            
+             // populate AttributeFilter
+            var requestFilter_filter_AttributeFilterIsNull = true;
+            requestFilter_filter_AttributeFilter = new Amazon.SimpleEmailV2.Model.ContactAttributeFilter();
+            List<Amazon.SimpleEmailV2.Model.ContactAttributeFilterGroup> requestFilter_filter_AttributeFilter_filter_AttributeFilter_FilterGroup = null;
+            if (cmdletContext.Filter_AttributeFilter_FilterGroup != null)
+            {
+                requestFilter_filter_AttributeFilter_filter_AttributeFilter_FilterGroup = cmdletContext.Filter_AttributeFilter_FilterGroup;
+            }
+            if (requestFilter_filter_AttributeFilter_filter_AttributeFilter_FilterGroup != null)
+            {
+                requestFilter_filter_AttributeFilter.FilterGroups = requestFilter_filter_AttributeFilter_filter_AttributeFilter_FilterGroup;
+                requestFilter_filter_AttributeFilterIsNull = false;
+            }
+            Amazon.SimpleEmailV2.ContactAttributeLogicalOperator requestFilter_filter_AttributeFilter_filter_AttributeFilter_LogicalOperator = null;
+            if (cmdletContext.Filter_AttributeFilter_LogicalOperator != null)
+            {
+                requestFilter_filter_AttributeFilter_filter_AttributeFilter_LogicalOperator = cmdletContext.Filter_AttributeFilter_LogicalOperator;
+            }
+            if (requestFilter_filter_AttributeFilter_filter_AttributeFilter_LogicalOperator != null)
+            {
+                requestFilter_filter_AttributeFilter.LogicalOperator = requestFilter_filter_AttributeFilter_filter_AttributeFilter_LogicalOperator;
+                requestFilter_filter_AttributeFilterIsNull = false;
+            }
+             // determine if requestFilter_filter_AttributeFilter should be set to null
+            if (requestFilter_filter_AttributeFilterIsNull)
+            {
+                requestFilter_filter_AttributeFilter = null;
+            }
+            if (requestFilter_filter_AttributeFilter != null)
+            {
+                request.Filter.AttributeFilter = requestFilter_filter_AttributeFilter;
                 requestFilterIsNull = false;
             }
             Amazon.SimpleEmailV2.Model.TopicFilter requestFilter_filter_TopicFilter = null;
@@ -337,7 +446,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public List<System.String> AttributesToGet { get; set; }
             public System.String ContactListName { get; set; }
+            public List<Amazon.SimpleEmailV2.Model.ContactAttributeFilterGroup> Filter_AttributeFilter_FilterGroup { get; set; }
+            public Amazon.SimpleEmailV2.ContactAttributeLogicalOperator Filter_AttributeFilter_LogicalOperator { get; set; }
             public Amazon.SimpleEmailV2.SubscriptionStatus Filter_FilteredStatus { get; set; }
             public System.String TopicFilter_TopicName { get; set; }
             public System.Boolean? TopicFilter_UseDefaultIfPreferenceUnavailable { get; set; }

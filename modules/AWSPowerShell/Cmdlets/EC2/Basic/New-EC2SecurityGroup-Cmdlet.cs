@@ -115,6 +115,21 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         public System.String GroupName { get; set; }
         #endregion
         
+        #region Parameter MaxRule
+        /// <summary>
+        /// <para>
+        /// <para>The maximum number of inbound or outbound rules for the security group. Use this parameter
+        /// to set a limit that differs from your quota for inbound or outbound rules per security
+        /// group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound,
+        /// and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota
+        /// for security group rules per network interface.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("MaxRules")]
+        public System.Int32? MaxRule { get; set; }
+        #endregion
+        
         #region Parameter TagSpecification
         /// <summary>
         /// <para>
@@ -202,6 +217,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
                 WriteWarning("You are passing $null as a value for parameter GroupName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.MaxRule = this.MaxRule;
             if (this.TagSpecification != null)
             {
                 context.TagSpecification = new List<Amazon.EC2.Model.TagSpecification>(this.TagSpecification);
@@ -234,6 +250,10 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             if (cmdletContext.GroupName != null)
             {
                 request.GroupName = cmdletContext.GroupName;
+            }
+            if (cmdletContext.MaxRule != null)
+            {
+                request.MaxRules = cmdletContext.MaxRule.Value;
             }
             if (cmdletContext.TagSpecification != null)
             {
@@ -301,6 +321,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
             public System.String Description { get; set; }
             public System.Boolean? DryRun { get; set; }
             public System.String GroupName { get; set; }
+            public System.Int32? MaxRule { get; set; }
             public List<Amazon.EC2.Model.TagSpecification> TagSpecification { get; set; }
             public System.String VpcId { get; set; }
             public System.Func<Amazon.EC2.Model.CreateSecurityGroupResponse, NewEC2SecurityGroupCmdlet, object> Select { get; set; } =

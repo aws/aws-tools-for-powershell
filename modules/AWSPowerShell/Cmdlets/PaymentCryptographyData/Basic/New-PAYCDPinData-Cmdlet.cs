@@ -399,7 +399,10 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// <summary>
         /// <para>
         /// <para>The Primary Account Number (PAN), a unique identifier for a payment credit or debit
-        /// card that associates the card with a specific account holder.</para>
+        /// card that associates the card with a specific account holder.</para><para>For the PAN field of <c>ISO_FORMAT_0</c> and <c>ISO_FORMAT_3</c> PIN blocks, Amazon
+        /// Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not
+        /// include a check digit, and uses all 12 digits. <c>ISO_FORMAT_4</c> PIN blocks use
+        /// the full PAN.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -94,6 +94,13 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.ContactAttributeLogicalOperator
+        "Get-SES2ContactCollection/Filter_AttributeFilter_LogicalOperator"
+        {
+            $v = "AND","OR"
+            break
+        }
+
         # Amazon.SimpleEmailV2.ContactLanguage
         "Write-SES2AccountDetail/ContactLanguage"
         {
@@ -118,6 +125,16 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.DefaultContactSubscriptionStatus
+        {
+            ($_ -eq "New-SES2Contact/DefaultSubscriptionStatus") -Or
+            ($_ -eq "Update-SES2Contact/DefaultSubscriptionStatus")
+        }
+        {
+            $v = "INHERIT","OPT_OUT"
+            break
+        }
+
         # Amazon.SimpleEmailV2.DkimSigningAttributesOrigin
         {
             ($_ -eq "New-SES2EmailIdentity/DkimSigningAttributes_DomainSigningAttributesOrigin") -Or
@@ -136,6 +153,13 @@ $SES2_Completers = {
         }
         {
             $v = "RSA_1024_BIT","RSA_2048_BIT"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold
+        "New-SES2ImportJob/ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold"
+        {
+            $v = "HIGH","MANAGED","MEDIUM"
             break
         }
 
@@ -158,6 +182,7 @@ $SES2_Completers = {
             ($_ -eq "Write-SES2AccountVdmAttribute/GuardianAttributes_OptimizedSharedDelivery") -Or
             ($_ -eq "New-SES2ConfigurationSet/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "Write-SES2ConfigurationSetVdmOption/GuardianOptions_OptimizedSharedDelivery") -Or
+            ($_ -eq "New-SES2ImportJob/ImportDestination_ContactListDestination_EmailAddressValidation_Status") -Or
             ($_ -eq "New-SES2ConfigurationSet/SuppressionOptions_ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
             ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
@@ -216,6 +241,27 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.RecommendationActionMode
+        "Write-SES2AccountVdmAttribute/VdmAttributes_GuardianAttributes_ActionMode"
+        {
+            $v = "AUTO","MANUAL"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.RecommendationDecision
+        "Update-SES2Recommendation/Status"
+        {
+            $v = "ACCEPTED","REJECTED","REVERTED"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.RecommendationEventType
+        "Get-SES2RecommendationEventList/Type"
+        {
+            $v = "ACTION","EVIDENCE","OUTCOME"
+            break
+        }
+
         # Amazon.SimpleEmailV2.ReputationEntityType
         {
             ($_ -eq "Get-SES2ReputationEntity/ReputationEntityType") -Or
@@ -261,6 +307,13 @@ $SES2_Completers = {
         }
         {
             $v = "DETACHED"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.SortOrder
+        "Get-SES2RecommendationEventList/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
             break
         }
 
@@ -334,17 +387,21 @@ $SES2_map = @{
     "ContactListDestination_ContactListImportAction"=@("New-SES2ImportJob")
     "DashboardAttributes_EngagementMetric"=@("Write-SES2AccountVdmAttribute")
     "DashboardOptions_EngagementMetric"=@("New-SES2ConfigurationSet","Write-SES2ConfigurationSetVdmOption")
+    "DefaultSubscriptionStatus"=@("New-SES2Contact","Update-SES2Contact")
     "DeliveryOptions_SharedPoolDeliveryMode"=@("New-SES2ConfigurationSet")
     "DeliveryOptions_TlsPolicy"=@("New-SES2ConfigurationSet")
     "DkimSigningAttributes_DomainSigningAttributesOrigin"=@("New-SES2EmailIdentity")
     "DkimSigningAttributes_NextSigningKeyLength"=@("New-SES2EmailIdentity")
     "ExportDestination_DataFormat"=@("New-SES2ExportJob")
     "ExportSourceType"=@("Get-SES2ExportJobList")
+    "Filter_AttributeFilter_LogicalOperator"=@("Get-SES2ContactCollection")
     "Filter_FilteredStatus"=@("Get-SES2ContactCollection")
     "GuardianAttributes_OptimizedSharedDelivery"=@("Write-SES2AccountVdmAttribute")
     "GuardianOptions_OptimizedSharedDelivery"=@("New-SES2ConfigurationSet","Write-SES2ConfigurationSetVdmOption")
     "HttpsPolicy"=@("Write-SES2ConfigurationSetTrackingOption")
     "ImportDataSource_DataFormat"=@("New-SES2ImportJob")
+    "ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold"=@("New-SES2ImportJob")
+    "ImportDestination_ContactListDestination_EmailAddressValidation_Status"=@("New-SES2ImportJob")
     "ImportDestinationType"=@("Get-SES2ImportJobList")
     "JobStatus"=@("Get-SES2ExportJobList")
     "MailType"=@("Write-SES2AccountDetail")
@@ -359,6 +416,8 @@ $SES2_map = @{
     "SigningAttributes_DomainSigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributes_NextSigningKeyLength"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
+    "SortOrder"=@("Get-SES2RecommendationEventList")
+    "Status"=@("Update-SES2Recommendation")
     "SuppressionAttributes_SuppressionScope"=@("New-SES2Tenant")
     "SuppressionListDestination_SuppressionListImportAction"=@("New-SES2ImportJob")
     "SuppressionOptions_SuppressionScope"=@("New-SES2ConfigurationSet")
@@ -368,10 +427,12 @@ $SES2_map = @{
     "TlsPolicy"=@("Write-SES2ConfigurationSetDeliveryOption")
     "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
     "TrackingOptions_MessageThreading_Status"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
+    "Type"=@("Get-SES2RecommendationEventList")
     "ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationAttributes_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationOptions_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2ConfigurationSetSuppressionOption")
     "ValidationOptions_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2ConfigurationSetSuppressionOption")
+    "VdmAttributes_GuardianAttributes_ActionMode"=@("Write-SES2AccountVdmAttribute")
     "VdmAttributes_VdmEnabled"=@("Write-SES2AccountVdmAttribute")
 }
 
@@ -435,6 +496,7 @@ $SES2_SelectMap = @{
                "New-SES2CustomVerificationEmailTemplate",
                "New-SES2DedicatedIpPool",
                "New-SES2DeliverabilityTestReport",
+               "New-SES2DnsSetupUrl",
                "New-SES2EmailIdentity",
                "New-SES2EmailIdentityPolicy",
                "New-SES2EmailTemplate",
@@ -476,9 +538,11 @@ $SES2_SelectMap = @{
                "Get-SES2EmailIdentityPolicy",
                "Get-SES2EmailTemplate",
                "Get-SES2ExportJob",
+               "Get-SES2Health",
                "Get-SES2ImportJob",
                "Get-SES2MessageInsight",
                "Get-SES2MultiRegionEndpoint",
+               "Get-SES2Recommendation",
                "Get-SES2ReputationEntity",
                "Get-SES2SuppressedDestination",
                "Get-SES2Tenant",
@@ -495,6 +559,7 @@ $SES2_SelectMap = @{
                "Get-SES2ExportJobList",
                "Get-SES2ImportJobList",
                "Get-SES2MultiRegionEndpointList",
+               "Get-SES2RecommendationEventList",
                "Get-SES2RecommendationList",
                "Get-SES2ReputationEntityList",
                "Get-SES2ResourceTenantList",
@@ -540,6 +605,7 @@ $SES2_SelectMap = @{
                "Update-SES2CustomVerificationEmailTemplate",
                "Update-SES2EmailIdentityPolicy",
                "Update-SES2EmailTemplate",
+               "Update-SES2Recommendation",
                "Update-SES2ReputationEntityCustomerManagedStatus",
                "Update-SES2ReputationEntityPolicy")
 }

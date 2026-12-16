@@ -69,7 +69,7 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <para>
         /// <para>The minimum amount of memory (in GB) of each accelerator device exposed to the execution
         /// environment. Lambda might allocate more, depending on the accelerator instance types
-        /// available.</para>
+        /// available. Valid values: 3, 6, 12, 16, 24, 48.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -39,6 +39,11 @@ namespace Amazon.PowerShell.Cmdlets.LM
     /// 
     ///  
     /// <para>
+    /// If the layer name has versions but no layer resource, those versions become versions
+    /// of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions.
+    /// The versions and their permissions don't change. If a layer with this name already
+    /// exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+    /// </para><para>
     /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
     /// to check when the <c>State</c> is <c>Active</c>.
     /// </para>

@@ -45,6 +45,18 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold
+        /// <summary>
+        /// <para>
+        /// <para>The lowest email address validation confidence for which Amazon SES imports a contact.
+        /// If you don't specify a value, Amazon SES uses <c>MANAGED</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold")]
+        public Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold { get; set; }
+        #endregion
+        
         #region Parameter ContactListDestination_ContactListImportAction
         /// <summary>
         /// <para>
@@ -101,6 +113,20 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String ImportDataSource_S3Url { get; set; }
+        #endregion
+        
+        #region Parameter ImportDestination_ContactListDestination_EmailAddressValidation_Status
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether Amazon SES validates the email addresses of the import job. If the
+        /// value is <c>ENABLED</c>, Amazon SES validates each email address before it imports
+        /// the contact. If the value is <c>DISABLED</c>, Amazon SES imports the contacts without
+        /// validation and ignores <c>ConfidenceVerdictThreshold</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.FeatureStatus")]
+        public Amazon.SimpleEmailV2.FeatureStatus ImportDestination_ContactListDestination_EmailAddressValidation_Status { get; set; }
         #endregion
         
         #region Parameter SuppressionListDestination_SuppressionListImportAction
@@ -178,6 +204,8 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             #endif
             context.ContactListDestination_ContactListImportAction = this.ContactListDestination_ContactListImportAction;
             context.ContactListDestination_ContactListName = this.ContactListDestination_ContactListName;
+            context.ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold = this.ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold;
+            context.ImportDestination_ContactListDestination_EmailAddressValidation_Status = this.ImportDestination_ContactListDestination_EmailAddressValidation_Status;
             context.SuppressionListDestination_SuppressionListImportAction = this.SuppressionListDestination_SuppressionListImportAction;
             
             // allow further manipulation of loaded context prior to processing
@@ -278,6 +306,41 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 requestImportDestination_importDestination_ContactListDestination.ContactListName = requestImportDestination_importDestination_ContactListDestination_contactListDestination_ContactListName;
                 requestImportDestination_importDestination_ContactListDestinationIsNull = false;
             }
+            Amazon.SimpleEmailV2.Model.EmailAddressValidation requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation = null;
+            
+             // populate EmailAddressValidation
+            var requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidationIsNull = true;
+            requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation = new Amazon.SimpleEmailV2.Model.EmailAddressValidation();
+            Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold = null;
+            if (cmdletContext.ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold != null)
+            {
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold = cmdletContext.ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold;
+            }
+            if (requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold != null)
+            {
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation.ConfidenceVerdictThreshold = requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold;
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidationIsNull = false;
+            }
+            Amazon.SimpleEmailV2.FeatureStatus requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_Status = null;
+            if (cmdletContext.ImportDestination_ContactListDestination_EmailAddressValidation_Status != null)
+            {
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_Status = cmdletContext.ImportDestination_ContactListDestination_EmailAddressValidation_Status;
+            }
+            if (requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_Status != null)
+            {
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation.Status = requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation_importDestination_ContactListDestination_EmailAddressValidation_Status;
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidationIsNull = false;
+            }
+             // determine if requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation should be set to null
+            if (requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidationIsNull)
+            {
+                requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation = null;
+            }
+            if (requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation != null)
+            {
+                requestImportDestination_importDestination_ContactListDestination.EmailAddressValidation = requestImportDestination_importDestination_ContactListDestination_importDestination_ContactListDestination_EmailAddressValidation;
+                requestImportDestination_importDestination_ContactListDestinationIsNull = false;
+            }
              // determine if requestImportDestination_importDestination_ContactListDestination should be set to null
             if (requestImportDestination_importDestination_ContactListDestinationIsNull)
             {
@@ -352,6 +415,8 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             public System.String ImportDataSource_S3Url { get; set; }
             public Amazon.SimpleEmailV2.ContactListImportAction ContactListDestination_ContactListImportAction { get; set; }
             public System.String ContactListDestination_ContactListName { get; set; }
+            public Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold { get; set; }
+            public Amazon.SimpleEmailV2.FeatureStatus ImportDestination_ContactListDestination_EmailAddressValidation_Status { get; set; }
             public Amazon.SimpleEmailV2.SuppressionListImportAction SuppressionListDestination_SuppressionListImportAction { get; set; }
             public System.Func<Amazon.SimpleEmailV2.Model.CreateImportJobResponse, NewSES2ImportJobCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.JobId;

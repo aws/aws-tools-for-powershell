@@ -16287,7 +16287,7 @@ $CRS_Completers = {
             ($_ -eq "Start-CRSProtectedJob/Worker_Type")
         }
         {
-            $v = "CR.1X","CR.4X"
+            $v = "CR.1X","CR.4X","CR.8X"
             break
         }
 
@@ -18420,8 +18420,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18881,9 +18881,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
-               "Write-CSDDocument",
-               "Search-CSDDocument")
+    "Select"=@("Write-CSDDocument",
+               "Search-CSDDocument",
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -20128,7 +20128,7 @@ $CB_Completers = {
             ($_ -eq "Update-CBProject/Environment_ComputeType")
         }
         {
-            $v = "ATTRIBUTE_BASED_COMPUTE","BUILD_GENERAL1_2XLARGE","BUILD_GENERAL1_LARGE","BUILD_GENERAL1_MEDIUM","BUILD_GENERAL1_SMALL","BUILD_GENERAL1_XLARGE","BUILD_LAMBDA_10GB","BUILD_LAMBDA_1GB","BUILD_LAMBDA_2GB","BUILD_LAMBDA_4GB","BUILD_LAMBDA_8GB","CUSTOM_INSTANCE_TYPE"
+            $v = "ATTRIBUTE_BASED_COMPUTE","BUILD_GENERAL1_2XLARGE","BUILD_GENERAL1_LARGE","BUILD_GENERAL1_MEDIUM","BUILD_GENERAL1_SMALL","BUILD_GENERAL1_XLARGE","BUILD_LAMBDA_10GB","BUILD_LAMBDA_1GB","BUILD_LAMBDA_2GB","BUILD_LAMBDA_4GB","BUILD_LAMBDA_8GB","BUILD_MICROVM_BASE_1GB","BUILD_MICROVM_BASE_2GB","BUILD_MICROVM_BASE_4GB","BUILD_MICROVM_BASE_512MB","BUILD_MICROVM_BASE_8GB","CUSTOM_INSTANCE_TYPE"
             break
         }
 
@@ -20154,7 +20154,7 @@ $CB_Completers = {
             ($_ -eq "Start-CBBuild/EnvironmentTypeOverride")
         }
         {
-            $v = "ARM_CONTAINER","ARM_EC2","ARM_LAMBDA_CONTAINER","LINUX_CONTAINER","LINUX_EC2","LINUX_GPU_CONTAINER","LINUX_LAMBDA_CONTAINER","MAC_ARM","WINDOWS_CONTAINER","WINDOWS_EC2","WINDOWS_SERVER_2019_CONTAINER","WINDOWS_SERVER_2022_CONTAINER"
+            $v = "ARM_CONTAINER","ARM_EC2","ARM_LAMBDA_CONTAINER","ARM_LAMBDA_MICROVM","LINUX_CONTAINER","LINUX_EC2","LINUX_GPU_CONTAINER","LINUX_LAMBDA_CONTAINER","MAC_ARM","WINDOWS_CONTAINER","WINDOWS_EC2","WINDOWS_SERVER_2019_CONTAINER","WINDOWS_SERVER_2022_CONTAINER"
             break
         }
 
@@ -34619,12 +34619,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "ConvertTo-DDBItem",
-               "Add-DDBKeySchema",
-               "ConvertFrom-DDBItem",
-               "New-DDBTableSchema",
                "Add-DDBIndexSchema",
-               "New-DDBTable")
+               "ConvertFrom-DDBItem",
+               "Add-DDBKeySchema",
+               "ConvertTo-DDBItem",
+               "New-DDBTable",
+               "New-DDBTableSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -36089,6 +36089,13 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.SecurityGroupAttributeName
+        "Reset-EC2SecurityGroupAttribute/Attribute"
+        {
+            $v = "maxRules"
+            break
+        }
+
         # Amazon.EC2.SecurityGroupReferencingSupportValue
         {
             ($_ -eq "Edit-EC2TransitGateway/Options_SecurityGroupReferencingSupport") -Or
@@ -36567,7 +36574,7 @@ $EC2_map = @{
     "ApplyCancellationCharge"=@("Remove-EC2CapacityReservation")
     "Architecture"=@("Register-EC2Image")
     "AttachmentType"=@("New-EC2VerifiedAccessEndpoint")
-    "Attribute"=@("Edit-EC2FpgaImageAttribute","Edit-EC2InstanceAttribute","Edit-EC2SnapshotAttribute","Get-EC2AddressesAttribute","Get-EC2FpgaImageAttribute","Get-EC2ImageAttribute","Get-EC2InstanceAttribute","Get-EC2NetworkInterfaceAttribute","Get-EC2SnapshotAttribute","Get-EC2VolumeAttribute","Get-EC2VpcAttribute","Reset-EC2AddressAttribute","Reset-EC2FpgaImageAttribute","Reset-EC2ImageAttribute","Reset-EC2InstanceAttribute","Reset-EC2SnapshotAttribute")
+    "Attribute"=@("Edit-EC2FpgaImageAttribute","Edit-EC2InstanceAttribute","Edit-EC2SnapshotAttribute","Get-EC2AddressesAttribute","Get-EC2FpgaImageAttribute","Get-EC2ImageAttribute","Get-EC2InstanceAttribute","Get-EC2NetworkInterfaceAttribute","Get-EC2SnapshotAttribute","Get-EC2VolumeAttribute","Get-EC2VpcAttribute","Reset-EC2AddressAttribute","Reset-EC2FpgaImageAttribute","Reset-EC2ImageAttribute","Reset-EC2InstanceAttribute","Reset-EC2SecurityGroupAttribute","Reset-EC2SnapshotAttribute")
     "AutoPlacement"=@("Edit-EC2Host","New-EC2Host")
     "AutoRecovery"=@("Edit-EC2InstanceMaintenanceOption")
     "AvailabilityMode"=@("New-EC2NatGateway")
@@ -37573,6 +37580,7 @@ $EC2_SelectMap = @{
                "Edit-EC2PublicIpDnsNameOption",
                "Edit-EC2ReservedInstance",
                "Edit-EC2RouteServer",
+               "Edit-EC2SecurityGroupAttribute",
                "Edit-EC2SecurityGroupRule",
                "Edit-EC2SnapshotAttribute",
                "Edit-EC2SnapshotTier",
@@ -37661,6 +37669,7 @@ $EC2_SelectMap = @{
                "Reset-EC2ImageAttribute",
                "Reset-EC2InstanceAttribute",
                "Reset-EC2NetworkInterfaceAttribute",
+               "Reset-EC2SecurityGroupAttribute",
                "Reset-EC2SnapshotAttribute",
                "Restore-EC2AddressToClassic",
                "Restore-EC2ImageFromRecycleBin",
@@ -57465,6 +57474,13 @@ $LM_Completers = {
             break
         }
 
+        # Amazon.Lambda.DurableExecutionJobType
+        "Get-LMDurableExecutionJobList/JobType"
+        {
+            $v = "StopDurableExecutionsByFunction"
+            break
+        }
+
         # Amazon.Lambda.EventSourceMappingSystemLogLevel
         {
             ($_ -eq "New-LMEventSourceMapping/LoggingConfig_SystemLogLevel") -Or
@@ -57702,6 +57718,7 @@ $LM_map = @{
     "FunctionVersion"=@("Get-LMFunctionList")
     "InvocationType"=@("Invoke-LMFunction","Invoke-LMWithResponseStream")
     "InvokeMode"=@("New-LMFunctionUrlConfig","Update-LMFunctionUrlConfig")
+    "JobType"=@("Get-LMDurableExecutionJobList")
     "LoggingConfig_ApplicationLogLevel"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "LoggingConfig_LogFormat"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "LoggingConfig_SystemLogLevel"=@("New-LMEventSourceMapping","Publish-LMFunction","Update-LMEventSourceMapping","Update-LMFunctionConfiguration")
@@ -57775,6 +57792,7 @@ $LM_SelectCompleters = {
 $LM_SelectMap = @{
     "Select"=@("Add-LMLayerVersionPermission",
                "Add-LMPermission",
+               "Stop-LMDurableExecutionJob",
                "Checkpoint-LMDurableExecution",
                "New-LMAlias",
                "New-LMCapacityProvider",
@@ -57803,6 +57821,7 @@ $LM_SelectMap = @{
                "Get-LMCodeSigningConfig",
                "Get-LMDurableExecution",
                "Get-LMDurableExecutionHistory",
+               "Get-LMDurableExecutionJob",
                "Get-LMDurableExecutionState",
                "Get-LMEventSourceMapping",
                "Get-LMFunction",
@@ -57826,6 +57845,7 @@ $LM_SelectMap = @{
                "Get-LMAliasList",
                "Get-LMCapacityProviderList",
                "Get-LMCodeSigningConfigList",
+               "Get-LMDurableExecutionJobList",
                "Get-LMDurableExecutionsByFunctionList",
                "Get-LMEventSourceMappingList",
                "Get-LMFunctionEventInvokeConfigList",
@@ -57856,6 +57876,7 @@ $LM_SelectMap = @{
                "Send-LMDurableExecutionCallbackHeartbeat",
                "Send-LMDurableExecutionCallbackSuccess",
                "Stop-LMDurableExecution",
+               "Stop-LMDurableExecutionsByFunction",
                "Add-LMResourceTag",
                "Remove-LMResourceTag",
                "Update-LMAlias",
@@ -73997,7 +74018,8 @@ $PAYCD_Completers = {
         # Amazon.PaymentCryptographyData.PinBlockFormatForPinData
         {
             ($_ -eq "New-PAYCDPinData/PinBlockFormat") -Or
-            ($_ -eq "Test-PAYCDPinData/PinBlockFormat")
+            ($_ -eq "Test-PAYCDPinData/PinBlockFormat") -Or
+            ($_ -eq "Test-PAYCDPinData/VerificationAttributes_StoredPinBlock_PinBlockFormat")
         }
         {
             $v = "ISO_FORMAT_0","ISO_FORMAT_1","ISO_FORMAT_3","ISO_FORMAT_4"
@@ -74162,6 +74184,7 @@ $PAYCD_map = @{
     "Symmetric_Mode"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "Symmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "VerificationAttributes_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_StoredPinBlock_PinBlockFormat"=@("Test-PAYCDPinData")
     "VerificationAttributes_ZkaGenerate_Algorithm"=@("Test-PAYCDMac")
     "VerificationAttributes_ZkaVerify_Algorithm"=@("Test-PAYCDMac")
     "Visa_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")
@@ -85114,7 +85137,7 @@ $R53_Completers = {
             ($_ -eq "Update-R53HealthCheck/AlarmIdentifier_Region")
         }
         {
-            $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
+            $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","sa-west-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
             break
         }
 
@@ -85209,7 +85232,7 @@ $R53_Completers = {
             ($_ -eq "Get-R53HostedZonesByVPC/VPCRegion")
         }
         {
-            $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
+            $v = "af-south-1","ap-east-1","ap-east-2","ap-northeast-1","ap-northeast-2","ap-northeast-3","ap-south-1","ap-south-2","ap-southeast-1","ap-southeast-2","ap-southeast-3","ap-southeast-4","ap-southeast-5","ap-southeast-6","ap-southeast-7","ca-central-1","ca-west-1","cn-north-1","cn-northwest-1","eu-central-1","eu-central-2","eu-isoe-west-1","eu-north-1","eu-south-1","eu-south-2","eu-west-1","eu-west-2","eu-west-3","eusc-de-east-1","il-central-1","me-central-1","me-south-1","mx-central-1","sa-east-1","sa-west-1","us-east-1","us-east-2","us-gov-east-1","us-gov-west-1","us-iso-east-1","us-iso-west-1","us-isob-east-1","us-isob-west-1","us-isof-east-1","us-isof-south-1","us-west-1","us-west-2"
             break
         }
 
@@ -87068,18 +87091,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
+               "Remove-S3Bucket",
                "Mount-S3PSDrive",
+               "Dismount-S3PSDrive",
+               "New-S3Bucket",
                "Remove-S3MultipartUpload",
-               "Get-S3MultipartUpload",
                "Remove-S3Object",
                "Read-S3Object",
-               "Write-S3Object",
-               "Dismount-S3PSDrive",
+               "Get-S3MultipartUpload",
+               "Copy-S3Object",
                "Get-S3PreSignedURL",
-               "New-S3Bucket",
-               "Test-S3Bucket",
-               "Remove-S3Bucket",
-               "Copy-S3Object")
+               "Write-S3Object",
+               "Test-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -94168,6 +94191,13 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.ContactAttributeLogicalOperator
+        "Get-SES2ContactCollection/Filter_AttributeFilter_LogicalOperator"
+        {
+            $v = "AND","OR"
+            break
+        }
+
         # Amazon.SimpleEmailV2.ContactLanguage
         "Write-SES2AccountDetail/ContactLanguage"
         {
@@ -94192,6 +94222,16 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.DefaultContactSubscriptionStatus
+        {
+            ($_ -eq "New-SES2Contact/DefaultSubscriptionStatus") -Or
+            ($_ -eq "Update-SES2Contact/DefaultSubscriptionStatus")
+        }
+        {
+            $v = "INHERIT","OPT_OUT"
+            break
+        }
+
         # Amazon.SimpleEmailV2.DkimSigningAttributesOrigin
         {
             ($_ -eq "New-SES2EmailIdentity/DkimSigningAttributes_DomainSigningAttributesOrigin") -Or
@@ -94210,6 +94250,13 @@ $SES2_Completers = {
         }
         {
             $v = "RSA_1024_BIT","RSA_2048_BIT"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.EmailAddressValidationConfidenceVerdictThreshold
+        "New-SES2ImportJob/ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold"
+        {
+            $v = "HIGH","MANAGED","MEDIUM"
             break
         }
 
@@ -94232,6 +94279,7 @@ $SES2_Completers = {
             ($_ -eq "Write-SES2AccountVdmAttribute/GuardianAttributes_OptimizedSharedDelivery") -Or
             ($_ -eq "New-SES2ConfigurationSet/GuardianOptions_OptimizedSharedDelivery") -Or
             ($_ -eq "Write-SES2ConfigurationSetVdmOption/GuardianOptions_OptimizedSharedDelivery") -Or
+            ($_ -eq "New-SES2ImportJob/ImportDestination_ContactListDestination_EmailAddressValidation_Status") -Or
             ($_ -eq "New-SES2ConfigurationSet/SuppressionOptions_ValidationOptions_ConditionThreshold_ConditionThresholdEnabled") -Or
             ($_ -eq "New-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
             ($_ -eq "Update-SES2ConfigurationSet/TrackingOptions_MessageThreading_Status") -Or
@@ -94290,6 +94338,27 @@ $SES2_Completers = {
             break
         }
 
+        # Amazon.SimpleEmailV2.RecommendationActionMode
+        "Write-SES2AccountVdmAttribute/VdmAttributes_GuardianAttributes_ActionMode"
+        {
+            $v = "AUTO","MANUAL"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.RecommendationDecision
+        "Update-SES2Recommendation/Status"
+        {
+            $v = "ACCEPTED","REJECTED","REVERTED"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.RecommendationEventType
+        "Get-SES2RecommendationEventList/Type"
+        {
+            $v = "ACTION","EVIDENCE","OUTCOME"
+            break
+        }
+
         # Amazon.SimpleEmailV2.ReputationEntityType
         {
             ($_ -eq "Get-SES2ReputationEntity/ReputationEntityType") -Or
@@ -94335,6 +94404,13 @@ $SES2_Completers = {
         }
         {
             $v = "DETACHED"
+            break
+        }
+
+        # Amazon.SimpleEmailV2.SortOrder
+        "Get-SES2RecommendationEventList/SortOrder"
+        {
+            $v = "ASCENDING","DESCENDING"
             break
         }
 
@@ -94408,17 +94484,21 @@ $SES2_map = @{
     "ContactListDestination_ContactListImportAction"=@("New-SES2ImportJob")
     "DashboardAttributes_EngagementMetric"=@("Write-SES2AccountVdmAttribute")
     "DashboardOptions_EngagementMetric"=@("New-SES2ConfigurationSet","Write-SES2ConfigurationSetVdmOption")
+    "DefaultSubscriptionStatus"=@("New-SES2Contact","Update-SES2Contact")
     "DeliveryOptions_SharedPoolDeliveryMode"=@("New-SES2ConfigurationSet")
     "DeliveryOptions_TlsPolicy"=@("New-SES2ConfigurationSet")
     "DkimSigningAttributes_DomainSigningAttributesOrigin"=@("New-SES2EmailIdentity")
     "DkimSigningAttributes_NextSigningKeyLength"=@("New-SES2EmailIdentity")
     "ExportDestination_DataFormat"=@("New-SES2ExportJob")
     "ExportSourceType"=@("Get-SES2ExportJobList")
+    "Filter_AttributeFilter_LogicalOperator"=@("Get-SES2ContactCollection")
     "Filter_FilteredStatus"=@("Get-SES2ContactCollection")
     "GuardianAttributes_OptimizedSharedDelivery"=@("Write-SES2AccountVdmAttribute")
     "GuardianOptions_OptimizedSharedDelivery"=@("New-SES2ConfigurationSet","Write-SES2ConfigurationSetVdmOption")
     "HttpsPolicy"=@("Write-SES2ConfigurationSetTrackingOption")
     "ImportDataSource_DataFormat"=@("New-SES2ImportJob")
+    "ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold"=@("New-SES2ImportJob")
+    "ImportDestination_ContactListDestination_EmailAddressValidation_Status"=@("New-SES2ImportJob")
     "ImportDestinationType"=@("Get-SES2ImportJobList")
     "JobStatus"=@("Get-SES2ExportJobList")
     "MailType"=@("Write-SES2AccountDetail")
@@ -94433,6 +94513,8 @@ $SES2_map = @{
     "SigningAttributes_DomainSigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributes_NextSigningKeyLength"=@("Write-SES2EmailIdentityDkimSigningAttribute")
     "SigningAttributesOrigin"=@("Write-SES2EmailIdentityDkimSigningAttribute")
+    "SortOrder"=@("Get-SES2RecommendationEventList")
+    "Status"=@("Update-SES2Recommendation")
     "SuppressionAttributes_SuppressionScope"=@("New-SES2Tenant")
     "SuppressionListDestination_SuppressionListImportAction"=@("New-SES2ImportJob")
     "SuppressionOptions_SuppressionScope"=@("New-SES2ConfigurationSet")
@@ -94442,10 +94524,12 @@ $SES2_map = @{
     "TlsPolicy"=@("Write-SES2ConfigurationSetDeliveryOption")
     "TrackingOptions_HttpsPolicy"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
     "TrackingOptions_MessageThreading_Status"=@("New-SES2ConfigurationSet","Update-SES2ConfigurationSet")
+    "Type"=@("Get-SES2RecommendationEventList")
     "ValidationAttributes_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationAttributes_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2AccountSuppressionAttribute")
     "ValidationOptions_ConditionThreshold_ConditionThresholdEnabled"=@("Write-SES2ConfigurationSetSuppressionOption")
     "ValidationOptions_ConditionThreshold_OverallConfidenceThreshold_ConfidenceVerdictThreshold"=@("Write-SES2ConfigurationSetSuppressionOption")
+    "VdmAttributes_GuardianAttributes_ActionMode"=@("Write-SES2AccountVdmAttribute")
     "VdmAttributes_VdmEnabled"=@("Write-SES2AccountVdmAttribute")
 }
 
@@ -94509,6 +94593,7 @@ $SES2_SelectMap = @{
                "New-SES2CustomVerificationEmailTemplate",
                "New-SES2DedicatedIpPool",
                "New-SES2DeliverabilityTestReport",
+               "New-SES2DnsSetupUrl",
                "New-SES2EmailIdentity",
                "New-SES2EmailIdentityPolicy",
                "New-SES2EmailTemplate",
@@ -94550,9 +94635,11 @@ $SES2_SelectMap = @{
                "Get-SES2EmailIdentityPolicy",
                "Get-SES2EmailTemplate",
                "Get-SES2ExportJob",
+               "Get-SES2Health",
                "Get-SES2ImportJob",
                "Get-SES2MessageInsight",
                "Get-SES2MultiRegionEndpoint",
+               "Get-SES2Recommendation",
                "Get-SES2ReputationEntity",
                "Get-SES2SuppressedDestination",
                "Get-SES2Tenant",
@@ -94569,6 +94656,7 @@ $SES2_SelectMap = @{
                "Get-SES2ExportJobList",
                "Get-SES2ImportJobList",
                "Get-SES2MultiRegionEndpointList",
+               "Get-SES2RecommendationEventList",
                "Get-SES2RecommendationList",
                "Get-SES2ReputationEntityList",
                "Get-SES2ResourceTenantList",
@@ -94614,6 +94702,7 @@ $SES2_SelectMap = @{
                "Update-SES2CustomVerificationEmailTemplate",
                "Update-SES2EmailIdentityPolicy",
                "Update-SES2EmailTemplate",
+               "Update-SES2Recommendation",
                "Update-SES2ReputationEntityCustomerManagedStatus",
                "Update-SES2ReputationEntityPolicy")
 }
@@ -97730,8 +97819,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap

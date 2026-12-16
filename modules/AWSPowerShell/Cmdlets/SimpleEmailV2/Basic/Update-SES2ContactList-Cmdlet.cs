@@ -30,7 +30,17 @@ using Amazon.SimpleEmailV2.Model;
 namespace Amazon.PowerShell.Cmdlets.SES2
 {
     /// <summary>
-    /// Updates contact list metadata. This operation does a complete replacement.
+    /// Updates contact list metadata. The request replaces the description and the topics
+    /// of the contact list. If you don't specify <c>Description</c> or <c>Topics</c>, Amazon
+    /// SES API v2 removes it from the contact list. The contact attributes schema changes
+    /// only if you specify <c>AttributesSchema</c>.
+    /// 
+    ///  
+    /// <para>
+    /// The request fails if it removes a topic that a configuration set uses in its <c>ContactListOptions</c>,
+    /// or if it specifies a different <c>SubscriptionManagement</c> value for an existing
+    /// topic.
+    /// </para>
     /// </summary>
     [Cmdlet("Update", "SES2ContactList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -44,6 +54,38 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        
+        #region Parameter AttributesSchema
+        /// <summary>
+        /// <para>
+        /// <para>The contact attributes schema of the contact list. The schema maps each attribute
+        /// name to its type.</para><ul><li><para>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</para></li><li><para>If you specify a map, it replaces the schema of the contact list. A map with the same
+        /// names and types as the current schema doesn't change the schema.</para></li><li><para>If you specify an empty map, Amazon SES API v2 removes the schema from the contact
+        /// list.</para></li></ul><para>An attribute that you add, or whose type you change, is <c>PENDING</c> until Amazon
+        /// SES API v2 indexes the existing contacts of the contact list. You can't use a <c>PENDING</c>
+        /// attribute in a <c>ListContacts</c> filter. While any attribute is <c>PENDING</c>,
+        /// a request that changes the schema fails with a <c>ConcurrentModificationException</c>.</para><para>Adding a schema to a contact list that already has contacts doesn't change those contacts.</para><para>The schema can have a maximum of 20 attributes. An attribute name can have from 1
+        /// to 64 characters. It can't contain spaces or other separator characters, control or
+        /// format characters, private-use or unassigned characters, or a dollar sign ($). It
+        /// can't start with <c>ses:</c>. An attribute can't be named <c>*</c>, because <c>ListContacts</c>
+        /// reserves that name in <c>AttributesToGet</c>. Each type must be <c>STRING</c>, <c>NUMBER</c>,
+        /// <c>BOOLEAN</c>, or <c>DATE</c>. Amazon SES API v2 rejects a schema that doesn't meet
+        /// these requirements with a <c>BadRequestException</c>.</para><para>In an attribute name, a period (.) separates nesting levels. For example, <c>address.city</c>
+        /// names the <c>city</c> value inside <c>address</c>, written as <c>{"address": {"city":
+        /// ...}}</c>. A name can have at most 5 levels, a level can't be empty or contain <c>[</c>,
+        /// <c>]</c>, or <c>\</c>, and a level can't have whitespace at its start or end. In a
+        /// schema, a name can't also be the parent of another name, such as <c>address</c> together
+        /// with <c>address.city</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable AttributesSchema { get; set; }
+        #endregion
         
         #region Parameter ContactListName
         /// <summary>
@@ -134,6 +176,14 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 context.Select = CreateSelectDelegate<Amazon.SimpleEmailV2.Model.UpdateContactListResponse, UpdateSES2ContactListCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            if (this.AttributesSchema != null)
+            {
+                context.AttributesSchema = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.AttributesSchema.Keys)
+                {
+                    context.AttributesSchema.Add((String)hashKey, (System.String)(this.AttributesSchema[hashKey]));
+                }
+            }
             context.ContactListName = this.ContactListName;
             #if MODULAR
             if (this.ContactListName == null && ParameterWasBound(nameof(this.ContactListName)))
@@ -162,6 +212,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             // create request
             var request = new Amazon.SimpleEmailV2.Model.UpdateContactListRequest();
             
+            if (cmdletContext.AttributesSchema != null)
+            {
+                request.AttributesSchema = cmdletContext.AttributesSchema;
+            }
             if (cmdletContext.ContactListName != null)
             {
                 request.ContactListName = cmdletContext.ContactListName;
@@ -229,6 +283,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Dictionary<System.String, System.String> AttributesSchema { get; set; }
             public System.String ContactListName { get; set; }
             public System.String Description { get; set; }
             public List<Amazon.SimpleEmailV2.Model.Topic> Topic { get; set; }

@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// </para><ul><li><para><i>Data protection</i> — The two policies are cumulative. Any sensitive term specified
     /// in either the account-level or the log-group-level policy is masked.
     /// </para></li><li><para><i>Subscription filters</i> — Account-level and log-group-level subscription filters
-    /// are additive. A log group can have up to 1 account-level and up to 2 log-group-level
+    /// are additive. A log group can have up to 1 account-level and up to 5 log-group-level
     /// subscription filters.
     /// </para></li><li><para><i>Transformers</i> — A log-group-level transformer overrides the account-level transformer.
     /// If a log group has its own transformer, it ignores the account-level transformer policy.
@@ -173,7 +173,7 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// </para><para>
     /// A transformer for a log group is a series of processors, where each processor applies
     /// one type of transformation to the log events ingested into this log group. For more
-    /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+    /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
     /// Processors that you can use</a>.
     /// </para><para>
     /// Having log events in standardized format enables visibility across your applications
@@ -403,7 +403,7 @@ namespace Amazon.PowerShell.Cmdlets.CWL
         /// default, log data is grouped by log stream, but the grouping can be set to <c>Random</c>
         /// for a more even distribution. This property is only applicable when the destination
         /// is an Kinesis Data Streams data stream.</para></li></ul><para><b>Transformer policy</b></para><para>A transformer policy must include one JSON block with the array of processors and
-        /// their configurations. For more information about available processors, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+        /// their configurations. For more information about available processors, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>. </para><para><b>Field index policy</b></para><para>A field index filter policy can include the following attribute in a JSON block:</para><ul><li><para><b>Fields</b> The array of field indexes to create.</para></li><li><para><b>FieldsV2</b> The object of field indexes to create along with it's type.</para></li></ul><para>It must contain at least one field index.</para><para>The following is an example of an index policy document that creates indexes with
         /// different types.</para><para><c>"policyDocument": "{ \"Fields\": [ \"TransactionId\" ], \"FieldsV2\": {\"RequestId\":
         /// {\"type\": \"FIELD_INDEX\"}, \"APIName\": {\"type\": \"FACET\"}, \"StatusCode\": {\"type\":

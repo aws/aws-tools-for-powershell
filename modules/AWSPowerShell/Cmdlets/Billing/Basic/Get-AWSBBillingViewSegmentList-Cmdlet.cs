@@ -60,10 +60,15 @@ namespace Amazon.PowerShell.Cmdlets.AWSB
         #region Parameter Arn
         /// <summary>
         /// <para>
-        /// <para> The Amazon Resource Name (ARN) that uniquely identifies the billing view to query.
-        /// If you don't provide an ARN, the caller's <c>PRIMARY</c> billing view is used. The
-        /// ARN must reference a primary billing view. Custom billing views aren't supported.
-        /// </para>
+        /// <para>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide
+        /// an ARN, the request uses your <c>PRIMARY</c> billing view. The billing view must be
+        /// one of the following valid types:</para><ul><li><para><c>PRIMARY</c> - The billing view that contains all cost management data associated
+        /// with an account.</para></li><li><para><c>BILLING_GROUP</c> - The billing view for an Billing Conductor billing group.</para></li><li><para><c>BILLING_TRANSFER</c> - The billing view for the billing data that a bill transfer
+        /// account is financially responsible for.</para></li><li><para><c>BILLING_TRANSFER_SHOWBACK</c> - The billing view for billing data configured for
+        /// showback or chargeback purposes.</para></li></ul><para><c>CUSTOM</c> billing views aren't supported.</para><para>In a billing transfer, the bill transfer account pays the bill of another organization,
+        /// the bill source. The bill transfer account reads the bill source's segments from its
+        /// own <c>BILLING_TRANSFER</c> and <c>BILLING_TRANSFER_SHOWBACK</c> views. It can't read
+        /// the bill source's <c>PRIMARY</c> view.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]

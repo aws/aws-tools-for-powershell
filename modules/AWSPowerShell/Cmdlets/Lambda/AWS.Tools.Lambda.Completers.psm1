@@ -127,6 +127,13 @@ $LM_Completers = {
             break
         }
 
+        # Amazon.Lambda.DurableExecutionJobType
+        "Get-LMDurableExecutionJobList/JobType"
+        {
+            $v = "StopDurableExecutionsByFunction"
+            break
+        }
+
         # Amazon.Lambda.EventSourceMappingSystemLogLevel
         {
             ($_ -eq "New-LMEventSourceMapping/LoggingConfig_SystemLogLevel") -Or
@@ -364,6 +371,7 @@ $LM_map = @{
     "FunctionVersion"=@("Get-LMFunctionList")
     "InvocationType"=@("Invoke-LMFunction","Invoke-LMWithResponseStream")
     "InvokeMode"=@("New-LMFunctionUrlConfig","Update-LMFunctionUrlConfig")
+    "JobType"=@("Get-LMDurableExecutionJobList")
     "LoggingConfig_ApplicationLogLevel"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "LoggingConfig_LogFormat"=@("Publish-LMFunction","Update-LMFunctionConfiguration")
     "LoggingConfig_SystemLogLevel"=@("New-LMEventSourceMapping","Publish-LMFunction","Update-LMEventSourceMapping","Update-LMFunctionConfiguration")
@@ -437,6 +445,7 @@ $LM_SelectCompleters = {
 $LM_SelectMap = @{
     "Select"=@("Add-LMLayerVersionPermission",
                "Add-LMPermission",
+               "Stop-LMDurableExecutionJob",
                "Checkpoint-LMDurableExecution",
                "New-LMAlias",
                "New-LMCapacityProvider",
@@ -465,6 +474,7 @@ $LM_SelectMap = @{
                "Get-LMCodeSigningConfig",
                "Get-LMDurableExecution",
                "Get-LMDurableExecutionHistory",
+               "Get-LMDurableExecutionJob",
                "Get-LMDurableExecutionState",
                "Get-LMEventSourceMapping",
                "Get-LMFunction",
@@ -488,6 +498,7 @@ $LM_SelectMap = @{
                "Get-LMAliasList",
                "Get-LMCapacityProviderList",
                "Get-LMCodeSigningConfigList",
+               "Get-LMDurableExecutionJobList",
                "Get-LMDurableExecutionsByFunctionList",
                "Get-LMEventSourceMappingList",
                "Get-LMFunctionEventInvokeConfigList",
@@ -518,6 +529,7 @@ $LM_SelectMap = @{
                "Send-LMDurableExecutionCallbackHeartbeat",
                "Send-LMDurableExecutionCallbackSuccess",
                "Stop-LMDurableExecution",
+               "Stop-LMDurableExecutionsByFunction",
                "Add-LMResourceTag",
                "Remove-LMResourceTag",
                "Update-LMAlias",

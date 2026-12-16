@@ -48,6 +48,25 @@ namespace Amazon.PowerShell.Cmdlets.SM
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter ComputeSpec_ResourceLimits_AcceleratorLimit
+        /// <summary>
+        /// <para>
+        /// <para>The most accelerator devices a recommended deployment may use, per instance type.
+        /// Each instance type may appear at most once and, when <c>InstanceTypes</c> is set,
+        /// must be one of them. An instance type with no entry has no limit. Absent means no
+        /// limit.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ComputeSpec_ResourceLimits_AcceleratorLimits")]
+        public Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit[] ComputeSpec_ResourceLimits_AcceleratorLimit { get; set; }
+        #endregion
+        
         #region Parameter AIRecommendationJobName
         /// <summary>
         /// <para>
@@ -98,7 +117,12 @@ namespace Amazon.PowerShell.Cmdlets.SM
         #region Parameter PerformanceTarget_Constraint
         /// <summary>
         /// <para>
-        /// <para>An array of performance constraints that define the optimization objectives.</para><para />
+        /// <para>An array with one performance constraint: the metric recommendations are ranked by
+        /// or, where numeric performance targets are enabled, a <c>Target</c> they must meet.
+        /// A job with a numeric performance target can use up to 3 instance types, including
+        /// the instance types from your capacity reservations. With <c>AdapterSource</c>, a <c>Target</c>
+        /// on <c>ttft-ms</c>, <c>throughput</c>, or <c>cost</c> isn't applied, and a <c>Target</c>
+        /// on any other metric is rejected.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -133,7 +157,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// <summary>
         /// <para>
         /// <para>The list of instance types to consider for recommendations. You can specify up to
-        /// 3 instance types.</para><para />
+        /// 3 instance types, each at most once.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -225,7 +249,12 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// <summary>
         /// <para>
         /// <para>Whether to allow model optimization techniques such as quantization, speculative decoding,
-        /// and kernel tuning. The default is <c>true</c>.</para>
+        /// and kernel tuning. The default is <c>true</c>. For a numeric performance target on
+        /// <c>requests-per-second</c>, model optimization can use your dataset to train a speculative-decoding
+        /// draft model. Before you set <c>OptimizeModel</c> to <c>true</c> with such a target,
+        /// create the AIWorkloadConfig with a <c>DatasetConfig</c>. Otherwise, the service rejects
+        /// the request or the job fails. To run without a dataset, set <c>OptimizeModel</c> to
+        /// <c>false</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -380,6 +409,10 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 context.ComputeSpec_InstanceType = new List<System.String>(this.ComputeSpec_InstanceType);
             }
+            if (this.ComputeSpec_ResourceLimits_AcceleratorLimit != null)
+            {
+                context.ComputeSpec_ResourceLimits_AcceleratorLimit = new List<Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit>(this.ComputeSpec_ResourceLimits_AcceleratorLimit);
+            }
             context.InferenceSpecification_Framework = this.InferenceSpecification_Framework;
             context.ModelSource_S3_S3Uri = this.ModelSource_S3_S3Uri;
             context.OptimizeModel = this.OptimizeModel;
@@ -474,6 +507,31 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (requestComputeSpec_computeSpec_InstanceType != null)
             {
                 request.ComputeSpec.InstanceTypes = requestComputeSpec_computeSpec_InstanceType;
+                requestComputeSpecIsNull = false;
+            }
+            Amazon.SageMaker.Model.AIRecommendationResourceLimits requestComputeSpec_computeSpec_ResourceLimits = null;
+            
+             // populate ResourceLimits
+            var requestComputeSpec_computeSpec_ResourceLimitsIsNull = true;
+            requestComputeSpec_computeSpec_ResourceLimits = new Amazon.SageMaker.Model.AIRecommendationResourceLimits();
+            List<Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit> requestComputeSpec_computeSpec_ResourceLimits_computeSpec_ResourceLimits_AcceleratorLimit = null;
+            if (cmdletContext.ComputeSpec_ResourceLimits_AcceleratorLimit != null)
+            {
+                requestComputeSpec_computeSpec_ResourceLimits_computeSpec_ResourceLimits_AcceleratorLimit = cmdletContext.ComputeSpec_ResourceLimits_AcceleratorLimit;
+            }
+            if (requestComputeSpec_computeSpec_ResourceLimits_computeSpec_ResourceLimits_AcceleratorLimit != null)
+            {
+                requestComputeSpec_computeSpec_ResourceLimits.AcceleratorLimits = requestComputeSpec_computeSpec_ResourceLimits_computeSpec_ResourceLimits_AcceleratorLimit;
+                requestComputeSpec_computeSpec_ResourceLimitsIsNull = false;
+            }
+             // determine if requestComputeSpec_computeSpec_ResourceLimits should be set to null
+            if (requestComputeSpec_computeSpec_ResourceLimitsIsNull)
+            {
+                requestComputeSpec_computeSpec_ResourceLimits = null;
+            }
+            if (requestComputeSpec_computeSpec_ResourceLimits != null)
+            {
+                request.ComputeSpec.ResourceLimits = requestComputeSpec_computeSpec_ResourceLimits;
                 requestComputeSpecIsNull = false;
             }
             Amazon.SageMaker.Model.AICapacityReservationConfig requestComputeSpec_computeSpec_CapacityReservationConfig = null;
@@ -736,6 +794,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public Amazon.SageMaker.AICapacityReservationPreference ComputeSpec_CapacityReservationConfig_CapacityReservationPreference { get; set; }
             public List<System.String> ComputeSpec_CapacityReservationConfig_MlReservationArn { get; set; }
             public List<System.String> ComputeSpec_InstanceType { get; set; }
+            public List<Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit> ComputeSpec_ResourceLimits_AcceleratorLimit { get; set; }
             public Amazon.SageMaker.AIRecommendationInferenceFramework InferenceSpecification_Framework { get; set; }
             public System.String ModelSource_S3_S3Uri { get; set; }
             public System.Boolean? OptimizeModel { get; set; }

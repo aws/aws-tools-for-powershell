@@ -50,6 +50,17 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter VdmAttributes_GuardianAttributes_ActionMode
+        /// <summary>
+        /// <para>
+        /// <para>Eligible accounts can set the action mode for recommendations.</para><ul><li><para><c>MANUAL</c> – Every change waits for you to accept it.</para></li><li><para><c>AUTO</c> – Amazon SES applies eligible changes itself.</para></li></ul><para>The default for eligible accounts is <c>MANUAL</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.RecommendationActionMode")]
+        public Amazon.SimpleEmailV2.RecommendationActionMode VdmAttributes_GuardianAttributes_ActionMode { get; set; }
+        #endregion
+        
         #region Parameter DashboardAttributes_EngagementMetric
         /// <summary>
         /// <para>
@@ -138,6 +149,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.DashboardAttributes_EngagementMetric = this.DashboardAttributes_EngagementMetric;
+            context.VdmAttributes_GuardianAttributes_ActionMode = this.VdmAttributes_GuardianAttributes_ActionMode;
             context.GuardianAttributes_OptimizedSharedDelivery = this.GuardianAttributes_OptimizedSharedDelivery;
             context.VdmAttributes_VdmEnabled = this.VdmAttributes_VdmEnabled;
             #if MODULAR
@@ -206,6 +218,16 @@ namespace Amazon.PowerShell.Cmdlets.SES2
              // populate GuardianAttributes
             var requestVdmAttributes_vdmAttributes_GuardianAttributesIsNull = true;
             requestVdmAttributes_vdmAttributes_GuardianAttributes = new Amazon.SimpleEmailV2.Model.GuardianAttributes();
+            Amazon.SimpleEmailV2.RecommendationActionMode requestVdmAttributes_vdmAttributes_GuardianAttributes_vdmAttributes_GuardianAttributes_ActionMode = null;
+            if (cmdletContext.VdmAttributes_GuardianAttributes_ActionMode != null)
+            {
+                requestVdmAttributes_vdmAttributes_GuardianAttributes_vdmAttributes_GuardianAttributes_ActionMode = cmdletContext.VdmAttributes_GuardianAttributes_ActionMode;
+            }
+            if (requestVdmAttributes_vdmAttributes_GuardianAttributes_vdmAttributes_GuardianAttributes_ActionMode != null)
+            {
+                requestVdmAttributes_vdmAttributes_GuardianAttributes.ActionMode = requestVdmAttributes_vdmAttributes_GuardianAttributes_vdmAttributes_GuardianAttributes_ActionMode;
+                requestVdmAttributes_vdmAttributes_GuardianAttributesIsNull = false;
+            }
             Amazon.SimpleEmailV2.FeatureStatus requestVdmAttributes_vdmAttributes_GuardianAttributes_guardianAttributes_OptimizedSharedDelivery = null;
             if (cmdletContext.GuardianAttributes_OptimizedSharedDelivery != null)
             {
@@ -287,6 +309,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         internal partial class CmdletContext : ExecutorContext
         {
             public Amazon.SimpleEmailV2.FeatureStatus DashboardAttributes_EngagementMetric { get; set; }
+            public Amazon.SimpleEmailV2.RecommendationActionMode VdmAttributes_GuardianAttributes_ActionMode { get; set; }
             public Amazon.SimpleEmailV2.FeatureStatus GuardianAttributes_OptimizedSharedDelivery { get; set; }
             public Amazon.SimpleEmailV2.FeatureStatus VdmAttributes_VdmEnabled { get; set; }
             public System.Func<Amazon.SimpleEmailV2.Model.PutAccountVdmAttributesResponse, WriteSES2AccountVdmAttributeCmdlet, object> Select { get; set; } =

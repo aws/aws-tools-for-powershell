@@ -54,7 +54,12 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #region Parameter AttributesData
         /// <summary>
         /// <para>
-        /// <para>The attribute data attached to a contact.</para>
+        /// <para>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</para><para>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects
+        /// the request with a <c>BadRequestException</c> and doesn't change the contact in any
+        /// of the following cases:</para><ul><li><para>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate
+        /// keys.</para></li><li><para>The attribute data has a key, at any nesting level, that isn't in the schema.</para></li><li><para>A schema attribute's value isn't of its declared type. Attribute values can't be arrays.
+        /// To store several values, use separate attributes.</para></li><li><para>A nested schema attribute is sent as one dotted key, such as <c>{"address.city": "Seattle"}</c>
+        /// instead of <c>{"address": {"city": "Seattle"}}</c>.</para></li></ul><para>Schema attributes are optional, and a null value counts as an absent attribute.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -76,6 +81,18 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String ContactListName { get; set; }
+        #endregion
+        
+        #region Parameter DefaultSubscriptionStatus
+        /// <summary>
+        /// <para>
+        /// <para>The default subscription status of the contact. If you don't specify a value, the
+        /// stored value doesn't change.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.SimpleEmailV2.DefaultContactSubscriptionStatus")]
+        public Amazon.SimpleEmailV2.DefaultContactSubscriptionStatus DefaultSubscriptionStatus { get; set; }
         #endregion
         
         #region Parameter EmailAddress
@@ -175,6 +192,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 WriteWarning("You are passing $null as a value for parameter ContactListName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.DefaultSubscriptionStatus = this.DefaultSubscriptionStatus;
             context.EmailAddress = this.EmailAddress;
             #if MODULAR
             if (this.EmailAddress == null && ParameterWasBound(nameof(this.EmailAddress)))
@@ -210,6 +228,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             if (cmdletContext.ContactListName != null)
             {
                 request.ContactListName = cmdletContext.ContactListName;
+            }
+            if (cmdletContext.DefaultSubscriptionStatus != null)
+            {
+                request.DefaultSubscriptionStatus = cmdletContext.DefaultSubscriptionStatus;
             }
             if (cmdletContext.EmailAddress != null)
             {
@@ -280,6 +302,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         {
             public System.String AttributesData { get; set; }
             public System.String ContactListName { get; set; }
+            public Amazon.SimpleEmailV2.DefaultContactSubscriptionStatus DefaultSubscriptionStatus { get; set; }
             public System.String EmailAddress { get; set; }
             public List<Amazon.SimpleEmailV2.Model.TopicPreference> TopicPreference { get; set; }
             public System.Boolean? UnsubscribeAll { get; set; }

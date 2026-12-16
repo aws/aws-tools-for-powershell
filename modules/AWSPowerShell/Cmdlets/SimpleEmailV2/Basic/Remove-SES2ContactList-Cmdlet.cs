@@ -31,6 +31,12 @@ namespace Amazon.PowerShell.Cmdlets.SES2
 {
     /// <summary>
     /// Deletes a contact list and all of the contacts on that list.
+    /// 
+    ///  
+    /// <para>
+    /// While a configuration set uses the contact list in its <c>ContactListOptions</c>,
+    /// the request fails.
+    /// </para>
     /// </summary>
     [Cmdlet("Remove", "SES2ContactList", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

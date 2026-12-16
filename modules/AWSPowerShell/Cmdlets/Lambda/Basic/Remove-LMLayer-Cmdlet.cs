@@ -37,8 +37,9 @@ namespace Amazon.PowerShell.Cmdlets.LM
     ///  
     /// <para>
     /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
-    /// can't recover a deleted layer. If the layer name has versions but no layer resource,
-    /// <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+    /// can't recover a deleted layer. After you delete a layer, it can take several minutes
+    /// before you can create a layer with the same name. If the layer name has versions but
+    /// no layer resource, <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
     /// </para>
     /// </summary>
     [Cmdlet("Remove", "LMLayer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]

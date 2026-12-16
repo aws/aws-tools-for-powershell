@@ -1298,6 +1298,13 @@ $EC2_Completers = {
             break
         }
 
+        # Amazon.EC2.SecurityGroupAttributeName
+        "Reset-EC2SecurityGroupAttribute/Attribute"
+        {
+            $v = "maxRules"
+            break
+        }
+
         # Amazon.EC2.SecurityGroupReferencingSupportValue
         {
             ($_ -eq "Edit-EC2TransitGateway/Options_SecurityGroupReferencingSupport") -Or
@@ -1776,7 +1783,7 @@ $EC2_map = @{
     "ApplyCancellationCharge"=@("Remove-EC2CapacityReservation")
     "Architecture"=@("Register-EC2Image")
     "AttachmentType"=@("New-EC2VerifiedAccessEndpoint")
-    "Attribute"=@("Edit-EC2FpgaImageAttribute","Edit-EC2InstanceAttribute","Edit-EC2SnapshotAttribute","Get-EC2AddressesAttribute","Get-EC2FpgaImageAttribute","Get-EC2ImageAttribute","Get-EC2InstanceAttribute","Get-EC2NetworkInterfaceAttribute","Get-EC2SnapshotAttribute","Get-EC2VolumeAttribute","Get-EC2VpcAttribute","Reset-EC2AddressAttribute","Reset-EC2FpgaImageAttribute","Reset-EC2ImageAttribute","Reset-EC2InstanceAttribute","Reset-EC2SnapshotAttribute")
+    "Attribute"=@("Edit-EC2FpgaImageAttribute","Edit-EC2InstanceAttribute","Edit-EC2SnapshotAttribute","Get-EC2AddressesAttribute","Get-EC2FpgaImageAttribute","Get-EC2ImageAttribute","Get-EC2InstanceAttribute","Get-EC2NetworkInterfaceAttribute","Get-EC2SnapshotAttribute","Get-EC2VolumeAttribute","Get-EC2VpcAttribute","Reset-EC2AddressAttribute","Reset-EC2FpgaImageAttribute","Reset-EC2ImageAttribute","Reset-EC2InstanceAttribute","Reset-EC2SecurityGroupAttribute","Reset-EC2SnapshotAttribute")
     "AutoPlacement"=@("Edit-EC2Host","New-EC2Host")
     "AutoRecovery"=@("Edit-EC2InstanceMaintenanceOption")
     "AvailabilityMode"=@("New-EC2NatGateway")
@@ -2782,6 +2789,7 @@ $EC2_SelectMap = @{
                "Edit-EC2PublicIpDnsNameOption",
                "Edit-EC2ReservedInstance",
                "Edit-EC2RouteServer",
+               "Edit-EC2SecurityGroupAttribute",
                "Edit-EC2SecurityGroupRule",
                "Edit-EC2SnapshotAttribute",
                "Edit-EC2SnapshotTier",
@@ -2870,6 +2878,7 @@ $EC2_SelectMap = @{
                "Reset-EC2ImageAttribute",
                "Reset-EC2InstanceAttribute",
                "Reset-EC2NetworkInterfaceAttribute",
+               "Reset-EC2SecurityGroupAttribute",
                "Reset-EC2SnapshotAttribute",
                "Restore-EC2AddressToClassic",
                "Restore-EC2ImageFromRecycleBin",

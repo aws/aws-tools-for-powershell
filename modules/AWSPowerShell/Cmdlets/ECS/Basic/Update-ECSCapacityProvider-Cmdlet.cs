@@ -281,6 +281,19 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         public System.Int32? ManagedScaling_InstanceWarmupPeriod { get; set; }
         #endregion
         
+        #region Parameter ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops
+        /// <summary>
+        /// <para>
+        /// <para>The number of I/O operations per second (IOPS) to provision for the data volume. This
+        /// parameter maps 1:1 with the <c>Iops</c> parameter of the CreateVolume API. The supported
+        /// range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a>
+        /// in the <i>Amazon EC2 API Reference</i>.</para><para>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops { get; set; }
+        #endregion
+        
         #region Parameter InstanceRequirements_LocalStorage
         /// <summary>
         /// <para>
@@ -760,7 +773,8 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         #region Parameter StorageConfiguration_StorageSizeGiB
         /// <summary>
         /// <para>
-        /// <para>The size of the data volume.</para>
+        /// <para>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses
+        /// 80 GiB.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -802,6 +816,20 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         public System.Int32? ManagedScaling_TargetCapacity { get; set; }
         #endregion
         
+        #region Parameter ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp
+        /// <summary>
+        /// <para>
+        /// <para>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1
+        /// with the <c>Throughput</c> parameter of the CreateVolume API. The supported range
+        /// depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a>
+        /// in the <i>Amazon EC2 API Reference</i>.</para><para>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBps")]
+        public System.Int32? ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp { get; set; }
+        #endregion
+        
         #region Parameter ManagedInstancesProvider_InstanceLaunchTemplate_LocalStorageConfiguration_UseLocalStorage
         /// <summary>
         /// <para>
@@ -813,6 +841,19 @@ namespace Amazon.PowerShell.Cmdlets.ECS
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.Boolean? ManagedInstancesProvider_InstanceLaunchTemplate_LocalStorageConfiguration_UseLocalStorage { get; set; }
+        #endregion
+        
+        #region Parameter ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType
+        /// <summary>
+        /// <para>
+        /// <para>The EBS volume type of the data volume. This parameter maps 1:1 with the <c>VolumeType</c>
+        /// parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a>
+        /// in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon
+        /// EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</para><para>If you don't specify a volume type, Amazon ECS uses <c>gp3</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType { get; set; }
         #endregion
         
         #region Parameter Select
@@ -943,7 +984,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             {
                 context.NetworkConfiguration_Subnet = new List<System.String>(this.NetworkConfiguration_Subnet);
             }
+            context.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops = this.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops;
             context.StorageConfiguration_StorageSizeGiB = this.StorageConfiguration_StorageSizeGiB;
+            context.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp = this.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp;
+            context.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType = this.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType;
             context.ManagedInstancesProvider_PropagateTag = this.ManagedInstancesProvider_PropagateTag;
             context.Name = this.Name;
             #if MODULAR
@@ -1200,31 +1244,6 @@ namespace Amazon.PowerShell.Cmdlets.ECS
                 requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate.LocalStorageConfiguration = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_LocalStorageConfiguration;
                 requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplateIsNull = false;
             }
-            Amazon.ECS.Model.ManagedInstancesStorageConfiguration requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = null;
-            
-             // populate StorageConfiguration
-            var requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = true;
-            requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = new Amazon.ECS.Model.ManagedInstancesStorageConfiguration();
-            System.Int32? requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB = null;
-            if (cmdletContext.StorageConfiguration_StorageSizeGiB != null)
-            {
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB = cmdletContext.StorageConfiguration_StorageSizeGiB.Value;
-            }
-            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB != null)
-            {
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration.StorageSizeGiB = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB.Value;
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = false;
-            }
-             // determine if requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration should be set to null
-            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull)
-            {
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = null;
-            }
-            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration != null)
-            {
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate.StorageConfiguration = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration;
-                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplateIsNull = false;
-            }
             Amazon.ECS.Model.CapacityReservationRequest requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_CapacityReservations = null;
             
              // populate CapacityReservations
@@ -1293,6 +1312,61 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_NetworkConfiguration != null)
             {
                 requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate.NetworkConfiguration = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_NetworkConfiguration;
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplateIsNull = false;
+            }
+            Amazon.ECS.Model.ManagedInstancesStorageConfiguration requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = null;
+            
+             // populate StorageConfiguration
+            var requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = true;
+            requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = new Amazon.ECS.Model.ManagedInstancesStorageConfiguration();
+            System.Int32? requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops = null;
+            if (cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops = cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops.Value;
+            }
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration.Iops = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops.Value;
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = false;
+            }
+            System.Int32? requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB = null;
+            if (cmdletContext.StorageConfiguration_StorageSizeGiB != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB = cmdletContext.StorageConfiguration_StorageSizeGiB.Value;
+            }
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration.StorageSizeGiB = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_storageConfiguration_StorageSizeGiB.Value;
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = false;
+            }
+            System.Int32? requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp = null;
+            if (cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp = cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp.Value;
+            }
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration.ThroughputMiBps = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp.Value;
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = false;
+            }
+            System.String requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType = null;
+            if (cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType = cmdletContext.ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType;
+            }
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration.VolumeType = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType;
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull = false;
+            }
+             // determine if requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration should be set to null
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfigurationIsNull)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration = null;
+            }
+            if (requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration != null)
+            {
+                requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate.StorageConfiguration = requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration;
                 requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplateIsNull = false;
             }
             Amazon.ECS.Model.InstanceRequirementsRequest requestManagedInstancesProvider_managedInstancesProvider_InstanceLaunchTemplate_managedInstancesProvider_InstanceLaunchTemplate_InstanceRequirements = null;
@@ -1901,7 +1975,10 @@ namespace Amazon.PowerShell.Cmdlets.ECS
             public Amazon.ECS.ManagedInstancesMonitoringOptions InstanceLaunchTemplate_Monitoring { get; set; }
             public List<System.String> NetworkConfiguration_SecurityGroup { get; set; }
             public List<System.String> NetworkConfiguration_Subnet { get; set; }
+            public System.Int32? ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops { get; set; }
             public System.Int32? StorageConfiguration_StorageSizeGiB { get; set; }
+            public System.Int32? ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp { get; set; }
+            public System.String ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType { get; set; }
             public Amazon.ECS.PropagateMITags ManagedInstancesProvider_PropagateTag { get; set; }
             public System.String Name { get; set; }
             public System.Func<Amazon.ECS.Model.UpdateCapacityProviderResponse, UpdateECSCapacityProviderCmdlet, object> Select { get; set; } =

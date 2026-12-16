@@ -45,6 +45,35 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter AttributesSchema
+        /// <summary>
+        /// <para>
+        /// <para>The contact attributes schema of the contact list. The schema maps each attribute
+        /// name to its type. If you don't specify a schema, or you specify an empty map, the
+        /// contact list has no schema. Each attribute that you declare is <c>ACTIVE</c> as soon
+        /// as the contact list is created.</para><para>The schema can have a maximum of 20 attributes. An attribute name can have from 1
+        /// to 64 characters. It can't contain spaces or other separator characters, control or
+        /// format characters, private-use or unassigned characters, or a dollar sign ($). It
+        /// can't start with <c>ses:</c>. An attribute can't be named <c>*</c>, because <c>ListContacts</c>
+        /// reserves that name in <c>AttributesToGet</c>. Each type must be <c>STRING</c>, <c>NUMBER</c>,
+        /// <c>BOOLEAN</c>, or <c>DATE</c>. Amazon SES API v2 rejects a schema that doesn't meet
+        /// these requirements with a <c>BadRequestException</c>.</para><para>In an attribute name, a period (.) separates nesting levels. For example, <c>address.city</c>
+        /// names the <c>city</c> value inside <c>address</c>, written as <c>{"address": {"city":
+        /// ...}}</c>. A name can have at most 5 levels, a level can't be empty or contain <c>[</c>,
+        /// <c>]</c>, or <c>\</c>, and a level can't have whitespace at its start or end. In a
+        /// schema, a name can't also be the parent of another name, such as <c>address</c> together
+        /// with <c>address.city</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable AttributesSchema { get; set; }
+        #endregion
+        
         #region Parameter ContactListName
         /// <summary>
         /// <para>
@@ -150,6 +179,14 @@ namespace Amazon.PowerShell.Cmdlets.SES2
                 context.Select = CreateSelectDelegate<Amazon.SimpleEmailV2.Model.CreateContactListResponse, NewSES2ContactListCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            if (this.AttributesSchema != null)
+            {
+                context.AttributesSchema = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.AttributesSchema.Keys)
+                {
+                    context.AttributesSchema.Add((String)hashKey, (System.String)(this.AttributesSchema[hashKey]));
+                }
+            }
             context.ContactListName = this.ContactListName;
             #if MODULAR
             if (this.ContactListName == null && ParameterWasBound(nameof(this.ContactListName)))
@@ -182,6 +219,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
             // create request
             var request = new Amazon.SimpleEmailV2.Model.CreateContactListRequest();
             
+            if (cmdletContext.AttributesSchema != null)
+            {
+                request.AttributesSchema = cmdletContext.AttributesSchema;
+            }
             if (cmdletContext.ContactListName != null)
             {
                 request.ContactListName = cmdletContext.ContactListName;
@@ -253,6 +294,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public Dictionary<System.String, System.String> AttributesSchema { get; set; }
             public System.String ContactListName { get; set; }
             public System.String Description { get; set; }
             public List<Amazon.SimpleEmailV2.Model.Tag> Tag { get; set; }

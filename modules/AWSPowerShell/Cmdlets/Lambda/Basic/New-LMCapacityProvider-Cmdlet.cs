@@ -48,8 +48,9 @@ namespace Amazon.PowerShell.Cmdlets.LM
         #region Parameter InstanceRequirements_AllowedInstanceType
         /// <summary>
         /// <para>
-        /// <para>A list of EC2 instance types that the capacity provider is allowed to use. If not
-        /// specified, all compatible instance types are allowed.</para><para />
+        /// <para>A list of EC2 instance types that the capacity provider is allowed to use. You can
+        /// use wildcards to specify an instance family, for example <c>g6.*</c>. If not specified,
+        /// all compatible instance types are allowed.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -118,7 +119,8 @@ namespace Amazon.PowerShell.Cmdlets.LM
         /// <summary>
         /// <para>
         /// <para>A list of EC2 instance types that the capacity provider should not use, even if they
-        /// meet other requirements.</para><para />
+        /// meet other requirements. You can use wildcards to specify an instance family, for
+        /// example <c>g6.*</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

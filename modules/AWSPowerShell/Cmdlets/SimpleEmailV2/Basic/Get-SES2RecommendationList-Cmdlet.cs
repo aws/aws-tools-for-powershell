@@ -54,8 +54,10 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #region Parameter Filter
         /// <summary>
         /// <para>
-        /// <para>Filters applied when retrieving recommendations. Can eiter be an individual filter,
-        /// or combinations of <c>STATUS</c> and <c>IMPACT</c> or <c>STATUS</c> and <c>TYPE</c></para><para />
+        /// <para>Use a single filter, or combine <c>STATUS</c> with <c>IMPACT</c> or <c>TYPE</c>. See
+        /// <c>ListRecommendationsFilterKey</c> for the filter keys and their values.</para><para>Eligible accounts can combine the listed filter keys and use comma-separated <c>STATUS</c>
+        /// values to match any of the specified statuses. The filter <c>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</c>
+        /// matches delivery recommendations with either status.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

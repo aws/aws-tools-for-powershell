@@ -270,7 +270,8 @@ $PAYCD_Completers = {
         # Amazon.PaymentCryptographyData.PinBlockFormatForPinData
         {
             ($_ -eq "New-PAYCDPinData/PinBlockFormat") -Or
-            ($_ -eq "Test-PAYCDPinData/PinBlockFormat")
+            ($_ -eq "Test-PAYCDPinData/PinBlockFormat") -Or
+            ($_ -eq "Test-PAYCDPinData/VerificationAttributes_StoredPinBlock_PinBlockFormat")
         }
         {
             $v = "ISO_FORMAT_0","ISO_FORMAT_1","ISO_FORMAT_3","ISO_FORMAT_4"
@@ -435,6 +436,7 @@ $PAYCD_map = @{
     "Symmetric_Mode"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "Symmetric_PaddingType"=@("Protect-PAYCDData","Unprotect-PAYCDData")
     "VerificationAttributes_Algorithm"=@("Test-PAYCDMac")
+    "VerificationAttributes_StoredPinBlock_PinBlockFormat"=@("Test-PAYCDPinData")
     "VerificationAttributes_ZkaGenerate_Algorithm"=@("Test-PAYCDMac")
     "VerificationAttributes_ZkaVerify_Algorithm"=@("Test-PAYCDMac")
     "Visa_MajorKeyDerivationMode"=@("New-PAYCDMacEmvPinChange")

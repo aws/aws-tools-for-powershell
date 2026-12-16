@@ -30,8 +30,9 @@ using Amazon.SimpleEmailV2.Model;
 namespace Amazon.PowerShell.Cmdlets.SES2
 {
     /// <summary>
-    /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools
-    /// to create groups of dedicated IP addresses for sending specific types of email.
+    /// Specify the delivery options for a configuration set. You can associate the configuration
+    /// set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared
+    /// pool delivery mode.
     /// </summary>
     [Cmdlet("Write", "SES2ConfigurationSetDeliveryOption", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
@@ -49,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.SES2
         #region Parameter ConfigurationSetName
         /// <summary>
         /// <para>
-        /// <para>The name of the configuration set to associate with a dedicated IP pool.</para>
+        /// <para>The name of the configuration set to change the delivery options for.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

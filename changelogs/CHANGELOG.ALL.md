@@ -1,4 +1,43 @@
-﻿### 5.0.358 (2026-12-15 20:05Z)
+﻿### 5.0.359 (2026-12-16 20:04Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.25.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond.
+    * Modified cmdlet Update-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond.
+  * Amazon CloudWatch Logs
+    * Modified cmdlet Write-CWLSubscriptionFilter: added parameters OtlpDestination_Authentication_ApiKey_HeaderName, OtlpDestination_Authentication_ApiKey_SecretArn, OtlpDestination_Authentication_BearerToken_SecretArn, OtlpDestination_Authentication_HttpBasic_SecretArn, OtlpDestination_Authentication_HttpBasic_Username, OtlpDestination_Endpoint, OtlpDestination_Header, OtlpDestination_LogsEndpoint, OtlpDestination_MaxPayloadSizeInByte and OtlpDestination_TracesEndpoint.
+  * Amazon EC2 Container Service
+    * Modified cmdlet New-ECSCapacityProvider: added parameters ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops, ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp and ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType.
+    * Modified cmdlet Update-ECSCapacityProvider: added parameters ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_Iops, ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_ThroughputMiBp and ManagedInstancesProvider_InstanceLaunchTemplate_StorageConfiguration_VolumeType.
+  * Amazon Elastic Compute Cloud
+    * Added cmdlet Edit-EC2SecurityGroupAttribute leveraging the ModifySecurityGroupAttribute service API.
+    * Added cmdlet Reset-EC2SecurityGroupAttribute leveraging the ResetSecurityGroupAttribute service API.
+    * Modified cmdlet New-EC2SecurityGroup: added parameter MaxRule.
+  * Amazon SageMaker Service
+    * Modified cmdlet New-SMAIRecommendationJob: added parameter ComputeSpec_ResourceLimits_AcceleratorLimit.
+  * Amazon Simple Email Service
+    * Added cmdlet Get-SES2Health leveraging the GetHealth service API.
+    * Added cmdlet Get-SES2Recommendation leveraging the GetRecommendation service API.
+    * Added cmdlet Get-SES2RecommendationEventList leveraging the ListRecommendationEvents service API.
+    * Added cmdlet New-SES2DnsSetupUrl leveraging the CreateDnsSetupUrl service API.
+    * Added cmdlet Update-SES2Recommendation leveraging the UpdateRecommendation service API.
+    * Modified cmdlet Get-SES2ContactCollection: added parameters AttributesToGet, Filter_AttributeFilter_FilterGroup and Filter_AttributeFilter_LogicalOperator.
+    * Modified cmdlet New-SES2ConfigurationSet: added parameters ContactListOptions_ListManagementOptions_ContactListName, ContactListOptions_ListManagementOptions_TopicName and ContactListOptions_NoContactListOption.
+    * Modified cmdlet New-SES2Contact: added parameter DefaultSubscriptionStatus.
+    * Modified cmdlet New-SES2ContactList: added parameter AttributesSchema.
+    * Modified cmdlet New-SES2ImportJob: added parameters ImportDestination_ContactListDestination_EmailAddressValidation_ConfidenceVerdictThreshold and ImportDestination_ContactListDestination_EmailAddressValidation_Status.
+    * Modified cmdlet Update-SES2ConfigurationSet: added parameters ContactListOptions_ListManagementOptions_ContactListName, ContactListOptions_ListManagementOptions_TopicName and ContactListOptions_NoContactListOption.
+    * Modified cmdlet Update-SES2Contact: added parameter DefaultSubscriptionStatus.
+    * Modified cmdlet Update-SES2ContactList: added parameter AttributesSchema.
+    * Modified cmdlet Write-SES2AccountVdmAttribute: added parameter VdmAttributes_GuardianAttributes_ActionMode.
+  * AWS Lambda
+    * Added cmdlet Get-LMDurableExecutionJob leveraging the GetDurableExecutionJob service API.
+    * Added cmdlet Get-LMDurableExecutionJobList leveraging the ListDurableExecutionJobs service API.
+    * Added cmdlet Stop-LMDurableExecutionJob leveraging the CancelDurableExecutionJob service API.
+    * Added cmdlet Stop-LMDurableExecutionsByFunction leveraging the StopDurableExecutionsByFunction service API.
+  * Payment Cryptography Data Plane
+    * Modified cmdlet Test-PAYCDPinData: added parameters VerificationAttributes_StoredPinBlock_EncryptedPinBlock and VerificationAttributes_StoredPinBlock_PinBlockFormat.
+
+### 5.0.358 (2026-12-15 20:05Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.24.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon AppStream
     * Modified cmdlet New-APSStack: added parameter NetworkOptimizerConfiguration_Status.

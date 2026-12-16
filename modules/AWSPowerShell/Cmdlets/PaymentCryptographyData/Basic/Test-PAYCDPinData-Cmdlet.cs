@@ -31,14 +31,18 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
 {
     /// <summary>
     /// Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA
-    /// PVV and IBM3624. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
+    /// PVV, IBM3624, and stored PIN block comparison. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
     /// PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
     /// 
     ///  
     /// <para>
     /// A card holder PIN data is never transmitted in clear to or from Amazon Web Services
-    /// Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or
-    /// PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>.
+    /// Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN
+    /// Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key
+    /// (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>. For the stored PIN block comparison
+    /// method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+    /// Cryptography compares the PIN in the incoming <c>EncryptedPinBlock</c> with the PIN
+    /// in the stored encrypted PIN block.
     /// </para><para>
     /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
@@ -114,11 +118,23 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         public System.String EncryptedPinBlock { get; set; }
         #endregion
         
+        #region Parameter VerificationAttributes_StoredPinBlock_EncryptedPinBlock
+        /// <summary>
+        /// <para>
+        /// <para>The encrypted PIN block to compare against, encrypted under the key identified by
+        /// <c>VerificationKeyIdentifier</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String VerificationAttributes_StoredPinBlock_EncryptedPinBlock { get; set; }
+        #endregion
+        
         #region Parameter EncryptionKeyIdentifier
         /// <summary>
         /// <para>
         /// <para>The <c>keyARN</c> of the encryption key under which the PIN block data is encrypted.
-        /// This key type can be PEK or BDK.</para>
+        /// This key type can be PEK or BDK. For the <c>StoredPinBlock</c> verification method,
+        /// the key under which the PIN block is encrypted must be a PEK.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -199,10 +215,13 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// <summary>
         /// <para>
         /// <para>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web
-        /// Services Payment Cryptography supports <c>ISO_Format_0</c> and <c>ISO_Format_3</c>.</para><para>The <c>ISO_Format_0</c> PIN block format is equivalent to the ANSI X9.8, VISA-1, and
+        /// Services Payment Cryptography supports <c>ISO_FORMAT_0</c>, <c>ISO_FORMAT_3</c>, and
+        /// <c>ISO_FORMAT_4</c>.</para><para>The <c>ISO_FORMAT_0</c> PIN block format is equivalent to the ANSI X9.8, VISA-1, and
         /// ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a
-        /// PIN from 4 to 12 digits in length.</para><para>The <c>ISO_Format_3</c> PIN block format is the same as <c>ISO_Format_0</c> except
-        /// that the fill digits are random values from 10 to 15.</para>
+        /// PIN from 4 to 12 digits in length.</para><para>The <c>ISO_FORMAT_3</c> PIN block format is the same as <c>ISO_FORMAT_0</c> except
+        /// that the fill digits are random values from 10 to 15.</para><para>The <c>ISO_FORMAT_4</c> PIN block format is the AES PIN block format, so the key that
+        /// encrypts it must be an AES key.</para><para>For the <c>StoredPinBlock</c> verification method, this format can differ from the
+        /// format of the stored PIN block.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -216,12 +235,36 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         public Amazon.PaymentCryptographyData.PinBlockFormatForPinData PinBlockFormat { get; set; }
         #endregion
         
+        #region Parameter VerificationAttributes_StoredPinBlock_PinBlockFormat
+        /// <summary>
+        /// <para>
+        /// <para>The PIN block format of the stored encrypted PIN block. Must be <c>ISO_FORMAT_0</c>,
+        /// <c>ISO_FORMAT_3</c>, or <c>ISO_FORMAT_4</c>. It can differ from the <c>PinBlockFormat</c>
+        /// value specified in the <c>VerifyPinData</c> request.</para><note><para>If the PAN is 12 digits and you compare an <c>ISO_FORMAT_4</c> PIN block with an <c>ISO_FORMAT_0</c>
+        /// or <c>ISO_FORMAT_3</c> PIN block, Amazon Web Services Payment Cryptography derives
+        /// the <c>ISO_FORMAT_0</c> or <c>ISO_FORMAT_3</c> PAN digits from the full PAN as specified
+        /// in ISO 9564-1. For this comparison, specify the 12-digit PAN, and build the <c>ISO_FORMAT_0</c>
+        /// or <c>ISO_FORMAT_3</c> PIN block with a 0 followed by the first 11 digits of the PAN
+        /// as its PAN field. To build it with <c>GeneratePinData</c>, specify that 12-digit value
+        /// as the <c>PrimaryAccountNumber</c>. If the <c>ISO_FORMAT_0</c> or <c>ISO_FORMAT_3</c>
+        /// PIN block was built from the 12-digit PAN as provided, the result is not reliable:
+        /// the comparison usually fails with a PIN verification failure (<c>VerificationFailedException</c>),
+        /// and for some PANs a PIN other than the one in the PIN block can verify. Do not compare
+        /// such PIN blocks. This issue doesn't affect PANs of 13 to 19 digits.</para></note>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.PaymentCryptographyData.PinBlockFormatForPinData")]
+        public Amazon.PaymentCryptographyData.PinBlockFormatForPinData VerificationAttributes_StoredPinBlock_PinBlockFormat { get; set; }
+        #endregion
+        
         #region Parameter PinDataLength
         /// <summary>
         /// <para>
         /// <para>The length of PIN being verified. This value can be from 4 to 12 digits. If you do
         /// not specify this parameter, the entire PIN length that is protected by the offset
-        /// value is validated.</para><important><para>If you want to validate only a part of the PIN, use the <c>PinDataLength</c> parameter.
+        /// value is validated. The <c>StoredPinBlock</c> verification method doesn't use this
+        /// parameter and always compares the whole PIN.</para><important><para>If you want to validate only a part of the PIN, use the <c>PinDataLength</c> parameter.
         /// For example, if <c>PinDataLength</c> is set to 4 but the actual PIN is 6 digits, only
         /// the rightmost 4 digits are validated and 2 digits are not checked. You might do this
         /// intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits,
@@ -281,7 +324,13 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         /// <summary>
         /// <para>
         /// <para>The Primary Account Number (PAN), a unique identifier for a payment credit or debit
-        /// card that associates the card with a specific account holder.</para>
+        /// card that associates the card with a specific account holder.</para><para>For the PAN field of <c>ISO_FORMAT_0</c> and <c>ISO_FORMAT_3</c> PIN blocks, Amazon
+        /// Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not
+        /// include a check digit, and uses all 12 digits. <c>ISO_FORMAT_4</c> PIN blocks use
+        /// the full PAN.</para><para>To use the <c>StoredPinBlock</c> verification method, you must specify the PAN. Specify
+        /// the card's full PAN, without truncating or padding it. If the PAN is 12 digits, see
+        /// the <c>PinBlockFormat</c> member of <c>StoredPinBlockVerification</c> for how to build
+        /// the PIN blocks.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -328,7 +377,9 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
         #region Parameter VerificationKeyIdentifier
         /// <summary>
         /// <para>
-        /// <para>The <c>keyARN</c> of the PIN verification key.</para>
+        /// <para>The <c>keyARN</c> of the PIN verification key. For VISA PVV and IBM3624 methods, this
+        /// is a PIN Verification Key (PVK). For the stored PIN block comparison method (<c>StoredPinBlock</c>),
+        /// this is a PIN Encryption Key (PEK) that corresponds to the stored encrypted PIN block.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -420,6 +471,8 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             context.Ibm3624Pin_PinOffset = this.Ibm3624Pin_PinOffset;
             context.Ibm3624Pin_PinValidationData = this.Ibm3624Pin_PinValidationData;
             context.Ibm3624Pin_PinValidationDataPadCharacter = this.Ibm3624Pin_PinValidationDataPadCharacter;
+            context.VerificationAttributes_StoredPinBlock_EncryptedPinBlock = this.VerificationAttributes_StoredPinBlock_EncryptedPinBlock;
+            context.VerificationAttributes_StoredPinBlock_PinBlockFormat = this.VerificationAttributes_StoredPinBlock_PinBlockFormat;
             context.VisaPin_PinVerificationKeyIndex = this.VisaPin_PinVerificationKeyIndex;
             context.VisaPin_VerificationValue = this.VisaPin_VerificationValue;
             context.VerificationKeyIdentifier = this.VerificationKeyIdentifier;
@@ -617,6 +670,41 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
              // populate VerificationAttributes
             var requestVerificationAttributesIsNull = true;
             request.VerificationAttributes = new Amazon.PaymentCryptographyData.Model.PinVerificationAttributes();
+            Amazon.PaymentCryptographyData.Model.StoredPinBlockVerification requestVerificationAttributes_verificationAttributes_StoredPinBlock = null;
+            
+             // populate StoredPinBlock
+            var requestVerificationAttributes_verificationAttributes_StoredPinBlockIsNull = true;
+            requestVerificationAttributes_verificationAttributes_StoredPinBlock = new Amazon.PaymentCryptographyData.Model.StoredPinBlockVerification();
+            System.String requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_EncryptedPinBlock = null;
+            if (cmdletContext.VerificationAttributes_StoredPinBlock_EncryptedPinBlock != null)
+            {
+                requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_EncryptedPinBlock = cmdletContext.VerificationAttributes_StoredPinBlock_EncryptedPinBlock;
+            }
+            if (requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_EncryptedPinBlock != null)
+            {
+                requestVerificationAttributes_verificationAttributes_StoredPinBlock.EncryptedPinBlock = requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_EncryptedPinBlock;
+                requestVerificationAttributes_verificationAttributes_StoredPinBlockIsNull = false;
+            }
+            Amazon.PaymentCryptographyData.PinBlockFormatForPinData requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_PinBlockFormat = null;
+            if (cmdletContext.VerificationAttributes_StoredPinBlock_PinBlockFormat != null)
+            {
+                requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_PinBlockFormat = cmdletContext.VerificationAttributes_StoredPinBlock_PinBlockFormat;
+            }
+            if (requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_PinBlockFormat != null)
+            {
+                requestVerificationAttributes_verificationAttributes_StoredPinBlock.PinBlockFormat = requestVerificationAttributes_verificationAttributes_StoredPinBlock_verificationAttributes_StoredPinBlock_PinBlockFormat;
+                requestVerificationAttributes_verificationAttributes_StoredPinBlockIsNull = false;
+            }
+             // determine if requestVerificationAttributes_verificationAttributes_StoredPinBlock should be set to null
+            if (requestVerificationAttributes_verificationAttributes_StoredPinBlockIsNull)
+            {
+                requestVerificationAttributes_verificationAttributes_StoredPinBlock = null;
+            }
+            if (requestVerificationAttributes_verificationAttributes_StoredPinBlock != null)
+            {
+                request.VerificationAttributes.StoredPinBlock = requestVerificationAttributes_verificationAttributes_StoredPinBlock;
+                requestVerificationAttributesIsNull = false;
+            }
             Amazon.PaymentCryptographyData.Model.VisaPinVerification requestVerificationAttributes_verificationAttributes_VisaPin = null;
             
              // populate VisaPin
@@ -790,6 +878,8 @@ namespace Amazon.PowerShell.Cmdlets.PAYCD
             public System.String Ibm3624Pin_PinOffset { get; set; }
             public System.String Ibm3624Pin_PinValidationData { get; set; }
             public System.String Ibm3624Pin_PinValidationDataPadCharacter { get; set; }
+            public System.String VerificationAttributes_StoredPinBlock_EncryptedPinBlock { get; set; }
+            public Amazon.PaymentCryptographyData.PinBlockFormatForPinData VerificationAttributes_StoredPinBlock_PinBlockFormat { get; set; }
             public System.Int32? VisaPin_PinVerificationKeyIndex { get; set; }
             public System.String VisaPin_VerificationValue { get; set; }
             public System.String VerificationKeyIdentifier { get; set; }

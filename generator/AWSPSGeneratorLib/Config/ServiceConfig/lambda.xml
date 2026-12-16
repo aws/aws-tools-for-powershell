@@ -30,6 +30,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CancelDurableExecutionJob" OutputProperty="*" Verb="Stop" Noun="DurableExecutionJob" ShouldProcessTarget="JobId,FunctionName" PipelineParameter="FunctionName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CheckpointDurableExecution" OutputProperty="*" Verb="Checkpoint" Noun="DurableExecution" ShouldProcessTarget="DurableExecutionArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -166,6 +170,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetDurableExecutionJob" OutputProperty="*" Verb="Get" Noun="DurableExecutionJob" PipelineParameter="FunctionName" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetDurableExecutionState" OutputProperty="Operations" Verb="Get" Noun="DurableExecutionState" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -259,6 +267,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListCodeSigningConfigs" OutputProperty="*" Verb="Get" Noun="CodeSigningConfigList" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListDurableExecutionJobs" OutputProperty="Jobs" Verb="Get" Noun="DurableExecutionJobList" PipelineParameter="FunctionName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -382,6 +394,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StopDurableExecution" OutputProperty="StopTimestamp" Verb="Stop" Noun="DurableExecution" ShouldProcessTarget="DurableExecutionArn" PipelineParameter="DurableExecutionArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StopDurableExecutionsByFunction" OutputProperty="*" Verb="Stop" Noun="DurableExecutionsByFunction" ShouldProcessTarget="FunctionName" PipelineParameter="FunctionName" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// A transformer for a log group is a series of processors, where each processor applies
     /// one type of transformation to the log events ingested into this log group. The processors
     /// work one after another, in the order that you list them, like a pipeline. For more
-    /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+    /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
     /// Processors that you can use</a>.
     /// </para><para>
     /// Having log events in standardized format enables visibility across your applications
