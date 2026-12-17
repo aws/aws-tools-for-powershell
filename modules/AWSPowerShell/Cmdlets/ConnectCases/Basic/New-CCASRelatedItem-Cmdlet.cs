@@ -34,11 +34,9 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
     /// 
     ///  
     /// <para>
-    /// There's a quota for the number of fields allowed in a Custom type related item. See
-    /// <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
-    /// Customer Cases quotas</a>.
-    /// </para><para>
-    /// There's a quota for the number of SLAs that can be attached to a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
+    /// There are quotas for the number of fields that you can add to a Custom type related
+    /// item and for the number of service level agreements (SLAs) that you can attach to
+    /// a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
     /// Customer Cases quotas</a>.
     /// </para><para><b>Use cases</b></para><para>
     /// Following are examples of related items that you may want to associate with a case:
@@ -187,6 +185,17 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String SlaInputConfiguration_FieldId { get; set; }
         #endregion
         
+        #region Parameter Content_Sla_SlaInputConfiguration_FieldName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the field that the SLA tracks. You can provide <c>fieldName</c> instead
+        /// of <c>fieldId</c>, but not both.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Content_Sla_SlaInputConfiguration_FieldName { get; set; }
+        #endregion
+        
         #region Parameter Custom_Field
         /// <summary>
         /// <para>
@@ -214,6 +223,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String File_FileArn { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter SlaInputConfiguration_Name
         /// <summary>
         /// <para>
@@ -230,7 +251,8 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         /// <para>
         /// <para>Represents a list of target field values for the fieldId specified in SlaInputConfiguration.
         /// The SLA is considered met if any one of these target field values matches the actual
-        /// field value.</para><para />
+        /// field value. You can specify up to 50 values. Each value must be an option of the
+        /// field.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -356,6 +378,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             }
             context.File_FileArn = this.File_FileArn;
             context.SlaInputConfiguration_FieldId = this.SlaInputConfiguration_FieldId;
+            context.Content_Sla_SlaInputConfiguration_FieldName = this.Content_Sla_SlaInputConfiguration_FieldName;
             context.SlaInputConfiguration_Name = this.SlaInputConfiguration_Name;
             if (this.SlaInputConfiguration_TargetFieldValue != null)
             {
@@ -370,6 +393,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.PerformedBy_CustomEntity = this.PerformedBy_CustomEntity;
             context.PerformedBy_UserArn = this.PerformedBy_UserArn;
             context.Type = this.Type;
@@ -523,6 +547,16 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 requestContent_content_Sla_content_Sla_SlaInputConfiguration.FieldId = requestContent_content_Sla_content_Sla_SlaInputConfiguration_slaInputConfiguration_FieldId;
                 requestContent_content_Sla_content_Sla_SlaInputConfigurationIsNull = false;
             }
+            System.String requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName = null;
+            if (cmdletContext.Content_Sla_SlaInputConfiguration_FieldName != null)
+            {
+                requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName = cmdletContext.Content_Sla_SlaInputConfiguration_FieldName;
+            }
+            if (requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName != null)
+            {
+                requestContent_content_Sla_content_Sla_SlaInputConfiguration.FieldName = requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName;
+                requestContent_content_Sla_content_Sla_SlaInputConfigurationIsNull = false;
+            }
             System.String requestContent_content_Sla_content_Sla_SlaInputConfiguration_slaInputConfiguration_Name = null;
             if (cmdletContext.SlaInputConfiguration_Name != null)
             {
@@ -627,6 +661,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 request.DomainId = cmdletContext.DomainId;
             }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
+            }
             
              // populate PerformedBy
             var requestPerformedByIsNull = true;
@@ -723,11 +761,13 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public List<Amazon.ConnectCases.Model.FieldValue> Custom_Field { get; set; }
             public System.String File_FileArn { get; set; }
             public System.String SlaInputConfiguration_FieldId { get; set; }
+            public System.String Content_Sla_SlaInputConfiguration_FieldName { get; set; }
             public System.String SlaInputConfiguration_Name { get; set; }
             public List<Amazon.ConnectCases.Model.FieldValueUnion> SlaInputConfiguration_TargetFieldValue { get; set; }
             public System.Int64? SlaInputConfiguration_TargetSlaMinute { get; set; }
             public Amazon.ConnectCases.SlaType SlaInputConfiguration_Type { get; set; }
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String PerformedBy_CustomEntity { get; set; }
             public System.String PerformedBy_UserArn { get; set; }
             public Amazon.ConnectCases.RelatedItemType Type { get; set; }

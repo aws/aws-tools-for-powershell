@@ -30,7 +30,7 @@ using Amazon.CodeDeploy.Model;
 namespace Amazon.PowerShell.Cmdlets.CD
 {
     /// <summary>
-    /// Attempts to stop an ongoing deployment.
+    /// Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
     /// </summary>
     [Cmdlet("Stop", "CDDeployment", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.CodeDeploy.Model.StopDeploymentResponse")]

@@ -72,7 +72,7 @@ function _awsArgumentCompleterRegistration()
 # sort-object after filtering against $wordToComplete but we omit this as our members 
 # are already sorted.
 
-# Argument completions for service IAM Toolbox (Preview)
+# Argument completions for service IAM Toolbox
 
 
 $IAMTB_SelectCompleters = {
@@ -124,7 +124,8 @@ $IAMTB_SelectCompleters = {
 
 $IAMTB_SelectMap = @{
     "Select"=@("Get-IAMTBRequestAuthorizationDetail",
-               "Get-IAMTBRequestAuthorizationPolicy")
+               "Get-IAMTBRequestAuthorizationPolicy",
+               "Test-IAMTBRequestAuthorizationPolicy")
 }
 
 _awsArgumentCompleterRegistration $IAMTB_SelectCompleters $IAMTB_SelectMap

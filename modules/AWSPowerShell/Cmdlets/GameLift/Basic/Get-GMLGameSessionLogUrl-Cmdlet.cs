@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLGameSessionLogUrl")]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon GameLift Service GetGameSessionLogUrl API operation.", Operation = new[] {"GetGameSessionLogUrl"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetGameSessionLogUrlResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift GetGameSessionLogUrl API operation.", Operation = new[] {"GetGameSessionLogUrl"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetGameSessionLogUrlResponse))]
     [AWSCmdletOutput("System.String or Amazon.GameLift.Model.GetGameSessionLogUrlResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.GameLift.Model.GetGameSessionLogUrlResponse) can be returned by specifying '-Select *'."
@@ -171,7 +171,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.GetGameSessionLogUrlResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.GetGameSessionLogUrlRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "GetGameSessionLogUrl");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "GetGameSessionLogUrl");
             try
             {
                 return client.GetGameSessionLogUrlAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

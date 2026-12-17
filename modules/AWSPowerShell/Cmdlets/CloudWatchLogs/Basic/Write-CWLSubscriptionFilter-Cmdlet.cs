@@ -73,7 +73,8 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// function or an OTLP endpoint, you must also have the <c>iam:PassRole</c> permission.
     /// For an OTLP endpoint, you don't need <c>iam:PassRole</c>. Instead, you must also have
     /// permission to read the secret referenced in <c>otlpDestination</c>: <c>secretsmanager:GetSecretValue</c>
-    /// on the secret and <c>kms:Decrypt</c> on its key.
+    /// on the secret and <c>kms:Decrypt</c> on its key. If you can't read the secret, the
+    /// request fails with <c>AccessDeniedException</c>.
     /// </para>
     /// </summary>
     [Cmdlet("Write", "CWLSubscriptionFilter", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

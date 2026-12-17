@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Resolve", "GMLAlias", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ResolveAlias API operation.", Operation = new[] {"ResolveAlias"}, SelectReturnType = typeof(Amazon.GameLift.Model.ResolveAliasResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ResolveAlias API operation.", Operation = new[] {"ResolveAlias"}, SelectReturnType = typeof(Amazon.GameLift.Model.ResolveAliasResponse))]
     [AWSCmdletOutput("System.String or Amazon.GameLift.Model.ResolveAliasResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.GameLift.Model.ResolveAliasResponse) can be returned by specifying '-Select *'."
@@ -181,7 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ResolveAliasResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ResolveAliasRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ResolveAlias");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ResolveAlias");
             try
             {
                 return client.ResolveAliasAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

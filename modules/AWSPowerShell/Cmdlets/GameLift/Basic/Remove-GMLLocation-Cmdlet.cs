@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLLocation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteLocation API operation.", Operation = new[] {"DeleteLocation"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteLocationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteLocation API operation.", Operation = new[] {"DeleteLocation"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteLocationResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteLocationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteLocationResponse) be returned by specifying '-Select *'."
@@ -177,7 +177,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteLocationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteLocationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteLocation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteLocation");
             try
             {
                 return client.DeleteLocationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

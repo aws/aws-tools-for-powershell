@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLGameSessionPlacement")]
     [OutputType("Amazon.GameLift.Model.GameSessionPlacement")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeGameSessionPlacement API operation.", Operation = new[] {"DescribeGameSessionPlacement"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeGameSessionPlacementResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeGameSessionPlacement API operation.", Operation = new[] {"DescribeGameSessionPlacement"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeGameSessionPlacementResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameSessionPlacement or Amazon.GameLift.Model.DescribeGameSessionPlacementResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GameSessionPlacement object.",
         "The service call response (type Amazon.GameLift.Model.DescribeGameSessionPlacementResponse) can be returned by specifying '-Select *'."
@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeGameSessionPlacementResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeGameSessionPlacementRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeGameSessionPlacement");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeGameSessionPlacement");
             try
             {
                 return client.DescribeGameSessionPlacementAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

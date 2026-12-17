@@ -99,6 +99,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public Amazon.ConnectCases.Model.RelatedItemTypeFilter[] Filter { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter MaxResult
         /// <summary>
         /// <para>
@@ -205,6 +217,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 context.Filter = new List<Amazon.ConnectCases.Model.RelatedItemTypeFilter>(this.Filter);
             }
+            context.IdentifierType = this.IdentifierType;
             context.MaxResult = this.MaxResult;
             #if !MODULAR
             if (ParameterWasBound(nameof(this.MaxResult)) && this.MaxResult.HasValue)
@@ -245,6 +258,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.Filter != null)
             {
                 request.Filters = cmdletContext.Filter;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             if (cmdletContext.MaxResult != null)
             {
@@ -333,6 +350,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public System.String CaseId { get; set; }
             public System.String DomainId { get; set; }
             public List<Amazon.ConnectCases.Model.RelatedItemTypeFilter> Filter { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public int? MaxResult { get; set; }
             public System.String NextToken { get; set; }
             public System.Func<Amazon.ConnectCases.Model.SearchRelatedItemsResponse, SearchCCASRelatedItemCmdlet, object> Select { get; set; } =

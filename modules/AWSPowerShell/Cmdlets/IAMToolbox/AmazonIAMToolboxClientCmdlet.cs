@@ -28,7 +28,7 @@ using Amazon.IAMToolbox.Model;
 
 namespace Amazon.PowerShell.Cmdlets.IAMTB
 {
-    [AWSClientCmdlet("IAM Toolbox (Preview)", "IAMTB", "2018-05-10", "IAMToolbox")]
+    [AWSClientCmdlet("IAM Toolbox", "IAMTB", "2018-05-10", "IAMToolbox")]
     public abstract partial class AmazonIAMToolboxClientCmdlet : ServiceCmdlet
     {
         protected IAmazonIAMToolbox Client { get; private set; }

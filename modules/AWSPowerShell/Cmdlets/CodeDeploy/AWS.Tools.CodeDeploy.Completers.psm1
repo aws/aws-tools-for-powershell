@@ -125,6 +125,23 @@ $CD_Completers = {
             break
         }
 
+        # Amazon.CodeDeploy.DeploymentPriority
+        "New-CDDeployment/Priority"
+        {
+            $v = "EXPEDITED","NORMAL"
+            break
+        }
+
+        # Amazon.CodeDeploy.DeploymentQueueStatus
+        {
+            ($_ -eq "New-CDDeploymentGroup/DeploymentQueue_Status") -Or
+            ($_ -eq "Update-CDDeploymentGroup/DeploymentQueue_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.CodeDeploy.DeploymentReadyAction
         {
             ($_ -eq "New-CDDeploymentGroup/DeploymentReadyOptionTimeoutAction") -Or
@@ -261,6 +278,7 @@ $CD_map = @{
     "ComputePlatform"=@("New-CDApplication","New-CDDeploymentConfig")
     "Deployed"=@("Get-CDApplicationRevisionList")
     "DeploymentMode"=@("New-CDDeployment")
+    "DeploymentQueue_Status"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentReadyOptionTimeoutAction"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentStyleOption"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentStyleType"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
@@ -271,6 +289,7 @@ $CD_map = @{
     "MinimumHealthyHostsPerZone_Type"=@("New-CDDeploymentConfig")
     "OnSuccessBlueInstanceTerminationAction"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "OutdatedInstancesStrategy"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
+    "Priority"=@("New-CDDeployment")
     "RegistrationStatus"=@("Get-CDOnPremiseInstanceList")
     "Revision_RevisionType"=@("Get-CDApplicationRevision","Register-CDApplicationRevision")
     "RevisionType"=@("New-CDDeployment")

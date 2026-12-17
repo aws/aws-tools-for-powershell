@@ -229,7 +229,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter ServiceDetails_Agentspace_AssumableRoleArn
         /// <summary>
         /// <para>
-        /// <para>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this
+        /// <para>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this
         /// AgentSpace's identity when it calls linked AgentSpaces.</para>
         /// </para>
         /// </summary>
@@ -1688,7 +1688,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter ServiceDetails_Azureidentity_WebIdentityRoleArn
         /// <summary>
         /// <para>
-        /// <para>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</para>
+        /// <para>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

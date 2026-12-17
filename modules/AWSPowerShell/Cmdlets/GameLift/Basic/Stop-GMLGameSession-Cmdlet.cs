@@ -74,7 +74,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Stop", "GMLGameSession", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.GameSession")]
-    [AWSCmdlet("Calls the Amazon GameLift Service TerminateGameSession API operation.", Operation = new[] {"TerminateGameSession"}, SelectReturnType = typeof(Amazon.GameLift.Model.TerminateGameSessionResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift TerminateGameSession API operation.", Operation = new[] {"TerminateGameSession"}, SelectReturnType = typeof(Amazon.GameLift.Model.TerminateGameSessionResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameSession or Amazon.GameLift.Model.TerminateGameSessionResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GameSession object.",
         "The service call response (type Amazon.GameLift.Model.TerminateGameSessionResponse) can be returned by specifying '-Select *'."
@@ -253,7 +253,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.TerminateGameSessionResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.TerminateGameSessionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "TerminateGameSession");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "TerminateGameSession");
             try
             {
                 return client.TerminateGameSessionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

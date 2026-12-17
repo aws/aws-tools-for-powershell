@@ -30,7 +30,7 @@ using Amazon.DevOpsAgent.Model;
 namespace Amazon.PowerShell.Cmdlets.DOPS
 {
     /// <summary>
-    /// Adds or overwrites tags for the specified AWS DevOps Agent resource.
+    /// Adds or overwrites tags for the specified AWS Ops Agent resource.
     /// </summary>
     [Cmdlet("Add", "DOPSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]

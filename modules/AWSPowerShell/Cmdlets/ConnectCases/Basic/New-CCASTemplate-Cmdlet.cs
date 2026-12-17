@@ -57,11 +57,23 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         #region Parameter LayoutConfiguration_DefaultLayout
         /// <summary>
         /// <para>
-        /// <para> Unique identifier of a layout. </para>
+        /// <para> Unique identifier of a layout. In a request, provide <c>defaultLayout</c> or <c>defaultLayoutName</c>,
+        /// not both.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String LayoutConfiguration_DefaultLayout { get; set; }
+        #endregion
+        
+        #region Parameter LayoutConfiguration_DefaultLayoutName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the default layout. In a request, you can provide <c>defaultLayoutName</c>
+        /// instead of <c>defaultLayout</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String LayoutConfiguration_DefaultLayoutName { get; set; }
         #endregion
         
         #region Parameter Description
@@ -228,6 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             }
             #endif
             context.LayoutConfiguration_DefaultLayout = this.LayoutConfiguration_DefaultLayout;
+            context.LayoutConfiguration_DefaultLayoutName = this.LayoutConfiguration_DefaultLayoutName;
             context.Name = this.Name;
             #if MODULAR
             if (this.Name == null && ParameterWasBound(nameof(this.Name)))
@@ -284,6 +297,16 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (requestLayoutConfiguration_layoutConfiguration_DefaultLayout != null)
             {
                 request.LayoutConfiguration.DefaultLayout = requestLayoutConfiguration_layoutConfiguration_DefaultLayout;
+                requestLayoutConfigurationIsNull = false;
+            }
+            System.String requestLayoutConfiguration_layoutConfiguration_DefaultLayoutName = null;
+            if (cmdletContext.LayoutConfiguration_DefaultLayoutName != null)
+            {
+                requestLayoutConfiguration_layoutConfiguration_DefaultLayoutName = cmdletContext.LayoutConfiguration_DefaultLayoutName;
+            }
+            if (requestLayoutConfiguration_layoutConfiguration_DefaultLayoutName != null)
+            {
+                request.LayoutConfiguration.DefaultLayoutName = requestLayoutConfiguration_layoutConfiguration_DefaultLayoutName;
                 requestLayoutConfigurationIsNull = false;
             }
              // determine if request.LayoutConfiguration should be set to null
@@ -369,6 +392,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public System.String Description { get; set; }
             public System.String DomainId { get; set; }
             public System.String LayoutConfiguration_DefaultLayout { get; set; }
+            public System.String LayoutConfiguration_DefaultLayoutName { get; set; }
             public System.String Name { get; set; }
             public List<Amazon.ConnectCases.Model.RequiredField> RequiredField { get; set; }
             public List<Amazon.ConnectCases.Model.TemplateRule> Rule { get; set; }

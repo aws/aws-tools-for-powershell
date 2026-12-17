@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Request", "GMLUploadCredential", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.RequestUploadCredentialsResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service RequestUploadCredentials API operation.", Operation = new[] {"RequestUploadCredentials"}, SelectReturnType = typeof(Amazon.GameLift.Model.RequestUploadCredentialsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift RequestUploadCredentials API operation.", Operation = new[] {"RequestUploadCredentials"}, SelectReturnType = typeof(Amazon.GameLift.Model.RequestUploadCredentialsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.RequestUploadCredentialsResponse",
         "This cmdlet returns an Amazon.GameLift.Model.RequestUploadCredentialsResponse object containing multiple properties."
     )]
@@ -183,7 +183,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.RequestUploadCredentialsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.RequestUploadCredentialsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "RequestUploadCredentials");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "RequestUploadCredentials");
             try
             {
                 return client.RequestUploadCredentialsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

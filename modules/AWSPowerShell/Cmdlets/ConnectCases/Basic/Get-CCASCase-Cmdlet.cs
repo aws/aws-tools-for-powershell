@@ -30,7 +30,14 @@ using Amazon.ConnectCases.Model;
 namespace Amazon.PowerShell.Cmdlets.CCAS
 {
     /// <summary>
-    /// Returns information about a specific case if it exists.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
+    /// Returns information about a specific case if it exists. 
+    /// 
+    ///  
+    /// <para>
+    /// To return all fields on the case, omit <c>fields</c> or provide an empty list. For
+    /// a case with many fields, the response can be large. If you need only some fields,
+    /// list them in <c>fields</c>.
+    /// </para><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration. This cmdlet didn't autopaginate in V4, auto-pagination support was added in V5.
     /// </summary>
     [Cmdlet("Get", "CCASCase")]
     [OutputType("Amazon.ConnectCases.Model.GetCaseResponse")]
@@ -81,7 +88,9 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         #region Parameter Field
         /// <summary>
         /// <para>
-        /// <para>A list of unique field identifiers. </para><para />
+        /// <para>A list of unique field identifiers. To return all fields on the case, omit this list
+        /// or provide an empty list. To return all fields, you must have permission to access
+        /// every field on the case.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -89,16 +98,21 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyCollection]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         [Alias("Fields")]
         public Amazon.ConnectCases.Model.FieldIdentifier[] Field { get; set; }
+        #endregion
+        
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
         #endregion
         
         #region Parameter NextToken
@@ -175,12 +189,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 context.Field = new List<Amazon.ConnectCases.Model.FieldIdentifier>(this.Field);
             }
-            #if MODULAR
-            if (this.Field == null && ParameterWasBound(nameof(this.Field)))
-            {
-                WriteWarning("You are passing $null as a value for parameter Field which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
+            context.IdentifierType = this.IdentifierType;
             context.NextToken = this.NextToken;
             
             // allow further manipulation of loaded context prior to processing
@@ -211,6 +220,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.Field != null)
             {
                 request.Fields = cmdletContext.Field;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             
             // Initialize loop variant and commence piping
@@ -295,6 +308,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public System.String CaseId { get; set; }
             public System.String DomainId { get; set; }
             public List<Amazon.ConnectCases.Model.FieldIdentifier> Field { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String NextToken { get; set; }
             public System.Func<Amazon.ConnectCases.Model.GetCaseResponse, GetCCASCaseCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

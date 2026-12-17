@@ -28,7 +28,7 @@ using Amazon.GameLift.Model;
 
 namespace Amazon.PowerShell.Cmdlets.GML
 {
-    [AWSClientCmdlet("Amazon GameLift Service", "GML", "2015-10-01", "GameLift")]
+    [AWSClientCmdlet("Amazon GameLift", "GML", "2015-10-01", "GameLift")]
     public abstract partial class AmazonGameLiftClientCmdlet : ServiceCmdlet
     {
         protected IAmazonGameLift Client { get; private set; }

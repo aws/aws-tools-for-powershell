@@ -68,7 +68,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Update", "GMLContainerFleet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.ContainerFleet")]
-    [AWSCmdlet("Calls the Amazon GameLift Service UpdateContainerFleet API operation.", Operation = new[] {"UpdateContainerFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateContainerFleetResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift UpdateContainerFleet API operation.", Operation = new[] {"UpdateContainerFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateContainerFleetResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.ContainerFleet or Amazon.GameLift.Model.UpdateContainerFleetResponse",
         "This cmdlet returns an Amazon.GameLift.Model.ContainerFleet object.",
         "The service call response (type Amazon.GameLift.Model.UpdateContainerFleetResponse) can be returned by specifying '-Select *'."
@@ -674,7 +674,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.UpdateContainerFleetResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.UpdateContainerFleetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "UpdateContainerFleet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "UpdateContainerFleet");
             try
             {
                 return client.UpdateContainerFleetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

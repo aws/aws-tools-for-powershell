@@ -345,7 +345,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter NotificationPolicy_Delivery
         /// <summary>
         /// <para>
-        /// <para>Whether AWS DevOps Agent posts notifications to the integration. <c>DISABLED</c> stops
+        /// <para>Whether AWS Ops Agent posts notifications to the integration. <c>DISABLED</c> stops
         /// investigation updates, mitigation updates, custom agent notifications and triage notices.
         /// If you omit this field, notifications are on.</para>
         /// </para>
@@ -467,8 +467,8 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter NotificationPolicy_Filter_ExcludedTriageOutcome
         /// <summary>
         /// <para>
-        /// <para>The triage outcomes whose notices AWS DevOps Agent leaves out. <c>LINKED</c> leaves
-        /// out notices that triage linked an incident to another investigation, and <c>SKIPPED</c>
+        /// <para>The triage outcomes whose notices AWS Ops Agent leaves out. <c>LINKED</c> leaves out
+        /// notices that triage linked an incident to another investigation, and <c>SKIPPED</c>
         /// leaves out notices that triage skipped one. A left-out outcome also leaves out the
         /// later notice when the incident is unlinked, unskipped or canceled.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -625,8 +625,8 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter NotificationPolicy_Filter_Priority
         /// <summary>
         /// <para>
-        /// <para>The investigation priorities that post to the integration. AWS DevOps Agent doesn't
-        /// post updates about an investigation whose priority isn't in this list.</para><para />
+        /// <para>The investigation priorities that post to the integration. AWS Ops Agent doesn't post
+        /// updates about an investigation whose priority isn't in this list.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -794,7 +794,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter Configuration_Slack_Bidirectional_RoleArn
         /// <summary>
         /// <para>
-        /// <para>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace
+        /// <para>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace
         /// on behalf of this association.</para>
         /// </para>
         /// </summary>
@@ -805,7 +805,7 @@ namespace Amazon.PowerShell.Cmdlets.DOPS
         #region Parameter Configuration_ReleaseManagement_NetworkAccess_PrivateAccess_RuntimeRoleArn
         /// <summary>
         /// <para>
-        /// <para>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</para>
+        /// <para>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

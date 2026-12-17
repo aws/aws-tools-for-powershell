@@ -57,7 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("New", "GMLFleetLocation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.CreateFleetLocationsResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service CreateFleetLocations API operation.", Operation = new[] {"CreateFleetLocations"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateFleetLocationsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift CreateFleetLocations API operation.", Operation = new[] {"CreateFleetLocations"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateFleetLocationsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.CreateFleetLocationsResponse",
         "This cmdlet returns an Amazon.GameLift.Model.CreateFleetLocationsResponse object containing multiple properties."
     )]
@@ -233,7 +233,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.CreateFleetLocationsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.CreateFleetLocationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "CreateFleetLocations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "CreateFleetLocations");
             try
             {
                 return client.CreateFleetLocationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

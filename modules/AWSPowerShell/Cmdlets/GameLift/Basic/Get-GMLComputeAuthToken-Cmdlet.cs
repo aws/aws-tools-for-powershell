@@ -49,6 +49,11 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// Servers Agent, auth token retrieval and refresh is handled automatically for any compute
     /// where the Agent is running. If you're not using the Agent, create a mechanism to retrieve
     /// and refresh auth tokens for computes that are running game server processes.
+    /// </para></li><li><para>
+    /// For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth
+    /// token retrieval and refresh is handled automatically for any container or Anywhere
+    /// compute where the Agent is running. If you're not using the Agent, use the alternative
+    /// authentication method instead of using this operation.
     /// </para></li></ul><para><b>Learn more</b></para><ul><li><para><a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-creating-anywhere.html">Create
     /// an Anywhere fleet</a></para></li><li><para><a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/integration-testing.html">Test
     /// your integration</a></para></li><li><para><a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-serversdk.html">Server
@@ -57,7 +62,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLComputeAuthToken")]
     [OutputType("Amazon.GameLift.Model.GetComputeAuthTokenResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service GetComputeAuthToken API operation.", Operation = new[] {"GetComputeAuthToken"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetComputeAuthTokenResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift GetComputeAuthToken API operation.", Operation = new[] {"GetComputeAuthToken"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetComputeAuthTokenResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GetComputeAuthTokenResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GetComputeAuthTokenResponse object containing multiple properties."
     )]
@@ -206,7 +211,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.GetComputeAuthTokenResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.GetComputeAuthTokenRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "GetComputeAuthToken");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "GetComputeAuthToken");
             try
             {
                 return client.GetComputeAuthTokenAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

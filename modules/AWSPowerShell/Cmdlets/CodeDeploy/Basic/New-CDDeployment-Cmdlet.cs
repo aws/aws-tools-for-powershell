@@ -370,6 +370,24 @@ namespace Amazon.PowerShell.Cmdlets.CD
         public System.String S3Location_Key { get; set; }
         #endregion
         
+        #region Parameter Priority
+        /// <summary>
+        /// <para>
+        /// <para>The priority of the deployment. Valid values are <c>NORMAL</c> and <c>EXPEDITED</c>.
+        /// Values are case-sensitive. If you don't specify a priority, <c>NORMAL</c> is used.
+        /// Any other value is rejected with an <c>InvalidInputException</c>.</para><para>To create an <c>EXPEDITED</c> deployment on any deployment group, you need permission
+        /// for <c>codedeploy:StopDeployment</c> on that deployment group, because an expedited
+        /// deployment can stop a waiting deployment. Without it, the request fails with an <c>AccessDeniedException</c>.</para><para>On a deployment group that uses deployment queuing, an <c>EXPEDITED</c> deployment
+        /// replaces the deployment that is waiting, regardless of who created it. The replaced
+        /// deployment ends with status <c>Stopped</c> and error code <c>DEPLOYMENT_PREEMPTED</c>.
+        /// Rollbacks are never replaced. On other deployment groups, the priority has no effect.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CodeDeploy.DeploymentPriority")]
+        public Amazon.CodeDeploy.DeploymentPriority Priority { get; set; }
+        #endregion
+        
         #region Parameter GitHubLocation_Repository
         /// <summary>
         /// <para>
@@ -532,6 +550,7 @@ namespace Amazon.PowerShell.Cmdlets.CD
             }
             context.OverrideAlarmConfiguration_Enabled = this.OverrideAlarmConfiguration_Enabled;
             context.OverrideAlarmConfiguration_IgnorePollAlarmFailure = this.OverrideAlarmConfiguration_IgnorePollAlarmFailure;
+            context.Priority = this.Priority;
             context.AppSpecContent_Content = this.AppSpecContent_Content;
             context.AppSpecContent_Sha256 = this.AppSpecContent_Sha256;
             context.GitHubLocation_CommitId = this.GitHubLocation_CommitId;
@@ -691,6 +710,10 @@ namespace Amazon.PowerShell.Cmdlets.CD
             if (requestOverrideAlarmConfigurationIsNull)
             {
                 request.OverrideAlarmConfiguration = null;
+            }
+            if (cmdletContext.Priority != null)
+            {
+                request.Priority = cmdletContext.Priority;
             }
             
              // populate Revision
@@ -1007,6 +1030,7 @@ namespace Amazon.PowerShell.Cmdlets.CD
             public List<Amazon.CodeDeploy.Model.Alarm> OverrideAlarmConfiguration_Alarm { get; set; }
             public System.Boolean? OverrideAlarmConfiguration_Enabled { get; set; }
             public System.Boolean? OverrideAlarmConfiguration_IgnorePollAlarmFailure { get; set; }
+            public Amazon.CodeDeploy.DeploymentPriority Priority { get; set; }
             public System.String AppSpecContent_Content { get; set; }
             public System.String AppSpecContent_Sha256 { get; set; }
             public System.String GitHubLocation_CommitId { get; set; }

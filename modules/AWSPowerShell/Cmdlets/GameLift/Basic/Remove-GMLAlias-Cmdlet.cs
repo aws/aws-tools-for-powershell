@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLAlias", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteAlias API operation.", Operation = new[] {"DeleteAlias"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteAliasResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteAlias API operation.", Operation = new[] {"DeleteAlias"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteAliasResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteAliasResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteAliasResponse) be returned by specifying '-Select *'."
@@ -178,7 +178,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteAliasResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteAliasRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteAlias");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteAlias");
             try
             {
                 return client.DeleteAliasAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Stop", "GMLMatchmaking", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service StopMatchmaking API operation.", Operation = new[] {"StopMatchmaking"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopMatchmakingResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift StopMatchmaking API operation.", Operation = new[] {"StopMatchmaking"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopMatchmakingResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.StopMatchmakingResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.StopMatchmakingResponse) be returned by specifying '-Select *'."
@@ -185,7 +185,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.StopMatchmakingResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.StopMatchmakingRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "StopMatchmaking");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "StopMatchmaking");
             try
             {
                 return client.StopMatchmakingAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

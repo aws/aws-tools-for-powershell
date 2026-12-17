@@ -58,7 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLFleetAttribute")]
     [OutputType("Amazon.GameLift.Model.FleetAttributes")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeFleetAttributes API operation.", Operation = new[] {"DescribeFleetAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetAttributesResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeFleetAttributes API operation.", Operation = new[] {"DescribeFleetAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetAttributesResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.FleetAttributes or Amazon.GameLift.Model.DescribeFleetAttributesResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.FleetAttributes objects.",
         "The service call response (type Amazon.GameLift.Model.DescribeFleetAttributesResponse) can be returned by specifying '-Select *'."
@@ -349,7 +349,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeFleetAttributesResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeFleetAttributesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeFleetAttributes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeFleetAttributes");
             try
             {
                 return client.DescribeFleetAttributesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

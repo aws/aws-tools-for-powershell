@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Add", "GMLResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.TagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift TagResource API operation.", Operation = new[] {"TagResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.TagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.TagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.TagResourceResponse) be returned by specifying '-Select *'."
@@ -229,7 +229,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.TagResourceResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.TagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "TagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "TagResource");
             try
             {
                 return client.TagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

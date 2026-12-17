@@ -63,6 +63,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String DomainId { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>templateId</c>. To identify the template by its name, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter TemplateId
         /// <summary>
         /// <para>
@@ -117,6 +129,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.TemplateId = this.TemplateId;
             #if MODULAR
             if (this.TemplateId == null && ParameterWasBound(nameof(this.TemplateId)))
@@ -143,6 +156,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.DomainId != null)
             {
                 request.DomainId = cmdletContext.DomainId;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             if (cmdletContext.TemplateId != null)
             {
@@ -204,6 +221,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String TemplateId { get; set; }
             public System.Func<Amazon.ConnectCases.Model.GetTemplateResponse, GetCCASTemplateCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;

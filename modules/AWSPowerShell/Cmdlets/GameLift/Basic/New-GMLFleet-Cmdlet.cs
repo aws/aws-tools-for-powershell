@@ -83,7 +83,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("New", "GMLFleet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.FleetAttributes")]
-    [AWSCmdlet("Calls the Amazon GameLift Service CreateFleet API operation.", Operation = new[] {"CreateFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateFleetResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift CreateFleet API operation.", Operation = new[] {"CreateFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateFleetResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.FleetAttributes or Amazon.GameLift.Model.CreateFleetResponse",
         "This cmdlet returns an Amazon.GameLift.Model.FleetAttributes object.",
         "The service call response (type Amazon.GameLift.Model.CreateFleetResponse) can be returned by specifying '-Select *'."
@@ -885,7 +885,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.CreateFleetResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.CreateFleetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "CreateFleet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "CreateFleet");
             try
             {
                 return client.CreateFleetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

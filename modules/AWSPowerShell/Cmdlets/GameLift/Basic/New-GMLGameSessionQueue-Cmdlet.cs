@@ -86,7 +86,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("New", "GMLGameSessionQueue", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.GameSessionQueue")]
-    [AWSCmdlet("Calls the Amazon GameLift Service CreateGameSessionQueue API operation.", Operation = new[] {"CreateGameSessionQueue"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateGameSessionQueueResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift CreateGameSessionQueue API operation.", Operation = new[] {"CreateGameSessionQueue"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateGameSessionQueueResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameSessionQueue or Amazon.GameLift.Model.CreateGameSessionQueueResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GameSessionQueue object.",
         "The service call response (type Amazon.GameLift.Model.CreateGameSessionQueueResponse) can be returned by specifying '-Select *'."
@@ -512,7 +512,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.CreateGameSessionQueueResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.CreateGameSessionQueueRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "CreateGameSessionQueue");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "CreateGameSessionQueue");
             try
             {
                 return client.CreateGameSessionQueueAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

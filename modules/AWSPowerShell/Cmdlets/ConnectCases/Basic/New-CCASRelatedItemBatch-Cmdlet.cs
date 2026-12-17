@@ -176,6 +176,17 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String Content_Sla_SlaInputConfiguration_FieldId { get; set; }
         #endregion
         
+        #region Parameter Content_Sla_SlaInputConfiguration_FieldName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the field that the SLA tracks. You can provide <c>fieldName</c> instead
+        /// of <c>fieldId</c>, but not both.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Content_Sla_SlaInputConfiguration_FieldName { get; set; }
+        #endregion
+        
         #region Parameter Content_Custom_Field
         /// <summary>
         /// <para>
@@ -217,7 +228,8 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         /// <para>
         /// <para>Represents a list of target field values for the fieldId specified in SlaInputConfiguration.
         /// The SLA is considered met if any one of these target field values matches the actual
-        /// field value.</para><para />
+        /// field value. You can specify up to 50 values. Each value must be an option of the
+        /// field.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -344,6 +356,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             }
             context.Content_File_FileArn = this.Content_File_FileArn;
             context.Content_Sla_SlaInputConfiguration_FieldId = this.Content_Sla_SlaInputConfiguration_FieldId;
+            context.Content_Sla_SlaInputConfiguration_FieldName = this.Content_Sla_SlaInputConfiguration_FieldName;
             context.Content_Sla_SlaInputConfiguration_Name = this.Content_Sla_SlaInputConfiguration_Name;
             if (this.Content_Sla_SlaInputConfiguration_TargetFieldValue != null)
             {
@@ -506,6 +519,16 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldId != null)
             {
                 requestContent_content_Sla_content_Sla_SlaInputConfiguration.FieldId = requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldId;
+                requestContent_content_Sla_content_Sla_SlaInputConfigurationIsNull = false;
+            }
+            System.String requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName = null;
+            if (cmdletContext.Content_Sla_SlaInputConfiguration_FieldName != null)
+            {
+                requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName = cmdletContext.Content_Sla_SlaInputConfiguration_FieldName;
+            }
+            if (requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName != null)
+            {
+                requestContent_content_Sla_content_Sla_SlaInputConfiguration.FieldName = requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_FieldName;
                 requestContent_content_Sla_content_Sla_SlaInputConfigurationIsNull = false;
             }
             System.String requestContent_content_Sla_content_Sla_SlaInputConfiguration_content_Sla_SlaInputConfiguration_Name = null;
@@ -705,6 +728,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public List<Amazon.ConnectCases.Model.FieldValue> Content_Custom_Field { get; set; }
             public System.String Content_File_FileArn { get; set; }
             public System.String Content_Sla_SlaInputConfiguration_FieldId { get; set; }
+            public System.String Content_Sla_SlaInputConfiguration_FieldName { get; set; }
             public System.String Content_Sla_SlaInputConfiguration_Name { get; set; }
             public List<Amazon.ConnectCases.Model.FieldValueUnion> Content_Sla_SlaInputConfiguration_TargetFieldValue { get; set; }
             public System.Int64? Content_Sla_SlaInputConfiguration_TargetSlaMinute { get; set; }

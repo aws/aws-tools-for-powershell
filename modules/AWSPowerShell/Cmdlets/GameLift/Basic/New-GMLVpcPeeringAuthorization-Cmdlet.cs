@@ -71,7 +71,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("New", "GMLVpcPeeringAuthorization", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.VpcPeeringAuthorization")]
-    [AWSCmdlet("Calls the Amazon GameLift Service CreateVpcPeeringAuthorization API operation.", Operation = new[] {"CreateVpcPeeringAuthorization"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateVpcPeeringAuthorizationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift CreateVpcPeeringAuthorization API operation.", Operation = new[] {"CreateVpcPeeringAuthorization"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateVpcPeeringAuthorizationResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.VpcPeeringAuthorization or Amazon.GameLift.Model.CreateVpcPeeringAuthorizationResponse",
         "This cmdlet returns an Amazon.GameLift.Model.VpcPeeringAuthorization object.",
         "The service call response (type Amazon.GameLift.Model.CreateVpcPeeringAuthorizationResponse) can be returned by specifying '-Select *'."
@@ -241,7 +241,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.CreateVpcPeeringAuthorizationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.CreateVpcPeeringAuthorizationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "CreateVpcPeeringAuthorization");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "CreateVpcPeeringAuthorization");
             try
             {
                 return client.CreateVpcPeeringAuthorizationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

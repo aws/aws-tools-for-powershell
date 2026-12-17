@@ -42,7 +42,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLScriptList")]
     [OutputType("Amazon.GameLift.Model.Script")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ListScripts API operation.", Operation = new[] {"ListScripts"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListScriptsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ListScripts API operation.", Operation = new[] {"ListScripts"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListScriptsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.Script or Amazon.GameLift.Model.ListScriptsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.Script objects.",
         "The service call response (type Amazon.GameLift.Model.ListScriptsResponse) can be returned by specifying '-Select *'."
@@ -301,7 +301,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ListScriptsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ListScriptsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ListScripts");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ListScripts");
             try
             {
                 return client.ListScriptsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

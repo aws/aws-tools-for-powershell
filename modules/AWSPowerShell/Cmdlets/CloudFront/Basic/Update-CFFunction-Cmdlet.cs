@@ -58,7 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.CF
         #region Parameter FunctionConfig_Comment
         /// <summary>
         /// <para>
-        /// <para>A comment to describe the function.</para>
+        /// <para>A comment to describe the function. The comment cannot be longer than 128 characters.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

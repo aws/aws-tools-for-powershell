@@ -5,7 +5,7 @@
     <C2jFilename>iam-toolbox</C2jFilename>
     <AssemblyName>IAMToolbox</AssemblyName>
     <ServiceNounPrefix>IAMTB</ServiceNounPrefix>
-    <ServiceName>IAM Toolbox (Preview)</ServiceName>
+    <ServiceName>IAM Toolbox</ServiceName>
     <ServiceId>IAM Toolbox</ServiceId>
     <ServiceClientInterface>IAmazonIAMToolbox</ServiceClientInterface>
     <ServiceClient>AmazonIAMToolboxClient</ServiceClient>
@@ -24,6 +24,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="GetRequestAuthorizationPolicy" OutputProperty="PolicyDocument" Verb="Get" Noun="RequestAuthorizationPolicy" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="TestRequestAuthorizationPolicies" OutputProperty="*" Verb="Test" Noun="RequestAuthorizationPolicy" PipelineParameter="AuthorizationId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

@@ -42,6 +42,9 @@ namespace Amazon.PowerShell.Cmdlets.IAMTB
     /// </para><para>
     /// To retrieve the content for a policy in the <c>policies</c> list, call <c>GetRequestAuthorizationPolicy</c>.
     /// </para><para>
+    /// To test how the request would evaluate with one or more replacement policy documents,
+    /// call <c>TestRequestAuthorizationPolicies</c>.
+    /// </para><para>
     /// Authorization details are available for at least 24 hours after the denial.
     /// </para><para>
     /// To use this operation, you must have the <c>iam:GetRequestAuthorizationDetails</c>
@@ -50,7 +53,7 @@ namespace Amazon.PowerShell.Cmdlets.IAMTB
     /// </summary>
     [Cmdlet("Get", "IAMTBRequestAuthorizationDetail")]
     [OutputType("Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse")]
-    [AWSCmdlet("Calls the IAM Toolbox (Preview) GetRequestAuthorizationDetails API operation.", Operation = new[] {"GetRequestAuthorizationDetails"}, SelectReturnType = typeof(Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse))]
+    [AWSCmdlet("Calls the IAM Toolbox GetRequestAuthorizationDetails API operation.", Operation = new[] {"GetRequestAuthorizationDetails"}, SelectReturnType = typeof(Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse))]
     [AWSCmdletOutput("Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse",
         "This cmdlet returns an Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse object containing multiple properties."
     )]
@@ -222,7 +225,7 @@ namespace Amazon.PowerShell.Cmdlets.IAMTB
         
         private Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsResponse CallAWSServiceOperation(IAmazonIAMToolbox client, Amazon.IAMToolbox.Model.GetRequestAuthorizationDetailsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "IAM Toolbox (Preview)", "GetRequestAuthorizationDetails");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "IAM Toolbox", "GetRequestAuthorizationDetails");
             try
             {
                 return client.GetRequestAuthorizationDetailsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

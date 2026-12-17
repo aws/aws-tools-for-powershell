@@ -44,7 +44,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLScalingPolicy", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteScalingPolicy API operation.", Operation = new[] {"DeleteScalingPolicy"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteScalingPolicyResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteScalingPolicy API operation.", Operation = new[] {"DeleteScalingPolicy"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteScalingPolicyResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteScalingPolicyResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteScalingPolicyResponse) be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteScalingPolicyResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteScalingPolicyRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteScalingPolicy");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteScalingPolicy");
             try
             {
                 return client.DeleteScalingPolicyAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

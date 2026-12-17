@@ -57,7 +57,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLFleetLocationAttribute")]
     [OutputType("Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeFleetLocationAttributes API operation.", Operation = new[] {"DescribeFleetLocationAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeFleetLocationAttributes API operation.", Operation = new[] {"DescribeFleetLocationAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse",
         "This cmdlet returns an Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse object containing multiple properties."
     )]
@@ -271,7 +271,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeFleetLocationAttributesResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeFleetLocationAttributesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeFleetLocationAttributes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeFleetLocationAttributes");
             try
             {
                 return client.DescribeFleetLocationAttributesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

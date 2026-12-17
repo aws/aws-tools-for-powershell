@@ -5,7 +5,7 @@
     <C2jFilename>gamelift</C2jFilename>
     <AssemblyName>GameLift</AssemblyName>
     <ServiceNounPrefix>GML</ServiceNounPrefix>
-    <ServiceName>Amazon GameLift Service</ServiceName>
+    <ServiceName>Amazon GameLift</ServiceName>
     <ServiceId>GameLift</ServiceId>
     <ServiceClientInterface>IAmazonGameLift</ServiceClientInterface>
     <ServiceClient>AmazonGameLiftClient</ServiceClient>

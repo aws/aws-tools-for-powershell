@@ -91,7 +91,7 @@ namespace Amazon.PowerShell.Cmdlets.CF
         #region Parameter Paths_Item
         /// <summary>
         /// <para>
-        /// <para>A complex type that contains a list of the paths that you want to invalidate.</para><para />
+        /// <para>A complex type that contains a list of the paths and tags that you want to invalidate.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

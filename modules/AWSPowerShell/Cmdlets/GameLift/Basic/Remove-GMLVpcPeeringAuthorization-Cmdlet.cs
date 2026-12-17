@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLVpcPeeringAuthorization", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteVpcPeeringAuthorization API operation.", Operation = new[] {"DeleteVpcPeeringAuthorization"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteVpcPeeringAuthorization API operation.", Operation = new[] {"DeleteVpcPeeringAuthorization"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationResponse) be returned by specifying '-Select *'."
@@ -210,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteVpcPeeringAuthorizationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteVpcPeeringAuthorization");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteVpcPeeringAuthorization");
             try
             {
                 return client.DeleteVpcPeeringAuthorizationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

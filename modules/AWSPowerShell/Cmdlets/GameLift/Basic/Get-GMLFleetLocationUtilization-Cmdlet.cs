@@ -51,7 +51,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLFleetLocationUtilization")]
     [OutputType("Amazon.GameLift.Model.FleetUtilization")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeFleetLocationUtilization API operation.", Operation = new[] {"DescribeFleetLocationUtilization"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetLocationUtilizationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeFleetLocationUtilization API operation.", Operation = new[] {"DescribeFleetLocationUtilization"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeFleetLocationUtilizationResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.FleetUtilization or Amazon.GameLift.Model.DescribeFleetLocationUtilizationResponse",
         "This cmdlet returns an Amazon.GameLift.Model.FleetUtilization object.",
         "The service call response (type Amazon.GameLift.Model.DescribeFleetLocationUtilizationResponse) can be returned by specifying '-Select *'."
@@ -201,7 +201,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeFleetLocationUtilizationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeFleetLocationUtilizationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeFleetLocationUtilization");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeFleetLocationUtilization");
             try
             {
                 return client.DescribeFleetLocationUtilizationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

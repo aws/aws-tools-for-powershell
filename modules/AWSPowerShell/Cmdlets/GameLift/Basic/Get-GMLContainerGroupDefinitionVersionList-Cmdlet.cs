@@ -50,7 +50,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLContainerGroupDefinitionVersionList")]
     [OutputType("Amazon.GameLift.Model.ContainerGroupDefinition")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ListContainerGroupDefinitionVersions API operation.", Operation = new[] {"ListContainerGroupDefinitionVersions"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ListContainerGroupDefinitionVersions API operation.", Operation = new[] {"ListContainerGroupDefinitionVersions"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.ContainerGroupDefinition or Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.ContainerGroupDefinition objects.",
         "The service call response (type Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsResponse) can be returned by specifying '-Select *'."
@@ -240,7 +240,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ListContainerGroupDefinitionVersionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ListContainerGroupDefinitionVersions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ListContainerGroupDefinitionVersions");
             try
             {
                 return client.ListContainerGroupDefinitionVersionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLVpcPeeringConnection", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteVpcPeeringConnection API operation.", Operation = new[] {"DeleteVpcPeeringConnection"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteVpcPeeringConnectionResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteVpcPeeringConnection API operation.", Operation = new[] {"DeleteVpcPeeringConnection"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteVpcPeeringConnectionResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteVpcPeeringConnectionResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteVpcPeeringConnectionResponse) be returned by specifying '-Select *'."
@@ -210,7 +210,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteVpcPeeringConnectionResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteVpcPeeringConnectionRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteVpcPeeringConnection");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteVpcPeeringConnection");
             try
             {
                 return client.DeleteVpcPeeringConnectionAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

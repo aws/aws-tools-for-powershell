@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLScript", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteScript API operation.", Operation = new[] {"DeleteScript"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteScriptResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteScript API operation.", Operation = new[] {"DeleteScript"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteScriptResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteScriptResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteScriptResponse) be returned by specifying '-Select *'."
@@ -184,7 +184,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteScriptResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteScriptRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteScript");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteScript");
             try
             {
                 return client.DeleteScriptAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

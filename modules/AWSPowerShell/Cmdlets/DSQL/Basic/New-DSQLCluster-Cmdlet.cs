@@ -31,9 +31,9 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
 {
     /// <summary>
     /// The CreateCluster API allows you to create both single-Region clusters and multi-Region
-    /// clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can
-    /// create a cluster with witness Region support and establish peer relationships with
-    /// clusters in other Regions during creation.
+    /// clusters. Use the <i>multiRegionProperties</i> parameter to create a cluster that
+    /// is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions
+    /// and a witness Region, or three peer Regions and no witness Region.
     /// 
     ///  <note><para>
     /// Creating multi-Region clusters requires additional IAM permissions beyond those needed
@@ -102,8 +102,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         #region Parameter MultiRegionProperties_Cluster
         /// <summary>
         /// <para>
-        /// <para>The set of peered clusters that form the multi-Region cluster configuration. Each
-        /// peered cluster represents a database instance in a different Amazon Web Services Region.</para><para />
+        /// <para>The Amazon Resource Names (ARNs) of the clusters in the multi-Region cluster, one
+        /// cluster per Amazon Web Services Region. In a request, specify the ARNs of the peer
+        /// clusters. <i>GetCluster</i> returns the ARNs of all the clusters in the multi-Region
+        /// cluster, including the cluster that you requested.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -155,6 +157,24 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("MetricGroups")]
         public Amazon.DSQL.Model.MetricGroupRequest[] MetricGroup { get; set; }
+        #endregion
+        
+        #region Parameter MultiRegionProperties_MultiRegionEnabled
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether to create the cluster as part of a multi-Region cluster. To create
+        /// a multi-Region cluster that has three peer Regions and no witness Region, set this
+        /// property to <c>true</c> and omit <c>witnessRegion</c>. The cluster stays in the <c>PENDING_SETUP</c>
+        /// state until you peer it with the other clusters by using <i>UpdateCluster</i>. For
+        /// the steps, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-aws-cli.html#creating-three-region-clusters">Create
+        /// a three-Region cluster</a> in the <i>Aurora DSQL User Guide</i>.</para><para>Specify this property only in requests. <i>GetCluster</i> doesn't return <c>multiRegionEnabled</c>.</para><para>Aurora DSQL rejects the request in the following cases:</para><ul><li><para>You provide <c>multiRegionProperties</c> without <c>multiRegionEnabled</c>, a <c>witnessRegion</c>,
+        /// or <c>clusters</c>. To create a single-Region cluster, omit <c>multiRegionProperties</c>.</para></li><li><para>In <i>CreateCluster</i>, you set <c>multiRegionEnabled</c> to <c>false</c> and also
+        /// provide a <c>witnessRegion</c> or a non-empty <c>clusters</c> list.</para></li><li><para>In <i>UpdateCluster</i>, you set <c>multiRegionEnabled</c> to <c>false</c>.</para></li></ul><para>Removing <c>multiRegionProperties</c> doesn't change a multi-Region cluster into a
+        /// single-Region cluster.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Boolean? MultiRegionProperties_MultiRegionEnabled { get; set; }
         #endregion
         
         #region Parameter Source_PointInTime_Target_Timespec_Nanosecond
@@ -248,7 +268,9 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>The Amazon Web Services Region that serves as the witness region for a multi-Region
-        /// cluster. The witness Region helps maintain cluster consistency and quorum.</para>
+        /// cluster. The witness Region helps maintain cluster consistency and quorum.</para><para>This property applies only to a multi-Region cluster that has two peer Regions and
+        /// a witness Region. A multi-Region cluster that has three peer Regions has no witness
+        /// Region and doesn't include this property.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -328,6 +350,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             {
                 context.MultiRegionProperties_Cluster = new List<System.String>(this.MultiRegionProperties_Cluster);
             }
+            context.MultiRegionProperties_MultiRegionEnabled = this.MultiRegionProperties_MultiRegionEnabled;
             context.MultiRegionProperties_WitnessRegion = this.MultiRegionProperties_WitnessRegion;
             context.Policy = this.Policy;
             context.RecoveryPeriodInDay = this.RecoveryPeriodInDay;
@@ -391,6 +414,16 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             if (requestMultiRegionProperties_multiRegionProperties_Cluster != null)
             {
                 request.MultiRegionProperties.Clusters = requestMultiRegionProperties_multiRegionProperties_Cluster;
+                requestMultiRegionPropertiesIsNull = false;
+            }
+            System.Boolean? requestMultiRegionProperties_multiRegionProperties_MultiRegionEnabled = null;
+            if (cmdletContext.MultiRegionProperties_MultiRegionEnabled != null)
+            {
+                requestMultiRegionProperties_multiRegionProperties_MultiRegionEnabled = cmdletContext.MultiRegionProperties_MultiRegionEnabled.Value;
+            }
+            if (requestMultiRegionProperties_multiRegionProperties_MultiRegionEnabled != null)
+            {
+                request.MultiRegionProperties.MultiRegionEnabled = requestMultiRegionProperties_multiRegionProperties_MultiRegionEnabled.Value;
                 requestMultiRegionPropertiesIsNull = false;
             }
             System.String requestMultiRegionProperties_multiRegionProperties_WitnessRegion = null;
@@ -575,6 +608,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             public System.String KmsEncryptionKey { get; set; }
             public List<Amazon.DSQL.Model.MetricGroupRequest> MetricGroup { get; set; }
             public List<System.String> MultiRegionProperties_Cluster { get; set; }
+            public System.Boolean? MultiRegionProperties_MultiRegionEnabled { get; set; }
             public System.String MultiRegionProperties_WitnessRegion { get; set; }
             public System.String Policy { get; set; }
             public System.Int32? RecoveryPeriodInDay { get; set; }

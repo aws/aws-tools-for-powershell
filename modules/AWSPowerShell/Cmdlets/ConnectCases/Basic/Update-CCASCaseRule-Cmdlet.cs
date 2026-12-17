@@ -159,6 +159,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String DomainId { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseRuleId</c>. To identify the case rule by its name, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter Name
         /// <summary>
         /// <para>
@@ -256,6 +268,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.Name = this.Name;
             context.FieldOptions_ChildFieldId = this.FieldOptions_ChildFieldId;
             if (this.FieldOptions_ParentChildFieldOptionsMapping != null)
@@ -300,6 +313,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.DomainId != null)
             {
                 request.DomainId = cmdletContext.DomainId;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             if (cmdletContext.Name != null)
             {
@@ -487,6 +504,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public System.String CaseRuleId { get; set; }
             public System.String Description { get; set; }
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String Name { get; set; }
             public System.String FieldOptions_ChildFieldId { get; set; }
             public List<Amazon.ConnectCases.Model.ParentChildFieldOptionsMapping> FieldOptions_ParentChildFieldOptionsMapping { get; set; }

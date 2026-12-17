@@ -19030,6 +19030,8 @@ Set-Alias -Name AHL-UpdateFHIRDatastore -Value Update-AHLFHIRDatastore
 Set-Alias -Name Get-IAMTBRequestAuthorizationDetails -Value Get-IAMTBRequestAuthorizationDetail
 Set-Alias -Name IAMTB-GetRequestAuthorizationDetails -Value Get-IAMTBRequestAuthorizationDetail
 Set-Alias -Name IAMTB-GetRequestAuthorizationPolicy -Value Get-IAMTBRequestAuthorizationPolicy
+Set-Alias -Name Test-IAMTBRequestAuthorizationPolicies -Value Test-IAMTBRequestAuthorizationPolicy
+Set-Alias -Name IAMTB-TestRequestAuthorizationPolicies -Value Test-IAMTBRequestAuthorizationPolicy
 Set-Alias -Name Accept-IAMDelegationRequest -Value Approve-IAMDelegationRequest
 Set-Alias -Name IAM-AcceptDelegationRequest -Value Approve-IAMDelegationRequest
 Set-Alias -Name Acquire-IAMRole -Value Invoke-IAMAcquireRole

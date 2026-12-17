@@ -55,11 +55,16 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// with Amazon EC2 Systems Manager (SSM) to start a session with the compute. For more
     /// details, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli">
     /// Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User Guide</i>.
+    /// </para></li><li><para>
+    /// With a managed container fleet, use these credentials and the target value with SSM
+    /// to connect to the fleet instance with the container group. When connected to the instance,
+    /// use Docker commands to interact with the container using the container name and runtime
+    /// ID.
     /// </para></li></ul>
     /// </summary>
     [Cmdlet("Get", "GMLComputeAccess")]
     [OutputType("Amazon.GameLift.Model.GetComputeAccessResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service GetComputeAccess API operation.", Operation = new[] {"GetComputeAccess"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetComputeAccessResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift GetComputeAccess API operation.", Operation = new[] {"GetComputeAccess"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetComputeAccessResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GetComputeAccessResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GetComputeAccessResponse object containing multiple properties."
     )]
@@ -209,7 +214,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.GetComputeAccessResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.GetComputeAccessRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "GetComputeAccess");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "GetComputeAccess");
             try
             {
                 return client.GetComputeAccessAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

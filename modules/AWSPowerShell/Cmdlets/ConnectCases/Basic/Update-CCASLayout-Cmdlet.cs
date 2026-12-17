@@ -73,6 +73,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String DomainId { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>layoutId</c>. To identify the layout by its name, set this
+        /// to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter LayoutId
         /// <summary>
         /// <para>
@@ -192,6 +204,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.LayoutId = this.LayoutId;
             #if MODULAR
             if (this.LayoutId == null && ParameterWasBound(nameof(this.LayoutId)))
@@ -294,6 +307,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 request.DomainId = cmdletContext.DomainId;
             }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
+            }
             if (cmdletContext.LayoutId != null)
             {
                 request.LayoutId = cmdletContext.LayoutId;
@@ -360,6 +377,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public List<Amazon.ConnectCases.Model.Section> MoreInfo_Section { get; set; }
             public List<Amazon.ConnectCases.Model.Section> TopPanel_Section { get; set; }
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String LayoutId { get; set; }
             public System.String Name { get; set; }
             public System.Func<Amazon.ConnectCases.Model.UpdateLayoutResponse, UpdateCCASLayoutCmdlet, object> Select { get; set; } =

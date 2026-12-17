@@ -118,7 +118,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","CUSTOM","SAP_BUSINESS_NETWORK","ZIP"
+            $v = "COUPA","CUSTOM","JAGGAER","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 

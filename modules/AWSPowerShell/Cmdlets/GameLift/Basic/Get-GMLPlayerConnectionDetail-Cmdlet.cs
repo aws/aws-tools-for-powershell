@@ -56,7 +56,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLPlayerConnectionDetail")]
     [OutputType("Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service GetPlayerConnectionDetails API operation.", Operation = new[] {"GetPlayerConnectionDetails"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift GetPlayerConnectionDetails API operation.", Operation = new[] {"GetPlayerConnectionDetails"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse object containing multiple properties."
     )]
@@ -217,7 +217,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.GetPlayerConnectionDetailsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.GetPlayerConnectionDetailsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "GetPlayerConnectionDetails");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "GetPlayerConnectionDetails");
             try
             {
                 return client.GetPlayerConnectionDetailsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

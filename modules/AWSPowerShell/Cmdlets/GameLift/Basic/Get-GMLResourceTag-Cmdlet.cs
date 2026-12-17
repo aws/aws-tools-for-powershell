@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLResourceTag")]
     [OutputType("Amazon.GameLift.Model.Tag")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListTagsForResourceResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ListTagsForResource API operation.", Operation = new[] {"ListTagsForResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListTagsForResourceResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.Tag or Amazon.GameLift.Model.ListTagsForResourceResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.Tag objects.",
         "The service call response (type Amazon.GameLift.Model.ListTagsForResourceResponse) can be returned by specifying '-Select *'."
@@ -171,7 +171,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ListTagsForResourceResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ListTagsForResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ListTagsForResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ListTagsForResource");
             try
             {
                 return client.ListTagsForResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -45,7 +45,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLContainerFleet", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteContainerFleet API operation.", Operation = new[] {"DeleteContainerFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteContainerFleetResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteContainerFleet API operation.", Operation = new[] {"DeleteContainerFleet"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteContainerFleetResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteContainerFleetResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteContainerFleetResponse) be returned by specifying '-Select *'."
@@ -181,7 +181,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteContainerFleetResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteContainerFleetRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteContainerFleet");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteContainerFleet");
             try
             {
                 return client.DeleteContainerFleetAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

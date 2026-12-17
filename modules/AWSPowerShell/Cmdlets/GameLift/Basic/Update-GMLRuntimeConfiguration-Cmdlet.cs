@@ -52,7 +52,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Update", "GMLRuntimeConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.RuntimeConfiguration")]
-    [AWSCmdlet("Calls the Amazon GameLift Service UpdateRuntimeConfiguration API operation.", Operation = new[] {"UpdateRuntimeConfiguration"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateRuntimeConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift UpdateRuntimeConfiguration API operation.", Operation = new[] {"UpdateRuntimeConfiguration"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateRuntimeConfigurationResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.RuntimeConfiguration or Amazon.GameLift.Model.UpdateRuntimeConfigurationResponse",
         "This cmdlet returns an Amazon.GameLift.Model.RuntimeConfiguration object.",
         "The service call response (type Amazon.GameLift.Model.UpdateRuntimeConfigurationResponse) can be returned by specifying '-Select *'."
@@ -278,7 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.UpdateRuntimeConfigurationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.UpdateRuntimeConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "UpdateRuntimeConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "UpdateRuntimeConfiguration");
             try
             {
                 return client.UpdateRuntimeConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -30,10 +30,11 @@ using Amazon.IdentityManagement.Model;
 namespace Amazon.PowerShell.Cmdlets.IAM
 {
     /// <summary>
-    /// Creates an IAM role from the specified role template. The new role takes its configuration—including
-    /// its name, path, trust policy, inline and managed policies, permissions boundary, tags,
-    /// and maximum session duration—from the role template version that you specify. For
-    /// more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM
+    /// Acquires an IAM role from the specified role template, creating the role if it does
+    /// not already exist in the account. The role takes its configuration—including its name,
+    /// path, trust policy, inline and managed policies, permissions boundary, tags, and maximum
+    /// session duration—from the role template version that you specify. For more information
+    /// about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM
     /// roles</a> in the <i>IAM User Guide</i>.
     /// 
     ///  

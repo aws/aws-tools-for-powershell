@@ -39,7 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("New", "GMLLocation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.LocationModel")]
-    [AWSCmdlet("Calls the Amazon GameLift Service CreateLocation API operation.", Operation = new[] {"CreateLocation"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateLocationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift CreateLocation API operation.", Operation = new[] {"CreateLocation"}, SelectReturnType = typeof(Amazon.GameLift.Model.CreateLocationResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.LocationModel or Amazon.GameLift.Model.CreateLocationResponse",
         "This cmdlet returns an Amazon.GameLift.Model.LocationModel object.",
         "The service call response (type Amazon.GameLift.Model.CreateLocationResponse) can be returned by specifying '-Select *'."
@@ -202,7 +202,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.CreateLocationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.CreateLocationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "CreateLocation");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "CreateLocation");
             try
             {
                 return client.CreateLocationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

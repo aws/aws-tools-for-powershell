@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Stop", "GMLGameSessionPlacement", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.GameSessionPlacement")]
-    [AWSCmdlet("Calls the Amazon GameLift Service StopGameSessionPlacement API operation.", Operation = new[] {"StopGameSessionPlacement"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopGameSessionPlacementResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift StopGameSessionPlacement API operation.", Operation = new[] {"StopGameSessionPlacement"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopGameSessionPlacementResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameSessionPlacement or Amazon.GameLift.Model.StopGameSessionPlacementResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GameSessionPlacement object.",
         "The service call response (type Amazon.GameLift.Model.StopGameSessionPlacementResponse) can be returned by specifying '-Select *'."
@@ -185,7 +185,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.StopGameSessionPlacementResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.StopGameSessionPlacementRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "StopGameSessionPlacement");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "StopGameSessionPlacement");
             try
             {
                 return client.StopGameSessionPlacementAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

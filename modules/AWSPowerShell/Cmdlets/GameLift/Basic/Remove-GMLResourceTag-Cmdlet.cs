@@ -49,7 +49,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.UntagResourceResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift UntagResource API operation.", Operation = new[] {"UntagResource"}, SelectReturnType = typeof(Amazon.GameLift.Model.UntagResourceResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.UntagResourceResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.UntagResourceResponse) be returned by specifying '-Select *'."
@@ -226,7 +226,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.UntagResourceResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.UntagResourceRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "UntagResource");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "UntagResource");
             try
             {
                 return client.UntagResourceAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

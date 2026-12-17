@@ -62,7 +62,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Update", "GMLGameServer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.GameServer")]
-    [AWSCmdlet("Calls the Amazon GameLift Service UpdateGameServer API operation.", Operation = new[] {"UpdateGameServer"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateGameServerResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift UpdateGameServer API operation.", Operation = new[] {"UpdateGameServer"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateGameServerResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameServer or Amazon.GameLift.Model.UpdateGameServerResponse",
         "This cmdlet returns an Amazon.GameLift.Model.GameServer object.",
         "The service call response (type Amazon.GameLift.Model.UpdateGameServerResponse) can be returned by specifying '-Select *'."
@@ -278,7 +278,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.UpdateGameServerResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.UpdateGameServerRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "UpdateGameServer");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "UpdateGameServer");
             try
             {
                 return client.UpdateGameServerAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

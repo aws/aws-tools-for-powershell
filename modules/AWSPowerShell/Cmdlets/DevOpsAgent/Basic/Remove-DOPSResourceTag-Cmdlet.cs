@@ -30,7 +30,7 @@ using Amazon.DevOpsAgent.Model;
 namespace Amazon.PowerShell.Cmdlets.DOPS
 {
     /// <summary>
-    /// Removes tags from the specified AWS DevOps Agent resource.
+    /// Removes tags from the specified AWS Ops Agent resource.
     /// </summary>
     [Cmdlet("Remove", "DOPSResourceTag", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

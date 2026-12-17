@@ -48,7 +48,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLMatchmakingConfiguration")]
     [OutputType("Amazon.GameLift.Model.MatchmakingConfiguration")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeMatchmakingConfigurations API operation.", Operation = new[] {"DescribeMatchmakingConfigurations"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeMatchmakingConfigurationsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeMatchmakingConfigurations API operation.", Operation = new[] {"DescribeMatchmakingConfigurations"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeMatchmakingConfigurationsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.MatchmakingConfiguration or Amazon.GameLift.Model.DescribeMatchmakingConfigurationsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.MatchmakingConfiguration objects.",
         "The service call response (type Amazon.GameLift.Model.DescribeMatchmakingConfigurationsResponse) can be returned by specifying '-Select *'."
@@ -358,7 +358,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeMatchmakingConfigurationsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeMatchmakingConfigurationsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeMatchmakingConfigurations");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeMatchmakingConfigurations");
             try
             {
                 return client.DescribeMatchmakingConfigurationsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

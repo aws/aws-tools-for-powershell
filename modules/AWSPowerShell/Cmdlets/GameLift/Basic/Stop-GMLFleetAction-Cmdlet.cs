@@ -59,7 +59,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Stop", "GMLFleetAction", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.StopFleetActionsResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service StopFleetActions API operation.", Operation = new[] {"StopFleetActions"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopFleetActionsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift StopFleetActions API operation.", Operation = new[] {"StopFleetActions"}, SelectReturnType = typeof(Amazon.GameLift.Model.StopFleetActionsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.StopFleetActionsResponse",
         "This cmdlet returns an Amazon.GameLift.Model.StopFleetActionsResponse object containing multiple properties."
     )]
@@ -248,7 +248,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.StopFleetActionsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.StopFleetActionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "StopFleetActions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "StopFleetActions");
             try
             {
                 return client.StopFleetActionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

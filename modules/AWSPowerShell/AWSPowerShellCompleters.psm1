@@ -17715,8 +17715,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Wait-CFNStack",
-               "Test-CFNStack")
+               "Test-CFNStack",
+               "Wait-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18881,9 +18881,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Write-CSDDocument",
+    "Select"=@("Get-CSDSuggestion",
                "Search-CSDDocument",
-               "Get-CSDSuggestion")
+               "Write-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -21219,6 +21219,23 @@ $CD_Completers = {
             break
         }
 
+        # Amazon.CodeDeploy.DeploymentPriority
+        "New-CDDeployment/Priority"
+        {
+            $v = "EXPEDITED","NORMAL"
+            break
+        }
+
+        # Amazon.CodeDeploy.DeploymentQueueStatus
+        {
+            ($_ -eq "New-CDDeploymentGroup/DeploymentQueue_Status") -Or
+            ($_ -eq "Update-CDDeploymentGroup/DeploymentQueue_Status")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.CodeDeploy.DeploymentReadyAction
         {
             ($_ -eq "New-CDDeploymentGroup/DeploymentReadyOptionTimeoutAction") -Or
@@ -21355,6 +21372,7 @@ $CD_map = @{
     "ComputePlatform"=@("New-CDApplication","New-CDDeploymentConfig")
     "Deployed"=@("Get-CDApplicationRevisionList")
     "DeploymentMode"=@("New-CDDeployment")
+    "DeploymentQueue_Status"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentReadyOptionTimeoutAction"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentStyleOption"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "DeploymentStyleType"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
@@ -21365,6 +21383,7 @@ $CD_map = @{
     "MinimumHealthyHostsPerZone_Type"=@("New-CDDeploymentConfig")
     "OnSuccessBlueInstanceTerminationAction"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
     "OutdatedInstancesStrategy"=@("New-CDDeploymentGroup","Update-CDDeploymentGroup")
+    "Priority"=@("New-CDDeployment")
     "RegistrationStatus"=@("Get-CDOnPremiseInstanceList")
     "Revision_RevisionType"=@("Get-CDApplicationRevision","Register-CDApplicationRevision")
     "RevisionType"=@("New-CDDeployment")
@@ -26330,6 +26349,31 @@ $CCAS_Completers = {
             break
         }
 
+        # Amazon.ConnectCases.IdentifierType
+        {
+            ($_ -eq "Get-CCASCase/IdentifierType") -Or
+            ($_ -eq "Get-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Get-CCASTemplate/IdentifierType") -Or
+            ($_ -eq "New-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Remove-CCASCase/IdentifierType") -Or
+            ($_ -eq "Remove-CCASCaseRule/IdentifierType") -Or
+            ($_ -eq "Remove-CCASField/IdentifierType") -Or
+            ($_ -eq "Remove-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Remove-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Remove-CCASTemplate/IdentifierType") -Or
+            ($_ -eq "Search-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Update-CCASCase/IdentifierType") -Or
+            ($_ -eq "Update-CCASCaseRule/IdentifierType") -Or
+            ($_ -eq "Update-CCASField/IdentifierType") -Or
+            ($_ -eq "Update-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Update-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Update-CCASTemplate/IdentifierType")
+        }
+        {
+            $v = "ID","NAME"
+            break
+        }
+
         # Amazon.ConnectCases.RelatedItemType
         "New-CCASRelatedItem/Type"
         {
@@ -26370,6 +26414,7 @@ $CCAS_map = @{
     "Content_Comment_ContentType"=@("New-CCASRelatedItemBatch","Update-CCASRelatedItem")
     "Content_Sla_SlaInputConfiguration_Type"=@("New-CCASRelatedItemBatch")
     "EventBridge_IncludedData_CaseData_AutoIncludeField"=@("Write-CCASCaseEventConfiguration")
+    "IdentifierType"=@("Get-CCASCase","Get-CCASLayout","Get-CCASTemplate","New-CCASRelatedItem","Remove-CCASCase","Remove-CCASCaseRule","Remove-CCASField","Remove-CCASLayout","Remove-CCASRelatedItem","Remove-CCASTemplate","Search-CCASRelatedItem","Update-CCASCase","Update-CCASCaseRule","Update-CCASField","Update-CCASLayout","Update-CCASRelatedItem","Update-CCASTemplate")
     "SlaInputConfiguration_Type"=@("New-CCASRelatedItem")
     "Status"=@("New-CCASTemplate","Update-CCASTemplate")
     "Type"=@("New-CCASField","New-CCASRelatedItem")
@@ -34619,12 +34664,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "Add-DDBIndexSchema",
                "ConvertFrom-DDBItem",
+               "New-DDBTableSchema",
                "Add-DDBKeySchema",
+               "Add-DDBIndexSchema",
                "ConvertTo-DDBItem",
-               "New-DDBTable",
-               "New-DDBTableSchema")
+               "New-DDBTable")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -44419,7 +44464,7 @@ $FSX_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $FSX_SelectCompleters $FSX_SelectMap
-# Argument completions for service Amazon GameLift Service
+# Argument completions for service Amazon GameLift
 
 
 $GML_Completers = {
@@ -48610,7 +48655,7 @@ $AHL_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $AHL_SelectCompleters $AHL_SelectMap
-# Argument completions for service IAM Toolbox (Preview)
+# Argument completions for service IAM Toolbox
 
 
 $IAMTB_SelectCompleters = {
@@ -48662,7 +48707,8 @@ $IAMTB_SelectCompleters = {
 
 $IAMTB_SelectMap = @{
     "Select"=@("Get-IAMTBRequestAuthorizationDetail",
-               "Get-IAMTBRequestAuthorizationPolicy")
+               "Get-IAMTBRequestAuthorizationPolicy",
+               "Test-IAMTBRequestAuthorizationPolicy")
 }
 
 _awsArgumentCompleterRegistration $IAMTB_SelectCompleters $IAMTB_SelectMap
@@ -50669,7 +50715,7 @@ $INV_Completers = {
         # Amazon.Invoicing.ProcurementPortalName
         "New-INVProcurementPortalPreference/ProcurementPortalName"
         {
-            $v = "COUPA","CUSTOM","SAP_BUSINESS_NETWORK","ZIP"
+            $v = "COUPA","CUSTOM","JAGGAER","SAP_BUSINESS_NETWORK","ZIP"
             break
         }
 
@@ -87091,18 +87137,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Remove-S3Bucket",
-               "Mount-S3PSDrive",
-               "Dismount-S3PSDrive",
+               "Copy-S3Object",
+               "Get-S3MultipartUpload",
+               "Test-S3Bucket",
                "New-S3Bucket",
+               "Write-S3Object",
+               "Dismount-S3PSDrive",
+               "Get-S3PreSignedURL",
+               "Mount-S3PSDrive",
+               "Read-S3Object",
                "Remove-S3MultipartUpload",
                "Remove-S3Object",
-               "Read-S3Object",
-               "Get-S3MultipartUpload",
-               "Copy-S3Object",
-               "Get-S3PreSignedURL",
-               "Write-S3Object",
-               "Test-S3Bucket")
+               "Remove-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -97819,8 +97865,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap

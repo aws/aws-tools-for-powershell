@@ -39,9 +39,9 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
     /// allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
     /// Customer Cases quotas</a>.
     /// </para></li><li><para><b>Sla</b> - Update the target duration (<c>targetSlaMinutes</c>) of an SLA. The
-    /// new deadline is counted from when the SLA was created. The SLA status is recalculated
-    /// against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA
-    /// becomes Met or NotMet.
+    /// new deadline counts from the SLA's creation time, not from when you make the update.
+    /// When you update the SLA, Cases recalculates its status against the new deadline: an
+    /// open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
     /// </para></li></ul><para><b>Important things to know</b></para><ul><li><para>
     /// When updating a Custom related item, all existing and new fields, and their associated
     /// values should be included in the request. Fields not included as part of this request
@@ -153,6 +153,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public Amazon.ConnectCases.Model.FieldValue[] Content_Custom_Field { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter RelatedItemId
         /// <summary>
         /// <para>
@@ -259,6 +271,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.PerformedBy_CustomEntity = this.PerformedBy_CustomEntity;
             context.PerformedBy_UserArn = this.PerformedBy_UserArn;
             context.RelatedItemId = this.RelatedItemId;
@@ -401,6 +414,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 request.DomainId = cmdletContext.DomainId;
             }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
+            }
             
              // populate PerformedBy
             var requestPerformedByIsNull = true;
@@ -495,6 +512,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             public List<Amazon.ConnectCases.Model.FieldValue> Content_Custom_Field { get; set; }
             public System.Int64? Content_Sla_SlaUpdateConfiguration_TargetSlaMinute { get; set; }
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String PerformedBy_CustomEntity { get; set; }
             public System.String PerformedBy_UserArn { get; set; }
             public System.String RelatedItemId { get; set; }

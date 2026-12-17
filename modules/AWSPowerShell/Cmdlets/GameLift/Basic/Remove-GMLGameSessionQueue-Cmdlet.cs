@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLGameSessionQueue", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteGameSessionQueue API operation.", Operation = new[] {"DeleteGameSessionQueue"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteGameSessionQueueResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteGameSessionQueue API operation.", Operation = new[] {"DeleteGameSessionQueue"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteGameSessionQueueResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteGameSessionQueueResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteGameSessionQueueResponse) be returned by specifying '-Select *'."
@@ -177,7 +177,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteGameSessionQueueResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteGameSessionQueueRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteGameSessionQueue");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteGameSessionQueue");
             try
             {
                 return client.DeleteGameSessionQueueAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

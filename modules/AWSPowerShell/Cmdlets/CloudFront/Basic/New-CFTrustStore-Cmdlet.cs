@@ -114,8 +114,8 @@ namespace Amazon.PowerShell.Cmdlets.CF
         #region Parameter UseClientCertificateOCSPEndpoint
         /// <summary>
         /// <para>
-        /// <para>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check
-        /// certificate revocation status.</para>
+        /// <para>A boolean. When true, performs real-time certificate revocation checks by querying
+        /// the OCSP endpoint specified within the client certificate.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

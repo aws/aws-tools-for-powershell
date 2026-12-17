@@ -61,7 +61,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLInstanceAccess")]
     [OutputType("Amazon.GameLift.Model.InstanceAccess")]
-    [AWSCmdlet("Calls the Amazon GameLift Service GetInstanceAccess API operation.", Operation = new[] {"GetInstanceAccess"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetInstanceAccessResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift GetInstanceAccess API operation.", Operation = new[] {"GetInstanceAccess"}, SelectReturnType = typeof(Amazon.GameLift.Model.GetInstanceAccessResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.InstanceAccess or Amazon.GameLift.Model.GetInstanceAccessResponse",
         "This cmdlet returns an Amazon.GameLift.Model.InstanceAccess object.",
         "The service call response (type Amazon.GameLift.Model.GetInstanceAccessResponse) can be returned by specifying '-Select *'."
@@ -213,7 +213,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.GetInstanceAccessResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.GetInstanceAccessRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "GetInstanceAccess");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "GetInstanceAccess");
             try
             {
                 return client.GetInstanceAccessAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

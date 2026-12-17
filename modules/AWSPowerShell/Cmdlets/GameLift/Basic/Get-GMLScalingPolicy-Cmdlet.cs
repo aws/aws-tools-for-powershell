@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLScalingPolicy")]
     [OutputType("Amazon.GameLift.Model.ScalingPolicy")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeScalingPolicies API operation.", Operation = new[] {"DescribeScalingPolicies"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeScalingPoliciesResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeScalingPolicies API operation.", Operation = new[] {"DescribeScalingPolicies"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeScalingPoliciesResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.ScalingPolicy or Amazon.GameLift.Model.DescribeScalingPoliciesResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.ScalingPolicy objects.",
         "The service call response (type Amazon.GameLift.Model.DescribeScalingPoliciesResponse) can be returned by specifying '-Select *'."
@@ -381,7 +381,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeScalingPoliciesResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeScalingPoliciesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeScalingPolicies");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeScalingPolicies");
             try
             {
                 return client.DescribeScalingPoliciesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

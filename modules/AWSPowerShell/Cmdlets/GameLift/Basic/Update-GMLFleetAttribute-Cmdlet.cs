@@ -51,7 +51,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Update", "GMLFleetAttribute", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
-    [AWSCmdlet("Calls the Amazon GameLift Service UpdateFleetAttributes API operation.", Operation = new[] {"UpdateFleetAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateFleetAttributesResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift UpdateFleetAttributes API operation.", Operation = new[] {"UpdateFleetAttributes"}, SelectReturnType = typeof(Amazon.GameLift.Model.UpdateFleetAttributesResponse))]
     [AWSCmdletOutput("System.String or Amazon.GameLift.Model.UpdateFleetAttributesResponse",
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.GameLift.Model.UpdateFleetAttributesResponse) can be returned by specifying '-Select *'."
@@ -355,7 +355,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.UpdateFleetAttributesResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.UpdateFleetAttributesRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "UpdateFleetAttributes");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "UpdateFleetAttributes");
             try
             {
                 return client.UpdateFleetAttributesAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

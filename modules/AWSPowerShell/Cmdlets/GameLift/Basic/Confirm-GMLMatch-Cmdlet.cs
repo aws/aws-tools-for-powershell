@@ -66,7 +66,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Confirm", "GMLMatch", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service AcceptMatch API operation.", Operation = new[] {"AcceptMatch"}, SelectReturnType = typeof(Amazon.GameLift.Model.AcceptMatchResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift AcceptMatch API operation.", Operation = new[] {"AcceptMatch"}, SelectReturnType = typeof(Amazon.GameLift.Model.AcceptMatchResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.AcceptMatchResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.AcceptMatchResponse) be returned by specifying '-Select *'."
@@ -268,7 +268,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.AcceptMatchResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.AcceptMatchRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "AcceptMatch");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "AcceptMatch");
             try
             {
                 return client.AcceptMatchAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

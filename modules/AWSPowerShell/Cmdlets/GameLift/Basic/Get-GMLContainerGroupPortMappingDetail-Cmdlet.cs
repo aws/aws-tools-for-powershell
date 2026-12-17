@@ -59,7 +59,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLContainerGroupPortMappingDetail")]
     [OutputType("Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeContainerGroupPortMappings API operation.", Operation = new[] {"DescribeContainerGroupPortMappings"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeContainerGroupPortMappings API operation.", Operation = new[] {"DescribeContainerGroupPortMappings"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse",
         "This cmdlet returns an Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse object containing multiple properties."
     )]
@@ -261,7 +261,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeContainerGroupPortMappingsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeContainerGroupPortMappingsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeContainerGroupPortMappings");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeContainerGroupPortMappings");
             try
             {
                 return client.DescribeContainerGroupPortMappingsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

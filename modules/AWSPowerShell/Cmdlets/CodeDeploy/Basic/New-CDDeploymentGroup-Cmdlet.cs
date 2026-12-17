@@ -412,6 +412,22 @@ namespace Amazon.PowerShell.Cmdlets.CD
         public System.String ServiceRoleArn { get; set; }
         #endregion
         
+        #region Parameter DeploymentQueue_Status
+        /// <summary>
+        /// <para>
+        /// <para>Indicates whether deployment queuing is turned on for the deployment group. If this
+        /// option is set to <c>ENABLED</c>, a deployment created while another deployment is
+        /// in progress waits with status <c>Queued</c> and starts when the deployment group is
+        /// free. Only one such deployment can wait at a time. If this option is set to <c>DISABLED</c>
+        /// or is unspecified, a deployment created while another deployment is in progress fails
+        /// with <c>DeploymentLimitExceededException</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CodeDeploy.DeploymentQueueStatus")]
+        public Amazon.CodeDeploy.DeploymentQueueStatus DeploymentQueue_Status { get; set; }
+        #endregion
+        
         #region Parameter Tag
         /// <summary>
         /// <para>
@@ -607,6 +623,7 @@ namespace Amazon.PowerShell.Cmdlets.CD
                 WriteWarning("You are passing $null as a value for parameter DeploymentGroupName which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.DeploymentQueue_Status = this.DeploymentQueue_Status;
             context.DeploymentStyleOption = this.DeploymentStyleOption;
             context.DeploymentStyleType = this.DeploymentStyleType;
             if (this.Ec2DeploymentOptions_AutoScalingGroupProcessesToSuspend != null)
@@ -875,6 +892,25 @@ namespace Amazon.PowerShell.Cmdlets.CD
                 request.DeploymentGroupName = cmdletContext.DeploymentGroupName;
             }
             
+             // populate DeploymentQueue
+            var requestDeploymentQueueIsNull = true;
+            request.DeploymentQueue = new Amazon.CodeDeploy.Model.DeploymentQueue();
+            Amazon.CodeDeploy.DeploymentQueueStatus requestDeploymentQueue_deploymentQueue_Status = null;
+            if (cmdletContext.DeploymentQueue_Status != null)
+            {
+                requestDeploymentQueue_deploymentQueue_Status = cmdletContext.DeploymentQueue_Status;
+            }
+            if (requestDeploymentQueue_deploymentQueue_Status != null)
+            {
+                request.DeploymentQueue.Status = requestDeploymentQueue_deploymentQueue_Status;
+                requestDeploymentQueueIsNull = false;
+            }
+             // determine if request.DeploymentQueue should be set to null
+            if (requestDeploymentQueueIsNull)
+            {
+                request.DeploymentQueue = null;
+            }
+            
              // populate DeploymentStyle
             var requestDeploymentStyleIsNull = true;
             request.DeploymentStyle = new Amazon.CodeDeploy.Model.DeploymentStyle();
@@ -1100,6 +1136,7 @@ namespace Amazon.PowerShell.Cmdlets.CD
             public System.Int32? OnSuccessBlueInstanceTerminationWaitTime { get; set; }
             public System.String DeploymentConfigName { get; set; }
             public System.String DeploymentGroupName { get; set; }
+            public Amazon.CodeDeploy.DeploymentQueueStatus DeploymentQueue_Status { get; set; }
             public Amazon.CodeDeploy.DeploymentOption DeploymentStyleOption { get; set; }
             public Amazon.CodeDeploy.DeploymentType DeploymentStyleType { get; set; }
             public List<System.String> Ec2DeploymentOptions_AutoScalingGroupProcessesToSuspend { get; set; }

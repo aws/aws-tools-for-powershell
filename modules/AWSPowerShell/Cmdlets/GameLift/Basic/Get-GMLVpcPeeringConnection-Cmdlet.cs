@@ -47,7 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLVpcPeeringConnection")]
     [OutputType("Amazon.GameLift.Model.VpcPeeringConnection")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeVpcPeeringConnections API operation.", Operation = new[] {"DescribeVpcPeeringConnections"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeVpcPeeringConnectionsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeVpcPeeringConnections API operation.", Operation = new[] {"DescribeVpcPeeringConnections"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeVpcPeeringConnectionsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.VpcPeeringConnection or Amazon.GameLift.Model.DescribeVpcPeeringConnectionsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.VpcPeeringConnection objects.",
         "The service call response (type Amazon.GameLift.Model.DescribeVpcPeeringConnectionsResponse) can be returned by specifying '-Select *'."
@@ -154,7 +154,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeVpcPeeringConnectionsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeVpcPeeringConnectionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeVpcPeeringConnections");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeVpcPeeringConnections");
             try
             {
                 return client.DescribeVpcPeeringConnectionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

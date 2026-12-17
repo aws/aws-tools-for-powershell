@@ -105,6 +105,31 @@ $CCAS_Completers = {
             break
         }
 
+        # Amazon.ConnectCases.IdentifierType
+        {
+            ($_ -eq "Get-CCASCase/IdentifierType") -Or
+            ($_ -eq "Get-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Get-CCASTemplate/IdentifierType") -Or
+            ($_ -eq "New-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Remove-CCASCase/IdentifierType") -Or
+            ($_ -eq "Remove-CCASCaseRule/IdentifierType") -Or
+            ($_ -eq "Remove-CCASField/IdentifierType") -Or
+            ($_ -eq "Remove-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Remove-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Remove-CCASTemplate/IdentifierType") -Or
+            ($_ -eq "Search-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Update-CCASCase/IdentifierType") -Or
+            ($_ -eq "Update-CCASCaseRule/IdentifierType") -Or
+            ($_ -eq "Update-CCASField/IdentifierType") -Or
+            ($_ -eq "Update-CCASLayout/IdentifierType") -Or
+            ($_ -eq "Update-CCASRelatedItem/IdentifierType") -Or
+            ($_ -eq "Update-CCASTemplate/IdentifierType")
+        }
+        {
+            $v = "ID","NAME"
+            break
+        }
+
         # Amazon.ConnectCases.RelatedItemType
         "New-CCASRelatedItem/Type"
         {
@@ -145,6 +170,7 @@ $CCAS_map = @{
     "Content_Comment_ContentType"=@("New-CCASRelatedItemBatch","Update-CCASRelatedItem")
     "Content_Sla_SlaInputConfiguration_Type"=@("New-CCASRelatedItemBatch")
     "EventBridge_IncludedData_CaseData_AutoIncludeField"=@("Write-CCASCaseEventConfiguration")
+    "IdentifierType"=@("Get-CCASCase","Get-CCASLayout","Get-CCASTemplate","New-CCASRelatedItem","Remove-CCASCase","Remove-CCASCaseRule","Remove-CCASField","Remove-CCASLayout","Remove-CCASRelatedItem","Remove-CCASTemplate","Search-CCASRelatedItem","Update-CCASCase","Update-CCASCaseRule","Update-CCASField","Update-CCASLayout","Update-CCASRelatedItem","Update-CCASTemplate")
     "SlaInputConfiguration_Type"=@("New-CCASRelatedItem")
     "Status"=@("New-CCASTemplate","Update-CCASTemplate")
     "Type"=@("New-CCASField","New-CCASRelatedItem")

@@ -70,7 +70,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Start", "GMLMatchBackfill", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.MatchmakingTicket")]
-    [AWSCmdlet("Calls the Amazon GameLift Service StartMatchBackfill API operation.", Operation = new[] {"StartMatchBackfill"}, SelectReturnType = typeof(Amazon.GameLift.Model.StartMatchBackfillResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift StartMatchBackfill API operation.", Operation = new[] {"StartMatchBackfill"}, SelectReturnType = typeof(Amazon.GameLift.Model.StartMatchBackfillResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.MatchmakingTicket or Amazon.GameLift.Model.StartMatchBackfillResponse",
         "This cmdlet returns an Amazon.GameLift.Model.MatchmakingTicket object.",
         "The service call response (type Amazon.GameLift.Model.StartMatchBackfillResponse) can be returned by specifying '-Select *'."
@@ -290,7 +290,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.StartMatchBackfillResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.StartMatchBackfillRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "StartMatchBackfill");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "StartMatchBackfill");
             try
             {
                 return client.StartMatchBackfillAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

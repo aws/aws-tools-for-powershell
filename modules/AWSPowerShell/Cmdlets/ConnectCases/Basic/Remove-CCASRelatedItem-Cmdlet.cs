@@ -88,6 +88,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String DomainId { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter RelatedItemId
         /// <summary>
         /// <para>
@@ -164,6 +176,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter DomainId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             context.RelatedItemId = this.RelatedItemId;
             #if MODULAR
             if (this.RelatedItemId == null && ParameterWasBound(nameof(this.RelatedItemId)))
@@ -194,6 +207,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.DomainId != null)
             {
                 request.DomainId = cmdletContext.DomainId;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             if (cmdletContext.RelatedItemId != null)
             {
@@ -256,6 +273,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         {
             public System.String CaseId { get; set; }
             public System.String DomainId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String RelatedItemId { get; set; }
             public System.Func<Amazon.ConnectCases.Model.DeleteRelatedItemResponse, RemoveCCASRelatedItemCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => null;

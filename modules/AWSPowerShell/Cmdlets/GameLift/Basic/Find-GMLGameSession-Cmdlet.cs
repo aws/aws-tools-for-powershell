@@ -107,7 +107,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Find", "GMLGameSession")]
     [OutputType("Amazon.GameLift.Model.GameSession")]
-    [AWSCmdlet("Calls the Amazon GameLift Service SearchGameSessions API operation.", Operation = new[] {"SearchGameSessions"}, SelectReturnType = typeof(Amazon.GameLift.Model.SearchGameSessionsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift SearchGameSessions API operation.", Operation = new[] {"SearchGameSessions"}, SelectReturnType = typeof(Amazon.GameLift.Model.SearchGameSessionsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameSession or Amazon.GameLift.Model.SearchGameSessionsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.GameSession objects.",
         "The service call response (type Amazon.GameLift.Model.SearchGameSessionsResponse) can be returned by specifying '-Select *'."
@@ -490,7 +490,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.SearchGameSessionsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.SearchGameSessionsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "SearchGameSessions");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "SearchGameSessions");
             try
             {
                 return client.SearchGameSessionsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

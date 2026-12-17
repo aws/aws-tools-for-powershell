@@ -61,7 +61,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Register", "GMLCompute", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.GameLift.Model.Compute")]
-    [AWSCmdlet("Calls the Amazon GameLift Service RegisterCompute API operation.", Operation = new[] {"RegisterCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.RegisterComputeResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift RegisterCompute API operation.", Operation = new[] {"RegisterCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.RegisterComputeResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.Compute or Amazon.GameLift.Model.RegisterComputeResponse",
         "This cmdlet returns an Amazon.GameLift.Model.Compute object.",
         "The service call response (type Amazon.GameLift.Model.RegisterComputeResponse) can be returned by specifying '-Select *'."
@@ -290,7 +290,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.RegisterComputeResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.RegisterComputeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "RegisterCompute");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "RegisterCompute");
             try
             {
                 return client.RegisterComputeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

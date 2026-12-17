@@ -57,12 +57,15 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </para><ul><li><para>
     /// For a managed EC2 fleet, this operation returns information about the EC2 instance.
     /// </para></li><li><para>
+    /// For a managed container fleet, this operation returns information about the container
+    /// group and the instance it's running on.
+    /// </para></li><li><para>
     /// For an Anywhere fleet, this operation returns information about the registered compute.
     /// </para></li></ul>
     /// </summary>
     [Cmdlet("Get", "GMLCompute")]
     [OutputType("Amazon.GameLift.Model.Compute")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DescribeCompute API operation.", Operation = new[] {"DescribeCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeComputeResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DescribeCompute API operation.", Operation = new[] {"DescribeCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.DescribeComputeResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.Compute or Amazon.GameLift.Model.DescribeComputeResponse",
         "This cmdlet returns an Amazon.GameLift.Model.Compute object.",
         "The service call response (type Amazon.GameLift.Model.DescribeComputeResponse) can be returned by specifying '-Select *'."
@@ -213,7 +216,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DescribeComputeResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DescribeComputeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DescribeCompute");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DescribeCompute");
             try
             {
                 return client.DescribeComputeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

@@ -41,7 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Remove", "GMLMatchmakingConfiguration", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeleteMatchmakingConfiguration API operation.", Operation = new[] {"DeleteMatchmakingConfiguration"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteMatchmakingConfigurationResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeleteMatchmakingConfiguration API operation.", Operation = new[] {"DeleteMatchmakingConfiguration"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeleteMatchmakingConfigurationResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeleteMatchmakingConfigurationResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeleteMatchmakingConfigurationResponse) be returned by specifying '-Select *'."
@@ -177,7 +177,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeleteMatchmakingConfigurationResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeleteMatchmakingConfigurationRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeleteMatchmakingConfiguration");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeleteMatchmakingConfiguration");
             try
             {
                 return client.DeleteMatchmakingConfigurationAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

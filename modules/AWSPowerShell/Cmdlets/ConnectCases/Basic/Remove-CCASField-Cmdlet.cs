@@ -113,6 +113,18 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String FieldId { get; set; }
         #endregion
         
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>fieldId</c>. To identify the field by its name, set this
+        /// to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
         #region Parameter Select
         /// <summary>
         /// Use the -Select parameter to control the cmdlet output. The cmdlet doesn't have a return value by default.
@@ -172,6 +184,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter FieldId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.IdentifierType = this.IdentifierType;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -195,6 +208,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.FieldId != null)
             {
                 request.FieldId = cmdletContext.FieldId;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             
             CmdletOutput output;
@@ -253,6 +270,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         {
             public System.String DomainId { get; set; }
             public System.String FieldId { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.Func<Amazon.ConnectCases.Model.DeleteFieldResponse, RemoveCCASFieldCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => null;
         }

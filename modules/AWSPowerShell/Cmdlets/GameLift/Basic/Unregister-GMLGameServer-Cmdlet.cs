@@ -46,7 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Unregister", "GMLGameServer", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("None")]
-    [AWSCmdlet("Calls the Amazon GameLift Service DeregisterGameServer API operation.", Operation = new[] {"DeregisterGameServer"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeregisterGameServerResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift DeregisterGameServer API operation.", Operation = new[] {"DeregisterGameServer"}, SelectReturnType = typeof(Amazon.GameLift.Model.DeregisterGameServerResponse))]
     [AWSCmdletOutput("None or Amazon.GameLift.Model.DeregisterGameServerResponse",
         "This cmdlet does not generate any output." +
         "The service response (type Amazon.GameLift.Model.DeregisterGameServerResponse) be returned by specifying '-Select *'."
@@ -209,7 +209,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.DeregisterGameServerResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.DeregisterGameServerRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "DeregisterGameServer");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "DeregisterGameServer");
             try
             {
                 return client.DeregisterGameServerAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

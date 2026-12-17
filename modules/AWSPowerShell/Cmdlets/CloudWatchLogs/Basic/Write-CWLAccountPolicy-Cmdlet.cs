@@ -75,7 +75,10 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// and <c>logs:PutAccountPolicy</c> permissions.
     /// </para></li><li><para>
     /// To create a subscription filter policy, you must have the <c>logs:PutSubscriptionFilter</c>
-    /// and <c>logs:PutAccountPolicy</c> permissions.
+    /// and <c>logs:PutAccountPolicy</c> permissions. For a policy that delivers to an OpenTelemetry
+    /// Protocol (OTLP) endpoint, you must also have <c>secretsmanager:GetSecretValue</c>
+    /// permission on the secret that the policy references. You must also have <c>kms:Decrypt</c>
+    /// permission on its key. If you can't read the secret, the request fails with <c>AccessDeniedException</c>.
     /// </para></li><li><para>
     /// To create a transformer policy, you must have the <c>logs:PutTransformer</c> and <c>logs:PutAccountPolicy</c>
     /// permissions.
@@ -132,10 +135,11 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// in either policy is masked.
     /// </para><para><b>Subscription filter policy</b></para><para>
     /// A subscription filter policy sets up a real-time feed of log events from CloudWatch
-    /// Logs to other Amazon Web Services services. Account-level subscription filter policies
-    /// apply to both existing log groups and log groups that are created later in this account.
-    /// Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events
-    /// are sent to the receiving service, they are Base64 encoded and compressed with the
+    /// Logs to other Amazon Web Services services or to an OTLP endpoint. Account-level subscription
+    /// filter policies apply to both existing log groups and log groups that are created
+    /// later in this account. CloudWatch Logs Base64 encodes log events and compresses them
+    /// with the GZIP format before it sends them to an Amazon Web Services destination. For
+    /// an OTLP endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the
     /// GZIP format.
     /// </para><para>
     /// The following destinations are supported for subscription filters:
@@ -152,11 +156,15 @@ namespace Amazon.PowerShell.Cmdlets.CWL
     /// A logical destination in a different account created with <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html">PutDestination</a>,
     /// for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical
     /// destinations.
+    /// </para></li><li><para>
+    /// An HTTPS endpoint that accepts OTLP data, such as a third-party observability platform.
+    /// Specify it with <c>OtlpDestination</c> instead of <c>DestinationArn</c>.
     /// </para></li></ul><para>
     /// Each account can have one account-level subscription filter policy per Region. If
     /// you are updating an existing filter, you must specify the correct name in <c>PolicyName</c>.
     /// To perform a <c>PutAccountPolicy</c> subscription filter operation for any destination
-    /// except a Lambda function, you must also have the <c>iam:PassRole</c> permission.
+    /// except a Lambda function or an OTLP endpoint, you must also have the <c>iam:PassRole</c>
+    /// permission.
     /// </para><para><b>Transformer policy</b></para><para>
     /// Creates or updates a <i>log transformer policy</i> for your account. You use log transformers
     /// to transform log events into a different format, making them easier for you to process
@@ -390,19 +398,33 @@ namespace Amazon.PowerShell.Cmdlets.CWL
         /// {}</c> object must be empty.</para></li></ul><para>For an example data protection policy, see the <b>Examples</b> section on this page.</para><important><para>The contents of the two <c>DataIdentifer</c> arrays must match exactly.</para></important><para>In addition to the two JSON blocks, the <c>policyDocument</c> can also include <c>Name</c>,
         /// <c>Description</c>, and <c>Version</c> fields. The <c>Name</c> is different than the
         /// operation's <c>policyName</c> parameter, and is used as a dimension when CloudWatch
-        /// Logs reports audit findings metrics to CloudWatch.</para><para>The JSON specified in <c>policyDocument</c> can be up to 30,720 characters long.</para><para><b>Subscription filter policy</b></para><para>A subscription filter policy can include the following attributes in a JSON block:</para><ul><li><para><b>DestinationArn</b> The ARN of the destination to deliver log events to. Supported
-        /// destinations are:</para><ul><li><para>An Kinesis Data Streams data stream in the same account as the subscription policy,
+        /// Logs reports audit findings metrics to CloudWatch.</para><para>The JSON specified in <c>policyDocument</c> can be up to 30,720 characters long.</para><para><b>Subscription filter policy</b></para><para>A subscription filter policy can include the following attributes in a JSON block:</para><ul><li><para><b>DestinationArn</b> The ARN of the destination to deliver log events to. Specify
+        /// either <c>DestinationArn</c> or <c>OtlpDestination</c>, not both. Supported destinations
+        /// are:</para><ul><li><para>An Kinesis Data Streams data stream in the same account as the subscription policy,
         /// for same-account delivery.</para></li><li><para>An Firehose data stream in the same account as the subscription policy, for same-account
         /// delivery.</para></li><li><para>A Lambda function in the same account as the subscription policy, for same-account
         /// delivery.</para></li><li><para>A logical destination in a different account created with <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html">PutDestination</a>,
         /// for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical
         /// destinations.</para></li></ul></li><li><para><b>RoleArn</b> The ARN of an IAM role that grants CloudWatch Logs permissions to
         /// deliver ingested log events to the destination stream. You don't need to provide the
-        /// ARN when you are working with a logical destination for cross-account delivery.</para></li><li><para><b>FilterPattern</b> A filter pattern for subscribing to a filtered stream of log
+        /// ARN when you are working with a logical destination for cross-account delivery. Don't
+        /// specify <c>RoleArn</c> with <c>OtlpDestination</c>.</para></li><li><para><b>OtlpDestination</b> The OTLP endpoint to deliver log events to, instead of <c>DestinationArn</c>.
+        /// It takes the same fields as <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html">OtlpDestinationConfiguration</a>,
+        /// with names that start with an uppercase letter:</para><ul><li><para><c>Endpoint</c>, <c>LogsEndpoint</c>, and <c>TracesEndpoint</c>.</para></li><li><para><c>MaxPayloadSizeInBytes</c>.</para></li><li><para><c>Headers</c>. The keys are header names, which you specify as you want them sent.</para></li><li><para><c>Authentication</c>, with exactly one of <c>ApiKey</c> (with <c>HeaderName</c>
+        /// and <c>SecretArn</c>), <c>BearerToken</c> (with <c>SecretArn</c>), or <c>HttpBasic</c>
+        /// (with <c>Username</c> and <c>SecretArn</c>).</para></li></ul><para>The same rules apply as for <c>otlpDestination</c> in <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html">PutSubscriptionFilter</a>.
+        /// The secret and its key must allow CloudWatch Logs to read them, as described in <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html">HttpAuthentication</a>.
+        /// Before it creates the policy, CloudWatch Logs validates the configuration, checks
+        /// that both you and CloudWatch Logs can read the secret, and sends a test request to
+        /// each endpoint. The policy is created only if all checks succeed.</para></li><li><para><b>FilterPattern</b> A filter pattern for subscribing to a filtered stream of log
         /// events.</para></li><li><para><b>Distribution</b> The method used to distribute log data to the destination. By
         /// default, log data is grouped by log stream, but the grouping can be set to <c>Random</c>
         /// for a more even distribution. This property is only applicable when the destination
-        /// is an Kinesis Data Streams data stream.</para></li></ul><para><b>Transformer policy</b></para><para>A transformer policy must include one JSON block with the array of processors and
+        /// is an Kinesis Data Streams data stream.</para></li><li><para><b>FieldSelectionCriteria</b> To send only some signals to an OTLP endpoint, test
+        /// <c>@data_format</c> in this field. For example, <c>@data_format = "AWS-OTEL-TRACE-V1"</c>
+        /// sends only spans. If you specify only a <c>LogsEndpoint</c> or only a <c>TracesEndpoint</c>,
+        /// this field is required and must exclude the signal that has no endpoint. <c>EmitSystemFields</c>
+        /// can't be used with <c>OtlpDestination</c>.</para></li></ul><para><b>Transformer policy</b></para><para>A transformer policy must include one JSON block with the array of processors and
         /// their configurations. For more information about available processors, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>. </para><para><b>Field index policy</b></para><para>A field index filter policy can include the following attribute in a JSON block:</para><ul><li><para><b>Fields</b> The array of field indexes to create.</para></li><li><para><b>FieldsV2</b> The object of field indexes to create along with it's type.</para></li></ul><para>It must contain at least one field index.</para><para>The following is an example of an index policy document that creates indexes with
         /// different types.</para><para><c>"policyDocument": "{ \"Fields\": [ \"TransactionId\" ], \"FieldsV2\": {\"RequestId\":

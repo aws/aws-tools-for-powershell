@@ -41,6 +41,9 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </para></li><li><para>
     /// Retrieve a list of all computes in a specific fleet location. Specify a fleet ID and
     /// location.
+    /// </para></li><li><para>
+    /// Retrieve a list of managed container fleets based on compute status. Specify a fleet
+    /// ID, status, and (optionally) location.
     /// </para></li></ul><para><b>Results</b></para><para>
     /// If successful, this operation returns information on a set of computes. Depending
     /// on the type of fleet, the result includes the following information: 
@@ -51,11 +54,15 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// For an Anywhere fleet (compute type <c>ANYWHERE</c>), this operation returns compute
     /// names and details from when the compute was registered with <c>RegisterCompute</c>.
     /// This includes <c>GameLiftServiceSdkEndpoint</c> or <c>GameLiftAgentEndpoint</c>.
+    /// </para></li><li><para>
+    /// For a managed container fleet, this operation returns information about the fleet's
+    /// container groups and the instances they're running on. Compute names refer to game
+    /// server container groups, which can include multiple containers.
     /// </para></li></ul><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "GMLComputeList")]
     [OutputType("Amazon.GameLift.Model.Compute")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ListCompute API operation.", Operation = new[] {"ListCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListComputeResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ListCompute API operation.", Operation = new[] {"ListCompute"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListComputeResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.Compute or Amazon.GameLift.Model.ListComputeResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.Compute objects.",
         "The service call response (type Amazon.GameLift.Model.ListComputeResponse) can be returned by specifying '-Select *'."
@@ -296,7 +303,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ListComputeResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ListComputeRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ListCompute");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ListCompute");
             try
             {
                 return client.ListComputeAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

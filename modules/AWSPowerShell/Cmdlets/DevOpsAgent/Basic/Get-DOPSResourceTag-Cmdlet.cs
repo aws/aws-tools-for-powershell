@@ -30,7 +30,7 @@ using Amazon.DevOpsAgent.Model;
 namespace Amazon.PowerShell.Cmdlets.DOPS
 {
     /// <summary>
-    /// Lists tags for the specified AWS DevOps Agent resource.
+    /// Lists tags for the specified AWS Ops Agent resource.
     /// </summary>
     [Cmdlet("Get", "DOPSResourceTag")]
     [OutputType("System.String")]

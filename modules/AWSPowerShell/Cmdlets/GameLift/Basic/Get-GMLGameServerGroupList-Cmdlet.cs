@@ -39,7 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
     /// </summary>
     [Cmdlet("Get", "GMLGameServerGroupList")]
     [OutputType("Amazon.GameLift.Model.GameServerGroup")]
-    [AWSCmdlet("Calls the Amazon GameLift Service ListGameServerGroups API operation.", Operation = new[] {"ListGameServerGroups"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListGameServerGroupsResponse))]
+    [AWSCmdlet("Calls the Amazon GameLift ListGameServerGroups API operation.", Operation = new[] {"ListGameServerGroups"}, SelectReturnType = typeof(Amazon.GameLift.Model.ListGameServerGroupsResponse))]
     [AWSCmdletOutput("Amazon.GameLift.Model.GameServerGroup or Amazon.GameLift.Model.ListGameServerGroupsResponse",
         "This cmdlet returns a collection of Amazon.GameLift.Model.GameServerGroup objects.",
         "The service call response (type Amazon.GameLift.Model.ListGameServerGroupsResponse) can be returned by specifying '-Select *'."
@@ -198,7 +198,7 @@ namespace Amazon.PowerShell.Cmdlets.GML
         
         private Amazon.GameLift.Model.ListGameServerGroupsResponse CallAWSServiceOperation(IAmazonGameLift client, Amazon.GameLift.Model.ListGameServerGroupsRequest request)
         {
-            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift Service", "ListGameServerGroups");
+            Utils.Common.WriteVerboseEndpointMessage(this, client.Config, "Amazon GameLift", "ListGameServerGroups");
             try
             {
                 return client.ListGameServerGroupsAsync(request, _cancellationTokenSource.Token).GetAwaiter().GetResult();

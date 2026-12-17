@@ -37,6 +37,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
     /// Updates the values of fields on a case. Fields to be updated are received as an array
     /// of id/value pairs identical to the <c>CreateCase</c> input.
     /// </para><para>
+    /// You can also update the title, status, and customer profile of the case through the
+    /// top-level <c>title</c>, <c>status</c>, and <c>customerId</c> parameters. Don't set
+    /// the same value both at the top level and in <c>fields</c>.
+    /// </para><para>
     /// If the case is the secondary case of a merge that is running, the request fails with
     /// a <c>ConflictException</c>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.
     /// </para><para>
@@ -84,6 +88,17 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         public System.String PerformedBy_CustomEntity { get; set; }
         #endregion
         
+        #region Parameter CustomerId
+        /// <summary>
+        /// <para>
+        /// <para>The ARN of the customer profile to associate with the case. You can set it here or
+        /// as the <c>customer_id</c> field in <c>fields</c>, but not both.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CustomerId { get; set; }
+        #endregion
+        
         #region Parameter DomainId
         /// <summary>
         /// <para>
@@ -105,7 +120,8 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         /// <summary>
         /// <para>
         /// <para>An array of objects with <c>fieldId</c> (matching ListFields/DescribeField) and value
-        /// union data, structured identical to <c>CreateCase</c>.</para><para />
+        /// union data, structured identical to <c>CreateCase</c>. You can omit this list when
+        /// you update only the top-level <c>title</c>, <c>status</c>, or <c>customerId</c> parameters.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -113,16 +129,43 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyCollection]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         [Alias("Fields")]
         public Amazon.ConnectCases.Model.FieldValue[] Field { get; set; }
+        #endregion
+        
+        #region Parameter IdentifierType
+        /// <summary>
+        /// <para>
+        /// <para>Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.ConnectCases.IdentifierType")]
+        public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
+        #endregion
+        
+        #region Parameter Status
+        /// <summary>
+        /// <para>
+        /// <para>The new status of the case. You can set the status here or as the <c>status</c> field
+        /// in <c>fields</c>, but not both.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Status { get; set; }
+        #endregion
+        
+        #region Parameter Title
+        /// <summary>
+        /// <para>
+        /// <para>The new title of the case. You can set the title here or as the <c>title</c> field
+        /// in <c>fields</c>, but not both.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Title { get; set; }
         #endregion
         
         #region Parameter PerformedBy_UserArn
@@ -187,6 +230,7 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
                 WriteWarning("You are passing $null as a value for parameter CaseId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.CustomerId = this.CustomerId;
             context.DomainId = this.DomainId;
             #if MODULAR
             if (this.DomainId == null && ParameterWasBound(nameof(this.DomainId)))
@@ -198,14 +242,11 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 context.Field = new List<Amazon.ConnectCases.Model.FieldValue>(this.Field);
             }
-            #if MODULAR
-            if (this.Field == null && ParameterWasBound(nameof(this.Field)))
-            {
-                WriteWarning("You are passing $null as a value for parameter Field which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
+            context.IdentifierType = this.IdentifierType;
             context.PerformedBy_CustomEntity = this.PerformedBy_CustomEntity;
             context.PerformedBy_UserArn = this.PerformedBy_UserArn;
+            context.Status = this.Status;
+            context.Title = this.Title;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -226,6 +267,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             {
                 request.CaseId = cmdletContext.CaseId;
             }
+            if (cmdletContext.CustomerId != null)
+            {
+                request.CustomerId = cmdletContext.CustomerId;
+            }
             if (cmdletContext.DomainId != null)
             {
                 request.DomainId = cmdletContext.DomainId;
@@ -233,6 +278,10 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (cmdletContext.Field != null)
             {
                 request.Fields = cmdletContext.Field;
+            }
+            if (cmdletContext.IdentifierType != null)
+            {
+                request.IdentifierType = cmdletContext.IdentifierType;
             }
             
              // populate PerformedBy
@@ -262,6 +311,14 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
             if (requestPerformedByIsNull)
             {
                 request.PerformedBy = null;
+            }
+            if (cmdletContext.Status != null)
+            {
+                request.Status = cmdletContext.Status;
+            }
+            if (cmdletContext.Title != null)
+            {
+                request.Title = cmdletContext.Title;
             }
             
             CmdletOutput output;
@@ -319,10 +376,14 @@ namespace Amazon.PowerShell.Cmdlets.CCAS
         internal partial class CmdletContext : ExecutorContext
         {
             public System.String CaseId { get; set; }
+            public System.String CustomerId { get; set; }
             public System.String DomainId { get; set; }
             public List<Amazon.ConnectCases.Model.FieldValue> Field { get; set; }
+            public Amazon.ConnectCases.IdentifierType IdentifierType { get; set; }
             public System.String PerformedBy_CustomEntity { get; set; }
             public System.String PerformedBy_UserArn { get; set; }
+            public System.String Status { get; set; }
+            public System.String Title { get; set; }
             public System.Func<Amazon.ConnectCases.Model.UpdateCaseResponse, UpdateCCASCaseCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => null;
         }

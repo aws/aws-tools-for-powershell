@@ -1,4 +1,37 @@
-﻿### 5.0.359 (2026-12-16 20:04Z)
+﻿### 5.0.360 (2026-12-17 20:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.26.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Aurora DSQL
+    * Modified cmdlet New-DSQLCluster: added parameter MultiRegionProperties_MultiRegionEnabled.
+    * Modified cmdlet Update-DSQLCluster: added parameter MultiRegionProperties_MultiRegionEnabled.
+  * Amazon Connect Cases
+    * Modified cmdlet Get-CCASCase: added parameter IdentifierType.
+    * Modified cmdlet Get-CCASLayout: added parameter IdentifierType.
+    * Modified cmdlet Get-CCASTemplate: added parameter IdentifierType.
+    * Modified cmdlet New-CCASCase: added parameters CustomerId, Status, TemplateName and Title.
+    * Modified cmdlet New-CCASRelatedItem: added parameters Content_Sla_SlaInputConfiguration_FieldName and IdentifierType.
+    * Modified cmdlet New-CCASRelatedItemBatch: added parameter Content_Sla_SlaInputConfiguration_FieldName.
+    * Modified cmdlet New-CCASTemplate: added parameter LayoutConfiguration_DefaultLayoutName.
+    * Modified cmdlet Remove-CCASCase: added parameter IdentifierType.
+    * Modified cmdlet Remove-CCASCaseRule: added parameter IdentifierType.
+    * Modified cmdlet Remove-CCASField: added parameter IdentifierType.
+    * Modified cmdlet Remove-CCASLayout: added parameter IdentifierType.
+    * Modified cmdlet Remove-CCASRelatedItem: added parameter IdentifierType.
+    * Modified cmdlet Remove-CCASTemplate: added parameter IdentifierType.
+    * Modified cmdlet Search-CCASRelatedItem: added parameter IdentifierType.
+    * Modified cmdlet Update-CCASCase: added parameters CustomerId, IdentifierType, Status and Title.
+    * Modified cmdlet Update-CCASCaseRule: added parameter IdentifierType.
+    * Modified cmdlet Update-CCASField: added parameter IdentifierType.
+    * Modified cmdlet Update-CCASLayout: added parameter IdentifierType.
+    * Modified cmdlet Update-CCASRelatedItem: added parameter IdentifierType.
+    * Modified cmdlet Update-CCASTemplate: added parameters IdentifierType and LayoutConfiguration_DefaultLayoutName.
+  * AWS CodeDeploy
+    * Modified cmdlet New-CDDeployment: added parameter Priority.
+    * Modified cmdlet New-CDDeploymentGroup: added parameter DeploymentQueue_Status.
+    * Modified cmdlet Update-CDDeploymentGroup: added parameter DeploymentQueue_Status.
+  * IAM Toolbox
+    * Added cmdlet Test-IAMTBRequestAuthorizationPolicy leveraging the TestRequestAuthorizationPolicies service API.
+
+### 5.0.359 (2026-12-16 20:04Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.25.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Bedrock AgentCore Control
     * Modified cmdlet New-BACCOauth2CredentialProvider: added parameter Oauth2ProviderConfigInput_CustomOauth2ProviderConfig_TokenRefreshConfig_RefreshBeforeExpirySecond.
