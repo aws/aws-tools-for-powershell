@@ -31,12 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
 {
     /// <summary>
     /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
-    /// To get the next page, use <c>NextToken</c>.
-    /// 
-    ///  <note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// To get the next page, use <c>NextToken</c>.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SMModelMonitorExecutionList")]
     [OutputType("Amazon.SageMaker.Model.ModelMonitorExecutionSummary")]

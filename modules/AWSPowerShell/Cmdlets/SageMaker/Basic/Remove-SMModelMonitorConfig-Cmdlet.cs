@@ -34,11 +34,6 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
     /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
     /// completes. The response is empty.
-    /// 
-    ///  <note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note>
     /// </summary>
     [Cmdlet("Remove", "SMModelMonitorConfig", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

@@ -34,12 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
     /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
     /// target can have more than one configuration, so the response includes every configuration
-    /// that is attached to the target that you specify.
-    /// 
-    ///  <note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// that is attached to the target that you specify.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "SMModelMonitorConfigList")]
     [OutputType("Amazon.SageMaker.Model.ModelMonitorConfigSummary")]

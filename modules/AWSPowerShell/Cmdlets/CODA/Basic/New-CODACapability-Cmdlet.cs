@@ -60,8 +60,8 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         #region Parameter Description
         /// <summary>
         /// <para>
-        /// <para>A description of the capability, shown to the customer in each delegation that includes
-        /// the capability.</para>
+        /// <para>A description of the capability. In a delegation that includes the capability, it
+        /// is returned only to the service provider that created the delegation.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

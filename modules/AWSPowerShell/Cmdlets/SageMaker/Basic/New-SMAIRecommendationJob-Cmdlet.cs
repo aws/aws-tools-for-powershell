@@ -53,8 +53,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// <para>
         /// <para>The most accelerator devices a recommended deployment may use, per instance type.
         /// Each instance type may appear at most once and, when <c>InstanceTypes</c> is set,
-        /// must be one of them. An instance type with no entry has no limit. Absent means no
-        /// limit.</para><para />
+        /// must be one of them. On a cluster job it must be the instance type <c>ClusterConfig.ComputeAllowance.NodeLimits</c>
+        /// selects. An instance type with no entry has no limit. Absent means no limit.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -112,6 +112,17 @@ namespace Amazon.PowerShell.Cmdlets.SM
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.SageMaker.AICapacityReservationPreference")]
         public Amazon.SageMaker.AICapacityReservationPreference ComputeSpec_CapacityReservationConfig_CapacityReservationPreference { get; set; }
+        #endregion
+        
+        #region Parameter ComputeSpec_ClusterConfig_ClusterArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the HyperPod cluster. The cluster must be in the
+        /// same Amazon Web Services Region as the job.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ComputeSpec_ClusterConfig_ClusterArn { get; set; }
         #endregion
         
         #region Parameter PerformanceTarget_Constraint
@@ -245,6 +256,36 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.String OutputConfig_ModelPackageGroupIdentifier { get; set; }
         #endregion
         
+        #region Parameter ComputeSpec_ClusterConfig_Namespace
+        /// <summary>
+        /// <para>
+        /// <para>The Kubernetes namespace that candidate deployments are created in. If the cluster
+        /// uses HyperPod task governance, specify the team's namespace. System namespaces, such
+        /// as <c>default</c> and any namespace that starts with <c>kube-</c>, aren't allowed.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ComputeSpec_ClusterConfig_Namespace { get; set; }
+        #endregion
+        
+        #region Parameter ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit
+        /// <summary>
+        /// <para>
+        /// <para>The instance type of the nodes that the job adds to the cluster for its benchmarks,
+        /// and the maximum number of them it can use at one time. Specify one entry. The limit
+        /// is a maximum, not a reservation.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimits")]
+        public Amazon.SageMaker.Model.AIRecommendationNodeLimit[] ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit { get; set; }
+        #endregion
+        
         #region Parameter OptimizeModel
         /// <summary>
         /// <para>
@@ -261,11 +302,39 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.Boolean? OptimizeModel { get; set; }
         #endregion
         
+        #region Parameter ComputeSpec_ClusterConfig_PriorityClassName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the Kueue workload priority class that candidate deployments are admitted
+        /// at under HyperPod task governance. If the job runs without task governance, SageMaker
+        /// AI refuses a job that specifies it. The class must exist on the cluster and have a
+        /// value of 0 or less. Otherwise, SageMaker AI refuses the job. If you omit it, candidates
+        /// are admitted at priority 0. Kueue can preempt other workloads to admit a candidate,
+        /// as the team's queue allows.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ComputeSpec_ClusterConfig_PriorityClassName { get; set; }
+        #endregion
+        
+        #region Parameter ComputeSpec_ClusterConfig_QueueName
+        /// <summary>
+        /// <para>
+        /// <para>The name of the Kueue local queue that candidate deployments are admitted through
+        /// under HyperPod task governance. If you omit it and the namespace is a team's namespace,
+        /// SageMaker AI uses that team's local queue. If you omit it and the namespace isn't
+        /// a team's namespace, the job runs without task governance.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ComputeSpec_ClusterConfig_QueueName { get; set; }
+        #endregion
+        
         #region Parameter RoleArn
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to
-        /// perform tasks on your behalf.</para>
+        /// perform tasks on your behalf. You must use a role in your account.</para>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -405,6 +474,14 @@ namespace Amazon.PowerShell.Cmdlets.SM
             {
                 context.ComputeSpec_CapacityReservationConfig_MlReservationArn = new List<System.String>(this.ComputeSpec_CapacityReservationConfig_MlReservationArn);
             }
+            context.ComputeSpec_ClusterConfig_ClusterArn = this.ComputeSpec_ClusterConfig_ClusterArn;
+            if (this.ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit != null)
+            {
+                context.ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit = new List<Amazon.SageMaker.Model.AIRecommendationNodeLimit>(this.ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit);
+            }
+            context.ComputeSpec_ClusterConfig_Namespace = this.ComputeSpec_ClusterConfig_Namespace;
+            context.ComputeSpec_ClusterConfig_PriorityClassName = this.ComputeSpec_ClusterConfig_PriorityClassName;
+            context.ComputeSpec_ClusterConfig_QueueName = this.ComputeSpec_ClusterConfig_QueueName;
             if (this.ComputeSpec_InstanceType != null)
             {
                 context.ComputeSpec_InstanceType = new List<System.String>(this.ComputeSpec_InstanceType);
@@ -567,6 +644,86 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (requestComputeSpec_computeSpec_CapacityReservationConfig != null)
             {
                 request.ComputeSpec.CapacityReservationConfig = requestComputeSpec_computeSpec_CapacityReservationConfig;
+                requestComputeSpecIsNull = false;
+            }
+            Amazon.SageMaker.Model.AIRecommendationClusterConfig requestComputeSpec_computeSpec_ClusterConfig = null;
+            
+             // populate ClusterConfig
+            var requestComputeSpec_computeSpec_ClusterConfigIsNull = true;
+            requestComputeSpec_computeSpec_ClusterConfig = new Amazon.SageMaker.Model.AIRecommendationClusterConfig();
+            System.String requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ClusterArn = null;
+            if (cmdletContext.ComputeSpec_ClusterConfig_ClusterArn != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ClusterArn = cmdletContext.ComputeSpec_ClusterConfig_ClusterArn;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ClusterArn != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig.ClusterArn = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ClusterArn;
+                requestComputeSpec_computeSpec_ClusterConfigIsNull = false;
+            }
+            System.String requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_Namespace = null;
+            if (cmdletContext.ComputeSpec_ClusterConfig_Namespace != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_Namespace = cmdletContext.ComputeSpec_ClusterConfig_Namespace;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_Namespace != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig.Namespace = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_Namespace;
+                requestComputeSpec_computeSpec_ClusterConfigIsNull = false;
+            }
+            System.String requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_PriorityClassName = null;
+            if (cmdletContext.ComputeSpec_ClusterConfig_PriorityClassName != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_PriorityClassName = cmdletContext.ComputeSpec_ClusterConfig_PriorityClassName;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_PriorityClassName != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig.PriorityClassName = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_PriorityClassName;
+                requestComputeSpec_computeSpec_ClusterConfigIsNull = false;
+            }
+            System.String requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_QueueName = null;
+            if (cmdletContext.ComputeSpec_ClusterConfig_QueueName != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_QueueName = cmdletContext.ComputeSpec_ClusterConfig_QueueName;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_QueueName != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig.QueueName = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_QueueName;
+                requestComputeSpec_computeSpec_ClusterConfigIsNull = false;
+            }
+            Amazon.SageMaker.Model.AIRecommendationComputeAllowance requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance = null;
+            
+             // populate ComputeAllowance
+            var requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowanceIsNull = true;
+            requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance = new Amazon.SageMaker.Model.AIRecommendationComputeAllowance();
+            List<Amazon.SageMaker.Model.AIRecommendationNodeLimit> requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance_computeSpec_ClusterConfig_ComputeAllowance_NodeLimit = null;
+            if (cmdletContext.ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance_computeSpec_ClusterConfig_ComputeAllowance_NodeLimit = cmdletContext.ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance_computeSpec_ClusterConfig_ComputeAllowance_NodeLimit != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance.NodeLimits = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance_computeSpec_ClusterConfig_ComputeAllowance_NodeLimit;
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowanceIsNull = false;
+            }
+             // determine if requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance should be set to null
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowanceIsNull)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance = null;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance != null)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig.ComputeAllowance = requestComputeSpec_computeSpec_ClusterConfig_computeSpec_ClusterConfig_ComputeAllowance;
+                requestComputeSpec_computeSpec_ClusterConfigIsNull = false;
+            }
+             // determine if requestComputeSpec_computeSpec_ClusterConfig should be set to null
+            if (requestComputeSpec_computeSpec_ClusterConfigIsNull)
+            {
+                requestComputeSpec_computeSpec_ClusterConfig = null;
+            }
+            if (requestComputeSpec_computeSpec_ClusterConfig != null)
+            {
+                request.ComputeSpec.ClusterConfig = requestComputeSpec_computeSpec_ClusterConfig;
                 requestComputeSpecIsNull = false;
             }
              // determine if request.ComputeSpec should be set to null
@@ -793,6 +950,11 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public List<Amazon.SageMaker.Model.AIAdapterS3Entry> AdapterSource_S3Uris { get; set; }
             public Amazon.SageMaker.AICapacityReservationPreference ComputeSpec_CapacityReservationConfig_CapacityReservationPreference { get; set; }
             public List<System.String> ComputeSpec_CapacityReservationConfig_MlReservationArn { get; set; }
+            public System.String ComputeSpec_ClusterConfig_ClusterArn { get; set; }
+            public List<Amazon.SageMaker.Model.AIRecommendationNodeLimit> ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit { get; set; }
+            public System.String ComputeSpec_ClusterConfig_Namespace { get; set; }
+            public System.String ComputeSpec_ClusterConfig_PriorityClassName { get; set; }
+            public System.String ComputeSpec_ClusterConfig_QueueName { get; set; }
             public List<System.String> ComputeSpec_InstanceType { get; set; }
             public List<Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit> ComputeSpec_ResourceLimits_AcceleratorLimit { get; set; }
             public Amazon.SageMaker.AIRecommendationInferenceFramework InferenceSpecification_Framework { get; set; }

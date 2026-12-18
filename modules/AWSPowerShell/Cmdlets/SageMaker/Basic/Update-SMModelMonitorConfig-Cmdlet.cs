@@ -38,10 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// <para>
     /// The operation runs synchronously and is idempotent. If you retry the request with
     /// the same <c>ClientToken</c>, you get the result of the original request.
-    /// </para><note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note>
+    /// </para>
     /// </summary>
     [Cmdlet("Update", "SMModelMonitorConfig", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.SageMaker.Model.UpdateModelMonitorConfigResponse")]

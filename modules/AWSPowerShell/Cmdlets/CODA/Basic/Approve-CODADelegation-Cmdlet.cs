@@ -70,10 +70,10 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         /// <para>
         /// <para>The acknowledgments that you make when accepting the delegation. The list must contain
         /// <c>POLICY_AND_SCOPE_REVIEWED</c>; otherwise, the request fails. By providing this
-        /// value, you confirm that you have reviewed the request description and the underlying
-        /// policies, and that you understand the scope of access being granted. You understand
-        /// that you are responsible for all actions taken by the delegated party using credentials
-        /// issued under this delegation.</para><para />
+        /// value, you confirm that you have reviewed the delegation and the underlying policies,
+        /// and that you understand the scope of access being granted. You understand that you
+        /// are responsible for all actions taken by the delegated party using credentials issued
+        /// under this delegation.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

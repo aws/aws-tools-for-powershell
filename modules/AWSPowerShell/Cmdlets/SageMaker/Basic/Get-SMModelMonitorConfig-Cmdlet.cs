@@ -32,11 +32,6 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// <summary>
     /// Returns information about a model monitor configuration. You identify the configuration
     /// by its name or Amazon Resource Name (ARN).
-    /// 
-    ///  <note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note>
     /// </summary>
     [Cmdlet("Get", "SMModelMonitorConfig")]
     [OutputType("Amazon.SageMaker.Model.GetModelMonitorConfigResponse")]

@@ -74,16 +74,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         public System.String DelegationArn { get; set; }
         #endregion
         
-        #region Parameter Message
-        /// <summary>
-        /// <para>
-        /// <para>A message delivered to the customer with the renewal proposal.</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String Message { get; set; }
-        #endregion
-        
         #region Parameter ProposedExpiresAt
         /// <summary>
         /// <para>
@@ -168,7 +158,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
                 WriteWarning("You are passing $null as a value for parameter DelegationArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            context.Message = this.Message;
             context.ProposedExpiresAt = this.ProposedExpiresAt;
             #if MODULAR
             if (this.ProposedExpiresAt == null && ParameterWasBound(nameof(this.ProposedExpiresAt)))
@@ -199,10 +188,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
             if (cmdletContext.DelegationArn != null)
             {
                 request.DelegationArn = cmdletContext.DelegationArn;
-            }
-            if (cmdletContext.Message != null)
-            {
-                request.Message = cmdletContext.Message;
             }
             if (cmdletContext.ProposedExpiresAt != null)
             {
@@ -265,7 +250,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         {
             public System.String ClientToken { get; set; }
             public System.String DelegationArn { get; set; }
-            public System.String Message { get; set; }
             public System.DateTime? ProposedExpiresAt { get; set; }
             public System.Func<Amazon.CODA.Model.CreateDelegationRenewalResponse, NewCODADelegationRenewalCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Delegation;

@@ -33,11 +33,6 @@ namespace Amazon.PowerShell.Cmdlets.SM
     /// Returns information about one execution of a model monitor configuration. You identify
     /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
     /// time that the execution was scheduled to run.
-    /// 
-    ///  <note><para>
-    /// This operation is in public preview release for Amazon SageMaker AI and is subject
-    /// to change. This feature is not recommended for production environments.
-    /// </para></note>
     /// </summary>
     [Cmdlet("Get", "SMModelMonitorExecution")]
     [OutputType("Amazon.SageMaker.Model.GetModelMonitorExecutionResponse")]

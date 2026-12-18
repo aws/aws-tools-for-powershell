@@ -65,16 +65,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         public System.String DelegationArn { get; set; }
         #endregion
         
-        #region Parameter StatusReason
-        /// <summary>
-        /// <para>
-        /// <para>The reason for rejecting the delegation.</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String StatusReason { get; set; }
-        #endregion
-        
         #region Parameter ClientToken
         /// <summary>
         /// <para>
@@ -140,7 +130,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
                 WriteWarning("You are passing $null as a value for parameter DelegationArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            context.StatusReason = this.StatusReason;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -164,10 +153,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
             if (cmdletContext.DelegationArn != null)
             {
                 request.DelegationArn = cmdletContext.DelegationArn;
-            }
-            if (cmdletContext.StatusReason != null)
-            {
-                request.StatusReason = cmdletContext.StatusReason;
             }
             
             CmdletOutput output;
@@ -226,7 +211,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         {
             public System.String ClientToken { get; set; }
             public System.String DelegationArn { get; set; }
-            public System.String StatusReason { get; set; }
             public System.Func<Amazon.CODA.Model.RejectDelegationResponse, DenyCODADelegationCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.Delegation;
         }

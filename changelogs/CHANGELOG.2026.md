@@ -1,4 +1,15 @@
-﻿### 5.0.360 (2026-12-17 20:01Z)
+﻿### 5.0.361 (2026-12-18 20:01Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.27.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon SageMaker Service
+    * Modified cmdlet New-SMAIRecommendationJob: added parameters ComputeSpec_ClusterConfig_ClusterArn, ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit, ComputeSpec_ClusterConfig_Namespace, ComputeSpec_ClusterConfig_PriorityClassName and ComputeSpec_ClusterConfig_QueueName.
+  * AWS IAM CODA
+    * [Breaking Change] Modified cmdlet Deny-CODADelegation: removed parameter StatusReason.
+    * [Breaking Change] Modified cmdlet Deny-CODADelegationRenewal: removed parameter StatusReason.
+    * [Breaking Change] Modified cmdlet New-CODADelegation: removed parameter Message.
+    * [Breaking Change] Modified cmdlet New-CODADelegationRenewal: removed parameter Message.
+    * [Breaking Change] Modified cmdlet Revoke-CODADelegation: removed parameter StatusReason.
+
+### 5.0.360 (2026-12-17 20:01Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.26.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Aurora DSQL
     * Modified cmdlet New-DSQLCluster: added parameter MultiRegionProperties_MultiRegionEnabled.

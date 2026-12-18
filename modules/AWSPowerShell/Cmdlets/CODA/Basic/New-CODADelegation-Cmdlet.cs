@@ -101,7 +101,8 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         #region Parameter Description
         /// <summary>
         /// <para>
-        /// <para>A description of the delegation, shown to the customer.</para>
+        /// <para>A description of the delegation. It is returned only to you, the service provider
+        /// that created the delegation, and cannot be changed after creation.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -147,16 +148,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String Target_OrganizationalUnits_ManagementAccountId { get; set; }
-        #endregion
-        
-        #region Parameter Message
-        /// <summary>
-        /// <para>
-        /// <para>A message delivered to the customer with the offer.</para>
-        /// </para>
-        /// </summary>
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        public System.String Message { get; set; }
         #endregion
         
         #region Parameter Target_OrganizationalUnits_OrganizationalUnitId
@@ -320,7 +311,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
                 WriteWarning("You are passing $null as a value for parameter ExpiresAt which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            context.Message = this.Message;
             context.PackageArn = this.PackageArn;
             #if MODULAR
             if (this.PackageArn == null && ParameterWasBound(nameof(this.PackageArn)))
@@ -387,10 +377,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
             if (cmdletContext.ExpiresAt != null)
             {
                 request.ExpiresAt = cmdletContext.ExpiresAt.Value;
-            }
-            if (cmdletContext.Message != null)
-            {
-                request.Message = cmdletContext.Message;
             }
             if (cmdletContext.PackageArn != null)
             {
@@ -547,7 +533,6 @@ namespace Amazon.PowerShell.Cmdlets.CODA
             public System.String DefaultAccessGroupArn { get; set; }
             public System.String Description { get; set; }
             public System.DateTime? ExpiresAt { get; set; }
-            public System.String Message { get; set; }
             public System.String PackageArn { get; set; }
             public Dictionary<System.String, System.String> RoleTag { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
