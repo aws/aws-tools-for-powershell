@@ -17715,8 +17715,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Test-CFNStack",
-               "Wait-CFNStack")
+               "Wait-CFNStack",
+               "Test-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18420,8 +18420,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18881,9 +18881,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
-               "Write-CSDDocument",
-               "Search-CSDDocument")
+    "Select"=@("Write-CSDDocument",
+               "Search-CSDDocument",
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -34664,12 +34664,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "Add-DDBIndexSchema",
                "New-DDBTableSchema",
-               "ConvertFrom-DDBItem",
                "ConvertTo-DDBItem",
+               "New-DDBTable",
                "Add-DDBKeySchema",
-               "New-DDBTable")
+               "Add-DDBIndexSchema",
+               "ConvertFrom-DDBItem")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -87137,18 +87137,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "New-S3Bucket",
-               "Dismount-S3PSDrive",
                "Read-S3Object",
                "Test-S3Bucket",
                "Get-S3MultipartUpload",
-               "Copy-S3Object",
-               "Remove-S3Object",
-               "Remove-S3Bucket",
+               "Dismount-S3PSDrive",
+               "Get-S3PreSignedURL",
                "Mount-S3PSDrive",
-               "Write-S3Object",
+               "Remove-S3Object",
+               "Copy-S3Object",
+               "Remove-S3Bucket",
                "Remove-S3MultipartUpload",
-               "Get-S3PreSignedURL")
+               "New-S3Bucket",
+               "Write-S3Object")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
