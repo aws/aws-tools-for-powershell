@@ -39,5 +39,23 @@ namespace S3.Tests
         {
             Assert.IsFalse(S3Provider.HasUnsafeSegment(name));
         }
+
+        // A bucket-root key starting with "AWS.S3::" would be emitted as "<bucket>\AWS.S3::...", which the
+        // engine keeps as an already provider-qualified PSPath when the bucket is named like the module.
+        [DataTestMethod]
+        [DataRow("AWS.S3::other-bucket/secret.txt", true)]
+        [DataRow("aws.s3::other-bucket/secret.txt", true)]
+        [DataRow("AWS.S3::other-bucket/", true)]
+        [DataRow("AWS.S3::other-bucket\\secret.txt", true)]
+        [DataRow("home/alice/AWS.S3::other-bucket/secret.txt", false)]
+        [DataRow("AWS.S3/x", false)]
+        [DataRow("AWS.S3:x", false)]
+        [DataRow("notes::AWS.S3.txt", false)]
+        public void FlagsBucketRootProviderQualifier(string fullKey, bool expected)
+        {
+            Assert.AreEqual(expected, S3Provider.StartsWithProviderQualifier(fullKey));
+            var name = fullKey.TrimEnd('/');
+            Assert.AreEqual(expected, S3Provider.IsUnsafeKey(name, fullKey));
+        }
     }
 }

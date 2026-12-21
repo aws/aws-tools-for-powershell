@@ -41,5 +41,20 @@ namespace S3.Tests
         {
             Assert.IsFalse(S3Provider.IsProviderQualifier(qualifier!, Provider, moduleName!));
         }
+
+        // The provider's own entry point takes the module name from the assembly ("AWS.Tools.S3"), not
+        // from ProviderInfo.ModuleName, which keeps the import casing. A lowercase module segment, which
+        // is what a bucket named "aws.tools.s3" produces, must not match even if the module was imported
+        // with that casing.
+        [DataTestMethod]
+        [DataRow("AWS.S3", true)]
+        [DataRow("AWS.Tools.S3\\AWS.S3", true)]
+        [DataRow("aws.tools.s3\\AWS.S3", false)]
+        [DataRow("aws.tools.s3\\aws.s3", false)]
+        [DataRow("Aws.Tools.S3\\AWS.S3", false)]
+        public void ProviderEntryPointUsesAssemblyName(string qualifier, bool expected)
+        {
+            Assert.AreEqual(expected, S3Provider.IsProviderQualifier(qualifier));
+        }
     }
 }

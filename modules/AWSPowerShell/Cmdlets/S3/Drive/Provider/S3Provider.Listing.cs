@@ -95,7 +95,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
                     {
                         var name = cp.Substring(listPrefix.Length).TrimEnd('/');
                         if (name.Length == 0) continue;
-                        if (HasUnsafeSegment(name)) { WarnSkippedUnsafeKey(bucket, cp); continue; }
+                        if (IsUnsafeKey(name, cp)) { WarnSkippedUnsafeKey(bucket, cp); continue; }
                         if (!folderNames.Add(name)) continue;   // already added this folder
                         var entry = new ChildEntry
                         {
@@ -125,7 +125,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
                         }
                         var name = obj.Key.Substring(listPrefix.Length);
                         if (name.Length == 0) continue;
-                        if (HasUnsafeSegment(name)) { WarnSkippedUnsafeKey(bucket, obj.Key); continue; }
+                        if (IsUnsafeKey(name, obj.Key)) { WarnSkippedUnsafeKey(bucket, obj.Key); continue; }
                         if (folderNames.Contains(name)) continue;  // a folder shadows the colliding object
                         var entry = new ChildEntry
                         {
@@ -189,7 +189,7 @@ namespace Amazon.PowerShell.Cmdlets.S3
                         if (obj.Key.EndsWith("/")) continue;   // directory marker, not a real file
                         var name = obj.Key.Substring(listPrefix.Length);
                         if (name.Length == 0) continue;
-                        if (HasUnsafeSegment(name)) { WarnSkippedUnsafeKey(bucket, obj.Key); continue; }
+                        if (IsUnsafeKey(name, obj.Key)) { WarnSkippedUnsafeKey(bucket, obj.Key); continue; }
                         // Record before emit so per-item decoration resolves without a probe.
                         drive.ListingCache.RecordChild(bucket, obj.Key, isContainer: false);
                         emit(new ChildEntry

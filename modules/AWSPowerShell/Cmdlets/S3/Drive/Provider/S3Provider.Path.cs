@@ -179,8 +179,13 @@ namespace Amazon.PowerShell.Cmdlets.S3
         // passes through a folder or key named "AWS.S3" (e.g. "bucket\home\alice\AWS.S3::other\key"),
         // letting a planted key redirect the operation to another bucket. The module segment is
         // compared case-sensitively so a lowercase bucket name (e.g. "aws.tools.s3") can't pose as it.
-        private bool IsProviderQualifier(string qualifier) =>
-            IsProviderQualifier(qualifier, ProviderInfo?.Name ?? "AWS.S3", ProviderInfo?.ModuleName);
+        // It comes from the assembly name ("AWS.Tools.S3", "AWSPowerShell" or "AWSPowerShell.NetCore"),
+        // not ProviderInfo.ModuleName: ModuleName keeps the casing used at import, so after
+        // "Import-Module <dir>/aws.tools.s3" it would be lowercase and match such a bucket again.
+        private static readonly string QualifierModuleName = typeof(S3Provider).Assembly.GetName().Name;
+
+        internal static bool IsProviderQualifier(string qualifier) =>
+            IsProviderQualifier(qualifier, "AWS.S3", QualifierModuleName);
 
         // Static so it can be unit tested without a PowerShell runspace.
         internal static bool IsProviderQualifier(string qualifier, string providerName, string moduleName)
@@ -297,10 +302,22 @@ namespace Amazon.PowerShell.Cmdlets.S3
             return false;
         }
 
+        // True if a key at the bucket root starts with "AWS.S3::". Its path would begin with
+        // "<bucket>\AWS.S3::", and when the bucket is named like the module (e.g. "aws.tools.s3") the
+        // engine takes that as already provider-qualified (it compares case-insensitively), keeps it as the
+        // item's PSPath without adding its own qualifier, and a piped operation then resolves the text
+        // after "::" as a different bucket. Checked for every bucket so it does not depend on module names.
+        internal static bool StartsWithProviderQualifier(string fullKey) =>
+            fullKey.StartsWith("AWS.S3::", StringComparison.OrdinalIgnoreCase);
+
+        // A listed child that cannot be emitted as a path without risking a different target.
+        internal static bool IsUnsafeKey(string name, string fullKey) =>
+            HasUnsafeSegment(name) || StartsWithProviderQualifier(fullKey);
+
         private void WarnSkippedUnsafeKey(string bucket, string key) =>
             WriteWarning($"Skipping S3 object '{key}' in bucket '{bucket}': its key contains an empty, '.' or " +
-                "'..' path segment, which cannot be represented safely on the S3 drive. Use Get-S3Object to " +
-                "list it and Remove-S3Object -KeyCollection to delete it.");
+                "'..' path segment or starts with 'AWS.S3::', so it cannot be represented safely on the S3 " +
+                "drive. Use Get-S3Object to list it and Remove-S3Object -KeyCollection to delete it.");
 
         // -Filter support (ProviderCapabilities.Filter). The engine sets the inherited Filter property;
         // we apply it client-side as a case-insensitive wildcard on the LEAF name, matching the
