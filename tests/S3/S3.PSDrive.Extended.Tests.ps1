@@ -394,21 +394,98 @@ Describe -Tag "Disabled" "S3 PowerShell drive provider (extended)" {
                 [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
             }
         }
-        It "does not treat a key segment named 'AWS.S3::' as a provider qualifier" {
+    }
+
+    # A key segment such as "AWS.S3::<bucket>\<key>" must stay part of the key, not be read as a provider
+    # qualifier that redirects the operation to another bucket. The planted keys live in the fixture
+    # bucket and name objects in a separate victim bucket.
+    Context "Planted provider-qualifier keys" {
+        BeforeAll {
+            $script:Victim = "pstest-psdrive-victim-" + [DateTime]::Now.ToFileTime()
+            $mk = New-Object Amazon.S3.Model.PutBucketRequest; $mk.BucketName = $script:Victim
+            [void]$script:S3.PutBucketAsync($mk).GetAwaiter().GetResult()
+
+            function script:SeedVictim {
+                foreach ($o in @(@{ Key = 'backups/secret.txt'; Body = 'victim-secret' }, @{ Key = 'other/keep.txt'; Body = 'keep' })) {
+                    $put = New-Object Amazon.S3.Model.PutObjectRequest
+                    $put.BucketName = $script:Victim; $put.Key = $o.Key; $put.ContentBody = $o.Body
+                    [void]$script:S3.PutObjectAsync($put).GetAwaiter().GetResult()
+                }
+            }
+            function script:VictimObjectsIntact {
+                (S3ObjectExists $script:Victim 'backups/secret.txt') -and
+                (S3ObjectExists $script:Victim 'other/keep.txt') -and
+                ((S3GetText $script:Victim 'backups/secret.txt').TrimEnd("`r","`n") -eq 'victim-secret')
+            }
+        }
+        BeforeEach { SeedVictim }
+        AfterAll {
+            if ($script:Victim) {
+                try {
+                    $lreq = New-Object Amazon.S3.Model.ListObjectsV2Request; $lreq.BucketName = $script:Victim
+                    $keys = @($script:S3.ListObjectsV2Async($lreq).GetAwaiter().GetResult().S3Objects | ForEach-Object Key)
+                    if ($keys.Count -gt 0) {
+                        $del = New-Object Amazon.S3.Model.DeleteObjectsRequest; $del.BucketName = $script:Victim
+                        foreach ($k in $keys) { [void]$del.AddKey($k) }
+                        [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
+                    }
+                    $db = New-Object Amazon.S3.Model.DeleteBucketRequest; $db.BucketName = $script:Victim
+                    [void]$script:S3.DeleteBucketAsync($db).GetAwaiter().GetResult()
+                } catch { Write-Warning "Victim-bucket cleanup failed for '$($script:Victim)': $($_.Exception.Message)" }
+            }
+        }
+
+        It "keeps a planted 'AWS.S3::bucket\key' object inside the listed folder for wildcard read, write and delete" {
             $prefix = "qualifier-$([DateTime]::Now.ToFileTime())"
+            $alice = "PSTest:\$($script:Bucket)\$prefix\home\alice"
             S3PutText "$prefix/home/alice/notes.txt" "alice"
-            S3PutText "$prefix/victim/secret.txt"    "victim"
-            # Planted key whose child name, if stripped at "::", resolves to "<bucket>/<prefix>/victim/secret.txt".
-            S3PutText "$prefix/home/alice/AWS.S3::$($script:Bucket)/$prefix/victim/secret.txt" "planted"
+            # One object (backslashes, no "/"), not a folder.
+            S3PutText "$prefix/home/alice/AWS.S3::$($script:Victim)\backups\secret.txt" ""
 
-            $read = Get-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -ErrorAction SilentlyContinue
-            $read | Should -Not -Contain 'victim'
+            $planted = Get-ChildItem $alice | Where-Object Name -like 'AWS.S3::*'
+            $planted | Should -Not -BeNullOrEmpty
+            $planted.PSIsContainer | Should -BeFalse
 
-            Set-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Value 'OVERWRITTEN' -ErrorAction SilentlyContinue
-            (S3GetText $script:Bucket "$prefix/victim/secret.txt").TrimEnd("`r","`n") | Should -Be 'victim'
+            $read = Get-Content "$alice\*" -ErrorAction SilentlyContinue
+            $read | Should -Contain 'alice'
+            $read | Should -Not -Contain 'victim-secret'
 
-            Remove-Item "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Recurse -ErrorAction SilentlyContinue
-            S3ObjectExists $script:Bucket "$prefix/victim/secret.txt" | Should -BeTrue
+            Set-Content "$alice\*" -Value 'OVERWRITTEN' -ErrorAction SilentlyContinue
+            (S3GetText $script:Bucket "$prefix/home/alice/notes.txt").TrimEnd("`r","`n") | Should -Be 'OVERWRITTEN'
+            VictimObjectsIntact | Should -BeTrue
+
+            # -Recurse because the wildcard Set-Content above wrote the planted path back under the
+            # normalized key ".../alice/AWS.S3::<victim>/backups/secret.txt", leaving a folder in alice's
+            # own prefix; without it the engine stops to confirm deleting a non-empty folder.
+            Remove-Item "$alice\*" -Recurse -ErrorAction SilentlyContinue
+            S3ObjectExists $script:Bucket "$prefix/home/alice/notes.txt" | Should -BeFalse
+            VictimObjectsIntact | Should -BeTrue
+        }
+
+        It "keeps a planted 'AWS.S3::bucket' folder inside the listed folder through a -Recurse pipeline" {
+            $prefix = "qualifier-$([DateTime]::Now.ToFileTime())"
+            # A folder named just "AWS.S3::<victim>", which must not resolve to the victim bucket root.
+            S3PutText "$prefix/home/alice/AWS.S3::$($script:Victim)/x" "planted"
+            $folder = "PSTest:\$($script:Bucket)\$prefix\home\alice\AWS.S3::$($script:Victim)"
+
+            $items = @(Get-ChildItem $folder -Recurse)
+            @($items | ForEach-Object Name) | Should -Be @('x')
+
+            # Piping re-resolves each item through its module-qualified PSPath.
+            $content = $items | Get-Content
+            $content | Should -Be 'planted'
+
+            $items | Remove-Item
+            S3ObjectExists $script:Bucket "$prefix/home/alice/AWS.S3::$($script:Victim)/x" | Should -BeFalse
+            VictimObjectsIntact | Should -BeTrue
+        }
+
+        It "resolves a provider-qualified path typed in lowercase" {
+            # The module segment is matched case-sensitively, so this passing shows the engine strips a
+            # typed qualifier itself before calling the provider.
+            $module = (Get-PSProvider AWS.S3).ModuleName
+            $typed = "$($module.ToLowerInvariant())\aws.s3::$($script:Victim)\other\keep.txt"
+            (Get-Content -LiteralPath $typed -Raw -ErrorAction Stop).TrimEnd("`r","`n") | Should -Be 'keep'
         }
     }
 

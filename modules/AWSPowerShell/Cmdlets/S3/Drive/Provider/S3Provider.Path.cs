@@ -179,16 +179,18 @@ namespace Amazon.PowerShell.Cmdlets.S3
         // passes through a folder or key named "AWS.S3" (e.g. "bucket\home\alice\AWS.S3::other\key"),
         // letting a planted key redirect the operation to another bucket. The module segment is
         // compared case-sensitively so a lowercase bucket name (e.g. "aws.tools.s3") can't pose as it.
-        private bool IsProviderQualifier(string qualifier)
+        private bool IsProviderQualifier(string qualifier) =>
+            IsProviderQualifier(qualifier, ProviderInfo?.Name ?? "AWS.S3", ProviderInfo?.ModuleName);
+
+        // Static so it can be unit tested without a PowerShell runspace.
+        internal static bool IsProviderQualifier(string qualifier, string providerName, string moduleName)
         {
             if (string.IsNullOrEmpty(qualifier)) return false;
 
-            var providerName = ProviderInfo?.Name ?? "AWS.S3";
             var q = qualifier.Replace('/', '\\');
             if (string.Equals(q, providerName, StringComparison.OrdinalIgnoreCase))
                 return true;
 
-            var moduleName = ProviderInfo?.ModuleName;
             return !string.IsNullOrEmpty(moduleName)
                 && string.Equals(q, moduleName + "\\" + providerName, StringComparison.Ordinal);
         }
