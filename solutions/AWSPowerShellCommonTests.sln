@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Tests", "..\tests\dotnet\Common.Tests\Common.Tests.csproj", "{A06BC73A-7972-4810-ABD5-1BADB3F3917E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "S3.Tests", "..\tests\dotnet\S3.Tests\S3.Tests.csproj", "{CD13E1CB-859A-47E1-95F9-F62F7428AF62}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{A06BC73A-7972-4810-ABD5-1BADB3F3917E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A06BC73A-7972-4810-ABD5-1BADB3F3917E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A06BC73A-7972-4810-ABD5-1BADB3F3917E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD13E1CB-859A-47E1-95F9-F62F7428AF62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD13E1CB-859A-47E1-95F9-F62F7428AF62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD13E1CB-859A-47E1-95F9-F62F7428AF62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD13E1CB-859A-47E1-95F9-F62F7428AF62}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
