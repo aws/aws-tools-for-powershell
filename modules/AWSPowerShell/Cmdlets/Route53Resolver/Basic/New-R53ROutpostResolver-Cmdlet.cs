@@ -33,9 +33,10 @@ namespace Amazon.PowerShell.Cmdlets.R53R
     /// Creates a Route 53 Resolver on an Outpost.
     /// 
     ///  <note><para>
-    /// This operation applies to first-generation Outposts only. On second-generation Outposts,
-    /// Resolver is enabled by default and managed automatically by Amazon Web Services, so
-    /// you don't need to create it.
+    /// This operation applies to first-generation Outposts only. By default, Amazon Web Services
+    /// doesn't set up Resolver on second-generation Outposts. To use Resolver on a second-generation
+    /// Outpost, contact Amazon Web Services Support. If your second-generation Outpost already
+    /// has Resolver, it keeps it.
     /// </para></note>
     /// </summary>
     [Cmdlet("New", "R53ROutpostResolver", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

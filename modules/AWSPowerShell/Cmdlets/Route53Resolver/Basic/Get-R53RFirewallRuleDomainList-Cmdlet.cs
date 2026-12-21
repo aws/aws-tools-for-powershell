@@ -72,14 +72,37 @@ namespace Amazon.PowerShell.Cmdlets.R53R
         #region Parameter QueryOptions_DomainStatus
         /// <summary>
         /// <para>
-        /// <para>Filters the returned domains by review status. Valid values:</para><ul><li><para><c>OBSERVED</c> - Domains that DNS Firewall saw in the VPCs' DNS traffic and that
-        /// you haven't allowed or denied. After the look-back window, a domain is observed when
-        /// any DNS Firewall rule blocks a query for it from a VPC that uses the rule group, including
-        /// rules in other rule groups, or when you remove it from the managed domain list. Domains
-        /// from the look-back period that keep being queried and aren't blocked move to <c>ALLOWED</c>
-        /// within about a day after the rule is created.</para></li><li><para><c>ALLOWED</c> - Domains that DNS Firewall allowed queries for, whether or not they're
-        /// in the rule's managed domain list.</para></li><li><para><c>DENIED</c> - Domains that were denied with the <c>DENY</c> operation. A denied
-        /// domain that is still queried and not blocked can move to <c>ALLOWED</c>.</para></li></ul><para>If you don't specify a value, the operation returns <c>OBSERVED</c> domains.</para>
+        /// <para>Filters the returned domains by review status. Valid values:</para><ul><li><para><c>OBSERVED</c> - DNS Firewall saw the domain in the VPCs' DNS traffic and listed
+        /// it for your review. The look-back window seeds the initial observed domains. After
+        /// that, a domain becomes observed when any DNS Firewall rule blocks a query for it from
+        /// a VPC that uses the rule group, including rules in other rule groups, or when you
+        /// remove it from the managed domain list with <c>REMOVE</c>. An observed domain can
+        /// already be on the managed domain list, for example when a rule that is evaluated before
+        /// the AutoAllowlist rule blocks it. An <c>ADD</c> request fails as a whole if any of
+        /// its domains is already on the list, so check the list first by calling <a>ListFirewallRuleDomains</a>
+        /// with <c>FirewallDomainListId</c>. The managed domain list returns each domain name
+        /// with a trailing period (for example, <c>example.com.</c>), and the observed, allowed,
+        /// and denied domains are returned without one (<c>example.com</c>), so remove the trailing
+        /// period before you compare them. DNS Firewall keeps up to 10,000 domains in each status
+        /// for a rule. While a status is full, a newly blocked domain might not be listed. Allowing
+        /// or denying observed domains makes room, and so do observed domains that stop being
+        /// queried. To find blocked domains that aren't listed, check your Resolver query logs.
+        /// For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-advanced-automated-allowlists.html#firewall-advanced-automated-allowlists-considerations">Considerations
+        /// for Automated Allowlists</a> in the <i>Amazon Route 53 Developer Guide</i>. To keep
+        /// observing new domains, place a rule that blocks the domains you haven't approved after
+        /// the AutoAllowlist rule. Domains from the look-back period that keep being queried
+        /// and aren't blocked move to <c>ALLOWED</c> about a day after DNS Firewall reads them
+        /// from the look-back window. Observed domains can include domains that a threat protection
+        /// rule blocked, and the response doesn't say which rule blocked a domain, so review
+        /// them before you allow them. Place rules that block known threats before the AutoAllowlist
+        /// rule in each VPC's rule evaluation order, so that an allowed domain can't bypass them.</para></li><li><para><c>ALLOWED</c> - DNS Firewall allowed queries for the domain, whether or not the
+        /// domain is in the rule's managed domain list. A domain that you approve with the <c>ADD</c>
+        /// operation of <a>UpdateFirewallDomains</a> is also listed as allowed. To get the domains
+        /// in the managed domain list (the allowlist that the rule enforces), call <a>ListFirewallRuleDomains</a>
+        /// with <c>FirewallDomainListId</c>. Names in the managed domain list end with a trailing
+        /// period, and names returned for a status don't.</para></li><li><para><c>DENIED</c> - The domain was denied with the <c>DENY</c> operation of <a>UpdateFirewallDomains</a>,
+        /// which also removes it from the managed domain list if it was there. A denied domain
+        /// that is still queried and not blocked can move to <c>ALLOWED</c>.</para></li></ul><para>If you don't specify a value, the operation returns <c>OBSERVED</c> domains.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -91,7 +114,11 @@ namespace Amazon.PowerShell.Cmdlets.R53R
         /// <summary>
         /// <para>
         /// <para>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains
-        /// that the rule currently allows.</para>
+        /// that the rule currently allows. Only the AutoAllowlist rule's managed domain list
+        /// is accepted. In this mode, each returned domain includes only <c>DomainName</c>, which
+        /// ends with a trailing period (for example, <c>example.com.</c>), and you can't specify
+        /// <c>QueryOptions</c>. Specify either <c>FirewallThreatProtectionId</c> or <c>FirewallDomainListId</c>,
+        /// but not both.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -119,7 +146,8 @@ namespace Amazon.PowerShell.Cmdlets.R53R
         /// <summary>
         /// <para>
         /// <para>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list
-        /// an AutoAllowlist rule's domains.</para>
+        /// an AutoAllowlist rule's domains. Specify either <c>FirewallThreatProtectionId</c>
+        /// or <c>FirewallDomainListId</c>, but not both.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

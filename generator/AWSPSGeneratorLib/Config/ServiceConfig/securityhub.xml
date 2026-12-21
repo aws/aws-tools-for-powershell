@@ -135,6 +135,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateProviderDeployment" OutputProperty="*" Verb="New" Noun="ProviderDeployment" ShouldProcessTarget="CapabilityId,TenantId,InvokerRoleArn" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateProviderTenant" OutputProperty="*" Verb="New" Noun="ProviderTenant" ShouldProcessTarget="ProductId" PipelineParameter="ProductId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateTicketV2" OutputProperty="*" Verb="New" Noun="TicketV2" ShouldProcessTarget="ConnectorId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -180,6 +188,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DeleteMembers" OutputProperty="UnprocessedAccounts" Verb="Remove" Noun="Member" ShouldProcessTarget="AccountIds" PipelineParameter="AccountIds" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteProviderDeployment" OutputProperty="*" Verb="Remove" Noun="ProviderDeployment" ShouldProcessTarget="DeploymentId" PipelineParameter="DeploymentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteProviderTenant" OutputProperty="*" Verb="Remove" Noun="ProviderTenant" ShouldProcessTarget="TenantId" PipelineParameter="TenantId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -351,6 +367,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="GetProviderDeployment" OutputProperty="*" Verb="Get" Noun="ProviderDeployment" PipelineParameter="DeploymentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetProviderTenant" OutputProperty="*" Verb="Get" Noun="ProviderTenant" PipelineParameter="TenantId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="GetRecommendedPolicyV2" OutputProperty="*" Verb="Get" Noun="RecommendedPolicyV2" PipelineParameter="MetadataUid" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -453,6 +477,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListProviderDeployments" OutputProperty="ProviderDeployments" Verb="Get" Noun="ProviderDeploymentList" PipelineParameter="TenantId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListProviderTenants" OutputProperty="ProviderTenants" Verb="Get" Noun="ProviderTenantList" PipelineParameter="ProductId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListSecurityControlDefinitions" OutputProperty="SecurityControlDefinitions" Verb="Get" Noun="SecurityControlDefinitionList" PipelineParameter="StandardsArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -462,6 +494,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListTagsForResource" OutputProperty="Tags" Verb="Get" Noun="ResourceTag" PipelineParameter="ResourceArn" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="PutProviderParameters" OutputProperty="*" Verb="Write" Noun="ProviderParameter" ShouldProcessTarget="CustomerAccountId,MessageId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -478,6 +514,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="StartExportJobV2" OutputProperty="ExportJobId" Verb="Start" Noun="ExportJobV2" ShouldProcessTarget="Name" PipelineParameter="Name" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="StartProviderDeployment" OutputProperty="*" Verb="Start" Noun="ProviderDeployment" ShouldProcessTarget="DeploymentId" PipelineParameter="DeploymentId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -540,6 +580,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateOrganizationConfiguration" Verb="Update" Noun="OrganizationConfiguration" ShouldProcessTarget="AutoEnable" PipelineParameter="AutoEnable" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateProviderDeployment" OutputProperty="*" Verb="Update" Noun="ProviderDeployment" ShouldProcessTarget="DeploymentId" PipelineParameter="DeploymentId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateProviderTenant" OutputProperty="*" Verb="Update" Noun="ProviderTenant" ShouldProcessTarget="TenantId" PipelineParameter="TenantId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

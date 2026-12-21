@@ -57,6 +57,19 @@ namespace Amazon.PowerShell.Cmdlets.WKS
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter SelectedSnapshotTimestamp
+        /// <summary>
+        /// <para>
+        /// <para>The time of the snapshot to restore the WorkSpace from. Use a <c>SnapshotTime</c>
+        /// value from <c>RestoreSnapshots</c> in the <c>DescribeWorkspaceSnapshots</c> response.
+        /// If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy
+        /// state.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.DateTime? SelectedSnapshotTimestamp { get; set; }
+        #endregion
+        
         #region Parameter WorkspaceId
         /// <summary>
         /// <para>
@@ -119,6 +132,7 @@ namespace Amazon.PowerShell.Cmdlets.WKS
                 context.Select = CreateSelectDelegate<Amazon.WorkSpaces.Model.RestoreWorkspaceResponse, RestoreWKSWorkspaceCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.SelectedSnapshotTimestamp = this.SelectedSnapshotTimestamp;
             context.WorkspaceId = this.WorkspaceId;
             #if MODULAR
             if (this.WorkspaceId == null && ParameterWasBound(nameof(this.WorkspaceId)))
@@ -142,6 +156,10 @@ namespace Amazon.PowerShell.Cmdlets.WKS
             // create request
             var request = new Amazon.WorkSpaces.Model.RestoreWorkspaceRequest();
             
+            if (cmdletContext.SelectedSnapshotTimestamp != null)
+            {
+                request.SelectedSnapshotTimestamp = cmdletContext.SelectedSnapshotTimestamp.Value;
+            }
             if (cmdletContext.WorkspaceId != null)
             {
                 request.WorkspaceId = cmdletContext.WorkspaceId;
@@ -201,6 +219,7 @@ namespace Amazon.PowerShell.Cmdlets.WKS
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.DateTime? SelectedSnapshotTimestamp { get; set; }
             public System.String WorkspaceId { get; set; }
             public System.Func<Amazon.WorkSpaces.Model.RestoreWorkspaceResponse, RestoreWKSWorkspaceCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => null;

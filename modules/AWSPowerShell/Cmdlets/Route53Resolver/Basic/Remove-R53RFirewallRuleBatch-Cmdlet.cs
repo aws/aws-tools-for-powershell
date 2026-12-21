@@ -30,7 +30,8 @@ using Amazon.Route53Resolver.Model;
 namespace Amazon.PowerShell.Cmdlets.R53R
 {
     /// <summary>
-    /// Deletes multiple DNS Firewall rules from the specified rule group.
+    /// Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist
+    /// rule also deletes its managed domain list and the domains that you allowed.
     /// </summary>
     [Cmdlet("Remove", "R53RFirewallRuleBatch", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.Route53Resolver.Model.BatchDeleteFirewallRuleResponse")]

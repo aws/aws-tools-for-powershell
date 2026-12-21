@@ -64,6 +64,20 @@ namespace Amazon.PowerShell.Cmdlets.CONT
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter ProviderConfiguration_Github_AccessToken
+        /// <summary>
+        /// <para>
+        /// <para>A GitHub access token used to establish the integration in place of <c>authorization</c>.
+        /// Set exactly one of <c>authorization</c> and <c>accessToken</c>. Requires <c>organizationName</c>.
+        /// Write-only; not stored or returned after creation.</para><para>Use a fine-grained personal access token that an owner of the GitHub organization
+        /// created, with read access to Organization Administration. The Continuum GitHub App
+        /// must be installed on the organization.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ProviderConfiguration_Github_AccessToken { get; set; }
+        #endregion
+        
         #region Parameter ProviderConfiguration_Gitlab_AccessToken
         /// <summary>
         /// <para>
@@ -292,6 +306,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
                 WriteWarning("You are passing $null as a value for parameter Name which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
+            context.ProviderConfiguration_Github_AccessToken = this.ProviderConfiguration_Github_AccessToken;
             context.ProviderConfiguration_Github_Authorization_AuthorizationCode = this.ProviderConfiguration_Github_Authorization_AuthorizationCode;
             context.ProviderConfiguration_Github_Authorization_RedirectUrl = this.ProviderConfiguration_Github_Authorization_RedirectUrl;
             context.ProviderConfiguration_Github_Authorization_State = this.ProviderConfiguration_Github_Authorization_State;
@@ -348,6 +363,16 @@ namespace Amazon.PowerShell.Cmdlets.CONT
              // populate Github
             var requestProviderConfiguration_providerConfiguration_GithubIsNull = true;
             requestProviderConfiguration_providerConfiguration_Github = new Amazon.Continuum.Model.GitHubConfiguration();
+            System.String requestProviderConfiguration_providerConfiguration_Github_providerConfiguration_Github_AccessToken = null;
+            if (cmdletContext.ProviderConfiguration_Github_AccessToken != null)
+            {
+                requestProviderConfiguration_providerConfiguration_Github_providerConfiguration_Github_AccessToken = cmdletContext.ProviderConfiguration_Github_AccessToken;
+            }
+            if (requestProviderConfiguration_providerConfiguration_Github_providerConfiguration_Github_AccessToken != null)
+            {
+                requestProviderConfiguration_providerConfiguration_Github.AccessToken = requestProviderConfiguration_providerConfiguration_Github_providerConfiguration_Github_AccessToken;
+                requestProviderConfiguration_providerConfiguration_GithubIsNull = false;
+            }
             System.String requestProviderConfiguration_providerConfiguration_Github_providerConfiguration_Github_OrganizationName = null;
             if (cmdletContext.ProviderConfiguration_Github_OrganizationName != null)
             {
@@ -580,6 +605,7 @@ namespace Amazon.PowerShell.Cmdlets.CONT
             public System.String ClientToken { get; set; }
             public System.String KmsKeyId { get; set; }
             public System.String Name { get; set; }
+            public System.String ProviderConfiguration_Github_AccessToken { get; set; }
             public System.String ProviderConfiguration_Github_Authorization_AuthorizationCode { get; set; }
             public System.String ProviderConfiguration_Github_Authorization_RedirectUrl { get; set; }
             public System.String ProviderConfiguration_Github_Authorization_State { get; set; }

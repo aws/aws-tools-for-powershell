@@ -169,8 +169,7 @@ namespace Amazon.PowerShell.Cmdlets.R53R
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of the Outpost. If you specify this, you must also
-        /// specify a value for the <c>PreferredInstanceType</c>. </para><note><para>Resolver endpoints on Outposts are supported on first-generation Outposts only. Inbound
-        /// and outbound Resolver endpoints aren't supported on second-generation Outposts.</para></note>
+        /// specify a value for the <c>PreferredInstanceType</c>. </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

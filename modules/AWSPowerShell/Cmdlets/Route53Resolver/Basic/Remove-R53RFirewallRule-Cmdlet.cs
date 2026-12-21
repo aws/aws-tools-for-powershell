@@ -37,6 +37,10 @@ namespace Amazon.PowerShell.Cmdlets.R53R
     ///  
     /// <para><c>DeleteFirewallRule</c> is the only operation that succeeds against a rule whose
     /// <c>Status</c> is <c>CREATION_FAILED</c>.
+    /// </para><para>
+    /// To delete an AutoAllowlist rule, identify it by <c>FirewallThreatProtectionId</c>.
+    /// Deleting an AutoAllowlist rule also deletes its managed domain list and the domains
+    /// that you allowed.
     /// </para>
     /// </summary>
     [Cmdlet("Remove", "R53RFirewallRule", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
@@ -83,7 +87,8 @@ namespace Amazon.PowerShell.Cmdlets.R53R
         #region Parameter FirewallThreatProtectionId
         /// <summary>
         /// <para>
-        /// <para> The ID that is created for a DNS Firewall Advanced rule. </para>
+        /// <para> The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule,
+        /// use this ID to delete the rule. </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

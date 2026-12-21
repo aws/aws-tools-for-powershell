@@ -1,4 +1,24 @@
-﻿### 5.0.361 (2026-12-18 20:01Z)
+﻿### 5.0.362 (2026-12-21 19:49Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.28.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon WorkSpaces
+    * Modified cmdlet Restore-WKSWorkspace: added parameter SelectedSnapshotTimestamp.
+  * AWS Continuum
+    * Modified cmdlet New-CONTIntegration: added parameter ProviderConfiguration_Github_AccessToken.
+  * AWS SecurityHub
+    * Added cmdlet Get-SHUBProviderDeployment leveraging the GetProviderDeployment service API.
+    * Added cmdlet Get-SHUBProviderDeploymentList leveraging the ListProviderDeployments service API.
+    * Added cmdlet Get-SHUBProviderTenant leveraging the GetProviderTenant service API.
+    * Added cmdlet Get-SHUBProviderTenantList leveraging the ListProviderTenants service API.
+    * Added cmdlet New-SHUBProviderDeployment leveraging the CreateProviderDeployment service API.
+    * Added cmdlet New-SHUBProviderTenant leveraging the CreateProviderTenant service API.
+    * Added cmdlet Remove-SHUBProviderDeployment leveraging the DeleteProviderDeployment service API.
+    * Added cmdlet Remove-SHUBProviderTenant leveraging the DeleteProviderTenant service API.
+    * Added cmdlet Start-SHUBProviderDeployment leveraging the StartProviderDeployment service API.
+    * Added cmdlet Update-SHUBProviderDeployment leveraging the UpdateProviderDeployment service API.
+    * Added cmdlet Update-SHUBProviderTenant leveraging the UpdateProviderTenant service API.
+    * Added cmdlet Write-SHUBProviderParameter leveraging the PutProviderParameters service API.
+
+### 5.0.361 (2026-12-18 20:01Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.27.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon SageMaker Service
     * Modified cmdlet New-SMAIRecommendationJob: added parameters ComputeSpec_ClusterConfig_ClusterArn, ComputeSpec_ClusterConfig_ComputeAllowance_NodeLimit, ComputeSpec_ClusterConfig_Namespace, ComputeSpec_ClusterConfig_PriorityClassName and ComputeSpec_ClusterConfig_QueueName.

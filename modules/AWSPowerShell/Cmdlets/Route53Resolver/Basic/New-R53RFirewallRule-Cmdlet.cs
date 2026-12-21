@@ -40,18 +40,18 @@ namespace Amazon.PowerShell.Cmdlets.R53R
     /// (<c>DGA</c>, <c>DNS_TUNNELING</c>, or <c>DICTIONARY_DGA</c>).
     /// </para></li><li><para><c>FirewallRuleType</c> — match one of the rule-type variants: <c>FirewallAdvancedContentCategory</c>,
     /// <c>FirewallAdvancedThreatCategory</c>, <c>DnsThreatProtection</c>, <c>PartnerThreatProtection</c>,
-    /// or <c>AutoAllowlist</c>. <a>ListFirewallRuleTypes</a> returns the first four. The
-    /// <c>PartnerThreatProtection</c> variant requires an active Amazon Web Services Marketplace
-    /// subscription to the named partner product.
+    /// or <c>AutoAllowlist</c>. The <c>PartnerThreatProtection</c> variant requires an active
+    /// Amazon Web Services Marketplace subscription to the named partner product.
     /// </para></li></ul><para>
     /// For rules that require asynchronous provisioning (the <c>PartnerThreatProtection</c>
     /// and <c>AutoAllowlist</c> rule types), the rule's <c>Status</c> begins at <c>CREATING</c>
     /// and transitions to <c>COMPLETE</c> once the rule is provisioned: for <c>PartnerThreatProtection</c>,
     /// when the marketplace entitlement is verified, and for <c>AutoAllowlist</c>, when DNS
     /// Firewall has read the look-back window of every VPC that uses the rule group, which
-    /// can take hours for a rule group that many VPCs use. If provisioning fails, <c>Status</c>
-    /// becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c> contains a human-readable
-    /// reason; the rule is then immutable and must be removed with <a>DeleteFirewallRule</a>.
+    /// can take days for a rule group that thousands of VPCs use. If provisioning of a <c>PartnerThreatProtection</c>
+    /// rule fails, <c>Status</c> becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c>
+    /// contains a human-readable reason; the rule is then immutable and must be removed with
+    /// <a>DeleteFirewallRule</a>.
     /// </para>
     /// </summary>
     [Cmdlet("New", "R53RFirewallRule", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

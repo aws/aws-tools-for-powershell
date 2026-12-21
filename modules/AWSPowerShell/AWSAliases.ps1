@@ -35048,6 +35048,10 @@ Set-Alias -Name SHUB-CreateInsight -Value New-SHUBInsight
 Set-Alias -Name Create-SHUBMembers -Value New-SHUBMember
 Set-Alias -Name Create-SHUBMember -Value New-SHUBMember
 Set-Alias -Name SHUB-CreateMembers -Value New-SHUBMember
+Set-Alias -Name Create-SHUBProviderDeployment -Value New-SHUBProviderDeployment
+Set-Alias -Name SHUB-CreateProviderDeployment -Value New-SHUBProviderDeployment
+Set-Alias -Name Create-SHUBProviderTenant -Value New-SHUBProviderTenant
+Set-Alias -Name SHUB-CreateProviderTenant -Value New-SHUBProviderTenant
 Set-Alias -Name Create-SHUBTicketV2 -Value New-SHUBTicketV2
 Set-Alias -Name SHUB-CreateTicketV2 -Value New-SHUBTicketV2
 Set-Alias -Name Decline-SHUBInvitations -Value Deny-SHUBInvitation
@@ -35075,6 +35079,10 @@ Set-Alias -Name SHUB-DeleteInvitations -Value Remove-SHUBInvitation
 Set-Alias -Name Delete-SHUBMembers -Value Remove-SHUBMember
 Set-Alias -Name Delete-SHUBMember -Value Remove-SHUBMember
 Set-Alias -Name SHUB-DeleteMembers -Value Remove-SHUBMember
+Set-Alias -Name Delete-SHUBProviderDeployment -Value Remove-SHUBProviderDeployment
+Set-Alias -Name SHUB-DeleteProviderDeployment -Value Remove-SHUBProviderDeployment
+Set-Alias -Name Delete-SHUBProviderTenant -Value Remove-SHUBProviderTenant
+Set-Alias -Name SHUB-DeleteProviderTenant -Value Remove-SHUBProviderTenant
 Set-Alias -Name Describe-SHUBActionTargets -Value Get-SHUBActionTarget
 Set-Alias -Name Describe-SHUBActionTarget -Value Get-SHUBActionTarget
 Set-Alias -Name SHUB-DescribeActionTargets -Value Get-SHUBActionTarget
@@ -35140,6 +35148,8 @@ Set-Alias -Name SHUB-GetInvitationsCount -Value Get-SHUBInvitationsCount
 Set-Alias -Name SHUB-GetMasterAccount -Value Get-SHUBMasterAccount
 Set-Alias -Name Get-SHUBMembers -Value Get-SHUBMember
 Set-Alias -Name SHUB-GetMembers -Value Get-SHUBMember
+Set-Alias -Name SHUB-GetProviderDeployment -Value Get-SHUBProviderDeployment
+Set-Alias -Name SHUB-GetProviderTenant -Value Get-SHUBProviderTenant
 Set-Alias -Name SHUB-GetRecommendedPolicyV2 -Value Get-SHUBRecommendedPolicyV2
 Set-Alias -Name SHUB-GetRemediationsV2 -Value Get-SHUBRemediationsV2
 Set-Alias -Name SHUB-GetResourcesStatisticsV2 -Value Get-SHUBResourcesStatisticsV2
@@ -35197,6 +35207,12 @@ Set-Alias -Name SHUB-ListMembers -Value Get-SHUBMemberList
 Set-Alias -Name List-SHUBOrganizationAdminAccounts -Value Get-SHUBOrganizationAdminAccountList
 Set-Alias -Name List-SHUBOrganizationAdminAccountList -Value Get-SHUBOrganizationAdminAccountList
 Set-Alias -Name SHUB-ListOrganizationAdminAccounts -Value Get-SHUBOrganizationAdminAccountList
+Set-Alias -Name List-SHUBProviderDeployments -Value Get-SHUBProviderDeploymentList
+Set-Alias -Name List-SHUBProviderDeploymentList -Value Get-SHUBProviderDeploymentList
+Set-Alias -Name SHUB-ListProviderDeployments -Value Get-SHUBProviderDeploymentList
+Set-Alias -Name List-SHUBProviderTenants -Value Get-SHUBProviderTenantList
+Set-Alias -Name List-SHUBProviderTenantList -Value Get-SHUBProviderTenantList
+Set-Alias -Name SHUB-ListProviderTenants -Value Get-SHUBProviderTenantList
 Set-Alias -Name List-SHUBSecurityControlDefinitions -Value Get-SHUBSecurityControlDefinitionList
 Set-Alias -Name List-SHUBSecurityControlDefinitionList -Value Get-SHUBSecurityControlDefinitionList
 Set-Alias -Name SHUB-ListSecurityControlDefinitions -Value Get-SHUBSecurityControlDefinitionList
@@ -35204,10 +35220,14 @@ Set-Alias -Name List-SHUBStandardsControlAssociations -Value Get-SHUBStandardsCo
 Set-Alias -Name List-SHUBStandardsControlAssociationList -Value Get-SHUBStandardsControlAssociationList
 Set-Alias -Name SHUB-ListStandardsControlAssociations -Value Get-SHUBStandardsControlAssociationList
 Set-Alias -Name SHUB-ListTagsForResource -Value Get-SHUBResourceTag
+Set-Alias -Name Put-SHUBProviderParameters -Value Write-SHUBProviderParameter
+Set-Alias -Name Put-SHUBProviderParameter -Value Write-SHUBProviderParameter
+Set-Alias -Name SHUB-PutProviderParameters -Value Write-SHUBProviderParameter
 Set-Alias -Name SHUB-RegisterConnectorV2 -Value Register-SHUBConnectorV2
 Set-Alias -Name SHUB-StartConfigurationPolicyAssociation -Value Start-SHUBConfigurationPolicyAssociation
 Set-Alias -Name SHUB-StartConfigurationPolicyDisassociation -Value Start-SHUBConfigurationPolicyDisassociation
 Set-Alias -Name SHUB-StartExportJobV2 -Value Start-SHUBExportJobV2
+Set-Alias -Name SHUB-StartProviderDeployment -Value Start-SHUBProviderDeployment
 Set-Alias -Name SHUB-TagResource -Value Add-SHUBResourceTag
 Set-Alias -Name SHUB-UntagResource -Value Remove-SHUBResourceTag
 Set-Alias -Name SHUB-UpdateActionTarget -Value Update-SHUBActionTarget
@@ -35221,6 +35241,8 @@ Set-Alias -Name Update-SHUBFindings -Value Update-SHUBFinding
 Set-Alias -Name SHUB-UpdateFindings -Value Update-SHUBFinding
 Set-Alias -Name SHUB-UpdateInsight -Value Update-SHUBInsight
 Set-Alias -Name SHUB-UpdateOrganizationConfiguration -Value Update-SHUBOrganizationConfiguration
+Set-Alias -Name SHUB-UpdateProviderDeployment -Value Update-SHUBProviderDeployment
+Set-Alias -Name SHUB-UpdateProviderTenant -Value Update-SHUBProviderTenant
 Set-Alias -Name SHUB-UpdateSecurityControl -Value Update-SHUBSecurityControl
 Set-Alias -Name SHUB-UpdateSecurityHubConfiguration -Value Update-SHUBSecurityHubConfiguration
 Set-Alias -Name SHUB-UpdateSecurityHubV2 -Value Update-SHUBSecurityHubV2

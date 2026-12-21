@@ -18420,8 +18420,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18882,8 +18882,8 @@ $CSD_SelectCompleters = {
 
 $CSD_SelectMap = @{
     "Select"=@("Get-CSDSuggestion",
-               "Search-CSDDocument",
-               "Write-CSDDocument")
+               "Write-CSDDocument",
+               "Search-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -34665,11 +34665,11 @@ $DDB_SelectMap = @{
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
                "Add-DDBIndexSchema",
-               "Add-DDBKeySchema",
-               "ConvertFrom-DDBItem",
-               "New-DDBTable",
                "New-DDBTableSchema",
-               "ConvertTo-DDBItem")
+               "ConvertFrom-DDBItem",
+               "ConvertTo-DDBItem",
+               "Add-DDBKeySchema",
+               "New-DDBTable")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -37751,8 +37751,8 @@ $EC2_SelectMap = @{
                "Update-EC2SecurityGroupRuleIngressDescription",
                "Test-EC2SecurityGroupQuotasForInterface",
                "Stop-EC2ByoipCidrAdvertisement",
-               "Get-EC2PasswordData",
-               "Get-EC2InstanceMetadata")
+               "Get-EC2InstanceMetadata",
+               "Get-EC2PasswordData")
 }
 
 _awsArgumentCompleterRegistration $EC2_SelectCompleters $EC2_SelectMap
@@ -87137,17 +87137,17 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
+               "New-S3Bucket",
+               "Dismount-S3PSDrive",
                "Read-S3Object",
                "Test-S3Bucket",
-               "Remove-S3Object",
                "Get-S3MultipartUpload",
+               "Copy-S3Object",
+               "Remove-S3Object",
                "Remove-S3Bucket",
+               "Mount-S3PSDrive",
                "Write-S3Object",
                "Remove-S3MultipartUpload",
-               "New-S3Bucket",
-               "Mount-S3PSDrive",
-               "Copy-S3Object",
-               "Dismount-S3PSDrive",
                "Get-S3PreSignedURL")
 }
 
@@ -92869,6 +92869,16 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.AutoDeploymentMode
+        {
+            ($_ -eq "New-SHUBProviderDeployment/AutoDeploymentMode") -Or
+            ($_ -eq "Update-SHUBProviderDeployment/AutoDeploymentMode")
+        }
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.SecurityHub.AutoEnableStandards
         "Update-SHUBOrganizationConfiguration/AutoEnableStandard"
         {
@@ -92935,10 +92945,30 @@ $SHUB_Completers = {
             break
         }
 
+        # Amazon.SecurityHub.DeploymentTargetType
+        {
+            ($_ -eq "New-SHUBProviderDeployment/DeploymentTargets_TargetType") -Or
+            ($_ -eq "Update-SHUBProviderDeployment/DeploymentTargets_TargetType")
+        }
+        {
+            $v = "ALL_ACCOUNTS","ORGANIZATIONAL_UNITS"
+            break
+        }
+
         # Amazon.SecurityHub.EnablementStatus
         "Get-SHUBConnectorsV2List/EnablementStatus"
         {
             $v = "ENABLED","FAILED_TO_DELETE","FAILED_TO_ENABLE","FAILED_TO_UPDATE","PENDING_DELETION","PENDING_ENABLEMENT","PENDING_UPDATE"
+            break
+        }
+
+        # Amazon.SecurityHub.EncryptionKeyType
+        {
+            ($_ -eq "New-SHUBProviderTenant/EncryptionKeyType") -Or
+            ($_ -eq "Update-SHUBProviderTenant/EncryptionKeyType")
+        }
+        {
+            $v = "AWS_OWNED_KEY","CUSTOMER_MANAGED_KEY"
             break
         }
 
@@ -93003,6 +93033,13 @@ $SHUB_Completers = {
         "Update-SHUBOrganizationConfiguration/OrganizationConfiguration_Status"
         {
             $v = "DISABLED","ENABLED","FAILED","PENDING"
+            break
+        }
+
+        # Amazon.SecurityHub.ProvisioningStatus
+        "Write-SHUBProviderParameter/ProvisioningStatus"
+        {
+            $v = "ACKNOWLEDGED","COMPLETED","FAILED","IN_PROGRESS"
             break
         }
 
@@ -93111,13 +93148,16 @@ $SHUB_Completers = {
 }
 
 $SHUB_map = @{
+    "AutoDeploymentMode"=@("New-SHUBProviderDeployment","Update-SHUBProviderDeployment")
     "AutoEnableStandard"=@("Update-SHUBOrganizationConfiguration")
     "ConnectorStatus"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
     "ControlFindingGenerator"=@("Enable-SHUBSecurityHub","Update-SHUBSecurityHubConfiguration")
     "ControlStatus"=@("Update-SHUBStandardsControl")
     "Criteria_ResourceCriteria_CompositeOperator"=@("New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
     "DataType"=@("Get-SHUBExportJobsV2List")
+    "DeploymentTargets_TargetType"=@("New-SHUBProviderDeployment","Update-SHUBProviderDeployment")
     "EnablementStatus"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
+    "EncryptionKeyType"=@("New-SHUBProviderTenant","Update-SHUBProviderTenant")
     "Feature"=@("Disable-SHUBOrganizationAdminAccount","Enable-SHUBOrganizationAdminAccount","Get-SHUBOrganizationAdminAccountList")
     "FeatureName"=@("Disable-SHUBSecurityHubFeatureV2","Enable-SHUBSecurityHubFeatureV2")
     "Filters_AssociationStatus"=@("Get-SHUBConfigurationPolicyAssociationList")
@@ -93133,6 +93173,7 @@ $SHUB_map = @{
     "Provider_Azure_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
     "Provider_GCP_ScopeConfiguration_ScopeType"=@("New-SHUBConnector","New-SHUBConnectorV2","Update-SHUBConnector","Update-SHUBConnectorV2")
     "ProviderName"=@("Get-SHUBConnectorList","Get-SHUBConnectorsV2List")
+    "ProvisioningStatus"=@("Write-SHUBProviderParameter")
     "RecordState"=@("Update-SHUBFinding")
     "RuleStatus"=@("New-SHUBAutomationRule","New-SHUBAutomationRuleV2","Update-SHUBAutomationRuleV2")
     "SecurityHubPlan"=@("Enable-SHUBSecurityHubV2","Update-SHUBSecurityHubV2")
@@ -93218,6 +93259,8 @@ $SHUB_SelectMap = @{
                "New-SHUBFindingAggregator",
                "New-SHUBInsight",
                "New-SHUBMember",
+               "New-SHUBProviderDeployment",
+               "New-SHUBProviderTenant",
                "New-SHUBTicketV2",
                "Deny-SHUBInvitation",
                "Remove-SHUBActionTarget",
@@ -93230,6 +93273,8 @@ $SHUB_SelectMap = @{
                "Remove-SHUBInsight",
                "Remove-SHUBInvitation",
                "Remove-SHUBMember",
+               "Remove-SHUBProviderDeployment",
+               "Remove-SHUBProviderTenant",
                "Get-SHUBActionTarget",
                "Get-SHUBHub",
                "Get-SHUBOrganizationConfiguration",
@@ -93272,6 +93317,8 @@ $SHUB_SelectMap = @{
                "Get-SHUBInvitationsCount",
                "Get-SHUBMasterAccount",
                "Get-SHUBMember",
+               "Get-SHUBProviderDeployment",
+               "Get-SHUBProviderTenant",
                "Get-SHUBRecommendedPolicyV2",
                "Get-SHUBRemediationsV2",
                "Get-SHUBResourcesStatisticsV2",
@@ -93297,13 +93344,17 @@ $SHUB_SelectMap = @{
                "Get-SHUBInvitationList",
                "Get-SHUBMemberList",
                "Get-SHUBOrganizationAdminAccountList",
+               "Get-SHUBProviderDeploymentList",
+               "Get-SHUBProviderTenantList",
                "Get-SHUBSecurityControlDefinitionList",
                "Get-SHUBStandardsControlAssociationList",
                "Get-SHUBResourceTag",
+               "Write-SHUBProviderParameter",
                "Register-SHUBConnectorV2",
                "Start-SHUBConfigurationPolicyAssociation",
                "Start-SHUBConfigurationPolicyDisassociation",
                "Start-SHUBExportJobV2",
+               "Start-SHUBProviderDeployment",
                "Add-SHUBResourceTag",
                "Remove-SHUBResourceTag",
                "Update-SHUBActionTarget",
@@ -93316,6 +93367,8 @@ $SHUB_SelectMap = @{
                "Update-SHUBFinding",
                "Update-SHUBInsight",
                "Update-SHUBOrganizationConfiguration",
+               "Update-SHUBProviderDeployment",
+               "Update-SHUBProviderTenant",
                "Update-SHUBSecurityControl",
                "Update-SHUBSecurityHubConfiguration",
                "Update-SHUBSecurityHubV2",
