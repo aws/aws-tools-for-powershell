@@ -174,14 +174,23 @@ namespace Amazon.PowerShell.Cmdlets.S3
             return null;
         }
 
+        // A qualifier is only ever the whole text left of "::": the bare provider name ("AWS.S3") or
+        // "<this module>\AWS.S3". It must match exactly. A suffix match would accept any path that
+        // passes through a folder or key named "AWS.S3" (e.g. "bucket\home\alice\AWS.S3::other\key"),
+        // letting a planted key redirect the operation to another bucket. The module segment is
+        // compared case-sensitively so a lowercase bucket name (e.g. "aws.tools.s3") can't pose as it.
         private bool IsProviderQualifier(string qualifier)
         {
             if (string.IsNullOrEmpty(qualifier)) return false;
 
             var providerName = ProviderInfo?.Name ?? "AWS.S3";
             var q = qualifier.Replace('/', '\\');
-            return string.Equals(q, providerName, StringComparison.OrdinalIgnoreCase)
-                || q.EndsWith("\\" + providerName, StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(q, providerName, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            var moduleName = ProviderInfo?.ModuleName;
+            return !string.IsNullOrEmpty(moduleName)
+                && string.Equals(q, moduleName + "\\" + providerName, StringComparison.Ordinal);
         }
 
         // Parse a path that must point at an object (non-empty bucket AND key); on failure WriteErrors

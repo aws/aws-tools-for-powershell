@@ -394,6 +394,22 @@ Describe -Tag "Disabled" "S3 PowerShell drive provider (extended)" {
                 [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
             }
         }
+        It "does not treat a key segment named 'AWS.S3::' as a provider qualifier" {
+            $prefix = "qualifier-$([DateTime]::Now.ToFileTime())"
+            S3PutText "$prefix/home/alice/notes.txt" "alice"
+            S3PutText "$prefix/victim/secret.txt"    "victim"
+            # Planted key whose child name, if stripped at "::", resolves to "<bucket>/<prefix>/victim/secret.txt".
+            S3PutText "$prefix/home/alice/AWS.S3::$($script:Bucket)/$prefix/victim/secret.txt" "planted"
+
+            $read = Get-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -ErrorAction SilentlyContinue
+            $read | Should -Not -Contain 'victim'
+
+            Set-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Value 'OVERWRITTEN' -ErrorAction SilentlyContinue
+            (S3GetText $script:Bucket "$prefix/victim/secret.txt").TrimEnd("`r","`n") | Should -Be 'victim'
+
+            Remove-Item "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Recurse -ErrorAction SilentlyContinue
+            S3ObjectExists $script:Bucket "$prefix/victim/secret.txt" | Should -BeTrue
+        }
     }
 
     Context "Set-Content writer parameters on pipeline-bound S3 paths" {
