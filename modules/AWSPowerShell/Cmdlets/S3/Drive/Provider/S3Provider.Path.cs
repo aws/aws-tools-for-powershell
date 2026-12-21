@@ -288,8 +288,8 @@ namespace Amazon.PowerShell.Cmdlets.S3
 
         private void WarnSkippedDotKey(string bucket, string key) =>
             WriteWarning($"Skipping S3 object '{key}' in bucket '{bucket}': its key contains a '.' or '..' " +
-                "path segment, which cannot be represented safely on the S3 drive. Use the S3 cmdlets " +
-                "(for example Get-S3Object/Remove-S3Object) to access it.");
+                "path segment, which cannot be represented safely on the S3 drive. Use Get-S3Object to list " +
+                "it and Remove-S3Object -KeyCollection to delete it.");
 
         // -Filter support (ProviderCapabilities.Filter). The engine sets the inherited Filter property;
         // we apply it client-side as a case-insensitive wildcard on the LEAF name, matching the

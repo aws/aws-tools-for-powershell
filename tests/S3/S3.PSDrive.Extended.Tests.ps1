@@ -353,26 +353,46 @@ Describe -Tag "Disabled" "S3 PowerShell drive provider (extended)" {
             $joined | Should -Match 'colon-two'
         }
         It "skips keys with '.' or '..' segments so wildcard operations cannot escape the listed prefix" {
+            # The .NET SDK collapses "/../" in the request path (it signs one path and sends another,
+            # failing with 403), so the planted keys go up via the AWS CLI, which keeps the path as-is.
+            if (-not (Get-Command aws -ErrorAction SilentlyContinue)) {
+                Set-ItResult -Skipped -Because 'the AWS CLI is required to plant keys with dot segments'
+                return
+            }
+
             $prefix = "dotseg-$([DateTime]::Now.ToFileTime())"
             S3PutText "$prefix/home/alice/notes.txt" "alice"
             S3PutText "$prefix/home/bob/secret.txt"  "bob"
             S3PutText "$prefix/keep/x"               "victim"
             # Planted keys: one lists as folder "..", one as object "..\..\keep\x". Without the fix the
             # engine normalizes their paths to "$prefix/home" and "$prefix/keep/x".
-            S3PutText "$prefix/home/alice/../y"            ""
-            S3PutText "$prefix/home/alice/..\..\keep\x"    ""
+            $planted = @("$prefix/home/alice/../y", "$prefix/home/alice/..\..\keep\x")
+            try {
+                foreach ($k in $planted) {
+                    aws s3api put-object --bucket $script:Bucket --key $k --profile $script:Profile --region $script:Region | Out-Null
+                    $LASTEXITCODE | Should -Be 0
+                }
 
-            $names = Get-ChildItem "PSTest:\$($script:Bucket)\$prefix\home\alice" -WarningAction SilentlyContinue |
-                Select-Object -ExpandProperty Name
-            $names | Should -Be @('notes.txt')
+                $names = Get-ChildItem "PSTest:\$($script:Bucket)\$prefix\home\alice" -WarningAction SilentlyContinue |
+                    Select-Object -ExpandProperty Name
+                $names | Should -Be @('notes.txt')
 
-            (Get-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -WarningAction SilentlyContinue) |
-                Should -Be 'alice'
+                (Get-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -WarningAction SilentlyContinue) |
+                    Should -Be 'alice'
 
-            Remove-Item "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Recurse -WarningAction SilentlyContinue
-            S3ObjectExists $script:Bucket "$prefix/home/alice/notes.txt" | Should -BeFalse
-            S3ObjectExists $script:Bucket "$prefix/home/bob/secret.txt"  | Should -BeTrue
-            S3ObjectExists $script:Bucket "$prefix/keep/x"               | Should -BeTrue
+                Remove-Item "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Recurse -WarningAction SilentlyContinue
+                S3ObjectExists $script:Bucket "$prefix/home/alice/notes.txt" | Should -BeFalse
+                S3ObjectExists $script:Bucket "$prefix/home/bob/secret.txt"  | Should -BeTrue
+                S3ObjectExists $script:Bucket "$prefix/keep/x"               | Should -BeTrue
+            }
+            finally {
+                # DeleteObjects carries keys in the request body, so the dot segments survive (a
+                # per-key DeleteObject would hit the same path collapse as the upload).
+                $del = New-Object Amazon.S3.Model.DeleteObjectsRequest
+                $del.BucketName = $script:Bucket
+                foreach ($k in $planted) { [void]$del.AddKey($k) }
+                [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
+            }
         }
     }
 
