@@ -271,6 +271,26 @@ namespace Amazon.PowerShell.Cmdlets.S3
             return $"{bucket}{Sep}{rel}";
         }
 
+        // True if a listed child name has a "." or ".." segment. Such a name cannot be emitted as a
+        // path: the engine normalizes it (e.g. "bucket\home\alice\..\..\other\x" -> "other\x"), so a
+        // later wildcard/pipeline operation would read, write or delete a different object or bucket
+        // than the one listed. Both '\' and '/' are checked on every OS because the engine treats both
+        // as separators even off Windows.
+        private static readonly char[] AllSeparators = { '\\', '/' };
+
+        private static bool HasDotSegment(string name)
+        {
+            foreach (var segment in name.Split(AllSeparators))
+                if (segment == "." || segment == "..")
+                    return true;
+            return false;
+        }
+
+        private void WarnSkippedDotKey(string bucket, string key) =>
+            WriteWarning($"Skipping S3 object '{key}' in bucket '{bucket}': its key contains a '.' or '..' " +
+                "path segment, which cannot be represented safely on the S3 drive. Use the S3 cmdlets " +
+                "(for example Get-S3Object/Remove-S3Object) to access it.");
+
         // -Filter support (ProviderCapabilities.Filter). The engine sets the inherited Filter property;
         // we apply it client-side as a case-insensitive wildcard on the LEAF name, matching the
         // FileSystem provider. No filter set => everything matches. Compiled once per invocation.

@@ -352,6 +352,28 @@ Describe -Tag "Disabled" "S3 PowerShell drive provider (extended)" {
             $joined | Should -Match 'colon-one'
             $joined | Should -Match 'colon-two'
         }
+        It "skips keys with '.' or '..' segments so wildcard operations cannot escape the listed prefix" {
+            $prefix = "dotseg-$([DateTime]::Now.ToFileTime())"
+            S3PutText "$prefix/home/alice/notes.txt" "alice"
+            S3PutText "$prefix/home/bob/secret.txt"  "bob"
+            S3PutText "$prefix/keep/x"               "victim"
+            # Planted keys: one lists as folder "..", one as object "..\..\keep\x". Without the fix the
+            # engine normalizes their paths to "$prefix/home" and "$prefix/keep/x".
+            S3PutText "$prefix/home/alice/../y"            ""
+            S3PutText "$prefix/home/alice/..\..\keep\x"    ""
+
+            $names = Get-ChildItem "PSTest:\$($script:Bucket)\$prefix\home\alice" -WarningAction SilentlyContinue |
+                Select-Object -ExpandProperty Name
+            $names | Should -Be @('notes.txt')
+
+            (Get-Content "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -WarningAction SilentlyContinue) |
+                Should -Be 'alice'
+
+            Remove-Item "PSTest:\$($script:Bucket)\$prefix\home\alice\*" -Recurse -WarningAction SilentlyContinue
+            S3ObjectExists $script:Bucket "$prefix/home/alice/notes.txt" | Should -BeFalse
+            S3ObjectExists $script:Bucket "$prefix/home/bob/secret.txt"  | Should -BeTrue
+            S3ObjectExists $script:Bucket "$prefix/keep/x"               | Should -BeTrue
+        }
     }
 
     Context "Set-Content writer parameters on pipeline-bound S3 paths" {
