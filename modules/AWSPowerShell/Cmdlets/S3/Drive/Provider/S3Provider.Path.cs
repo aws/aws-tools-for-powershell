@@ -282,25 +282,25 @@ namespace Amazon.PowerShell.Cmdlets.S3
             return $"{bucket}{Sep}{rel}";
         }
 
-        // True if a listed child name has a "." or ".." segment. Such a name cannot be emitted as a
-        // path: the engine normalizes it (e.g. "bucket\home\alice\..\..\other\x" -> "other\x"), so a
-        // later wildcard/pipeline operation would read, write or delete a different object or bucket
-        // than the one listed. Both '\' and '/' are checked on every OS because the engine treats both
-        // as separators even off Windows.
+        // True if a listed child name has an empty, "." or ".." segment. Such a name cannot be emitted as
+        // a path: the engine normalizes it (e.g. "bucket\home\alice\..\..\other\x" -> "other\x", or
+        // "alice\\x" -> "alice\x"), so a later operation on that path would read, write or delete a
+        // different object or bucket than the one listed. Both '\' and '/' are checked on every OS because
+        // the engine treats both as separators even off Windows. Internal so it can be unit tested.
         private static readonly char[] AllSeparators = { '\\', '/' };
 
-        private static bool HasDotSegment(string name)
+        internal static bool HasUnsafeSegment(string name)
         {
             foreach (var segment in name.Split(AllSeparators))
-                if (segment == "." || segment == "..")
+                if (segment.Length == 0 || segment == "." || segment == "..")
                     return true;
             return false;
         }
 
-        private void WarnSkippedDotKey(string bucket, string key) =>
-            WriteWarning($"Skipping S3 object '{key}' in bucket '{bucket}': its key contains a '.' or '..' " +
-                "path segment, which cannot be represented safely on the S3 drive. Use Get-S3Object to list " +
-                "it and Remove-S3Object -KeyCollection to delete it.");
+        private void WarnSkippedUnsafeKey(string bucket, string key) =>
+            WriteWarning($"Skipping S3 object '{key}' in bucket '{bucket}': its key contains an empty, '.' or " +
+                "'..' path segment, which cannot be represented safely on the S3 drive. Use Get-S3Object to " +
+                "list it and Remove-S3Object -KeyCollection to delete it.");
 
         // -Filter support (ProviderCapabilities.Filter). The engine sets the inherited Filter property;
         // we apply it client-side as a case-insensitive wildcard on the LEAF name, matching the

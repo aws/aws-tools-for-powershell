@@ -394,6 +394,36 @@ Describe -Tag "Disabled" "S3 PowerShell drive provider (extended)" {
                 [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
             }
         }
+        It "skips keys with an empty segment so a -Recurse listing cannot emit a path for a different object" {
+            if (-not (Get-Command aws -ErrorAction SilentlyContinue)) {
+                Set-ItResult -Skipped -Because 'the AWS CLI is required to plant keys with empty segments'
+                return
+            }
+
+            $prefix = "emptyseg-$([DateTime]::Now.ToFileTime())"
+            $alice = "PSTest:\$($script:Bucket)\$prefix\home\alice"
+            S3PutText "$prefix/home/alice/x" "single"
+            # "alice//x" would be emitted as "...\alice\\x", which the engine collapses to "...\alice\x"
+            # when the path is resolved normally, so it would act on the other object.
+            $planted = "$prefix/home/alice//x"
+            try {
+                aws s3api put-object --bucket $script:Bucket --key $planted --profile $script:Profile --region $script:Region | Out-Null
+                $LASTEXITCODE | Should -Be 0
+
+                $items = @(Get-ChildItem $alice -Recurse -WarningAction SilentlyContinue)
+                @($items | ForEach-Object Name) | Should -Be @('x')
+                ($items | Get-Content) | Should -Be 'single'
+
+                $items | Remove-Item
+                S3ObjectExists $script:Bucket "$prefix/home/alice/x" | Should -BeFalse
+            }
+            finally {
+                $del = New-Object Amazon.S3.Model.DeleteObjectsRequest
+                $del.BucketName = $script:Bucket
+                [void]$del.AddKey($planted)
+                [void]$script:S3.DeleteObjectsAsync($del).GetAwaiter().GetResult()
+            }
+        }
     }
 
     # A key segment such as "AWS.S3::<bucket>\<key>" must stay part of the key, not be read as a provider
