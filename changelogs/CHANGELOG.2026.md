@@ -1,5 +1,5 @@
 ﻿### 5.0.363 (2026-12-21 23:34Z)
-  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.28.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Fixed the S3 drive (Mount-S3PSDrive) so that wildcard and pipeline operations such as Get-ChildItem, Get-Content, Set-Content and Remove-Item always act on the objects that were listed. Previously, an object whose key contained an empty, '.' or '..' path segment (for example 'logs/../data.txt' or 'logs//data.txt'), or a key that started with 'AWS.S3::', could make these operations read, write or delete a different object, prefix or bucket. Drive listings now skip such objects and show a warning. Use Get-S3Object to list them and Remove-S3Object -KeyCollection to delete them. Keys that only contain dots in a name, such as 'notes.txt', '.config' or 'v1..v2', are not affected.
 
 ### 5.0.362 (2026-12-21 19:49Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.28.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
