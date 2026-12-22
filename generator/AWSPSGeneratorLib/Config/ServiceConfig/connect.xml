@@ -163,6 +163,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="CreateAnalyticsDashboard" OutputProperty="*" Verb="New" Noun="AnalyticsDashboard" ShouldProcessTarget="InstanceId,Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAnalyticsWidget" OutputProperty="*" Verb="New" Noun="AnalyticsWidget" ShouldProcessTarget="InstanceId,Name" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="CreateAttachedFile" OutputProperty="*" Verb="New" Noun="AttachedFile" ShouldProcessTarget="InstanceId,AssociatedResourceArn" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
@@ -391,6 +399,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAnalyticsDashboard" Verb="Remove" Noun="AnalyticsDashboard" ShouldProcessTarget="DashboardId,InstanceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAnalyticsWidget" Verb="Remove" Noun="AnalyticsWidget" ShouldProcessTarget="InstanceId,WidgetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="DeleteAttachedFile" Verb="Remove" Noun="AttachedFile" ShouldProcessTarget="FileId" PipelineParameter="AssociatedResourceArn" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -556,6 +572,14 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="DescribeAgentStatus" OutputProperty="AgentStatus" Verb="Get" Noun="AgentStatus" PipelineParameter="InstanceId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeAnalyticsDashboard" OutputProperty="Dashboard" Verb="Get" Noun="AnalyticsDashboardDetail" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DescribeAnalyticsWidget" OutputProperty="Widget" Verb="Get" Noun="AnalyticsWidgetDetail" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -861,11 +885,19 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListAnalyticsDashboards" OutputProperty="DashboardSummaryList" Verb="Get" Noun="AnalyticsDashboardList" PipelineParameter="InstanceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListAnalyticsDataAssociations" OutputProperty="Results" Verb="Get" Noun="AnalyticsDataAssociationList" PipelineParameter="InstanceId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListAnalyticsDataLakeDataSets" OutputProperty="Results" Verb="Get" Noun="AnalyticsDataLakeDataSetList" PipelineParameter="InstanceId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAnalyticsWidgets" OutputProperty="WidgetSummaryList" Verb="Get" Noun="AnalyticsWidgetList" PipelineParameter="InstanceId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -1199,6 +1231,14 @@
                 <Param Name="SearchFilter_AttributeFilter_AndCondition_TagConditions" NewName="AndCondition_TagCondition" />
                 <Param Name="SearchFilter_AttributeFilter_OrConditions" NewName="AttributeFilter_OrCondition" />
             </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SearchAnalyticsDashboards" OutputProperty="*" Verb="Search" Noun="AnalyticsDashboard" ShouldProcessTarget="InstanceId" PipelineParameter="InstanceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SearchAnalyticsWidgets" OutputProperty="*" Verb="Search" Noun="AnalyticsWidget" ShouldProcessTarget="InstanceId" PipelineParameter="InstanceId" NoPipelineParameter="false">
+            <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="SearchAvailablePhoneNumbers" OutputProperty="AvailableNumbersList" Verb="Search" Noun="AvailablePhoneNumber" ShouldProcessTarget="TargetArn" PipelineParameter="TargetArn" NoPipelineParameter="false" LegacyV4Pagination="true">
@@ -1724,6 +1764,22 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="UpdateAgentStatus" Verb="Update" Noun="AgentStatus" ShouldProcessTarget="InstanceId" PipelineParameter="InstanceId" NoPipelineParameter="false" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAnalyticsDashboardContent" Verb="Update" Noun="AnalyticsDashboardContent" ShouldProcessTarget="DashboardId,InstanceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAnalyticsDashboardMetadata" Verb="Update" Noun="AnalyticsDashboardMetadata" ShouldProcessTarget="DashboardId,InstanceId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAnalyticsWidgetContent" Verb="Update" Noun="AnalyticsWidgetContent" ShouldProcessTarget="InstanceId,WidgetId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAnalyticsWidgetMetadata" Verb="Update" Noun="AnalyticsWidgetMetadata" ShouldProcessTarget="InstanceId,WidgetId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

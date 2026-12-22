@@ -30,7 +30,7 @@ using Amazon.BedrockAgentCoreControl.Model;
 namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
-    /// Retrieves information about a specific registry.
+    /// Retrieves information about a specific registry.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Get", "BACCRegistry")]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.GetRegistryResponse")]
@@ -38,6 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.GetRegistryResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.GetRegistryResponse object containing multiple properties."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class GetBACCRegistryCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Creates a traffic distribution group given an Connect Customer instance that has been
+    /// Creates a traffic distribution group given a Connect Customer instance that has been
     /// replicated.
     /// 
     ///  <note><para>

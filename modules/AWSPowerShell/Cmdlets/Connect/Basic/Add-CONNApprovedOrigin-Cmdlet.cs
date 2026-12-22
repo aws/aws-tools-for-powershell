@@ -34,7 +34,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
     /// 
     ///  
     /// <para>
-    /// Associates an approved origin to an Connect Customer instance.
+    /// Associates an approved origin to a Connect Customer instance.
     /// </para>
     /// </summary>
     [Cmdlet("Add", "CONNApprovedOrigin", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

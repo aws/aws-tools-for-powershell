@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Creates an Amazon Web Services resource association with an Connect Customer instance.
+    /// Creates an Amazon Web Services resource association with a Connect Customer instance.
     /// </summary>
     [Cmdlet("New", "CONNIntegrationAssociation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.Connect.Model.CreateIntegrationAssociationResponse")]

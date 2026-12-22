@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Deletes an hours of operation override in an Connect Customer hours of operation resource.
+    /// Deletes an hours of operation override in a Connect Customer hours of operation resource.
     /// </summary>
     [Cmdlet("Remove", "CONNHoursOfOperationOverride", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

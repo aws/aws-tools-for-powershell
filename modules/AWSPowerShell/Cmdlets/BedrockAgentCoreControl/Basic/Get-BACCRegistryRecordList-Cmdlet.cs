@@ -32,7 +32,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// <summary>
     /// Lists registry records within a registry. You can optionally filter results using
     /// the <c>name</c>, <c>status</c>, and <c>descriptorType</c> parameters. When multiple
-    /// filters are specified, they are combined using AND logic.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// filters are specified, they are combined using AND logic.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Get", "BACCRegistryRecordList")]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.RegistryRecordSummary")]
@@ -41,6 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         "This cmdlet returns a collection of Amazon.BedrockAgentCoreControl.Model.RegistryRecordSummary objects.",
         "The service call response (type Amazon.BedrockAgentCoreControl.Model.ListRegistryRecordsResponse) can be returned by specifying '-Select *'."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class GetBACCRegistryRecordListCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

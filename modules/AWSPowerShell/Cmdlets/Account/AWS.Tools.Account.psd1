@@ -95,16 +95,19 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Get-ACCTAlternateContact', 
         'Get-ACCTContactInformation', 
         'Get-ACCTGovCloudAccountInformation', 
+        'Get-ACCTMpaConfiguration', 
         'Get-ACCTPrimaryEmail', 
         'Get-ACCTPrimaryEmailUpdateStatus', 
         'Get-ACCTRegionList', 
         'Get-ACCTRegionOptStatus', 
         'Remove-ACCTAlternateContact', 
+        'Remove-ACCTMpaConfiguration', 
         'Send-ACCTPhoneNumberVerification', 
         'Start-ACCTPrimaryEmailUpdate', 
         'Write-ACCTAccountName', 
         'Write-ACCTAlternateContact', 
-        'Write-ACCTContactInformation')
+        'Write-ACCTContactInformation', 
+        'Write-ACCTMpaConfiguration')
 
     # Variables to export from this module
     VariablesToExport = '*'

@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Creates an hours of operation override in an Connect Customer hours of operation resource.
+    /// Creates an hours of operation override in a Connect Customer hours of operation resource.
     /// </summary>
     [Cmdlet("New", "CONNHoursOfOperationOverride", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]

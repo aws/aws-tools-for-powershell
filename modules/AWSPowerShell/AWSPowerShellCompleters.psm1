@@ -486,6 +486,13 @@ $ACCT_Completers = {
             break
         }
 
+        # Amazon.Account.ProtectedActionsVersion
+        "Write-ACCTMpaConfiguration/ProtectedActionsVersion"
+        {
+            $v = "V1"
+            break
+        }
+
 
     }
 
@@ -496,6 +503,7 @@ $ACCT_Completers = {
 
 $ACCT_map = @{
     "AlternateContactType"=@("Get-ACCTAlternateContact","Remove-ACCTAlternateContact","Write-ACCTAlternateContact")
+    "ProtectedActionsVersion"=@("Write-ACCTMpaConfiguration")
 }
 
 _awsArgumentCompleterRegistration $ACCT_Completers $ACCT_map
@@ -550,12 +558,14 @@ $ACCT_SelectCompleters = {
 $ACCT_SelectMap = @{
     "Select"=@("Approve-ACCTPrimaryEmailUpdate",
                "Remove-ACCTAlternateContact",
+               "Remove-ACCTMpaConfiguration",
                "Disable-ACCTRegion",
                "Enable-ACCTRegion",
                "Get-ACCTAccountInformation",
                "Get-ACCTAlternateContact",
                "Get-ACCTContactInformation",
                "Get-ACCTGovCloudAccountInformation",
+               "Get-ACCTMpaConfiguration",
                "Get-ACCTPrimaryEmail",
                "Get-ACCTPrimaryEmailUpdateStatus",
                "Get-ACCTRegionOptStatus",
@@ -563,6 +573,7 @@ $ACCT_SelectMap = @{
                "Write-ACCTAccountName",
                "Write-ACCTAlternateContact",
                "Write-ACCTContactInformation",
+               "Write-ACCTMpaConfiguration",
                "Send-ACCTPhoneNumberVerification",
                "Start-ACCTPrimaryEmailUpdate",
                "Confirm-ACCTPhoneNumber")
@@ -17715,8 +17726,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Wait-CFNStack",
-               "Test-CFNStack")
+               "Test-CFNStack",
+               "Wait-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -24491,6 +24502,110 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.AnalyticsBooleanConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_BooleanCondition_Comparison")
+        }
+        {
+            $v = "IS_FALSE","IS_TRUE"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsDashboardStatus
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Status") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardMetadata/Status")
+        }
+        {
+            $v = "PUBLISHED","SAVED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsDashboardType
+        "Get-CONNAnalyticsDashboardList/Type"
+        {
+            $v = "AWS_MANAGED","CUSTOMER_MANAGED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsMetricConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_MetricCondition_Comparison")
+        }
+        {
+            $v = "EQUAL","GREATER","GREATER_OR_EQUAL","LESSER","LESSER_OR_EQUAL","NOT_APPLICABLE"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsNumberConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_NumberCondition_Comparison")
+        }
+        {
+            $v = "BETWEEN","EQUAL","GREATER","GREATER_OR_EQUAL","LESSER","LESSER_OR_EQUAL"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsStringConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_StringCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_StringCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_StringCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_StringCondition_Comparison")
+        }
+        {
+            $v = "MATCHES_ANY","NOT_EXISTS"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetSortDirection
+        {
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_SortOrder_Direction") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_SortOrder_Direction")
+        }
+        {
+            $v = "ASC","DESC"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetStatus
+        {
+            ($_ -eq "New-CONNAnalyticsWidget/Status") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetMetadata/Status")
+        }
+        {
+            $v = "PUBLISHED","SAVED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetType
+        "Get-CONNAnalyticsWidgetList/Type"
+        {
+            $v = "AWS_MANAGED","CUSTOMER_MANAGED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetUnit
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_NumberCondition_Unit") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_NumberCondition_Unit") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_NumberCondition_Unit") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_NumberCondition_Unit")
+        }
+        {
+            $v = "DAYS","HOURS","MINUTES","SECONDS"
+            break
+        }
+
         # Amazon.Connect.AttachmentScope
         {
             ($_ -eq "Get-CONNAttachedFilesConfigurationDetail/AttachmentScope") -Or
@@ -24702,7 +24817,9 @@ $CONN_Completers = {
         # Amazon.Connect.DateTimeComparisonType
         {
             ($_ -eq "Search-CONNContactEvaluation/DateTimeCondition_ComparisonType") -Or
-            ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType")
+            ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType")
         }
         {
             $v = "EQUAL_TO","GREATER_THAN","GREATER_THAN_OR_EQUAL_TO","LESS_THAN","LESS_THAN_OR_EQUAL_TO","RANGE"
@@ -25239,6 +25356,8 @@ $CONN_Completers = {
 
         # Amazon.Connect.StringComparisonType
         {
+            ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_StringCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNMetric/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNNotification/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNRule/SearchCriteria_StringCondition_ComparisonType") -Or
@@ -25477,6 +25596,11 @@ $CONN_map = @{
     "ExtractionConfiguration_NotFoundBehavior_Behavior"=@("New-CONNExtractionDefinition","Update-CONNExtractionDefinition")
     "FailureMode"=@("Start-CONNContactMediaProcessing")
     "FileUseCaseType"=@("New-CONNAttachedFile","Start-CONNAttachedFileUpload")
+    "Filters_BooleanCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_MetricCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_NumberCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_NumberCondition_Unit"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_StringCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
     "HierarchyGroupCondition_HierarchyGroupMatchType"=@("Search-CONNUser")
     "IdentityManagementType"=@("New-CONNInstance")
     "InitiateAs"=@("New-CONNContact")
@@ -25488,6 +25612,12 @@ $CONN_map = @{
     "LexVersion"=@("Get-CONNBotList")
     "ListCondition_TargetListType"=@("Search-CONNUser")
     "MediaType"=@("Import-CONNWorkspaceMedia","Remove-CONNWorkspaceMedia")
+    "MetricConfiguration_Filters_BooleanCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_MetricCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_NumberCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_NumberCondition_Unit"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_StringCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_SortOrder_Direction"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
     "Name_MatchType"=@("Search-CONNContact")
     "NumberCondition_ComparisonType"=@("Search-CONNContactEvaluation","Search-CONNEvaluationForm")
     "OutboundStrategy_Type"=@("Start-CONNOutboundVoiceContact")
@@ -25513,10 +25643,11 @@ $CONN_map = @{
     "SearchableContactAttributes_MatchType"=@("Search-CONNContact")
     "SearchableSegmentAttributes_MatchType"=@("Search-CONNContact")
     "SearchCriteria_BooleanCondition_ComparisonType"=@("Search-CONNMetric")
+    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget")
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")
-    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
+    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
     "SearchCriteria_TypeCondition"=@("Search-CONNContactFlow")
     "SearchCriteria_ViewStatusCondition"=@("Search-CONNView")
     "SearchCriteria_ViewTypeCondition"=@("Search-CONNView")
@@ -25531,7 +25662,7 @@ $CONN_map = @{
     "SourceEndpoint_Type"=@("Start-CONNOutboundChatContact")
     "SourceType"=@("New-CONNIntegrationAssociation")
     "State"=@("New-CONNAgentStatus","Search-CONNVocabulary","Update-CONNAgentStatus","Update-CONNContactFlowModuleMetadata")
-    "Status"=@("Get-CONNTaskTemplateList","Get-CONNTestCaseDetail","Get-CONNTestCaseExecutionList","Get-CONNTestCaseExecutionRecordList","New-CONNContactFlow","New-CONNDataTable","New-CONNMetric","New-CONNTaskTemplate","New-CONNTestCase","New-CONNView","Update-CONNQueueStatus","Update-CONNTaskTemplate","Update-CONNTestCase","Update-CONNUserNotificationStatus","Update-CONNViewContent")
+    "Status"=@("Get-CONNTaskTemplateList","Get-CONNTestCaseDetail","Get-CONNTestCaseExecutionList","Get-CONNTestCaseExecutionRecordList","New-CONNAnalyticsDashboard","New-CONNAnalyticsWidget","New-CONNContactFlow","New-CONNDataTable","New-CONNMetric","New-CONNTaskTemplate","New-CONNTestCase","New-CONNView","Update-CONNAnalyticsDashboardMetadata","Update-CONNAnalyticsWidgetMetadata","Update-CONNQueueStatus","Update-CONNTaskTemplate","Update-CONNTestCase","Update-CONNUserNotificationStatus","Update-CONNViewContent")
     "StorageConfig_StorageType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigKinesisVideoStreamConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigS3ConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
@@ -25551,7 +25682,7 @@ $CONN_map = @{
     "TrafficType"=@("Send-CONNOutboundEmail","Start-CONNOutboundVoiceContact")
     "Transcript_MatchType"=@("Search-CONNContact")
     "TriggerEventSource_EventSourceName"=@("New-CONNRule")
-    "Type"=@("Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
+    "Type"=@("Get-CONNAnalyticsDashboardList","Get-CONNAnalyticsWidgetList","Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
     "Unit"=@("New-CONNMetric","Update-CONNMetricContent")
     "UrlContentDisposition"=@("Get-CONNAttachedFile")
     "UseCaseType"=@("New-CONNUseCase")
@@ -25645,6 +25776,8 @@ $CONN_SelectMap = @{
                "Request-CONNPhoneNumber",
                "Complete-CONNAttachedFileUpload",
                "New-CONNAgentStatus",
+               "New-CONNAnalyticsDashboard",
+               "New-CONNAnalyticsWidget",
                "New-CONNAttachedFile",
                "New-CONNAuthCode",
                "New-CONNContact",
@@ -25688,6 +25821,8 @@ $CONN_SelectMap = @{
                "New-CONNWorkspacePage",
                "Disable-CONNEvaluationForm",
                "Remove-CONNAllEntitySession",
+               "Remove-CONNAnalyticsDashboard",
+               "Remove-CONNAnalyticsWidget",
                "Remove-CONNAttachedFile",
                "Remove-CONNContactData",
                "Remove-CONNContactEvaluation",
@@ -25730,6 +25865,8 @@ $CONN_SelectMap = @{
                "Remove-CONNWorkspaceMedia",
                "Remove-CONNWorkspacePage",
                "Get-CONNAgentStatus",
+               "Get-CONNAnalyticsDashboardDetail",
+               "Get-CONNAnalyticsWidgetDetail",
                "Get-CONNAttachedFilesConfigurationDetail",
                "Get-CONNAuthenticationProfile",
                "Get-CONNContact",
@@ -25805,8 +25942,10 @@ $CONN_SelectMap = @{
                "Import-CONNPhoneNumber",
                "Import-CONNWorkspaceMedia",
                "Get-CONNAgentStatusList",
+               "Get-CONNAnalyticsDashboardList",
                "Get-CONNAnalyticsDataAssociationList",
                "Get-CONNAnalyticsDataLakeDataSetList",
+               "Get-CONNAnalyticsWidgetList",
                "Get-CONNApprovedOriginList",
                "Get-CONNAssociatedContactList",
                "Get-CONNAttachedFilesConfigurationList",
@@ -25887,6 +26026,8 @@ $CONN_SelectMap = @{
                "Invoke-CONNResumeContact",
                "Resume-CONNContactRecording",
                "Search-CONNAgentStatus",
+               "Search-CONNAnalyticsDashboard",
+               "Search-CONNAnalyticsWidget",
                "Search-CONNAvailablePhoneNumber",
                "Search-CONNContactEvaluation",
                "Search-CONNContactFlowModule",
@@ -25947,6 +26088,10 @@ $CONN_SelectMap = @{
                "Remove-CONNContactTag",
                "Remove-CONNResourceTag",
                "Update-CONNAgentStatus",
+               "Update-CONNAnalyticsDashboardContent",
+               "Update-CONNAnalyticsDashboardMetadata",
+               "Update-CONNAnalyticsWidgetContent",
+               "Update-CONNAnalyticsWidgetMetadata",
                "Update-CONNAttachedFilesConfiguration",
                "Update-CONNAuthenticationProfile",
                "Update-CONNContact",
@@ -34664,12 +34809,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "New-DDBTableSchema",
                "ConvertTo-DDBItem",
                "New-DDBTable",
                "Add-DDBKeySchema",
                "Add-DDBIndexSchema",
-               "ConvertFrom-DDBItem")
+               "ConvertFrom-DDBItem",
+               "New-DDBTableSchema")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -35687,7 +35832,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2IpamPolicyAllocationRule/ResourceType")
         }
         {
-            $v = "alb","eip","igw-firewall","lambda-network-connector","rds","rnat"
+            $v = "alb","eip","igw-firewall","lambda-network-connector","nlb","rds","rnat"
             break
         }
 
@@ -56484,7 +56629,7 @@ $KMS_Completers = {
             ($_ -eq "New-KMSDataKeyPairWithoutPlaintext/KeyPairSpec")
         }
         {
-            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","ML_KEM_1024","ML_KEM_512","ML_KEM_768","RSA_2048","RSA_3072","RSA_4096","SM2"
+            $v = "ECC_NIST_EDWARDS25519","ECC_NIST_P256","ECC_NIST_P384","ECC_NIST_P521","ECC_SECG_P256K1","ML_DSA_44","ML_DSA_65","ML_DSA_87","ML_KEM_1024","ML_KEM_512","ML_KEM_768","RSA_2048","RSA_3072","RSA_4096","SM2"
             break
         }
 
@@ -56591,7 +56736,7 @@ $KMS_Completers = {
             ($_ -eq "Test-KMSSignature/MessageType")
         }
         {
-            $v = "DIGEST","EXTERNAL_MU","RAW"
+            $v = "DIGEST","EXTERNAL_MU","PRE_HASH","RAW"
             break
         }
 
@@ -87138,16 +87283,16 @@ $S3_SelectMap = @{
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
                "Read-S3Object",
-               "Test-S3Bucket",
-               "Get-S3MultipartUpload",
-               "Dismount-S3PSDrive",
-               "Get-S3PreSignedURL",
-               "Mount-S3PSDrive",
-               "Remove-S3Object",
-               "Copy-S3Object",
-               "Remove-S3Bucket",
-               "Remove-S3MultipartUpload",
                "New-S3Bucket",
+               "Dismount-S3PSDrive",
+               "Remove-S3Object",
+               "Get-S3PreSignedURL",
+               "Remove-S3MultipartUpload",
+               "Test-S3Bucket",
+               "Mount-S3PSDrive",
+               "Get-S3MultipartUpload",
+               "Remove-S3Bucket",
+               "Copy-S3Object",
                "Write-S3Object")
 }
 
@@ -97918,8 +98063,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSRoleWithSAML",
-               "Use-STSWebIdentityRole")
+               "Use-STSWebIdentityRole",
+               "Use-STSRoleWithSAML")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -104977,44 +105122,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -105054,3 +105161,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

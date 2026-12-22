@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Searches evaluation forms in an Connect Customer instance, with optional filtering.
+    /// Searches evaluation forms in a Connect Customer instance, with optional filtering.
     /// 
     ///  
     /// <para><b>Use cases</b></para><para>

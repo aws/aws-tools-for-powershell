@@ -30,12 +30,19 @@ using Amazon.Account.Model;
 namespace Amazon.PowerShell.Cmdlets.ACCT
 {
     /// <summary>
-    /// Verifies the phone number in the primary contact information of an Amazon Web Services
-    /// account by submitting the one-time passcode that <a>SendPhoneNumberVerification</a>
-    /// sent to that phone number.
+    /// Completes verification of the primary contact phone number for the specified Amazon
+    /// Web Services account by submitting the one-time passcode (OTP) that was delivered
+    /// by <a>SendPhoneNumberVerification</a>. You do not supply a phone number in the request;
+    /// the operation verifies the number that the code was sent to. To use this operation,
+    /// you must have the <c>account:VerifyPhoneNumber</c> IAM permission.
     /// 
     ///  
     /// <para>
+    /// If the primary contact phone number changes after you call <a>SendPhoneNumberVerification</a>,
+    /// this operation returns a <c>ConflictException</c>. Call <a>SendPhoneNumberVerification</a>
+    /// again to send a code to the current phone number. If the code is incorrect or has
+    /// expired, request a new code and try again.
+    /// </para><para>
     /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
     /// the primary contact for your Amazon Web Services account</a>.
     /// </para>
@@ -76,8 +83,10 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
         #region Parameter Otp
         /// <summary>
         /// <para>
-        /// <para>The one-time passcode sent to the phone number in the primary contact information
-        /// by the <c>SendPhoneNumberVerification</c> operation.</para>
+        /// <para>The one-time passcode (OTP) that was sent by SMS to the account's primary contact
+        /// phone number by a call to <a>SendPhoneNumberVerification</a>. The code expires 5 minutes
+        /// after it is sent. If you call <a>SendPhoneNumberVerification</a> again, codes that
+        /// were sent earlier no longer work.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

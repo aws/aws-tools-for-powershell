@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
     /// Updates the status of a registry record. Use this operation to approve, reject, or
-    /// deprecate a registry record.
+    /// deprecate a registry record.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Update", "BACCRegistryRecordStatus", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.UpdateRegistryRecordStatusResponse")]
@@ -39,6 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.UpdateRegistryRecordStatusResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.UpdateRegistryRecordStatusResponse object containing multiple properties."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class UpdateBACCRegistryRecordStatusCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

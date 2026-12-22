@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Searches security profiles in an Connect Customer instance, with optional filtering.
+    /// Searches security profiles in a Connect Customer instance, with optional filtering.
     /// 
     ///  
     /// <para>

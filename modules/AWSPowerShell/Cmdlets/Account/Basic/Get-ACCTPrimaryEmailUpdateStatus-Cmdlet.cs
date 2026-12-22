@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
 {
     /// <summary>
     /// Retrieves the status of the most recent primary email update for the specified account.
-    /// For complete details about how to update the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
+    /// For more information about updating the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
     /// the primary email address for your AWS account</a>.
     /// </summary>
     [Cmdlet("Get", "ACCTPrimaryEmailUpdateStatus")]
@@ -57,7 +57,8 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
         /// features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted
         /// access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated
         /// admin</a> account assigned.</para><para>This operation can only be called from the management account or the delegated administrator
-        /// account of an organization for a member account.</para><note><para>The management account can't specify its own <c>AccountId</c>.</para></note>
+        /// account of an organization for a member account.</para><para>The <c>AccountId</c> is optional. If you omit it, the operation returns the status
+        /// of the most recent primary email update request for the calling account.</para><note><para>The management account can't specify its own <c>AccountId</c>.</para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]

@@ -91,6 +91,13 @@ $ACCT_Completers = {
             break
         }
 
+        # Amazon.Account.ProtectedActionsVersion
+        "Write-ACCTMpaConfiguration/ProtectedActionsVersion"
+        {
+            $v = "V1"
+            break
+        }
+
 
     }
 
@@ -101,6 +108,7 @@ $ACCT_Completers = {
 
 $ACCT_map = @{
     "AlternateContactType"=@("Get-ACCTAlternateContact","Remove-ACCTAlternateContact","Write-ACCTAlternateContact")
+    "ProtectedActionsVersion"=@("Write-ACCTMpaConfiguration")
 }
 
 _awsArgumentCompleterRegistration $ACCT_Completers $ACCT_map
@@ -155,12 +163,14 @@ $ACCT_SelectCompleters = {
 $ACCT_SelectMap = @{
     "Select"=@("Approve-ACCTPrimaryEmailUpdate",
                "Remove-ACCTAlternateContact",
+               "Remove-ACCTMpaConfiguration",
                "Disable-ACCTRegion",
                "Enable-ACCTRegion",
                "Get-ACCTAccountInformation",
                "Get-ACCTAlternateContact",
                "Get-ACCTContactInformation",
                "Get-ACCTGovCloudAccountInformation",
+               "Get-ACCTMpaConfiguration",
                "Get-ACCTPrimaryEmail",
                "Get-ACCTPrimaryEmailUpdateStatus",
                "Get-ACCTRegionOptStatus",
@@ -168,6 +178,7 @@ $ACCT_SelectMap = @{
                "Write-ACCTAccountName",
                "Write-ACCTAlternateContact",
                "Write-ACCTContactInformation",
+               "Write-ACCTMpaConfiguration",
                "Send-ACCTPhoneNumberVerification",
                "Start-ACCTPrimaryEmailUpdate",
                "Confirm-ACCTPhoneNumber")

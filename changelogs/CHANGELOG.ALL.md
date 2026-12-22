@@ -1,4 +1,29 @@
-﻿### 5.0.363 (2026-12-21 23:34Z)
+﻿### 5.0.364 (2026-12-22 19:49Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.29.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Aurora DSQL
+    * Modified cmdlet New-DSQLCluster: added parameters EarlyAccess, Ephemeral and Version.
+  * Amazon Connect Service
+    * Added cmdlet Get-CONNAnalyticsDashboardDetail leveraging the DescribeAnalyticsDashboard service API.
+    * Added cmdlet Get-CONNAnalyticsDashboardList leveraging the ListAnalyticsDashboards service API.
+    * Added cmdlet Get-CONNAnalyticsWidgetDetail leveraging the DescribeAnalyticsWidget service API.
+    * Added cmdlet Get-CONNAnalyticsWidgetList leveraging the ListAnalyticsWidgets service API.
+    * Added cmdlet New-CONNAnalyticsDashboard leveraging the CreateAnalyticsDashboard service API.
+    * Added cmdlet New-CONNAnalyticsWidget leveraging the CreateAnalyticsWidget service API.
+    * Added cmdlet Remove-CONNAnalyticsDashboard leveraging the DeleteAnalyticsDashboard service API.
+    * Added cmdlet Remove-CONNAnalyticsWidget leveraging the DeleteAnalyticsWidget service API.
+    * Added cmdlet Search-CONNAnalyticsDashboard leveraging the SearchAnalyticsDashboards service API.
+    * Added cmdlet Search-CONNAnalyticsWidget leveraging the SearchAnalyticsWidgets service API.
+    * Added cmdlet Update-CONNAnalyticsDashboardContent leveraging the UpdateAnalyticsDashboardContent service API.
+    * Added cmdlet Update-CONNAnalyticsDashboardMetadata leveraging the UpdateAnalyticsDashboardMetadata service API.
+    * Added cmdlet Update-CONNAnalyticsWidgetContent leveraging the UpdateAnalyticsWidgetContent service API.
+    * Added cmdlet Update-CONNAnalyticsWidgetMetadata leveraging the UpdateAnalyticsWidgetMetadata service API.
+  * AWS Account
+    * Added cmdlet Get-ACCTMpaConfiguration leveraging the GetMpaConfiguration service API.
+    * Added cmdlet Remove-ACCTMpaConfiguration leveraging the DeleteMpaConfiguration service API.
+    * Added cmdlet Write-ACCTMpaConfiguration leveraging the PutMpaConfiguration service API.
+    * Modified cmdlet Approve-ACCTPrimaryEmailUpdate: added parameter RequesterComment.
+
+### 5.0.363 (2026-12-21 23:34Z)
   * Fixed the S3 drive (Mount-S3PSDrive) so that wildcard and pipeline operations such as Get-ChildItem, Get-Content, Set-Content and Remove-Item always act on the objects that were listed. Previously, an object whose key contained an empty, '.' or '..' path segment (for example 'logs/../data.txt' or 'logs//data.txt'), or a key that started with 'AWS.S3::', could make these operations read, write or delete a different object, prefix or bucket. Drive listings now skip such objects and show a warning. Use Get-S3Object to list them and Remove-S3Object -KeyCollection to delete them. Keys that only contain dots in a name, such as 'notes.txt', '.config' or 'v1..v2', are not affected.
 
 ### 5.0.362 (2026-12-21 19:49Z)

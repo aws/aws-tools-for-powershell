@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// <para>
     /// If you specify <c>CUSTOM_JWT</c> as the <c>authorizerType</c>, you must provide an
     /// <c>authorizerConfiguration</c>.
-    /// </para>
+    /// </para><br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("New", "BACCRegistry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("System.String")]
@@ -47,6 +47,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         "This cmdlet returns a System.String object.",
         "The service call response (type Amazon.BedrockAgentCoreControl.Model.CreateRegistryResponse) can be returned by specifying '-Select *'."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class NewBACCRegistryCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

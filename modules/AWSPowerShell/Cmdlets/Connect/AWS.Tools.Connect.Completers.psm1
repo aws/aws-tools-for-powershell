@@ -100,6 +100,110 @@ $CONN_Completers = {
             break
         }
 
+        # Amazon.Connect.AnalyticsBooleanConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_BooleanCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_BooleanCondition_Comparison")
+        }
+        {
+            $v = "IS_FALSE","IS_TRUE"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsDashboardStatus
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Status") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardMetadata/Status")
+        }
+        {
+            $v = "PUBLISHED","SAVED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsDashboardType
+        "Get-CONNAnalyticsDashboardList/Type"
+        {
+            $v = "AWS_MANAGED","CUSTOMER_MANAGED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsMetricConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_MetricCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_MetricCondition_Comparison")
+        }
+        {
+            $v = "EQUAL","GREATER","GREATER_OR_EQUAL","LESSER","LESSER_OR_EQUAL","NOT_APPLICABLE"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsNumberConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_NumberCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_NumberCondition_Comparison")
+        }
+        {
+            $v = "BETWEEN","EQUAL","GREATER","GREATER_OR_EQUAL","LESSER","LESSER_OR_EQUAL"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsStringConditionComparison
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_StringCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_StringCondition_Comparison") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_StringCondition_Comparison") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_StringCondition_Comparison")
+        }
+        {
+            $v = "MATCHES_ANY","NOT_EXISTS"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetSortDirection
+        {
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_SortOrder_Direction") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_SortOrder_Direction")
+        }
+        {
+            $v = "ASC","DESC"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetStatus
+        {
+            ($_ -eq "New-CONNAnalyticsWidget/Status") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetMetadata/Status")
+        }
+        {
+            $v = "PUBLISHED","SAVED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetType
+        "Get-CONNAnalyticsWidgetList/Type"
+        {
+            $v = "AWS_MANAGED","CUSTOMER_MANAGED"
+            break
+        }
+
+        # Amazon.Connect.AnalyticsWidgetUnit
+        {
+            ($_ -eq "New-CONNAnalyticsDashboard/Filters_NumberCondition_Unit") -Or
+            ($_ -eq "Update-CONNAnalyticsDashboardContent/Filters_NumberCondition_Unit") -Or
+            ($_ -eq "New-CONNAnalyticsWidget/MetricConfiguration_Filters_NumberCondition_Unit") -Or
+            ($_ -eq "Update-CONNAnalyticsWidgetContent/MetricConfiguration_Filters_NumberCondition_Unit")
+        }
+        {
+            $v = "DAYS","HOURS","MINUTES","SECONDS"
+            break
+        }
+
         # Amazon.Connect.AttachmentScope
         {
             ($_ -eq "Get-CONNAttachedFilesConfigurationDetail/AttachmentScope") -Or
@@ -311,7 +415,9 @@ $CONN_Completers = {
         # Amazon.Connect.DateTimeComparisonType
         {
             ($_ -eq "Search-CONNContactEvaluation/DateTimeCondition_ComparisonType") -Or
-            ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType")
+            ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType")
         }
         {
             $v = "EQUAL_TO","GREATER_THAN","GREATER_THAN_OR_EQUAL_TO","LESS_THAN","LESS_THAN_OR_EQUAL_TO","RANGE"
@@ -848,6 +954,8 @@ $CONN_Completers = {
 
         # Amazon.Connect.StringComparisonType
         {
+            ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_StringCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNMetric/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNNotification/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNRule/SearchCriteria_StringCondition_ComparisonType") -Or
@@ -1086,6 +1194,11 @@ $CONN_map = @{
     "ExtractionConfiguration_NotFoundBehavior_Behavior"=@("New-CONNExtractionDefinition","Update-CONNExtractionDefinition")
     "FailureMode"=@("Start-CONNContactMediaProcessing")
     "FileUseCaseType"=@("New-CONNAttachedFile","Start-CONNAttachedFileUpload")
+    "Filters_BooleanCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_MetricCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_NumberCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_NumberCondition_Unit"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
+    "Filters_StringCondition_Comparison"=@("New-CONNAnalyticsDashboard","Update-CONNAnalyticsDashboardContent")
     "HierarchyGroupCondition_HierarchyGroupMatchType"=@("Search-CONNUser")
     "IdentityManagementType"=@("New-CONNInstance")
     "InitiateAs"=@("New-CONNContact")
@@ -1097,6 +1210,12 @@ $CONN_map = @{
     "LexVersion"=@("Get-CONNBotList")
     "ListCondition_TargetListType"=@("Search-CONNUser")
     "MediaType"=@("Import-CONNWorkspaceMedia","Remove-CONNWorkspaceMedia")
+    "MetricConfiguration_Filters_BooleanCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_MetricCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_NumberCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_NumberCondition_Unit"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_Filters_StringCondition_Comparison"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
+    "MetricConfiguration_SortOrder_Direction"=@("New-CONNAnalyticsWidget","Update-CONNAnalyticsWidgetContent")
     "Name_MatchType"=@("Search-CONNContact")
     "NumberCondition_ComparisonType"=@("Search-CONNContactEvaluation","Search-CONNEvaluationForm")
     "OutboundStrategy_Type"=@("Start-CONNOutboundVoiceContact")
@@ -1122,10 +1241,11 @@ $CONN_map = @{
     "SearchableContactAttributes_MatchType"=@("Search-CONNContact")
     "SearchableSegmentAttributes_MatchType"=@("Search-CONNContact")
     "SearchCriteria_BooleanCondition_ComparisonType"=@("Search-CONNMetric")
+    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget")
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")
-    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
+    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
     "SearchCriteria_TypeCondition"=@("Search-CONNContactFlow")
     "SearchCriteria_ViewStatusCondition"=@("Search-CONNView")
     "SearchCriteria_ViewTypeCondition"=@("Search-CONNView")
@@ -1140,7 +1260,7 @@ $CONN_map = @{
     "SourceEndpoint_Type"=@("Start-CONNOutboundChatContact")
     "SourceType"=@("New-CONNIntegrationAssociation")
     "State"=@("New-CONNAgentStatus","Search-CONNVocabulary","Update-CONNAgentStatus","Update-CONNContactFlowModuleMetadata")
-    "Status"=@("Get-CONNTaskTemplateList","Get-CONNTestCaseDetail","Get-CONNTestCaseExecutionList","Get-CONNTestCaseExecutionRecordList","New-CONNContactFlow","New-CONNDataTable","New-CONNMetric","New-CONNTaskTemplate","New-CONNTestCase","New-CONNView","Update-CONNQueueStatus","Update-CONNTaskTemplate","Update-CONNTestCase","Update-CONNUserNotificationStatus","Update-CONNViewContent")
+    "Status"=@("Get-CONNTaskTemplateList","Get-CONNTestCaseDetail","Get-CONNTestCaseExecutionList","Get-CONNTestCaseExecutionRecordList","New-CONNAnalyticsDashboard","New-CONNAnalyticsWidget","New-CONNContactFlow","New-CONNDataTable","New-CONNMetric","New-CONNTaskTemplate","New-CONNTestCase","New-CONNView","Update-CONNAnalyticsDashboardMetadata","Update-CONNAnalyticsWidgetMetadata","Update-CONNQueueStatus","Update-CONNTaskTemplate","Update-CONNTestCase","Update-CONNUserNotificationStatus","Update-CONNViewContent")
     "StorageConfig_StorageType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigKinesisVideoStreamConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
     "StorageConfigS3ConfigEncryptionConfigEncryptionType"=@("Add-CONNInstanceStorageConfig","Update-CONNInstanceStorageConfig")
@@ -1160,7 +1280,7 @@ $CONN_map = @{
     "TrafficType"=@("Send-CONNOutboundEmail","Start-CONNOutboundVoiceContact")
     "Transcript_MatchType"=@("Search-CONNContact")
     "TriggerEventSource_EventSourceName"=@("New-CONNRule")
-    "Type"=@("Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
+    "Type"=@("Get-CONNAnalyticsDashboardList","Get-CONNAnalyticsWidgetList","Get-CONNMetricList","Get-CONNViewList","New-CONNContactFlow")
     "Unit"=@("New-CONNMetric","Update-CONNMetricContent")
     "UrlContentDisposition"=@("Get-CONNAttachedFile")
     "UseCaseType"=@("New-CONNUseCase")
@@ -1254,6 +1374,8 @@ $CONN_SelectMap = @{
                "Request-CONNPhoneNumber",
                "Complete-CONNAttachedFileUpload",
                "New-CONNAgentStatus",
+               "New-CONNAnalyticsDashboard",
+               "New-CONNAnalyticsWidget",
                "New-CONNAttachedFile",
                "New-CONNAuthCode",
                "New-CONNContact",
@@ -1297,6 +1419,8 @@ $CONN_SelectMap = @{
                "New-CONNWorkspacePage",
                "Disable-CONNEvaluationForm",
                "Remove-CONNAllEntitySession",
+               "Remove-CONNAnalyticsDashboard",
+               "Remove-CONNAnalyticsWidget",
                "Remove-CONNAttachedFile",
                "Remove-CONNContactData",
                "Remove-CONNContactEvaluation",
@@ -1339,6 +1463,8 @@ $CONN_SelectMap = @{
                "Remove-CONNWorkspaceMedia",
                "Remove-CONNWorkspacePage",
                "Get-CONNAgentStatus",
+               "Get-CONNAnalyticsDashboardDetail",
+               "Get-CONNAnalyticsWidgetDetail",
                "Get-CONNAttachedFilesConfigurationDetail",
                "Get-CONNAuthenticationProfile",
                "Get-CONNContact",
@@ -1414,8 +1540,10 @@ $CONN_SelectMap = @{
                "Import-CONNPhoneNumber",
                "Import-CONNWorkspaceMedia",
                "Get-CONNAgentStatusList",
+               "Get-CONNAnalyticsDashboardList",
                "Get-CONNAnalyticsDataAssociationList",
                "Get-CONNAnalyticsDataLakeDataSetList",
+               "Get-CONNAnalyticsWidgetList",
                "Get-CONNApprovedOriginList",
                "Get-CONNAssociatedContactList",
                "Get-CONNAttachedFilesConfigurationList",
@@ -1496,6 +1624,8 @@ $CONN_SelectMap = @{
                "Invoke-CONNResumeContact",
                "Resume-CONNContactRecording",
                "Search-CONNAgentStatus",
+               "Search-CONNAnalyticsDashboard",
+               "Search-CONNAnalyticsWidget",
                "Search-CONNAvailablePhoneNumber",
                "Search-CONNContactEvaluation",
                "Search-CONNContactFlowModule",
@@ -1556,6 +1686,10 @@ $CONN_SelectMap = @{
                "Remove-CONNContactTag",
                "Remove-CONNResourceTag",
                "Update-CONNAgentStatus",
+               "Update-CONNAnalyticsDashboardContent",
+               "Update-CONNAnalyticsDashboardMetadata",
+               "Update-CONNAnalyticsWidgetContent",
+               "Update-CONNAnalyticsWidgetMetadata",
                "Update-CONNAttachedFilesConfiguration",
                "Update-CONNAuthenticationProfile",
                "Update-CONNContact",

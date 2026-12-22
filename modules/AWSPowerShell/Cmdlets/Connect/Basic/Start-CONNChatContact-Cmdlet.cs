@@ -258,8 +258,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter RelatedContactId
         /// <summary>
         /// <para>
-        /// <para>The unique identifier for an Connect Customer contact. This identifier is related
-        /// to the chat starting.</para><note><para>You cannot provide data for both RelatedContactId and PersistentChat. </para></note>
+        /// <para>The unique identifier for a Connect Customer contact. This identifier is related to
+        /// the chat starting.</para><note><para>You cannot provide data for both RelatedContactId and PersistentChat. </para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

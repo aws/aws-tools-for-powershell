@@ -30,9 +30,12 @@ using Amazon.Account.Model;
 namespace Amazon.PowerShell.Cmdlets.ACCT
 {
     /// <summary>
-    /// Sends a one-time passcode to the phone number in the primary contact information of
-    /// an Amazon Web Services account. Use <a>VerifyPhoneNumber</a> to submit the passcode
-    /// and complete the verification.
+    /// Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is
+    /// currently associated with the specified Amazon Web Services account, to begin verifying
+    /// that phone number. You do not supply a phone number in the request; the operation
+    /// uses the number currently on file for the account. To use this operation, you must
+    /// have the <c>account:SendPhoneNumberVerification</c> IAM permission. After the code
+    /// is delivered, call <a>VerifyPhoneNumber</a> with that code to complete verification.
     /// 
     ///  
     /// <para>

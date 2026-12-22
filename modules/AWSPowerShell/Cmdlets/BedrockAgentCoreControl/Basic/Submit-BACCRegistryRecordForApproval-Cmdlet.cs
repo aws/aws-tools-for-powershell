@@ -32,7 +32,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// <summary>
     /// Submits a registry record for approval. This transitions the record from <c>DRAFT</c>
     /// status to <c>PENDING_APPROVAL</c> status. If the registry has auto-approval enabled,
-    /// the record is automatically approved.
+    /// the record is automatically approved.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Submit", "BACCRegistryRecordForApproval", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.SubmitRegistryRecordForApprovalResponse")]
@@ -40,6 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.SubmitRegistryRecordForApprovalResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.SubmitRegistryRecordForApprovalResponse object containing multiple properties."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class SubmitBACCRegistryRecordForApprovalCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

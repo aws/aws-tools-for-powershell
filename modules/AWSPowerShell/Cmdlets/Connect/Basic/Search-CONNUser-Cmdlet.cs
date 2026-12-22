@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Searches users in an Connect Customer instance, with optional filtering. 
+    /// Searches users in a Connect Customer instance, with optional filtering. 
     /// 
     ///  <note><para><c>AfterContactWorkTimeLimit</c> is returned in milliseconds. 
     /// </para></note><br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.

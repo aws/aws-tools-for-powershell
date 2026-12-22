@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Searches routing profiles in an Connect Customer instance, with optional filtering.
+    /// Searches routing profiles in a Connect Customer instance, with optional filtering.
     /// 
     ///  <note><para><c>SearchRoutingProfiles</c> does not populate LastModifiedRegion, LastModifiedTime,
     /// MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response,

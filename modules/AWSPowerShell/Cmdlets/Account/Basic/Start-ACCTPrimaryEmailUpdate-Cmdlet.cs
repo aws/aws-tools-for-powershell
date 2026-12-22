@@ -56,17 +56,12 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
         /// features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted
         /// access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated
         /// admin</a> account assigned.</para><para>This operation can only be called from the management account or the delegated administrator
-        /// account of an organization for a member account.</para><note><para>The management account can't specify its own <c>AccountId</c>.</para></note>
+        /// account of an organization for a member account.</para><para>The <c>AccountId</c> is optional. If you omit it, the operation applies to the calling
+        /// account. Omitting <c>AccountId</c> is supported when the caller is the management
+        /// account of an organization that has multi-party approval enabled.</para><note><para>The management account can't specify its own <c>AccountId</c>.</para></note>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyString]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String AccountId { get; set; }
         #endregion
         
@@ -135,12 +130,6 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.AccountId = this.AccountId;
-            #if MODULAR
-            if (this.AccountId == null && ParameterWasBound(nameof(this.AccountId)))
-            {
-                WriteWarning("You are passing $null as a value for parameter AccountId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
             context.PrimaryEmail = this.PrimaryEmail;
             #if MODULAR
             if (this.PrimaryEmail == null && ParameterWasBound(nameof(this.PrimaryEmail)))

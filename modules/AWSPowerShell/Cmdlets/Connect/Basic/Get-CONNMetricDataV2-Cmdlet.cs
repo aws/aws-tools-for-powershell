@@ -749,7 +749,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>The Amazon Resource Name (ARN) of the resource. This includes the <c>instanceId</c>
-        /// an Connect Customer instance.</para>
+        /// a Connect Customer instance.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

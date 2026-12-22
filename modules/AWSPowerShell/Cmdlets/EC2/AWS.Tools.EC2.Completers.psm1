@@ -851,7 +851,7 @@ $EC2_Completers = {
             ($_ -eq "Get-EC2IpamPolicyAllocationRule/ResourceType")
         }
         {
-            $v = "alb","eip","igw-firewall","lambda-network-connector","rds","rnat"
+            $v = "alb","eip","igw-firewall","lambda-network-connector","nlb","rds","rnat"
             break
         }
 

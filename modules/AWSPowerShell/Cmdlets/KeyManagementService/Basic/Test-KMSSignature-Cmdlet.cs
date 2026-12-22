@@ -147,7 +147,7 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         /// <para>
         /// <para>Specifies the message that was signed. You can submit a raw message of up to 4096
         /// bytes, or a hash digest of the message. If you submit a digest, use the <c>MessageType</c>
-        /// parameter with a value of <c>DIGEST</c>.</para><para>If the message specified here is different from the message that was signed, the signature
+        /// parameter with a value of <c>DIGEST</c>, or <c>PRE_HASH</c> for ED25519_PH_SHA_512.</para><para>If the message specified here is different from the message that was signed, the signature
         /// verification fails. A message and its hash digest are considered to be the same message.</para>
         /// </para>
         /// <para>The cmdlet will automatically convert the supplied parameter of type string, string[], System.IO.FileInfo or System.IO.Stream to byte[] before supplying it to the service.</para>
@@ -169,18 +169,28 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         /// <para>Tells KMS whether the value of the <c>Message</c> parameter should be hashed as part
         /// of the signing algorithm. Use <c>RAW</c> for unhashed messages; use <c>DIGEST</c>
         /// for message digests, which are already hashed; use <c>EXTERNAL_MU</c> for 64-byte
-        /// representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2.</para><para>When the value of <c>MessageType</c> is <c>RAW</c>, KMS uses the standard signing
+        /// representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use
+        /// <c>PRE_HASH</c> for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512
+        /// (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.</para><para>When the value of <c>MessageType</c> is <c>RAW</c>, KMS uses the standard signing
         /// algorithm, which begins with a hash function. When the value is <c>DIGEST</c>, KMS
         /// skips the hashing step in the signing algorithm. When the value is <c>EXTERNAL_MU</c>
         /// KMS skips the concatenated hashing of the public key hash and the message done in
-        /// the ML-DSA signing algorithm.</para><important><para>Use the <c>DIGEST</c> or <c>EXTERNAL_MU</c> value only when the value of the <c>Message</c>
-        /// parameter is a message digest. If you use the <c>DIGEST</c> value with an unhashed
-        /// message, the security of the signing operation can be compromised.</para></important><para>When using ECC_NIST_EDWARDS25519 KMS keys:</para><ul><li><para>ED25519_SHA_512 signing algorithm requires KMS <c>MessageType:RAW</c></para></li><li><para>ED25519_PH_SHA_512 signing algorithm requires KMS <c>MessageType:DIGEST</c></para></li></ul><important><para>When you specify the ED25519_PH_SHA_512 signing algorithm with <c>MessageType:DIGEST</c>,
+        /// the ML-DSA signing algorithm. When the value is <c>PRE_HASH</c>, KMS skips the SHA-512
+        /// hash of the message done in the HashEdDSA signing algorithm.</para><important><para>Use the <c>DIGEST</c>, <c>EXTERNAL_MU</c>, or <c>PRE_HASH</c> value only when the
+        /// value of the <c>Message</c> parameter is a message digest. If you use the <c>DIGEST</c>
+        /// value with an unhashed message, the security of the signing operation can be compromised.</para></important><para>When using ECC_NIST_EDWARDS25519 KMS keys:</para><ul><li><para>The ED25519_SHA_512 signing algorithm requires <c>MessageType:RAW</c>.</para></li><li><para>The ED25519_PH_SHA_512 signing algorithm accepts <c>MessageType:RAW</c> for a full
+        /// message and <c>MessageType:PRE_HASH</c> for the 64-byte SHA-512 digest of a message.
+        /// Both verify the same standard HashEdDSA signature. Use <c>PRE_HASH</c> to verify signatures
+        /// over messages larger than 4096 bytes.</para></li></ul><important><para>When you specify the ED25519_PH_SHA_512 signing algorithm with <c>MessageType:DIGEST</c>,
         /// KMS still performs the SHA-512 prehash described in <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39">Step
         /// 1 of Section 7.8.1 in FIPS 186-5</a>. This means the input is hashed twice: once by
-        /// you and once by KMS. </para></important><para>When the value of <c>MessageType</c> is <c>DIGEST</c>, the length of the <c>Message</c>
+        /// you and once by KMS. To verify a signature over a SHA-512 digest without hashing it
+        /// again, use <c>MessageType:PRE_HASH</c>. </para></important><para>When the value of <c>MessageType</c> is <c>DIGEST</c>, the length of the <c>Message</c>
         /// value must match the length of hashed messages for the specified signing algorithm.</para><para>When the value of <c>MessageType</c> is <c>EXTERNAL_MU</c> the length of the <c>Message</c>
-        /// value must be 64 bytes.</para><para>You can submit a message digest and omit the <c>MessageType</c> or specify <c>RAW</c>
+        /// value must be 64 bytes.</para><para>When the value of <c>MessageType</c> is <c>PRE_HASH</c>, the signing algorithm must
+        /// be ED25519_PH_SHA_512 and the length of the <c>Message</c> value must be 64 bytes.
+        /// In the China Regions, ED25519_PH_SHA_512 supports only <c>MessageType:DIGEST</c>.
+        /// <c>RAW</c> and <c>PRE_HASH</c> are not available.</para><para>You can submit a message digest and omit the <c>MessageType</c> or specify <c>RAW</c>
         /// so the digest is hashed again while signing. However, if the signed message is hashed
         /// once while signing, but twice while verifying, verification fails, even when the message
         /// hasn't changed.</para><para>The hashing algorithm that <c>Verify</c> uses is based on the <c>SigningAlgorithm</c>

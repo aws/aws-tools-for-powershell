@@ -1,7 +1,7 @@
 
 {
     "NewServiceVersion" : "4.1.100.0",
-    "ProductVersion"    : "4.1.28.0",
+    "ProductVersion"    : "4.1.29.0",
     "CoreVersion"       : "4.1.100.3",
     "OverrideCoreVersion" : "4.0",
     "DefaultToPreview"    : false,
@@ -154,7 +154,7 @@
             "InPreview"               : false
         },
         "EC2"               : {
-            "Version" : "4.1.101.1",
+            "Version" : "4.1.102.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -236,7 +236,7 @@
             "InPreview"               : false
         },
         "KeyManagementService" : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.101.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -1004,7 +1004,7 @@
             "InPreview"               : false
         },
         "Connect"                         : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.101.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -2044,7 +2044,7 @@
             "InPreview"               : false
         },
         "Account"                         : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.101.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -3020,7 +3020,7 @@
             "InPreview"               : false
         },
         "DSQL"                                : {
-            "Version" : "4.1.101.1",
+            "Version" : "4.1.102.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -3084,7 +3084,7 @@
             "InPreview"               : false
         },
         "MPA"                                 : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.101.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -3132,7 +3132,7 @@
             "InPreview"               : false
         },
         "BedrockAgentCore"                    : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.101.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -3140,7 +3140,7 @@
             "InPreview"               : false
         },
         "BedrockAgentCoreControl"             : {
-            "Version" : "4.1.101.1",
+            "Version" : "4.1.102.0",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"
@@ -3727,7 +3727,7 @@
             "InPreview"               : false
         },
         "Extensions.Logging.Log4NetAdaptor" : {
-            "Version" : "4.1.100.1",
+            "Version" : "4.1.100.2",
             "AssemblyVersionOverride" : "4.0",
             "Dependencies"            : {
                 "Core" : "4.1.100.2"

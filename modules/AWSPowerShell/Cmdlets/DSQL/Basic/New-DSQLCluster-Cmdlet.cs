@@ -31,9 +31,9 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
 {
     /// <summary>
     /// The CreateCluster API allows you to create both single-Region clusters and multi-Region
-    /// clusters. Use the <i>multiRegionProperties</i> parameter to create a cluster that
-    /// is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions
-    /// and a witness Region, or three peer Regions and no witness Region.
+    /// clusters. Use the <i>multiRegionProperties</i> parameter to create a multi-Region
+    /// cluster. A multi-Region cluster has either two peer Regions and a witness Region,
+    /// or three peer Regions and no witness Region.
     /// 
     ///  <note><para>
     /// Creating multi-Region clusters requires additional IAM permissions beyond those needed
@@ -129,6 +129,45 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         public System.Boolean? DeletionProtectionEnabled { get; set; }
         #endregion
         
+        #region Parameter EarlyAccess
+        /// <summary>
+        /// <para>
+        /// <para>The early-access features to enable for the cluster. Each feature can appear only
+        /// once. For example:</para><dl><dt>version-upgrades</dt><dd><para>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use
+        /// the Aurora DSQL console.</para></dd><dt>preview-versions</dt><dd><para>You can create the cluster on a preview major version. You must specify the preview
+        /// version in <c>versions</c>.</para></dd></dl><para>Both <c>version-upgrades</c> and <c>preview-versions</c> require an ephemeral cluster,
+        /// so you must also specify <c>ephemeral</c>:</para><ul><li><para>To create an ephemeral cluster on a preview version, specify <c>ephemeral</c>, <c>preview-versions</c>
+        /// in <c>earlyAccess</c>, and one preview version in <c>versions</c>.</para></li><li><para>To create an ephemeral cluster from a source, specify <c>ephemeral</c> and <c>version-upgrades</c>
+        /// in <c>earlyAccess</c>, and omit <c>versions</c>. You can't specify <c>preview-versions</c>
+        /// together with <c>source</c>.</para></li></ul><para>You can't add or remove early-access features after you create the cluster.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] EarlyAccess { get; set; }
+        #endregion
+        
+        #region Parameter Ephemeral
+        /// <summary>
+        /// <para>
+        /// <para>The amount of time that the cluster exists before Aurora DSQL deletes it automatically,
+        /// as an ISO 8601 duration such as <c>PT12H</c> or <c>P3D</c>. The maximum is 7 days
+        /// (<c>P7D</c>). If you omit this parameter, the cluster isn't ephemeral.</para><para>If you specify <c>ephemeral</c>, you must also specify at least one feature in <c>earlyAccess</c>.
+        /// You can't create an ephemeral multi-Region cluster, and you can't change how long
+        /// an ephemeral cluster exists after you create it.</para><para>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period
+        /// is 0, even if you create it from a source cluster that has a recovery period. If you
+        /// specify <c>ephemeral</c> and a <c>recoveryPeriodInDays</c> greater than 0, the request
+        /// fails.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String Ephemeral { get; set; }
+        #endregion
+        
         #region Parameter KmsEncryptionKey
         /// <summary>
         /// <para>
@@ -205,7 +244,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <para>The number of days that you can recover the cluster to an earlier point in time. To
         /// opt the cluster out of point-in-time recovery, specify 0.</para><para>If you don't specify <c>recoveryPeriodInDays</c> and you create a new cluster, it
         /// defaults to 0. If you create a cluster from a source and don't specify it, the new
-        /// cluster copies the source cluster's recovery period.</para>
+        /// cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</para><para>You can't recover an ephemeral cluster to an earlier point in time. If you specify
+        /// <c>ephemeral</c>, the recovery period is 0, even if you create the cluster from a
+        /// source cluster that has a recovery period. If you specify <c>ephemeral</c> and a <c>recoveryPeriodInDays</c>
+        /// greater than 0, the request fails.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -262,6 +304,25 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.DateTime? Source_PointInTime_Target_Timestamp { get; set; }
+        #endregion
+        
+        #region Parameter Version
+        /// <summary>
+        /// <para>
+        /// <para>The major version to create the cluster on. Specify one version. If you omit this
+        /// parameter, Aurora DSQL chooses the version.</para><para>To create a cluster on a preview version, such as <c>MVR.2026.1</c>, also specify
+        /// <c>preview-versions</c> in <c>earlyAccess</c> and a duration in <c>ephemeral</c>.</para><para>You can't specify <c>versions</c> together with <c>source</c>. A cluster that you
+        /// create from a source uses the source cluster's version.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("Versions")]
+        public Amazon.DSQL.Model.CreateClusterVersionEntry[] Version { get; set; }
         #endregion
         
         #region Parameter MultiRegionProperties_WitnessRegion
@@ -341,6 +402,11 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             context.BypassPolicyLockoutSafetyCheck = this.BypassPolicyLockoutSafetyCheck;
             context.ClientToken = this.ClientToken;
             context.DeletionProtectionEnabled = this.DeletionProtectionEnabled;
+            if (this.EarlyAccess != null)
+            {
+                context.EarlyAccess = new List<System.String>(this.EarlyAccess);
+            }
+            context.Ephemeral = this.Ephemeral;
             context.KmsEncryptionKey = this.KmsEncryptionKey;
             if (this.MetricGroup != null)
             {
@@ -365,6 +431,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
                 {
                     context.Tag.Add((String)hashKey, (System.String)(this.Tag[hashKey]));
                 }
+            }
+            if (this.Version != null)
+            {
+                context.Version = new List<Amazon.DSQL.Model.CreateClusterVersionEntry>(this.Version);
             }
             
             // allow further manipulation of loaded context prior to processing
@@ -393,6 +463,14 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             if (cmdletContext.DeletionProtectionEnabled != null)
             {
                 request.DeletionProtectionEnabled = cmdletContext.DeletionProtectionEnabled.Value;
+            }
+            if (cmdletContext.EarlyAccess != null)
+            {
+                request.EarlyAccess = cmdletContext.EarlyAccess;
+            }
+            if (cmdletContext.Ephemeral != null)
+            {
+                request.Ephemeral = cmdletContext.Ephemeral;
             }
             if (cmdletContext.KmsEncryptionKey != null)
             {
@@ -547,6 +625,10 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             {
                 request.Tags = cmdletContext.Tag;
             }
+            if (cmdletContext.Version != null)
+            {
+                request.Versions = cmdletContext.Version;
+            }
             
             CmdletOutput output;
             
@@ -605,6 +687,8 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             public System.Boolean? BypassPolicyLockoutSafetyCheck { get; set; }
             public System.String ClientToken { get; set; }
             public System.Boolean? DeletionProtectionEnabled { get; set; }
+            public List<System.String> EarlyAccess { get; set; }
+            public System.String Ephemeral { get; set; }
             public System.String KmsEncryptionKey { get; set; }
             public List<Amazon.DSQL.Model.MetricGroupRequest> MetricGroup { get; set; }
             public List<System.String> MultiRegionProperties_Cluster { get; set; }
@@ -617,6 +701,7 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
             public System.Int64? Source_PointInTime_Target_Timespec_Second { get; set; }
             public System.DateTime? Source_PointInTime_Target_Timestamp { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
+            public List<Amazon.DSQL.Model.CreateClusterVersionEntry> Version { get; set; }
             public System.Func<Amazon.DSQL.Model.CreateClusterResponse, NewDSQLClusterCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

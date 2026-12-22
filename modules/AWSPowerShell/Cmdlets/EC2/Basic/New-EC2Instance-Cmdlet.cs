@@ -52,6 +52,13 @@ namespace Amazon.PowerShell.Cmdlets.EC2
     /// </para></li><li><para>
     /// If any of the AMIs have a product code attached for which the user has not subscribed,
     /// the request fails.
+    /// </para></li><li><para>
+    /// You can no longer launch an instance from an Amazon S3-backed AMI. The request fails
+    /// with the <c>UnsupportedOperation</c> error and the following message: <c>Amazon S3-backed
+    /// AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI
+    /// instead.</c> Amazon EC2 returns the same error when you specify <c>DryRun</c>. This
+    /// restriction applies whether you specify the AMI directly on the request or through
+    /// a launch template.
     /// </para></li></ul><para>
     /// You can create a <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch
     /// template</a>, which is a resource that contains the parameters to launch an instance.
@@ -487,7 +494,8 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <summary>
         /// <para>
         /// <para>The ID of the AMI. An AMI ID is required to launch an instance and must be specified
-        /// here or in a launch template.</para>
+        /// here or in a launch template.</para><para>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified
+        /// directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
@@ -820,7 +828,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         #region Parameter TagSpecification
         /// <summary>
         /// <para>
-        /// <para>The tags to apply to the resources that are created during instance launch.</para><para>You can specify tags for the following resources only:</para><ul><li><para>Instances</para></li><li><para>Volumes</para></li><li><para>Spot Instance requests</para></li><li><para>Network interfaces</para></li></ul><para>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</para><para />
+        /// <para>The tags to apply to the resources that are created during instance launch.</para><para>You can specify tags for the following resources only:</para><ul><li><para>Instances</para></li><li><para>Volumes</para></li><li><para>Spot Instance requests</para></li><li><para>Network interfaces</para></li><li><para>Secondary interfaces</para></li></ul><para>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

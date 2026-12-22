@@ -170,7 +170,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter RelatedContactId
         /// <summary>
         /// <para>
-        /// <para>The identifier of an Connect Customer contact related to the new assistant contact.</para><note><para>You cannot provide both <c>RelatedContactId</c> and <c>PersistentChat</c>.</para></note>
+        /// <para>The identifier of a Connect Customer contact related to the new assistant contact.</para><note><para>You cannot provide both <c>RelatedContactId</c> and <c>PersistentChat</c>.</para></note>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Deletes an Amazon Web Services resource association from an Connect Customer instance.
+    /// Deletes an Amazon Web Services resource association from a Connect Customer instance.
     /// The association must not have any use cases associated with it.
     /// </summary>
     [Cmdlet("Remove", "CONNIntegrationAssociation", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]

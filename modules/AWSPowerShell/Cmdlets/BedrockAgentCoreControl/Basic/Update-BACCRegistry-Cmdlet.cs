@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
     /// Updates an existing registry. This operation uses PATCH semantics, so you only need
-    /// to specify the fields you want to change.
+    /// to specify the fields you want to change.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Update", "BACCRegistry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.UpdateRegistryResponse")]
@@ -39,6 +39,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.UpdateRegistryResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.UpdateRegistryResponse object containing multiple properties."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class UpdateBACCRegistryCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

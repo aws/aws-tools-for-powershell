@@ -34,6 +34,9 @@ namespace Amazon.PowerShell.Cmdlets.ACCT
     /// 
     ///  
     /// <para>
+    /// Changing the phone number doesn't send a verification code. To verify the new phone
+    /// number, call <a>SendPhoneNumberVerification</a>.
+    /// </para><para>
     /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
     /// the primary contact for your Amazon Web Services account</a>.
     /// </para>

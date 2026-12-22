@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.
+    /// Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.
     /// 
     ///  <important><para>
     /// The UserHierarchyGroup with <c>"LevelId": "0"</c> is the foundation for building levels

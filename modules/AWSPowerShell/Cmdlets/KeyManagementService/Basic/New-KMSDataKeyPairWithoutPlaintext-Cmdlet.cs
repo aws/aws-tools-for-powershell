@@ -49,19 +49,20 @@ namespace Amazon.PowerShell.Cmdlets.KMS
     /// key in a custom key store. To get the type and origin of your KMS key, use the <a>DescribeKey</a>
     /// operation. 
     /// </para><para>
-    /// Use the <c>KeyPairSpec</c> parameter to choose an RSA or Elliptic Curve (ECC) data
-    /// key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-    /// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption
-    /// or signing, but not both. However, KMS cannot enforce any restrictions on the use
-    /// of data key pairs outside of KMS.
+    /// Use the <c>KeyPairSpec</c> parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+    /// key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+    /// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA key
+    /// pairs for either encryption or signing, but not both. Use SM2 key pairs for encryption,
+    /// signing, or ECDH key agreement, but only one of these purposes. However, KMS cannot
+    /// enforce any restrictions on the use of data key pairs outside of KMS.
     /// </para><para><c>GenerateDataKeyPairWithoutPlaintext</c> returns a unique data key pair for each
     /// request. The bytes in the key are not related to the caller or KMS key that is used
     /// to encrypt the private key. The public key is a DER-encoded X.509 SubjectPublicKeyInfo,
     /// as specified in <a href="https://tools.ietf.org/html/rfc5280">RFC 5280</a>.
     /// </para><note><para>
-    /// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private
-    /// key in seed format. As a result, the length of the private key is the same for all
-    /// ML-KEM key pair specs.
+    /// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
+    /// the private key in seed format. The private key length is the same for all key pair
+    /// specs within each family.
     /// </para></note><para>
     /// You can use an optional encryption context to add additional security to the encryption
     /// operation. If you specify an <c>EncryptionContext</c>, you must specify the same encryption
@@ -174,12 +175,13 @@ namespace Amazon.PowerShell.Cmdlets.KMS
         #region Parameter KeyPairSpec
         /// <summary>
         /// <para>
-        /// <para>Determines the type of data key pair that is generated.</para><para>The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys to encrypt
-        /// and decrypt or to sign and verify (but not both), the rule that permits you to use
-        /// ECC KMS keys only to sign and verify, and the rule that permits you to use ML-DSA
-        /// key pairs to sign and verify only are not effective on data key pairs, which are used
-        /// outside of KMS. The SM2 key spec is only available in China Regions. The ML-KEM key
-        /// specs are not available in China Regions.</para>
+        /// <para>Determines the type of data key pair that is generated.</para><para>RSA KMS keys can be used for either encryption and decryption or signing and verification.
+        /// ECC KMS keys can be used for signing and verification or, for supported key specs,
+        /// key agreement. SM2 KMS keys can be used for encryption and decryption, signing and
+        /// verification, or key agreement. Each KMS key is limited to one of these usages, but
+        /// these restrictions do not apply to data key pairs, which are used outside of KMS.
+        /// The SM2 key spec is only available in the China Regions. The ML-KEM and ML-DSA key
+        /// specs are not available in the China Regions.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

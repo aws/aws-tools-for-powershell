@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
 {
     /// <summary>
     /// Searches for registry records using semantic, lexical, or hybrid queries. Returns
-    /// metadata for matching records ordered by relevance within the specified registry.
+    /// metadata for matching records ordered by relevance within the specified registry.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Search", "BACRegistryRecord", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCore.Model.RegistryRecordSummary")]
@@ -40,6 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         "This cmdlet returns a collection of Amazon.BedrockAgentCore.Model.RegistryRecordSummary objects.",
         "The service call response (type Amazon.BedrockAgentCore.Model.SearchRegistryRecordsResponse) can be returned by specifying '-Select *'."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class SearchBACRegistryRecordCmdlet : AmazonBedrockAgentCoreClientCmdlet, IExecutor
     {
         

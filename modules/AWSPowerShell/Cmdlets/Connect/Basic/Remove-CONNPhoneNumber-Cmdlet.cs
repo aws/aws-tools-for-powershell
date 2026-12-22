@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Releases a phone number previously claimed to an Connect Customer instance or traffic
+    /// Releases a phone number previously claimed to a Connect Customer instance or traffic
     /// distribution group. You can call this API only in the Amazon Web Services Region where
     /// the number was claimed.
     /// 

@@ -30,7 +30,7 @@ using Amazon.Connect.Model;
 namespace Amazon.PowerShell.Cmdlets.CONN
 {
     /// <summary>
-    /// Removes the alias association between two email addresses in an Connect Customer instance.
+    /// Removes the alias association between two email addresses in a Connect Customer instance.
     /// After disassociation, emails sent to the former alias email address are no longer
     /// forwarded to the primary email address. Both email addresses continue to exist independently
     /// and can receive emails directly.
@@ -67,7 +67,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
     /// </para></li></ul><para><b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect
     /// Customer endpoints and quotas</a>.
     /// </para><para><b>Related operations</b></para><ul><li><para><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>:
-    /// Associates an email address alias with an existing email address in an Connect Customer
+    /// Associates an email address alias with an existing email address in a Connect Customer
     /// instance.
     /// </para></li><li><para><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>:
     /// View current alias configurations for an email address.

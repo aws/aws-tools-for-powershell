@@ -38,7 +38,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     ///  
     /// <para>
     /// The record is processed asynchronously and returns HTTP 202 Accepted.
-    /// </para>
+    /// </para><br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("New", "BACCRegistryRecord", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.CreateRegistryRecordResponse")]
@@ -46,6 +46,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     [AWSCmdletOutput("Amazon.BedrockAgentCoreControl.Model.CreateRegistryRecordResponse",
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.Model.CreateRegistryRecordResponse object containing multiple properties."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class NewBACCRegistryRecordCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

@@ -31,7 +31,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
     /// Deletes a registry. The registry must contain zero records before it can be deleted.
-    /// This operation initiates the deletion process asynchronously.
+    /// This operation initiates the deletion process asynchronously.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Remove", "BACCRegistry", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("Amazon.BedrockAgentCoreControl.RegistryStatus")]
@@ -40,6 +40,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         "This cmdlet returns an Amazon.BedrockAgentCoreControl.RegistryStatus object.",
         "The service call response (type Amazon.BedrockAgentCoreControl.Model.DeleteRegistryResponse) can be returned by specifying '-Select *'."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class RemoveBACCRegistryCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

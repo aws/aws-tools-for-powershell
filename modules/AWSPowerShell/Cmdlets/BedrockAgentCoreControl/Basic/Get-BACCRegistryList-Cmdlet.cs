@@ -32,7 +32,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
     /// <summary>
     /// Lists all registries in the account. You can optionally filter results by status using
     /// the <c>status</c> parameter, or by authorizer type using the <c>authorizerType</c>
-    /// parameter.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// parameter.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.<br/><br/>This operation is deprecated.
     /// </summary>
     [Cmdlet("Get", "BACCRegistryList")]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.RegistrySummary")]
@@ -41,6 +41,7 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         "This cmdlet returns a collection of Amazon.BedrockAgentCoreControl.Model.RegistrySummary objects.",
         "The service call response (type Amazon.BedrockAgentCoreControl.Model.ListRegistriesResponse) can be returned by specifying '-Select *'."
     )]
+    [System.ObsoleteAttribute("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
     public partial class GetBACCRegistryListCmdlet : AmazonBedrockAgentCoreControlClientCmdlet, IExecutor
     {
         

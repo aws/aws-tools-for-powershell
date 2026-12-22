@@ -64,6 +64,7 @@ namespace Amazon.PowerShell.Cmdlets.EC2
         /// <para>
         /// <para>One or more filters. The possible values are:</para><ul><li><para><c>association.state</c> - The state of the association (<c>associating</c> | <c>associated</c>
         /// | <c>disassociating</c>).</para></li><li><para><c>association.transit-gateway-route-table-id</c> - The ID of the route table for
+        /// the transit gateway.</para></li><li><para><c>association.transit-gateway-policy-table-id</c> - The ID of the policy table for
         /// the transit gateway.</para></li><li><para><c>resource-id</c> - The ID of the resource.</para></li><li><para><c>resource-owner-id</c> - The ID of the Amazon Web Services account that owns the
         /// resource.</para></li><li><para><c>resource-type</c> - The resource type. Valid values are <c>vpc</c> | <c>vpn</c>
         /// | <c>direct-connect-gateway</c> | <c>peering</c> | <c>connect</c>.</para></li><li><para><c>state</c> - The state of the attachment. Valid values are <c>available</c> | <c>deleted</c>
