@@ -92,6 +92,17 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         public System.String ManagedLoginBrandingId { get; set; }
         #endregion
         
+        #region Parameter ManagedLoginBrandingName
+        /// <summary>
+        /// <para>
+        /// <para>The new friendly name that you want to apply to the requested branding style. Amazon
+        /// Cognito returns this name in responses and displays it in the branding editor.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ManagedLoginBrandingName { get; set; }
+        #endregion
+        
         #region Parameter Setting
         /// <summary>
         /// <para>
@@ -181,6 +192,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
                 context.Asset = new List<Amazon.CognitoIdentityProvider.Model.AssetType>(this.Asset);
             }
             context.ManagedLoginBrandingId = this.ManagedLoginBrandingId;
+            context.ManagedLoginBrandingName = this.ManagedLoginBrandingName;
             context.Setting = this.Setting;
             context.UseCognitoProvidedValue = this.UseCognitoProvidedValue;
             context.UserPoolId = this.UserPoolId;
@@ -207,6 +219,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
             if (cmdletContext.ManagedLoginBrandingId != null)
             {
                 request.ManagedLoginBrandingId = cmdletContext.ManagedLoginBrandingId;
+            }
+            if (cmdletContext.ManagedLoginBrandingName != null)
+            {
+                request.ManagedLoginBrandingName = cmdletContext.ManagedLoginBrandingName;
             }
             if (cmdletContext.Setting != null)
             {
@@ -277,6 +293,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         {
             public List<Amazon.CognitoIdentityProvider.Model.AssetType> Asset { get; set; }
             public System.String ManagedLoginBrandingId { get; set; }
+            public System.String ManagedLoginBrandingName { get; set; }
             public System.Management.Automation.PSObject Setting { get; set; }
             public System.Boolean? UseCognitoProvidedValue { get; set; }
             public System.String UserPoolId { get; set; }

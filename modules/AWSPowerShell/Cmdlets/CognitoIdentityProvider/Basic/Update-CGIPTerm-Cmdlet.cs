@@ -48,6 +48,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
     /// documents</a>.
     /// </para><note><para>
+    /// You can't rename terms documents that more than one app client displays. To give an
+    /// app client terms documents with a different name, assign it another set of documents
+    /// with . To change where the current documents point, update <c>Links</c>.
+    /// </para></note><note><para>
     /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
     /// for this API operation. For this operation, you must use IAM credentials to authorize
     /// requests, and you must grant yourself the corresponding IAM permission in a policy.
@@ -118,7 +122,8 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         #region Parameter TermsName
         /// <summary>
         /// <para>
-        /// <para>The new name that you want to apply to the requested terms documents.</para>
+        /// <para>The new name that you want to apply to the requested terms documents. You can't rename
+        /// terms documents that more than one app client displays.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

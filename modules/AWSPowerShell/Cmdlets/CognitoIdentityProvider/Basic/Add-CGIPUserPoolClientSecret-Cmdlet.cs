@@ -32,6 +32,11 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// <summary>
     /// Creates a new client secret for an existing confidential user pool app client. Supports
     /// up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+    /// 
+    ///  
+    /// <para><c>DescribeUserPoolClient</c> and <c>UpdateUserPoolClient</c> don't return secrets
+    /// that you add with this operation.
+    /// </para>
     /// </summary>
     [Cmdlet("Add", "CGIPUserPoolClientSecret", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
     [OutputType("Amazon.CognitoIdentityProvider.Model.ClientSecretDescriptorType")]

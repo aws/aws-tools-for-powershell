@@ -36,6 +36,9 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// or switch the domain branding version.
     /// 
     ///  <note><para>
+    /// You can't delete a style that more than one app client displays. Remove the additional
+    /// assignments with before you delete the style.
+    /// </para></note><note><para>
     /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
     /// for this API operation. For this operation, you must use IAM credentials to authorize
     /// requests, and you must grant yourself the corresponding IAM permission in a policy.

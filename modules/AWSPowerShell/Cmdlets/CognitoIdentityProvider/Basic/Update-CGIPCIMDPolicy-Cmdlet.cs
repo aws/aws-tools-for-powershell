@@ -57,8 +57,11 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>The length of time, in seconds, that Amazon Cognito caches a client metadata document
-        /// that it retrieved from a URL that matches the policy. The value must be between 86,400
-        /// seconds (one day) and 31,556,952 seconds (one year).</para>
+        /// when the document's <c>Cache-Control</c> header doesn't set a <c>max-age</c> between
+        /// one day and one year. When the header sets a <c>max-age</c> in that range, Amazon
+        /// Cognito uses the header value instead. The value must be between 86,400 seconds (one
+        /// day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps
+        /// the current cache duration.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -102,7 +105,8 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         #region Parameter PolicyName
         /// <summary>
         /// <para>
-        /// <para>A friendly name for the CIMD policy.</para>
+        /// <para>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps
+        /// the current name.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -113,8 +117,9 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document
-        /// URL only when it matches one of these patterns. Patterns can contain the <c>*</c>
-        /// wildcard character.</para><para />
+        /// URL only when it matches one of these patterns. Each pattern can contain at most one
+        /// <c>*</c> wildcard, which must replace a whole domain label or path segment. For example,
+        /// <c>https://*.example.com/client.json</c> or <c>https://client.example.com/cimd/*</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

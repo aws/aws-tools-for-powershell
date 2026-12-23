@@ -32,6 +32,12 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// <summary>
     /// Deletes a user pool app client. After you delete an app client, users can no longer
     /// sign in to the associated application.
+    /// 
+    ///  <note><para>
+    /// Deleting an app client doesn't delete the managed login branding style or the terms
+    /// documents that the app client displayed. Those resources remain in your user pool,
+    /// and you can assign them to other app clients or delete them.
+    /// </para></note>
     /// </summary>
     [Cmdlet("Remove", "CGIPUserPoolClient", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

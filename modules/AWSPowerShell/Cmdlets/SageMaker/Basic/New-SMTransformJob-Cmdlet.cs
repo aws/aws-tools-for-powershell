@@ -508,7 +508,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
         /// <para>
         /// <para>Specifies an option from a collection of preconfigured Amazon Machine Image (AMI)
         /// images. Each image is configured by Amazon Web Services with a set of software and
-        /// driver versions.</para><dl><dt>al2-ami-sagemaker-batch-gpu-470</dt><dd><ul><li><para>Accelerator: GPU</para></li><li><para>NVIDIA driver version: 470</para></li></ul></dd><dt>al2-ami-sagemaker-batch-gpu-535</dt><dd><ul><li><para>Accelerator: GPU</para></li><li><para>NVIDIA driver version: 535</para></li></ul></dd></dl>
+        /// driver versions.</para><dl><dt>al2-ami-sagemaker-batch-gpu-470</dt><dd><ul><li><para>Accelerator: GPU</para></li><li><para>NVIDIA driver version: 470</para></li></ul></dd><dt>al2-ami-sagemaker-batch-gpu-535</dt><dd><ul><li><para>Accelerator: GPU</para></li><li><para>NVIDIA driver version: 535</para></li></ul></dd><dt>al2-ami-sagemaker-batch-gpu-580</dt><dd><ul><li><para>Accelerator: GPU</para></li><li><para>NVIDIA driver version: 580</para></li></ul></dd></dl>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

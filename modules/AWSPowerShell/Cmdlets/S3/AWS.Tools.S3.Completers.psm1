@@ -658,17 +658,17 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Read-S3Object",
+               "Copy-S3Object",
                "New-S3Bucket",
-               "Dismount-S3PSDrive",
-               "Remove-S3Object",
+               "Read-S3Object",
                "Get-S3PreSignedURL",
-               "Remove-S3MultipartUpload",
-               "Test-S3Bucket",
                "Mount-S3PSDrive",
                "Get-S3MultipartUpload",
+               "Remove-S3MultipartUpload",
+               "Dismount-S3PSDrive",
+               "Remove-S3Object",
+               "Test-S3Bucket",
                "Remove-S3Bucket",
-               "Copy-S3Object",
                "Write-S3Object")
 }
 

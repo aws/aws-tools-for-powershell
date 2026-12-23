@@ -30,8 +30,8 @@ using Amazon.CognitoIdentityProvider.Model;
 namespace Amazon.PowerShell.Cmdlets.CGIP
 {
     /// <summary>
-    /// Changes the cache state of a client metadata document URL for a client ID metadata
-    /// document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
+    /// Changes the cache state of a client metadata document URL for a Client ID Metadata
+    /// Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
     /// document again, or invalidate it to remove the cached document.
     /// 
     ///  <note><para>
@@ -58,8 +58,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         #region Parameter Action
         /// <summary>
         /// <para>
-        /// <para>The action to take on the cached client metadata document. <c>REFRESH</c> retrieves
-        /// the document from the URL again. <c>INVALIDATE</c> removes the cached document.</para>
+        /// <para>The action to take on the cached client metadata document. Valid values are as follows:</para><ul><li><para><c>REFRESH</c>: Retrieve the document from the URL again.</para></li><li><para><c>INVALIDATE</c>: Remove the cached document.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR

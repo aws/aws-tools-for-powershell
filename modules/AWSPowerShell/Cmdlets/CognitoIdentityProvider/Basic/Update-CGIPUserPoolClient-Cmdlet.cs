@@ -571,10 +571,15 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <para>The list of user attributes that you want your app client to have write access to.
         /// After your user authenticates in your app, their access token authorizes them to set
         /// or modify their own attribute value for any attribute in this list.</para><para>When you don't specify the <c>WriteAttributes</c> for your app client, your app can
-        /// write the values of the Standard attributes of your user pool. When your user pool
-        /// has write access to these default attributes, <c>WriteAttributes</c> doesn't return
-        /// any information. Amazon Cognito only populates <c>WriteAttributes</c> in the API response
-        /// if you have specified your own custom set of write attributes.</para><para>If your app client allows users to sign in through an IdP, this array must include
+        /// write the values of all standard and custom attributes of your user pool. When your
+        /// user pool has write access to these default attributes, <c>WriteAttributes</c> doesn't
+        /// return any information. Amazon Cognito only populates <c>WriteAttributes</c> in the
+        /// API response if you have specified your own custom set of write attributes.</para><para>User attributes are shared by all app clients in a user pool. A value that a user
+        /// writes through one app client appears in the tokens that every app client issues for
+        /// that user. If you use an attribute for authorization decisions, for example as a principal
+        /// tag in an identity pool, remove that attribute from the <c>WriteAttributes</c> of
+        /// every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using
+        /// attributes for access control</a>.</para><para>If your app client allows users to sign in through an IdP, this array must include
         /// all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped
         /// attributes when users sign in to your application through an IdP. If your app client
         /// does not have write access to a mapped attribute, Amazon Cognito throws an error when

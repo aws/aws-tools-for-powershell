@@ -154,7 +154,15 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="AssociateManagedLoginBranding" OutputProperty="ManagedLoginBrandingAssociation" Verb="Add" Noun="ManagedLoginBranding" ShouldProcessTarget="ManagedLoginBrandingId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="AssociateSoftwareToken" OutputProperty="*" Verb="Add" Noun="SoftwareToken" AnonymousShouldProcessTarget="true" PipelineParameter="" NoPipelineParameter="true" LegacyV4Pagination="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="AssociateTerms" OutputProperty="TermsAssociation" Verb="Add" Noun="Term" ShouldProcessTarget="TermsId" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
@@ -355,6 +363,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateManagedLoginBranding" Verb="Unregister" Noun="ManagedLoginBranding" ShouldProcessTarget="ManagedLoginBrandingId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DisassociateTerms" Verb="Unregister" Noun="Term" ShouldProcessTarget="TermsId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ForgetDevice" Verb="Stop" Noun="DeviceTracking" ShouldProcessTarget="DeviceKey" PipelineParameter="DeviceKey" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params />
             <TypesNotToFlatten />
@@ -465,6 +481,14 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ListManagedLoginBrandingAssociations" OutputProperty="ManagedLoginBrandingAssociations" Verb="Get" Noun="ManagedLoginBrandingAssociationList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListManagedLoginBrandings" OutputProperty="ManagedLoginBrandings" Verb="Get" Noun="ManagedLoginBrandingList" PipelineParameter="UserPoolId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ListPointInTimeRecoveries" OutputProperty="Restorations" Verb="Get" Noun="PointInTimeRecoveryList" PipelineParameter="UserPoolId" NoPipelineParameter="false">
             <Params />
             <TypesNotToFlatten />
@@ -478,6 +502,10 @@
             <TypesNotToFlatten />
         </ServiceOperation>
         <ServiceOperation MethodName="ListTerms" OutputProperty="Terms" Verb="Get" Noun="TermList" PipelineParameter="UserPoolId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListTermsAssociations" OutputProperty="TermsAssociations" Verb="Get" Noun="TermsAssociationList" PipelineParameter="" NoPipelineParameter="true">
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>

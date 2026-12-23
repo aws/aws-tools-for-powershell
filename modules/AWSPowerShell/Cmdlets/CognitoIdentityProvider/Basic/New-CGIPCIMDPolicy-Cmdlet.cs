@@ -30,10 +30,11 @@ using Amazon.CognitoIdentityProvider.Model;
 namespace Amazon.PowerShell.Cmdlets.CGIP
 {
     /// <summary>
-    /// Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy
-    /// lets OAuth clients identify themselves to your user pool with an HTTPS URL as their
-    /// client ID. Amazon Cognito retrieves the client metadata document from that URL and
-    /// accepts the client only when the URL matches one of the URL patterns in the policy.
+    /// Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD
+    /// policy, OAuth clients can identify themselves to your user pool with an HTTPS URL
+    /// as their client ID. Amazon Cognito retrieves the client metadata document from that
+    /// URL and accepts the client only when the URL matches one of the URL patterns in the
+    /// policy.
     /// 
     ///  <note><para>
     /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
@@ -60,8 +61,11 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>The length of time, in seconds, that Amazon Cognito caches a client metadata document
-        /// that it retrieved from a URL that matches the policy. The value must be between 86,400
-        /// seconds (one day) and 31,556,952 seconds (one year).</para>
+        /// when the document's <c>Cache-Control</c> header doesn't set a <c>max-age</c> between
+        /// one day and one year. When the header sets a <c>max-age</c> in that range, Amazon
+        /// Cognito uses the header value instead. The value must be between 86,400 seconds (one
+        /// day) and 31,556,952 seconds (one year). If you don't set a value, the default is 86,400
+        /// seconds.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -106,8 +110,9 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document
-        /// URL only when it matches one of these patterns. Patterns can contain the <c>*</c>
-        /// wildcard character.</para><para />
+        /// URL only when it matches one of these patterns. Each pattern can contain at most one
+        /// <c>*</c> wildcard, which must replace a whole domain label or path segment. For example,
+        /// <c>https://*.example.com/client.json</c> or <c>https://client.example.com/cimd/*</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

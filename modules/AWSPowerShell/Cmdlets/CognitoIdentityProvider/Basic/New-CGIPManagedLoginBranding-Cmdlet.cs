@@ -30,12 +30,15 @@ using Amazon.CognitoIdentityProvider.Model;
 namespace Amazon.PowerShell.Cmdlets.CGIP
 {
     /// <summary>
-    /// Creates a new set of branding settings for a user pool style and associates it with
-    /// an app client. This operation is the programmatic option for the creation of a new
-    /// style in the branding editor.
+    /// Creates a new set of branding settings for a user pool style in Amazon Cognito. This
+    /// operation programmatically creates a new style in the branding editor.
     /// 
     ///  
     /// <para>
+    /// To assign the new style to an app client immediately, provide a <c>ClientId</c>. To
+    /// create a style that you want to assign to app clients later, omit <c>ClientId</c>
+    /// and then assign the style with .
+    /// </para><para>
     /// Provides values for UI customization in a <c>Settings</c> JSON object and image files
     /// in an <c>Assets</c> array. To send the JSON object <c>Document</c> type parameter
     /// in <c>Settings</c>, you might need to update to the most recent version of your Amazon
@@ -89,19 +92,25 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         #region Parameter ClientId
         /// <summary>
         /// <para>
-        /// <para>The app client that you want to create the branding style for. Each style is linked
-        /// to an app client until you delete it.</para>
+        /// <para>The app client that you want to display the new branding style. Must be an app client
+        /// in the requested user pool.</para><para>When you omit this parameter, Amazon Cognito creates the style without an app client.
+        /// Assign it to app clients later with .</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyString]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String ClientId { get; set; }
+        #endregion
+        
+        #region Parameter ManagedLoginBrandingName
+        /// <summary>
+        /// <para>
+        /// <para>A friendly name that identifies the new branding style in responses and in the branding
+        /// editor. When you reuse a style across app clients, a name tells you what the style
+        /// is for.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ManagedLoginBrandingName { get; set; }
         #endregion
         
         #region Parameter Setting
@@ -198,12 +207,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
                 context.Asset = new List<Amazon.CognitoIdentityProvider.Model.AssetType>(this.Asset);
             }
             context.ClientId = this.ClientId;
-            #if MODULAR
-            if (this.ClientId == null && ParameterWasBound(nameof(this.ClientId)))
-            {
-                WriteWarning("You are passing $null as a value for parameter ClientId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
+            context.ManagedLoginBrandingName = this.ManagedLoginBrandingName;
             context.Setting = this.Setting;
             context.UseCognitoProvidedValue = this.UseCognitoProvidedValue;
             context.UserPoolId = this.UserPoolId;
@@ -236,6 +240,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
             if (cmdletContext.ClientId != null)
             {
                 request.ClientId = cmdletContext.ClientId;
+            }
+            if (cmdletContext.ManagedLoginBrandingName != null)
+            {
+                request.ManagedLoginBrandingName = cmdletContext.ManagedLoginBrandingName;
             }
             if (cmdletContext.Setting != null)
             {
@@ -306,6 +314,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         {
             public List<Amazon.CognitoIdentityProvider.Model.AssetType> Asset { get; set; }
             public System.String ClientId { get; set; }
+            public System.String ManagedLoginBrandingName { get; set; }
             public System.Management.Automation.PSObject Setting { get; set; }
             public System.Boolean? UseCognitoProvidedValue { get; set; }
             public System.String UserPoolId { get; set; }

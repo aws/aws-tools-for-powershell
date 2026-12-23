@@ -73,7 +73,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// of the user. When you provide an <c>ActorToken</c>, the token that Amazon Cognito
         /// issues carries an <c>act</c> claim that identifies the intermediary, so that downstream
         /// services can distinguish a user acting directly from an intermediary acting on the
-        /// user's behalf.</para>
+        /// user's behalf. This token is subject to the same user pool restriction as <c>SubjectToken</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -200,7 +200,9 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>The token that you want to exchange for a new token. This is the credential that represents
-        /// the identity of the party on behalf of whom the request is being made.</para>
+        /// the identity of the party on behalf of whom the request is being made. If you use
+        /// a Amazon Cognito token, use one that belongs to the user pool of the app client that
+        /// you use to make the request.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

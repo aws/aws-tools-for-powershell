@@ -97,7 +97,9 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter MultiAz_RpoInMinute
         /// <summary>
         /// <para>
-        /// <para>The recovery point objective (RPO) target for multi-AZ, in minutes.</para>
+        /// <para>Specifies the recovery point objective (RPO) target for multiple Availability Zones
+        /// (multi-AZ), in minutes. This is the most data loss, measured in time, that your workload
+        /// can tolerate if an Availability Zone fails. Valid values are 0–129,600 (90 days).</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -108,7 +110,9 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter MultiRegion_RpoInMinute
         /// <summary>
         /// <para>
-        /// <para>The recovery point objective (RPO) target for multi-Region, in minutes.</para>
+        /// <para>Specifies the recovery point objective (RPO) target for multi-Region, in minutes.
+        /// This is the most data loss, measured in time, that your workload can tolerate if a
+        /// Region fails. Valid values are 0–129,600 (90 days).</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -119,7 +123,9 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter MultiAz_RtoInMinute
         /// <summary>
         /// <para>
-        /// <para>The recovery time objective (RTO) target for multi-AZ, in minutes.</para>
+        /// <para>Specifies the recovery time objective (RTO) target for multiple Availability Zones
+        /// (multi-AZ), in minutes. This is the longest time that your workload can take to recover
+        /// if an Availability Zone fails. Valid values are 0–129,600 (90 days).</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -130,7 +136,9 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter MultiRegion_RtoInMinute
         /// <summary>
         /// <para>
-        /// <para>The recovery time objective (RTO) target for multi-Region, in minutes.</para>
+        /// <para>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This
+        /// is the longest time that your workload can take to recover if a Region fails. Valid
+        /// values are 0–129,600 (90 days).</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -152,7 +160,8 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter AvailabilitySlo_Target
         /// <summary>
         /// <para>
-        /// <para>The target availability percentage, expressed as a value between 0 and 100.</para>
+        /// <para>The target availability percentage. Choose the value that matches how much downtime
+        /// your service can tolerate. There's no default value. Valid values:</para><ul><li><para>99.9 - Allows about 8.8 hours of downtime per year.</para></li><li><para>99.95 - Allows about 4.4 hours of downtime per year.</para></li><li><para>99.99 - Allows about 53 minutes of downtime per year.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -162,7 +171,8 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter DataRecovery_TimeBetweenBackupsInMinute
         /// <summary>
         /// <para>
-        /// <para>The target time between backups, in minutes.</para>
+        /// <para>Specifies the target time between backups, in minutes. This is the longest interval
+        /// between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

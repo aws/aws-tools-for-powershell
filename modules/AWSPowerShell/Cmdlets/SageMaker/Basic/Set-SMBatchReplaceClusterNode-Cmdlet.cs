@@ -30,16 +30,12 @@ using Amazon.SageMaker.Model;
 namespace Amazon.PowerShell.Cmdlets.SM
 {
     /// <summary>
-    /// Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. <c>BatchReplaceClusterNodes</c>
+    /// Replaces specific nodes within a SageMaker HyperPod cluster with new instances. <c>BatchReplaceClusterNodes</c>
     /// terminates the specified instances and provisions new replacement instances with the
-    /// same configuration but fresh hardware. The Amazon Machine Image (AMI) and instance
+    /// same configuration but freshly booted. The Amazon Machine Image (AMI) and instance
     /// configuration remain the same.
     /// 
-    ///  
-    /// <para>
-    /// This operation is useful for recovering from hardware failures or persistent issues
-    /// that cannot be resolved through a reboot.
-    /// </para><important><ul><li><para><b>Data Loss Warning:</b> Replacing nodes destroys all instance volumes, including
+    ///  <important><ul><li><para><b>Data Loss Warning:</b> Replacing nodes destroys all instance volumes, including
     /// both root and secondary volumes. All data stored on these volumes will be permanently
     /// lost and cannot be recovered.
     /// </para></li><li><para>
@@ -89,8 +85,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         #region Parameter NodeId
         /// <summary>
         /// <para>
-        /// <para>A list of EC2 instance IDs to replace with new hardware. You can specify between 1
-        /// and 25 instance IDs.</para><important><para>Replace operations destroy all instance volumes (root and secondary). Ensure you have
+        /// <para>A list of EC2 instance IDs to replace with new instances. You can specify between
+        /// 1 and 25 instance IDs.</para><important><para>Replace operations destroy all instance volumes (root and secondary). Ensure you have
         /// backed up any important data before proceeding.</para></important><note><ul><li><para>Either <c>NodeIds</c> or <c>NodeLogicalIds</c> must be provided (or both), but at
         /// least one is required.</para></li><li><para>Each instance ID must follow the pattern <c>i-</c> followed by 17 hexadecimal characters
         /// (for example, <c>i-0123456789abcdef0</c>).</para></li><li><para>For SageMaker HyperPod clusters using the Slurm workload manager, you cannot replace
@@ -110,8 +106,8 @@ namespace Amazon.PowerShell.Cmdlets.SM
         #region Parameter NodeLogicalId
         /// <summary>
         /// <para>
-        /// <para>A list of logical node IDs to replace with new hardware. You can specify between 1
-        /// and 25 logical node IDs.</para><para>The <c>NodeLogicalId</c> is a unique identifier that persists throughout the node's
+        /// <para>A list of logical node IDs to replace with new instances. You can specify between
+        /// 1 and 25 logical node IDs.</para><para>The <c>NodeLogicalId</c> is a unique identifier that persists throughout the node's
         /// lifecycle and can be used to track nodes that are still being provisioned and don't
         /// yet have an EC2 instance ID assigned.</para><important><ul><li><para>Replace operations destroy all instance volumes (root and secondary). Ensure you have
         /// backed up any important data before proceeding.</para></li><li><para>This parameter is only supported for clusters using <c>Continuous</c> as the <c>NodeProvisioningMode</c>.

@@ -105,6 +105,19 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         public System.Collections.Hashtable ClientMetadata { get; set; }
         #endregion
         
+        #region Parameter MessageAction
+        /// <summary>
+        /// <para>
+        /// <para>Set to <c>SUPPRESS</c> to suppress sending the password-reset message. Set to <c>SEND</c>,
+        /// or omit this parameter, to send the user a message with a password-reset code. You
+        /// can specify only one value.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.CognitoIdentityProvider.AdminResetUserPasswordMessageActionType")]
+        public Amazon.CognitoIdentityProvider.AdminResetUserPasswordMessageActionType MessageAction { get; set; }
+        #endregion
+        
         #region Parameter Username
         /// <summary>
         /// <para>
@@ -195,6 +208,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
                     context.ClientMetadata.Add((String)hashKey, (System.String)(this.ClientMetadata[hashKey]));
                 }
             }
+            context.MessageAction = this.MessageAction;
             context.UserPoolId = this.UserPoolId;
             #if MODULAR
             if (this.UserPoolId == null && ParameterWasBound(nameof(this.UserPoolId)))
@@ -228,6 +242,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
             if (cmdletContext.ClientMetadata != null)
             {
                 request.ClientMetadata = cmdletContext.ClientMetadata;
+            }
+            if (cmdletContext.MessageAction != null)
+            {
+                request.MessageAction = cmdletContext.MessageAction;
             }
             if (cmdletContext.UserPoolId != null)
             {
@@ -293,6 +311,7 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         internal partial class CmdletContext : ExecutorContext
         {
             public Dictionary<System.String, System.String> ClientMetadata { get; set; }
+            public Amazon.CognitoIdentityProvider.AdminResetUserPasswordMessageActionType MessageAction { get; set; }
             public System.String UserPoolId { get; set; }
             public System.String Username { get; set; }
             public System.Func<Amazon.CognitoIdentityProvider.Model.AdminResetUserPasswordResponse, ResetCGIPUserPasswordAdminCmdlet, object> Select { get; set; } =

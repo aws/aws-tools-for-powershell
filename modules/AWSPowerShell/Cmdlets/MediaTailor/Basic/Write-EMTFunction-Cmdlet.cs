@@ -148,13 +148,14 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         /// <summary>
         /// <para>
         /// <para>The type of the function, which determines what the function can do at runtime. Valid
-        /// values:</para><ul><li><para><c>CUSTOM_OUTPUT</c> – Evaluates expressions and produces output bindings with no
-        /// external calls.</para></li><li><para><c>HTTP_REQUEST</c> – Makes an HTTP call to an external service and evaluates output
-        /// expressions that can reference the response.</para></li><li><para><c>AWS_SERVICE_REQUEST</c> – Makes an authenticated request to a supported AWS service
-        /// API and evaluates output expressions that can reference the response.</para></li><li><para><c>HLS_TAG_PROCESSOR</c> – Reads and changes HLS tags in the origin manifest at the
-        /// <c>POST_ORIGIN_RESPONSE</c> lifecycle hook.</para></li><li><para><c>VAST_REQUEST</c> – Calls a VAST endpoint, parses the response as VAST, and makes
-        /// the parsed ads available to output expressions.</para></li><li><para><c>SEQUENTIAL_EXECUTOR</c> – Runs a sequence of child functions in order, passing
-        /// data between steps through temporary data.</para></li><li><para><c>CONCURRENT_EXECUTOR</c> – Runs a set of child functions in parallel, up to a maximum
+        /// values:</para><ul><li><para><c>CUSTOM_OUTPUT</c> evaluates expressions and produces output bindings with no external
+        /// calls.</para></li><li><para><c>HTTP_REQUEST</c> makes an HTTP call to an external service and evaluates output
+        /// expressions that can reference the response.</para></li><li><para><c>AWS_SERVICE_REQUEST</c> makes an authenticated request to a supported AWS service
+        /// API and evaluates output expressions that can reference the response.</para></li><li><para><c>HLS_TAG_PROCESSOR</c> reads and changes HLS tags in the origin manifest at the
+        /// <c>POST_ORIGIN_RESPONSE</c> lifecycle hook.</para></li><li><para><c>DASH_NODE_PROCESSOR</c> reads and changes nodes in a DASH origin manifest at the
+        /// <c>POST_ORIGIN_RESPONSE</c> lifecycle hook.</para></li><li><para><c>VAST_REQUEST</c> calls a VAST endpoint, parses the response as VAST, and makes
+        /// the parsed ads available to output expressions.</para></li><li><para><c>SEQUENTIAL_EXECUTOR</c> runs a sequence of child functions in order, passing data
+        /// between steps through temporary data.</para></li><li><para><c>CONCURRENT_EXECUTOR</c> runs a set of child functions in parallel, up to a maximum
         /// concurrency, and combines their output when all functions complete.</para></li></ul><para>For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html">Function
         /// types and composition</a> in the <i>MediaTailor User Guide</i>.</para>
         /// </para>
@@ -316,6 +317,24 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         public Amazon.MediaTailor.MethodType VastRequestConfiguration_MethodType { get; set; }
         #endregion
         
+        #region Parameter DashNodeProcessorConfiguration_NodeFilter
+        /// <summary>
+        /// <para>
+        /// <para>A list of DASH node types used as the node filter for function evaluation. Currently
+        /// supported values:</para><ul><li><para><c>EVENT_SCTE_35_BINARY</c> matches Event nodes in an EventStream whose <c>schemeIdUri</c>
+        /// is <c>urn:scte:scte35:2014:xml+bin</c>.</para></li><li><para><c>EVENT_SCTE_35_SPLICE_INFO</c> matches Event nodes in an EventStream whose <c>schemeIdUri</c>
+        /// is <c>urn:scte:scte35:2013:xml</c>.</para></li></ul><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String[] DashNodeProcessorConfiguration_NodeFilter { get; set; }
+        #endregion
+        
         #region Parameter AwsServiceRequestConfiguration_Output
         /// <summary>
         /// <para>
@@ -369,6 +388,28 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.Collections.Hashtable CustomOutputConfiguration_Output { get; set; }
+        #endregion
+        
+        #region Parameter DashNodeProcessorConfiguration_Output
+        /// <summary>
+        /// <para>
+        /// <para>A map of output bindings that MediaTailor evaluates for each DASH node that matches
+        /// <c>NodeFilter</c> and, when specified, passes <c>RunCondition</c>. The required <c>node</c>
+        /// binding must return exactly one node action: <c>$updateNode</c>, <c>$removeNode</c>,
+        /// or <c>$passthroughNode</c>. Optional <c>player_params.&lt;name&gt;</c> bindings write
+        /// strings, numbers, or booleans that persist for the player session. Optional <c>temp.&lt;name&gt;</c>
+        /// bindings hold any JSON value for the current invocation and are not persisted. For
+        /// more information about expression syntax, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html">JSONata
+        /// expression reference</a> in the <i>MediaTailor User Guide</i>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Collections.Hashtable DashNodeProcessorConfiguration_Output { get; set; }
         #endregion
         
         #region Parameter HlsTagProcessorConfiguration_Output
@@ -494,6 +535,17 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         public System.Int32? VastRequestConfiguration_RequestTimeoutMillisecond { get; set; }
         #endregion
         
+        #region Parameter DashNodeProcessorConfiguration_RunCondition
+        /// <summary>
+        /// <para>
+        /// JSONata expression that must evaluate to
+        /// true for the processor to run.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String DashNodeProcessorConfiguration_RunCondition { get; set; }
+        #endregion
+        
         #region Parameter HlsTagProcessorConfiguration_RunCondition
         /// <summary>
         /// <para>
@@ -539,6 +591,18 @@ namespace Amazon.PowerShell.Cmdlets.EMT
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.MediaTailor.RuntimeType")]
         public Amazon.MediaTailor.RuntimeType CustomOutputConfiguration_Runtime { get; set; }
+        #endregion
+        
+        #region Parameter DashNodeProcessorConfiguration_Runtime
+        /// <summary>
+        /// <para>
+        /// <para>The expression language used to evaluate expressions in the function configuration.
+        /// The only supported value is <c>JSONATA</c>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaTailor.RuntimeType")]
+        public Amazon.MediaTailor.RuntimeType DashNodeProcessorConfiguration_Runtime { get; set; }
         #endregion
         
         #region Parameter HlsTagProcessorConfiguration_Runtime
@@ -877,6 +941,20 @@ namespace Amazon.PowerShell.Cmdlets.EMT
                 }
             }
             context.CustomOutputConfiguration_Runtime = this.CustomOutputConfiguration_Runtime;
+            if (this.DashNodeProcessorConfiguration_NodeFilter != null)
+            {
+                context.DashNodeProcessorConfiguration_NodeFilter = new List<System.String>(this.DashNodeProcessorConfiguration_NodeFilter);
+            }
+            if (this.DashNodeProcessorConfiguration_Output != null)
+            {
+                context.DashNodeProcessorConfiguration_Output = new Dictionary<System.String, System.String>(StringComparer.Ordinal);
+                foreach (var hashKey in this.DashNodeProcessorConfiguration_Output.Keys)
+                {
+                    context.DashNodeProcessorConfiguration_Output.Add((String)hashKey, (System.String)(this.DashNodeProcessorConfiguration_Output[hashKey]));
+                }
+            }
+            context.DashNodeProcessorConfiguration_RunCondition = this.DashNodeProcessorConfiguration_RunCondition;
+            context.DashNodeProcessorConfiguration_Runtime = this.DashNodeProcessorConfiguration_Runtime;
             context.Description = this.Description;
             context.FunctionId = this.FunctionId;
             #if MODULAR
@@ -1223,6 +1301,55 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             if (requestCustomOutputConfigurationIsNull)
             {
                 request.CustomOutputConfiguration = null;
+            }
+            
+             // populate DashNodeProcessorConfiguration
+            var requestDashNodeProcessorConfigurationIsNull = true;
+            request.DashNodeProcessorConfiguration = new Amazon.MediaTailor.Model.DashNodeProcessorConfiguration();
+            List<System.String> requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_NodeFilter = null;
+            if (cmdletContext.DashNodeProcessorConfiguration_NodeFilter != null)
+            {
+                requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_NodeFilter = cmdletContext.DashNodeProcessorConfiguration_NodeFilter;
+            }
+            if (requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_NodeFilter != null)
+            {
+                request.DashNodeProcessorConfiguration.NodeFilter = requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_NodeFilter;
+                requestDashNodeProcessorConfigurationIsNull = false;
+            }
+            Dictionary<System.String, System.String> requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Output = null;
+            if (cmdletContext.DashNodeProcessorConfiguration_Output != null)
+            {
+                requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Output = cmdletContext.DashNodeProcessorConfiguration_Output;
+            }
+            if (requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Output != null)
+            {
+                request.DashNodeProcessorConfiguration.Output = requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Output;
+                requestDashNodeProcessorConfigurationIsNull = false;
+            }
+            System.String requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_RunCondition = null;
+            if (cmdletContext.DashNodeProcessorConfiguration_RunCondition != null)
+            {
+                requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_RunCondition = cmdletContext.DashNodeProcessorConfiguration_RunCondition;
+            }
+            if (requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_RunCondition != null)
+            {
+                request.DashNodeProcessorConfiguration.RunCondition = requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_RunCondition;
+                requestDashNodeProcessorConfigurationIsNull = false;
+            }
+            Amazon.MediaTailor.RuntimeType requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Runtime = null;
+            if (cmdletContext.DashNodeProcessorConfiguration_Runtime != null)
+            {
+                requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Runtime = cmdletContext.DashNodeProcessorConfiguration_Runtime;
+            }
+            if (requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Runtime != null)
+            {
+                request.DashNodeProcessorConfiguration.Runtime = requestDashNodeProcessorConfiguration_dashNodeProcessorConfiguration_Runtime;
+                requestDashNodeProcessorConfigurationIsNull = false;
+            }
+             // determine if request.DashNodeProcessorConfiguration should be set to null
+            if (requestDashNodeProcessorConfigurationIsNull)
+            {
+                request.DashNodeProcessorConfiguration = null;
             }
             if (cmdletContext.Description != null)
             {
@@ -1660,6 +1787,10 @@ namespace Amazon.PowerShell.Cmdlets.EMT
             public System.Int32? ConcurrentExecutorConfiguration_TimeoutMillisecond { get; set; }
             public Dictionary<System.String, System.String> CustomOutputConfiguration_Output { get; set; }
             public Amazon.MediaTailor.RuntimeType CustomOutputConfiguration_Runtime { get; set; }
+            public List<System.String> DashNodeProcessorConfiguration_NodeFilter { get; set; }
+            public Dictionary<System.String, System.String> DashNodeProcessorConfiguration_Output { get; set; }
+            public System.String DashNodeProcessorConfiguration_RunCondition { get; set; }
+            public Amazon.MediaTailor.RuntimeType DashNodeProcessorConfiguration_Runtime { get; set; }
             public System.String Description { get; set; }
             public System.String FunctionId { get; set; }
             public Amazon.MediaTailor.FunctionType FunctionType { get; set; }

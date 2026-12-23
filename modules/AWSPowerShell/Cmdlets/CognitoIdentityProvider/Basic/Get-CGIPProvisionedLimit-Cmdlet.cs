@@ -56,7 +56,8 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>The attributes that identify the specific limit. For API rate limits, specify the
-        /// <c>Category</c> key with a value like <c>UserAuthentication</c> or <c>UserCreation</c>.</para><para />
+        /// <c>Category</c> key with a value like <c>UserAuthentication</c>, <c>UserFederation</c>,
+        /// or <c>UserCreation</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

@@ -32,6 +32,12 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// <summary>
     /// Deletes a specific client secret from a user pool app client. You cannot delete the
     /// last remaining secret for an app client.
+    /// 
+    ///  
+    /// <para>
+    /// When you delete the secret that the app client had when you created it, <c>DescribeUserPoolClient</c>
+    /// and <c>UpdateUserPoolClient</c> no longer return <c>ClientSecret</c> for the app client.
+    /// </para>
     /// </summary>
     [Cmdlet("Remove", "CGIPUserPoolClientSecret", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
     [OutputType("None")]

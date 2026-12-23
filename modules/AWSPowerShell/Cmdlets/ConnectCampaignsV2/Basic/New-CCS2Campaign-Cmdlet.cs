@@ -80,6 +80,16 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
         public Amazon.ConnectCampaignsV2.Model.AgentlessConfig ChannelSubtypeConfig_Sms_OutboundMode_Agentless { get; set; }
         #endregion
         
+        #region Parameter ChannelSubtypeConfig_Task_OutboundMode_Agentless
+        /// <summary>
+        /// <para>
+        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public Amazon.ConnectCampaignsV2.Model.AgentlessConfig ChannelSubtypeConfig_Task_OutboundMode_Agentless { get; set; }
+        #endregion
+        
         #region Parameter ChannelSubtypeConfig_Telephony_OutboundMode_Agentless
         /// <summary>
         /// <para>
@@ -168,6 +178,16 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
         public System.Double? Sms_Capacity { get; set; }
         #endregion
         
+        #region Parameter ChannelSubtypeConfig_Task_Capacity
+        /// <summary>
+        /// <para>
+        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Double? ChannelSubtypeConfig_Task_Capacity { get; set; }
+        #endregion
+        
         #region Parameter Telephony_Capacity
         /// <summary>
         /// <para>
@@ -244,6 +264,16 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
         public System.String ConnectInstanceId { get; set; }
         #endregion
         
+        #region Parameter ChannelSubtypeConfig_Task_ConnectQueueId
+        /// <summary>
+        /// <para>
+        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ChannelSubtypeConfig_Task_ConnectQueueId { get; set; }
+        #endregion
+        
         #region Parameter Telephony_ConnectQueueId
         /// <summary>
         /// <para>
@@ -296,6 +326,16 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String ChannelSubtypeConfig_WhatsApp_DefaultOutboundConfig_ConnectSourcePhoneNumberArn { get; set; }
+        #endregion
+        
+        #region Parameter ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId
+        /// <summary>
+        /// <para>
+        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId { get; set; }
         #endregion
         
         #region Parameter EventTrigger_CustomerProfilesDomainArn
@@ -639,6 +679,16 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
         public System.Collections.Hashtable Tag { get; set; }
         #endregion
         
+        #region Parameter ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId
+        /// <summary>
+        /// <para>
+        /// The service has not provided documentation for this parameter; please refer to the service's API reference documentation for the latest available information.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId { get; set; }
+        #endregion
+        
         #region Parameter Type
         /// <summary>
         /// <para>
@@ -736,6 +786,11 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
             context.ChannelSubtypeConfig_Sms_DefaultOutboundConfig_ConnectSourcePhoneNumberArn = this.ChannelSubtypeConfig_Sms_DefaultOutboundConfig_ConnectSourcePhoneNumberArn;
             context.ChannelSubtypeConfig_Sms_DefaultOutboundConfig_WisdomTemplateArn = this.ChannelSubtypeConfig_Sms_DefaultOutboundConfig_WisdomTemplateArn;
             context.ChannelSubtypeConfig_Sms_OutboundMode_Agentless = this.ChannelSubtypeConfig_Sms_OutboundMode_Agentless;
+            context.ChannelSubtypeConfig_Task_Capacity = this.ChannelSubtypeConfig_Task_Capacity;
+            context.ChannelSubtypeConfig_Task_ConnectQueueId = this.ChannelSubtypeConfig_Task_ConnectQueueId;
+            context.ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId = this.ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId;
+            context.ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId = this.ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId;
+            context.ChannelSubtypeConfig_Task_OutboundMode_Agentless = this.ChannelSubtypeConfig_Task_OutboundMode_Agentless;
             context.Telephony_Capacity = this.Telephony_Capacity;
             context.Telephony_ConnectQueueId = this.Telephony_ConnectQueueId;
             context.AnswerMachineDetectionConfig_AwaitAnswerMachinePrompt = this.AnswerMachineDetectionConfig_AwaitAnswerMachinePrompt;
@@ -1181,6 +1236,101 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
             if (requestChannelSubtypeConfig_channelSubtypeConfig_WhatsApp != null)
             {
                 request.ChannelSubtypeConfig.WhatsApp = requestChannelSubtypeConfig_channelSubtypeConfig_WhatsApp;
+                requestChannelSubtypeConfigIsNull = false;
+            }
+            Amazon.ConnectCampaignsV2.Model.TaskChannelSubtypeConfig requestChannelSubtypeConfig_channelSubtypeConfig_Task = null;
+            
+             // populate Task
+            var requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull = true;
+            requestChannelSubtypeConfig_channelSubtypeConfig_Task = new Amazon.ConnectCampaignsV2.Model.TaskChannelSubtypeConfig();
+            System.Double? requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_Capacity = null;
+            if (cmdletContext.ChannelSubtypeConfig_Task_Capacity != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_Capacity = cmdletContext.ChannelSubtypeConfig_Task_Capacity.Value;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_Capacity != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task.Capacity = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_Capacity.Value;
+                requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull = false;
+            }
+            System.String requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_ConnectQueueId = null;
+            if (cmdletContext.ChannelSubtypeConfig_Task_ConnectQueueId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_ConnectQueueId = cmdletContext.ChannelSubtypeConfig_Task_ConnectQueueId;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_ConnectQueueId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task.ConnectQueueId = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_ConnectQueueId;
+                requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull = false;
+            }
+            Amazon.ConnectCampaignsV2.Model.TaskOutboundMode requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode = null;
+            
+             // populate OutboundMode
+            var requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundModeIsNull = true;
+            requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode = new Amazon.ConnectCampaignsV2.Model.TaskOutboundMode();
+            Amazon.ConnectCampaignsV2.Model.AgentlessConfig requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode_channelSubtypeConfig_Task_OutboundMode_Agentless = null;
+            if (cmdletContext.ChannelSubtypeConfig_Task_OutboundMode_Agentless != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode_channelSubtypeConfig_Task_OutboundMode_Agentless = cmdletContext.ChannelSubtypeConfig_Task_OutboundMode_Agentless;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode_channelSubtypeConfig_Task_OutboundMode_Agentless != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode.Agentless = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode_channelSubtypeConfig_Task_OutboundMode_Agentless;
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundModeIsNull = false;
+            }
+             // determine if requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode should be set to null
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundModeIsNull)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode = null;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task.OutboundMode = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_OutboundMode;
+                requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull = false;
+            }
+            Amazon.ConnectCampaignsV2.Model.TaskOutboundConfig requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig = null;
+            
+             // populate DefaultOutboundConfig
+            var requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfigIsNull = true;
+            requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig = new Amazon.ConnectCampaignsV2.Model.TaskOutboundConfig();
+            System.String requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId = null;
+            if (cmdletContext.ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId = cmdletContext.ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig.ContactFlowId = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId;
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfigIsNull = false;
+            }
+            System.String requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId = null;
+            if (cmdletContext.ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId = cmdletContext.ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig.TaskTemplateId = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig_channelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId;
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfigIsNull = false;
+            }
+             // determine if requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig should be set to null
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfigIsNull)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig = null;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig != null)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task.DefaultOutboundConfig = requestChannelSubtypeConfig_channelSubtypeConfig_Task_channelSubtypeConfig_Task_DefaultOutboundConfig;
+                requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull = false;
+            }
+             // determine if requestChannelSubtypeConfig_channelSubtypeConfig_Task should be set to null
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_TaskIsNull)
+            {
+                requestChannelSubtypeConfig_channelSubtypeConfig_Task = null;
+            }
+            if (requestChannelSubtypeConfig_channelSubtypeConfig_Task != null)
+            {
+                request.ChannelSubtypeConfig.Task = requestChannelSubtypeConfig_channelSubtypeConfig_Task;
                 requestChannelSubtypeConfigIsNull = false;
             }
             Amazon.ConnectCampaignsV2.Model.TelephonyChannelSubtypeConfig requestChannelSubtypeConfig_channelSubtypeConfig_Telephony = null;
@@ -2002,6 +2152,11 @@ namespace Amazon.PowerShell.Cmdlets.CCS2
             public System.String ChannelSubtypeConfig_Sms_DefaultOutboundConfig_ConnectSourcePhoneNumberArn { get; set; }
             public System.String ChannelSubtypeConfig_Sms_DefaultOutboundConfig_WisdomTemplateArn { get; set; }
             public Amazon.ConnectCampaignsV2.Model.AgentlessConfig ChannelSubtypeConfig_Sms_OutboundMode_Agentless { get; set; }
+            public System.Double? ChannelSubtypeConfig_Task_Capacity { get; set; }
+            public System.String ChannelSubtypeConfig_Task_ConnectQueueId { get; set; }
+            public System.String ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId { get; set; }
+            public System.String ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId { get; set; }
+            public Amazon.ConnectCampaignsV2.Model.AgentlessConfig ChannelSubtypeConfig_Task_OutboundMode_Agentless { get; set; }
             public System.Double? Telephony_Capacity { get; set; }
             public System.String Telephony_ConnectQueueId { get; set; }
             public System.Boolean? AnswerMachineDetectionConfig_AwaitAnswerMachinePrompt { get; set; }

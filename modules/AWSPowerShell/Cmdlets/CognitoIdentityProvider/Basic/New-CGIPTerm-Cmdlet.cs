@@ -30,12 +30,16 @@ using Amazon.CognitoIdentityProvider.Model;
 namespace Amazon.PowerShell.Cmdlets.CGIP
 {
     /// <summary>
-    /// Creates terms documents for the requested app client. When Terms and conditions and
-    /// Privacy policy documents are configured, the app client displays links to them in
-    /// the sign-up page of managed login for the app client.
+    /// Creates terms documents in an Amazon Cognito user pool. When Terms and conditions
+    /// and Privacy policy documents are configured, an app client that is assigned them displays
+    /// links to them in the sign-up page of managed login for the app client.
     /// 
     ///  
     /// <para>
+    /// To assign the new terms documents to an app client immediately, provide a <c>ClientId</c>.
+    /// To create terms documents that you want to assign to app clients later, omit <c>ClientId</c>
+    /// and then assign them with .
+    /// </para><para>
     /// You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed
     /// login localization</a>. Amazon Cognito directs users to the terms documents for their
     /// current language, with fallback to <c>default</c> if no document exists for the language.
@@ -71,18 +75,12 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         #region Parameter ClientId
         /// <summary>
         /// <para>
-        /// <para>The ID of the app client where you want to create terms documents. Must be an app
-        /// client in the requested user pool.</para>
+        /// <para>The ID of the app client that you want to display the new terms documents. Must be
+        /// an app client in the requested user pool.</para><para>When you omit this parameter, Amazon Cognito creates the terms documents without an
+        /// app client. Assign them to app clients later with .</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true)]
-        #else
-        [System.Management.Automation.Parameter(Position = 0, ValueFromPipelineByPropertyName = true, ValueFromPipeline = true, Mandatory = true)]
-        [System.Management.Automation.AllowEmptyString]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String ClientId { get; set; }
         #endregion
         
@@ -223,12 +221,6 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.ClientId = this.ClientId;
-            #if MODULAR
-            if (this.ClientId == null && ParameterWasBound(nameof(this.ClientId)))
-            {
-                WriteWarning("You are passing $null as a value for parameter ClientId which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
             context.Enforcement = this.Enforcement;
             #if MODULAR
             if (this.Enforcement == null && ParameterWasBound(nameof(this.Enforcement)))

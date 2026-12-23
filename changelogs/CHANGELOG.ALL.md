@@ -1,4 +1,23 @@
-﻿### 5.0.364 (2026-12-22 19:49Z)
+﻿### 5.0.365 (2026-12-23 19:49Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.30.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Cognito Identity Provider
+    * Added cmdlet Add-CGIPManagedLoginBranding leveraging the AssociateManagedLoginBranding service API.
+    * Added cmdlet Add-CGIPTerm leveraging the AssociateTerms service API.
+    * Added cmdlet Get-CGIPManagedLoginBrandingAssociationList leveraging the ListManagedLoginBrandingAssociations service API.
+    * Added cmdlet Get-CGIPManagedLoginBrandingList leveraging the ListManagedLoginBrandings service API.
+    * Added cmdlet Get-CGIPTermsAssociationList leveraging the ListTermsAssociations service API.
+    * Added cmdlet Unregister-CGIPManagedLoginBranding leveraging the DisassociateManagedLoginBranding service API.
+    * Added cmdlet Unregister-CGIPTerm leveraging the DisassociateTerms service API.
+    * Modified cmdlet New-CGIPManagedLoginBranding: added parameter ManagedLoginBrandingName.
+    * Modified cmdlet Reset-CGIPUserPasswordAdmin: added parameter MessageAction.
+    * Modified cmdlet Update-CGIPManagedLoginBranding: added parameter ManagedLoginBrandingName.
+  * AmazonConnectCampaignServiceV2
+    * Modified cmdlet New-CCS2Campaign: added parameters ChannelSubtypeConfig_Task_Capacity, ChannelSubtypeConfig_Task_ConnectQueueId, ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId, ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId and ChannelSubtypeConfig_Task_OutboundMode_Agentless.
+    * Modified cmdlet Update-CCS2CampaignChannelSubtypeConfig: added parameters ChannelSubtypeConfig_Task_Capacity, ChannelSubtypeConfig_Task_ConnectQueueId, ChannelSubtypeConfig_Task_DefaultOutboundConfig_ContactFlowId, ChannelSubtypeConfig_Task_DefaultOutboundConfig_TaskTemplateId and ChannelSubtypeConfig_Task_OutboundMode_Agentless.
+  * AWS MediaTailor
+    * Modified cmdlet Write-EMTFunction: added parameters DashNodeProcessorConfiguration_NodeFilter, DashNodeProcessorConfiguration_Output, DashNodeProcessorConfiguration_RunCondition and DashNodeProcessorConfiguration_Runtime.
+
+### 5.0.364 (2026-12-22 19:49Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.29.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Aurora DSQL
     * Modified cmdlet New-DSQLCluster: added parameters EarlyAccess, Ephemeral and Version.

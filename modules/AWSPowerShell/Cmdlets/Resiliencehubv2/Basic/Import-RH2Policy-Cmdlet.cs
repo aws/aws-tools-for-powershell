@@ -96,7 +96,8 @@ namespace Amazon.PowerShell.Cmdlets.RH2
         #region Parameter AvailabilitySlo_Target
         /// <summary>
         /// <para>
-        /// <para>The target availability percentage, expressed as a value between 0 and 100.</para>
+        /// <para>The target availability percentage. Choose the value that matches how much downtime
+        /// your service can tolerate. There's no default value. Valid values:</para><ul><li><para>99.9 - Allows about 8.8 hours of downtime per year.</para></li><li><para>99.95 - Allows about 4.4 hours of downtime per year.</para></li><li><para>99.99 - Allows about 53 minutes of downtime per year.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

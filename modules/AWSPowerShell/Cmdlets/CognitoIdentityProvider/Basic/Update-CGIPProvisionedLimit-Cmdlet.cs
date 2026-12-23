@@ -35,9 +35,10 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
     /// 
     ///  
     /// <para>
-    /// Managed login user pools don't support adjustments to the <c>UserAuthentication</c>
-    /// or <c>UserFederation</c> categories. To increase these limits, submit a Service Quotas
-    /// increase request.
+    /// If you use managed login user pools, submit an Amazon Web Services Support case and
+    /// receive Amazon Cognito approval before you adjust the <c>UserAuthentication</c> or
+    /// <c>UserFederation</c> categories. Without approval, adjustments succeed but don't
+    /// apply to managed login.
     /// </para><note><para>
     /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
     /// for this API operation. For this operation, you must use IAM credentials to authorize
@@ -62,7 +63,8 @@ namespace Amazon.PowerShell.Cmdlets.CGIP
         /// <summary>
         /// <para>
         /// <para>The attributes that identify the specific limit. For API rate limits, specify the
-        /// <c>Category</c> key with a value like <c>UserAuthentication</c> or <c>UserCreation</c>.</para><para />
+        /// <c>Category</c> key with a value like <c>UserAuthentication</c>, <c>UserFederation</c>,
+        /// or <c>UserCreation</c>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

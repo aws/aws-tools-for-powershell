@@ -91,6 +91,13 @@ $CGIP_Completers = {
             break
         }
 
+        # Amazon.CognitoIdentityProvider.AdminResetUserPasswordMessageActionType
+        "Reset-CGIPUserPasswordAdmin/MessageAction"
+        {
+            $v = "SEND","SUPPRESS"
+            break
+        }
+
         # Amazon.CognitoIdentityProvider.AdvancedSecurityEnabledModeType
         {
             ($_ -eq "New-CGIPUserPool/AdvancedSecurityAdditionalFlows_CustomAuthMode") -Or
@@ -476,7 +483,7 @@ $CGIP_map = @{
     "LimitDefinition_LimitClass"=@("Get-CGIPProvisionedLimit","Update-CGIPProvisionedLimit")
     "LowAction_EventAction"=@("Set-CGIPRiskConfiguration")
     "MediumAction_EventAction"=@("Set-CGIPRiskConfiguration")
-    "MessageAction"=@("New-CGIPUserAdmin")
+    "MessageAction"=@("New-CGIPUserAdmin","Reset-CGIPUserPasswordAdmin")
     "MfaConfiguration"=@("New-CGIPUserPool","Set-CGIPUserPoolMfaConfig","Update-CGIPUserPool")
     "PasswordHashingAlgorithm"=@("New-CGIPUserImportJob")
     "PreTokenGenerationConfig_LambdaVersion"=@("New-CGIPUserPool","Update-CGIPUserPool")
@@ -581,7 +588,9 @@ $CGIP_SelectMap = @{
                "Edit-CGIPDeviceStatusAdmin",
                "Update-CGIPUserAttributeAdmin",
                "Disconnect-CGIPUserGlobalAdmin",
+               "Add-CGIPManagedLoginBranding",
                "Add-CGIPSoftwareToken",
+               "Add-CGIPTerm",
                "Stop-CGIPPointInTimeRecovery",
                "Update-CGIPPassword",
                "Complete-CGIPWebAuthnRegistration",
@@ -626,6 +635,8 @@ $CGIP_SelectMap = @{
                "Get-CGIPUserPool",
                "Get-CGIPUserPoolClient",
                "Get-CGIPUserPoolDomain",
+               "Unregister-CGIPManagedLoginBranding",
+               "Unregister-CGIPTerm",
                "Stop-CGIPDeviceTracking",
                "Reset-CGIPForgottenPassword",
                "Get-CGIPClientToken",
@@ -653,10 +664,13 @@ $CGIP_SelectMap = @{
                "Get-CGIPDeviceList",
                "Get-CGIPGroupList",
                "Get-CGIPIdentityProviderList",
+               "Get-CGIPManagedLoginBrandingAssociationList",
+               "Get-CGIPManagedLoginBrandingList",
                "Get-CGIPPointInTimeRecoveryList",
                "Get-CGIPResourceServerList",
                "Get-CGIPResourceTag",
                "Get-CGIPTermList",
+               "Get-CGIPTermsAssociationList",
                "Get-CGIPUserImportJobList",
                "Get-CGIPUserPoolClientList",
                "Get-CGIPUserPoolClientSecretList",
