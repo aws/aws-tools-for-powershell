@@ -80,6 +80,13 @@ $CONN_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.Connect.AfterContactWorkHandling
+        "Update-CONNContact/AgentContactHandlingConfig_AfterContactWorkHandling"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Connect.AgentAvailabilityTimer
         {
             ($_ -eq "New-CONNRoutingProfile/AgentAvailabilityTimer") -Or
@@ -1162,6 +1169,7 @@ $CONN_map = @{
     "Agent_ScreenShare"=@("Start-CONNWebRTCContact")
     "Agent_Video"=@("Start-CONNWebRTCContact")
     "AgentAvailabilityTimer"=@("New-CONNRoutingProfile","Update-CONNRoutingProfileAgentAvailabilityTimer")
+    "AgentContactHandlingConfig_AfterContactWorkHandling"=@("Update-CONNContact")
     "AnalyticsConfiguration_RedactionConfiguration_Behavior"=@("Start-CONNContactConversationalAnalyticsJob")
     "AnalyticsConfiguration_RedactionConfiguration_MaskMode"=@("Start-CONNContactConversationalAnalyticsJob")
     "AnalyticsConfiguration_RedactionConfiguration_Policy"=@("Start-CONNContactConversationalAnalyticsJob")

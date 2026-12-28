@@ -74,6 +74,21 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public System.String SystemEndpoint_Address { get; set; }
         #endregion
         
+        #region Parameter AgentContactHandlingConfig_AfterContactWorkHandling
+        /// <summary>
+        /// <para>
+        /// <para>Specifies whether after contact work (ACW) is enabled for this contact.</para><ul><li><para><c>ENABLED</c> – The agent enters ACW when the contact ends.</para></li><li><para><c>DISABLED</c> – The agent does not enter ACW when the contact ends. The agent becomes
+        /// available for the next contact.</para></li></ul><para>This value applies only when the ACW mode of the agent is <c>ON_DEMAND</c> for the
+        /// channel of the contact. If the mode is <c>ON_DEMAND</c> and this value is not set,
+        /// the agent does not enter ACW.</para><para>The <c>AfterContactWorkTimeLimit</c> value of the agent applies to ACW that is enabled
+        /// for this contact.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Connect.AfterContactWorkHandling")]
+        public Amazon.Connect.AfterContactWorkHandling AgentContactHandlingConfig_AfterContactWorkHandling { get; set; }
+        #endregion
+        
         #region Parameter AdditionalRecipients_CcEmailAddress
         /// <summary>
         /// <para>
@@ -273,6 +288,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             {
                 context.AdditionalRecipients_CcEmailAddress = new List<Amazon.Connect.Model.EmailAddressInfo>(this.AdditionalRecipients_CcEmailAddress);
             }
+            context.AgentContactHandlingConfig_AfterContactWorkHandling = this.AgentContactHandlingConfig_AfterContactWorkHandling;
             context.ContactId = this.ContactId;
             #if MODULAR
             if (this.ContactId == null && ParameterWasBound(nameof(this.ContactId)))
@@ -345,6 +361,25 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (requestAdditionalRecipientsIsNull)
             {
                 request.AdditionalRecipients = null;
+            }
+            
+             // populate AgentContactHandlingConfig
+            var requestAgentContactHandlingConfigIsNull = true;
+            request.AgentContactHandlingConfig = new Amazon.Connect.Model.AgentContactHandlingConfig();
+            Amazon.Connect.AfterContactWorkHandling requestAgentContactHandlingConfig_agentContactHandlingConfig_AfterContactWorkHandling = null;
+            if (cmdletContext.AgentContactHandlingConfig_AfterContactWorkHandling != null)
+            {
+                requestAgentContactHandlingConfig_agentContactHandlingConfig_AfterContactWorkHandling = cmdletContext.AgentContactHandlingConfig_AfterContactWorkHandling;
+            }
+            if (requestAgentContactHandlingConfig_agentContactHandlingConfig_AfterContactWorkHandling != null)
+            {
+                request.AgentContactHandlingConfig.AfterContactWorkHandling = requestAgentContactHandlingConfig_agentContactHandlingConfig_AfterContactWorkHandling;
+                requestAgentContactHandlingConfigIsNull = false;
+            }
+             // determine if request.AgentContactHandlingConfig should be set to null
+            if (requestAgentContactHandlingConfigIsNull)
+            {
+                request.AgentContactHandlingConfig = null;
             }
             if (cmdletContext.ContactId != null)
             {
@@ -522,6 +557,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         internal partial class CmdletContext : ExecutorContext
         {
             public List<Amazon.Connect.Model.EmailAddressInfo> AdditionalRecipients_CcEmailAddress { get; set; }
+            public Amazon.Connect.AfterContactWorkHandling AgentContactHandlingConfig_AfterContactWorkHandling { get; set; }
             public System.String ContactId { get; set; }
             public System.String CustomerEndpoint_Address { get; set; }
             public Amazon.Connect.EndpointType CustomerEndpoint_Type { get; set; }

@@ -581,6 +581,7 @@ $WKS_SelectMap = @{
                "Edit-WKSStreamingProperty",
                "Edit-WKSWorkspaceAccessProperty",
                "Edit-WKSWorkspaceCreationProperty",
+               "Edit-WKSWorkspaceIamProperty",
                "Edit-WKSWorkspaceProperty",
                "Edit-WKSWorkspaceState",
                "Restart-WKSWorkspace",

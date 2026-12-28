@@ -96,20 +96,6 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
 
     # Cmdlets to export from this module
     CmdletsToExport = @(
-        'Get-AWSSigV4Signature', 
-        'Get-AWSSigV4SignedRequest', 
-        'Get-AWSSigV4PreSignedURL', 
-        'Get-AWSService', 
-        'Get-AWSCmdletName', 
-        'Invoke-AWSLogin', 
-        'Invoke-AWSLogout', 
-        'Invoke-AWSSSOLogin', 
-        'Initialize-AWSSSOConfiguration', 
-        'Set-AWSSSOSessionConfiguration', 
-        'Invoke-AWSSSOLogout', 
-        'Get-AWSPublicIpAddressRange', 
-        'Set-AWSProxy', 
-        'Clear-AWSProxy', 
         'Add-AWSLoggingListener', 
         'Remove-AWSLoggingListener', 
         'Set-AWSResponseLogging', 
@@ -121,6 +107,22 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Get-AWSCredential', 
         'Set-AWSSamlEndpoint', 
         'Set-AWSSamlRoleProfile', 
+        'Remove-AWSCredentialProfile', 
+        'Get-AWSPublicIpAddressRange', 
+        'Get-AWSService', 
+        'Get-AWSCmdletName', 
+        'Set-AWSProxy', 
+        'Clear-AWSProxy', 
+        'Invoke-AWSLogin', 
+        'Invoke-AWSLogout', 
+        'Invoke-AWSSSOLogin', 
+        'Initialize-AWSSSOConfiguration', 
+        'Set-AWSSSOSessionConfiguration', 
+        'Invoke-AWSSSOLogout', 
+        'Set-DefaultAWSRegion', 
+        'Clear-DefaultAWSRegion', 
+        'Get-DefaultAWSRegion', 
+        'Get-AWSRegion', 
         'Initialize-AWSDefaultConfiguration', 
         'Clear-AWSDefaultConfiguration', 
         'Get-AWSPowerShellVersion', 
@@ -128,11 +130,9 @@ Alternative modules, AWSPowerShell.NetCore and AWSPowerShell, provide support fo
         'Get-AWSSensitiveDataConfiguration', 
         'Set-AWSAutoIterationMode', 
         'Get-AWSAutoIterationMode', 
-        'Set-DefaultAWSRegion', 
-        'Clear-DefaultAWSRegion', 
-        'Get-DefaultAWSRegion', 
-        'Get-AWSRegion', 
-        'Remove-AWSCredentialProfile')
+        'Get-AWSSigV4Signature', 
+        'Get-AWSSigV4SignedRequest', 
+        'Get-AWSSigV4PreSignedURL')
 
     # Variables to export from this module
     VariablesToExport = '*'

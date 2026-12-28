@@ -806,6 +806,9 @@
     <Reference Include="AWSSDK.KinesisVideoWebRTCStorage">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.KinesisVideoWebRTCStorage.dll</HintPath>
     </Reference>
+    <Reference Include="AWSSDK.KiroAdmin">
+      <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.KiroAdmin.dll</HintPath>
+    </Reference>
     <Reference Include="AWSSDK.LakeFormation">
       <HintPath>../../Include/sdk/assemblies/net472/AWSSDK.LakeFormation.dll</HintPath>
     </Reference>
@@ -2173,6 +2176,9 @@
     </Reference>
     <Reference Include="AWSSDK.KinesisVideoWebRTCStorage">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.KinesisVideoWebRTCStorage.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.KiroAdmin">
+      <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.KiroAdmin.dll</HintPath>
     </Reference>
     <Reference Include="AWSSDK.LakeFormation">
       <HintPath>../../Include/sdk/assemblies/netstandard2.0/AWSSDK.LakeFormation.dll</HintPath>

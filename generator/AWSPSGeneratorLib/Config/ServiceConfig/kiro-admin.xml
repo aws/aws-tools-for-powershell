@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ConfigModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <FileVersion>0</FileVersion>
+    <SkipCmdletGeneration>false</SkipCmdletGeneration>
+    <C2jFilename>kiro-admin</C2jFilename>
+    <AssemblyName>KiroAdmin</AssemblyName>
+    <ServiceNounPrefix>KIROA</ServiceNounPrefix>
+    <ServiceName>Kiro Admin</ServiceName>
+    <ServiceId>Kiro Admin</ServiceId>
+    <ServiceClientInterface>IAmazonKiroAdmin</ServiceClientInterface>
+    <ServiceClient>AmazonKiroAdminClient</ServiceClient>
+    <ServiceModuleGuid>c6005999-97c5-4bf0-8e9a-cf3b6ea6e4e2</ServiceModuleGuid>
+    <PipelineParameter />
+    <VerbMappings />
+    <NounMappings />
+    <Params />
+    <CustomAliases />
+    <LegacyAliases />
+    <ParamEmitters />
+    <MetadataProperties />
+    <ServiceOperations>
+        <ServiceOperation MethodName="BatchDescribeGroups" OutputProperty="*" Verb="Get" Noun="GroupDetailBatch" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="BatchDescribeUsers" OutputProperty="*" Verb="Get" Noun="UserDetailBatch" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateAssignment" Verb="New" Noun="Assignment" ShouldProcessTarget="PrincipalId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="CreateProfile" OutputProperty="ProfileArn" Verb="New" Noun="Profile" ShouldProcessTarget="ProfileName" PipelineParameter="ProfileName" NoPipelineParameter="false">
+            <Params>
+                <Param Name="ProfileName" NewName="Profile" AutoApplyAlias="false" />
+            </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteAssignment" Verb="Remove" Noun="Assignment" ShouldProcessTarget="PrincipalId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="DeleteProfile" Verb="Remove" Noun="Profile" ShouldProcessTarget="ProfileArn" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="GetPaymentModelEligibility" OutputProperty="*" Verb="Get" Noun="PaymentModelEligibility" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListAssignments" OutputProperty="Assignments" Verb="Get" Noun="AssignmentList" PipelineParameter="AssignmentCategory" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListCreditPurchases" OutputProperty="CreditPurchases" Verb="Get" Noun="CreditPurchaseList" PipelineParameter="Status" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListGroups" OutputProperty="Groups" Verb="Get" Noun="GroupList" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListProfiles" OutputProperty="Profiles" Verb="Get" Noun="ProfileList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListUsageLimits" OutputProperty="UsageLimits" Verb="Get" Noun="UsageLimitList" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="ListUsers" OutputProperty="Users" Verb="Get" Noun="UserList" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="SetUsageLimit" OutputProperty="*" Verb="Set" Noun="UsageLimit" ShouldProcessTarget="UsageLimit" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateAssignment" Verb="Update" Noun="Assignment" ShouldProcessTarget="PrincipalId" PipelineParameter="" NoPipelineParameter="true">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
+        <ServiceOperation MethodName="UpdateProfile" OutputProperty="ProfileArn" Verb="Update" Noun="Profile" ShouldProcessTarget="ProfileArn" PipelineParameter="ProfileArn" NoPipelineParameter="false">
+            <Params>
+                <Param Name="ProfileName" NewName="Profile" AutoApplyAlias="false" />
+            </Params>
+            <TypesNotToFlatten />
+        </ServiceOperation>
+    </ServiceOperations>
+    <TypesNotToFlatten />
+</ConfigModel>

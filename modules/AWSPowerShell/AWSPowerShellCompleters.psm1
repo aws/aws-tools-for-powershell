@@ -18892,9 +18892,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Write-CSDDocument",
+    "Select"=@("Search-CSDDocument",
                "Get-CSDSuggestion",
-               "Search-CSDDocument")
+               "Write-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -24496,6 +24496,13 @@ $CONN_Completers = {
 
     switch ($("$commandName/$parameterName"))
     {
+        # Amazon.Connect.AfterContactWorkHandling
+        "Update-CONNContact/AgentContactHandlingConfig_AfterContactWorkHandling"
+        {
+            $v = "DISABLED","ENABLED"
+            break
+        }
+
         # Amazon.Connect.AgentAvailabilityTimer
         {
             ($_ -eq "New-CONNRoutingProfile/AgentAvailabilityTimer") -Or
@@ -25578,6 +25585,7 @@ $CONN_map = @{
     "Agent_ScreenShare"=@("Start-CONNWebRTCContact")
     "Agent_Video"=@("Start-CONNWebRTCContact")
     "AgentAvailabilityTimer"=@("New-CONNRoutingProfile","Update-CONNRoutingProfileAgentAvailabilityTimer")
+    "AgentContactHandlingConfig_AfterContactWorkHandling"=@("Update-CONNContact")
     "AnalyticsConfiguration_RedactionConfiguration_Behavior"=@("Start-CONNContactConversationalAnalyticsJob")
     "AnalyticsConfiguration_RedactionConfiguration_MaskMode"=@("Start-CONNContactConversationalAnalyticsJob")
     "AnalyticsConfiguration_RedactionConfiguration_Policy"=@("Start-CONNContactConversationalAnalyticsJob")
@@ -34823,12 +34831,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
+               "ConvertTo-DDBItem",
                "ConvertFrom-DDBItem",
                "Add-DDBKeySchema",
-               "ConvertTo-DDBItem",
+               "Add-DDBIndexSchema",
                "New-DDBTableSchema",
-               "New-DDBTable",
-               "Add-DDBIndexSchema")
+               "New-DDBTable")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -46045,8 +46053,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Write-GLCArchive",
-               "Read-GLCJobOutput")
+               "Read-GLCJobOutput",
+               "Write-GLCArchive")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -56608,6 +56616,199 @@ $KV_SelectMap = @{
 }
 
 _awsArgumentCompleterRegistration $KV_SelectCompleters $KV_SelectMap
+# Argument completions for service Kiro Admin
+
+
+$KIROA_Completers = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Amazon.KiroAdmin.AssignmentCategory
+        "Get-KIROAAssignmentList/AssignmentCategory"
+        {
+            $v = "CREDIT_POOL","SUBSCRIPTION"
+            break
+        }
+
+        # Amazon.KiroAdmin.AssignmentType
+        "New-KIROAAssignment/AssignmentType"
+        {
+            $v = "ASSIGN_PRINCIPAL","CREATE_POOL"
+            break
+        }
+
+        # Amazon.KiroAdmin.CreditPurchaseStatus
+        "Get-KIROACreditPurchaseList/Status"
+        {
+            $v = "ACTIVE","CANCELLED"
+            break
+        }
+
+        # Amazon.KiroAdmin.DeletionMode
+        "Remove-KIROAAssignment/DeletionMode"
+        {
+            $v = "END_OF_PERIOD","IMMEDIATE"
+            break
+        }
+
+        # Amazon.KiroAdmin.DeletionScope
+        "Remove-KIROAAssignment/DeletionScope"
+        {
+            $v = "PRINCIPAL","RECONCILE_STALE"
+            break
+        }
+
+        # Amazon.KiroAdmin.PrincipalType
+        {
+            ($_ -eq "New-KIROAAssignment/PrincipalType") -Or
+            ($_ -eq "Remove-KIROAAssignment/PrincipalType") -Or
+            ($_ -eq "Update-KIROAAssignment/PrincipalType")
+        }
+        {
+            $v = "GROUP","USER"
+            break
+        }
+
+        # Amazon.KiroAdmin.RecommendationsWithReferencesPreference
+        {
+            ($_ -eq "New-KIROAProfile/ReferenceTrackerConfiguration_RecommendationsWithReference") -Or
+            ($_ -eq "Update-KIROAProfile/ReferenceTrackerConfiguration_RecommendationsWithReference")
+        }
+        {
+            $v = "ALLOW","BLOCK"
+            break
+        }
+
+        # Amazon.KiroAdmin.ResourceType
+        {
+            ($_ -eq "Get-KIROAUsageLimitList/ResourceType") -Or
+            ($_ -eq "Set-KIROAUsageLimit/ResourceType")
+        }
+        {
+            $v = "CREDIT"
+            break
+        }
+
+        # Amazon.KiroAdmin.SubscriptionStartType
+        "New-KIROAProfile/IdentitySource_ExternalIdentitySource_SubscriptionStartType"
+        {
+            $v = "ADMIN","JUST_IN_TIME"
+            break
+        }
+
+        # Amazon.KiroAdmin.SubscriptionType
+        {
+            ($_ -eq "New-KIROAAssignment/SubscriptionType") -Or
+            ($_ -eq "Remove-KIROAAssignment/SubscriptionType") -Or
+            ($_ -eq "Update-KIROAAssignment/SubscriptionType")
+        }
+        {
+            $v = "CREDIT_POOL","KIRO_POWER","KIRO_PRO","KIRO_PRO_MAX","KIRO_PRO_PLUS"
+            break
+        }
+
+        # Amazon.KiroAdmin.UsageLimitScope
+        {
+            ($_ -eq "Get-KIROAUsageLimitList/Scope") -Or
+            ($_ -eq "Set-KIROAUsageLimit/Scope")
+        }
+        {
+            $v = "GROUP","POOL","USER"
+            break
+        }
+
+
+    }
+
+    $v |
+        Where-Object { $_ -like "$wordToComplete*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$KIROA_map = @{
+    "AssignmentCategory"=@("Get-KIROAAssignmentList")
+    "AssignmentType"=@("New-KIROAAssignment")
+    "DeletionMode"=@("Remove-KIROAAssignment")
+    "DeletionScope"=@("Remove-KIROAAssignment")
+    "IdentitySource_ExternalIdentitySource_SubscriptionStartType"=@("New-KIROAProfile")
+    "PrincipalType"=@("New-KIROAAssignment","Remove-KIROAAssignment","Update-KIROAAssignment")
+    "ReferenceTrackerConfiguration_RecommendationsWithReference"=@("New-KIROAProfile","Update-KIROAProfile")
+    "ResourceType"=@("Get-KIROAUsageLimitList","Set-KIROAUsageLimit")
+    "Scope"=@("Get-KIROAUsageLimitList","Set-KIROAUsageLimit")
+    "Status"=@("Get-KIROACreditPurchaseList")
+    "SubscriptionType"=@("New-KIROAAssignment","Remove-KIROAAssignment","Update-KIROAAssignment")
+}
+
+_awsArgumentCompleterRegistration $KIROA_Completers $KIROA_map
+
+$KIROA_SelectCompleters = {
+    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    $cmdletType = Invoke-Expression "[Amazon.PowerShell.Cmdlets.KIROA.$($commandName.Replace('-', ''))Cmdlet]"
+    if (-not $cmdletType) {
+        return
+    }
+    $awsCmdletAttribute = $cmdletType.GetCustomAttributes([Amazon.PowerShell.Common.AWSCmdletAttribute], $false)
+    if (-not $awsCmdletAttribute) {
+        return
+    }
+    $type = $awsCmdletAttribute.SelectReturnType
+    if (-not $type) {
+        return
+    }
+
+    $splitSelect = $wordToComplete -Split '\.'
+    $splitSelect | Select-Object -First ($splitSelect.Length - 1) | ForEach-Object {
+        $propertyName = $_
+        $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')) | Where-Object { $_.Name -ieq $propertyName }
+        if ($properties.Length -ne 1) {
+            break
+        }
+        $type = $properties.PropertyType
+        $prefix += "$($properties.Name)."
+
+        $asEnumerableType = $type.GetInterface('System.Collections.Generic.IEnumerable`1')
+        if ($asEnumerableType -and $type -ne [System.String]) {
+            $type =  $asEnumerableType.GetGenericArguments()[0]
+        }
+    }
+
+    $v = @( '*' )
+    $properties = $type.GetProperties(('Instance', 'Public', 'DeclaredOnly')).Name | Sort-Object
+    if ($properties) {
+        $v += ($properties | ForEach-Object { $prefix + $_ })
+    }
+    $parameters = $cmdletType.GetProperties(('Instance', 'Public')) | Where-Object { $_.GetCustomAttributes([System.Management.Automation.ParameterAttribute], $true) } | Select-Object -ExpandProperty Name | Sort-Object
+    if ($parameters) {
+        $v += ($parameters | ForEach-Object { "^$_" })
+    }
+
+    $v |
+        Where-Object { $_ -match "^$([System.Text.RegularExpressions.Regex]::Escape($wordToComplete)).*" } |
+        ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+$KIROA_SelectMap = @{
+    "Select"=@("Get-KIROAGroupDetailBatch",
+               "Get-KIROAUserDetailBatch",
+               "New-KIROAAssignment",
+               "New-KIROAProfile",
+               "Remove-KIROAAssignment",
+               "Remove-KIROAProfile",
+               "Get-KIROAPaymentModelEligibility",
+               "Get-KIROAAssignmentList",
+               "Get-KIROACreditPurchaseList",
+               "Get-KIROAGroupList",
+               "Get-KIROAProfileList",
+               "Get-KIROAUsageLimitList",
+               "Get-KIROAUserList",
+               "Set-KIROAUsageLimit",
+               "Update-KIROAAssignment",
+               "Update-KIROAProfile")
+}
+
+_awsArgumentCompleterRegistration $KIROA_SelectCompleters $KIROA_SelectMap
 # Argument completions for service AWS Key Management Service
 
 
@@ -87298,18 +87499,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Copy-S3Object",
-               "New-S3Bucket",
-               "Read-S3Object",
                "Get-S3PreSignedURL",
-               "Mount-S3PSDrive",
-               "Get-S3MultipartUpload",
-               "Remove-S3MultipartUpload",
-               "Dismount-S3PSDrive",
-               "Remove-S3Object",
+               "Copy-S3Object",
+               "Write-S3Object",
+               "Read-S3Object",
                "Test-S3Bucket",
                "Remove-S3Bucket",
-               "Write-S3Object")
+               "Dismount-S3PSDrive",
+               "Get-S3MultipartUpload",
+               "Remove-S3Object",
+               "Mount-S3PSDrive",
+               "New-S3Bucket",
+               "Remove-S3MultipartUpload")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -90512,7 +90713,7 @@ $SM_Completers = {
             ($_ -eq "Update-SMInferenceComponent/Specification_InstanceType")
         }
         {
-            $v = "ml.c4.2xlarge","ml.c4.4xlarge","ml.c4.8xlarge","ml.c4.large","ml.c4.xlarge","ml.c5.18xlarge","ml.c5.2xlarge","ml.c5.4xlarge","ml.c5.9xlarge","ml.c5.large","ml.c5.xlarge","ml.c5d.18xlarge","ml.c5d.2xlarge","ml.c5d.4xlarge","ml.c5d.9xlarge","ml.c5d.large","ml.c5d.xlarge","ml.c6g.12xlarge","ml.c6g.16xlarge","ml.c6g.2xlarge","ml.c6g.4xlarge","ml.c6g.8xlarge","ml.c6g.large","ml.c6g.xlarge","ml.c6gd.12xlarge","ml.c6gd.16xlarge","ml.c6gd.2xlarge","ml.c6gd.4xlarge","ml.c6gd.8xlarge","ml.c6gd.large","ml.c6gd.xlarge","ml.c6gn.12xlarge","ml.c6gn.16xlarge","ml.c6gn.2xlarge","ml.c6gn.4xlarge","ml.c6gn.8xlarge","ml.c6gn.large","ml.c6gn.xlarge","ml.c6i.12xlarge","ml.c6i.16xlarge","ml.c6i.24xlarge","ml.c6i.2xlarge","ml.c6i.32xlarge","ml.c6i.4xlarge","ml.c6i.8xlarge","ml.c6i.large","ml.c6i.xlarge","ml.c6in.12xlarge","ml.c6in.16xlarge","ml.c6in.24xlarge","ml.c6in.2xlarge","ml.c6in.32xlarge","ml.c6in.4xlarge","ml.c6in.8xlarge","ml.c6in.large","ml.c6in.xlarge","ml.c7g.12xlarge","ml.c7g.16xlarge","ml.c7g.2xlarge","ml.c7g.4xlarge","ml.c7g.8xlarge","ml.c7g.large","ml.c7g.xlarge","ml.c7i.12xlarge","ml.c7i.16xlarge","ml.c7i.24xlarge","ml.c7i.2xlarge","ml.c7i.48xlarge","ml.c7i.4xlarge","ml.c7i.8xlarge","ml.c7i.large","ml.c7i.xlarge","ml.c8g.12xlarge","ml.c8g.16xlarge","ml.c8g.24xlarge","ml.c8g.2xlarge","ml.c8g.48xlarge","ml.c8g.4xlarge","ml.c8g.8xlarge","ml.c8g.large","ml.c8g.medium","ml.c8g.xlarge","ml.dl1.24xlarge","ml.g4dn.12xlarge","ml.g4dn.16xlarge","ml.g4dn.2xlarge","ml.g4dn.4xlarge","ml.g4dn.8xlarge","ml.g4dn.xlarge","ml.g5.12xlarge","ml.g5.16xlarge","ml.g5.24xlarge","ml.g5.2xlarge","ml.g5.48xlarge","ml.g5.4xlarge","ml.g5.8xlarge","ml.g5.xlarge","ml.g6.12xlarge","ml.g6.16xlarge","ml.g6.24xlarge","ml.g6.2xlarge","ml.g6.48xlarge","ml.g6.4xlarge","ml.g6.8xlarge","ml.g6.xlarge","ml.g6e.12xlarge","ml.g6e.16xlarge","ml.g6e.24xlarge","ml.g6e.2xlarge","ml.g6e.48xlarge","ml.g6e.4xlarge","ml.g6e.8xlarge","ml.g6e.xlarge","ml.g7.12xlarge","ml.g7.24xlarge","ml.g7.2xlarge","ml.g7.48xlarge","ml.g7.4xlarge","ml.g7.8xlarge","ml.g7e.12xlarge","ml.g7e.24xlarge","ml.g7e.2xlarge","ml.g7e.48xlarge","ml.g7e.4xlarge","ml.g7e.8xlarge","ml.inf1.24xlarge","ml.inf1.2xlarge","ml.inf1.6xlarge","ml.inf1.xlarge","ml.inf2.24xlarge","ml.inf2.48xlarge","ml.inf2.8xlarge","ml.inf2.xlarge","ml.m4.10xlarge","ml.m4.16xlarge","ml.m4.2xlarge","ml.m4.4xlarge","ml.m4.xlarge","ml.m5.12xlarge","ml.m5.24xlarge","ml.m5.2xlarge","ml.m5.4xlarge","ml.m5.large","ml.m5.xlarge","ml.m5d.12xlarge","ml.m5d.24xlarge","ml.m5d.2xlarge","ml.m5d.4xlarge","ml.m5d.large","ml.m5d.xlarge","ml.m6g.12xlarge","ml.m6g.16xlarge","ml.m6g.2xlarge","ml.m6g.4xlarge","ml.m6g.8xlarge","ml.m6g.large","ml.m6g.xlarge","ml.m6gd.12xlarge","ml.m6gd.16xlarge","ml.m6gd.2xlarge","ml.m6gd.4xlarge","ml.m6gd.8xlarge","ml.m6gd.large","ml.m6gd.xlarge","ml.m6i.12xlarge","ml.m6i.16xlarge","ml.m6i.24xlarge","ml.m6i.2xlarge","ml.m6i.32xlarge","ml.m6i.4xlarge","ml.m6i.8xlarge","ml.m6i.large","ml.m6i.xlarge","ml.m7i.12xlarge","ml.m7i.16xlarge","ml.m7i.24xlarge","ml.m7i.2xlarge","ml.m7i.48xlarge","ml.m7i.4xlarge","ml.m7i.8xlarge","ml.m7i.large","ml.m7i.xlarge","ml.m8g.12xlarge","ml.m8g.16xlarge","ml.m8g.24xlarge","ml.m8g.2xlarge","ml.m8g.48xlarge","ml.m8g.4xlarge","ml.m8g.8xlarge","ml.m8g.large","ml.m8g.medium","ml.m8g.xlarge","ml.p2.16xlarge","ml.p2.8xlarge","ml.p2.xlarge","ml.p3.16xlarge","ml.p3.2xlarge","ml.p3.8xlarge","ml.p4d.24xlarge","ml.p4de.24xlarge","ml.p5.48xlarge","ml.p5.4xlarge","ml.p5e.48xlarge","ml.p5en.48xlarge","ml.p6-b200.48xlarge","ml.p6-b300.48xlarge","ml.p6e-gb200.36xlarge","ml.r5.12xlarge","ml.r5.24xlarge","ml.r5.2xlarge","ml.r5.4xlarge","ml.r5.large","ml.r5.xlarge","ml.r5d.12xlarge","ml.r5d.24xlarge","ml.r5d.2xlarge","ml.r5d.4xlarge","ml.r5d.large","ml.r5d.xlarge","ml.r6g.12xlarge","ml.r6g.16xlarge","ml.r6g.2xlarge","ml.r6g.4xlarge","ml.r6g.8xlarge","ml.r6g.large","ml.r6g.xlarge","ml.r6gd.12xlarge","ml.r6gd.16xlarge","ml.r6gd.2xlarge","ml.r6gd.4xlarge","ml.r6gd.8xlarge","ml.r6gd.large","ml.r6gd.xlarge","ml.r6i.12xlarge","ml.r6i.16xlarge","ml.r6i.24xlarge","ml.r6i.2xlarge","ml.r6i.32xlarge","ml.r6i.4xlarge","ml.r6i.8xlarge","ml.r6i.large","ml.r6i.xlarge","ml.r7gd.12xlarge","ml.r7gd.16xlarge","ml.r7gd.2xlarge","ml.r7gd.4xlarge","ml.r7gd.8xlarge","ml.r7gd.large","ml.r7gd.medium","ml.r7gd.xlarge","ml.r7i.12xlarge","ml.r7i.16xlarge","ml.r7i.24xlarge","ml.r7i.2xlarge","ml.r7i.48xlarge","ml.r7i.4xlarge","ml.r7i.8xlarge","ml.r7i.large","ml.r7i.xlarge","ml.r8g.12xlarge","ml.r8g.16xlarge","ml.r8g.24xlarge","ml.r8g.2xlarge","ml.r8g.48xlarge","ml.r8g.4xlarge","ml.r8g.8xlarge","ml.r8g.large","ml.r8g.medium","ml.r8g.xlarge","ml.t2.2xlarge","ml.t2.large","ml.t2.medium","ml.t2.xlarge","ml.trn1.2xlarge","ml.trn1.32xlarge","ml.trn1n.32xlarge","ml.trn2.48xlarge"
+            $v = "ml.c4.2xlarge","ml.c4.4xlarge","ml.c4.8xlarge","ml.c4.large","ml.c4.xlarge","ml.c5.18xlarge","ml.c5.2xlarge","ml.c5.4xlarge","ml.c5.9xlarge","ml.c5.large","ml.c5.xlarge","ml.c5d.18xlarge","ml.c5d.2xlarge","ml.c5d.4xlarge","ml.c5d.9xlarge","ml.c5d.large","ml.c5d.xlarge","ml.c6g.12xlarge","ml.c6g.16xlarge","ml.c6g.2xlarge","ml.c6g.4xlarge","ml.c6g.8xlarge","ml.c6g.large","ml.c6g.xlarge","ml.c6gd.12xlarge","ml.c6gd.16xlarge","ml.c6gd.2xlarge","ml.c6gd.4xlarge","ml.c6gd.8xlarge","ml.c6gd.large","ml.c6gd.xlarge","ml.c6gn.12xlarge","ml.c6gn.16xlarge","ml.c6gn.2xlarge","ml.c6gn.4xlarge","ml.c6gn.8xlarge","ml.c6gn.large","ml.c6gn.xlarge","ml.c6i.12xlarge","ml.c6i.16xlarge","ml.c6i.24xlarge","ml.c6i.2xlarge","ml.c6i.32xlarge","ml.c6i.4xlarge","ml.c6i.8xlarge","ml.c6i.large","ml.c6i.xlarge","ml.c6in.12xlarge","ml.c6in.16xlarge","ml.c6in.24xlarge","ml.c6in.2xlarge","ml.c6in.32xlarge","ml.c6in.4xlarge","ml.c6in.8xlarge","ml.c6in.large","ml.c6in.xlarge","ml.c7g.12xlarge","ml.c7g.16xlarge","ml.c7g.2xlarge","ml.c7g.4xlarge","ml.c7g.8xlarge","ml.c7g.large","ml.c7g.xlarge","ml.c7i.12xlarge","ml.c7i.16xlarge","ml.c7i.24xlarge","ml.c7i.2xlarge","ml.c7i.48xlarge","ml.c7i.4xlarge","ml.c7i.8xlarge","ml.c7i.large","ml.c7i.xlarge","ml.c8g.12xlarge","ml.c8g.16xlarge","ml.c8g.24xlarge","ml.c8g.2xlarge","ml.c8g.48xlarge","ml.c8g.4xlarge","ml.c8g.8xlarge","ml.c8g.large","ml.c8g.medium","ml.c8g.xlarge","ml.dl1.24xlarge","ml.g4dn.12xlarge","ml.g4dn.16xlarge","ml.g4dn.2xlarge","ml.g4dn.4xlarge","ml.g4dn.8xlarge","ml.g4dn.xlarge","ml.g5.12xlarge","ml.g5.16xlarge","ml.g5.24xlarge","ml.g5.2xlarge","ml.g5.48xlarge","ml.g5.4xlarge","ml.g5.8xlarge","ml.g5.xlarge","ml.g6.12xlarge","ml.g6.16xlarge","ml.g6.24xlarge","ml.g6.2xlarge","ml.g6.48xlarge","ml.g6.4xlarge","ml.g6.8xlarge","ml.g6.xlarge","ml.g6e.12xlarge","ml.g6e.16xlarge","ml.g6e.24xlarge","ml.g6e.2xlarge","ml.g6e.48xlarge","ml.g6e.4xlarge","ml.g6e.8xlarge","ml.g6e.xlarge","ml.g7.12xlarge","ml.g7.24xlarge","ml.g7.2xlarge","ml.g7.48xlarge","ml.g7.4xlarge","ml.g7.8xlarge","ml.g7e.12xlarge","ml.g7e.24xlarge","ml.g7e.2xlarge","ml.g7e.48xlarge","ml.g7e.4xlarge","ml.g7e.8xlarge","ml.inf1.24xlarge","ml.inf1.2xlarge","ml.inf1.6xlarge","ml.inf1.xlarge","ml.inf2.24xlarge","ml.inf2.48xlarge","ml.inf2.8xlarge","ml.inf2.xlarge","ml.m4.10xlarge","ml.m4.16xlarge","ml.m4.2xlarge","ml.m4.4xlarge","ml.m4.xlarge","ml.m5.12xlarge","ml.m5.24xlarge","ml.m5.2xlarge","ml.m5.4xlarge","ml.m5.large","ml.m5.xlarge","ml.m5d.12xlarge","ml.m5d.24xlarge","ml.m5d.2xlarge","ml.m5d.4xlarge","ml.m5d.large","ml.m5d.xlarge","ml.m6g.12xlarge","ml.m6g.16xlarge","ml.m6g.2xlarge","ml.m6g.4xlarge","ml.m6g.8xlarge","ml.m6g.large","ml.m6g.xlarge","ml.m6gd.12xlarge","ml.m6gd.16xlarge","ml.m6gd.2xlarge","ml.m6gd.4xlarge","ml.m6gd.8xlarge","ml.m6gd.large","ml.m6gd.xlarge","ml.m6i.12xlarge","ml.m6i.16xlarge","ml.m6i.24xlarge","ml.m6i.2xlarge","ml.m6i.32xlarge","ml.m6i.4xlarge","ml.m6i.8xlarge","ml.m6i.large","ml.m6i.xlarge","ml.m7i.12xlarge","ml.m7i.16xlarge","ml.m7i.24xlarge","ml.m7i.2xlarge","ml.m7i.48xlarge","ml.m7i.4xlarge","ml.m7i.8xlarge","ml.m7i.large","ml.m7i.xlarge","ml.m8g.12xlarge","ml.m8g.16xlarge","ml.m8g.24xlarge","ml.m8g.2xlarge","ml.m8g.48xlarge","ml.m8g.4xlarge","ml.m8g.8xlarge","ml.m8g.large","ml.m8g.medium","ml.m8g.xlarge","ml.p2.16xlarge","ml.p2.8xlarge","ml.p2.xlarge","ml.p3.16xlarge","ml.p3.2xlarge","ml.p3.8xlarge","ml.p4d.24xlarge","ml.p4de.24xlarge","ml.p5.48xlarge","ml.p5.4xlarge","ml.p5e.48xlarge","ml.p5en.48xlarge","ml.p6-b200.48xlarge","ml.p6-b300.48xlarge","ml.p6e-gb200.36xlarge","ml.r5.12xlarge","ml.r5.24xlarge","ml.r5.2xlarge","ml.r5.4xlarge","ml.r5.large","ml.r5.xlarge","ml.r5d.12xlarge","ml.r5d.24xlarge","ml.r5d.2xlarge","ml.r5d.4xlarge","ml.r5d.large","ml.r5d.xlarge","ml.r6g.12xlarge","ml.r6g.16xlarge","ml.r6g.2xlarge","ml.r6g.4xlarge","ml.r6g.8xlarge","ml.r6g.large","ml.r6g.xlarge","ml.r6gd.12xlarge","ml.r6gd.16xlarge","ml.r6gd.2xlarge","ml.r6gd.4xlarge","ml.r6gd.8xlarge","ml.r6gd.large","ml.r6gd.xlarge","ml.r6i.12xlarge","ml.r6i.16xlarge","ml.r6i.24xlarge","ml.r6i.2xlarge","ml.r6i.32xlarge","ml.r6i.4xlarge","ml.r6i.8xlarge","ml.r6i.large","ml.r6i.xlarge","ml.r7gd.12xlarge","ml.r7gd.16xlarge","ml.r7gd.2xlarge","ml.r7gd.4xlarge","ml.r7gd.8xlarge","ml.r7gd.large","ml.r7gd.medium","ml.r7gd.xlarge","ml.r7i.12xlarge","ml.r7i.16xlarge","ml.r7i.24xlarge","ml.r7i.2xlarge","ml.r7i.48xlarge","ml.r7i.4xlarge","ml.r7i.8xlarge","ml.r7i.large","ml.r7i.xlarge","ml.r8g.12xlarge","ml.r8g.16xlarge","ml.r8g.24xlarge","ml.r8g.2xlarge","ml.r8g.48xlarge","ml.r8g.4xlarge","ml.r8g.8xlarge","ml.r8g.large","ml.r8g.medium","ml.r8g.xlarge","ml.t2.2xlarge","ml.t2.large","ml.t2.medium","ml.t2.xlarge","ml.t3.2xlarge","ml.t3.large","ml.t3.medium","ml.t3.xlarge","ml.trn1.2xlarge","ml.trn1.32xlarge","ml.trn1n.32xlarge","ml.trn2.48xlarge"
             break
         }
 
@@ -104960,6 +105161,7 @@ $WKS_SelectMap = @{
                "Edit-WKSStreamingProperty",
                "Edit-WKSWorkspaceAccessProperty",
                "Edit-WKSWorkspaceCreationProperty",
+               "Edit-WKSWorkspaceIamProperty",
                "Edit-WKSWorkspaceProperty",
                "Edit-WKSWorkspaceState",
                "Restart-WKSWorkspace",

@@ -1,4 +1,12 @@
-﻿### 5.0.365 (2026-12-23 19:49Z)
+﻿### 5.0.366 (2026-12-28 19:54Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.31.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Connect Service
+    * Modified cmdlet Update-CONNContact: added parameter AgentContactHandlingConfig_AfterContactWorkHandling.
+  * Amazon WorkSpaces
+    * Added cmdlet Edit-WKSWorkspaceIamProperty leveraging the ModifyWorkspaceIamProperties service API.
+  * Kiro Admin. Added cmdlets to support the service. Cmdlets for the service have the noun prefix KIROA and can be listed using the command 'Get-AWSCmdletName -Service KIROA'.
+
+### 5.0.365 (2026-12-23 19:49Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.30.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Cognito Identity Provider
     * Added cmdlet Add-CGIPManagedLoginBranding leveraging the AssociateManagedLoginBranding service API.

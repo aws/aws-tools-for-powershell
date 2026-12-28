@@ -385,9 +385,11 @@ namespace Amazon.PowerShell.Cmdlets.AGRC
         #region Parameter ClientToken
         /// <summary>
         /// <para>
-        /// <para>A unique, case-sensitive identifier to ensure that the operation completes no more
-        /// than one time. If this token matches a previous request, the service ignores the request,
-        /// but does not return an error.</para>
+        /// <para>A unique, case-sensitive identifier that you provide to ensure that the operation
+        /// completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services
+        /// CLI generate one for you. If you call the API directly, you must provide one. If you
+        /// retry a request with the same client token and the same parameters, the service returns
+        /// the original registry instead of creating a new one.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

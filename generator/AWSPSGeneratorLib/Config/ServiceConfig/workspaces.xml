@@ -455,6 +455,10 @@
             <Params />
             <TypesNotToFlatten />
         </ServiceOperation>
+        <ServiceOperation MethodName="ModifyWorkspaceIamProperties" Verb="Edit" Noun="WorkspaceIamProperty" ShouldProcessTarget="ResourceId" PipelineParameter="ResourceId" NoPipelineParameter="false">
+            <Params />
+            <TypesNotToFlatten />
+        </ServiceOperation>
         <ServiceOperation MethodName="ModifyWorkspaceProperties" Verb="Edit" Noun="WorkspaceProperty" ShouldProcessTarget="WorkspaceId" PipelineParameter="WorkspaceId" NoPipelineParameter="false" LegacyV4Pagination="true">
             <Params>
                 <Param Name="WorkspaceProperties_GlobalAccelerator_Mode" NewName="GlobalAccelerator_Mode" />
