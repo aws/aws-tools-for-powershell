@@ -490,6 +490,16 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.PropagatedHeadersEncoding
+        {
+            ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding") -Or
+            ($_ -eq "Update-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding")
+        }
+        {
+            $v = "JSON_NESTED","JSON_STRING"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.RegistryAuthorizerType
         {
             ($_ -eq "Get-BACCRegistryList/AuthorizerType") -Or
@@ -709,6 +719,7 @@ $BACC_map = @{
     "SynchronizationType_OptionalValue"=@("Update-BACCRegistryRecord")
     "TargetConfiguration_Http_Passthrough_ProtocolType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "TargetConfiguration_Http_Passthrough_StaticQueryParameterConflictResolution"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
+    "TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "TargetConfiguration_Mcp_McpServer_ListingMode"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "Truncation_Strategy"=@("New-BACCHarness","Update-BACCHarness")
     "Type"=@("Get-BACCBrowserList","Get-BACCCodeInterpreterList","New-BACCPaymentConnector","Update-BACCPaymentConnector")

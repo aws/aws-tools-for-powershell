@@ -386,11 +386,11 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
         #region Parameter EncryptionContractConfiguration_PresetSpeke20Audio
         /// <summary>
         /// <para>
-        /// <para>A collection of audio encryption presets.</para><para>Value description: </para><ul><li><para>PRESET-AUDIO-1 - Use one content key to encrypt all of the audio tracks in your stream.</para></li><li><para>PRESET-AUDIO-2 - Use one content key to encrypt all of the stereo audio tracks and
-        /// one content key to encrypt all of the multichannel audio tracks.</para></li><li><para>PRESET-AUDIO-3 - Use one content key to encrypt all of the stereo audio tracks, one
+        /// <para>A collection of audio encryption presets.</para><para>Value description: </para><ul><li><para>PRESET_AUDIO_1 – Use one content key to encrypt all of the audio tracks in your stream.</para></li><li><para>PRESET_AUDIO_2 – Use one content key to encrypt all of the stereo audio tracks and
+        /// one content key to encrypt all of the multichannel audio tracks.</para></li><li><para>PRESET_AUDIO_3 – Use one content key to encrypt all of the stereo audio tracks, one
         /// content key to encrypt all of the multichannel audio tracks with 3 to 6 channels,
         /// and one content key to encrypt all of the multichannel audio tracks with more than
-        /// 6 channels.</para></li><li><para>SHARED - Use the same content key for all of the audio and video tracks in your stream.</para></li><li><para>UNENCRYPTED - Don't encrypt any of the audio tracks in your stream.</para></li></ul>
+        /// 6 channels.</para></li><li><para>SHARED – Use the same content key for all of the audio and video tracks in your stream.</para></li><li><para>UNENCRYPTED – Don't encrypt any of the audio tracks in your stream.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -402,18 +402,18 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
         #region Parameter EncryptionContractConfiguration_PresetSpeke20Video
         /// <summary>
         /// <para>
-        /// <para>A collection of video encryption presets.</para><para>Value description: </para><ul><li><para>PRESET-VIDEO-1 - Use one content key to encrypt all of the video tracks in your stream.</para></li><li><para>PRESET-VIDEO-2 - Use one content key to encrypt all of the SD video tracks and one
-        /// content key for all HD and higher resolutions video tracks.</para></li><li><para>PRESET-VIDEO-3 - Use one content key to encrypt all of the SD video tracks, one content
-        /// key for HD video tracks and one content key for all UHD video tracks.</para></li><li><para>PRESET-VIDEO-4 - Use one content key to encrypt all of the SD video tracks, one content
+        /// <para>A collection of video encryption presets.</para><para>Value description: </para><ul><li><para>PRESET_VIDEO_1 – Use one content key to encrypt all of the video tracks in your stream.</para></li><li><para>PRESET_VIDEO_2 – Use one content key to encrypt all of the SD video tracks and one
+        /// content key for all HD and higher resolutions video tracks.</para></li><li><para>PRESET_VIDEO_3 – Use one content key to encrypt all of the SD video tracks, one content
+        /// key for HD video tracks and one content key for all UHD video tracks.</para></li><li><para>PRESET_VIDEO_4 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD video tracks, one content key for all UHD1 video tracks and one content
-        /// key for all UHD2 video tracks.</para></li><li><para>PRESET-VIDEO-5 - Use one content key to encrypt all of the SD video tracks, one content
+        /// key for all UHD2 video tracks.</para></li><li><para>PRESET_VIDEO_5 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD1 video tracks, one content key for HD2 video tracks, one content key for
-        /// all UHD1 video tracks and one content key for all UHD2 video tracks.</para></li><li><para>PRESET-VIDEO-6 - Use one content key to encrypt all of the SD video tracks, one content
+        /// all UHD1 video tracks and one content key for all UHD2 video tracks.</para></li><li><para>PRESET_VIDEO_6 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD1 video tracks, one content key for HD2 video tracks and one content key
-        /// for all UHD video tracks.</para></li><li><para>PRESET-VIDEO-7 - Use one content key to encrypt all of the SD+HD1 video tracks, one
-        /// content key for HD2 video tracks and one content key for all UHD video tracks.</para></li><li><para>PRESET-VIDEO-8 - Use one content key to encrypt all of the SD+HD1 video tracks, one
+        /// for all UHD video tracks.</para></li><li><para>PRESET_VIDEO_7 – Use one content key to encrypt all of the SD+HD1 video tracks, one
+        /// content key for HD2 video tracks and one content key for all UHD video tracks.</para></li><li><para>PRESET_VIDEO_8 – Use one content key to encrypt all of the SD+HD1 video tracks, one
         /// content key for HD2 video tracks, one content key for all UHD1 video tracks and one
-        /// content key for all UHD2 video tracks.</para></li><li><para>SHARED - Use the same content key for all of the video and audio tracks in your stream.</para></li><li><para>UNENCRYPTED - Don't encrypt any of the video tracks in your stream.</para></li></ul>
+        /// content key for all UHD2 video tracks.</para></li><li><para>SHARED – Use the same content key for all of the video and audio tracks in your stream.</para></li><li><para>UNENCRYPTED – Don't encrypt any of the video tracks in your stream.</para></li></ul>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -450,6 +450,28 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("Segment_Encryption_SpekeKeyProvider_RoleArn")]
         public System.String SpekeKeyProvider_RoleArn { get; set; }
+        #endregion
+        
+        #region Parameter Segment_TsId3Configuration_SampleAesAudioSetupInformationTag
+        /// <summary>
+        /// <para>
+        /// <para>Specifies which ID3 tag at the start of each SAMPLE-AES packed-audio segment carries
+        /// the SAMPLE-AES audio setup information (the <c>com.apple.streaming.audioDescription</c>
+        /// PRIV frame). The first ID3 tag always carries the transport stream timestamp (the
+        /// <c>com.apple.streaming.transportStreamTimestamp</c> PRIV frame). MediaPackage doesn't
+        /// change input ID3 tags that it passes through, or merge them into this tag.</para><para>The allowed values are:</para><ul><li><para><c>SEPARATE</c> – MediaPackage writes the audio setup information in its own ID3
+        /// tag, after the tag that holds the transport stream timestamp. This is the default.</para></li><li><para><c>COMBINED_WITH_TIMESTAMP</c> – MediaPackage writes the audio setup information
+        /// in the same ID3 tag as the transport stream timestamp, after it. Use this value for
+        /// players that read only the first ID3 tag of a segment.</para></li></ul><para>You can set <c>COMBINED_WITH_TIMESTAMP</c> only on origin endpoints with a <c>ContainerType</c>
+        /// of <c>TS</c> on channels with an <c>InputType</c> of <c>HLS</c>. Otherwise, the request
+        /// fails with a validation error. <c>SEPARATE</c> is accepted on any origin endpoint.</para><para>When you update this setting, segments that MediaPackage creates after the update
+        /// takes effect use the new layout.</para><para>For more information, see <a href="https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints-create.html#endpoints-segment">Segment
+        /// settings</a> in the <i>Elemental MediaPackage v2 User Guide</i>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag")]
+        public Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag Segment_TsId3Configuration_SampleAesAudioSetupInformationTag { get; set; }
         #endregion
         
         #region Parameter Scte_ScteFilter
@@ -748,6 +770,7 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
             context.Scte_ScteInSegment = this.Scte_ScteInSegment;
             context.Segment_SegmentDurationSecond = this.Segment_SegmentDurationSecond;
             context.Segment_SegmentName = this.Segment_SegmentName;
+            context.Segment_TsId3Configuration_SampleAesAudioSetupInformationTag = this.Segment_TsId3Configuration_SampleAesAudioSetupInformationTag;
             context.Segment_TsIncludeDvbSubtitle = this.Segment_TsIncludeDvbSubtitle;
             context.Segment_TsUseAudioRenditionGroup = this.Segment_TsUseAudioRenditionGroup;
             context.StartoverWindowSecond = this.StartoverWindowSecond;
@@ -890,6 +913,31 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
             if (requestSegment_segment_TsUseAudioRenditionGroup != null)
             {
                 request.Segment.TsUseAudioRenditionGroup = requestSegment_segment_TsUseAudioRenditionGroup.Value;
+                requestSegmentIsNull = false;
+            }
+            Amazon.MediaPackageV2.Model.TsId3Configuration requestSegment_segment_TsId3Configuration = null;
+            
+             // populate TsId3Configuration
+            var requestSegment_segment_TsId3ConfigurationIsNull = true;
+            requestSegment_segment_TsId3Configuration = new Amazon.MediaPackageV2.Model.TsId3Configuration();
+            Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag requestSegment_segment_TsId3Configuration_segment_TsId3Configuration_SampleAesAudioSetupInformationTag = null;
+            if (cmdletContext.Segment_TsId3Configuration_SampleAesAudioSetupInformationTag != null)
+            {
+                requestSegment_segment_TsId3Configuration_segment_TsId3Configuration_SampleAesAudioSetupInformationTag = cmdletContext.Segment_TsId3Configuration_SampleAesAudioSetupInformationTag;
+            }
+            if (requestSegment_segment_TsId3Configuration_segment_TsId3Configuration_SampleAesAudioSetupInformationTag != null)
+            {
+                requestSegment_segment_TsId3Configuration.SampleAesAudioSetupInformationTag = requestSegment_segment_TsId3Configuration_segment_TsId3Configuration_SampleAesAudioSetupInformationTag;
+                requestSegment_segment_TsId3ConfigurationIsNull = false;
+            }
+             // determine if requestSegment_segment_TsId3Configuration should be set to null
+            if (requestSegment_segment_TsId3ConfigurationIsNull)
+            {
+                requestSegment_segment_TsId3Configuration = null;
+            }
+            if (requestSegment_segment_TsId3Configuration != null)
+            {
+                request.Segment.TsId3Configuration = requestSegment_segment_TsId3Configuration;
                 requestSegmentIsNull = false;
             }
             Amazon.MediaPackageV2.Model.Scte requestSegment_segment_Scte = null;
@@ -1267,6 +1315,7 @@ namespace Amazon.PowerShell.Cmdlets.MPV2
             public Amazon.MediaPackageV2.ScteInSegments Scte_ScteInSegment { get; set; }
             public System.Int32? Segment_SegmentDurationSecond { get; set; }
             public System.String Segment_SegmentName { get; set; }
+            public Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag Segment_TsId3Configuration_SampleAesAudioSetupInformationTag { get; set; }
             public System.Boolean? Segment_TsIncludeDvbSubtitle { get; set; }
             public System.Boolean? Segment_TsUseAudioRenditionGroup { get; set; }
             public System.Int32? StartoverWindowSecond { get; set; }

@@ -170,8 +170,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap

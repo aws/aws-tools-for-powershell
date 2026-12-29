@@ -133,13 +133,16 @@ namespace Amazon.PowerShell.Cmdlets.DSQL
         /// <summary>
         /// <para>
         /// <para>The early-access features to enable for the cluster. Each feature can appear only
-        /// once. For example:</para><dl><dt>version-upgrades</dt><dd><para>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use
-        /// the Aurora DSQL console.</para></dd><dt>preview-versions</dt><dd><para>You can create the cluster on a preview major version. You must specify the preview
+        /// once. For example:</para><dl><dt>version-upgrades</dt><dd><para>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify
+        /// <c>versions</c> in <i>UpdateCluster</i> or use the Aurora DSQL console. For more information,
+        /// see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading
+        /// cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</para></dd><dt>preview-versions</dt><dd><para>You can create the cluster on a preview major version. You must specify the preview
         /// version in <c>versions</c>.</para></dd></dl><para>Both <c>version-upgrades</c> and <c>preview-versions</c> require an ephemeral cluster,
         /// so you must also specify <c>ephemeral</c>:</para><ul><li><para>To create an ephemeral cluster on a preview version, specify <c>ephemeral</c>, <c>preview-versions</c>
         /// in <c>earlyAccess</c>, and one preview version in <c>versions</c>.</para></li><li><para>To create an ephemeral cluster from a source, specify <c>ephemeral</c> and <c>version-upgrades</c>
         /// in <c>earlyAccess</c>, and omit <c>versions</c>. You can't specify <c>preview-versions</c>
-        /// together with <c>source</c>.</para></li></ul><para>You can't add or remove early-access features after you create the cluster.</para><para />
+        /// together with <c>source</c>.</para></li></ul><para>You can't add or remove early-access features after you create the cluster.</para><para>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access
+        /// features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between

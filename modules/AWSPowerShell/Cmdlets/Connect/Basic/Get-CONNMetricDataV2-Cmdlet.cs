@@ -82,16 +82,11 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <para>
         /// <para>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for
         /// the retrieval of historical metrics data. The time must be later than the start time
-        /// timestamp. It cannot be later than the current timestamp.</para>
+        /// timestamp. It cannot be later than the current timestamp. Required unless you specify
+        /// <c>SnapshotTimes</c>.</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.DateTime? EndTime { get; set; }
         #endregion
         
@@ -271,7 +266,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// Invoking resource type, Parent flows resource ID</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#average-bot-conversation-turns">Average
         /// bot conversation turns</a></para></dd><dt>AVG_CASE_RELATED_CONTACTS</dt><dd><para>Unit: Count</para><para>Required filter key: CASE_TEMPLATE_ARN</para><para>Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contacts-per-case">Average
         /// contacts per case</a></para></dd><dt>AVG_CASE_RESOLUTION_TIME</dt><dd><para>Unit: Seconds</para><para>Required filter key: CASE_TEMPLATE_ARN</para><para>Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time">Average
-        /// case resolution time</a></para></dd><dt>AVG_CONTACT_DURATION</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
+        /// case resolution time</a></para></dd><dt>AVG_CONNECTED_TO_AGENT_TIME_OBSERVED</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed">Average
+        /// connected to agent time (observed)</a></para></dd><dt>AVG_CONTACT_DURATION</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// Feature, contact/segmentAttributes/connect:Subtype, Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contact-duration">Average
         /// contact duration</a></para><note><para>Feature is a valid filter but not a valid grouping.</para></note></dd><dt>AVG_CONTACT_FIRST_RESPONSE_TIME_AGENT</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype,
         /// Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile,
@@ -412,7 +408,9 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// customer messages</a></para></dd><dt>AVG_NON_TALK_TIME</dt><dd><para>This metric is available only for contacts analyzed by Contact Lens conversational
         /// analytics.</para><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// contact/segmentAttributes/connect:Subtype, Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time">Average
-        /// non-talk time</a></para></dd><dt>AVG_QUEUE_ANSWER_TIME</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype,
+        /// non-talk time</a></para></dd><dt>AVG_PAUSE_TIME_OBSERVED</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed">Average
+        /// pause time (observed)</a></para></dd><dt>AVG_QUEUE_TIME_OBSERVED</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed">Average
+        /// queue time (observed)</a></para></dd><dt>AVG_QUEUE_ANSWER_TIME</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype,
         /// Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time">Average
         /// queue answer time</a></para><para>Valid metric level filters: <c>INITIATION_METHOD</c>, <c>FEATURE</c>, <c>DISCONNECT_REASON</c></para><note><para>Feature is a valid filter but not a valid grouping.</para></note></dd><dt>AVG_QUEUE_ANSWER_TIME_CUSTOMER_FIRST_CALLBACK</dt><dd><para>Unit: Seconds</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Feature, contact/segmentAttributes/connect:Subtype,
         /// Q in Connect, Agent Hierarchy</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time-customer-first-callback">Avg.
@@ -466,13 +464,23 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// send exclusions</a></para></dd><dt>CASES_CREATED</dt><dd><para>Unit: Count</para><para>Required filter key: CASE_TEMPLATE_ARN</para><para>Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-created">Cases
         /// created</a></para></dd><dt>CONTACTS_CREATED</dt><dd><para>Unit: Count</para><para>Valid metric filter key: <c>INITIATION_METHOD</c></para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype,
         /// Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-created">Contacts
-        /// created</a></para><note><para>Feature is a valid filter but not a valid grouping.</para></note></dd><dt>CONTACTS_HANDLED</dt><dd><para>Unit: Count</para><para>Valid metric filter key: <c>INITIATION_METHOD</c>, <c>DISCONNECT_REASON</c></para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
+        /// created</a></para><note><para>Feature is a valid filter but not a valid grouping.</para></note></dd><dt>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</dt><dd><para>Unit: Count</para><para>Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts connected to an agent at each timestamp.</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed">Contacts
+        /// connected to agent (observed)</a></para></dd><dt>CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED</dt><dd><para>Unit: Percent</para><para>Threshold: For <c>ThresholdValue</c>, enter any whole number from 1 to 604800 (inclusive),
+        /// in seconds. For <c>Comparison</c>, you can use <c>LT</c> (for "Less than") or <c>LTE</c>
+        /// (for "Less than equal").</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed">Contacts
+        /// deferred service level (observed)</a></para></dd><dt>CONTACTS_HANDLED</dt><dd><para>Unit: Count</para><para>Valid metric filter key: <c>INITIATION_METHOD</c>, <c>DISCONNECT_REASON</c></para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// Feature, contact/segmentAttributes/connect:Subtype, RoutingStepExpression, Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled">Contacts
         /// handled</a></para><note><para>Feature is a valid filter but not a valid grouping.</para></note></dd><dt>CONTACTS_HANDLED_BY_CONNECTED_TO_AGENT</dt><dd><para>Unit: Count</para><para>Valid metric filter key: <c>INITIATION_METHOD</c></para><para>Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype,
         /// Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp">Contacts
-        /// handled (connected to agent timestamp)</a></para></dd><dt>CONTACTS_HOLD_ABANDONS</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
+        /// handled (connected to agent timestamp)</a></para></dd><dt>CONTACTS_INITIATED_OBSERVED</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed">Contacts
+        /// initiated (observed)</a></para></dd><dt>CONTACTS_IN_QUEUE_OBSERVED</dt><dd><para>Unit: Count</para><para>Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts in queue at each timestamp.</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed">Contacts
+        /// in queue (observed)</a></para></dd><dt>CONTACTS_HOLD_ABANDONS</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// contact/segmentAttributes/connect:Subtype, Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect">Contacts
-        /// hold disconnect</a></para></dd><dt>CONTACTS_ON_HOLD_AGENT_DISCONNECT</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
+        /// hold disconnect</a></para></dd><dt>CONTACTS_ON_PAUSE_OBSERVED</dt><dd><para>Unit: Count</para><para>Applies to tasks only.</para><para>Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts on pause at each timestamp.</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed">Contacts
+        /// on pause (observed)</a></para></dd><dt>CONTACTS_ON_HOLD_AGENT_DISCONNECT</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-agent-disconnect">Contacts
         /// hold agent disconnect</a></para></dd><dt>CONTACTS_ON_HOLD_CUSTOMER_DISCONNECT</dt><dd><para>Unit: Count</para><para>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy,
         /// Q in Connect</para><para>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-customer-disconnect">Contacts
@@ -763,6 +771,29 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public System.String ResourceArn { get; set; }
         #endregion
         
+        #region Parameter SnapshotTime
+        /// <summary>
+        /// <para>
+        /// <para>A list of timestamps, in UNIX Epoch time format, at which to return the value of each
+        /// metric. Specify <c>SnapshotTimes</c> instead of <c>StartTime</c>, <c>EndTime</c>,
+        /// and <c>Interval</c>. The list must contain 1 to 100 timestamps. A timestamp cannot
+        /// be in the future, and the earliest timestamp must be within the last 30 days. Duplicate
+        /// timestamps are removed. The response contains one result for each timestamp, and each
+        /// result has a <c>MetricResultType</c> of <c>SNAPSHOT</c>.</para><para>The following metrics support <c>SnapshotTimes</c>: <c>CONTACTS_IN_QUEUE_OBSERVED</c>,
+        /// <c>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</c>, and <c>CONTACTS_ON_PAUSE_OBSERVED</c>.
+        /// A request that includes any other metric returns an error.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("SnapshotTimes")]
+        public System.DateTime[] SnapshotTime { get; set; }
+        #endregion
+        
         #region Parameter StartTime
         /// <summary>
         /// <para>
@@ -770,16 +801,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// for the retrieval of historical metrics data. The time must be before the end time
         /// timestamp. The start and end time depends on the <c>IntervalPeriod</c> selected. By
         /// default the time range between start and end time is 35 days. Historical metrics are
-        /// available for 3 months.</para>
+        /// available for 3 months. Required unless you specify <c>SnapshotTimes</c>.</para>
         /// </para>
         /// </summary>
-        #if !MODULAR
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
-        #else
-        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true, Mandatory = true)]
-        [System.Management.Automation.AllowNull]
-        #endif
-        [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.DateTime? StartTime { get; set; }
         #endregion
         
@@ -860,12 +885,6 @@ namespace Amazon.PowerShell.Cmdlets.CONN
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
             context.EndTime = this.EndTime;
-            #if MODULAR
-            if (this.EndTime == null && ParameterWasBound(nameof(this.EndTime)))
-            {
-                WriteWarning("You are passing $null as a value for parameter EndTime which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
-            }
-            #endif
             if (this.Filter != null)
             {
                 context.Filter = new List<Amazon.Connect.Model.FilterV2>(this.Filter);
@@ -901,13 +920,11 @@ namespace Amazon.PowerShell.Cmdlets.CONN
                 WriteWarning("You are passing $null as a value for parameter ResourceArn which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
             }
             #endif
-            context.StartTime = this.StartTime;
-            #if MODULAR
-            if (this.StartTime == null && ParameterWasBound(nameof(this.StartTime)))
+            if (this.SnapshotTime != null)
             {
-                WriteWarning("You are passing $null as a value for parameter StartTime which is marked as required. In case you believe this parameter was incorrectly marked as required, report this by opening an issue at https://github.com/aws/aws-tools-for-powershell/issues.");
+                context.SnapshotTime = new List<System.DateTime>(this.SnapshotTime);
             }
-            #endif
+            context.StartTime = this.StartTime;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -978,6 +995,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (cmdletContext.ResourceArn != null)
             {
                 request.ResourceArn = cmdletContext.ResourceArn;
+            }
+            if (cmdletContext.SnapshotTime != null)
+            {
+                request.SnapshotTimes = cmdletContext.SnapshotTime;
             }
             if (cmdletContext.StartTime != null)
             {
@@ -1071,6 +1092,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public List<Amazon.Connect.Model.MetricV2> Metric { get; set; }
             public System.String NextToken { get; set; }
             public System.String ResourceArn { get; set; }
+            public List<System.DateTime> SnapshotTime { get; set; }
             public System.DateTime? StartTime { get; set; }
             public System.Func<Amazon.Connect.Model.GetMetricDataV2Response, GetCONNMetricDataV2Cmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.MetricResults;

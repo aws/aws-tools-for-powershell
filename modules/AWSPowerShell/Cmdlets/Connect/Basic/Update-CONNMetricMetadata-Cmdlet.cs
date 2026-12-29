@@ -77,9 +77,9 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter MetricId
         /// <summary>
         /// <para>
-        /// <para>The identifier of the metric to update. Adding the <c>$SAVED</c> qualifier will update
-        /// the saved version of the metric. Adding <c>$LATEST</c> or omitting a qualifier will
-        /// update the published version.</para>
+        /// <para>The identifier of the metric to update. Add the <c>$SAVED</c> qualifier to update
+        /// the saved version of the metric. Add the <c>$LATEST</c> qualifier or omit a qualifier
+        /// to update the published version.</para>
         /// </para>
         /// </summary>
         #if !MODULAR

@@ -89,6 +89,17 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         public Amazon.Connect.BooleanComparisonType SearchCriteria_BooleanCondition_ComparisonType { get; set; }
         #endregion
         
+        #region Parameter SearchCriteria_DateTimeCondition_ComparisonType
+        /// <summary>
+        /// <para>
+        /// <para>Datetime property comparison type.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.Connect.DateTimeComparisonType")]
+        public Amazon.Connect.DateTimeComparisonType SearchCriteria_DateTimeCondition_ComparisonType { get; set; }
+        #endregion
+        
         #region Parameter SearchCriteria_StringCondition_ComparisonType
         /// <summary>
         /// <para>
@@ -108,6 +119,16 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         public System.String SearchCriteria_BooleanCondition_FieldName { get; set; }
+        #endregion
+        
+        #region Parameter SearchCriteria_DateTimeCondition_FieldName
+        /// <summary>
+        /// <para>
+        /// <para>A name of the datetime property to be searched</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SearchCriteria_DateTimeCondition_FieldName { get; set; }
         #endregion
         
         #region Parameter SearchCriteria_StringCondition_FieldName
@@ -136,6 +157,26 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #endif
         [Amazon.PowerShell.Common.AWSRequiredParameter]
         public System.String InstanceId { get; set; }
+        #endregion
+        
+        #region Parameter SearchCriteria_DateTimeCondition_MaxValue
+        /// <summary>
+        /// <para>
+        /// <para>A maximum value of the property.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SearchCriteria_DateTimeCondition_MaxValue { get; set; }
+        #endregion
+        
+        #region Parameter SearchCriteria_DateTimeCondition_MinValue
+        /// <summary>
+        /// <para>
+        /// <para>A minimum value of the property.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SearchCriteria_DateTimeCondition_MinValue { get; set; }
         #endregion
         
         #region Parameter SearchCriteria_OrCondition
@@ -311,6 +352,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             }
             context.SearchCriteria_BooleanCondition_ComparisonType = this.SearchCriteria_BooleanCondition_ComparisonType;
             context.SearchCriteria_BooleanCondition_FieldName = this.SearchCriteria_BooleanCondition_FieldName;
+            context.SearchCriteria_DateTimeCondition_ComparisonType = this.SearchCriteria_DateTimeCondition_ComparisonType;
+            context.SearchCriteria_DateTimeCondition_FieldName = this.SearchCriteria_DateTimeCondition_FieldName;
+            context.SearchCriteria_DateTimeCondition_MaxValue = this.SearchCriteria_DateTimeCondition_MaxValue;
+            context.SearchCriteria_DateTimeCondition_MinValue = this.SearchCriteria_DateTimeCondition_MinValue;
             if (this.SearchCriteria_OrCondition != null)
             {
                 context.SearchCriteria_OrCondition = new List<Amazon.Connect.Model.MetricSearchCriteria>(this.SearchCriteria_OrCondition);
@@ -460,6 +505,61 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             if (requestSearchCriteria_searchCriteria_StringCondition != null)
             {
                 request.SearchCriteria.StringCondition = requestSearchCriteria_searchCriteria_StringCondition;
+                requestSearchCriteriaIsNull = false;
+            }
+            Amazon.Connect.Model.DateTimeCondition requestSearchCriteria_searchCriteria_DateTimeCondition = null;
+            
+             // populate DateTimeCondition
+            var requestSearchCriteria_searchCriteria_DateTimeConditionIsNull = true;
+            requestSearchCriteria_searchCriteria_DateTimeCondition = new Amazon.Connect.Model.DateTimeCondition();
+            Amazon.Connect.DateTimeComparisonType requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_ComparisonType = null;
+            if (cmdletContext.SearchCriteria_DateTimeCondition_ComparisonType != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_ComparisonType = cmdletContext.SearchCriteria_DateTimeCondition_ComparisonType;
+            }
+            if (requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_ComparisonType != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition.ComparisonType = requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_ComparisonType;
+                requestSearchCriteria_searchCriteria_DateTimeConditionIsNull = false;
+            }
+            System.String requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_FieldName = null;
+            if (cmdletContext.SearchCriteria_DateTimeCondition_FieldName != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_FieldName = cmdletContext.SearchCriteria_DateTimeCondition_FieldName;
+            }
+            if (requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_FieldName != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition.FieldName = requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_FieldName;
+                requestSearchCriteria_searchCriteria_DateTimeConditionIsNull = false;
+            }
+            System.String requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MaxValue = null;
+            if (cmdletContext.SearchCriteria_DateTimeCondition_MaxValue != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MaxValue = cmdletContext.SearchCriteria_DateTimeCondition_MaxValue;
+            }
+            if (requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MaxValue != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition.MaxValue = requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MaxValue;
+                requestSearchCriteria_searchCriteria_DateTimeConditionIsNull = false;
+            }
+            System.String requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MinValue = null;
+            if (cmdletContext.SearchCriteria_DateTimeCondition_MinValue != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MinValue = cmdletContext.SearchCriteria_DateTimeCondition_MinValue;
+            }
+            if (requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MinValue != null)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition.MinValue = requestSearchCriteria_searchCriteria_DateTimeCondition_searchCriteria_DateTimeCondition_MinValue;
+                requestSearchCriteria_searchCriteria_DateTimeConditionIsNull = false;
+            }
+             // determine if requestSearchCriteria_searchCriteria_DateTimeCondition should be set to null
+            if (requestSearchCriteria_searchCriteria_DateTimeConditionIsNull)
+            {
+                requestSearchCriteria_searchCriteria_DateTimeCondition = null;
+            }
+            if (requestSearchCriteria_searchCriteria_DateTimeCondition != null)
+            {
+                request.SearchCriteria.DateTimeCondition = requestSearchCriteria_searchCriteria_DateTimeCondition;
                 requestSearchCriteriaIsNull = false;
             }
              // determine if request.SearchCriteria should be set to null
@@ -631,6 +731,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public List<Amazon.Connect.Model.MetricSearchCriteria> SearchCriteria_AndCondition { get; set; }
             public Amazon.Connect.BooleanComparisonType SearchCriteria_BooleanCondition_ComparisonType { get; set; }
             public System.String SearchCriteria_BooleanCondition_FieldName { get; set; }
+            public Amazon.Connect.DateTimeComparisonType SearchCriteria_DateTimeCondition_ComparisonType { get; set; }
+            public System.String SearchCriteria_DateTimeCondition_FieldName { get; set; }
+            public System.String SearchCriteria_DateTimeCondition_MaxValue { get; set; }
+            public System.String SearchCriteria_DateTimeCondition_MinValue { get; set; }
             public List<Amazon.Connect.Model.MetricSearchCriteria> SearchCriteria_OrCondition { get; set; }
             public Amazon.Connect.StringComparisonType SearchCriteria_StringCondition_ComparisonType { get; set; }
             public System.String SearchCriteria_StringCondition_FieldName { get; set; }

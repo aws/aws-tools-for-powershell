@@ -1,4 +1,24 @@
-﻿### 5.0.366 (2026-12-28 19:54Z)
+﻿### 5.0.367 (2026-12-29 19:52Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.32.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Aurora DSQL
+    * Modified cmdlet Update-DSQLCluster: added parameter Version.
+  * Amazon Bedrock AgentCore
+    * Modified cmdlet Complete-BACResourceTokenAuth: added parameter CompletionCode.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCGatewayTarget: added parameter TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding.
+    * Modified cmdlet Update-BACCGatewayTarget: added parameter TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding.
+  * Amazon Connect Service
+    * Modified cmdlet Get-CONNMetricDataV2: added parameter SnapshotTime.
+    * Modified cmdlet New-CONNMetric: added parameters PrimaryEventSource and RelatedEventSource.
+    * Modified cmdlet Search-CONNMetric: added parameters SearchCriteria_DateTimeCondition_ComparisonType, SearchCriteria_DateTimeCondition_FieldName, SearchCriteria_DateTimeCondition_MaxValue and SearchCriteria_DateTimeCondition_MinValue.
+    * Modified cmdlet Update-CONNMetricContent: added parameters PrimaryEventSource and RelatedEventSource.
+  * Amazon Neptune Graph
+    * Modified cmdlet Update-NEPTGGraph: added parameter ReplicaCount.
+  * AWS Elemental MediaPackage v2
+    * Modified cmdlet New-MPV2OriginEndpoint: added parameter Segment_TsId3Configuration_SampleAesAudioSetupInformationTag.
+    * Modified cmdlet Update-MPV2OriginEndpoint: added parameter Segment_TsId3Configuration_SampleAesAudioSetupInformationTag.
+
+### 5.0.366 (2026-12-28 19:54Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.31.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Connect Service
     * Modified cmdlet Update-CONNContact: added parameter AgentContactHandlingConfig_AfterContactWorkHandling.

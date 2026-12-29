@@ -140,7 +140,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_NumberCondition_FilterKeyType
         /// <summary>
         /// <para>
-        /// <para>The type of the filter key.</para>
+        /// <para>The type of the filter key. Valid values: <c>PROFICIENCY</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -150,7 +150,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_StringCondition_FilterKeyType
         /// <summary>
         /// <para>
-        /// <para>The type of the filter key.</para>
+        /// <para>The type of the filter key. Valid values: <c>PROFICIENCY</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -160,7 +160,25 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter FilterOption
         /// <summary>
         /// <para>
-        /// <para>The filters that users viewing the dashboard can change.</para><para />
+        /// <para>The filters that users viewing the dashboard can change.</para><para>Valid filter options: <c>AGENT</c> | <c>AGENT_STATUS</c> | <c>AI_AGENT_NAME</c> |
+        /// <c>AI_AGENT_TYPE</c> | <c>AI_PROMPT_TYPE</c> | <c>AI_TOOL_NAME</c> | <c>AI_USE_CASE</c>
+        /// | <c>AGENT_HIERARCHY_LEVEL_ONE</c> | <c>AGENT_HIERARCHY_LEVEL_TWO</c> | <c>AGENT_HIERARCHY_LEVEL_THREE</c>
+        /// | <c>AGENT_HIERARCHY_LEVEL_FOUR</c> | <c>AGENT_HIERARCHY_LEVEL_FIVE</c> | <c>ASSIGNED_USER</c>
+        /// | <c>BOT_ID</c> | <c>BOT_LOCALE</c> | <c>BOT_VERSION</c> | <c>CAMPAIGN</c> | <c>CAMPAIGN_DELIVERY_EVENT_TYPE</c>
+        /// | <c>CASE_STATUS</c> | <c>CASE_TEMPLATE_ARN</c> | <c>CHANNEL</c> | <c>CONTACT_CATEGORY</c>
+        /// | <c>CONTACT_STATE</c> | <c>contact/segmentAttributes/connect:Subtype</c> | <c>contact/segmentAttributes/connect:ValidationTestType</c>
+        /// | <c>contact/segmentAttributes/connect:WorkloadType</c> | <c>CURRENT_ACTIVE_SLOTS</c>
+        /// | <c>CURRENT_AGENT_ADHERENCE_STATUS</c> | <c>CURRENT_AGENT_SCHEDULED_ACTIVITY</c>
+        /// | <c>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</c> | <c>CURRENT_AGENT_SCHEDULE_ADHERENCE</c>
+        /// | <c>CURRENT_SLOTS_ACTIVE</c> | <c>DELIVERY_DISPOSITION</c> | <c>EMAIL_ADDRESS</c>
+        /// | <c>EVALUATED_PARTICIPANT_ID</c> | <c>EVALUATED_PARTICIPANT_TYPE</c> | <c>EVALUATION_FORM</c>
+        /// | <c>EVALUATION_QUESTION</c> | <c>EVALUATION_SECTION</c> | <c>EVALUATION_SOURCE</c>
+        /// | <c>EVALUATOR_ID</c> | <c>FLOW_TYPE</c> | <c>FLOWS_MODULE_RESOURCE_ID</c> | <c>FLOWS_RESOURCE_ID</c>
+        /// | <c>INITIATING_FLOW</c> | <c>LAST_UPDATED_USER</c> | <c>LIFETIME_VALUE</c> | <c>PERFORMED_BY_USER_ARN</c>
+        /// | <c>PROFICIENCY</c> | <c>Q_CONNECT_ENABLED</c> | <c>QUEUE</c> | <c>REPEAT_CALLER</c>
+        /// | <c>ROUTING_PROFILE</c> | <c>ROUTING_STEP_EXPRESSION</c> | <c>SLA_NAME</c> | <c>SLA_STATUS</c>
+        /// | <c>TELEPHONE_NUMBER</c> | <c>TEST_CASE</c> | <c>TEST_CASE_EXECUTION_RESULT</c> |
+        /// </para><para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
         /// was changed to improve performance and allow the SDK and caller to distinguish between
@@ -194,7 +212,7 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_BooleanCondition_Key
         /// <summary>
         /// <para>
-        /// <para>The filter key.</para>
+        /// <para>The filter key. Valid values: <c>Q_CONNECT_ENABLED</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -204,7 +222,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_NumberCondition_Key
         /// <summary>
         /// <para>
-        /// <para>The filter key.</para>
+        /// <para>The filter key. Valid values are a predefined attribute key, followed by a double
+        /// colon and a value. An example is <c>Language::English</c>.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -214,7 +233,23 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_StringCondition_Key
         /// <summary>
         /// <para>
-        /// <para>The filter key.</para>
+        /// <para>The filter key.</para><para>Valid filter keys: <c>AGENT</c> | <c>AGENT_STATUS</c> | <c>AI_AGENT_NAME</c> | <c>AI_AGENT_TYPE</c>
+        /// | <c>AI_PROMPT_TYPE</c> | <c>AI_TOOL_NAME</c> | <c>AI_USE_CASE</c> | <c>AGENT_HIERARCHY_LEVEL_ONE</c>
+        /// | <c>AGENT_HIERARCHY_LEVEL_TWO</c> | <c>AGENT_HIERARCHY_LEVEL_THREE</c> | <c>AGENT_HIERARCHY_LEVEL_FOUR</c>
+        /// | <c>AGENT_HIERARCHY_LEVEL_FIVE</c> | <c>ASSIGNED_USER</c> | <c>BOT_ID</c> | <c>BOT_LOCALE</c>
+        /// | <c>BOT_VERSION</c> | <c>CAMPAIGN</c> | <c>CAMPAIGN_DELIVERY_EVENT_TYPE</c> | <c>CASE_STATUS</c>
+        /// | <c>CASE_TEMPLATE_ARN</c> | <c>CHANNEL</c> | <c>CONTACT_CATEGORY</c> | <c>CONTACT_STATE</c>
+        /// | <c>contact/segmentAttributes/connect:Subtype</c> | <c>contact/segmentAttributes/connect:ValidationTestType</c>
+        /// | <c>contact/segmentAttributes/connect:WorkloadType</c> | <c>CURRENT_AGENT_ADHERENCE_STATUS</c>
+        /// | <c>CURRENT_AGENT_SCHEDULED_ACTIVITY</c> | <c>DELIVERY_DISPOSITION</c> | <c>EMAIL_ADDRESS</c>
+        /// | <c>EVALUATED_PARTICIPANT_ID</c> | <c>EVALUATED_PARTICIPANT_TYPE</c> | <c>EVALUATION_FORM</c>
+        /// | <c>EVALUATION_QUESTION</c> | <c>EVALUATION_SECTION</c> | <c>EVALUATION_SOURCE</c>
+        /// | <c>EVALUATOR_ID</c> | <c>FLOW_TYPE</c> | <c>FLOWS_MODULE_RESOURCE_ID</c> | <c>FLOWS_RESOURCE_ID</c>
+        /// | <c>INITIATING_FLOW</c> | <c>LAST_UPDATED_USER</c> | <c>LIFETIME_VALUE</c> | <c>PERFORMED_BY_USER_ARN</c>
+        /// | <c>QUEUE</c> | <c>REPEAT_CALLER</c> | <c>ROUTING_PROFILE</c> | <c>ROUTING_STEP_EXPRESSION</c>
+        /// | <c>SLA_NAME</c> | <c>SLA_STATUS</c> | <c>TELEPHONE_NUMBER</c> | <c>TEST_CASE</c>
+        /// | <c>TEST_CASE_EXECUTION_RESULT</c> | </para><para> Other valid values include user defined predefined attribute keys that have been
+        /// enabled to be used for analytics.</para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -224,7 +259,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_MetricCondition_MetricAlias
         /// <summary>
         /// <para>
-        /// <para>The alias of the metric.</para>
+        /// <para>The alias of the metric.</para><para> Valid metrics for filtering include: <c>CURRENT_ACTIVE_SLOTS</c> | <c>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</c>
+        /// | <c>CURRENT_AGENT_SCHEDULE_ADHERENCE</c> | <c>CURRENT_SLOTS_ACTIVE</c>. </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
@@ -278,7 +314,10 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         #region Parameter Filters_TagCondition_ResourceType
         /// <summary>
         /// <para>
-        /// <para>The resource type that the tags belong to.</para>
+        /// <para>The resource type that the tags belong to.</para><para>Valid resource types: <c>AGENT</c> | <c>CONTACT_CATEGORY</c> | <c>EVALUATION_FORM</c>
+        /// | <c>EVALUATOR_ID</c> | <c>FLOWS_RESOURCE_ID</c> | <c>FLOWS_MODULE_RESOURCE_ID</c>
+        /// | <c>INITIATING_FLOW</c> | <c>QUEUE</c> | <c>ROUTING_PROFILE</c> | <c>TEST_CASE</c>
+        /// | </para>
         /// </para>
         /// </summary>
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]

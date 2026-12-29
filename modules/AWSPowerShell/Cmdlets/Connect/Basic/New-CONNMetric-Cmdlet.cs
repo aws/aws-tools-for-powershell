@@ -50,7 +50,9 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         /// <summary>
         /// <para>
         /// <para>The formula expression that defines how the metric is calculated. Uses component aliases
-        /// (for example, <c>100 * SUM(M1) / SUM(M2)</c>).</para>
+        /// (for example, <c>100 * SUM(M1) / SUM(M2)</c>).</para><para>When the metric has <c>RelatedEventSources</c>, the formula must follow these rules:</para><ul><li><para>Wrap every component in a statistic, for example <c>SUM(M1)</c>.</para></li><li><para>Use every declared component.</para></li><li><para>Comparisons aren't allowed inside a statistic.</para></li><li><para><c>COUNT</c> and <c>DISTINCT_COUNT</c> take exactly one component.</para></li><li><para>A statistic applies to a component or an arithmetic expression of components. Don't
+        /// wrap a single component in extra parentheses, for example use <c>SUM(M1)</c>, not
+        /// <c>SUM((M1))</c>.</para></li></ul>
         /// </para>
         /// </summary>
         #if !MODULAR
@@ -143,6 +145,42 @@ namespace Amazon.PowerShell.Cmdlets.CONN
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [AWSConstantClassSource("Amazon.Connect.TrendIndicator")]
         public Amazon.Connect.TrendIndicator PositiveTrendIndicator { get; set; }
+        #endregion
+        
+        #region Parameter PrimaryEventSource
+        /// <summary>
+        /// <para>
+        /// <para>The event source whose rows the metric computes values for. Valid values: <c>contact_record</c>,
+        /// <c>contact_evaluation_record</c>, and <c>contact_flow_events</c>. You must provide
+        /// it if <c>RelatedEventSources</c> is non-empty, and you can't provide it otherwise.
+        /// If you omit it, Amazon Connect infers the primary event source from the first calculation
+        /// component.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String PrimaryEventSource { get; set; }
+        #endregion
+        
+        #region Parameter RelatedEventSource
+        /// <summary>
+        /// <para>
+        /// <para>The related event sources that the metric joins onto its primary event source. Each
+        /// related event source adds data to the metric. Calculation components and metric filters
+        /// refer to that data with the related event source's <c>Alias</c> as a prefix. A metric
+        /// can use at most three related event sources, and each related event source can be
+        /// at most two relationships away from the primary event source. If you omit this field,
+        /// the metric uses only its primary event source. When you provide related event sources,
+        /// each calculation component must name its metric with <c>MetricName</c>, not <c>MetricId</c>.</para><para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("RelatedEventSources")]
+        public Amazon.Connect.Model.RelatedEventSource[] RelatedEventSource { get; set; }
         #endregion
         
         #region Parameter Status
@@ -289,6 +327,11 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             }
             #endif
             context.PositiveTrendIndicator = this.PositiveTrendIndicator;
+            context.PrimaryEventSource = this.PrimaryEventSource;
+            if (this.RelatedEventSource != null)
+            {
+                context.RelatedEventSource = new List<Amazon.Connect.Model.RelatedEventSource>(this.RelatedEventSource);
+            }
             context.Status = this.Status;
             if (this.Tag != null)
             {
@@ -370,6 +413,14 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             {
                 request.PositiveTrendIndicator = cmdletContext.PositiveTrendIndicator;
             }
+            if (cmdletContext.PrimaryEventSource != null)
+            {
+                request.PrimaryEventSource = cmdletContext.PrimaryEventSource;
+            }
+            if (cmdletContext.RelatedEventSource != null)
+            {
+                request.RelatedEventSources = cmdletContext.RelatedEventSource;
+            }
             if (cmdletContext.Status != null)
             {
                 request.Status = cmdletContext.Status;
@@ -444,6 +495,8 @@ namespace Amazon.PowerShell.Cmdlets.CONN
             public List<Amazon.Connect.Model.CalculationComponent> MetricCalculation_CalculationComponent { get; set; }
             public System.String Name { get; set; }
             public Amazon.Connect.TrendIndicator PositiveTrendIndicator { get; set; }
+            public System.String PrimaryEventSource { get; set; }
+            public List<Amazon.Connect.Model.RelatedEventSource> RelatedEventSource { get; set; }
             public Amazon.Connect.MetricStatus Status { get; set; }
             public Dictionary<System.String, System.String> Tag { get; set; }
             public Amazon.Connect.MetricUnit Unit { get; set; }

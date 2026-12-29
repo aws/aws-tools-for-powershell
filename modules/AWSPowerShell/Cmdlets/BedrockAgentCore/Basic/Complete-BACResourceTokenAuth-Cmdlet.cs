@@ -45,6 +45,21 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter CompletionCode
+        /// <summary>
+        /// <para>
+        /// <para>The single-use code issued for this authorization session. AgentCore Identity appends
+        /// this code to the authorization redirect as the <c>completion_code</c> query parameter.
+        /// Read the value from the redirect that your application endpoint received, and pass
+        /// that value through unchanged.</para><para>Treat the completion code as a secret for your session, because any system that has
+        /// the code can complete that session. Don't write the code to logs, metrics, or error
+        /// messages. Don't store the code. Don't reuse a code for another session.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String CompletionCode { get; set; }
+        #endregion
+        
         #region Parameter SessionUri
         /// <summary>
         /// <para>
@@ -130,6 +145,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
                 context.Select = CreateSelectDelegate<Amazon.BedrockAgentCore.Model.CompleteResourceTokenAuthResponse, CompleteBACResourceTokenAuthCmdlet>(Select) ??
                     throw new System.ArgumentException("Invalid value for -Select parameter.", nameof(this.Select));
             }
+            context.CompletionCode = this.CompletionCode;
             context.SessionUri = this.SessionUri;
             #if MODULAR
             if (this.SessionUri == null && ParameterWasBound(nameof(this.SessionUri)))
@@ -155,6 +171,10 @@ namespace Amazon.PowerShell.Cmdlets.BAC
             // create request
             var request = new Amazon.BedrockAgentCore.Model.CompleteResourceTokenAuthRequest();
             
+            if (cmdletContext.CompletionCode != null)
+            {
+                request.CompletionCode = cmdletContext.CompletionCode;
+            }
             if (cmdletContext.SessionUri != null)
             {
                 request.SessionUri = cmdletContext.SessionUri;
@@ -243,6 +263,7 @@ namespace Amazon.PowerShell.Cmdlets.BAC
         
         internal partial class CmdletContext : ExecutorContext
         {
+            public System.String CompletionCode { get; set; }
             public System.String SessionUri { get; set; }
             public System.String UserIdentifier_UserId { get; set; }
             public System.String UserIdentifier_UserToken { get; set; }

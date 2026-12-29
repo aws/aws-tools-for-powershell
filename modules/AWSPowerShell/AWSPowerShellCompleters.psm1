@@ -11444,6 +11444,16 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.PropagatedHeadersEncoding
+        {
+            ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding") -Or
+            ($_ -eq "Update-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding")
+        }
+        {
+            $v = "JSON_NESTED","JSON_STRING"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.RegistryAuthorizerType
         {
             ($_ -eq "Get-BACCRegistryList/AuthorizerType") -Or
@@ -11663,6 +11673,7 @@ $BACC_map = @{
     "SynchronizationType_OptionalValue"=@("Update-BACCRegistryRecord")
     "TargetConfiguration_Http_Passthrough_ProtocolType"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "TargetConfiguration_Http_Passthrough_StaticQueryParameterConflictResolution"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
+    "TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "TargetConfiguration_Mcp_McpServer_ListingMode"=@("New-BACCGatewayTarget","Update-BACCGatewayTarget")
     "Truncation_Strategy"=@("New-BACCHarness","Update-BACCHarness")
     "Type"=@("Get-BACCBrowserList","Get-BACCCodeInterpreterList","New-BACCPaymentConnector","Update-BACCPaymentConnector")
@@ -17726,8 +17737,8 @@ $CFN_SelectMap = @{
                "Update-CFNStackSet",
                "Update-CFNTerminationProtection",
                "Test-CFNTemplate",
-               "Test-CFNStack",
-               "Wait-CFNStack")
+               "Wait-CFNStack",
+               "Test-CFNStack")
 }
 
 _awsArgumentCompleterRegistration $CFN_SelectCompleters $CFN_SelectMap
@@ -18431,8 +18442,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedCookie",
-               "New-CFSignedUrl")
+               "New-CFSignedUrl",
+               "New-CFSignedCookie")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18892,9 +18903,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Search-CSDDocument",
-               "Get-CSDSuggestion",
-               "Write-CSDDocument")
+    "Select"=@("Get-CSDSuggestion",
+               "Write-CSDDocument",
+               "Search-CSDDocument")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -24840,7 +24851,8 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNContactEvaluation/DateTimeCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_DateTimeCondition_ComparisonType") -Or
-            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType")
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNMetric/SearchCriteria_DateTimeCondition_ComparisonType")
         }
         {
             $v = "EQUAL_TO","GREATER_THAN","GREATER_THAN_OR_EQUAL_TO","LESS_THAN","LESS_THAN_OR_EQUAL_TO","RANGE"
@@ -25665,7 +25677,7 @@ $CONN_map = @{
     "SearchableContactAttributes_MatchType"=@("Search-CONNContact")
     "SearchableSegmentAttributes_MatchType"=@("Search-CONNContact")
     "SearchCriteria_BooleanCondition_ComparisonType"=@("Search-CONNMetric")
-    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget")
+    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric")
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")
@@ -34831,12 +34843,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
-               "ConvertTo-DDBItem",
+               "Add-DDBIndexSchema",
+               "New-DDBTable",
                "ConvertFrom-DDBItem",
                "Add-DDBKeySchema",
-               "Add-DDBIndexSchema",
                "New-DDBTableSchema",
-               "New-DDBTable")
+               "ConvertTo-DDBItem")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -46053,8 +46065,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Read-GLCJobOutput",
-               "Write-GLCArchive")
+               "Write-GLCArchive",
+               "Read-GLCJobOutput")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -63969,6 +63981,16 @@ $MPV2_Completers = {
             break
         }
 
+        # Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag
+        {
+            ($_ -eq "New-MPV2OriginEndpoint/Segment_TsId3Configuration_SampleAesAudioSetupInformationTag") -Or
+            ($_ -eq "Update-MPV2OriginEndpoint/Segment_TsId3Configuration_SampleAesAudioSetupInformationTag")
+        }
+        {
+            $v = "COMBINED_WITH_TIMESTAMP","SEPARATE"
+            break
+        }
+
         # Amazon.MediaPackageV2.ScteInSegments
         {
             ($_ -eq "New-MPV2OriginEndpoint/Scte_ScteInSegment") -Or
@@ -64040,6 +64062,7 @@ $MPV2_map = @{
     "Segment_Encryption_SpekeKeyProvider_ContentKeyPeriodConfiguration_ContentKeyPeriodTiming"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Segment_Encryption_SpekeKeyProvider_SpekeVersion"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Segment_OutputTimestampMode"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
+    "Segment_TsId3Configuration_SampleAesAudioSetupInformationTag"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Status"=@("Get-MPV2HarvestJobList")
     "StreamNameOutputMode"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "UriSeparator"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
@@ -87499,18 +87522,18 @@ $S3_SelectMap = @{
                "Update-S3BucketMetadataJournalTableConfiguration",
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
-               "Get-S3PreSignedURL",
-               "Copy-S3Object",
+               "Remove-S3Bucket",
+               "Test-S3Bucket",
+               "Remove-S3Object",
                "Write-S3Object",
                "Read-S3Object",
-               "Test-S3Bucket",
-               "Remove-S3Bucket",
+               "Get-S3PreSignedURL",
                "Dismount-S3PSDrive",
                "Get-S3MultipartUpload",
-               "Remove-S3Object",
+               "Remove-S3MultipartUpload",
                "Mount-S3PSDrive",
-               "New-S3Bucket",
-               "Remove-S3MultipartUpload")
+               "Copy-S3Object",
+               "New-S3Bucket")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -98280,8 +98303,8 @@ $STS_SelectMap = @{
                "Get-STSTrustBundle",
                "Get-STSWebIdentityToken",
                "New-STSWorkloadIdentityContext",
-               "Use-STSWebIdentityRole",
-               "Use-STSRoleWithSAML")
+               "Use-STSRoleWithSAML",
+               "Use-STSWebIdentityRole")
 }
 
 _awsArgumentCompleterRegistration $STS_SelectCompleters $STS_SelectMap
@@ -105340,44 +105363,6 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -105417,3 +105402,41 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

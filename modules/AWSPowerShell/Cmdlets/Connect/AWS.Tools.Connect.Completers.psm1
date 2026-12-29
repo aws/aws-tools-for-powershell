@@ -424,7 +424,8 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNContactEvaluation/DateTimeCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNEvaluationForm/DateTimeCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNAnalyticsDashboard/SearchCriteria_DateTimeCondition_ComparisonType") -Or
-            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType")
+            ($_ -eq "Search-CONNAnalyticsWidget/SearchCriteria_DateTimeCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNMetric/SearchCriteria_DateTimeCondition_ComparisonType")
         }
         {
             $v = "EQUAL_TO","GREATER_THAN","GREATER_THAN_OR_EQUAL_TO","LESS_THAN","LESS_THAN_OR_EQUAL_TO","RANGE"
@@ -1249,7 +1250,7 @@ $CONN_map = @{
     "SearchableContactAttributes_MatchType"=@("Search-CONNContact")
     "SearchableSegmentAttributes_MatchType"=@("Search-CONNContact")
     "SearchCriteria_BooleanCondition_ComparisonType"=@("Search-CONNMetric")
-    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget")
+    "SearchCriteria_DateTimeCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric")
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")

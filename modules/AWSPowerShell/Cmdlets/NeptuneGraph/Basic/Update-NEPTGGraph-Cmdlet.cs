@@ -104,6 +104,18 @@ namespace Amazon.PowerShell.Cmdlets.NEPTG
         public System.Boolean? PublicConnectivity { get; set; }
         #endregion
         
+        #region Parameter ReplicaCount
+        /// <summary>
+        /// <para>
+        /// <para>The number of replicas to run for the graph in other Availability Zones. For example,
+        /// set this to <c>2</c> to run two replicas alongside the primary.</para><important><para>Additional charges equivalent to the m-NCUs selected for the graph apply for each
+        /// replica.</para></important>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.Int32? ReplicaCount { get; set; }
+        #endregion
+        
         #region Parameter ProvisionedMemory
         /// <summary>
         /// <para>
@@ -174,6 +186,7 @@ namespace Amazon.PowerShell.Cmdlets.NEPTG
             #endif
             context.ProvisionedMemory = this.ProvisionedMemory;
             context.PublicConnectivity = this.PublicConnectivity;
+            context.ReplicaCount = this.ReplicaCount;
             
             // allow further manipulation of loaded context prior to processing
             PostExecutionContextLoad(context);
@@ -265,6 +278,10 @@ namespace Amazon.PowerShell.Cmdlets.NEPTG
             {
                 request.PublicConnectivity = cmdletContext.PublicConnectivity.Value;
             }
+            if (cmdletContext.ReplicaCount != null)
+            {
+                request.ReplicaCount = cmdletContext.ReplicaCount.Value;
+            }
             
             CmdletOutput output;
             
@@ -327,6 +344,7 @@ namespace Amazon.PowerShell.Cmdlets.NEPTG
             [System.ObsoleteAttribute]
             public System.Int32? ProvisionedMemory { get; set; }
             public System.Boolean? PublicConnectivity { get; set; }
+            public System.Int32? ReplicaCount { get; set; }
             public System.Func<Amazon.NeptuneGraph.Model.UpdateGraphResponse, UpdateNEPTGGraphCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response;
         }

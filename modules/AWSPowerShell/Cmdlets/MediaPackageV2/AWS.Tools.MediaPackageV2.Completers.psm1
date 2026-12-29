@@ -171,6 +171,16 @@ $MPV2_Completers = {
             break
         }
 
+        # Amazon.MediaPackageV2.SampleAesAudioSetupInformationTag
+        {
+            ($_ -eq "New-MPV2OriginEndpoint/Segment_TsId3Configuration_SampleAesAudioSetupInformationTag") -Or
+            ($_ -eq "Update-MPV2OriginEndpoint/Segment_TsId3Configuration_SampleAesAudioSetupInformationTag")
+        }
+        {
+            $v = "COMBINED_WITH_TIMESTAMP","SEPARATE"
+            break
+        }
+
         # Amazon.MediaPackageV2.ScteInSegments
         {
             ($_ -eq "New-MPV2OriginEndpoint/Scte_ScteInSegment") -Or
@@ -242,6 +252,7 @@ $MPV2_map = @{
     "Segment_Encryption_SpekeKeyProvider_ContentKeyPeriodConfiguration_ContentKeyPeriodTiming"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Segment_Encryption_SpekeKeyProvider_SpekeVersion"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Segment_OutputTimestampMode"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
+    "Segment_TsId3Configuration_SampleAesAudioSetupInformationTag"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "Status"=@("Get-MPV2HarvestJobList")
     "StreamNameOutputMode"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
     "UriSeparator"=@("New-MPV2OriginEndpoint","Update-MPV2OriginEndpoint")
