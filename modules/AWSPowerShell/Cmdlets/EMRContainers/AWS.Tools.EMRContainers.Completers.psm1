@@ -82,6 +82,7 @@ $EMRC_Completers = {
     {
         # Amazon.EMRContainers.AllowAWSToRetainLogs
         {
+            ($_ -eq "New-EMRCJobTemplate/JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog") -Or
             ($_ -eq "New-EMRCManagedEndpoint/ManagedLogs_AllowAWSToRetainLog") -Or
             ($_ -eq "Start-EMRCJobRun/ManagedLogs_AllowAWSToRetainLog")
         }
@@ -129,6 +130,7 @@ $EMRC_Completers = {
 $EMRC_map = @{
     "ContainerProvider_Type"=@("New-EMRCSecurityConfiguration","New-EMRCVirtualCluster")
     "ContainerProviderType"=@("Get-EMRCVirtualClusterList")
+    "JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog"=@("New-EMRCJobTemplate")
     "ManagedLogs_AllowAWSToRetainLog"=@("New-EMRCManagedEndpoint","Start-EMRCJobRun")
     "MonitoringConfiguration_PersistentAppUI"=@("New-EMRCManagedEndpoint","Start-EMRCJobRun")
     "TlsCertificateConfiguration_CertificateProviderType"=@("New-EMRCSecurityConfiguration")

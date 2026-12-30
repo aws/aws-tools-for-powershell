@@ -11444,6 +11444,22 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.PromptCachingMode
+        {
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode")
+        }
+        {
+            $v = "DISABLED","MODEL_DEFAULT","SERVICE_MANAGED"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.PropagatedHeadersEncoding
         {
             ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding") -Or
@@ -11626,6 +11642,10 @@ $BACC_map = @{
     "EncryptionConfiguration_Mode"=@("Update-BACCAgentInsightStore")
     "EnforcementMode"=@("New-BACCPolicy","Update-BACCPolicy")
     "Environment_AgentCoreRuntimeEnvironment_NetworkConfiguration_NetworkMode"=@("New-BACCHarness","Update-BACCHarness")
+    "EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
     "ExceptionLevel"=@("New-BACCGateway","Update-BACCGateway")
     "ExecutionStatus"=@("Update-BACCOnlineEvaluationConfig")
     "IncludedData"=@("Get-BACCEvaluator")
@@ -18442,8 +18462,8 @@ $CF_SelectMap = @{
                "Update-CFTrustStore",
                "Update-CFVpcOrigin",
                "Test-CFDnsConfiguration",
-               "New-CFSignedUrl",
-               "New-CFSignedCookie")
+               "New-CFSignedCookie",
+               "New-CFSignedUrl")
 }
 
 _awsArgumentCompleterRegistration $CF_SelectCompleters $CF_SelectMap
@@ -18903,9 +18923,9 @@ $CSD_SelectCompleters = {
 }
 
 $CSD_SelectMap = @{
-    "Select"=@("Get-CSDSuggestion",
-               "Write-CSDDocument",
-               "Search-CSDDocument")
+    "Select"=@("Write-CSDDocument",
+               "Search-CSDDocument",
+               "Get-CSDSuggestion")
 }
 
 _awsArgumentCompleterRegistration $CSD_SelectCompleters $CSD_SelectMap
@@ -25394,6 +25414,7 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNMetric/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNNotification/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNRule/SearchCriteria_StringCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNTaskTemplate/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNTestCase/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNAgentStatus/StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNContactEvaluation/StringCondition_ComparisonType") -Or
@@ -25419,7 +25440,7 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNResourceTag/TagSearchCondition_TagValueComparisonType")
         }
         {
-            $v = "CONTAINS","EXACT","STARTS_WITH"
+            $v = "CONTAINS","EXACT","RELEVANCE","STARTS_WITH"
             break
         }
 
@@ -25681,7 +25702,7 @@ $CONN_map = @{
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")
-    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
+    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTaskTemplate","Search-CONNTestCase")
     "SearchCriteria_TypeCondition"=@("Search-CONNContactFlow")
     "SearchCriteria_ViewStatusCondition"=@("Search-CONNView")
     "SearchCriteria_ViewTypeCondition"=@("Search-CONNView")
@@ -26082,6 +26103,7 @@ $CONN_SelectMap = @{
                "Search-CONNRoutingProfile",
                "Search-CONNRule",
                "Search-CONNSecurityProfile",
+               "Search-CONNTaskTemplate",
                "Search-CONNTestCase",
                "Search-CONNUserHierarchyGroup",
                "Search-CONNUser",
@@ -34843,12 +34865,12 @@ $DDB_SelectMap = @{
                "Update-DDBTable",
                "Update-DDBTableReplicaAutoScaling",
                "Update-DDBTimeToLive",
+               "ConvertTo-DDBItem",
                "Add-DDBIndexSchema",
-               "New-DDBTable",
-               "ConvertFrom-DDBItem",
-               "Add-DDBKeySchema",
                "New-DDBTableSchema",
-               "ConvertTo-DDBItem")
+               "New-DDBTable",
+               "Add-DDBKeySchema",
+               "ConvertFrom-DDBItem")
 }
 
 _awsArgumentCompleterRegistration $DDB_SelectCompleters $DDB_SelectMap
@@ -41160,6 +41182,7 @@ $EMRC_Completers = {
     {
         # Amazon.EMRContainers.AllowAWSToRetainLogs
         {
+            ($_ -eq "New-EMRCJobTemplate/JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog") -Or
             ($_ -eq "New-EMRCManagedEndpoint/ManagedLogs_AllowAWSToRetainLog") -Or
             ($_ -eq "Start-EMRCJobRun/ManagedLogs_AllowAWSToRetainLog")
         }
@@ -41207,6 +41230,7 @@ $EMRC_Completers = {
 $EMRC_map = @{
     "ContainerProvider_Type"=@("New-EMRCSecurityConfiguration","New-EMRCVirtualCluster")
     "ContainerProviderType"=@("Get-EMRCVirtualClusterList")
+    "JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog"=@("New-EMRCJobTemplate")
     "ManagedLogs_AllowAWSToRetainLog"=@("New-EMRCManagedEndpoint","Start-EMRCJobRun")
     "MonitoringConfiguration_PersistentAppUI"=@("New-EMRCManagedEndpoint","Start-EMRCJobRun")
     "TlsCertificateConfiguration_CertificateProviderType"=@("New-EMRCSecurityConfiguration")
@@ -46065,8 +46089,8 @@ $GLC_SelectMap = @{
                "Set-GLCDataRetrievalPolicy",
                "Set-GLCVaultAccessPolicy",
                "Set-GLCVaultNotification",
-               "Write-GLCArchive",
-               "Read-GLCJobOutput")
+               "Read-GLCJobOutput",
+               "Write-GLCArchive")
 }
 
 _awsArgumentCompleterRegistration $GLC_SelectCompleters $GLC_SelectMap
@@ -87523,17 +87547,17 @@ $S3_SelectMap = @{
                "Update-S3ObjectEncryption",
                "Write-S3GetObjectResponse",
                "Remove-S3Bucket",
-               "Test-S3Bucket",
-               "Remove-S3Object",
-               "Write-S3Object",
                "Read-S3Object",
+               "Test-S3Bucket",
                "Get-S3PreSignedURL",
+               "Write-S3Object",
+               "Mount-S3PSDrive",
+               "New-S3Bucket",
+               "Copy-S3Object",
                "Dismount-S3PSDrive",
                "Get-S3MultipartUpload",
-               "Remove-S3MultipartUpload",
-               "Mount-S3PSDrive",
-               "Copy-S3Object",
-               "New-S3Bucket")
+               "Remove-S3Object",
+               "Remove-S3MultipartUpload")
 }
 
 _awsArgumentCompleterRegistration $S3_SelectCompleters $S3_SelectMap
@@ -90062,6 +90086,7 @@ $SM_Completers = {
 
         # Amazon.SageMaker.IncludedData
         {
+            ($_ -eq "Get-SMHubContent/IncludedData") -Or
             ($_ -eq "Get-SMModelCard/IncludedData") -Or
             ($_ -eq "Get-SMModelPackage/IncludedData")
         }
@@ -91416,7 +91441,7 @@ $SM_map = @{
     "IamPolicyConstraints_SourceIp"=@("New-SMWorkteam","Update-SMWorkteam")
     "IamPolicyConstraints_VpcSourceIp"=@("New-SMWorkteam","Update-SMWorkteam")
     "IdleSettings_LifecycleManagement"=@("New-SMDomain","Update-SMDomain")
-    "IncludedData"=@("Get-SMModelCard","Get-SMModelPackage")
+    "IncludedData"=@("Get-SMHubContent","Get-SMModelCard","Get-SMModelPackage")
     "InferenceExecutionConfig_Mode"=@("New-SMModel")
     "InferenceSpecification_Framework"=@("New-SMAIRecommendationJob")
     "InputConfig_Framework"=@("New-SMCompilationJob")
@@ -105363,6 +105388,44 @@ $XR_SelectMap = @{
 _awsArgumentCompleterRegistration $XR_SelectCompleters $XR_SelectMap
 
 
+$AWS_EC2ImageByNameCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
+
+	$keys |
+	Sort-Object -Descending |
+	Where-Object { $_ -like "$wordToComplete*" } |
+	ForEach-Object {
+		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
+	}
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
+
+# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
+# in the service model rather than an enum type, which means by default we cannot auto-generate
+# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
+# and so don't have this problem.
+$AWS_EC2ImageAttributeCompleter = {
+	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
+
+    switch ($("$commandName/$parameterName"))
+    {
+        # Taken from Amazon.EC2.ImageAttributeName
+        "Edit-EC2ImageAttribute/Attribute"
+        {
+            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
+            break
+        }
+    }
+
+    $v |
+    Where-Object { $_ -like "$wordToComplete*" } |
+    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
+}
+
+_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }
 $AWS_RegionCompleter = {
 	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
 
@@ -105402,41 +105465,3 @@ $AWS_ProfileNameCompleter = {
 }
 
 _awsArgumentCompleterRegistration $AWS_ProfileNameCompleter @{ "ProfileName"=@() }
-$AWS_EC2ImageByNameCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-	$keys = [Amazon.EC2.Util.ImageUtilities]::ImageKeys
-
-	$keys |
-	Sort-Object -Descending |
-	Where-Object { $_ -like "$wordToComplete*" } |
-	ForEach-Object {
-		New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_
-	}
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageByNameCompleter @{ "Name"=@("Get-EC2ImageByName") }
-
-# The attribute name parameter for EC2 apis such as ModifyImageAttribute is modeled as a string
-# in the service model rather than an enum type, which means by default we cannot auto-generate
-# an argument completer. Api's use as DescribeImageAttribute do use an enum type (ImageAttributeName)
-# and so don't have this problem.
-$AWS_EC2ImageAttributeCompleter = {
-	param ($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameter)
-
-    switch ($("$commandName/$parameterName"))
-    {
-        # Taken from Amazon.EC2.ImageAttributeName
-        "Edit-EC2ImageAttribute/Attribute"
-        {
-            $v = "description","kernel","ramdisk","launchPermission","productCodes","blockDeviceMapping","sriovNetSupport"
-            break
-        }
-    }
-
-    $v |
-    Where-Object { $_ -like "$wordToComplete*" } |
-    ForEach-Object { New-Object System.Management.Automation.CompletionResult $_, $_, 'ParameterValue', $_ }
-}
-
-_awsArgumentCompleterRegistration $AWS_EC2ImageAttributeCompleter @{ "Attribute"=@("Edit-EC2ImageAttribute") }

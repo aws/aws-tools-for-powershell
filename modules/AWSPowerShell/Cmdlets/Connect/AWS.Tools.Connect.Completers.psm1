@@ -967,6 +967,7 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNMetric/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNNotification/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNRule/SearchCriteria_StringCondition_ComparisonType") -Or
+            ($_ -eq "Search-CONNTaskTemplate/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNTestCase/SearchCriteria_StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNAgentStatus/StringCondition_ComparisonType") -Or
             ($_ -eq "Search-CONNContactEvaluation/StringCondition_ComparisonType") -Or
@@ -992,7 +993,7 @@ $CONN_Completers = {
             ($_ -eq "Search-CONNResourceTag/TagSearchCondition_TagValueComparisonType")
         }
         {
-            $v = "CONTAINS","EXACT","STARTS_WITH"
+            $v = "CONTAINS","EXACT","RELEVANCE","STARTS_WITH"
             break
         }
 
@@ -1254,7 +1255,7 @@ $CONN_map = @{
     "SearchCriteria_QueueTypeCondition"=@("Search-CONNQueue")
     "SearchCriteria_StateCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule")
     "SearchCriteria_StatusCondition"=@("Search-CONNContactFlow","Search-CONNContactFlowModule","Search-CONNTestCase")
-    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTestCase")
+    "SearchCriteria_StringCondition_ComparisonType"=@("Search-CONNAnalyticsDashboard","Search-CONNAnalyticsWidget","Search-CONNMetric","Search-CONNNotification","Search-CONNRule","Search-CONNTaskTemplate","Search-CONNTestCase")
     "SearchCriteria_TypeCondition"=@("Search-CONNContactFlow")
     "SearchCriteria_ViewStatusCondition"=@("Search-CONNView")
     "SearchCriteria_ViewTypeCondition"=@("Search-CONNView")
@@ -1655,6 +1656,7 @@ $CONN_SelectMap = @{
                "Search-CONNRoutingProfile",
                "Search-CONNRule",
                "Search-CONNSecurityProfile",
+               "Search-CONNTaskTemplate",
                "Search-CONNTestCase",
                "Search-CONNUserHierarchyGroup",
                "Search-CONNUser",

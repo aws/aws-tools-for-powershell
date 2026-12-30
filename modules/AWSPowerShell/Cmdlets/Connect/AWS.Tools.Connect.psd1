@@ -387,6 +387,7 @@ This version of AWS Tools for PowerShell is compatible with Windows PowerShell 5
         'Search-CONNRoutingProfile', 
         'Search-CONNRule', 
         'Search-CONNSecurityProfile', 
+        'Search-CONNTaskTemplate', 
         'Search-CONNTestCase', 
         'Search-CONNUser', 
         'Search-CONNUserHierarchyGroup', 

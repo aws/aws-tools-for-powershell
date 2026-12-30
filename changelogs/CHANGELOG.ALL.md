@@ -1,4 +1,18 @@
-﻿### 5.0.367 (2026-12-29 19:52Z)
+﻿### 5.0.368 (2026-12-30 20:06Z)
+  * AWS Tools for PowerShell now use AWS .NET SDK 4.1.33.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
+  * Amazon Bedrock AgentCore Control
+    * Modified cmdlet New-BACCEvaluator: added parameters EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode, EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode, EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode and EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode.
+    * Modified cmdlet Update-BACCEvaluator: added parameters EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode, EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode, EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode and EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode.
+  * Amazon Connect Service
+    * Added cmdlet Search-CONNTaskTemplate leveraging the SearchTaskTemplates service API.
+    * Modified cmdlet New-CONNTaskTemplate: added parameter Tag.
+  * Amazon EMR Containers
+    * Modified cmdlet New-EMRCJobTemplate: added parameters JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog, JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn and JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn.
+  * Amazon SageMaker Service
+    * Modified cmdlet Get-SMHubContent: added parameter IncludedData.
+    * Modified cmdlet New-SMHub: added parameter SecurityConfig_KmsKeyId.
+
+### 5.0.367 (2026-12-29 19:52Z)
   * AWS Tools for PowerShell now use AWS .NET SDK 4.1.32.0 and leverage its new features and improvements. Please find a description of the changes at https://github.com/aws/aws-sdk-net/blob/main/changelogs/SDK.CHANGELOG.ALL.md.
   * Amazon Aurora DSQL
     * Modified cmdlet Update-DSQLCluster: added parameter Version.

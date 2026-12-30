@@ -105,6 +105,22 @@ namespace Amazon.PowerShell.Cmdlets.SM
         public System.String[] HubSearchKeyword { get; set; }
         #endregion
         
+        #region Parameter SecurityConfig_KmsKeyId
+        /// <summary>
+        /// <para>
+        /// <para>The Key Management Service (KMS) customer managed key that encrypts hub content. The
+        /// key must be an enabled, symmetric encryption, customer managed key in the same Amazon
+        /// Web Services Region as the hub. In a <c>CreateHub</c> request, you can specify a key
+        /// ID, key ARN, alias name, or alias ARN. For a key in another account, specify a key
+        /// ARN or an alias ARN. <c>DescribeHub</c> returns the key ARN. For more information
+        /// about key identifiers, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id">Key
+        /// identifiers (KeyId)</a>.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String SecurityConfig_KmsKeyId { get; set; }
+        #endregion
+        
         #region Parameter S3StorageConfig_S3OutputPath
         /// <summary>
         /// <para>
@@ -197,6 +213,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
                 context.HubSearchKeyword = new List<System.String>(this.HubSearchKeyword);
             }
             context.S3StorageConfig_S3OutputPath = this.S3StorageConfig_S3OutputPath;
+            context.SecurityConfig_KmsKeyId = this.SecurityConfig_KmsKeyId;
             if (this.Tag != null)
             {
                 context.Tag = new List<Amazon.SageMaker.Model.Tag>(this.Tag);
@@ -251,6 +268,25 @@ namespace Amazon.PowerShell.Cmdlets.SM
             if (requestS3StorageConfigIsNull)
             {
                 request.S3StorageConfig = null;
+            }
+            
+             // populate SecurityConfig
+            var requestSecurityConfigIsNull = true;
+            request.SecurityConfig = new Amazon.SageMaker.Model.HubSecurityConfig();
+            System.String requestSecurityConfig_securityConfig_KmsKeyId = null;
+            if (cmdletContext.SecurityConfig_KmsKeyId != null)
+            {
+                requestSecurityConfig_securityConfig_KmsKeyId = cmdletContext.SecurityConfig_KmsKeyId;
+            }
+            if (requestSecurityConfig_securityConfig_KmsKeyId != null)
+            {
+                request.SecurityConfig.KmsKeyId = requestSecurityConfig_securityConfig_KmsKeyId;
+                requestSecurityConfigIsNull = false;
+            }
+             // determine if request.SecurityConfig should be set to null
+            if (requestSecurityConfigIsNull)
+            {
+                request.SecurityConfig = null;
             }
             if (cmdletContext.Tag != null)
             {
@@ -316,6 +352,7 @@ namespace Amazon.PowerShell.Cmdlets.SM
             public System.String HubName { get; set; }
             public List<System.String> HubSearchKeyword { get; set; }
             public System.String S3StorageConfig_S3OutputPath { get; set; }
+            public System.String SecurityConfig_KmsKeyId { get; set; }
             public List<Amazon.SageMaker.Model.Tag> Tag { get; set; }
             public System.Func<Amazon.SageMaker.Model.CreateHubResponse, NewSMHubCmdlet, object> Select { get; set; } =
                 (response, cmdlet) => response.HubArn;

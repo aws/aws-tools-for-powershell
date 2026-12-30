@@ -30,8 +30,8 @@ using Amazon.BedrockAgentCoreControl.Model;
 namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
-    /// Lists the account's service-defined default Agent Insight Store. The singleton backing
-    /// state may be initialized on first access.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
+    /// Lists the Agent Insight Stores in your account. Each account has one default Agent
+    /// Insight Store, so the response contains at most one store.<br/><br/>This cmdlet automatically pages all available results to the pipeline - parameters related to iteration are only needed if you want to manually control the paginated output. To disable autopagination, use -NoAutoIteration.
     /// </summary>
     [Cmdlet("Get", "BACCAgentInsightStoreList")]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.AgentInsightStoreSummary")]

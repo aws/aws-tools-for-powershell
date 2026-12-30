@@ -864,6 +864,7 @@ $SM_Completers = {
 
         # Amazon.SageMaker.IncludedData
         {
+            ($_ -eq "Get-SMHubContent/IncludedData") -Or
             ($_ -eq "Get-SMModelCard/IncludedData") -Or
             ($_ -eq "Get-SMModelPackage/IncludedData")
         }
@@ -2218,7 +2219,7 @@ $SM_map = @{
     "IamPolicyConstraints_SourceIp"=@("New-SMWorkteam","Update-SMWorkteam")
     "IamPolicyConstraints_VpcSourceIp"=@("New-SMWorkteam","Update-SMWorkteam")
     "IdleSettings_LifecycleManagement"=@("New-SMDomain","Update-SMDomain")
-    "IncludedData"=@("Get-SMModelCard","Get-SMModelPackage")
+    "IncludedData"=@("Get-SMHubContent","Get-SMModelCard","Get-SMModelPackage")
     "InferenceExecutionConfig_Mode"=@("New-SMModel")
     "InferenceSpecification_Framework"=@("New-SMAIRecommendationJob")
     "InputConfig_Framework"=@("New-SMCompilationJob")

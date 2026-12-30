@@ -47,6 +47,18 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
         protected override bool IsGeneratedCmdlet { get; set; } = true;
         private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
         
+        #region Parameter JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog
+        /// <summary>
+        /// <para>
+        /// <para>Determines whether Amazon Web Services can retain logs.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [Alias("JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLogs")]
+        [AWSConstantClassSource("Amazon.EMRContainers.AllowAWSToRetainLogs")]
+        public Amazon.EMRContainers.AllowAWSToRetainLogs JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog { get; set; }
+        #endregion
+        
         #region Parameter ConfigurationOverrides_ApplicationConfiguration
         /// <summary>
         /// <para>
@@ -61,6 +73,27 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
         [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
         [Alias("JobTemplateData_ConfigurationOverrides_ApplicationConfiguration")]
         public Amazon.EMRContainers.Model.Configuration[] ConfigurationOverrides_ApplicationConfiguration { get; set; }
+        #endregion
+        
+        #region Parameter JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon resource name (ARN) of the encryption key for logs.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn { get; set; }
+        #endregion
+        
+        #region Parameter JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn
+        /// <summary>
+        /// <para>
+        /// <para>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored
+        /// in Amazon S3, specified using job template parameters.</para>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        public System.String JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn { get; set; }
         #endregion
         
         #region Parameter SparkSqlJobDriver_EntryPoint
@@ -338,7 +371,10 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
             }
             context.CloudWatchMonitoringConfiguration_LogGroupName = this.CloudWatchMonitoringConfiguration_LogGroupName;
             context.CloudWatchMonitoringConfiguration_LogStreamNamePrefix = this.CloudWatchMonitoringConfiguration_LogStreamNamePrefix;
+            context.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog = this.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog;
+            context.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn = this.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn;
             context.MonitoringConfiguration_PersistentAppUI = this.MonitoringConfiguration_PersistentAppUI;
+            context.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn = this.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn;
             context.S3MonitoringConfiguration_LogUri = this.S3MonitoringConfiguration_LogUri;
             context.JobTemplateData_ExecutionRoleArn = this.JobTemplateData_ExecutionRoleArn;
             #if MODULAR
@@ -488,31 +524,6 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
                 requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration.PersistentAppUI = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_monitoringConfiguration_PersistentAppUI;
                 requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfigurationIsNull = false;
             }
-            Amazon.EMRContainers.Model.ParametricS3MonitoringConfiguration requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = null;
-            
-             // populate S3MonitoringConfiguration
-            var requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull = true;
-            requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = new Amazon.EMRContainers.Model.ParametricS3MonitoringConfiguration();
-            System.String requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri = null;
-            if (cmdletContext.S3MonitoringConfiguration_LogUri != null)
-            {
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri = cmdletContext.S3MonitoringConfiguration_LogUri;
-            }
-            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri != null)
-            {
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration.LogUri = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri;
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull = false;
-            }
-             // determine if requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration should be set to null
-            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull)
-            {
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = null;
-            }
-            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration != null)
-            {
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration.S3MonitoringConfiguration = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration;
-                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfigurationIsNull = false;
-            }
             Amazon.EMRContainers.Model.ParametricCloudWatchMonitoringConfiguration requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_CloudWatchMonitoringConfiguration = null;
             
              // populate CloudWatchMonitoringConfiguration
@@ -546,6 +557,76 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
             if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_CloudWatchMonitoringConfiguration != null)
             {
                 requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration.CloudWatchMonitoringConfiguration = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_CloudWatchMonitoringConfiguration;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfigurationIsNull = false;
+            }
+            Amazon.EMRContainers.Model.ManagedLogs requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs = null;
+            
+             // populate ManagedLogs
+            var requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogsIsNull = true;
+            requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs = new Amazon.EMRContainers.Model.ManagedLogs();
+            Amazon.EMRContainers.AllowAWSToRetainLogs requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog = null;
+            if (cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog = cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs.AllowAWSToRetainLogs = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogsIsNull = false;
+            }
+            System.String requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn = null;
+            if (cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn = cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs.EncryptionKeyArn = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogsIsNull = false;
+            }
+             // determine if requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs should be set to null
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogsIsNull)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs = null;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration.ManagedLogs = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfigurationIsNull = false;
+            }
+            Amazon.EMRContainers.Model.ParametricS3MonitoringConfiguration requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = null;
+            
+             // populate S3MonitoringConfiguration
+            var requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull = true;
+            requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = new Amazon.EMRContainers.Model.ParametricS3MonitoringConfiguration();
+            System.String requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn = null;
+            if (cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn = cmdletContext.JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration.EncryptionKeyArn = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull = false;
+            }
+            System.String requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri = null;
+            if (cmdletContext.S3MonitoringConfiguration_LogUri != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri = cmdletContext.S3MonitoringConfiguration_LogUri;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration.LogUri = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_s3MonitoringConfiguration_LogUri;
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull = false;
+            }
+             // determine if requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration should be set to null
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfigurationIsNull)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration = null;
+            }
+            if (requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration != null)
+            {
+                requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration.S3MonitoringConfiguration = requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration;
                 requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfigurationIsNull = false;
             }
              // determine if requestJobTemplateData_jobTemplateData_ConfigurationOverrides_jobTemplateData_ConfigurationOverrides_MonitoringConfiguration should be set to null
@@ -739,7 +820,10 @@ namespace Amazon.PowerShell.Cmdlets.EMRC
             public List<Amazon.EMRContainers.Model.Configuration> ConfigurationOverrides_ApplicationConfiguration { get; set; }
             public System.String CloudWatchMonitoringConfiguration_LogGroupName { get; set; }
             public System.String CloudWatchMonitoringConfiguration_LogStreamNamePrefix { get; set; }
+            public Amazon.EMRContainers.AllowAWSToRetainLogs JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_AllowAWSToRetainLog { get; set; }
+            public System.String JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_ManagedLogs_EncryptionKeyArn { get; set; }
             public System.String MonitoringConfiguration_PersistentAppUI { get; set; }
+            public System.String JobTemplateData_ConfigurationOverrides_MonitoringConfiguration_S3MonitoringConfiguration_EncryptionKeyArn { get; set; }
             public System.String S3MonitoringConfiguration_LogUri { get; set; }
             public System.String JobTemplateData_ExecutionRoleArn { get; set; }
             public System.String SparkSqlJobDriver_EntryPoint { get; set; }

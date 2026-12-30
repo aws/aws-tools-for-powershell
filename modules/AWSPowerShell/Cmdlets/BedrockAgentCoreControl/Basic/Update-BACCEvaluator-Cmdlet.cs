@@ -257,6 +257,58 @@ namespace Amazon.PowerShell.Cmdlets.BACC
         public System.Int32? InferenceConfig_MaxToken { get; set; }
         #endregion
         
+        #region Parameter EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode
+        /// <summary>
+        /// <para>
+        /// <para> The prompt caching mode for the evaluator's model calls. Valid values are:</para><ul><li><para><c>MODEL_DEFAULT</c> – The service doesn't add cache points, and the model's own
+        /// caching behavior applies.</para></li><li><para><c>SERVICE_MANAGED</c> – The service manages prompt caching for the evaluator's model
+        /// calls.</para></li><li><para><c>DISABLED</c> – The service turns off prompt caching for models that support it.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PromptCachingMode")]
+        public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
+        #endregion
+        
+        #region Parameter EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode
+        /// <summary>
+        /// <para>
+        /// <para> The prompt caching mode for the evaluator's model calls. Valid values are:</para><ul><li><para><c>MODEL_DEFAULT</c> – The service doesn't add cache points, and the model's own
+        /// caching behavior applies.</para></li><li><para><c>SERVICE_MANAGED</c> – The service manages prompt caching for the evaluator's model
+        /// calls.</para></li><li><para><c>DISABLED</c> – The service turns off prompt caching for models that support it.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PromptCachingMode")]
+        public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
+        #endregion
+        
+        #region Parameter EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode
+        /// <summary>
+        /// <para>
+        /// <para> The prompt caching mode for the evaluator's model calls. Valid values are:</para><ul><li><para><c>MODEL_DEFAULT</c> – The service doesn't add cache points, and the model's own
+        /// caching behavior applies.</para></li><li><para><c>SERVICE_MANAGED</c> – The service manages prompt caching for the evaluator's model
+        /// calls.</para></li><li><para><c>DISABLED</c> – The service turns off prompt caching for models that support it.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PromptCachingMode")]
+        public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
+        #endregion
+        
+        #region Parameter EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode
+        /// <summary>
+        /// <para>
+        /// <para> The prompt caching mode for the evaluator's model calls. Valid values are:</para><ul><li><para><c>MODEL_DEFAULT</c> – The service doesn't add cache points, and the model's own
+        /// caching behavior applies.</para></li><li><para><c>SERVICE_MANAGED</c> – The service manages prompt caching for the evaluator's model
+        /// calls.</para></li><li><para><c>DISABLED</c> – The service turns off prompt caching for models that support it.</para></li></ul>
+        /// </para>
+        /// </summary>
+        [System.Management.Automation.Parameter(ValueFromPipelineByPropertyName = true)]
+        [AWSConstantClassSource("Amazon.BedrockAgentCoreControl.PromptCachingMode")]
+        public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
+        #endregion
+        
         #region Parameter EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_ModelId
         /// <summary>
         /// <para>
@@ -532,8 +584,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_Temperature = this.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_Temperature;
             context.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_TopP = this.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_TopP;
             context.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_ModelId = this.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_ModelId;
+            context.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = this.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
             context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken;
             context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_ModelId = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_ModelId;
+            context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
             context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort;
             context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Temperature = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Temperature;
             context.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_TopP = this.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_TopP;
@@ -547,8 +601,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             context.InferenceConfig_Temperature = this.InferenceConfig_Temperature;
             context.InferenceConfig_TopP = this.InferenceConfig_TopP;
             context.BedrockEvaluatorModelConfig_ModelId = this.BedrockEvaluatorModelConfig_ModelId;
+            context.EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
             context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken;
             context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_ModelId = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_ModelId;
+            context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
             context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort;
             context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Temperature = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Temperature;
             context.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_TopP = this.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_TopP;
@@ -696,6 +752,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig.ModelId = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_ModelId;
                 requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfigIsNull = false;
             }
+            Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = null;
+            
+             // populate PromptCachingConfig
+            var requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull = true;
+            requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = new Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration();
+            Amazon.BedrockAgentCoreControl.PromptCachingMode requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = null;
+            if (cmdletContext.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = cmdletContext.EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig.Mode = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull = false;
+            }
+             // determine if requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig should be set to null
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = null;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig.PromptCachingConfig = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig;
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfigIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.Model.InferenceConfiguration requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig = null;
             
              // populate InferenceConfig
@@ -806,6 +887,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
                 requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig.TopP = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_TopP.Value;
                 requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfigIsNull = false;
             }
+            Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = null;
+            
+             // populate PromptCachingConfig
+            var requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull = true;
+            requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = new Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration();
+            Amazon.BedrockAgentCoreControl.PromptCachingMode requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = null;
+            if (cmdletContext.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = cmdletContext.EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig.Mode = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull = false;
+            }
+             // determine if requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig should be set to null
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = null;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig.PromptCachingConfig = requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig;
+                requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfigIsNull = false;
+            }
             Amazon.BedrockAgentCoreControl.Model.ReasoningConfiguration requestEvaluatorConfig_evaluatorConfig_Derived_evaluatorConfig_Derived_ModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning = null;
             
              // populate Reasoning
@@ -904,6 +1010,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_bedrockEvaluatorModelConfig_ModelId != null)
             {
                 requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig.ModelId = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_bedrockEvaluatorModelConfig_ModelId;
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfigIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = null;
+            
+             // populate PromptCachingConfig
+            var requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull = true;
+            requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = new Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration();
+            Amazon.BedrockAgentCoreControl.PromptCachingMode requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = null;
+            if (cmdletContext.EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode = cmdletContext.EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig.Mode = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode;
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull = false;
+            }
+             // determine if requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig should be set to null
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfigIsNull)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig = null;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig.PromptCachingConfig = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig;
                 requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfigIsNull = false;
             }
             Amazon.BedrockAgentCoreControl.Model.InferenceConfiguration requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig = null;
@@ -1014,6 +1145,31 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_TopP != null)
             {
                 requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig.TopP = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_TopP.Value;
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfigIsNull = false;
+            }
+            Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = null;
+            
+             // populate PromptCachingConfig
+            var requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull = true;
+            requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = new Amazon.BedrockAgentCoreControl.Model.PromptCachingConfiguration();
+            Amazon.BedrockAgentCoreControl.PromptCachingMode requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = null;
+            if (cmdletContext.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode = cmdletContext.EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig.Mode = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode;
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull = false;
+            }
+             // determine if requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig should be set to null
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfigIsNull)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig = null;
+            }
+            if (requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig != null)
+            {
+                requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig.PromptCachingConfig = requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig;
                 requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfigIsNull = false;
             }
             Amazon.BedrockAgentCoreControl.Model.ReasoningConfiguration requestEvaluatorConfig_evaluatorConfig_LlmAsAJudge_evaluatorConfig_LlmAsAJudge_ModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_evaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning = null;
@@ -1199,8 +1355,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.Single? EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_Temperature { get; set; }
             public System.Single? EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_InferenceConfig_TopP { get; set; }
             public System.String EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_ModelId { get; set; }
+            public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
             public System.Int32? EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken { get; set; }
             public System.String EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_ModelId { get; set; }
+            public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
             public System.String EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort { get; set; }
             public System.Single? EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_Temperature { get; set; }
             public System.Single? EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_TopP { get; set; }
@@ -1211,8 +1369,10 @@ namespace Amazon.PowerShell.Cmdlets.BACC
             public System.Single? InferenceConfig_Temperature { get; set; }
             public System.Single? InferenceConfig_TopP { get; set; }
             public System.String BedrockEvaluatorModelConfig_ModelId { get; set; }
+            public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
             public System.Int32? EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_MaxOutputToken { get; set; }
             public System.String EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_ModelId { get; set; }
+            public Amazon.BedrockAgentCoreControl.PromptCachingMode EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode { get; set; }
             public System.String EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Reasoning_Effort { get; set; }
             public System.Single? EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_Temperature { get; set; }
             public System.Single? EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_TopP { get; set; }

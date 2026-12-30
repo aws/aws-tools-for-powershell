@@ -490,6 +490,22 @@ $BACC_Completers = {
             break
         }
 
+        # Amazon.BedrockAgentCoreControl.PromptCachingMode
+        {
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "New-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode") -Or
+            ($_ -eq "Update-BACCEvaluator/EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode")
+        }
+        {
+            $v = "DISABLED","MODEL_DEFAULT","SERVICE_MANAGED"
+            break
+        }
+
         # Amazon.BedrockAgentCoreControl.PropagatedHeadersEncoding
         {
             ($_ -eq "New-BACCGatewayTarget/TargetConfiguration_Mcp_Lambda_PropagatedHeadersEncoding") -Or
@@ -672,6 +688,10 @@ $BACC_map = @{
     "EncryptionConfiguration_Mode"=@("Update-BACCAgentInsightStore")
     "EnforcementMode"=@("New-BACCPolicy","Update-BACCPolicy")
     "Environment_AgentCoreRuntimeEnvironment_NetworkConfiguration_NetworkMode"=@("New-BACCHarness","Update-BACCHarness")
+    "EvaluatorConfig_Derived_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_Derived_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_LlmAsAJudge_ModelConfig_BedrockEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
+    "EvaluatorConfig_LlmAsAJudge_ModelConfig_ResponsesEvaluatorModelConfig_PromptCachingConfig_Mode"=@("New-BACCEvaluator","Update-BACCEvaluator")
     "ExceptionLevel"=@("New-BACCGateway","Update-BACCGateway")
     "ExecutionStatus"=@("Update-BACCOnlineEvaluationConfig")
     "IncludedData"=@("Get-BACCEvaluator")

@@ -30,8 +30,8 @@ using Amazon.BedrockAgentCoreControl.Model;
 namespace Amazon.PowerShell.Cmdlets.BACC
 {
     /// <summary>
-    /// Returns the account's service-defined default Agent Insight Store. The logical default
-    /// exists for every enrolled account; its backing state may be initialized on first access.
+    /// Gets the default Agent Insight Store for your account. AgentCore provides one Agent
+    /// Insight Store for each account, so you don't create it yourself.
     /// </summary>
     [Cmdlet("Get", "BACCAgentInsightStore")]
     [OutputType("Amazon.BedrockAgentCoreControl.Model.GetAgentInsightStoreResponse")]

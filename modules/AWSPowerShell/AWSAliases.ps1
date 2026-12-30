@@ -9430,6 +9430,8 @@ Set-Alias -Name Search-CONNRules -Value Search-CONNRule
 Set-Alias -Name CONN-SearchRules -Value Search-CONNRule
 Set-Alias -Name Search-CONNSecurityProfiles -Value Search-CONNSecurityProfile
 Set-Alias -Name CONN-SearchSecurityProfiles -Value Search-CONNSecurityProfile
+Set-Alias -Name Search-CONNTaskTemplates -Value Search-CONNTaskTemplate
+Set-Alias -Name CONN-SearchTaskTemplates -Value Search-CONNTaskTemplate
 Set-Alias -Name Search-CONNTestCases -Value Search-CONNTestCase
 Set-Alias -Name CONN-SearchTestCases -Value Search-CONNTestCase
 Set-Alias -Name Search-CONNUserHierarchyGroups -Value Search-CONNUserHierarchyGroup
